@@ -61,10 +61,11 @@ SIL Open Font License 1.1 (`web/fonts/OFL.txt`). `dist/genoarch.html` embeds the
 
 ## Reference review
 
-Computed styles were read in a browser on 2026-11-27 from five public research tools. The pages read were the FBN1
-gene page on gnomAD, a PubMed search-results page, and the home pages of Monarch Initiative, the Human Phenotype
-Ontology site and Semantic Scholar. These are style measurements, not screenshot comparisons; the pane used was too
-narrow to compare layouts by eye. The font figures are counts of the first elements sampled on each page.
+Computed styles were read in a browser on 2026-11-27 from five public research tools and two company home pages. The
+pages read were the FBN1 gene page on gnomAD, a PubMed search-results page, and the home pages of Monarch Initiative,
+the Human Phenotype Ontology site, Semantic Scholar, GeneDx and Elicit. These are style measurements, not screenshot
+comparisons; the pane used was too narrow to compare layouts by eye. The font figures are counts of the first
+elements sampled on each page.
 
 | Site | Typeface | Body text | Links and controls | Tables |
 | --- | --- | --- | --- | --- |
@@ -73,10 +74,15 @@ narrow to compare layouts by eye. The font figures are counts of the first eleme
 | Monarch Initiative | Poppins (470 elements) | 16px, black; h1 28px at weight 600 | teal `rgb(0, 140, 153)` for links (underlined) and buttons | no table on the page read |
 | Human Phenotype Ontology | Titillium Web (229), Roboto (25), Material Icons (13) | 14px, black | orange `rgb(236, 151, 54)` and pink `rgb(255, 64, 129)` | no table on the page read |
 | Semantic Scholar | Roboto (245), Helvetica (36), Roboto Slab (12) | 14px, `rgb(46, 65, 79)` | yellow `rgb(243, 210, 95)`, blue `rgb(24, 87, 182)`, navy `rgb(17, 34, 61)` | no table on the page read |
+| GeneDx | IBM Plex Sans (475), IBM Plex Serif (15), one custom face (10) | 16px, `rgb(26, 26, 26)` on `rgb(247, 244, 231)`; h1 64px at weight 600 | blue `rgb(71, 96, 231)`, lilac `rgb(191, 189, 255)`, green `rgb(44, 103, 93)`, yellow `rgb(251, 225, 70)` | no table on the page read |
+| Elicit | Special Gothic Variable (54), Martina Plantijn Regular (11), DM Mono (4); generic sans-serif on 428 | body element 12px, black on `rgb(252, 252, 248)`; h1 64px at weight 400, `rgb(8, 61, 68)` | teal `rgb(8, 61, 68)` and `rgb(2, 99, 112)`, lime `rgb(229, 255, 151)` | no table on the page read |
 
 What this changes in the interface: nothing. The two tools that serve ranked result tables (gnomAD, PubMed) use a white
 or near-white page, near-black text at 14 to 16px, one blue or black control colour, and 1px table rules with a plain or
 lightly filled header. That is the arrangement already in the tokens above (15px base, one accent, `--surface` table
-headers, `--rule` dividers). The three home pages with a web typeface carry one to three saturated brand colours; the
-interface keeps one accent and no brand colour. One choice differs from the two comparators and stays: the self-hosted
-IBM Plex faces, kept for tabular numerals in identifiers and scores, where gnomAD and PubMed use the system stack.
+headers, `--rule` dividers). The three research-tool home pages with a web typeface carry one to three saturated brand
+colours, and the two company home pages open on a 64px hero heading over a tinted page with three to four brand colours;
+the interface keeps one accent, no brand colour and no hero, and opens in the tool. One choice differs from the two
+comparators and stays: the self-hosted IBM Plex faces, kept for tabular numerals in identifiers and scores, where gnomAD
+and PubMed use the system stack. GeneDx also sets IBM Plex Sans, so the typeface is not what separates a product page
+from a tool page; the hero, the tint and the brand colours are.
