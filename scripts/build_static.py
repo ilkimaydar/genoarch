@@ -4,9 +4,12 @@
 * web/data/method_card.json  method card for the Method page (same content as GET /method)
 * dist/site/                 multi-file static site (GitHub Pages, any static host)
 * dist/hf-space/             dist/site plus the Hugging Face Space README (sdk: static)
-* dist/genoarch.html         single self-contained page (index, calibration and method card embedded)
+* dist/genoarch.html         single self-contained page (index, calibration, method card and typefaces embedded)
 
 Usage: python scripts/build_static.py [--eval-summary ../genoarch_proj/exp/platform_eval/run_X/summary.json]
+
+Typefaces: web/fonts/*.woff2 are linked relatively (../fonts/) in dist/site and dist/hf-space and embedded as base64 data
+URIs in dist/genoarch.html together with the SIL Open Font License text from web/fonts/OFL.txt.
 
 The reliability bins on the Method page come from web/data/eval_reliability.json. --eval-summary refreshes that file;
 a build without it (CI) reuses the committed file when its key matches the calibration's default configuration.
@@ -30,8 +33,8 @@ from genoarch_core.method_card import method_card  # noqa: E402
 
 HF_README = """---
 title: Genoarch
-colorFrom: indigo
-colorTo: pink
+colorFrom: gray
+colorTo: gray
 sdk: static
 app_file: index.html
 pinned: false
@@ -51,8 +54,28 @@ Source: https://github.com/ilkimaydar/genoarch (MIT).
 """
 
 
+FONT_URL = re.compile(r"""url\(\s*(["']?)\.\./fonts/([A-Za-z0-9._-]+\.woff2)\1\s*\)""")
+
+
 def inline_json(obj) -> str:
     return json.dumps(obj, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+
+
+def embed_fonts(css: str, fonts: Path) -> tuple[str, int]:
+    """Swap the relative woff2 urls for base64 data URIs so dist/genoarch.html needs no other file.
+
+    The SIL Open Font License text is kept in a comment in front of the rules (the license requires it to travel with copies).
+    """
+    def data_uri(m: re.Match) -> str:
+        return "url(data:font/woff2;base64," + base64.b64encode((fonts / m.group(2)).read_bytes()).decode("ascii") + ")"
+
+    out, n = FONT_URL.subn(data_uri, css)
+    if "../fonts/" in out:
+        raise SystemExit("a font url in css/app.css could not be embedded")
+    if n:
+        notice = (fonts / "OFL.txt").read_text().replace("*/", "* /")
+        out = f"/* Typefaces embedded below: IBM Plex Sans and IBM Plex Mono.\n{notice}*/\n" + out
+    return out, n
 
 
 def main() -> int:
@@ -94,7 +117,7 @@ def main() -> int:
     (hf / "README.md").write_text(HF_README.format(hpo=kb.meta.get("ontology_version")))
 
     html = (web / "index.html").read_text()
-    css = (web / "css" / "app.css").read_text()
+    css, n_fonts = embed_fonts((web / "css" / "app.css").read_text(), web / "fonts")
     eng_js = (web / "js" / "engine.js").read_text().replace("</script", "<\\/script")
     app_js = (web / "js" / "app.js").read_text().replace("</script", "<\\/script")
     b64 = base64.b64encode((data / "index.json.gz").read_bytes()).decode("ascii")
@@ -109,7 +132,7 @@ def main() -> int:
         raise SystemExit("script tags not found in index.html")
     single = out / "genoarch.html"
     single.write_text(html)
-    report = {"single_file": str(single), "single_file_bytes": single.stat().st_size,
+    report = {"single_file": str(single), "single_file_bytes": single.stat().st_size, "fonts_embedded": n_fonts,
               "index_gzip_bytes": (data / "index.json.gz").stat().st_size, "site": str(site), "hf_space": str(hf),
               "method_card": str(data / "method_card.json")}
     print(json.dumps(report, indent=1))
