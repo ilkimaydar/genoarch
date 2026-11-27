@@ -4,7 +4,7 @@ Three targets share one build. The static build needs no server; the Docker imag
 
 | Target | What runs | Build |
 | --- | --- | --- |
-| Single file | `dist/genoarch.html` with the index embedded | `make static` |
+| Single file | `dist/genoarch.html` with the index and typefaces embedded | `make static` |
 | Static host (GitHub Pages, Hugging Face static Space, Cloudflare Pages) | `dist/site/` | `make static` |
 | Container (Hugging Face Docker Space, any container host) | FastAPI + `web/` | `docker build .` |
 
@@ -23,7 +23,7 @@ then run the workflow "Publish static build to the Hugging Face Space". It creat
 
 Option B, by hand: create a Space named `genoarch` with the Static SDK, then upload the contents of
 `dist/hf-space/` (its `README.md` carries the Space configuration) through the Files tab, one folder at a time:
-the root files, then `css/`, `js/` and `data/`. The Space serves `index.html`. This route was used for the first
+the root files, then `css/`, `fonts/`, `js/` and `data/`. The Space serves `index.html`. This route was used for the first
 deployment; it needs no token. Build with `make static` from the committed `web/data` files so that the method card
 keeps its reliability bins (see the release checklist).
 
@@ -74,6 +74,7 @@ relying on it (not verified here).
 | --- | --- | --- |
 | `/data/index.json.gz` | Cache, edge TTL 1 day, browser TTL 1 hour | 1.45 MB, changes only with a new HPO release |
 | `/js/*`, `/css/*` | Cache, edge TTL 1 day | change only on deploy; purge on deploy |
+| `/fonts/*` | Cache, edge TTL 7 days | five woff2 files, 100,620 bytes together; change only when a typeface is replaced |
 | `/` and `/index.html` | Cache with a short TTL (5 minutes) or respect origin headers | picks up new deploys quickly |
 | `/analyze`, `/rank`, `/next-phenotypes`, `/hypotheses`, `/hpo/search`, `/health` | Bypass cache | per-request API responses |
 
