@@ -58,3 +58,25 @@ SIL Open Font License 1.1 (`web/fonts/OFL.txt`). `dist/genoarch.html` embeds the
 - A second accent colour (no violet, no pink), dark mode, decorative animation.
 - Uppercase or letter-spaced labels, centred headings.
 - Any third-party resource: fonts, scripts, analytics, images. `tests/core/test_web_static.py` fails on one.
+
+## Reference review
+
+Computed styles were read in a browser on 2026-11-27 from five public research tools. The pages read were the FBN1
+gene page on gnomAD, a PubMed search-results page, and the home pages of Monarch Initiative, the Human Phenotype
+Ontology site and Semantic Scholar. These are style measurements, not screenshot comparisons; the pane used was too
+narrow to compare layouts by eye. The font figures are counts of the first elements sampled on each page.
+
+| Site | Typeface | Body text | Links and controls | Tables |
+| --- | --- | --- | --- | --- |
+| gnomAD | system sans stack, `-apple-system` first | 14px, black on `rgb(250, 250, 250)` | black buttons, 7px radius; grey fills `rgb(248, 249, 250)` | collapsed, 1px black rules, bold header without fill, cell padding 7px 10px 7px 0 |
+| PubMed | system sans stack, `BlinkMacSystemFont` first (490 elements); Merriweather (10) | 16px, `rgb(33, 33, 33)` on white | links `rgb(0, 113, 188)` without underline; buttons `rgb(32, 85, 138)` | header fill `rgb(241, 241, 241)`, bold; cell padding 10px 15px; 1px rules `rgb(91, 97, 107)` |
+| Monarch Initiative | Poppins (470 elements) | 16px, black; h1 28px at weight 600 | teal `rgb(0, 140, 153)` for links (underlined) and buttons | no table on the page read |
+| Human Phenotype Ontology | Titillium Web (229), Roboto (25), Material Icons (13) | 14px, black | orange `rgb(236, 151, 54)` and pink `rgb(255, 64, 129)` | no table on the page read |
+| Semantic Scholar | Roboto (245), Helvetica (36), Roboto Slab (12) | 14px, `rgb(46, 65, 79)` | yellow `rgb(243, 210, 95)`, blue `rgb(24, 87, 182)`, navy `rgb(17, 34, 61)` | no table on the page read |
+
+What this changes in the interface: nothing. The two tools that serve ranked result tables (gnomAD, PubMed) use a white
+or near-white page, near-black text at 14 to 16px, one blue or black control colour, and 1px table rules with a plain or
+lightly filled header. That is the arrangement already in the tokens above (15px base, one accent, `--surface` table
+headers, `--rule` dividers). The three home pages with a web typeface carry one to three saturated brand colours; the
+interface keeps one accent and no brand colour. One choice differs from the two comparators and stays: the self-hosted
+IBM Plex faces, kept for tabular numerals in identifiers and scores, where gnomAD and PubMed use the system stack.
