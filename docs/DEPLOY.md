@@ -57,6 +57,13 @@ Then add `genoarch.ai` as the custom domain in the repository's Pages settings (
 the Pages deployment) and enable "Enforce HTTPS" once the certificate is issued. GitHub also documents apex A
 records; check its current list in the GitHub Pages documentation before using them (not verified here).
 
+Do not set the custom domain before `genoarch.ai` is registered and its DNS records point at GitHub Pages. While a
+custom domain is set, `https://ilkimaydar.github.io/genoarch/` redirects to it, so a domain that does not resolve
+makes the free address unusable. That happened from 2026-11-19 to 2026-11-28: the domain was entered in
+Settings > Pages before registration and the free address redirected to an unreachable host until the field was
+cleared. To return to the free address at any time, open Settings > Pages and remove the custom domain; the next
+deployment then reports `https://ilkimaydar.github.io/genoarch/` as its environment URL.
+
 API on a container host (for example `api.genoarch.ai`): a proxied CNAME from `api` to the host name the
 platform gives you. Hugging Face Space URLs (`https://ilkimaydar-genoarch.hf.space`) can be fronted the same way
 only if the platform accepts the custom host name; check Hugging Face's current custom-domain support before
