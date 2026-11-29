@@ -6,7 +6,7 @@
 * dist/hf-space/             dist/site plus the Hugging Face Space README (sdk: static)
 * dist/genoarch.html         single self-contained page (index, calibration, method card and typefaces embedded)
 
-Usage: python scripts/build_static.py [--eval-summary ../genoarch_proj/exp/platform_eval/run_X/summary.json]
+Usage: python scripts/build_static.py [--eval-summary <log-dir>/summary.json]
 
 Typefaces: web/fonts/*.woff2 are linked relatively (../fonts/) in dist/site and dist/hf-space and embedded as base64 data
 URIs in dist/genoarch.html together with the SIL Open Font License text from web/fonts/OFL.txt.

@@ -138,7 +138,7 @@ def main() -> int:
     ap.add_argument("--index", default=str(ROOT / "web" / "data" / "index.json.gz"))
     ap.add_argument("--store", required=True, help="Phenopacket Store release directory (extracted)")
     ap.add_argument("--store-version", default="0.1.27")
-    ap.add_argument("--out", required=True, help="log directory, e.g. ../genoarch_proj/exp/platform_eval/run_<ts>")
+    ap.add_argument("--out", required=True, help="log directory, e.g. <log-dir>")
     ap.add_argument("--calibration", default=str(ROOT / "web" / "data" / "calibration.json"))
     ap.add_argument("--limit", type=int, default=0, help="debug: limit number of cases")
     args = ap.parse_args()
