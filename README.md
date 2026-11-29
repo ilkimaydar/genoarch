@@ -147,11 +147,13 @@ one to `dist/eval/parity/parity_report.json`.
 
 ## License
 
-Code: MIT ([LICENSE](LICENSE)). Data: this product uses the Human Phenotype Ontology (hpo.jax.org). HPO files
-are used as downloaded (the index derived from them is described in docs/DATA_CARD.md) and their versions are displayed; cite the HPO as
-the HPO project asks. OMIM and Orphanet content reaches Genoarch through the HPO annotation files; check their
-own terms before any commercial use (not verified here). Typefaces: IBM Plex Sans and IBM Plex Mono, SIL Open
-Font License 1.1 (`web/fonts/OFL.txt`), served from this repository; the page loads no third-party resources.
+Code: MIT ([LICENSE](LICENSE)). Data: this product uses the Human Phenotype Ontology (hpo.jax.org). The
+index in `web/data/` is derived from the HPO files, not a copy of them; the processing steps are listed in
+docs/DATA_CARD.md. The HPO versions are displayed; cite the HPO as the HPO project asks. OMIM and Orphanet content
+reaches Genoarch through the HPO annotation files; check their own terms before any commercial use (not verified
+here). Third-party components, sources and terms are listed in [NOTICE](NOTICE); the MIT licence covers the code
+only. Typefaces: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1 (`web/fonts/OFL.txt`), served from this
+repository; the page loads no third-party resources.
 
 ## AI-use disclosure
 

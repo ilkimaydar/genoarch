@@ -1,0 +1,67 @@
+Third-party notices for Genoarch
+
+The MIT licence in LICENSE covers the source code of this repository only. The data files under web/data/ derive from
+the third-party sources listed below; they are not covered by the MIT licence statement. This file lists facts about
+those sources and their published terms as read on 2026-11-29. It gives no legal conclusion. Read the source pages
+for the current terms.
+
+Components
+
+1. Human Phenotype Ontology (HPO)
+   Included or derived: web/data/index.json.gz (phenotype terms of the Phenotypic abnormality subtree with labels,
+   synonyms and is_a links; disease-phenotype annotations; gene-disease links), derived from hp.json, phenotype.hpoa,
+   genes_to_disease.txt and genes_to_phenotype.txt. web/data/method_card.json carries the annotation file header text.
+   Source and version: github.com/obophenotype/human-phenotype-ontology release v2026-09-01 (ontology 2026-09-01,
+   annotations 2026-09-02), as stated in docs/DATA_CARD.md and scripts/fetch_data.sh.
+   Terms: https://human-phenotype-ontology.github.io/license.html (read 2026-11-29). The page names no licence. It
+   sets these conditions: credit and cite the HPO, show the date or version of publicly displayed HPO files, and do
+   not change the content or the logical relationships of the files. Services and products are asked to show a short
+   acknowledgement that they use the HPO.
+   Citation named on https://human-phenotype-ontology.github.io/citation.html (read 2026-11-29): Köhler S,
+   Vasilevsky NA, Engelstad M, et al. The Human Phenotype Ontology in 2017. Nucleic Acids Research 2017;45(D1):D865-D876.
+   doi:10.1093/nar/gkw1039 (PubMed 27899602, record read 2026-11-29).
+   This product uses the Human Phenotype Ontology (https://hpo.jax.org).
+   Processing: the index is derived, not a copy; the steps are listed in docs/DATA_CARD.md.
+
+2. OMIM
+   Included or derived: OMIM disease identifiers, names and annotations as distributed in the HPO annotation files;
+   they are part of web/data/index.json.gz.
+   Source: https://www.omim.org/
+   Terms: terms not verified by the maintainers; see the source.
+
+3. Orphanet
+   Included or derived: Orphanet disease identifiers, names, annotations and gene links as distributed in the HPO
+   annotation files; they are part of web/data/index.json.gz.
+   Source: https://www.orphadata.com/
+   Terms: terms not verified by the maintainers; see the source.
+
+4. DECIPHER
+   Included or derived: DECIPHER disease identifiers, names and annotations as distributed in the HPO annotation
+   file (47 diseases in the index); they are part of web/data/index.json.gz.
+   Source: https://www.deciphergenomics.org/
+   Terms: "DECIPHER Terms of Use", https://www.deciphergenomics.org/files/pdfs/DECIPHER_Terms_of_Use.pdf, marked as
+   last revised 22 July 2026 (read 2026-11-29, through a summary of the page). The document is a terms-of-use text,
+   not a named licence. It expects attribution following the DECIPHER citing guidance, states that restrictions
+   protect patient privacy, and states that data and tools are provided as is. Whether these terms govern the DECIPHER
+   rows of the HPO annotation file is not established by the maintainers.
+
+5. Phenopacket Store (GA4GH phenopackets)
+   Included or derived: no phenopacket or case record is in this repository. web/data/calibration.json,
+   web/data/eval_reliability.json, web/data/method_card.json and docs/evaluation/ hold parameters and aggregate
+   results computed from release 0.1.27 (10,377 phenopackets).
+   Source: https://github.com/monarch-initiative/phenopacket-store release 0.1.27, as stated in docs/DATA_CARD.md.
+   Terms: the repository root of that project holds a LICENSE file with the BSD 3-Clause licence (Copyright (c) 2022,
+   Monarch Initiative), read 2026-11-29. The project README read the same day states no separate data licence;
+   terms of the case data: terms not verified by the maintainers; see the source.
+   Citation named in that README: Danis et al., Human Genetics and Genomics Advances, volume 6, issue 1, 100371.
+
+6. IBM Plex Sans and IBM Plex Mono
+   Included: web/fonts/ (Plex Sans 400, 500, 600 and Plex Mono 400, 500; latin subset, woff2), as distributed in the
+   npm packages @fontsource/ibm-plex-sans 5.3.0 and @fontsource/ibm-plex-mono 5.3.0, with the licence text in
+   web/fonts/OFL.txt. The same files are embedded in the single-file build dist/genoarch.html.
+   Copyright: IBM Corp. (2019 for Plex Sans, 2017 for Plex Mono, per web/fonts/OFL.txt).
+   Terms: SIL Open Font License, Version 1.1. The LICENSE.txt of https://github.com/IBM/plex (read 2026-11-29) states
+   the same licence.
+
+Nothing else under web/fonts/ or web/data/ comes from a third party. The files under tests/fixtures/mini/ are
+synthetic (see tests/fixtures/mini/generate.py).
