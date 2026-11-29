@@ -5,7 +5,7 @@ STORE_DIR ?= data/phenopacket-store/$(STORE_TAG)/extracted/$(STORE_TAG)
 EVAL_OUT ?= dist/eval
 PORT ?= 8000
 
-.PHONY: install data index calibrate parity static test lint serve docker-build docker-run clean
+.PHONY: install data index calibrate parity static literature test lint serve docker-build docker-run clean
 
 install:          ## install the package with API and dev extras
 	$(PY) -m pip install -e ".[api,dev]"
@@ -25,6 +25,10 @@ parity:           ## JS-vs-Python parity on the fixed patients written by `make 
 static:           ## method card, dist/site, dist/hf-space and the single-file dist/genoarch.html
 	$(PY) scripts/build_static.py
 
+literature:       ## web/data/literature.json and docs/LITERATURE.md from a record file: make literature LIT_TSV=records.tsv [LIT_FLAGS=--second-pass]
+	$(PY) scripts/build_literature_json.py $(LIT_TSV) $(LIT_FLAGS)
+	$(PY) scripts/build_literature_md.py
+
 test:
 	$(PY) -m pytest -q
 
@@ -32,6 +36,7 @@ lint:
 	ruff check core api scripts tests
 	node --check web/js/engine.js
 	node --check web/js/app.js
+	node --check web/js/literature.js
 
 serve:            ## API + web app on http://127.0.0.1:$(PORT)
 	PYTHONPATH=core:api uvicorn genoarch_api.main:app --reload --port $(PORT)

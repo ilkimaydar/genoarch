@@ -22,5 +22,6 @@ jobs:
           ruff check core api scripts tests
           node --check web/js/engine.js
           node --check web/js/app.js
+          node --check web/js/literature.js
       - name: Tests (core, API, JS parity on the mini fixture, real-index smoke test)
         run: python -m pytest -q
