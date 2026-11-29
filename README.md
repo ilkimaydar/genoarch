@@ -1,6 +1,6 @@
 # Genoarch
 
-**Website: [ilkimaydar.github.io/genoarch](https://ilkimaydar.github.io/genoarch/)** · [Hugging Face Space](https://huggingface.co/spaces/ilkimaydar/genoarch) · [Data card](docs/DATA_CARD.md) · [Deploy](docs/DEPLOY.md)
+**Website: [ilkimaydar.github.io/genoarch](https://ilkimaydar.github.io/genoarch/)** · [Hugging Face Space](https://huggingface.co/spaces/ilkimaydar/genoarch) · [Data card](docs/DATA_CARD.md) · [Literature](docs/LITERATURE.md) · [Deploy](docs/DEPLOY.md)
 
 Genoarch ranks candidate diseases and genes for undiagnosed cases from a patient's phenotype terms (Human Phenotype
 Ontology, HPO), states how confident the ranking is, flags phenotype sets that no known disease explains, suggests the next
@@ -73,6 +73,19 @@ make parity     # JS vs Python on the 20 fixed patients
 make static     # dist/site, dist/hf-space, dist/genoarch.html
 ```
 
+## Literature
+
+The website has a Literature page (route `#literature`) with published work on phenotype-driven diagnosis of undiagnosed
+disease. The same records are listed by topic in [docs/LITERATURE.md](docs/LITERATURE.md); both are generated from
+`web/data/literature.json`. Inclusion is not endorsement. To rebuild from a record file in the schema of
+`scripts/validate_literature.py`:
+
+```sh
+python scripts/validate_literature.py records.tsv
+python scripts/build_literature_json.py records.tsv --second-pass   # web/data/literature.json; omit the flag without a second pass
+python scripts/build_literature_md.py                               # docs/LITERATURE.md
+```
+
 ## API
 
 | Method | Path | Purpose |
@@ -99,7 +112,7 @@ Phenopacket Store ──> scripts/calibrate_evaluate.py ─┼─> web/data/cali
 
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Deployment, including Cloudflare in front of genoarch.ai:
 [docs/DEPLOY.md](docs/DEPLOY.md). Data: [docs/DATA_CARD.md](docs/DATA_CARD.md). Model and evaluation:
-[docs/MODEL_CARD.md](docs/MODEL_CARD.md). Interface rules: [docs/DESIGN.md](docs/DESIGN.md).
+[docs/MODEL_CARD.md](docs/MODEL_CARD.md). Literature: [docs/LITERATURE.md](docs/LITERATURE.md). Interface rules: [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Data versions
 

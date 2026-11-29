@@ -4,7 +4,7 @@ Three targets share one build. The static build needs no server; the Docker imag
 
 | Target | What runs | Build |
 | --- | --- | --- |
-| Single file | `dist/genoarch.html` with the index and typefaces embedded | `make static` |
+| Single file | `dist/genoarch.html` with the index, the literature records and typefaces embedded | `make static` |
 | Static host (GitHub Pages, Hugging Face static Space, Cloudflare Pages) | `dist/site/` | `make static` |
 | Container (Hugging Face Docker Space, any container host) | FastAPI + `web/` | `docker build .` |
 
@@ -24,7 +24,7 @@ then run the workflow "Publish static build to the Hugging Face Space". It creat
 Option B, by hand: create a Space named `genoarch` with the Static SDK, then upload the contents of
 `dist/hf-space/` (its `README.md` carries the Space configuration) through the Files tab, one folder at a time:
 the root files, then `css/`, `fonts/`, `js/` and `data/`. The Space serves `index.html`. This route was used for the first
-deployment; it needs no token. Build with `make static` from the committed `web/data` files so that the method card
+deployment; it needs no token (`data/` includes `literature.json` when it exists). Build with `make static` from the committed `web/data` files so that the method card
 keeps its reliability bins (see the release checklist).
 
 Option C, container: create a Docker Space and push this repository; the `Dockerfile` listens on port 7860,
@@ -111,7 +111,8 @@ After each deploy, purge the cache for `/index.html`, `/js/*` and `/css/*` (or v
 
 1. `make data index calibrate parity static test lint`
 2. Check `dist/eval/parity/parity_report.json` (`all_pass: true`) and the evaluation summary.
-3. Commit `web/data/{index.json.gz,calibration.json,method_card.json,eval_reliability.json}` together with the code.
+3. Commit `web/data/{index.json.gz,calibration.json,method_card.json,eval_reliability.json,literature.json}` together with the code.
+   `literature.json` and `docs/LITERATURE.md` are rebuilt from a record file as described in `docs/LITERATURE.md` (Maintenance).
    After a new evaluation run, build once with `python scripts/build_static.py --eval-summary <run>/summary.json`
    to refresh `eval_reliability.json`; builds without that option (CI) reuse the committed file.
 4. Push to `main`; Pages deploys automatically; run the Hugging Face workflow.

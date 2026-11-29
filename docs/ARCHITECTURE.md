@@ -14,9 +14,11 @@
 | `core/genoarch_core/phenopackets.py` | Phenopacket v2 reader for evaluation |
 | `api/genoarch_api/` | FastAPI app and Pydantic models; mounts `web/` at `/` |
 | `web/js/engine.js` | JavaScript port of `engine.py` (browser and Node) |
-| `web/js/app.js`, `web/index.html`, `web/css/app.css` | Static web app (Analyze, Method, About, Legal); interface rules in `docs/DESIGN.md` |
+| `web/js/app.js`, `web/index.html`, `web/css/app.css` | Static web app (Analyze, Method, Literature, About, Legal); interface rules in `docs/DESIGN.md` |
+| `web/js/literature.js` | Pure helpers of the Literature page: link builder, filter, stable sort, CSV and RIS text (no DOM, tested under Node) |
+| `web/data/literature.json` | Literature records and counts, built by `scripts/build_literature_json.py`; `docs/LITERATURE.md` is generated from it |
 | `web/fonts/` | IBM Plex Sans and Mono (latin woff2) and their SIL Open Font License text, served from the same origin |
-| `scripts/` | Index build, calibration and evaluation, parity check, static build, data download |
+| `scripts/` | Index build, calibration and evaluation, parity check, static build, data download, literature validation and builders |
 
 ## Data flow
 
@@ -68,9 +70,10 @@ in CI.
 
 ## Web app
 
-Static HTML, CSS and JavaScript with hash routes (`#analyze`, `#method`, `#about`, `#legal`); the analysis
+Static HTML, CSS and JavaScript with hash routes (`#analyze`, `#method`, `#literature`, `#about`, `#legal`); the analysis
 workspace is the home page, so `#home` and unknown hashes open Analyze. The page loads no third-party resources:
 the typefaces come from `web/fonts/` (embedded as data URIs in the single-file build). On load it reads the
-index embedded in the page (single-file build) or `data/index.json.gz`, the calibration and the method card.
+index embedded in the page (single-file build) or `data/index.json.gz`, the calibration and the method card. The Literature route reads
+`data/literature.json` (or its embedded copy) the first time it is opened and shows "No records are loaded." when the file is missing or empty.
 When served by the FastAPI app it offers an optional server mode (`POST /analyze`); otherwise all computation
 stays in the browser. Interface rules: `docs/DESIGN.md`.

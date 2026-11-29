@@ -46,9 +46,31 @@ SIL Open Font License 1.1 (`web/fonts/OFL.txt`). `dist/genoarch.html` embeds the
 - Results order: summary list, Genes, Diseases, Phenotypes to examine next, Gene hypotheses, Evidence, copy as JSON.
 - Tables scroll inside their own container so the page itself does not scroll sideways (checked at 390, 768, 1024
   and 1440px). The Evidence table is height-bounded with a sticky header.
-- Method, About and Legal use a 44rem text column. Corner radius is 0 to 2px.
+- Routes, in nav order: Analyze (default), Method, Literature, About, Legal. Unknown hashes open Analyze. The hash holds the route
+  only; filter and sort state stays in memory.
+- Method, About, Legal and the text above the Literature table use a 44rem text column. Corner radius is 0 to 2px.
 - Keyboard: skip link first; rows and toggles are real buttons (`aria-pressed`); 2px accent focus ring with a 2px
   offset; focus stays on the control after keyboard activation. `prefers-reduced-motion` is honoured.
+
+## Literature table
+
+`#literature` is a text column (44rem: the statement and the data-version line "N records. Last checked <date>.") above the
+controls and one table. The data comes from `web/data/literature.json`; with no records the page shows "No records are loaded."
+and nothing else.
+
+- Columns: Year, Reference, Venue, Topic and role, Access, Links, Checked. The Reference cell has authors and title on the first
+  line (the title is the text of the DOI link, else of the PubMed link) and the note on a second line in secondary text (13px,
+  `--ink-2`). The table scrolls inside its own container (minimum width 64rem, so it scrolls at 390, 768 and 1024px and fits at
+  1440px; derived from the CSS, not measured in a browser).
+- Sort: real buttons in the Year, Reference (first author) and Topic and role headers; `aria-sort` on the header cell; the active
+  button is ink-coloured with a 2px accent underline, no arrows or icons; the caption states the sort in words. Default is year,
+  newest first. Sorting is stable: ties keep the order of the data file (year descending, first author, id).
+- Filters: text (title, authors, venue, note; every word must match), topic and role selects with counts, and "Free full text
+  only" (PMC, publisher or preprint access). A "Showing X of N" line sits in a polite live region; Reset restores filters and sort.
+- Links: DOI, PubMed, PMC and arXiv, each built in `web/js/literature.js` (`linkUrl`) from the record fields after a pattern
+  check; plain anchors in the same tab with `rel="noopener noreferrer"` and `referrerpolicy="no-referrer"`. They are anchors to
+  other hosts, which the resource rule allows; every resource stays relative.
+- Copy shown records as CSV or RIS: clipboard only, no download.
 
 ## Deliberately avoided
 
