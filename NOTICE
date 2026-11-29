@@ -13,14 +13,15 @@ Components
    genes_to_disease.txt and genes_to_phenotype.txt. web/data/method_card.json carries the annotation file header text.
    Source and version: github.com/obophenotype/human-phenotype-ontology release v2026-09-01 (ontology 2026-09-01,
    annotations 2026-09-02), as stated in docs/DATA_CARD.md and scripts/fetch_data.sh.
-   Terms: https://human-phenotype-ontology.github.io/license.html (read 2026-11-29). The page names no licence. It
-   sets these conditions: credit and cite the HPO, show the date or version of publicly displayed HPO files, and do
-   not change the content or the logical relationships of the files. Services and products are asked to show a short
-   acknowledgement that they use the HPO.
-   Citation named on https://human-phenotype-ontology.github.io/citation.html (read 2026-11-29): Köhler S,
-   Vasilevsky NA, Engelstad M, et al. The Human Phenotype Ontology in 2017. Nucleic Acids Research 2017;45(D1):D865-D876.
-   doi:10.1093/nar/gkw1039 (PubMed 27899602, record read 2026-11-29).
-   This product uses the Human Phenotype Ontology (https://hpo.jax.org).
+   Terms: https://hpo.jax.org/license (read 2026-11-29). The page names no licence. It sets these conditions: credit
+   and cite the HPO, show the date or version of publicly displayed HPO files, and do not change the content or the
+   logical relationships of the files. Users are asked to add a statement that the service or product uses the HPO
+   (with version information) and to include the HPO logo.
+   Citation: https://hpo.jax.org/citation (read 2026-11-29) asks to cite the most recent article: Gargano MA,
+   Matentzoglu N, Coleman B, et al. The Human Phenotype Ontology in 2024: phenotypes around the world. Nucleic Acids
+   Research 2024;52(D1):D1333-D1346. doi:10.1093/nar/gkad1005 (PubMed 37953324, record read 2026-11-29).
+   This product uses the Human Phenotype Ontology (ontology release 2026-09-01, annotation release 2026-09-02). Find
+   out more at http://www.human-phenotype-ontology.org
    Processing: the index is derived, not a copy; the steps are listed in docs/DATA_CARD.md.
 
 2. OMIM

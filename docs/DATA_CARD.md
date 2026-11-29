@@ -61,7 +61,7 @@ is available to us.
 
 ## Licenses and attribution
 
-* HPO: free to use under the terms on https://human-phenotype-ontology.github.io/license.html (cite the HPO,
+* HPO: free to use under the terms on https://hpo.jax.org/license (cite the HPO,
   display file versions, do not alter content or relationships; products should state that they use the HPO).
   Genoarch shows the versions in the page footer, on the Method page and in `GET /health`.
 * OMIM and Orphanet: identifiers, names and annotations arrive through the HPO files. Their own terms of use
