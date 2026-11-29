@@ -23,7 +23,7 @@ FONT_FILES = [
     "ibm-plex-mono-latin-400-normal.woff2",
     "ibm-plex-mono-latin-500-normal.woff2",
 ]
-ROUTES = ["analyze", "method", "about", "legal"]
+ROUTES = ["analyze", "method", "literature", "about", "legal"]
 SINGLE_FILE_LIMIT = 3_500_000  # bytes
 
 RESOURCE_ATTRS = {"link": ("href",), "script": ("src",), "img": ("src", "srcset"), "source": ("src", "srcset"), "iframe": ("src",),
@@ -132,12 +132,13 @@ def test_source_page_loads_nothing_from_other_hosts():
 
 
 def test_scripts_only_fetch_relative_paths():
-    for name in ("app.js", "engine.js"):
+    for name in ("app.js", "engine.js", "literature.js"):
         js = (WEB / "js" / name).read_text()
         assert script_problems(js) == [], name
     app = (WEB / "js" / "app.js").read_text()
     fetched = [m.group(2) for rx in (FETCH_LITERAL, LOADJSON_LITERAL) for m in rx.finditer(app)]
     assert "data/index.json.gz" in fetched and "analyze" in fetched and len(fetched) >= 4  # the patterns still see the real calls
+    assert "data/literature.json" in fetched  # the Literature page loads its records through loadJSON, relative path
     assert "Google Fonts" not in app
 
 
@@ -156,13 +157,13 @@ def test_typeface_files_ship_with_the_page():
     assert css.count("@font-face") == len(FONT_FILES)
 
 
-def test_views_are_the_four_tool_routes():
+def test_views_are_the_tool_routes():
     page = parse(WEB / "index.html")
     assert page.views == ROUTES
     assert page.routes == ROUTES
     html = (WEB / "index.html").read_text()
     app = (WEB / "js" / "app.js").read_text()
-    assert re.search(r"""ROUTES\s*=\s*\[\s*"analyze",\s*"method",\s*"about",\s*"legal"\s*\]""", app)
+    assert re.search(r"""ROUTES\s*=\s*\[\s*"analyze",\s*"method",\s*"literature",\s*"about",\s*"legal"\s*\]""", app)
     for text in (html, app):
         assert "pricing" not in text.lower()
         assert 'data-view="home"' not in text

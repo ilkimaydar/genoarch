@@ -4,12 +4,15 @@
 * web/data/method_card.json  method card for the Method page (same content as GET /method)
 * dist/site/                 multi-file static site (GitHub Pages, any static host)
 * dist/hf-space/             dist/site plus the Hugging Face Space README (sdk: static)
-* dist/genoarch.html         single self-contained page (index, calibration, method card and typefaces embedded)
+* dist/genoarch.html         single self-contained page (index, calibration, method card, literature records and typefaces embedded)
 
 Usage: python scripts/build_static.py [--eval-summary <log-dir>/summary.json]
 
 Typefaces: web/fonts/*.woff2 are linked relatively (../fonts/) in dist/site and dist/hf-space and embedded as base64 data
 URIs in dist/genoarch.html together with the SIL Open Font License text from web/fonts/OFL.txt.
+
+web/data/literature.json (built by scripts/build_literature_json.py) is copied with the rest of web/ and, when it exists, embedded in
+dist/genoarch.html; without it the Literature page says "No records are loaded."
 
 The reliability bins on the Method page come from web/data/eval_reliability.json. --eval-summary refreshes that file;
 a build without it (CI) reuses the committed file when its key matches the calibration's default configuration.
@@ -58,7 +61,7 @@ FONT_URL = re.compile(r"""url\(\s*(["']?)\.\./fonts/([A-Za-z0-9._-]+\.woff2)\1\s
 
 
 def inline_json(obj) -> str:
-    return json.dumps(obj, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    return json.dumps(obj, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("<!--", "\\u003c!--")
 
 
 def embed_fonts(css: str, fonts: Path) -> tuple[str, int]:
@@ -122,13 +125,19 @@ def main() -> int:
     app_js = (web / "js" / "app.js").read_text().replace("</script", "<\\/script")
     b64 = base64.b64encode((data / "index.json.gz").read_bytes()).decode("ascii")
     b64 = "\n".join(b64[i:i + 4096] for i in range(0, len(b64), 4096))
+    lit_js = (web / "js" / "literature.js").read_text().replace("</script", "<\\/script")
     html = html.replace('<link rel="stylesheet" href="css/app.css">', f"<style>\n{css}</style>")
     payload = (f'<script type="application/octet-stream" id="ga-index">\n{b64}\n</script>\n'
                f'<script type="application/json" id="ga-calibration">{inline_json(cal)}</script>\n'
                f'<script type="application/json" id="ga-method">{inline_json(card)}</script>\n')
+    lit_file = data / "literature.json"
+    lit_text = lit_file.read_text(encoding="utf-8") if lit_file.exists() else ""
+    if lit_text.strip():  # an empty file is treated like a missing one; invalid JSON stops the build
+        payload += f'<script type="application/json" id="ga-literature">{inline_json(json.loads(lit_text))}</script>\n'
     html, n1 = re.subn(r'<script src="js/engine\.js"></script>', lambda m: payload + f"<script>\n{eng_js}</script>", html)
     html, n2 = re.subn(r'<script src="js/app\.js"></script>', lambda m: f"<script>\n{app_js}</script>", html)
-    if n1 != 1 or n2 != 1:
+    html, n3 = re.subn(r'<script src="js/literature\.js"></script>', lambda m: f"<script>\n{lit_js}</script>", html)
+    if n1 != 1 or n2 != 1 or n3 != 1:
         raise SystemExit("script tags not found in index.html")
     single = out / "genoarch.html"
     single.write_text(html)

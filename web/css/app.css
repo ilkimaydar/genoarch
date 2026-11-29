@@ -234,6 +234,31 @@ dl.defs dt { padding-right: 16px; font-weight: 600; }
 .reliability text { font: 11px var(--sans); fill: var(--ink-2); }
 .reliability figcaption { margin-top: 6px; }
 
+/* literature: a 44rem text column above filters and one table that scrolls inside its own container */
+.lit-view .prose { margin-bottom: 20px; }
+.lit-view .prose p:last-child { margin-bottom: 0; }
+.lit-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 0 0 8px; }
+.lit-field { flex: 0 1 12rem; min-width: 0; }
+.lit-field-q { flex: 1 1 18rem; max-width: 28rem; }
+.lit-field-check, .lit-field-reset { flex: none; }
+.lit-field label { display: block; margin-bottom: 4px; }
+.lit-field label.lit-check { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; margin: 0; font-size: 0.9375rem; font-weight: 400; }
+.lit-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.lit-count { margin: 12px 0 8px; }
+.lit { min-width: 64rem; }
+.lit caption { padding: 0 0 6px; text-align: left; font-size: 0.8125rem; color: var(--ink-2); caption-side: top; }
+.lit td.lit-year { width: 4.25rem; font-family: var(--mono); font-size: 0.8125rem; white-space: nowrap; }
+.lit .lit-ref { min-width: 24rem; }
+.lit-au { color: var(--ink-2); }
+.lit .lit-venue { min-width: 10rem; }
+.lit .lit-access { min-width: 8rem; font-size: 0.8125rem; }
+.lit .lit-links { white-space: nowrap; }
+.lit .lit-links a + a { margin-left: 8px; }
+.sort-btn { padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.sort-btn:hover, .sort-btn.is-sorted { color: var(--ink); }
+.sort-btn.is-sorted { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+
 /* narrower screens */
 @media (max-width: 1100px) {
   .workspace { grid-template-columns: minmax(0, 1fr); gap: 24px; }

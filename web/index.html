@@ -17,6 +17,7 @@
     <nav class="nav" aria-label="Main">
       <a href="#analyze" data-route="analyze">Analyze</a>
       <a href="#method" data-route="method">Method</a>
+      <a href="#literature" data-route="literature">Literature</a>
       <a href="#about" data-route="about">About</a>
       <a href="#legal" data-route="legal">Legal</a>
     </nav>
@@ -153,6 +154,43 @@
   <div id="method-body" class="prose"><p class="status">Loading the method card…</p></div>
 </section>
 
+<!-- LITERATURE (records come from data/literature.json; the statement is checked against docs/LITERATURE.md by the tests) -->
+<section class="view prose-view lit-view" data-view="literature" aria-labelledby="literature-title" hidden>
+  <h1 id="literature-title">Literature</h1>
+  <p id="lit-status" class="status" role="status">Loading the literature library…</p>
+  <noscript><p class="status error">This page needs JavaScript to show the records.</p></noscript>
+  <div id="lit-body" hidden>
+    <div class="prose">
+      <p id="lit-statement">This library lists published work on phenotype-driven diagnosis of undiagnosed disease: ontologies and resources, ranking methods, language models, calibration and abstention, undiagnosed disease programs, and evaluation. Each record was read from its PubMed entry, or from the publisher or proceedings page for work outside PubMed, on the date shown in the Checked column. Notes are short descriptions written for this library. Inclusion is not endorsement, and the library is for research use only.<span id="lit-second-pass" hidden> An independent second pass compared every record with its source. The comparison covers the bibliographic fields, not the quality of the work.</span></p>
+      <p class="data-line" id="lit-data-line"></p>
+    </div>
+    <div class="lit-controls" role="search" aria-label="Filter the literature records">
+      <div class="lit-field lit-field-q"><label for="lit-q">Filter by title, authors, venue or note</label><input id="lit-q" type="search" autocomplete="off" spellcheck="false"></div>
+      <div class="lit-field"><label for="lit-topic">Topic</label><select id="lit-topic"></select></div>
+      <div class="lit-field"><label for="lit-role">Role</label><select id="lit-role"></select></div>
+      <div class="lit-field lit-field-check"><label class="lit-check"><input type="checkbox" id="lit-free"> Free full text only</label></div>
+      <div class="lit-field lit-field-reset"><button type="button" class="btn lg neutral" id="lit-reset">Reset</button></div>
+    </div>
+    <p class="meta lit-count" id="lit-count" aria-live="polite"></p>
+    <div class="table-scroll lit-scroll" tabindex="0" role="region" aria-label="Literature records">
+      <table class="grid lit" id="lit-table">
+        <caption id="lit-caption"></caption>
+        <thead><tr>
+          <th scope="col" class="lit-year" aria-sort="descending"><button type="button" class="sort-btn" data-sort="year">Year</button></th>
+          <th scope="col" class="lit-ref" aria-sort="none"><button type="button" class="sort-btn" data-sort="author">Reference<span class="sr-only"> (sort by first author)</span></button></th>
+          <th scope="col">Venue</th>
+          <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="topic">Topic and role<span class="sr-only"> (sort by topic)</span></button></th>
+          <th scope="col">Access</th>
+          <th scope="col">Links</th>
+          <th scope="col">Checked</th>
+        </tr></thead>
+        <tbody id="lit-rows"></tbody>
+      </table>
+    </div>
+    <p class="copy-row"><button type="button" class="btn lg" id="lit-copy-csv">Copy shown records as CSV</button> <button type="button" class="btn lg" id="lit-copy-ris">Copy shown records as RIS</button> <span id="lit-copy-note" class="meta" role="status"></span></p>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section class="view prose-view" data-view="about" aria-labelledby="about-title" hidden>
   <h1 id="about-title">About Genoarch</h1>
@@ -199,6 +237,7 @@
   </div>
 </footer>
 <script src="js/engine.js"></script>
+<script src="js/literature.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

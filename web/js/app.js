@@ -2,8 +2,9 @@
 (function () {
   "use strict";
   const GE = window.GenoarchEngine;
-  const ROUTES = ["analyze", "method", "about", "legal"];
-  const TITLES = { analyze: "Genoarch", method: "Method | Genoarch", about: "About | Genoarch", legal: "Legal | Genoarch" };
+  const GL = window.GenoarchLiterature;
+  const ROUTES = ["analyze", "method", "literature", "about", "legal"];
+  const TITLES = { analyze: "Genoarch", method: "Method | Genoarch", literature: "Literature | Genoarch", about: "About | Genoarch", legal: "Legal | Genoarch" };
   const EXAMPLES = [
     { key: "marfan", label: "Marfan-like", present: ["HP:0001166", "HP:0001083", "HP:0002616", "HP:0001519", "HP:0000545"], absent: [] },
     { key: "seizures", label: "Febrile and myoclonic seizures", present: ["HP:0002373", "HP:0002123", "HP:0001251", "HP:0001263"], absent: [] },
@@ -28,6 +29,7 @@
     document.querySelectorAll(".nav a").forEach((a) => { if (a.dataset.route === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     document.title = TITLES[r];
     if (r === "method") renderMethod();
+    if (r === "literature") openLiterature();
   }
 
   // ------------------------------------------------------------------ data
@@ -333,11 +335,102 @@
       <figcaption class="meta">Reliability of the top-1 disease confidence (10 bins; dot area grows with the number of cases; dashed line is perfect calibration).</figcaption></figure>`;
   }
 
+  // ------------------------------------------------------------------ literature page
+  // Records are read from data/literature.json (or the copy embedded in the single-file build) the first time the page is opened.
+  // Filter and sort state lives in this object only: the hash never carries it. Pure helpers (filter, sort, links) are in literature.js.
+  const lit = { opened: false, entries: [], meta: {}, q: "", topic: "", role: "", free: false, sort: { key: "year", dir: "desc" }, shown: [] };
+  const SORT_DEFAULT_DIR = { year: "desc", author: "asc", topic: "asc" };
+  const SORT_WORDS = { year: { asc: "year, oldest first", desc: "year, newest first" }, author: { asc: "first author, A to Z", desc: "first author, Z to A" },
+    topic: { asc: "topic, A to Z", desc: "topic, Z to A" } };
+
+  function litNoRecords() {
+    $("#lit-body").hidden = true;
+    const s = $("#lit-status"); s.textContent = "No records are loaded."; s.hidden = false;
+  }
+  async function openLiterature() {
+    if (lit.opened) return;
+    lit.opened = true;
+    let doc = null;
+    try { doc = GL ? await loadJSON("ga-literature", "data/literature.json") : null; } catch (e) { doc = null; }
+    const entries = doc && Array.isArray(doc.entries) ? doc.entries.filter((e) => e && typeof e === "object") : [];
+    if (!entries.length) { litNoRecords(); return; }
+    lit.entries = entries; lit.meta = doc.meta || {};
+    $("#lit-status").hidden = true;
+    $("#lit-body").hidden = false;
+    $("#lit-second-pass").hidden = lit.meta.second_pass !== true;
+    const checked = GL.checkedDate({ verified_utc: lit.meta.last_checked_utc });
+    $("#lit-data-line").textContent = `${nf(entries.length)} record${entries.length === 1 ? "" : "s"}.` + (checked ? ` Last checked ${checked}.` : "");
+    const count = (k, v) => entries.filter((e) => e[k] === v).length;
+    $("#lit-topic").innerHTML = `<option value="">All topics (${entries.length})</option>` +
+      GL.TOPICS.map((t) => `<option value="${esc(t)}">${esc(GL.TOPIC_LABELS[t])} (${count("topic", t)})</option>`).join("");
+    $("#lit-role").innerHTML = `<option value="">All roles (${entries.length})</option>` +
+      GL.ROLES.map((r) => `<option value="${esc(r)}">${esc(r)} (${count("role", r)})</option>`).join("");
+    renderLiterature();
+  }
+
+  function litLink(rec, l) {
+    // Plain anchors, same tab; the URL comes from GL.linkUrl and is escaped for the attribute.
+    return `<a href="${esc(l.url)}" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="${esc(l.label)}: ${esc(rec.title)}">${esc(l.label)}</a>`;
+  }
+  function litRow(e) {
+    const tu = GL.titleUrl(e);
+    const authors = String(e.authors || "");
+    const title = tu ? `<a href="${esc(tu)}" rel="noopener noreferrer" referrerpolicy="no-referrer">${esc(e.title)}</a>` : esc(e.title);
+    const erratum = String(e.flags || "").split(";").includes("ERRATUM") ? " Erratum notice linked." : "";
+    const vol = GL.volumeText(e);
+    return `<tr>
+      <td class="lit-year">${esc(e.year)}</td>
+      <td class="lit-ref"><span class="lit-au">${esc(authors)}${/[.?!]$/.test(authors) ? "" : "."}</span> ${title}<span class="sub-line">${esc(e.note)}${erratum}</span></td>
+      <td class="lit-venue">${esc(e.venue)}${vol ? `<span class="sub-line">${esc(vol)}</span>` : ""}</td>
+      <td>${esc(GL.topicLabel(e.topic))}<span class="sub-line">${esc(e.role)}</span></td>
+      <td class="lit-access">${esc(GL.ACCESS_LABELS[e.access] || e.access)}</td>
+      <td class="lit-links">${GL.recordLinks(e).map((l) => litLink(e, l)).join(" ")}</td>
+      <td class="id">${esc(GL.checkedDate(e))}</td></tr>`;
+  }
+  function renderLiterature() {
+    const f = { q: lit.q, topic: lit.topic, role: lit.role, free: lit.free };
+    lit.shown = GL.sortRecords(GL.filterRecords(lit.entries, f), lit.sort.key, lit.sort.dir);
+    $("#lit-rows").innerHTML = lit.shown.map(litRow).join("") ||
+      `<tr><td colspan="7" class="empty-row">No record matches these filters.</td></tr>`;
+    $("#lit-count").textContent = `Showing ${nf(lit.shown.length)} of ${nf(lit.entries.length)}`;
+    $("#lit-caption").textContent = `Literature records, sorted by ${SORT_WORDS[lit.sort.key][lit.sort.dir]}.`;
+    document.querySelectorAll("#lit-table th button[data-sort]").forEach((b) => {
+      const on = b.dataset.sort === lit.sort.key;
+      b.closest("th").setAttribute("aria-sort", on ? (lit.sort.dir === "asc" ? "ascending" : "descending") : "none");
+      b.classList.toggle("is-sorted", on);
+    });
+  }
+  function setupLiterature() {
+    $("#lit-q").addEventListener("input", (e) => { lit.q = e.target.value; renderLiterature(); });
+    $("#lit-topic").addEventListener("change", (e) => { lit.topic = e.target.value; renderLiterature(); });
+    $("#lit-role").addEventListener("change", (e) => { lit.role = e.target.value; renderLiterature(); });
+    $("#lit-free").addEventListener("change", (e) => { lit.free = e.target.checked; renderLiterature(); });
+    $("#lit-reset").addEventListener("click", () => {
+      lit.q = ""; lit.topic = ""; lit.role = ""; lit.free = false; lit.sort = { key: "year", dir: "desc" };
+      $("#lit-q").value = ""; $("#lit-topic").value = ""; $("#lit-role").value = ""; $("#lit-free").checked = false;
+      renderLiterature();
+    });
+    $("#lit-table thead").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-sort]"); if (!b) return;
+      const key = b.dataset.sort;
+      lit.sort = { key, dir: lit.sort.key === key ? (lit.sort.dir === "asc" ? "desc" : "asc") : SORT_DEFAULT_DIR[key] };
+      renderLiterature(); // the header buttons stay in place, so keyboard focus is kept
+    });
+    const copy = async (text, label) => {
+      const note = $("#lit-copy-note");
+      try { await navigator.clipboard.writeText(text); note.textContent = `Copied ${lit.shown.length} record${lit.shown.length === 1 ? "" : "s"} as ${label} to the clipboard.`; }
+      catch (err) { note.textContent = "The browser blocked clipboard access."; }
+    };
+    $("#lit-copy-csv").addEventListener("click", () => copy(GL.toCSV(lit.shown), "CSV"));
+    $("#lit-copy-ris").addEventListener("click", () => copy(GL.toRIS(lit.shown), "RIS"));
+  }
+
   // ------------------------------------------------------------------ boot
   async function boot() {
     route();
     window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
     setupSearch(); setupControls();
+    if (GL) setupLiterature();
     try {
       const [doc, cal, mc] = await Promise.all([loadIndex(), loadJSON("ga-calibration", "data/calibration.json"), loadJSON("ga-method", "data/method_card.json")]);
       state.calibration = cal || {}; state.method = mc;
