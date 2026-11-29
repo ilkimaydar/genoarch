@@ -37,8 +37,10 @@ ACCESS_LABELS = {
 STATEMENT = [
     "This library lists published work on phenotype-driven diagnosis of undiagnosed disease: ontologies and resources, ranking methods, "
     "language models, calibration and abstention, undiagnosed disease programs, and evaluation.",
-    "Each record was read from its PubMed entry, or from the publisher or proceedings page for work outside PubMed, on the date shown "
-    "in the Checked column.",
+    "It also includes studies from other areas of medicine and machine learning that address language models in clinical diagnosis, "
+    "calibration, abstention, dataset shift or evaluation practice.",
+    "Each record was read from its PubMed entry, or from the publisher, proceedings or preprint page for work outside PubMed, on the date "
+    "shown in the Checked column.",
     "Notes are short descriptions written for this library.",
     "Inclusion is not endorsement, and the library is for research use only.",
 ]
@@ -118,11 +120,12 @@ def render(doc: dict) -> str:
         out += [entry_line(e) for e in recs] if recs else ["No records."]
         out.append("")
     out += ["## How records are checked", "",
-            "- Reading. Each record was read from its PubMed entry through the PubMed connector, or from the publisher or proceedings page for work "
-            "outside PubMed, on the date given as Checked. Authors, title, venue, year, volume, issue, pages, identifiers and publication type are "
+            "- Reading. Each record was read from its PubMed entry through the PubMed connector, or from the publisher, proceedings or preprint page "
+            "for work outside PubMed, on the date given as Checked. Authors, title, venue, year, volume, issue, pages, identifiers and publication type are "
             "copied from that source.",
-            "- Retraction screen. A record whose PubMed publication types include a retraction is left out. A record with a linked erratum notice "
-            "keeps its place and is marked as such.",
+            "- Retraction screen. A record whose PubMed publication types include a retraction is left out. Where the source shows a linked erratum "
+            "notice, the record keeps its place and is marked as such; the PubMed connector used for the check does not list correction links, so "
+            "this marking is not exhaustive.",
             "- Notes. Each note is a short description written for this library in its own words, from the title or the abstract. Notes contain no "
             "numbers and no rating words.",
             "- Second pass. " + ("An independent second pass compared every record with its source. The comparison covers the bibliographic fields, "

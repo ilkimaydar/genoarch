@@ -373,8 +373,7 @@ def test_single_file_build_embeds_the_records_only_when_the_file_exists(tmp_path
     assert 'id="ga-literature"' not in (out / "genoarch.html").read_text()
 
 
-# ---------------------------------------------------------------- the real data file (once the merged records are added)
-@pytest.mark.skipif(not DATA.exists(), reason="web/data/literature.json is added with the verified records")
+# ---------------------------------------------------------------- the real data file
 def test_data_file_is_valid_and_consistent():
     doc = json.loads(DATA.read_text(encoding="utf-8"))
     assert V.validate_document(doc) == []
@@ -385,6 +384,5 @@ def test_data_file_is_valid_and_consistent():
         assert not e["title"].startswith("Synthetic record") and not (e["doi"] or "").startswith("10.0000/")  # no fixture record in the data
 
 
-@pytest.mark.skipif(not (DATA.exists() and DOC.exists()), reason="docs/LITERATURE.md is generated together with the data file")
 def test_markdown_document_is_current():
     assert DOC.read_text(encoding="utf-8") == BM.render(json.loads(DATA.read_text(encoding="utf-8")))
