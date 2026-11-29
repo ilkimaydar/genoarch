@@ -45,7 +45,7 @@ least 2 matches of IC >= 3.
 
 Default configuration, further metrics: gene top-3 0.737, disease top-3 0.695, gene MRR 0.712, disease MRR
 0.667, ECE before temperature scaling 0.609, Brier score of the top-1 0.152, AUROC of top-1 confidence for a
-correct top-1 0.891; 48.0% of cases have confidence of at least 0.5 and 91.0% of those are correct. The
+correct top-1 0.891; 47.9% of cases have confidence of at least 0.5 and 91.0% of those are correct. The
 reliability diagram shows under-confidence between 0.1 and 0.5 (for example, bin 0.1-0.2: mean confidence
 0.146, accuracy 0.363).
 
