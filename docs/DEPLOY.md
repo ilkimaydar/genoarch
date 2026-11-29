@@ -28,7 +28,17 @@ deployment; it needs no token. Build with `make static` from the committed `web/
 keeps its reliability bins (see the release checklist).
 
 Option C, container: create a Docker Space and push this repository; the `Dockerfile` listens on port 7860,
-which is the Spaces default.
+which is the Spaces default. Hugging Face configures a Docker Space through a YAML block at the top of the `README.md`
+in the Space repository: `sdk: docker`, and `app_port` for the exposed port (default 7860). The `README.md` of this
+repository has no such block, so the Space repository needs its own, for example:
+
+```yaml
+---
+title: Genoarch
+sdk: docker
+app_port: 7860
+---
+```
 
 ## Docker
 
@@ -65,9 +75,12 @@ cleared. To return to the free address at any time, open Settings > Pages and re
 deployment then reports `https://ilkimaydar.github.io/genoarch/` as its environment URL.
 
 API on a container host (for example `api.genoarch.ai`): a proxied CNAME from `api` to the host name the
-platform gives you. Hugging Face Space URLs (`https://ilkimaydar-genoarch.hf.space`) can be fronted the same way
-only if the platform accepts the custom host name; check Hugging Face's current custom-domain support before
-relying on it (not verified here).
+platform gives you. Hugging Face Space URLs (`https://ilkimaydar-genoarch.static.hf.space` for this static Space)
+can be fronted the same way only if the platform accepts the custom host name; check Hugging Face's current
+custom-domain support before relying on it (not verified here). A Docker Space uses the `.hf.space` form
+(`https://<owner>-<space>.hf.space`, as in Hugging Face's page on embedding Spaces); the `static.hf.space` form for
+static Spaces is not stated on a Hugging Face documentation page read for this change (not verified against
+documentation).
 
 ### SSL / TLS
 
