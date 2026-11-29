@@ -37,8 +37,9 @@ The full release files are not redistributed in this repository; `scripts/fetch_
   frequency 0 and 131 rows whose pair is NOT-qualified in `phenotype.hpoa`, both excluded from the index on purpose.
 * Genes: 4,972 have at least one OMIM link; 296 are linked only through Orphanet.
 
-Logs: `exp/platform_eval/index_stats_20261118T231000Z/` (stats.json from `scripts/index_stats.py`, index_build_report.json) for the
-values above; index file sha256 `9ff8cc6bf2fa9d8bd64a65e56aecf49e15ca48e7d3eb10f1e20bd88c53aade02`.
+Logs: [evaluation/stats.json](evaluation/stats.json) (from `scripts/index_stats.py`) and
+[evaluation/index_build_report.json](evaluation/index_build_report.json) (from `scripts/build_index.py --report`) for the
+values above (see [evaluation/README.md](evaluation/README.md)); index file sha256 `9ff8cc6bf2fa9d8bd64a65e56aecf49e15ca48e7d3eb10f1e20bd88c53aade02`.
 
 ## Evaluation data
 

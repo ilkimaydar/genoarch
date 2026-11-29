@@ -1,0 +1,65 @@
+{
+ "hpo_dir": "/home/claude/genoarch_proj/data/hpo",
+ "ontology_version": "2026-09-01",
+ "annotation_version": "2026-09-02",
+ "counts": {
+  "terms": 19178,
+  "diseases": 12865,
+  "genes": 5268,
+  "annotations": 264562
+ },
+ "meta": {
+  "n_obsolete_terms": 588,
+  "n_terms_ontology": 19894,
+  "n_hpoa_rows": 286651,
+  "n_annotations_unmapped": 17736,
+  "n_annotations_zero_frequency_dropped": 3018,
+  "n_genes_total": 5550,
+  "n_gene_links_to_unannotated_diseases": 3441,
+  "n_g2p_rows_not_qualified_removed": 826
+ },
+ "per_source": {
+  "DECIPHER": {
+   "diseases": 47,
+   "annotations_median": 5.0,
+   "annotations_mean": 6.255,
+   "diseases_with_gene": 0
+  },
+  "OMIM": {
+   "diseases": 8463,
+   "annotations_median": 12.0,
+   "annotations_mean": 17.555,
+   "diseases_with_gene": 6702
+  },
+  "ORPHA": {
+   "diseases": 4355,
+   "annotations_median": 22.0,
+   "annotations_mean": 26.566,
+   "diseases_with_gene": 2460
+  }
+ },
+ "genes_by_link_source": {
+  "with_omim_link": 4972,
+  "orphanet_only": 296
+ },
+ "unmapped_pairs_by_aspect_and_status": {
+  "aspect_C_not_phenotype": 8557,
+  "aspect_I_not_phenotype": 8978,
+  "aspect_M_not_phenotype": 77,
+  "aspect_H_not_phenotype": 124
+ },
+ "gene_profile_check": {
+  "genes": 5268,
+  "equal": 4381,
+  "genes_with_extra_profile_terms": 887,
+  "genes_with_union_terms_missing_from_profile": 0,
+  "extra_profile_rows_by_reason": {
+   "row_pair_has_pooled_frequency_0": 1930,
+   "row_pair_is_NOT_qualified": 131
+  }
+ },
+ "ic": {
+  "max": 9.462266,
+  "terms_with_annotations": 12723
+ }
+}

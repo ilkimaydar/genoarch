@@ -121,8 +121,9 @@ Disease-disjoint split of Phenopacket Store 0.1.27: calibration slice 3,619 case
 | Expected calibration error (15 bins), after / before temperature scaling | 0.119 / 0.609 |
 | Open-world test: abstain rate on in-index cases / random phenotype sets (200 cases) | 0.245 / 0.960 |
 
-All numbers come from the logged run `exp/platform_eval/run_20261118T224839Z` (copy of the summary in
-[docs/evaluation/](docs/evaluation/)). The evaluation uses solved phenopacket cases (Phenopacket Store 0.1.27) as a
+All numbers come from the logged run `run_20261118T224839Z`; its summary is committed as
+[docs/evaluation/summary.json](docs/evaluation/summary.json) and [docs/evaluation/README.md](docs/evaluation/README.md)
+lists which logs are and are not in the repository. The evaluation uses solved phenopacket cases (Phenopacket Store 0.1.27) as a
 retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so the
 metrics above describe solved, published cases. Expect lower accuracy on undiagnosed cohorts.
 
@@ -130,8 +131,9 @@ metrics above describe solved, published cases. Expect lower accuracy on undiagn
 
 On 20 fixed patients (16 Phenopacket Store test cases and 4 edge cases), all 20 full analysis outputs match:
 10,575 of 10,852 floating-point values are bit-identical, the largest difference is 8.9e-16 (posterior
-exponentials), and every ranking-defining value (scores, null statistics) is bit-identical. Log:
-`exp/platform_eval/parity_20261118T225909Z/parity_report.json`.
+exponentials), and every ranking-defining value (scores, null statistics) is bit-identical. The parity report is
+not committed; see [docs/evaluation/README.md](docs/evaluation/README.md), and `make calibrate parity` writes a new
+one to `dist/eval/parity/parity_report.json`.
 
 ## Limits
 

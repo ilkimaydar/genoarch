@@ -1,0 +1,15 @@
+{
+ "out": "web/data/index.json.gz",
+ "json_bytes": 5916188,
+ "gzip_bytes": 1453542,
+ "seconds": 6.8,
+ "roundtrip_identical": true,
+ "counts": {
+  "terms": 19178,
+  "diseases": 12865,
+  "genes": 5268,
+  "annotations": 264562
+ },
+ "ontology_version": "2026-09-01",
+ "annotation_version": "2026-09-02"
+}

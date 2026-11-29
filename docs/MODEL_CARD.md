@@ -59,14 +59,16 @@ could be answered from the full record in 54 cases and improved the true disease
 log2 rank gain 0.207); a random candidate could be answered in 15 cases and improved the rank in 6.7% of them
 (mean gain -0.026).
 
-Logs: `exp/platform_eval/run_20261118T224839Z/` (summary.json, test_cases.jsonl, open_world_cases.jsonl,
-next_phenotype_sim.jsonl, run.log, the script). A copy of summary.json is in `docs/evaluation/`.
+Logs of run `run_20261118T224839Z`: summary.json is committed as [evaluation/summary.json](evaluation/summary.json);
+test_cases.jsonl, open_world_cases.jsonl, next_phenotype_sim.jsonl and run.log are not in the repository (see
+[evaluation/README.md](evaluation/README.md)); the script is `scripts/calibrate_evaluate.py`.
 
 ## Design decision log
 
 * Open-world null: an earlier variant standardised null patients in-sample. On 150 cases it abstained on only
   78.7% of random phenotype sets (expected about 95%). Leave-one-out standardisation with a pooled variance floor
-  gave 96.7% on random sets with 21.3% on in-index cases. Log: `exp/platform_eval/null_standardization_prototype/`.
+  gave 96.7% on random sets with 21.3% on in-index cases. The prototype log is not in the repository (see
+  [evaluation/README.md](evaluation/README.md)).
 * Absent terms: every beta > 0 lowered calibration MRR (see the grid in summary.json), so beta = 0 by default.
 
 ## Caveats
