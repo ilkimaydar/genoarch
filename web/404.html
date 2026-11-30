@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Genoarch</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;background:#fff;color:#14171a;font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:40rem;margin:0 auto;padding:3rem 1rem}
+h1{font-size:24px;font-weight:600;margin:0 0 1rem}
+a{color:#1f4e79}
+a:focus-visible{outline:2px solid #1f4e79;outline-offset:2px}
+p.ruo{border-top:1px solid #d9dde1;margin-top:2rem;padding-top:1rem;color:#4a5159;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Page not found</h1>
+<p>This address does not exist on the Genoarch site. <a id="home" href="/genoarch/">Open the analysis page</a>.</p>
+<p class="ruo">Research use only. Not a medical device. Not for diagnosis.</p>
+</main>
+<script>
+if (!/\.github\.io$/.test(location.hostname)) document.getElementById("home").href = "/";
+</script>
+</body>
+</html>

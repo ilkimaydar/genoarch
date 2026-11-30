@@ -36,15 +36,35 @@
   async function loadIndex() {
     const emb = document.getElementById("ga-index");
     if (emb && emb.textContent.trim()) return GE.decodeIndexBytes(GE.base64ToBytes(emb.textContent));
-    const res = await fetch("data/index.json.gz");
+    let res;
+    try { res = await fetch("data/index.json.gz"); }
+    catch (e) { throw new Error("The HPO index could not be loaded. Check the network connection and reload the page."); }
     if (!res.ok) throw new Error(`The HPO index could not be loaded (HTTP ${res.status}).`);
-    return GE.decodeIndexBytes(await res.arrayBuffer());
+    try { return await GE.decodeIndexBytes(await res.arrayBuffer()); }
+    catch (e) { throw new Error("The HPO index could not be read, so the file may be incomplete or damaged. Reload the page. Detail: " + (e && e.message ? e.message : e)); }
   }
   async function loadJSON(id, url) {
     const emb = document.getElementById(id);
     if (emb && emb.textContent.trim()) return JSON.parse(emb.textContent);
     try { const r = await fetch(url); return r.ok ? r.json() : null; } catch (e) { return null; }
   }
+
+  // ------------------------------------------------------------------ scroll regions
+  // A table wrapper that scrolls sideways (narrow screens) must be reachable by keyboard and have a name (WCAG 2.1.1, axe scrollable-region-focusable).
+  function syncScrollRegions() {
+    document.querySelectorAll(".table-scroll").forEach((el) => {
+      if (el.classList.contains("lit-scroll")) return; // already focusable and labelled in index.html
+      const overflows = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+      if (overflows) {
+        let h = el.previousElementSibling; // nearest heading before the wrapper, among its siblings and then its parent's
+        for (let n = el; n && !(h && /^H[1-6]$/.test(h.tagName)); n = n.parentElement) { h = n.previousElementSibling; while (h && !/^H[1-6]$/.test(h.tagName)) h = h.previousElementSibling; if (n.tagName === "SECTION" || n.classList.contains("view")) break; }
+        el.setAttribute("tabindex", "0"); el.setAttribute("role", "region");
+        el.setAttribute("aria-label", ((h && h.textContent.trim()) || "Table") + " (scrollable)");
+      } else { el.removeAttribute("tabindex"); el.removeAttribute("role"); el.removeAttribute("aria-label"); }
+    });
+  }
+  let scrollTimer = null;
+  const syncScrollSoon = () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(syncScrollRegions, 120); };
 
   // ------------------------------------------------------------------ analyze UI
   function presentIds() { return state.terms.filter((t) => t.status === "present").map((t) => t.id); }
@@ -110,7 +130,7 @@
       if (token !== state.token) return;
       state.result = res; state.selected = 0;
       renderResults();
-    } catch (e) { setStatus(e.message || String(e), true); $("#results").hidden = true; }
+    } catch (e) { if (token !== state.token) return; /* a newer analysis owns the status line */ setStatus(e.message || String(e), true); $("#results").hidden = true; }
   }
   function setStatus(msg, isError) { const s = $("#status"); s.textContent = msg; s.classList.toggle("error", !!isError); s.hidden = !msg; }
 
@@ -125,6 +145,9 @@
     const owText = ow.p_value == null ? "Open-world test off" : ow.abstain ?
       `Abstain: no known disease fits better than chance (p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients)` :
       `Known-disease match (p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients)`;
+    const ann = $("#result-announce");
+    if (ann) ann.textContent = "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} calibrated confidence.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +
+      (ow.p_value == null ? "" : ow.abstain ? " Open-world test: abstain." : " Open-world test: known-disease match.");
     $("#summary").innerHTML = [
       ["Top gene", g ? `<span class="sym">${esc(g.symbol)}</span>, ${mono(pct(g.posterior))} calibrated confidence` : "none", ""],
       ["Top disease", d ? `${esc(d.name)} (${mono(d.id)}), ${mono(pct(d.posterior))}` : "none", ""],
@@ -156,7 +179,7 @@
       <td>${mono(h.n_evidence)} terms<span class="sub-line">mean matched IC ${num(h.score, 2)}</span></td>
       <td><ul class="evlist">${h.evidence.map((e) => `<li><b>${esc(e.term.name)}</b> <span class="sub">(shares ${esc(e.mica.name)}, IC ${num(e.ic, 1)}, via ${esc(e.via_disease.name)})</span></li>`).join("")}</ul></td></tr>`).join("") ||
       `<tr><td colspan="3" class="empty-row">No gene outside the top diseases matches two or more specific phenotypes of this patient.</td></tr>`;
-    renderEvidence();
+    renderEvidence(); syncScrollSoon();
   }
   function modeName(m) { return { blended: "Blended best-match average", asymmetric: "Patient-to-disease best-match average", symmetric: "Symmetric best-match average" }[m] || m; }
   function renderEvidence() {
@@ -180,16 +203,27 @@
       if (active >= 0) input.setAttribute("aria-activedescendant", `opt-${active}`);
     };
     const choose = (k) => { const h = items[k]; if (!h) return; addTerm(h.id, "present"); input.value = ""; close(); input.focus(); };
-    input.addEventListener("input", () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (!state.engine) return;
-        items = state.engine.search(input.value, 12); active = items.length ? 0 : -1;
-        if (!items.length) { close(); return; }
-        paint(); list.hidden = false; input.setAttribute("aria-expanded", "true");
-      }, 90);
+    const refresh = () => {
+      timer = null;
+      if (!state.engine) return;
+      items = state.engine.search(input.value, 12); active = items.length ? 0 : -1;
+      if (!items.length) { close(); return; }
+      paint(); list.hidden = false; input.setAttribute("aria-expanded", "true");
+    };
+    input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(refresh, 90); });
+    input.addEventListener("paste", (e) => { // a pasted list of HPO ids (comma, space or line separated) adds every id at once
+      const text = (e.clipboardData && e.clipboardData.getData("text")) || "";
+      const ids = text.match(/\bHP[:_]\d{1,7}\b/gi) || [];
+      if (ids.length < 2 || !state.engine) return; // a single term or free text pastes as usual
+      e.preventDefault();
+      for (const id of new Set(ids.map((x) => GE.normalizeHpoId(x)))) {
+        const [i] = state.engine.resolve(id); // unknown ids and non-phenotype terms are skipped
+        if (i !== null && !state.terms.some((t) => t.id === state.engine.kb.termIds[i])) addTermQuiet(id, "present");
+      }
+      renderTerms(); schedule();
     });
     input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && timer !== null) { clearTimeout(timer); refresh(); } // a pasted id followed at once by Enter must not be dropped by the debounce
       if (list.hidden) return;
       if (e.key === "ArrowDown") { active = Math.min(items.length - 1, active + 1); paint(); e.preventDefault(); }
       else if (e.key === "ArrowUp") { active = Math.max(0, active - 1); paint(); e.preventDefault(); }
@@ -259,8 +293,10 @@
     const [i] = state.engine.resolve(id); if (i === null) return;
     state.terms.push({ id: state.engine.kb.termIds[i], name: state.engine.kb.names[i], status });
   }
+  // Hosts that only serve static files: probing "health" there logs a 404 on every load and can never succeed.
+  const STATIC_HOSTS = /(?:^|\.)(?:github\.io|hf\.space)$/i;
   async function detectServer() {
-    if (location.protocol === "file:") return;
+    if (location.protocol === "file:" || document.getElementById("ga-index") || STATIC_HOSTS.test(location.hostname)) return;
     try {
       const r = await fetch("health", { headers: { Accept: "application/json" } });
       const j = r.ok ? await r.json() : null;
@@ -317,7 +353,7 @@
       <h2>Limitations</h2><ul>${m.limitations.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <h2>License</h2><p>${esc(m.license)}</p>
       <h2>AI-use disclosure</h2><p>${esc(m.ai_use_disclosure)}</p>`;
-    box.dataset.done = "1";
+    box.dataset.done = "1"; syncScrollSoon();
   }
   function reliabilitySVG(bins) {
     const W = 360, H = 260, L = 44, B = 36, T = 12, R = 12, pw = W - L - R, ph = H - T - B;
@@ -428,7 +464,13 @@
   // ------------------------------------------------------------------ boot
   async function boot() {
     route();
-    window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+    window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); syncScrollSoon(); const m = $("#main"); if (m) m.focus({ preventScroll: true }); }); // move keyboard and screen-reader position into the new view
+    window.addEventListener("resize", syncScrollSoon);
+    const results = $("#results");
+    if (results && !$("#result-announce")) { // polite live region outside the hidden results block; announces the top line after each analysis
+      const a = document.createElement("p"); a.id = "result-announce"; a.className = "sr-only"; a.setAttribute("role", "status"); a.setAttribute("aria-live", "polite");
+      results.parentNode.insertBefore(a, results);
+    }
     setupSearch(); setupControls();
     if (GL) setupLiterature();
     try {

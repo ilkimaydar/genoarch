@@ -284,7 +284,7 @@ dl.defs dt { padding-right: 16px; font-weight: 600; }
   :root { --pad: 16px; }
   .genes td:last-child { white-space: nowrap; }
   .brand { min-height: 40px; }
-  .nav { flex: 1 0 100%; gap: 0 20px; border-top: 1px solid var(--rule); }
+  .nav { flex: 1 0 100%; flex-wrap: wrap; gap: 0 16px; border-top: 1px solid var(--rule); }
   .nav a { min-height: 40px; }
   .summary > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   dl.defs { grid-template-columns: minmax(0, 1fr); }

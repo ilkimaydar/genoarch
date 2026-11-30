@@ -94,7 +94,7 @@
 
         <section aria-labelledby="genes-title">
           <h2 id="genes-title">Genes</h2>
-          <div class="table-scroll">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Genes table">
             <table class="grid genes" aria-labelledby="genes-title">
               <thead><tr><th scope="col" class="rk">Rank</th><th scope="col">Gene</th><th scope="col" class="prob">Probability</th><th scope="col">Linked diseases</th></tr></thead>
               <tbody id="gene-list"></tbody>
@@ -105,7 +105,7 @@
         <section aria-labelledby="diseases-title">
           <h2 id="diseases-title">Diseases</h2>
           <p class="note">Select a disease to show the evidence for its match.</p>
-          <div class="table-scroll">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Diseases table">
             <table class="grid diseases" aria-labelledby="diseases-title">
               <thead><tr><th scope="col" class="rk">Rank</th><th scope="col">Disease</th><th scope="col">Identifier</th><th scope="col">Genes</th><th scope="col" class="prob">Probability</th>
                 <th scope="col" class="num" title="Score standardised against the random-patient null of the open-world test; empty when that test is off">z</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
@@ -117,7 +117,7 @@
         <section aria-labelledby="next-title">
           <h2 id="next-title">Phenotypes to examine next</h2>
           <p class="note">Ranked by expected information gain over the current disease ranking. Recording the answer updates the analysis.</p>
-          <div class="table-scroll">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Phenotypes to examine next table">
             <table class="grid next" aria-labelledby="next-title">
               <thead><tr><th scope="col">Phenotype</th><th scope="col">Identifier</th><th scope="col" class="num">Expected gain, bits</th><th scope="col" class="num">Probability present</th><th scope="col">Record</th></tr></thead>
               <tbody id="next-list"></tbody>
@@ -128,7 +128,7 @@
         <section aria-labelledby="hyp-title">
           <h2 id="hyp-title">Gene hypotheses</h2>
           <p class="note">Genes not linked to the top ten diseases whose known phenotypes match at least two specific patient terms. These are leads for follow-up, not established associations.</p>
-          <div class="table-scroll">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Gene hypotheses table">
             <table class="grid hyp" aria-labelledby="hyp-title">
               <thead><tr><th scope="col">Gene</th><th scope="col">Matching terms</th><th scope="col">Evidence</th></tr></thead>
               <tbody id="hyp-list"></tbody>
@@ -139,7 +139,7 @@
         <section aria-labelledby="ev-title">
           <h2 id="ev-title">Evidence</h2>
           <p class="note" id="ev-sub"></p>
-          <div class="table-scroll bounded"><table class="grid evidence" id="ev-table" aria-labelledby="ev-title"></table></div>
+          <div class="table-scroll bounded" tabindex="0" role="region" aria-label="Evidence table"><table class="grid evidence" id="ev-table" aria-labelledby="ev-title"></table></div>
         </section>
 
         <p class="copy-row"><button type="button" class="btn lg" id="copy-json">Copy results as JSON</button> <span id="copy-note" class="meta" role="status"></span></p>
