@@ -8,6 +8,21 @@ Three targets share one build. The static build needs no server; the Docker imag
 | Static host (GitHub Pages, Hugging Face static Space, Cloudflare Pages) | `dist/site/` | `make static` |
 | Container (Hugging Face Docker Space, any container host) | FastAPI + `web/` | `docker build .` |
 
+## Known behaviour by target (checked 2026-11-30 at commit 8da7b0a)
+
+* Static hosts (Pages, Hugging Face static Space, single file over `http`): on every load the page requests `health` to detect
+  the optional API. A static host answers 404, so the browser console shows one failed request; the page then keeps the
+  in-browser engine. A file opened from disk skips the request. Measured with a headless render of the `web/` folder: 14 requests
+  and 1.70 MB per load, all to the page's own origin.
+* GitHub Pages: `pages.yml` runs on every push to `main` and has no dependency on `ci.yml`, so a push that fails the tests is
+  still deployed.
+* `dist/` is git-ignored and not tracked. Each release build is made with `make static`; the Hugging Face upload (Option B) is
+  a copy of `dist/hf-space/` made by hand. After an upload, compare the Space file list and sizes with `dist/hf-space/`.
+* Container: `Dockerfile` uses the tag `python:3.12-slim` and `requirements.txt` uses minimum versions, so two builds on
+  different days can differ. No workflow publishes an image; the repository has no tag or release.
+* API service: CORS allows any origin; the application has no authentication and no rate limit (use the edge rules below
+  if the service is reachable from outside a trusted network).
+
 ## GitHub Pages
 
 1. Repository Settings, Pages: set Source to "GitHub Actions".

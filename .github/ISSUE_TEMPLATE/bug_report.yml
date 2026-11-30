@@ -1,0 +1,41 @@
+name: Bug report
+description: Something in the website, the API, the engine or the build behaves wrongly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Genoarch is research software and is not a medical device. Do not paste patient data, names, dates of birth or
+        any identifier of a real person. Use HPO term ids (HP:0000000 form) or a synthetic example only.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen
+      options:
+        - Website (GitHub Pages)
+        - Hugging Face Space
+        - Single-file build (dist/genoarch.html)
+        - API (FastAPI)
+        - Python engine (core/genoarch_core)
+        - Build, tests or CI
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what did you expect
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Route or command, HPO ids used (synthetic only), settings changed.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit, browser or Python version
+      description: The data line at the top of the Analyze page and the footer show the HPO release; add the commit hash if you built it yourself.

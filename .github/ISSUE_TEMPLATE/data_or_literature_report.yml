@@ -1,0 +1,28 @@
+name: Data, claim or literature report
+description: A number, a statement, a source record or a licence note looks wrong or is missing.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a wrong or unsupported number, a record in the literature library with a wrong field, a missing
+        source, or a statement that disagrees with another file. No patient data, please.
+  - type: input
+    id: where
+    attributes:
+      label: Page, file and line, or record id
+      description: For example docs/MODEL_CARD.md, the Method page, or a literature record id (LIB-nnn).
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What the text or record says
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What the source says
+      description: Link or identifier (DOI, PMID, file path and line) of the source you checked.
+    validations:
+      required: true
