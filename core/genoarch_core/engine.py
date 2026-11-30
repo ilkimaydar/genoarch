@@ -489,6 +489,12 @@ class Engine:
                 evidence_k: int = 10, parts=("rank", "next", "hypotheses")) -> dict:
         kb = self.kb
         s = self.settings(mode, universe, beta, T, null_samples, alpha, w)
+        if top_k < 1:
+            raise QueryError("top_k must be >= 1")
+        if not all(math.isfinite(s[k]) for k in ("T", "beta", "w", "alpha")):
+            raise QueryError("T, beta, w and alpha must be finite numbers")
+        if not 0.0 < s["alpha"] < 1.0:
+            raise QueryError("alpha must be in (0, 1)")
         q = self.prepare(present, absent)
         if not q["present_used"]:
             raise QueryError("At least one valid present HPO term (Phenotypic abnormality subtree) is required.")
