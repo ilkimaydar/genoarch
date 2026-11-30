@@ -5,7 +5,10 @@ STORE_DIR ?= data/phenopacket-store/$(STORE_TAG)/extracted/$(STORE_TAG)
 EVAL_OUT ?= dist/eval
 PORT ?= 8000
 
-.PHONY: install data index calibrate parity static literature test lint serve docker-build docker-run clean
+.PHONY: help install data index calibrate parity static literature test lint check serve docker-build docker-run clean
+
+help:             ## list the documented targets
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:[^#]*## /\t/'
 
 install:          ## install the package with API and dev extras
 	$(PY) -m pip install -e ".[api,dev]"
@@ -29,23 +32,27 @@ literature:       ## web/data/literature.json and docs/LITERATURE.md from a reco
 	$(PY) scripts/build_literature_json.py $(LIT_TSV) $(LIT_FLAGS)
 	$(PY) scripts/build_literature_md.py
 
-test:
+test:             ## pytest: core, API, JS parity on the mini fixture
 	$(PY) -m pytest -q
 
-lint:
+lint:             ## ruff and node --check, as in CI
 	ruff check core api scripts tests
 	node --check web/js/engine.js
 	node --check web/js/app.js
 	node --check web/js/literature.js
 
+check:            ## lint and test, the same gates as CI
+	$(MAKE) lint
+	$(MAKE) test
+
 serve:            ## API + web app on http://127.0.0.1:$(PORT)
 	PYTHONPATH=core:api uvicorn genoarch_api.main:app --reload --port $(PORT)
 
-docker-build:
+docker-build:      ## build the image genoarch:0.1.0
 	docker build -t genoarch:0.1.0 .
 
-docker-run:
+docker-run:        ## run the image on http://127.0.0.1:$(PORT)
 	docker run --rm -p $(PORT):7860 genoarch:0.1.0
 
-clean:
+clean:             ## remove dist and tool caches
 	rm -rf dist .pytest_cache .ruff_cache
