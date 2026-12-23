@@ -56,6 +56,11 @@ is available to us.
 * Annotation depth varies by disease and source (median 12 annotations for OMIM entries, 22 for Orphanet).
 * Phenopacket Store over-represents some genes (the largest cohort has 462 cases) and holds published, solved
   cases.
+* Source-publication overlap: for 5,346 of the 6,726 test cases (79.5%) and 2,368 of the 3,619 calibration cases (65.4%)
+  the case's own source paper is cited by the annotation rows of the case's own disease in the index. The split by disease
+  does not remove these rows, so accuracy measured against the full index is inflated. These are lower bounds, because
+  46,985 OMIM rows cite no PMID and 115,745 Orphanet rows cite only ORPHA ids. Figures with the case's own paper withheld
+  and the list of what was not tested: [EVALUATION.md](EVALUATION.md).
 * Excluded findings in case reports are often pertinent negatives for the true disease; this is why the fitted
   absent-term weight is 0.
 

@@ -3,8 +3,9 @@
 **Website: [ilkimaydar.github.io/genoarch](https://ilkimaydar.github.io/genoarch/)** · [Hugging Face Space](https://huggingface.co/spaces/ilkimaydar/genoarch) · [Data card](docs/DATA_CARD.md) · [Literature](docs/LITERATURE.md) · [Deploy](docs/DEPLOY.md)
 
 Genoarch ranks candidate diseases and genes for undiagnosed cases from a patient's phenotype terms (Human Phenotype
-Ontology, HPO), states how confident the ranking is, flags phenotype sets that no known disease explains, suggests the next
-phenotype worth examining, and lists gene-association hypotheses for follow-up.
+Ontology, HPO), gives a model confidence for the ranking, flags phenotype sets that match known diseases no better than
+random phenotype sets of similar specificity, suggests the next phenotype worth examining, and lists gene-association
+hypotheses for follow-up.
 
 **Research use only. Genoarch is not a medical device and must not be used for diagnosis, treatment or any clinical decision.**
 
@@ -23,7 +24,7 @@ phenotype worth examining, and lists gene-association hypotheses for follow-up.
 | --- | --- |
 | Ranked diseases | Resnik best-match average (BMA) between patient terms and HPO disease annotations; asymmetric, symmetric and a blended mode |
 | Ranked genes | Gene probability = sum of linked disease probabilities, split across a disease's genes |
-| Calibrated confidence | Softmax over diseases with a temperature fitted on a held-out slice of Phenopacket Store |
+| Model confidence | Softmax over diseases with a temperature fitted on a disease-disjoint calibration slice of Phenopacket Store; over-confident when the case's own paper is withheld from the evidence (see Evaluation) |
 | Uncertainty | Top-1 probability, top-1 margin, entropy (bits, normalised), probability on diseases without a linked gene |
 | Open-world flag | Permutation null (IC-matched random phenotype sets), max-T statistic; abstain when p > 0.05 |
 | Next phenotypes | Expected information gain over the current disease posterior |
@@ -124,21 +125,44 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Deployment, including Clo
 
 ## Evaluation (test slice)
 
+**The headline figures were measured with the case's own paper in the index (inflated by source-publication overlap).**
+For 5,346 of the 6,726 test cases (79.5%) the case's own source paper is cited by the annotation rows of the case's own
+disease, and the disease-disjoint split does not remove those rows from the index. With that paper withheld from the
+evidence (strict leave-publication-out), disease top-1 is 0.232 (95% CI 0.175-0.284) and gene top-1 is 0.305
+(0.244-0.360); for papers published in 2020 or later they are 0.14 (0.08-0.21) and 0.18 (0.12-0.25). Method, all tables and
+what was not tested: [docs/EVALUATION.md](docs/EVALUATION.md).
+
 Disease-disjoint split of Phenopacket Store 0.1.27: calibration slice 3,619 cases; test slice 6,726 cases from
-537 diseases. Default configuration (blended mode, OMIM + Orphanet + DECIPHER):
+537 diseases. Default configuration (blended mode, OMIM + Orphanet + DECIPHER). Intervals are 95% cluster-bootstrap
+intervals over the 537 test diseases; the open-world rows use Wilson intervals:
 
-| Metric | Value |
-| --- | --- |
-| Gene top-1 / top-3 / top-10 | 0.658 / 0.737 / 0.818 |
-| Disease top-1 / top-10 | 0.613 / 0.764 |
-| Expected calibration error (15 bins), after / before temperature scaling | 0.119 / 0.609 |
-| Open-world test: abstain rate on in-index cases / random phenotype sets (200 cases) | 0.245 / 0.960 |
+| Metric | Case's own paper in the index (reported; inflated by source-publication overlap) | Case's own paper withheld (strict leave-publication-out) |
+| --- | --- | --- |
+| Gene top-1 | 0.658 (0.609-0.707) | 0.305 (0.244-0.360) |
+| Gene top-3 | 0.737 (0.688-0.785) | 0.392 (0.326-0.453) |
+| Gene top-10 | 0.818 (0.775-0.859) | 0.489 (0.424-0.549) |
+| Disease top-1 | 0.613 (0.557-0.667) | 0.232 (0.175-0.284) |
+| Disease top-10 | 0.764 (0.709-0.815) | 0.393 (0.324-0.453) |
+| Expected calibration error (15 bins) at the reported temperature 0.1736 | 0.119 (0.087-0.152) | 0.090 (0.065-0.126) |
+| Expected calibration error before temperature scaling | 0.609 | not measured |
+| Open-world test: abstain rate on 200 test cases | 0.245 (0.191-0.309) | 0.300 (0.241-0.367) |
+| Open-world test: abstain rate on random phenotype sets (200 cases) | 0.960 | not measured |
 
-All numbers come from the logged run `run_20261118T224839Z`; its summary is committed as
+At the reported temperature the strict posteriors are over-confident (mean top-1 confidence 0.318 against disease top-1
+accuracy 0.232), while the full-index posteriors are under-confident (0.501 against 0.613). Refitting the temperature on
+the calibration slice under the same removal gives 0.2478; this site still uses 0.1736. The open-world test asks whether a
+phenotype set resembles any disease more than random sets do, not whether the right disease is present, so it does not
+register the loss; in the second column, 43 of the 200 cases have their disease removed from the index.
+
+The point values of the first column come from the logged run `run_20261118T224839Z`; its summary is committed as
 [docs/evaluation/summary.json](docs/evaluation/summary.json) and [docs/evaluation/README.md](docs/evaluation/README.md)
-lists which logs are and are not in the repository. The evaluation uses solved phenopacket cases (Phenopacket Store 0.1.27) as a
-retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so the
-metrics above describe solved, published cases. Expect lower accuracy on undiagnosed cohorts.
+lists which logs are and are not in the repository. All intervals and the second column come from experiment E0b, an
+internal analysis that has not been peer reviewed and whose scripts and per-case results are not in this repository
+([docs/EVALUATION.md](docs/EVALUATION.md) lists its sources). The strict figures can still be optimistic for cases not yet
+published. The evaluation uses solved phenopacket cases
+(Phenopacket Store 0.1.27) as a retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is
+available to us, so none of the figures above is a measurement on undiagnosed patients: they describe solved, published
+cases. Expect lower accuracy on undiagnosed cohorts.
 
 ## Parity (Python vs JavaScript)
 
@@ -152,6 +176,9 @@ one to `dist/eval/parity/parity_report.json`.
 
 * Phenotype-only ranking; no variant, inheritance or segregation input in this version.
 * Accuracy and calibration are bounded by HPO annotation coverage and by how cases were phenotyped.
+* The reported accuracy was measured with the case's own source paper in the index (inflated by source-publication
+  overlap): under two-fifths of the reported disease top-1 and under half of the reported gene top-1 remain when that paper
+  is withheld (see Evaluation).
 * Absent phenotypes are accepted and used for suggestions, but their ranking weight was fitted to 0 on the
   calibration slice (penalising them lowered accuracy there); users can override it.
 * The open-world test rarely detects a missing disease when similar diseases exist (abstain 0.285 after removing

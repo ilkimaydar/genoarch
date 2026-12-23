@@ -142,14 +142,17 @@
     setStatus(warn.join(" "));
     $("#results").hidden = false;
     const g = res.genes[0], d = res.diseases[0];
+    // The test compares the patient's best disease score with random phenotype sets; it does not show that the top disease is correct.
+    const owEval = ((state.method || {}).evaluation || {}).open_world || {}, owRate = owEval.abstain_rate_in_kb;
+    const owNote = owRate == null ? "" : ` This does not show that the top disease is correct: in the evaluation, with the case’s own paper in the index, the test abstained for ${(owRate * 100).toFixed(1)}% of ${owEval.n_cases || "the"} test cases whose disease was in the index (<a href="#method">Method</a>).`;
     const owText = ow.p_value == null ? "Open-world test off" : ow.abstain ?
-      `Abstain: no known disease fits better than chance (p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients)` :
-      `Known-disease match (p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients)`;
+      `Abstain: not better than random phenotype sets (p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients)` :
+      `Better than random phenotype sets (p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients).${owNote}`;
     const ann = $("#result-announce");
-    if (ann) ann.textContent = "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} calibrated confidence.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +
-      (ow.p_value == null ? "" : ow.abstain ? " Open-world test: abstain." : " Open-world test: known-disease match.");
+    if (ann) ann.textContent = "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} model confidence.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +
+      (ow.p_value == null ? "" : ow.abstain ? " Open-world test: abstain, not better than random phenotype sets." : " Open-world test: better than random phenotype sets.");
     $("#summary").innerHTML = [
-      ["Top gene", g ? `<span class="sym">${esc(g.symbol)}</span>, ${mono(pct(g.posterior))} calibrated confidence` : "none", ""],
+      ["Top gene", g ? `<span class="sym">${esc(g.symbol)}</span>, ${mono(pct(g.posterior))} model confidence, derived from the disease probabilities` : "none", ""],
       ["Top disease", d ? `${esc(d.name)} (${mono(d.id)}), ${mono(pct(d.posterior))}` : "none", ""],
       ["Open-world test", owText, ow.abstain ? "warn" : ""],
       ["Entropy and margin", `${mono(num(u.entropy_bits, 2) + " bits")} (${mono(pct(u.entropy_norm))} of the maximum); top-1 margin ${mono(pct(u.top1_margin))}`, ""],
@@ -305,6 +308,13 @@
   }
 
   // ------------------------------------------------------------------ method page
+  // Figures with the case's own paper withheld (strict leave-publication-out, experiment E0b; see docs/EVALUATION.md). They are not in
+  // data/method_card.json, so they are plain text here: default configuration, 6,726 test cases, 95% cluster-bootstrap intervals.
+  const LPO = {
+    gene_top1: "0.305 (0.244-0.360)", gene_top3: "0.392 (0.326-0.453)", gene_top10: "0.489 (0.424-0.549)", gene_mrr: "0.367 (0.307-0.423)",
+    disease_top1: "0.232 (0.175-0.284)", disease_top10: "0.393 (0.324-0.453)", disease_mrr: "0.289 (0.228-0.344)",
+    ece_15: "0.090 (0.065-0.126)", auroc: "0.824 (0.783-0.859)", coverage: "0.249", accuracy_answered: "0.570 (0.454-0.656)",
+  };
   function renderMethod() {
     const m = state.method, box = $("#method-body");
     if (!m) { box.innerHTML = state.engine ? `<p class="status">The method card is not available in this build.</p>` : `<p class="status">Loading the method card…</p>`; return; }
@@ -317,7 +327,7 @@
       ["Uncertainty", md.uncertainty], ["Open-world test", md.open_world], ["Next phenotypes", md.next_phenotypes], ["Gene hypotheses", md.hypotheses]];
     const fitted = Object.entries(pm.fitted || {}).flatMap(([mode, us]) => Object.entries(us).map(([u, p]) =>
       `<tr><td>${esc(mode)}</td><td>${esc(u)}</td><td class="num">${num(p.T, 4)}</td><td class="num">${num(p.beta, 2)}</td><td class="num">${num(p.w, 2)}</td></tr>`)).join("");
-    const metric = (label, v, fmt) => `<tr><td>${label}</td><td class="num">${v == null ? "n/a" : fmt(v)}</td></tr>`;
+    const metric = (label, v, fmt, strict) => `<tr><td>${label}</td><td class="num">${v == null ? "n/a" : fmt(v)}</td><td class="num">${strict || "not measured"}</td></tr>`;
     const f3 = (v) => Number(v).toFixed(3);
     const ow = ev.open_world || {}, sim = (ev.next_phenotype_simulation || {});
     const rel = (ev.reliability_10 || []).filter((b) => b.n > 0);
@@ -333,20 +343,34 @@
       <div class="table-scroll"><table class="metrics"><thead><tr><th>Mode</th><th>Sources</th><th class="num">T</th><th class="num">Absent weight</th><th class="num">w</th></tr></thead><tbody>${fitted}</tbody></table></div>
       <p class="meta">Constants: ${Object.entries(pm.constants || {}).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(", ")}.</p>
       <h2>Evaluation</h2>
-      <p>Held-out test slice of Phenopacket Store with no disease shared with the calibration slice: ${nf(ev.n_cases || 0)} cases, ${nf(ev.n_diseases || 0)} diseases. Default configuration. These are solved phenopacket cases used as a retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so the figures below describe solved, published cases. Log: <code>${esc(ev.log || "")}</code>.</p>
-      <div class="table-scroll"><table class="metrics narrow"><tbody>
-        ${metric("Gene top-1 accuracy", dc.gene_top1, f3)}${metric("Gene top-3 accuracy", dc.gene_top3, f3)}${metric("Gene top-10 accuracy", dc.gene_top10, f3)}${metric("Gene mean reciprocal rank", dc.gene_mrr, f3)}
-        ${metric("Disease top-1 accuracy", dc.disease_top1, f3)}${metric("Disease top-10 accuracy", dc.disease_top10, f3)}${metric("Disease mean reciprocal rank", dc.disease_mrr, f3)}
-        ${metric("Negative log-likelihood of the true disease", dc.nll, f3)}${metric("Expected calibration error, 15 bins", dc.ece_15, f3)}${metric("Expected calibration error before temperature scaling", dc.ece_15_T1, f3)}
-        ${metric("AUROC of confidence for a correct top-1", dc.auroc_conf_vs_correct, f3)}${metric("Share of cases with confidence at least 0.5", dc["coverage_conf_ge_0.5"], f3)}${metric("Top-1 accuracy within that share", dc["accuracy_conf_ge_0.5"], f3)}
+      <p class="ruo-strong">The first column below was measured with the case’s own paper in the index (inflated by source-publication overlap): for 5,346 of the 6,726 test cases (79.5%) that paper is cited by the annotation rows of the case’s own disease. The second column withholds it (strict leave-publication-out). Neither column is a measurement on undiagnosed patients.</p>
+      <p>Test slice of Phenopacket Store with no disease shared with the calibration slice: ${nf(ev.n_cases || 0)} cases, ${nf(ev.n_diseases || 0)} diseases. The split is by disease, not by paper or date, so the index still holds the annotations of every test disease. Default configuration. These are solved phenopacket cases used as a retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so the figures below describe solved, published cases. Log: <code>${esc(ev.log || "")}</code>.</p>
+      <div class="table-scroll"><table class="metrics"><thead><tr><th>Metric</th><th class="num">Case’s own paper in the index</th><th class="num">Case’s own paper withheld</th></tr></thead><tbody>
+        ${metric("Gene top-1 accuracy", dc.gene_top1, f3, LPO.gene_top1)}${metric("Gene top-3 accuracy", dc.gene_top3, f3, LPO.gene_top3)}${metric("Gene top-10 accuracy", dc.gene_top10, f3, LPO.gene_top10)}${metric("Gene mean reciprocal rank", dc.gene_mrr, f3, LPO.gene_mrr)}
+        ${metric("Disease top-1 accuracy", dc.disease_top1, f3, LPO.disease_top1)}${metric("Disease top-10 accuracy", dc.disease_top10, f3, LPO.disease_top10)}${metric("Disease mean reciprocal rank", dc.disease_mrr, f3, LPO.disease_mrr)}
+        ${metric("Negative log-likelihood of the true disease", dc.nll, f3)}${metric("Expected calibration error, 15 bins", dc.ece_15, f3, LPO.ece_15)}${metric("Expected calibration error before temperature scaling", dc.ece_15_T1, f3)}
+        ${metric("AUROC of confidence for a correct top-1", dc.auroc_conf_vs_correct, f3, LPO.auroc)}${metric("Share of cases with confidence at least 0.5", dc["coverage_conf_ge_0.5"], f3, LPO.coverage)}${metric("Top-1 accuracy within that share", dc["accuracy_conf_ge_0.5"], f3, LPO.accuracy_answered)}
       </tbody></table></div>
+      <p>Strict leave-publication-out removes the case’s paper (its PMID) from the annotation rows of the case’s disease, drops rows that cite no other PMID, removes a disease left with no annotation from the index (its cases count as misses) and re-pools the rest by the repository’s rule. Second-column intervals are 95% cluster-bootstrap intervals over the 537 test diseases. For papers published in 2020 or later, strict disease top-1 is 0.14 (0.08-0.21) and gene top-1 is 0.18 (0.12-0.25). At the reported temperature (T 0.1736) the strict confidence values are over-confident: mean top-1 confidence 0.318 against disease top-1 accuracy 0.232 (a refit under the same removal gives T 0.2478). The second column comes from an internal analysis (E0b) that has not been peer reviewed. Method, all tables and sources: <a href="https://github.com/ilkimaydar/genoarch/blob/main/docs/EVALUATION.md">docs/EVALUATION.md</a>.</p>
+      <h3>What was not tested</h3>
+      <p>The strict figures can still be optimistic for cases that are not yet published.</p>
+      <ul>
+        <li>Citations that cannot be traced to a paper: after strict removal, 18.7% of the remaining disease-term pairs of surviving diseases carry no PMID; if any of that evidence comes from the case’s own paper, it is still in the index. Retained rows that cite several PMIDs may also pool the paper’s patients in their frequencies.</li>
+        <li>One patient reported in several papers cannot be detected from PMIDs.</li>
+        <li>Gene-disease links stay in the index, so the gene figures say nothing about newly discovered genes.</li>
+        <li>The split is by disease, not by paper or date, and the blend weight and temperature were chosen with the case’s own paper in the index.</li>
+        <li>The comparison within the 57 diseases that have both overlapping and non-overlapping cases cannot exclude a residual advantage of up to about 0.14.</li>
+        <li>The cases without a resolved citation to their paper (disease top-1 0.138, gene top-1 0.262) are not a random sample: one disease, Glass syndrome, supplies 157 of the 1,380.</li>
+        <li>The publication dates behind the 2020-or-later figures were looked up in Europe PMC and not cross-checked against a second source.</li>
+        <li>No case that is not yet published was used: Phenopacket Store holds solved, published cases.</li>
+      </ul>
       ${relSVG}
-      <h3>All configurations</h3>
+      <h3>All configurations (case’s own paper in the index)</h3>
       <div class="table-scroll"><table class="metrics"><thead><tr><th>Mode and sources</th><th class="num">Gene top-1</th><th class="num">Gene top-10</th><th class="num">Disease top-1</th><th class="num">Disease top-10</th><th class="num">ECE</th></tr></thead><tbody>${allCfg}</tbody></table></div>
       <h3>Open-world test</h3>
-      <p>On ${nf(ow.n_cases || 0)} test cases with ${nf(ow.null_samples || 0)} random patients each (alpha ${esc(ow.alpha)}): abstained on ${pct(ow.abstain_rate_in_kb)} of cases whose disease is in the index, ${pct(ow.abstain_rate_gene_removed)} after removing every disease of the causal gene, and ${pct(ow.abstain_rate_random_patient)} of random phenotype sets.</p>
+      <p>Case’s own paper in the index: on ${nf(ow.n_cases || 0)} test cases with ${nf(ow.null_samples || 0)} random patients each (alpha ${esc(ow.alpha)}), the test abstained on ${pct(ow.abstain_rate_in_kb)} of cases whose disease is in the index, ${pct(ow.abstain_rate_gene_removed)} after removing every disease of the causal gene, and ${pct(ow.abstain_rate_random_patient)} of random phenotype sets. With the case’s own paper withheld, it abstained on 30.0% of the same 200 cases (Wilson 95% interval 24.1% to 36.7%; 27.9% of the 43 whose disease left the index). The test asks whether a phenotype set resembles any disease more than random sets do, not whether the right disease is present, so it does not register the loss of accuracy.</p>
       <h3>Next-phenotype suggestions</h3>
-      <p>Simulation starting from half of each patient’s terms (${nf((sim.eig_top1 || {}).n || 0)} cases): the top suggestion could be answered from the full record in ${nf(((sim.eig_top1 || {}).answer_present || 0) + ((sim.eig_top1 || {}).answer_absent || 0))} cases and improved the rank of the true disease in ${pct((sim.eig_top1 || {}).fraction_rank_improved_when_answered)} of those; a random candidate could be answered in ${nf(((sim.random_candidate || {}).answer_present || 0) + ((sim.random_candidate || {}).answer_absent || 0))} cases.</p>
+      <p>Case’s own paper in the index (not repeated with it withheld): simulation starting from half of each patient’s terms (${nf((sim.eig_top1 || {}).n || 0)} cases): the top suggestion could be answered from the full record in ${nf(((sim.eig_top1 || {}).answer_present || 0) + ((sim.eig_top1 || {}).answer_absent || 0))} cases and improved the rank of the true disease in ${pct((sim.eig_top1 || {}).fraction_rank_improved_when_answered)} of those; a random candidate could be answered in ${nf(((sim.random_candidate || {}).answer_present || 0) + ((sim.random_candidate || {}).answer_absent || 0))} cases.</p>
       <h2>Data</h2>
       <p>HPO ontology release ${esc(data.hpo_ontology_version)}, annotation release ${esc(data.hpo_annotation_version)}: ${nf(data.counts.terms)} phenotype terms, ${nf(data.counts.diseases)} diseases, ${nf(data.counts.genes)} genes, ${nf(data.counts.annotations || 0)} annotations. ${esc(data.evaluation_dataset)}</p>
       <ul>${Object.entries(data.inputs || {}).map(([k, v]) => `<li><a href="${esc(v.url)}">${esc(k)}</a>, sha256 <code>${esc(v.sha256)}</code></li>`).join("")}</ul>
@@ -361,14 +385,14 @@
     const ticks = [0, 0.25, 0.5, 0.75, 1];
     const grid = ticks.map((t) => `<line class="gl" x1="${x(0)}" y1="${y(t)}" x2="${x(1)}" y2="${y(t)}"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text><text x="${x(t)}" y="${H - B + 16}" text-anchor="middle">${t}</text>`).join("");
     const pts = bins.map((b) => [x(b.mean_conf), y(b.accuracy), b.n]);
-    return `<figure class="reliability"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reliability diagram of top-1 disease confidence on the test slice">
+    return `<figure class="reliability"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reliability diagram of top-1 disease confidence on the test slice, with the case’s own paper in the index">
       ${grid}<line class="axis" x1="${x(0)}" y1="${y(0)}" x2="${x(0)}" y2="${y(1)}"/><line class="axis" x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(0)}"/>
       <line class="diag" x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}"/>
       <polyline class="ln" points="${pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}"/>
       ${pts.map((p) => `<circle class="pt" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(2.5 + Math.sqrt(p[2]) / 12).toFixed(1)}"><title>${p[2]} cases</title></circle>`).join("")}
       <text x="${L + pw / 2}" y="${H - 4}" text-anchor="middle">mean confidence in bin</text>
       <text x="12" y="${T + ph / 2}" text-anchor="middle" transform="rotate(-90 12 ${T + ph / 2})">observed accuracy</text></svg>
-      <figcaption class="meta">Reliability of the top-1 disease confidence (10 bins; dot area grows with the number of cases; dashed line is perfect calibration).</figcaption></figure>`;
+      <figcaption class="meta">Reliability of the top-1 disease confidence with the case’s own paper in the index (10 bins; dot area grows with the number of cases; dashed line is perfect calibration; dots above it mean the observed accuracy exceeds the confidence). With that paper withheld the sign reverses: mean confidence 0.318 against accuracy 0.232.</figcaption></figure>`;
   }
 
   // ------------------------------------------------------------------ literature page
@@ -480,7 +504,7 @@
       const meta = state.engine.kb.meta, counts = meta.counts || {}, ann = (meta.annotation_header || {}).version;
       const fo = state.calibration.fitted_on || {};
       $("#data-line").innerHTML = `HPO release ${mono(meta.ontology_version)}, annotations ${mono(ann)}: ${nf(counts.terms)} phenotype terms, ${nf(counts.diseases)} diseases and ${nf(counts.genes)} genes.` +
-        (fo.n_cases ? ` Confidence calibrated on ${nf(fo.n_cases)} Phenopacket Store cases.` : "");
+        (fo.n_cases ? ` Confidence temperature fitted on ${nf(fo.n_cases)} Phenopacket Store cases (<a href="#method">evaluation and limits</a>).` : "");
       $("#footer-versions").textContent = `Genoarch engine ${GE.ENGINE_VERSION}, HPO ${meta.ontology_version}, annotations ${ann}`;
       applyDefaults();
       loadExample("marfan", true);

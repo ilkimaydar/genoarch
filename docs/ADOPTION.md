@@ -46,7 +46,7 @@ Estimate: 20 to 40 minutes to a scripted batch, mostly id conversion and result 
 | Support | Issue tracker of the repository (no SECURITY or SUPPORT file) |
 | Versions and change notice | Engine 0.1.0 in the footer with the HPO releases; the repository has no tag, release or change log |
 | Accessibility statement | None |
-| Evidence base | Solved Phenopacket Store cases as a proxy for undiagnosed cases (Model card); expect lower accuracy on undiagnosed cohorts |
+| Evidence base | Solved Phenopacket Store cases as a proxy for undiagnosed cases (Model card). The reported accuracy was measured with the case's own paper in the index (inflated by source-publication overlap); figures with it withheld and what was not tested are in `docs/EVALUATION.md`. Expect lower accuracy on undiagnosed cohorts |
 
 A research-use pilot can be decided from README, NOTICE, Model card and Data card. A clinical-workflow decision cannot: there is no
 clinical validation and no regulatory pathway statement.
