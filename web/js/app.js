@@ -146,10 +146,16 @@
     if (res && !res.status && res.uncertainty && res.uncertainty.open_world) res.status = res.uncertainty.open_world.abstain ? "abstained" : "answered";
     return res;
   }
+  // F18: the HPO statement and citation exactly as NOTICE gives them (also printed on the Legal page). Tests compare both with NOTICE and the
+  // releases in the statement with the index metadata, so a new HPO release cannot leave an old statement behind.
+  const HPO_NOTICE = {
+    statement: "This product uses the Human Phenotype Ontology (ontology release 2026-09-01, annotation release 2026-09-02). Find out more at http://www.human-phenotype-ontology.org",
+    citation: "Gargano MA, Matentzoglu N, Coleman B, et al. The Human Phenotype Ontology in 2024: phenotypes around the world. Nucleic Acids Research 2024;52(D1):D1333-D1346. doi:10.1093/nar/gkad1005 (PubMed 37953324, record read 2026-11-29).",
+  };
   // F17: the sentence on the Legal page and in the export. The version is the one in the metadata of the index that produced the result.
   const derivedSentence = () => `The index is derived from HPO release ${state.engine.kb.meta.ontology_version}; see Data card.`;
-  // What "Copy results as JSON" puts on the clipboard: the result as computed, with engine and status first, then the data notice.
-  const exportDocument = (res) => Object.assign({ engine: res.engine, status: res.status, data_notice: { index: derivedSentence() } }, res);
+  // What "Copy results as JSON" puts on the clipboard: the result as computed, with engine and status first, then the data notice (derived index, HPO statement and citation).
+  const exportDocument = (res) => Object.assign({ engine: res.engine, status: res.status, data_notice: { index: derivedSentence(), hpo_statement: HPO_NOTICE.statement, hpo_citation: HPO_NOTICE.citation } }, res);
 
   async function run() {
     if (!state.engine) return;

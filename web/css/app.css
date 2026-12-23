@@ -222,6 +222,7 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
 .prose li { margin-bottom: 4px; }
 .prose h2 { margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
 .prose h3 { margin: 20px 0 6px; }
+.prose .notice-text { padding-left: 12px; border-left: 3px solid var(--rule-strong); }
 .prose > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .ruo-strong { padding: 8px 12px; font-weight: 600; background: var(--surface); border: 1px solid var(--rule); }
 dl.defs { display: grid; grid-template-columns: 12rem minmax(0, 1fr); margin: 0 0 12px; border-top: 1px solid var(--rule); }
