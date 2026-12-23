@@ -11,6 +11,10 @@ def method_card(engine: Engine) -> dict:
     kb, cal = engine.kb, engine.calibration or {}
     meta = kb.meta or {}
     header = meta.get("annotation_header") or {}
+    # F17: the version comes from the index metadata, so the sentence cannot name a release other than the one the index was built from.
+    version = meta.get("ontology_version")
+    derived = (f"derived from HPO release {version}; see Data card (docs/DATA_CARD.md)" if version else
+               "derived from HPO release files (the version is not recorded in the index); see Data card (docs/DATA_CARD.md)")
     return {
         "name": "Genoarch phenotype-driven disease and gene ranking",
         "engine_version": ENGINE_VERSION,
@@ -85,8 +89,8 @@ def method_card(engine: Engine) -> dict:
             "Gene hypotheses are generated from phenotype overlap only and are not evidence of causality.",
             "OMIM and Orphanet entries for the same condition are not merged in the 'all' universe.",
         ],
-        "license": "Code: MIT (see LICENSE); the MIT licence covers the source code only. Data: the index in web/data/ is derived from "
-                  "HPO release files (hpo.jax.org; release versions under Data above), not a copy of them; the processing steps are "
-                  "in docs/DATA_CARD.md and the third-party terms in NOTICE.",
+        "license": "Code: MIT (see LICENSE); the MIT licence covers the source code only. Data: the index in web/data/ is "
+                  f"{derived}. It is not a copy of the HPO files. Third-party terms, including those of the OMIM, Orphanet and "
+                  "DECIPHER rows, are in NOTICE.",
         "ai_use_disclosure": AI_USE,
     }

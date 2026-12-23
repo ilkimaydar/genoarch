@@ -146,8 +146,10 @@
     if (res && !res.status && res.uncertainty && res.uncertainty.open_world) res.status = res.uncertainty.open_world.abstain ? "abstained" : "answered";
     return res;
   }
-  // What "Copy results as JSON" puts on the clipboard: the result as computed, with engine and status first.
-  const exportDocument = (res) => Object.assign({ engine: res.engine, status: res.status }, res);
+  // F17: the sentence on the Legal page and in the export. The version is the one in the metadata of the index that produced the result.
+  const derivedSentence = () => `The index is derived from HPO release ${state.engine.kb.meta.ontology_version}; see Data card.`;
+  // What "Copy results as JSON" puts on the clipboard: the result as computed, with engine and status first, then the data notice.
+  const exportDocument = (res) => Object.assign({ engine: res.engine, status: res.status, data_notice: { index: derivedSentence() } }, res);
 
   async function run() {
     if (!state.engine) return;

@@ -357,6 +357,6 @@
   "Gene hypotheses are generated from phenotype overlap only and are not evidence of causality.",
   "OMIM and Orphanet entries for the same condition are not merged in the 'all' universe."
  ],
- "license": "Code: MIT (see LICENSE); the MIT licence covers the source code only. Data: the index in web/data/ is derived from HPO release files (hpo.jax.org; release versions under Data above), not a copy of them; the processing steps are in docs/DATA_CARD.md and the third-party terms in NOTICE.",
+ "license": "Code: MIT (see LICENSE); the MIT licence covers the source code only. Data: the index in web/data/ is derived from HPO release 2026-09-01; see Data card (docs/DATA_CARD.md). It is not a copy of the HPO files. Third-party terms, including those of the OMIM, Orphanet and DECIPHER rows, are in NOTICE.",
  "ai_use_disclosure": "Genoarch code, documentation and evaluation scripts were written with assistance from an AI model (Anthropic Claude) under the direction of the project owner; all reported numbers come from logged runs."
 }

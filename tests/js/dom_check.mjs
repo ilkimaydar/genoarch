@@ -270,6 +270,19 @@ SCENARIOS.absent_toggle = async (spec) => {
   return out;
 };
 
+// F17 and F18: what the Legal page prints and what the export carries about the data.
+SCENARIOS.data_notice = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  await page.setTerms(spec.terms);
+  const doc = page.document, byId = (id) => doc.getElementById(id), out = { export: await page.exportJson() };
+  out.legal = { derived: text(byId("legal-derived")), statement: text(byId("legal-hpo-statement")), citation: text(byId("legal-hpo-citation")) };
+  out.footer = text(byId("footer-versions"));
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
 async function main() {
   const [name, specPath] = process.argv.slice(2);
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};
