@@ -89,7 +89,7 @@ async function bootPage(spec) {
       await sleep(15);
     }
   };
-  page.click = (el) => { el.click(); }; // detail is 0, like a keyboard activation
+  page.click = (el) => { if (el.focus) el.focus(); el.click(); }; // like a keyboard activation: the control has focus, and the click has detail 0
   page.mouseClick = (el) => { el.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 })); };
   page.paste = (text) => {
     const input = document.getElementById("term-search");
@@ -316,6 +316,104 @@ SCENARIOS.skip_link = async (spec) => {
   await at.booted();
   out.opened_at_main = { views: at.qa(".view").filter((v) => !v.hidden).map((v) => v.dataset.view), title: at.document.title, errors: at.errors };
   at.close();
+  return out;
+};
+
+// What has keyboard focus, as plain data.
+function active(page) {
+  const a = page.document.activeElement;
+  if (!a || a === page.document.body) return { tag: "BODY", id: null, label: null, text: null };
+  const data = (k) => (a.dataset[k] === undefined ? null : a.dataset[k]);
+  return { tag: a.tagName, id: a.id || null, label: a.getAttribute("aria-label"), text: text(a), exclude: data("exclude"), add: data("add"), status: data("status"), unexclude: data("unexclude") };
+}
+
+// F24: keyboard activation of Rule out, Present, Absent and Restore, and one mouse activation. Focus and the live region after each re-render.
+SCENARIOS.focus_after_actions = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, out = {};
+  const announce = () => text(d.getElementById("result-announce"));
+  const diseases = () => page.qa("#disease-list .row-pick").map((b) => text(b));
+  const nextName = (row, status) => { const b = page.q(`#next-list tr:nth-child(${row}) [data-add][data-status="${status}"]`); return b ? (b.getAttribute("aria-label") || "").replace(/^Mark | (present|absent)$/g, "") : null; };
+  out.heading = { tag: d.getElementById("results-title") ? d.getElementById("results-title").tagName : null, tabindex: d.getElementById("results-title") ? d.getElementById("results-title").getAttribute("tabindex") : null, text: text(d.getElementById("results-title")) };
+  out.initial = { diseases: diseases(), next_rows: page.qa("#next-list tr").length };
+
+  let before = diseases();
+  await page.analysis(() => page.click(page.q('#disease-list [data-exclude="0"]')));
+  out.rule_out = { ruled: before[0], diseases: diseases(), active: active(page), announce: announce() };
+
+  const presentName = nextName(1, "present");
+  await page.analysis(() => page.click(page.q('#next-list tr:nth-child(1) [data-add][data-status="present"]')));
+  out.present = { term: presentName, active: active(page), announce: announce(), terms: page.qa("#term-list .t-name").map((x) => text(x)) };
+
+  const absentName = nextName(2, "absent");
+  await page.analysis(() => page.click(page.q('#next-list tr:nth-child(2) [data-add][data-status="absent"]')));
+  out.absent = { term: absentName, active: active(page), announce: announce(), absent_terms: page.qa("#term-list li.is-absent .t-name").map((x) => text(x)) };
+
+  before = diseases();
+  const last = before.length - 1;
+  await page.analysis(() => page.click(page.q(`#disease-list [data-exclude="${last}"]`)));
+  out.rule_out_last = { ruled: before[last], diseases: diseases(), active: active(page), announce: announce() };
+
+  const ruledOut = page.qa("#excluded-list li span").map((x) => text(x));
+  out.excluded = ruledOut;
+  await page.analysis(() => page.click(page.q('#excluded-list [data-unexclude="0"]')));
+  out.restore_first = { restored: ruledOut[0], active: active(page), announce: announce(), left: page.qa("#excluded-list li").length };
+  await page.analysis(() => page.click(page.q('#excluded-list [data-unexclude="0"]')));
+  out.restore_last = { restored: ruledOut[1], active: active(page), announce: announce(), left: page.qa("#excluded-list li").length, box_hidden: d.getElementById("excluded-box").hidden };
+
+  before = diseases();
+  const clicked = page.q('#disease-list [data-exclude="0"]');
+  clicked.focus(); // a mouse press focuses the button in the browsers that matter; the re-render then removes it
+  await page.analysis(() => page.mouseClick(clicked));
+  out.mouse = { ruled: before[0], active: active(page), announce: announce() };
+
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F24 with F01: ruling out a disease can make the open-world test abstain, which folds the tables behind "Show candidates anyway". The next
+// row's button is then hidden and cannot take focus, so focus goes to the results heading. With the tables shown it goes to the next row.
+SCENARIOS.focus_when_folded = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, out = {};
+  const proto = page.window.GenoarchEngine.Engine.prototype, original = proto.analyze;
+  proto.analyze = function (present, absent, opts) { // abstain whenever a disease is ruled out
+    const r = original.call(this, present, absent, opts);
+    if (r.uncertainty && opts && opts.exclude_diseases && opts.exclude_diseases.length) {
+      Object.assign(r.uncertainty.open_world, { abstain: true, p_value: 1 }); r.status = "abstained";
+    }
+    return r;
+  };
+  const announce = () => text(d.getElementById("result-announce"));
+  out.start = { status: d.getElementById("results").dataset.status, candidates_hidden: d.getElementById("candidates").hidden };
+  const first = text(page.q("#disease-list .row-pick"));
+  await page.analysis(() => page.click(page.q('#disease-list [data-exclude="0"]')));
+  out.folded = { ruled: first, status: d.getElementById("results").dataset.status, candidates_hidden: d.getElementById("candidates").hidden, active: active(page), announce: announce() };
+  page.click(page.q("#show-candidates")); // folds and unfolds without a new analysis
+  await sleep(30);
+  out.shown = { candidates_hidden: d.getElementById("candidates").hidden, expanded: page.q("#show-candidates").getAttribute("aria-expanded") };
+  const second = text(page.q("#disease-list .row-pick"));
+  await page.analysis(() => page.click(page.q('#disease-list [data-exclude="0"]')));
+  out.shown_then_rule_out = { ruled: second, status: d.getElementById("results").dataset.status, candidates_hidden: d.getElementById("candidates").hidden, active: active(page), announce: announce() };
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F24: focus moves only if it was lost. A user who tabs to another control before the ranking is redrawn keeps that control.
+SCENARIOS.focus_not_stolen = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, out = {};
+  const search = d.getElementById("term-search");
+  const ruled = text(page.q("#disease-list .row-pick"));
+  await page.analysis(() => { page.click(page.q('#disease-list [data-exclude="0"]')); search.focus(); }); // the user moves on before the redraw
+  out.moved_on = { ruled, active: active(page), announce: text(d.getElementById("result-announce")) };
+  out.page_errors = page.errors;
+  page.close();
   return out;
 };
 

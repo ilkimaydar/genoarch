@@ -19,7 +19,7 @@
   const hpoLink = (id) => `https://hpo.jax.org/browse/term/${encodeURIComponent(id)}`;
   const mono = (s) => `<span class="mono">${esc(s)}</span>`;
   const state = { engine: null, calibration: {}, method: null, terms: [], excluded: [], result: null, selected: 0,
-    useServer: false, timer: null, token: 0, betaTouched: false, showCandidates: false };
+    useServer: false, timer: null, token: 0, betaTouched: false, showCandidates: false, pending: null };
 
   // ------------------------------------------------------------------ routing
   let currentRoute = null;
@@ -97,14 +97,15 @@
   function absentIds() { return state.terms.filter((t) => t.status === "absent").map((t) => t.id); }
 
   function addTerm(id, status) {
-    const eng = state.engine; if (!eng) return;
+    const eng = state.engine; if (!eng) return null;
     const [i, st] = eng.resolve(id);
-    if (i === null) return;
+    if (i === null) return null;
     const cid = eng.kb.termIds[i];
-    const existing = state.terms.find((t) => t.id === cid);
-    if (existing) existing.status = status || existing.status;
-    else state.terms.push({ id: cid, name: eng.kb.names[i], status: status || "present", alt: st === "alt" ? id : null });
+    let term = state.terms.find((t) => t.id === cid);
+    if (term) term.status = status || term.status;
+    else { term = { id: cid, name: eng.kb.names[i], status: status || "present", alt: st === "alt" ? id : null }; state.terms.push(term); }
     renderTerms(); schedule();
+    return term;
   }
   function renderTerms() {
     const list = $("#term-list");
@@ -167,7 +168,7 @@
   async function run() {
     if (!state.engine) return;
     const present = presentIds(), absent = absentIds();
-    if (!present.length) { $("#results").hidden = true; setStatus("Add at least one present phenotype to see a ranking."); return; }
+    if (!present.length) { state.pending = null; $("#results").hidden = true; setStatus("Add at least one present phenotype to see a ranking."); return; }
     const token = ++state.token;
     setStatus("Analyzing…");
     await new Promise((r) => setTimeout(r, 20));
@@ -183,7 +184,23 @@
       if (token !== state.token) return;
       state.result = withStatus(res); state.selected = 0;
       renderResults();
-    } catch (e) { if (token !== state.token) return; /* a newer analysis owns the status line */ setStatus(e.message || String(e), true); $("#results").hidden = true; }
+    } catch (e) { if (token !== state.token) return; /* a newer analysis owns the status line */ state.pending = null; setStatus(e.message || String(e), true); $("#results").hidden = true; }
+  }
+  // F24 (WCAG 2.4.3): Rule out, Present and Absent in the next-phenotype table, and Restore re-render the page, which removes the button that
+  // had focus. The action says what changed (said in the status region once the ranking is drawn) and, for a keyboard activation, where focus
+  // goes: the same place in the new table, which is the next row, or the results heading when there is no next row.
+  const queueChange = (said, focusSelector) => { state.pending = { said, focus: focusSelector || null }; };
+  const focusOrHeading = (selector) => {
+    const el = selector ? document.querySelector(selector) : null;
+    const target = el && !el.closest("[hidden]") ? el : $("#results-title"); // a folded or missing row cannot take focus
+    if (target) target.focus();
+  };
+  // The ranking is drawn some time after the click. Focus moves only if it was lost with the removed button; a user who has already moved on
+  // to another control keeps their place.
+  const focusIsLost = () => { const a = document.activeElement; return !a || a === document.body || a === document.documentElement; };
+  function applyPendingChange() {
+    const p = state.pending; state.pending = null;
+    if (p && p.focus && focusIsLost()) focusOrHeading(p.focus);
   }
   function setStatus(msg, isError) { const s = $("#status"); s.textContent = msg; s.classList.toggle("error", !!isError); s.hidden = !msg; }
 
@@ -208,9 +225,9 @@
     const owText = ow.p_value == null ? "Open-world test off" : ow.abstain ?
       `Not better than random sets (${owP}).${owNote("This does not show that no disease fits")}` :
       `Better than random phenotype sets (${owP}).${owNote("This does not show that the top disease is correct")}`;
-    const ann = $("#result-announce");
-    if (ann && abstained) ann.textContent = `Result updated. No top gene or disease is shown: the phenotypes match no disease better than random phenotype sets (p = ${pval(ow.p_value)}${borderline ? ", borderline" : ""}). Add more specific phenotype terms, or choose Show candidates anyway.`;
-    else if (ann) ann.textContent = "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} model confidence.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +
+    const ann = $("#result-announce"), said = state.pending && state.pending.said ? state.pending.said + " " : "";
+    if (ann && abstained) ann.textContent = `${said}Result updated. No top gene or disease is shown: the phenotypes match no disease better than random phenotype sets (p = ${pval(ow.p_value)}${borderline ? ", borderline" : ""}). Add more specific phenotype terms, or choose Show candidates anyway.`;
+    else if (ann) ann.textContent = said + "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} model confidence.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +
       (ow.p_value == null ? "" : ow.abstain ? " Open-world test: abstain, not better than random phenotype sets." : ` Open-world test: better than random phenotype sets${borderline ? ", borderline" : ""}.`);
     const rows = [
       ["Top gene", g ? `<span class="sym">${esc(g.symbol)}</span>, ${mono(pct(g.posterior))} model confidence, derived from the disease probabilities` : "none", ""],
@@ -250,6 +267,7 @@
       <td><ul class="evlist">${h.evidence.map((e) => `<li><b>${esc(e.term.name)}</b> <span class="sub">(shares ${esc(e.mica.name)}, IC ${num(e.ic, 1)}, via ${esc(e.via_disease.name)})</span></li>`).join("")}</ul></td></tr>`).join("") ||
       `<tr><td colspan="3" class="empty-row">No gene outside the top diseases matches two or more specific phenotypes of this patient.</td></tr>`;
     renderEvidence(); syncScrollSoon();
+    applyPendingChange();
   }
   // F01: while the status is "abstained" the ranked tables and the evidence stay folded until "Show candidates anyway" is used. The tables are
   // always rendered, so folding hides and never removes data.
@@ -328,9 +346,25 @@
         if (e.detail === 0) $("#term-search").focus();
         return;
       }
-      if (t.dataset.add) { addTerm(t.dataset.add, t.dataset.status); return; }
-      if (t.dataset.exclude !== undefined) { const d = state.result.diseases[Number(t.dataset.exclude)]; state.excluded.push({ id: d.id, name: d.name }); renderExcluded(); schedule(); e.stopPropagation(); return; }
-      if (t.dataset.unexclude !== undefined) { state.excluded.splice(Number(t.dataset.unexclude), 1); renderExcluded(); schedule(); return; }
+      if (t.dataset.add) {
+        const tr = t.closest("tr"), n = tr ? Array.prototype.indexOf.call(tr.parentNode.children, tr) + 1 : 0;
+        const term = addTerm(t.dataset.add, t.dataset.status);
+        if (term) queueChange(`Marked ${term.name} ${term.status}.`, e.detail === 0 && n ? `#next-list tr:nth-child(${n}) [data-add][data-status="${t.dataset.status}"]` : null);
+        return;
+      }
+      if (t.dataset.exclude !== undefined) {
+        const k = Number(t.dataset.exclude), d = state.result.diseases[k];
+        state.excluded.push({ id: d.id, name: d.name }); renderExcluded();
+        queueChange(`Ruled out ${d.name}.`, e.detail === 0 ? `#disease-list [data-exclude="${k}"]` : null);
+        schedule(); e.stopPropagation(); return;
+      }
+      if (t.dataset.unexclude !== undefined) {
+        const k = Number(t.dataset.unexclude), d = state.excluded[k];
+        state.excluded.splice(k, 1); renderExcluded();
+        queueChange(`Restored ${d.name}.`);
+        if (e.detail === 0) focusOrHeading(`#excluded-list [data-unexclude="${k}"]`); // the list is drawn at once, so focus moves at once
+        schedule(); return;
+      }
       const row = t.closest("[data-select]");
       if (row) {
         state.selected = Number(row.dataset.select);
