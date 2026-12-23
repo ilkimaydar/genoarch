@@ -283,6 +283,42 @@ SCENARIOS.data_notice = async (spec) => {
   return out;
 };
 
+// F23: the skip link on the four views other than Analyze, and the router's handling of a hash that names an element on the page.
+SCENARIOS.skip_link = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, w = page.window, out = {};
+  const views = () => page.qa(".view").filter((v) => !v.hidden).map((v) => v.dataset.view);
+  for (const view of ["method", "literature", "about", "legal"]) {
+    w.location.hash = "#" + view;
+    await page.waitFor(() => views()[0] === view, 5000, "view " + view);
+    await sleep(40);
+    const rec = { title_before: d.title };
+    const skip = page.q(".skip");
+    skip.focus();
+    page.click(skip); // keyboard activation of the link
+    await sleep(60);
+    rec.after_click = { hash: w.location.hash, views: views(), title: d.title, active_id: d.activeElement ? d.activeElement.id : null };
+    w.location.hash = "#main"; // what the link used to do: a hash that is the id of an element, not a route
+    await sleep(80);
+    rec.after_hash = { hash: w.location.hash, views: views(), title: d.title };
+    w.location.hash = "#" + view;
+    await sleep(60);
+    out[view] = rec;
+  }
+  w.location.hash = "#nonsense";
+  await sleep(80);
+  out.unknown = { views: views(), title: d.title };
+  out.page_errors = page.errors;
+  page.close();
+  // A page opened at an address that ends in #main (an old bookmark of the skip link) has no view yet: it opens the analysis view.
+  const at = await bootPage(Object.assign({}, spec, { hash: "#main" }));
+  await at.booted();
+  out.opened_at_main = { views: at.qa(".view").filter((v) => !v.hidden).map((v) => v.dataset.view), title: at.document.title, errors: at.errors };
+  at.close();
+  return out;
+};
+
 async function main() {
   const [name, specPath] = process.argv.slice(2);
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};

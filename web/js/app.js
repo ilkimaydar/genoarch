@@ -22,14 +22,21 @@
     useServer: false, timer: null, token: 0, betaTouched: false, showCandidates: false };
 
   // ------------------------------------------------------------------ routing
+  let currentRoute = null;
+  // Returns false when the hash is not a route and the page was left alone (see below), true after the view was set.
   function route() {
     let r = (location.hash || "").replace(/^#/, "");
+    // F23: a hash that is the id of an element on the page (for example #main) is an in-page anchor, not a route. Once a view is showing, such a
+    // hash leaves the view and the title alone; it used to open the analysis view and reset the title.
+    if (!ROUTES.includes(r) && r && currentRoute && document.getElementById(r)) return false;
     if (!ROUTES.includes(r)) r = "analyze"; // "#home" and unknown hashes open the analysis view
+    currentRoute = r;
     document.querySelectorAll(".view").forEach((v) => { v.hidden = v.dataset.view !== r; });
     document.querySelectorAll(".nav a").forEach((a) => { if (a.dataset.route === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     document.title = TITLES[r];
     if (r === "method") renderMethod();
     if (r === "literature") openLiterature();
+    return true;
   }
 
   // ------------------------------------------------------------------ data
@@ -563,7 +570,10 @@
   // ------------------------------------------------------------------ boot
   async function boot() {
     route();
-    window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); syncScrollSoon(); const m = $("#main"); if (m) m.focus({ preventScroll: true }); }); // move keyboard and screen-reader position into the new view
+    window.addEventListener("hashchange", () => { if (!route()) return; window.scrollTo(0, 0); syncScrollSoon(); const m = $("#main"); if (m) m.focus({ preventScroll: true }); }); // move keyboard and screen-reader position into the new view
+    // F23: the skip link focuses #main and leaves the address alone, so the current view and its title stay (WCAG 2.4.1).
+    const skip = document.querySelector(".skip");
+    if (skip) skip.addEventListener("click", (e) => { const m = $("#main"); if (!m) return; e.preventDefault(); m.focus(); });
     window.addEventListener("resize", syncScrollSoon);
     const results = $("#results");
     if (results && !$("#result-announce")) { // polite live region outside the hidden results block; announces the top line after each analysis
