@@ -10,6 +10,7 @@ network (the synthetic mini index, the committed method card, a calibration vari
 """
 from __future__ import annotations
 
+import copy
 import json
 import os
 import subprocess
@@ -38,16 +39,28 @@ def jsdom_prefix(node) -> str:
     return prefix
 
 
-@pytest.fixture()
-def dom(node, jsdom_prefix, mini_index, tmp_path):
-    """dom(scenario, **spec) -> dict: run one DOM scenario against the page booted on the synthetic mini index."""
+@pytest.fixture(scope="session")
+def dom_runner(node, jsdom_prefix, mini_index, tmp_path_factory):
+    """run(scenario, **spec) -> dict. Booting the page costs seconds on a busy machine, so identical runs are done once per session."""
+    cache: dict[str, dict] = {}
+    workdir = tmp_path_factory.mktemp("dom")
+
     def run(scenario: str, **spec) -> dict:
         spec.setdefault("indexPath", str(mini_index))
-        spec_file = tmp_path / f"{scenario}_{abs(hash(json.dumps(spec, sort_keys=True, default=str)))}.json"
-        spec_file.write_text(json.dumps(spec))
-        env = dict(os.environ, GENOARCH_JSDOM_PREFIX=jsdom_prefix)
-        proc = subprocess.run([node, str(ROOT / "tests" / "js" / "dom_check.mjs"), scenario, str(spec_file)],
-                              capture_output=True, text=True, env=env, timeout=120)
-        assert proc.returncode == 0, proc.stderr[-3000:]
-        return json.loads(proc.stdout)
+        key = scenario + json.dumps(spec, sort_keys=True, default=str)
+        if key not in cache:
+            spec_file = workdir / f"{len(cache)}_{scenario}.json"
+            spec_file.write_text(json.dumps(spec))
+            env = dict(os.environ, GENOARCH_JSDOM_PREFIX=jsdom_prefix)
+            proc = subprocess.run([node, str(ROOT / "tests" / "js" / "dom_check.mjs"), scenario, str(spec_file)],
+                                  capture_output=True, text=True, env=env, timeout=180)
+            assert proc.returncode == 0, proc.stderr[-3000:]
+            cache[key] = json.loads(proc.stdout)
+        return copy.deepcopy(cache[key])
     return run
+
+
+@pytest.fixture()
+def dom(dom_runner):
+    """dom(scenario, **spec) -> dict: one DOM scenario against the page booted on the synthetic mini index."""
+    return dom_runner

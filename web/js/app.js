@@ -105,12 +105,22 @@
       <span class="t-name">${esc(t.name)}</span>
       <a class="t-id" href="${hpoLink(t.id)}">${esc(t.id)}</a>
       <span class="seg" role="group" aria-label="${esc(t.name)} status">
-        <button type="button" data-k="${k}" data-status="present" aria-pressed="${t.status === "present"}">Present</button><button type="button" data-k="${k}" data-status="absent" aria-pressed="${t.status === "absent"}">Absent</button>
+        <button type="button" data-k="${k}" data-status="present" aria-pressed="${t.status === "present"}">Present</button><button type="button" data-k="${k}" data-status="absent" aria-pressed="${t.status === "absent"}" aria-describedby="absent-note">Absent</button>
       </span>
       <button type="button" class="remove" data-remove="${k}" aria-label="Remove ${esc(t.name)}">×</button></li>`).join("");
     const np = presentIds().length, na = absentIds().length;
     $("#term-count").textContent = state.terms.length ? `${np} present, ${na} absent` : "";
     $("#term-empty").hidden = np > 0;
+    updateAbsentNote();
+  }
+  // F03: say what the Absent control does at the current absent weight (beta). At the fitted weight, 0, it leaves the scores, the ranking and p
+  // untouched; the marks are still part of the query, so they are recorded in the export.
+  function updateAbsentNote() {
+    const note = $("#absent-note"); if (!note || !state.engine) return;
+    let beta = 0; try { beta = state.engine.settings(currentOptions()).beta; } catch (e) { beta = 0; } // an invalid setting is reported by run()
+    note.textContent = beta > 0 ? `At absent weight ${num(beta, 2)} (Settings), marking a phenotype Absent lowers the score of diseases that list it. It is also recorded in the export.` :
+      "Marking a phenotype Absent does not change the ranking at the fitted setting (absent weight 0). It is recorded in the export.";
+    note.hidden = !state.terms.length;
   }
   function renderExcluded() {
     $("#excluded-box").hidden = !state.excluded.length;
@@ -128,7 +138,7 @@
     const o = { mode: $("#mode-select").value, universe: document.querySelector('input[name="universe"]:checked').value };
     return state.engine ? state.engine.settings(o).beta : 0;
   }
-  function schedule() { clearTimeout(state.timer); state.timer = setTimeout(run, 180); }
+  function schedule() { clearTimeout(state.timer); updateAbsentNote(); state.timer = setTimeout(run, 180); }
 
   // F01: "answered" or "abstained". The engine sets it; a server result that predates the field (the API response model drops fields it does
   // not declare) gets it derived from the open-world test here, so the page and the export always carry it.
@@ -176,14 +186,17 @@
     const owEval = ((state.method || {}).evaluation || {}).open_world || {}, owRate = owEval.abstain_rate_in_kb, owAuc = owEval.auroc_p_gene_removed_vs_in_kb;
     const owNote = (lead) => owRate == null ? "" : ` ${lead}: in the evaluation (case’s own paper in the index) the test abstained for ${(owRate * 100).toFixed(1)}% of ${owEval.n_cases || "the"} test cases whose disease was in the index` +
       (owAuc == null ? "" : `, and its p-value barely told those cases from cases with the causal gene’s diseases removed (AUROC ${num(owAuc, 3)}; 0.5 is chance)`) + ` (<a href="#method">Method</a>).`;
-    const owP = `p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients`;
+    // F03: p is a fraction of the random patients, so near the cutoff another run could land on the other side. The band comes from the sample count.
+    const borderline = GE.isBorderline(ow.p_value, ow.alpha, ow.samples);
+    const owP = `p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients` +
+      (borderline ? `; borderline: within ${num(GE.borderlineHalfWidth(ow.alpha, ow.samples), 3)} of the ${ow.alpha} cutoff, the sampling error at ${ow.samples} random patients` : "");
     const owText = ow.p_value == null ? "Open-world test off" : ow.abstain ?
       `Not better than random sets (${owP}).${owNote("This does not show that no disease fits")}` :
       `Better than random phenotype sets (${owP}).${owNote("This does not show that the top disease is correct")}`;
     const ann = $("#result-announce");
-    if (ann && abstained) ann.textContent = `Result updated. No top gene or disease is shown: the phenotypes match no disease better than random phenotype sets (p = ${pval(ow.p_value)}). Add more specific phenotype terms, or choose Show candidates anyway.`;
+    if (ann && abstained) ann.textContent = `Result updated. No top gene or disease is shown: the phenotypes match no disease better than random phenotype sets (p = ${pval(ow.p_value)}${borderline ? ", borderline" : ""}). Add more specific phenotype terms, or choose Show candidates anyway.`;
     else if (ann) ann.textContent = "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} model confidence.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +
-      (ow.p_value == null ? "" : ow.abstain ? " Open-world test: abstain, not better than random phenotype sets." : " Open-world test: better than random phenotype sets.");
+      (ow.p_value == null ? "" : ow.abstain ? " Open-world test: abstain, not better than random phenotype sets." : ` Open-world test: better than random phenotype sets${borderline ? ", borderline" : ""}.`);
     const rows = [
       ["Top gene", g ? `<span class="sym">${esc(g.symbol)}</span>, ${mono(pct(g.posterior))} model confidence, derived from the disease probabilities` : "none", ""],
       ["Top disease", d ? `${esc(d.name)} (${mono(d.id)}), ${mono(pct(d.posterior))}` : "none", ""],
@@ -214,7 +227,7 @@
       <td class="id"><a href="${hpoLink(x.id)}">${esc(x.id)}</a></td>
       <td class="num">${num(x.eig_bits, 2)}</td><td class="num">${pct(x.p_present)}</td>
       <td class="act"><button type="button" class="btn" data-add="${esc(x.id)}" data-status="present" aria-label="Mark ${esc(x.name)} present">Present</button>
-        <button type="button" class="btn neutral" data-add="${esc(x.id)}" data-status="absent" aria-label="Mark ${esc(x.name)} absent">Absent</button></td></tr>`).join("") ||
+        <button type="button" class="btn neutral" data-add="${esc(x.id)}" data-status="absent" aria-label="Mark ${esc(x.name)} absent" aria-describedby="absent-note">Absent</button></td></tr>`).join("") ||
       `<tr><td colspan="5" class="empty-row">No informative phenotype is left to ask about for the top diseases.</td></tr>`;
     $("#hyp-list").innerHTML = (res.hypotheses || []).map((h) => `<tr>
       <td class="name"><span class="sym">${esc(h.symbol)}</span><span class="sub-line">Known links: ${h.known_diseases.map((y) => esc(y.name)).join("; ")}</span></td>

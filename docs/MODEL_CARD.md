@@ -88,6 +88,12 @@ under the null but is a weak detector of missing diseases when similar diseases 
 the abstain rate on the same 200 cases is 0.300 (Wilson 95% interval 0.241-0.367; 0.279 for the 43 whose disease left the
 index). The test asks whether a phenotype set resembles any disease more than random sets do, not whether the right
 disease is present, so it does not register the loss of accuracy.
+The random patients are seeded from the similarity mode, disease sources, weights and present terms only. Absent terms are
+not part of the seed (earlier builds included them), so at the fitted absent weight 0 marking a phenotype absent leaves the
+ranking and p unchanged. p is a fraction of R random patients, so it carries binomial sampling error; near the 0.05 cutoff it
+is sqrt(0.05 x 0.95 / R), which is about 0.022 for R = 100. The page marks a p-value within that distance of the cutoff as
+borderline, with the distance computed from the sample count. The open-world figures above were measured with the earlier seed and
+have not been re-run with the present-terms-only seed; the cases that carry absent terms would draw different random patients.
 
 Next-phenotype simulation (192 cases, start from half of the present terms, one question): the top suggestion
 could be answered from the full record in 54 cases and improved the true disease's rank in 44.4% of them (mean

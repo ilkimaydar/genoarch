@@ -223,6 +223,53 @@ SCENARIOS.status_without_field = async (spec) => {
   return out;
 };
 
+// F03: render results whose open-world block is replaced (one boot, one entry of spec.patches after another), to check the p-value display at
+// p values the small fixture cannot produce.
+SCENARIOS.open_world_patched = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const proto = page.window.GenoarchEngine.Engine.prototype, original = proto.analyze;
+  const out = { rows: [] };
+  for (const patch of spec.patches) {
+    proto.analyze = function (...args) {
+      const r = original.apply(this, args);
+      if (r.uncertainty) { Object.assign(r.uncertainty.open_world, patch); r.status = patch.abstain ? "abstained" : "answered"; }
+      return r;
+    };
+    await page.setTerms(spec.terms);
+    out.rows.push(snapshot(page));
+  }
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F03: the Absent control. Set the present terms, add two more terms and mark them Absent: the present set is back to what it was, so at the
+// fitted absent weight the open-world block must be identical. Then raise the absent weight and look at the note again.
+SCENARIOS.absent_toggle = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, byId = (id) => d.getElementById(id), out = {};
+  const view = async () => ({ note: text(byId("absent-note")), note_hidden: byId("absent-note").hidden,
+    described_by: page.qa('#term-list button[data-status="absent"]').map((b) => b.getAttribute("aria-describedby")),
+    next_described_by: page.qa('#next-list button[data-status="absent"]').map((b) => b.getAttribute("aria-describedby")),
+    export: await page.exportJson(), open_world_row: text(page.qa("#summary > div").find((r) => text(r.querySelector("dt")) === "Open-world test").querySelector("dd")) });
+  await page.setTerms(spec.present);
+  out.before = await view();
+  await page.analysis(() => page.paste(spec.extra.join(" ")));
+  for (const id of spec.extra) {
+    const li = page.qa("#term-list li").find((x) => x.textContent.includes(id));
+    await page.analysis(() => page.click(li.querySelector('button[data-status="absent"]')));
+  }
+  out.after = await view();
+  const beta = byId("beta-input");
+  await page.analysis(() => { beta.value = "0.5"; beta.dispatchEvent(new page.window.Event("input", { bubbles: true })); });
+  out.with_beta = await view();
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
 async function main() {
   const [name, specPath] = process.argv.slice(2);
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};

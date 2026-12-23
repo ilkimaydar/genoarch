@@ -321,8 +321,10 @@
     nullTest(q, s, u, comp, score) {
       const kb = this.kb, R = s.null_samples, uidx = u.uidx, nU = uidx.length, nD = kb.nD;
       if (R < 20) return { samples: R, p_value: null, abstain: false, alpha: s.alpha, z: null };
+      // F03: the seed holds the present terms only. Absent terms are not part of it, so at the fitted absent weight (0) marking a phenotype absent
+      // cannot change the random patients or p. The trailing "|" keeps the seed text of inputs without absent terms identical to the earlier format.
       const seedText = `genoarch-null|${s.mode}|${s.universe}|${fixed4(s.beta)}|${fixed4(s.w)}|` +
-        q.present_used.map((p) => kb.termIds[p]).join(",") + "|" + q.absent_used.map((e) => kb.termIds[e]).join(",");
+        q.present_used.map((p) => kb.termIds[p]).join(",") + "|";
       const rng = mulberry32(fnv1a32(seedText));
       const termBins = q.present_used.map((p) => {
         let icp = -Infinity; for (const a of kb.ancestors[p]) if (kb.ic[a] > icp) icp = kb.ic[a];
@@ -615,6 +617,16 @@
     return { ok: problems.length === 0, problems };
   }
 
+  // F03: a permutation p-value is a fraction of R random patients, so it carries binomial sampling error. These helpers serve the page's display;
+  // they do not enter the engine result, so the Python engine has no counterpart. The band is derived from the sample count, never typed in.
+  function pValueSamplingError(p, samples) { return Number.isFinite(p) && samples > 0 ? Math.sqrt(p * (1 - p) / samples) : null; }
+  // Half-width of the "borderline" band around the cutoff alpha: the sampling error of a p-value that sits at alpha, for R random patients.
+  function borderlineHalfWidth(alpha, samples) { return samples > 0 && alpha > 0 && alpha < 1 ? Math.sqrt(alpha * (1 - alpha) / samples) : null; }
+  function isBorderline(p, alpha, samples) {
+    const half = borderlineHalfWidth(alpha, samples);
+    return p != null && half != null && Math.abs(p - alpha) <= half;
+  }
+
   return { Engine, QueryError, ENGINE_VERSION, MODES, UNIVERSES, DEFAULTS, RESEARCH_USE_ONLY, fnv1a32, mulberry32, normalizeHpoId,
-    decodeIndexBytes, base64ToBytes, validateCalibration };
+    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline };
 });

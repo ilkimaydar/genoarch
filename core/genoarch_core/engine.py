@@ -287,10 +287,11 @@ class Engine:
         uidx = u["uidx"]
         if R < 20:
             return {"samples": R, "p_value": None, "abstain": False, "alpha": s["alpha"], "z": None}
-        seed_text = "genoarch-null|{}|{}|{:.4f}|{:.4f}|{}|{}".format(
+        # F03: the seed holds the present terms only, so at the fitted absent weight (0) marking a phenotype absent cannot change the random
+        # patients or p. The trailing "|" keeps the seed text of inputs without absent terms identical to the earlier format.
+        seed_text = "genoarch-null|{}|{}|{:.4f}|{:.4f}|{}|".format(
             s["mode"], s["universe"], s["beta"], s["w"],
             ",".join(kb.term_ids[p] for p in q["present_used"]),
-            ",".join(kb.term_ids[e] for e in q["absent_used"]),
         )
         rng = Mulberry32(fnv1a32(seed_text))
         edges = u["edges"]
