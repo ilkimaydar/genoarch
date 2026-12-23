@@ -575,6 +575,43 @@
   }
   function base64ToBytes(b64) { const bin = atob(b64.replace(/\s+/g, "")); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8; }
 
+  // Shape check for data/calibration.json, run by the page before it builds an Engine (F33). Without a valid file the engine would fall back to
+  // DEFAULTS (T 1.0, OMIM sources only, w 0.1), which is not the documented method, so the page refuses to show a ranking instead.
+  // Never throws and changes nothing; returns { ok, problems } with one short phrase per problem. The Engine constructor does not call it,
+  // so tests and tools may still pass a partial calibration.
+  function validateCalibration(doc) {
+    const isObj = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
+    const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    const finite = (x) => typeof x === "number" && Number.isFinite(x);
+    if (!isObj(doc)) return { ok: false, problems: ["the file does not hold a JSON object"] };
+    const problems = [];
+    if (doc.format !== "genoarch-calibration") problems.push('"format" is not "genoarch-calibration"');
+    if (doc.version !== 1) problems.push('"version" is not 1');
+    if (!MODES.includes(doc.default_mode)) problems.push('"default_mode" is not one of ' + MODES.join(", "));
+    if (typeof doc.default_universe !== "string" || !has(UNIVERSES, doc.default_universe)) problems.push('"default_universe" is not one of ' + Object.keys(UNIVERSES).join(", "));
+    if (doc.params === undefined) problems.push('"params" is missing');
+    else if (!isObj(doc.params)) problems.push('"params" is not an object');
+    else {
+      for (const m of MODES) for (const u of Object.keys(UNIVERSES)) {
+        const p = isObj(doc.params[m]) ? doc.params[m][u] : undefined, at = `params.${m}.${u}`;
+        if (!isObj(p)) { problems.push(`${at} is missing`); continue; }
+        if (!(finite(p.T) && p.T > 0)) problems.push(`${at}.T is not a positive number`);
+        if (!(finite(p.beta) && p.beta >= 0)) problems.push(`${at}.beta is not a number of at least 0`);
+        if (p.w === undefined ? m === "blended" : !(finite(p.w) && p.w >= 0 && p.w <= 1)) problems.push(`${at}.w is not a number from 0 to 1`);
+      }
+    }
+    if (doc.constants !== undefined) {
+      if (!isObj(doc.constants)) problems.push('"constants" is not an object');
+      else {
+        const c = doc.constants;
+        for (const [k, v] of Object.entries(c)) if (has(DEFAULTS, k) && !finite(v)) problems.push(`constants.${k} is not a number`);
+        if (finite(c.alpha) && !(c.alpha > 0 && c.alpha < 1)) problems.push("constants.alpha is not between 0 and 1");
+        if (finite(c.null_samples) && !(Number.isInteger(c.null_samples) && c.null_samples >= 0 && c.null_samples <= 1000)) problems.push("constants.null_samples is not a whole number from 0 to 1000");
+      }
+    }
+    return { ok: problems.length === 0, problems };
+  }
+
   return { Engine, QueryError, ENGINE_VERSION, MODES, UNIVERSES, DEFAULTS, RESEARCH_USE_ONLY, fnv1a32, mulberry32, normalizeHpoId,
-    decodeIndexBytes, base64ToBytes };
+    decodeIndexBytes, base64ToBytes, validateCalibration };
 });

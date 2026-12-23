@@ -35,7 +35,11 @@ least 2 matches of IC >= 3.
 
 With each case's own paper withheld from the evidence, a refit of T by the same procedure on the calibration slice
 gives 0.2478 for the default configuration (fitted: 0.1736), and the best blend weight moves from 0.05 to 0.2 with a
-change of +0.001 in calibration MRR, which the experiment judged immaterial (EVALUATION.md).
+change of +0.001 in calibration MRR, which the experiment judged immaterial (EVALUATION.md). The six refit temperatures
+(all other values unchanged) are stored in `web/data/calibration_strict.json`, an optional file that the page does not
+load by default; using it is a project decision (copy it over `web/data/calibration.json` and run
+`scripts/build_static.py` to regenerate the method card). The page stops with an error message, and shows no
+confidence values, when `data/calibration.json` is missing or invalid; it never falls back to other values.
 
 ## Evaluation (test slice: 6,726 cases, 537 diseases)
 

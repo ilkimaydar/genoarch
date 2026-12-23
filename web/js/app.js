@@ -48,6 +48,25 @@
     if (emb && emb.textContent.trim()) return JSON.parse(emb.textContent);
     try { const r = await fetch(url); return r.ok ? r.json() : null; } catch (e) { return null; }
   }
+  // The calibration file sets the temperature, blend weight and default disease sources behind every confidence value. Without a valid copy
+  // the engine would fall back to other values (T 1.0, OMIM sources only), so the page stops with a visible error and shows no ranking (F33).
+  // The single-file build embeds the file, so offline use is not affected; a page opened from disk already stops at the index.
+  const calibrationError = (what) => new Error(`The calibration file ${what}. Genoarch does not show confidence values without it. Reload the page; if this message stays, the site files are incomplete.`);
+  async function loadCalibration() {
+    const emb = document.getElementById("ga-calibration");
+    let doc;
+    if (emb && emb.textContent.trim()) {
+      try { doc = JSON.parse(emb.textContent); } catch (e) { throw calibrationError("is not valid JSON"); }
+    } else {
+      let res;
+      try { res = await fetch("data/calibration.json"); } catch (e) { throw calibrationError("could not be loaded"); }
+      if (!res.ok) throw calibrationError(`could not be loaded (HTTP ${res.status})`);
+      try { doc = await res.json(); } catch (e) { throw calibrationError("is not valid JSON"); }
+    }
+    const check = GE.validateCalibration(doc);
+    if (!check.ok) throw calibrationError("is not valid: " + check.problems.join("; "));
+    return doc;
+  }
 
   // ------------------------------------------------------------------ scroll regions
   // A table wrapper that scrolls sideways (narrow screens) must be reachable by keyboard and have a name (WCAG 2.1.1, axe scrollable-region-focusable).
@@ -315,6 +334,13 @@
     disease_top1: "0.232 (0.175-0.284)", disease_top10: "0.393 (0.324-0.453)", disease_mrr: "0.289 (0.228-0.344)",
     ece_15: "0.090 (0.065-0.126)", auroc: "0.824 (0.783-0.859)", coverage: "0.249", accuracy_answered: "0.570 (0.454-0.656)",
   };
+  // The one sentence beside the confidence values (F33). Its figures come from LPO above, so they have a single source in this file.
+  const STRICT_VARIANT = "strict-leave-publication-out"; // the optional data/calibration_strict.json carries this marker in its "variant" field
+  const firstNumber = (s) => String(s).split(" ")[0];
+  function confidenceNote(strict) {
+    return strict ? `Confidence uses a temperature refit with the case’s own paper removed from the index (<a href="#method">Method</a>).` :
+      `Confidence is calibrated on the full index; with the case’s own paper removed, top-1 accuracy was ${firstNumber(LPO.disease_top1)} (disease) and ${firstNumber(LPO.gene_top1)} (gene) (<a href="#method">Method</a>).`;
+  }
   function renderMethod() {
     const m = state.method, box = $("#method-body");
     if (!m) { box.innerHTML = state.engine ? `<p class="status">The method card is not available in this build.</p>` : `<p class="status">Loading the method card…</p>`; return; }
@@ -498,13 +524,15 @@
     setupSearch(); setupControls();
     if (GL) setupLiterature();
     try {
-      const [doc, cal, mc] = await Promise.all([loadIndex(), loadJSON("ga-calibration", "data/calibration.json"), loadJSON("ga-method", "data/method_card.json")]);
-      state.calibration = cal || {}; state.method = mc;
+      const [doc, cal, mc] = await Promise.all([loadIndex(), loadCalibration(), loadJSON("ga-method", "data/method_card.json")]);
+      state.calibration = cal; state.method = mc;
       state.engine = new GE.Engine(doc, state.calibration);
       const meta = state.engine.kb.meta, counts = meta.counts || {}, ann = (meta.annotation_header || {}).version;
-      const fo = state.calibration.fitted_on || {};
+      const fo = state.calibration.fitted_on || {}, strict = state.calibration.variant === STRICT_VARIANT;
       $("#data-line").innerHTML = `HPO release ${mono(meta.ontology_version)}, annotations ${mono(ann)}: ${nf(counts.terms)} phenotype terms, ${nf(counts.diseases)} diseases and ${nf(counts.genes)} genes.` +
-        (fo.n_cases ? ` Confidence temperature fitted on ${nf(fo.n_cases)} Phenopacket Store cases (<a href="#method">evaluation and limits</a>).` : "");
+        (strict ? ` Confidence temperature refit with the case’s own paper removed from the index (strict variant; <a href="#method">evaluation and limits</a>).` :
+          fo.n_cases ? ` Confidence temperature fitted on ${nf(fo.n_cases)} Phenopacket Store cases (<a href="#method">evaluation and limits</a>).` : "");
+      $("#confidence-note").innerHTML = confidenceNote(strict);
       $("#footer-versions").textContent = `Genoarch engine ${GE.ENGINE_VERSION}, HPO ${meta.ontology_version}, annotations ${ann}`;
       applyDefaults();
       loadExample("marfan", true);
