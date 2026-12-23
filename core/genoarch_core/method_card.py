@@ -16,7 +16,7 @@ def method_card(engine: Engine) -> dict:
         "engine_version": ENGINE_VERSION,
         "research_use_only": RESEARCH_USE_ONLY,
         "intended_use": "Research prioritisation of candidate diseases and genes for undiagnosed cases from a set of HPO phenotype terms, "
-                        "with calibrated uncertainty, suggested next phenotypes to examine and gene-association hypotheses.",
+                        "with a model confidence, suggested next phenotypes to examine and gene-association hypotheses.",
         "not_intended_for": ["clinical diagnosis or treatment decisions", "screening of individuals", "use as a medical device",
                              "variant interpretation (no genotype input in this version)"],
         "inputs": "HPO term identifiers marked present or absent (Phenotypic abnormality subtree, HP:0000118). "
@@ -35,7 +35,8 @@ def method_card(engine: Engine) -> dict:
                          "of the true disease on the calibration slice (temperature scaling).",
             "gene_posterior": "P(g) = sum over linked diseases D of P(D) / k(D), k(D) = number of genes linked to D. "
                               "Mass on diseases without a linked gene is reported as no_known_gene_mass.",
-            "uncertainty": "Top-1 posterior (calibrated confidence), top-1 margin, Shannon entropy (bits and normalised).",
+            "uncertainty": "Top-1 posterior (model confidence from the temperature-scaled softmax; over-confident when the case's own "
+                           "paper is withheld from the evidence, see Evaluation), top-1 margin, Shannon entropy (bits and normalised).",
             "open_world": "Permutation null: each present term is replaced by a random directly-annotated term from the same "
                           "IC decile (R null patients, seeded). Per-disease scores are standardised by the null mean and "
                           "variance plus a pooled variance floor (leave-one-out for null patients); statistic = maximum "
@@ -72,13 +73,20 @@ def method_card(engine: Engine) -> dict:
             "The evaluation uses solved phenopacket cases (Phenopacket Store 0.1.27) as a retrospective proxy for undiagnosed cases; "
             "no open cohort of truly undiagnosed patients is available to us, so the reported metrics describe solved, published cases "
             "and performance on undiagnosed cohorts is expected to be lower.",
-            "Calibration was fitted on one disease-disjoint slice of Phenopacket Store; confidence values may be miscalibrated "
-            "for other populations or phenotyping styles.",
+            "The reported accuracy was measured with the case's own source paper in the index (inflated by source-publication "
+            "overlap): for 5,346 of the 6,726 test cases (79.5%) that paper is cited by the annotation rows of the case's own "
+            "disease. With the paper withheld (strict leave-publication-out), disease top-1 is 0.232 (95% CI 0.175-0.284) and "
+            "gene top-1 is 0.305 (0.244-0.360) instead of 0.613 and 0.658. What was not tested is listed in docs/EVALUATION.md.",
+            "The confidence temperature was fitted on one disease-disjoint slice of Phenopacket Store with the case's own paper in "
+            "the index; with that paper withheld the confidence values are over-confident (mean top-1 confidence 0.318 against "
+            "disease top-1 accuracy 0.232), and they may be miscalibrated for other populations or phenotyping styles.",
             "The open-world test detects phenotype sets not better matched than random sets of similar specificity; "
             "it is not a reliable detector of novel diseases when similar known diseases exist.",
             "Gene hypotheses are generated from phenotype overlap only and are not evidence of causality.",
             "OMIM and Orphanet entries for the same condition are not merged in the 'all' universe.",
         ],
-        "license": "Code: MIT (see LICENSE). Data: HPO release files (hpo.jax.org) used unchanged; see docs/DATA_CARD.md.",
+        "license": "Code: MIT (see LICENSE); the MIT licence covers the source code only. Data: the index in web/data/ is derived from "
+                  "HPO release files (hpo.jax.org; release versions under Data above), not a copy of them; the processing steps are "
+                  "in docs/DATA_CARD.md and the third-party terms in NOTICE.",
         "ai_use_disclosure": AI_USE,
     }
