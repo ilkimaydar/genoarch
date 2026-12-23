@@ -1,0 +1,188 @@
+"""Release and community files: one version everywhere, an honest change log, no way to publish the static build to Hugging Face,
+placeholders instead of invented values, and no addresses, tokens or emoji in the files written for the scope and release work."""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+TOKEN = re.compile(r"\b(?:hf_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b")
+PROXY_URL = re.compile(r"https?://[^\s)\"']*(?:ezproxy|idm\.oclc|\.proxy\.)", re.I)
+EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]")
+ORCID = re.compile(r"\b\d{4}-\d{4}-\d{4}-\d{3}[\dX]\b")
+
+# Files written or rewritten by the scope, roadmap and release work. They carry no address, token, proxy URL or emoji.
+WRITTEN_FILES = [
+    "README.md", "CHANGELOG.md", "SECURITY.md", "CONTRIBUTING.md", "CITATION.cff", "docs/RELEASING.md", "docs/ARCHITECTURE-HF.md",
+    "docs/DEPLOY.md", "docs/ARCHITECTURE.md", "docs/DESIGN.md", "docs/ADOPTION.md",
+    ".github/pull_request_template.md", ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/data_or_literature_report.yml",
+    ".github/ISSUE_TEMPLATE/config.yml", ".github/workflows/hf-space.yml",
+    "web/roadmap.html", "web/js/roadmap.js", "web/data/roadmap.json", "web/sitemap.xml",
+    "scripts/build_roadmap_md.py", "tests/core/test_roadmap.py", "tests/core/test_release_hygiene.py", "tests/js/roadmap_check.mjs",
+    "tests/js/test_roadmap_js.py",
+]
+# Text files that may mention the public address or the brand domain, and the one document that lists them (docs/RELEASING.md).
+SCAN_SUFFIXES = {".md", ".py", ".js", ".mjs", ".html", ".xml", ".toml", ".yml", ".yaml", ".cff", ".json", ".txt", ".sh", ".cfg", ""}
+SKIP_DIRS = {".git", "dist", "data", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache", ".venv", "venv"}
+ADDRESSES = ("ilkimaydar.github.io", "genoarch.ai")
+
+
+def text(rel: str) -> str:
+    return (ROOT / rel).read_text(encoding="utf-8")
+
+
+def first(pattern: str, rel: str, flags: int = re.M) -> str:
+    m = re.search(pattern, text(rel), flags)
+    assert m, f"{pattern!r} not found in {rel}"
+    return m.group(1)
+
+
+def test_version_is_the_same_everywhere():
+    version = first(r'^version = "([^"]+)"', "pyproject.toml")
+    assert re.fullmatch(r"\d+\.\d+\.\d+", version)
+    found = {
+        "core engine": first(r'^ENGINE_VERSION = "([^"]+)"', "core/genoarch_core/engine.py"),
+        "web engine": first(r'const ENGINE_VERSION = "([^"]+)"', "web/js/engine.js"),
+        "footer default": first(r'id="footer-versions">Genoarch engine ([^<]+)<', "web/index.html"),
+        "docker-compose": first(r"image: genoarch:(\S+)", "docker-compose.yml"),
+        "citation": first(r"^version: (\S+)", "CITATION.cff"),
+        "model card": first(r"^# Model card: Genoarch engine (\S+)", "docs/MODEL_CARD.md"),
+        "changelog": first(r"^## \[(\d+\.\d+\.\d+)\]", "CHANGELOG.md"),
+    }
+    assert {k: v for k, v in found.items() if v != version} == {}, (version, found)
+    make_tags = set(re.findall(r"genoarch:(\d+\.\d+\.\d+)", text("Makefile")))
+    assert make_tags == {version}
+
+
+def test_changelog_follows_keep_a_changelog_and_does_not_claim_a_release_that_does_not_exist():
+    log = text("CHANGELOG.md")
+    assert log.startswith("# Changelog\n")
+    assert "Keep a Changelog" in log and "Semantic Versioning" in log
+    headings = re.findall(r"^## (.+)$", log, re.M)
+    assert headings[0] == "[Unreleased]"
+    assert re.fullmatch(r"\[\d+\.\d+\.\d+\] - (?:unreleased|\d{4}-\d{2}-\d{2})", headings[1]), headings[1]
+    allowed = {"Added", "Changed", "Deprecated", "Removed", "Fixed", "Security", "Numbers that moved", "Known limitations"}
+    assert set(re.findall(r"^### (.+)$", log, re.M)) <= allowed
+    if headings[1].endswith("unreleased"):
+        assert not re.search(r"^\[[^\]]+\]: https?://", log, re.M)  # no compare link to a tag that does not exist
+    assert "research use only" in log.lower()
+    section = log[log.index("## [0.1.0]"):]
+    assert "### Known limitations" in section and "### Numbers that moved" in section
+    for number in ("0.613", "0.232", "0.658", "0.305"):
+        assert number in section, number
+
+
+def test_releasing_guide_covers_the_release_path():
+    guide = re.sub(r"\s+", " ", text("docs/RELEASING.md"))
+    for needle in ("Semantic Versioning", "make check", "scripts/build_static.py", "git diff --exit-code -- web/data", "git tag -a", "GitHub Release",
+                   ".github/workflows/pages.yml", "does not wait for CI", "approves every push", "Never move or delete a published tag",
+                   "build_roadmap_md.py --check", "Numbers that moved", "custom domain", "No tag or GitHub Release exists yet"):
+        assert needle in guide, needle
+
+
+def test_security_policy_gives_a_placeholder_route_and_no_address():
+    policy = text("SECURITY.md")
+    flat = re.sub(r"\s+", " ", policy).lower()
+    assert "PLACEHOLDER" in policy
+    assert not EMAIL.search(policy)
+    assert "research use only" in flat
+    assert "do not open a public issue" in flat
+
+
+def test_issue_forms_and_pull_request_template_repeat_the_research_use_reminder():
+    for rel in (".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/data_or_literature_report.yml", ".github/pull_request_template.md"):
+        flat = re.sub(r"\s+", " ", text(rel)).lower()
+        assert "research use only" in flat, rel
+        assert "not a medical device" in flat, rel
+        assert "patient data" in flat, rel
+    pr = text(".github/pull_request_template.md")
+    assert "CONTRIBUTING.md" in pr and (ROOT / "CONTRIBUTING.md").is_file()  # the template no longer points at a missing file
+    assert "make roadmap" in pr and "CHANGELOG.md" in pr
+    config = text(".github/ISSUE_TEMPLATE/config.yml")
+    assert "blank_issues_enabled: false" in config and "/security/policy" in config
+
+
+def test_hf_workflow_cannot_publish_the_static_build():
+    wf = text(".github/workflows/hf-space.yml")
+    for forbidden in ("secrets.", "HF_TOKEN", "huggingface_hub", "upload_folder", "create_repo", "build_static", "dist/hf-space\"", "actions/checkout",
+                      "pip install"):
+        assert forbidden not in wf, forbidden
+    body = "\n".join(line for line in wf.splitlines() if not line.lstrip().startswith("#"))
+    assert re.search(r"^on:\n  workflow_dispatch:\n", body, re.M)
+    assert not re.search(r"^\s+(push|pull_request|schedule|workflow_run|release):", body, re.M)
+    assert "permissions: {}" in body
+    assert "exit 1" in body  # a manual run fails loudly instead of looking like a deployment
+    assert "docs/ARCHITECTURE-HF.md" in wf
+    yaml = pytest.importorskip("yaml")
+    parsed = yaml.safe_load(wf)
+    triggers = parsed.get("on") or parsed.get(True)
+    assert set(triggers) == {"workflow_dispatch"}
+    assert parsed["permissions"] == {}
+    for job in parsed["jobs"].values():
+        assert all("uses" not in step for step in job["steps"])
+    for name in ("ci.yml", "pages.yml"):
+        assert "huggingface" not in text(f".github/workflows/{name}").lower(), name
+
+
+def test_every_workflow_file_parses():
+    yaml = pytest.importorskip("yaml")
+    for path in sorted((ROOT / ".github").rglob("*.yml")):
+        assert isinstance(yaml.safe_load(path.read_text(encoding="utf-8")), dict), path.name
+
+
+def test_make_lint_and_ci_syntax_check_every_script_of_the_website():
+    for rel in ("Makefile", ".github/workflows/ci.yml"):
+        body = text(rel)
+        for script in sorted((ROOT / "web" / "js").glob("*.js")):
+            assert f"node --check web/js/{script.name}" in body, (rel, script.name)
+
+
+def test_citation_file_uses_placeholders_not_invented_values():
+    cff = text("CITATION.cff")
+    for key in ("cff-version: 1.2.0", "message:", "title:", "authors:", "repository-code:", "license: MIT", "type: software"):
+        assert key in cff, key
+    assert "[AUTHORS: to be completed by the project owner]" in cff
+    assert not ORCID.search(cff)  # no ORCID iD is written out
+    live = [line for line in cff.splitlines() if not line.lstrip().startswith("#")]
+    assert not any(line.startswith(("doi:", "date-released:")) for line in live)  # no invented DOI or release date
+    assert not EMAIL.search(cff)
+    yaml = pytest.importorskip("yaml")
+    parsed = yaml.safe_load(cff)
+    assert parsed["authors"] == [{"name": "[AUTHORS: to be completed by the project owner]"}]
+    assert parsed["repository-code"] == "https://github.com/ilkimaydar/genoarch"
+    assert str(parsed["version"]) == first(r'^version = "([^"]+)"', "pyproject.toml")
+
+
+def test_public_addresses_appear_only_in_the_files_the_releasing_guide_lists():
+    guide = text("docs/RELEASING.md")
+    listed = set(re.findall(r"^\* `([^`]+)`", guide[guide.index("## Moving to a custom domain"):], re.M))
+    holders = set()
+    for path in sorted(ROOT.rglob("*")):
+        parts = path.relative_to(ROOT).parts
+        rel = "/".join(parts)
+        if not path.is_file() or SKIP_DIRS & set(parts) or path.suffix not in SCAN_SUFFIXES:
+            continue
+        # The guide itself, the tests (they name the address to check it) and generated or logged records (which may quote the
+        # addresses of cited work) are not scanned.
+        if rel in ("docs/RELEASING.md", "docs/LITERATURE.md") or rel.startswith(("tests/", "web/data/", "docs/evaluation/")):
+            continue
+        try:
+            body = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        if any(address in body for address in ADDRESSES):
+            holders.add(rel)
+    assert holders == listed, (sorted(holders - listed), sorted(listed - holders))
+
+
+@pytest.mark.parametrize("rel", WRITTEN_FILES)
+def test_written_files_carry_no_address_token_proxy_url_or_emoji(rel):
+    body = text(rel)
+    assert not EMAIL.search(body), EMAIL.search(body)
+    assert not TOKEN.search(body)
+    assert not PROXY_URL.search(body)
+    assert not EMOJI.search(body)

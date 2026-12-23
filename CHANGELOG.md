@@ -1,0 +1,66 @@
+# Changelog
+
+All notable changes to Genoarch are recorded here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/),
+and version numbers follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) as described in
+[docs/RELEASING.md](docs/RELEASING.md).
+
+Genoarch is for research use only. A release is a labelled snapshot of the code and data, not a clinical validation, and it says
+nothing about what the platform might later do: only part of Step 1 is built (see the status table in [README.md](README.md)).
+
+## [Unreleased]
+
+## [0.1.0] - unreleased
+
+Proposed first release. No tag or GitHub release exists yet; the project owner chooses the date and creates the tag (see
+docs/RELEASING.md). When the tag is made, replace "unreleased" in the heading above with the date and add the compare links at the
+bottom of this file.
+
+### Added
+
+- Step 1 of the roadmap, ranking of candidate diseases and genes from Human Phenotype Ontology (HPO) terms, in two copies of one
+  engine: Python (`core/genoarch_core`, numpy only) and JavaScript (`web/js/engine.js`). On the 20 fixed parity patients the two
+  produce the same rankings (see "Parity" in the README).
+- Model confidence, an open-world (abstain) flag, next-phenotype suggestions and gene-association hypotheses with their evidence.
+- A static web app (Analyze, Method, Literature, About, Legal) that runs the analysis in the browser and loads no third-party
+  resource; a single-file build; a GitHub Pages workflow; a FastAPI service with OpenAPI documentation; a Docker image; a CI
+  workflow.
+- A literature library of 619 records (checked 2026-11-30) with a filterable page and `docs/LITERATURE.md`.
+- Data, model and evaluation documents: `docs/DATA_CARD.md`, `docs/MODEL_CARD.md`, `docs/EVALUATION.md`, `NOTICE`.
+- A roadmap page (`web/roadmap.html`, data in `web/data/roadmap.json`) and a README status table generated from the same data
+  (`make roadmap`). The 39 items (6 foundations, 22 steps, 11 layers) are marked built, specified or planned; only Step 1 is
+  built, and tests keep the README, the page and the data in agreement and fail if any other item is marked built.
+- Release and community files: this change log, `docs/RELEASING.md`, `SECURITY.md` (the private reporting route is a placeholder
+  until the owner enables it), `CONTRIBUTING.md`, `CITATION.cff` (author, ORCID iD and DOI are placeholders), issue and pull
+  request templates that repeat the research-use-only reminder.
+- `docs/ARCHITECTURE-HF.md`, which states what the Hugging Face Space is for: the compute, model and data layer later, not a
+  second copy of the website.
+
+### Changed
+
+- The README states the whole intended scope and leads with the status table; it no longer reads as a candidate-disease search
+  only.
+- The Hugging Face workflow (`.github/workflows/hf-space.yml`) can no longer publish the static front-end build. It is manual only
+  and stops with an explanation. The Space itself was not changed; rebuilding it needs the owner's action (docs/ARCHITECTURE-HF.md).
+- The package, API and Space-template descriptions no longer say "calibrated uncertainty"; they say model confidence, in line with
+  the evidence wording below.
+- The sitemap lists the roadmap page, and the About page has a Scope section.
+
+### Numbers that moved
+
+- Disease top-1 0.613 and gene top-1 0.658 are labelled as measured with the case's own paper in the index (inflated by
+  source-publication overlap). The strict leave-publication-out figures, disease top-1 0.232 (95% CI 0.175-0.284) and gene top-1
+  0.305 (0.244-0.360), are shown beside them in the README, the Method page, the Legal page, the Model card and `docs/EVALUATION.md`.
+- At the reported temperature the strict posteriors are over-confident (mean top-1 confidence 0.318 against disease top-1 accuracy
+  0.232). The strict figures come from an internal analysis that has not been peer reviewed and whose scripts are not in this
+  repository.
+
+### Fixed
+
+- The pull request template pointed at a `CONTRIBUTING.md` that did not exist; the file now exists.
+
+### Known limitations
+
+- Only the ranking part of Step 1 is built. Every other step, foundation and layer is a written specification or a plan.
+- The accuracy figures describe solved, published cases (Phenopacket Store 0.1.27), not undiagnosed patients.
+- The GitHub Pages workflow deploys on every push to `main` without waiting for the CI workflow.
+- The Hugging Face Space holds a static copy of the site from an earlier build and may show older text and figures than this repository.

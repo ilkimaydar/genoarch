@@ -56,7 +56,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Genoarch API",
     version=ENGINE_VERSION,
-    description="HPO-based disease and gene ranking with calibrated uncertainty, next-best-phenotype suggestions and "
+    description="HPO-based disease and gene ranking with a model confidence, next-best-phenotype suggestions and "
                 "gene-association hypotheses. " + RESEARCH_USE_ONLY,
     lifespan=lifespan,
     docs_url="/docs",
@@ -96,7 +96,7 @@ def hpo_search(q: str = Query(..., min_length=1, max_length=200, description="la
 
 @app.post("/rank", response_model=RankResponse, tags=["analysis"])
 def rank(req: AnalyzeRequest) -> dict:
-    """Ranked diseases and genes with calibrated posteriors, uncertainty, open-world test and evidence."""
+    """Ranked diseases and genes with posteriors (model confidence), uncertainty, open-world test and evidence."""
     return _run(req, ("rank",))
 
 

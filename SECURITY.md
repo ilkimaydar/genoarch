@@ -1,0 +1,32 @@
+# Security policy
+
+Genoarch is research software, for research use only. It is not a medical device. The website analyzes Human Phenotype Ontology
+(HPO) terms inside your browser and loads nothing from other hosts; the optional API does not store the terms it receives (see the
+Legal page of the website). There are no user accounts.
+
+## Supported versions
+
+Fixes go to the latest commit on `main`, which is the website, and to the newest tagged release once one exists. No tag exists yet.
+
+## Reporting a vulnerability
+
+Please do not open a public issue for a security problem, and do not post exploit details in public.
+
+Private reporting route: **[PLACEHOLDER: GitHub private vulnerability reporting for this repository. The repository owner has to
+enable it in the repository settings before this route exists.]** This file deliberately contains no e-mail address.
+
+Until the route is enabled, open a public issue titled "Security contact request" that contains no technical details, and the
+owner will arrange a private channel.
+
+A useful report names the affected file or page, the steps to reproduce with synthetic data only, the version or commit, and the
+impact you expect. Never send real patient data.
+
+Maintenance is on a best-effort basis. No response time is promised.
+
+## Scope
+
+In scope: the code in this repository, its build and deployment workflows, and the website built from it.
+
+Out of scope: third-party data sources and services (the HPO project, GitHub, Hugging Face), and any clinical use of the output,
+which is not permitted. A wrong or overstated research claim is not a security problem; use the "Data, claim or literature report"
+issue form for it.
