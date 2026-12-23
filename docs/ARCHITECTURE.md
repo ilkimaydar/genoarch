@@ -17,8 +17,9 @@
 | `web/js/app.js`, `web/index.html`, `web/css/app.css` | Static web app (Analyze, Method, Literature, About, Legal); interface rules in `docs/DESIGN.md` |
 | `web/js/literature.js` | Pure helpers of the Literature page: link builder, filter, stable sort, CSV and RIS text (no DOM, tested under Node) |
 | `web/data/literature.json` | Literature records and counts, built by `scripts/build_literature_json.py`; `docs/LITERATURE.md` is generated from it |
+| `web/roadmap.html`, `web/js/roadmap.js`, `web/data/roadmap.json` | Roadmap page (a page of its own, linked from the navigation): the status of every foundation, step and layer, filtered by phase and status. `scripts/build_roadmap_md.py` writes the README status tables from the same data file (`make roadmap`) |
 | `web/fonts/` | IBM Plex Sans and Mono (latin woff2) and their SIL Open Font License text, served from the same origin |
-| `scripts/` | Index build, calibration and evaluation, parity check, static build, data download, literature validation and builders |
+| `scripts/` | Index build, calibration and evaluation, parity check, static build, data download, literature validation and builders, README status tables |
 
 ## Data flow
 
@@ -77,3 +78,14 @@ index embedded in the page (single-file build) or `data/index.json.gz`, the cali
 `data/literature.json` (or its embedded copy) the first time it is opened and shows "No records are loaded." when the file is missing or empty.
 When served by the FastAPI app it offers an optional server mode (`POST /analyze`); otherwise all computation
 stays in the browser. Interface rules: `docs/DESIGN.md`.
+
+The Roadmap page, `roadmap.html`, is not a route of this single-page app: the navigation link has no `data-route`, the page loads
+`data/roadmap.json` with one same-origin request, and its links back to the app are `index.html#<route>`. The single-file build
+has no neighbouring `roadmap.html`, so `scripts/build_static.py` points the Roadmap links of that file at the public site
+(`SITE_URL`).
+
+## Planned layers
+
+Only the browser front end and the Python and API copies of the engine exist. The plan adds a compute, model and data layer on
+Hugging Face (`docs/ARCHITECTURE-HF.md`) and an identity and database layer behind typed interfaces. Their status is in the README
+status table; none of them is built.

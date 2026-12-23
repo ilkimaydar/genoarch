@@ -31,6 +31,7 @@ jobs:
           node --check web/js/engine.js
           node --check web/js/app.js
           node --check web/js/literature.js
+          node --check web/js/roadmap.js
       - name: Tests (core, API, JS parity on the mini fixture, real-index smoke test)
         run: python -m pytest -q
       - name: Static build is current (committed method card and data unchanged by the build)
