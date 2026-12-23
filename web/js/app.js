@@ -171,12 +171,15 @@
     setStatus(warn.join(" "));
     $("#results").hidden = false;
     const g = res.genes[0], d = res.diseases[0];
-    // The test compares the patient's best disease score with random phenotype sets; it does not show that the top disease is correct.
-    const owEval = ((state.method || {}).evaluation || {}).open_world || {}, owRate = owEval.abstain_rate_in_kb;
-    const owNote = owRate == null ? "" : ` This does not show that the top disease is correct: in the evaluation, with the case’s own paper in the index, the test abstained for ${(owRate * 100).toFixed(1)}% of ${owEval.n_cases || "the"} test cases whose disease was in the index (<a href="#method">Method</a>).`;
+    // The test compares the patient's best disease score with random phenotype sets; it does not show that the top disease is correct, and an
+    // abstention does not show that no disease fits (F02). The figures in the sentence come from the method card (the evaluation logs).
+    const owEval = ((state.method || {}).evaluation || {}).open_world || {}, owRate = owEval.abstain_rate_in_kb, owAuc = owEval.auroc_p_gene_removed_vs_in_kb;
+    const owNote = (lead) => owRate == null ? "" : ` ${lead}: in the evaluation (case’s own paper in the index) the test abstained for ${(owRate * 100).toFixed(1)}% of ${owEval.n_cases || "the"} test cases whose disease was in the index` +
+      (owAuc == null ? "" : `, and its p-value barely told those cases from cases with the causal gene’s diseases removed (AUROC ${num(owAuc, 3)}; 0.5 is chance)`) + ` (<a href="#method">Method</a>).`;
+    const owP = `p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients`;
     const owText = ow.p_value == null ? "Open-world test off" : ow.abstain ?
-      `Abstain: not better than random phenotype sets (p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients)` :
-      `Better than random phenotype sets (p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients).${owNote}`;
+      `Not better than random sets (${owP}).${owNote("This does not show that no disease fits")}` :
+      `Better than random phenotype sets (${owP}).${owNote("This does not show that the top disease is correct")}`;
     const ann = $("#result-announce");
     if (ann && abstained) ann.textContent = `Result updated. No top gene or disease is shown: the phenotypes match no disease better than random phenotype sets (p = ${pval(ow.p_value)}). Add more specific phenotype terms, or choose Show candidates anyway.`;
     else if (ann) ann.textContent = "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} model confidence.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +

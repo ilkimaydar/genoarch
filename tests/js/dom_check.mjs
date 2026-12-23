@@ -58,11 +58,12 @@ async function bootPage(spec) {
     }
     return new Response("not found", { status: 404 });
   });
-  const files = { "data/index.json.gz": spec.indexPath, "data/method_card.json": join(WEB, "data", "method_card.json") };
+  const files = { "data/index.json.gz": spec.indexPath };
   const fakeFetch = async (url) => {
     const u = String(url).replace(/^https?:\/\/[^/]+\//, "").split(/[?#]/)[0];
     requests.push(u);
     if (u === "data/calibration.json") return calibrationResponse(spec);
+    if (u === "data/method_card.json") return response(spec.methodBody ? JSON.stringify(spec.methodBody) : readFileSync(join(WEB, "data", "method_card.json")));
     if (u === "data/literature.json") return response("not found", 404); // the Literature view is not under test
     if (files[u]) return response(readFileSync(files[u]));
     return response("not found", 404); // includes "health": there is no API server here
@@ -162,6 +163,7 @@ SCENARIOS.calibration_boot = async (spec) => {
 function snapshot(page) {
   const d = page.document, byId = (id) => d.getElementById(id), t = (id) => text(byId(id));
   const row = (label) => { const r = page.qa("#summary > div").find((x) => text(x.querySelector("dt")) === label); return r ? text(r.querySelector("dd")) : null; };
+  const rowEl = (label) => page.qa("#summary > div").find((x) => text(x.querySelector("dt")) === label) || null;
   const btn = byId("show-candidates");
   const controls = btn ? (btn.getAttribute("aria-controls") || "").split(/\s+/).filter(Boolean) : [];
   return {
@@ -169,6 +171,7 @@ function snapshot(page) {
     status_line: t("status"), status_error: byId("status").classList.contains("error"),
     refusal_hidden: byId("refusal") ? byId("refusal").hidden : null, refusal_text: t("refusal-text"), refusal_next: t("refusal-next"),
     summary_labels: page.qa("#summary dt").map((x) => text(x)), top_gene_row: row("Top gene"), top_disease_row: row("Top disease"), open_world_row: row("Open-world test"),
+    open_world_links: rowEl("Open-world test") ? Array.from(rowEl("Open-world test").querySelectorAll("a")).map((a) => a.getAttribute("href")) : [],
     candidates_hidden: byId("candidates") ? byId("candidates").hidden : null, evidence_hidden: byId("evidence-section") ? byId("evidence-section").hidden : null,
     button: btn ? { text: text(btn), expanded: btn.getAttribute("aria-expanded"), controls, controls_exist: controls.every((id) => !!byId(id)), type: btn.getAttribute("type") } : null,
     gene_rows: page.qa("#gene-list tr").length, disease_rows: page.qa("#disease-list tr").length, next_rows: page.qa("#next-list tr").length, hyp_rows: page.qa("#hyp-list tr").length,
