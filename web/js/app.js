@@ -19,7 +19,7 @@
   const hpoLink = (id) => `https://hpo.jax.org/browse/term/${encodeURIComponent(id)}`;
   const mono = (s) => `<span class="mono">${esc(s)}</span>`;
   const state = { engine: null, calibration: {}, method: null, terms: [], excluded: [], result: null, selected: 0,
-    useServer: false, timer: null, token: 0, betaTouched: false };
+    useServer: false, timer: null, token: 0, betaTouched: false, showCandidates: false };
 
   // ------------------------------------------------------------------ routing
   function route() {
@@ -130,6 +130,15 @@
   }
   function schedule() { clearTimeout(state.timer); state.timer = setTimeout(run, 180); }
 
+  // F01: "answered" or "abstained". The engine sets it; a server result that predates the field (the API response model drops fields it does
+  // not declare) gets it derived from the open-world test here, so the page and the export always carry it.
+  function withStatus(res) {
+    if (res && !res.status && res.uncertainty && res.uncertainty.open_world) res.status = res.uncertainty.open_world.abstain ? "abstained" : "answered";
+    return res;
+  }
+  // What "Copy results as JSON" puts on the clipboard: the result as computed, with engine and status first.
+  const exportDocument = (res) => Object.assign({ engine: res.engine, status: res.status }, res);
+
   async function run() {
     if (!state.engine) return;
     const present = presentIds(), absent = absentIds();
@@ -147,7 +156,7 @@
         res = j;
       } else res = state.engine.analyze(present, absent, opts);
       if (token !== state.token) return;
-      state.result = res; state.selected = 0;
+      state.result = withStatus(res); state.selected = 0;
       renderResults();
     } catch (e) { if (token !== state.token) return; /* a newer analysis owns the status line */ setStatus(e.message || String(e), true); $("#results").hidden = true; }
   }
@@ -157,6 +166,7 @@
 
   function renderResults() {
     const res = state.result, u = res.uncertainty, ow = u.open_world, s = res.settings;
+    const abstained = res.status === "abstained";
     const warn = res.query.warnings.concat(res.query.unresolved.map((x) => `${x.input} was not used (${x.status.replace("_", " ")}).`));
     setStatus(warn.join(" "));
     $("#results").hidden = false;
@@ -168,16 +178,23 @@
       `Abstain: not better than random phenotype sets (p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients)` :
       `Better than random phenotype sets (p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients).${owNote}`;
     const ann = $("#result-announce");
-    if (ann) ann.textContent = "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} model confidence.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +
+    if (ann && abstained) ann.textContent = `Result updated. No top gene or disease is shown: the phenotypes match no disease better than random phenotype sets (p = ${pval(ow.p_value)}). Add more specific phenotype terms, or choose Show candidates anyway.`;
+    else if (ann) ann.textContent = "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} model confidence.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +
       (ow.p_value == null ? "" : ow.abstain ? " Open-world test: abstain, not better than random phenotype sets." : " Open-world test: better than random phenotype sets.");
-    $("#summary").innerHTML = [
+    const rows = [
       ["Top gene", g ? `<span class="sym">${esc(g.symbol)}</span>, ${mono(pct(g.posterior))} model confidence, derived from the disease probabilities` : "none", ""],
       ["Top disease", d ? `${esc(d.name)} (${mono(d.id)}), ${mono(pct(d.posterior))}` : "none", ""],
       ["Open-world test", owText, ow.abstain ? "warn" : ""],
       ["Entropy and margin", `${mono(num(u.entropy_bits, 2) + " bits")} (${mono(pct(u.entropy_norm))} of the maximum); top-1 margin ${mono(pct(u.top1_margin))}`, ""],
       ["Without a linked gene", `${mono(pct(u.no_known_gene_mass))} of the disease probability`, ""],
       ["Settings", `${esc(modeName(s.mode))}, ${nf(s.n_universe)} diseases, T ${mono(num(s.T, 3))}, absent weight ${mono(num(s.beta, 2))}${s.calibrated ? ", fitted values" : ", user override"}`, ""],
-    ].map(([l, v, cls]) => `<div${cls ? ` class="${cls}"` : ""}><dt>${l}</dt><dd>${v}</dd></div>`).join("");
+    ];
+    // F01: when the test abstains, one sentence (#refusal) replaces the two headline rows and the ranked tables fold behind a button.
+    $("#summary").innerHTML = (abstained ? rows.slice(2) : rows).map(([l, v, cls]) => `<div${cls ? ` class="${cls}"` : ""}><dt>${l}</dt><dd>${v}</dd></div>`).join("");
+    $("#results").dataset.status = abstained ? "abstained" : "answered";
+    $("#refusal").hidden = !abstained;
+    if (!abstained) state.showCandidates = false; // the choice is kept only while the status stays "abstained"
+    applyFold();
     $("#gene-list").innerHTML = res.genes.slice(0, 15).map((x) => `<tr>
       <td class="rk">${x.rank}</td><td class="name"><span class="sym">${esc(x.symbol)}</span></td>${probCell(x.posterior)}
       <td class="sub">${x.diseases.slice(0, 2).map((y) => esc(y.name)).join("; ")}${x.n_diseases > 2 ? `; ${x.n_diseases - 2} more` : ""}</td></tr>`).join("");
@@ -202,6 +219,13 @@
       <td><ul class="evlist">${h.evidence.map((e) => `<li><b>${esc(e.term.name)}</b> <span class="sub">(shares ${esc(e.mica.name)}, IC ${num(e.ic, 1)}, via ${esc(e.via_disease.name)})</span></li>`).join("")}</ul></td></tr>`).join("") ||
       `<tr><td colspan="3" class="empty-row">No gene outside the top diseases matches two or more specific phenotypes of this patient.</td></tr>`;
     renderEvidence(); syncScrollSoon();
+  }
+  // F01: while the status is "abstained" the ranked tables and the evidence stay folded until "Show candidates anyway" is used. The tables are
+  // always rendered, so folding hides and never removes data.
+  function applyFold() {
+    const open = $("#results").dataset.status !== "abstained" || state.showCandidates;
+    $("#candidates").hidden = !open; $("#evidence-section").hidden = !open;
+    $("#show-candidates").setAttribute("aria-expanded", String(open));
   }
   function modeName(m) { return { blended: "Blended best-match average", asymmetric: "Patient-to-disease best-match average", symmetric: "Symmetric best-match average" }[m] || m; }
   function renderEvidence() {
@@ -286,6 +310,7 @@
         renderEvidence();
       }
     });
+    $("#show-candidates").addEventListener("click", () => { state.showCandidates = !state.showCandidates; applyFold(); syncScrollSoon(); });
     $("#clear-terms").addEventListener("click", () => { state.terms = []; state.excluded = []; renderTerms(); renderExcluded(); schedule(); });
     document.querySelectorAll('input[name="universe"]').forEach((r) => r.addEventListener("change", () => { if (!state.betaTouched) $("#beta-input").value = fittedBeta(); schedule(); }));
     $("#mode-select").addEventListener("change", () => { if (!state.betaTouched) $("#beta-input").value = fittedBeta(); schedule(); });
@@ -295,7 +320,7 @@
     $("#reset-settings").addEventListener("click", () => { applyDefaults(); schedule(); });
     $("#copy-json").addEventListener("click", async () => {
       const note = $("#copy-note");
-      try { await navigator.clipboard.writeText(JSON.stringify(state.result, null, 1)); note.textContent = "Copied the results to the clipboard."; }
+      try { await navigator.clipboard.writeText(JSON.stringify(exportDocument(state.result), null, 1)); note.textContent = "Copied the results to the clipboard."; }
       catch (err) { note.textContent = "The browser blocked clipboard access. Use the API or the Python package to export results."; }
     });
   }

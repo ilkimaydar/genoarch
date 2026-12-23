@@ -111,6 +111,17 @@ async function bootPage(spec) {
     if (!document.getElementById("results").hidden) await page.waitFor(page.settled, 5000, "first analysis");
     await sleep(30);
   };
+  // Replace the phenotype list (two or more HPO ids: the paste handler adds them all at once) and wait for the analysis they trigger.
+  page.setTerms = async (ids) => {
+    await page.analysis(() => { page.click(document.getElementById("clear-terms")); page.paste(ids.join(" ")); });
+  };
+  // Click "Copy results as JSON" and return what reached the (stubbed) clipboard, parsed.
+  page.exportJson = async () => {
+    const n = clipboard.length;
+    page.click(document.getElementById("copy-json"));
+    await page.waitFor(() => clipboard.length > n, 5000, "clipboard write");
+    return JSON.parse(clipboard[clipboard.length - 1]);
+  };
   page.close = () => window.close();
   return page;
 }
@@ -143,6 +154,68 @@ SCENARIOS.calibration_boot = async (spec) => {
   out.terms_after_example = page.qa("#term-list li").length;
   out.requests = page.requests;
   out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// What a user sees of the result area, as plain data (used by the F01, F02, F03, F24 scenarios).
+function snapshot(page) {
+  const d = page.document, byId = (id) => d.getElementById(id), t = (id) => text(byId(id));
+  const row = (label) => { const r = page.qa("#summary > div").find((x) => text(x.querySelector("dt")) === label); return r ? text(r.querySelector("dd")) : null; };
+  const btn = byId("show-candidates");
+  const controls = btn ? (btn.getAttribute("aria-controls") || "").split(/\s+/).filter(Boolean) : [];
+  return {
+    results_hidden: byId("results").hidden, result_status: byId("results").dataset.status || null,
+    status_line: t("status"), status_error: byId("status").classList.contains("error"),
+    refusal_hidden: byId("refusal") ? byId("refusal").hidden : null, refusal_text: t("refusal-text"), refusal_next: t("refusal-next"),
+    summary_labels: page.qa("#summary dt").map((x) => text(x)), top_gene_row: row("Top gene"), top_disease_row: row("Top disease"), open_world_row: row("Open-world test"),
+    candidates_hidden: byId("candidates") ? byId("candidates").hidden : null, evidence_hidden: byId("evidence-section") ? byId("evidence-section").hidden : null,
+    button: btn ? { text: text(btn), expanded: btn.getAttribute("aria-expanded"), controls, controls_exist: controls.every((id) => !!byId(id)), type: btn.getAttribute("type") } : null,
+    gene_rows: page.qa("#gene-list tr").length, disease_rows: page.qa("#disease-list tr").length, next_rows: page.qa("#next-list tr").length, hyp_rows: page.qa("#hyp-list tr").length,
+    announce: t("result-announce"), confidence_note: t("confidence-note"),
+  };
+}
+
+// Boot, optionally replace the terms, and report the result area.
+SCENARIOS.analyze_terms = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  if (spec.terms) await page.setTerms(spec.terms);
+  const out = snapshot(page);
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F01: abstained -> fold -> unfold -> re-run -> answered -> abstained again, with the export taken in the last state.
+SCENARIOS.refusal_flow = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const out = { steps: {} };
+  await page.setTerms(spec.abstain_terms);
+  out.steps.abstained = snapshot(page);
+  page.click(page.q("#show-candidates")); await sleep(30);
+  out.steps.expanded = snapshot(page);
+  await page.analysis(() => { const sel = page.q("#null-select"); sel.value = spec.rerun_null || "200"; sel.dispatchEvent(new page.window.Event("change", { bubbles: true })); });
+  out.steps.rerun_expanded = snapshot(page);
+  await page.setTerms(spec.answer_terms);
+  out.steps.answered = snapshot(page);
+  await page.setTerms(spec.abstain_terms);
+  out.steps.abstained_again = snapshot(page);
+  out.export = await page.exportJson();
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// The status field must reach the page and the export even when a server result lacks it (the API response model drops unknown fields).
+SCENARIOS.status_without_field = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const proto = page.window.GenoarchEngine.Engine.prototype, original = proto.analyze;
+  proto.analyze = function (...args) { const r = original.apply(this, args); delete r.status; return r; };
+  await page.setTerms(spec.terms);
+  const out = { snapshot: snapshot(page), export: await page.exportJson(), page_errors: page.errors };
   page.close();
   return out;
 };

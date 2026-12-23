@@ -91,7 +91,14 @@
     <div class="results" aria-label="Results">
       <p id="status" class="status" role="status">Loading the HPO index…</p>
       <div id="results" hidden>
+        <div class="refusal" id="refusal" hidden>
+          <p id="refusal-text">These phenotypes match no disease better than random phenotype sets do, so no top gene or disease is shown.</p>
+          <p id="refusal-next">Next step: add more specific phenotype terms (see Phenotypes to examine next).</p>
+          <button type="button" class="btn" id="show-candidates" aria-expanded="false" aria-controls="candidates evidence-section">Show candidates anyway</button>
+        </div>
         <dl class="summary" id="summary" aria-label="Summary of the analysis"></dl>
+
+        <div id="candidates">
         <p class="note" id="confidence-note"></p>
 
         <section aria-labelledby="genes-title">
@@ -115,6 +122,7 @@
             </table>
           </div>
         </section>
+        </div>
 
         <section aria-labelledby="next-title">
           <h2 id="next-title">Phenotypes to examine next</h2>
@@ -138,7 +146,7 @@
           </div>
         </section>
 
-        <section aria-labelledby="ev-title">
+        <section id="evidence-section" aria-labelledby="ev-title">
           <h2 id="ev-title">Evidence</h2>
           <p class="note" id="ev-sub"></p>
           <div class="table-scroll bounded" tabindex="0" role="region" aria-label="Evidence table"><table class="grid evidence" id="ev-table" aria-labelledby="ev-title"></table></div>

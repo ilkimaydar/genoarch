@@ -151,7 +151,7 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
   background: var(--bg); border: 1px solid var(--rule); }
 .summary > div { display: grid; grid-template-columns: 9.25rem minmax(0, 1fr); gap: 0 12px; padding: 8px 12px; border-bottom: 1px solid var(--rule); }
 .summary > div:nth-child(-n+3) { border-right: 1px solid var(--rule); }
-.summary > div:nth-child(3), .summary > div:nth-child(6) { border-bottom: 0; }
+.summary > div:nth-child(3), .summary > div:nth-child(6), .summary > div:last-child { border-bottom: 0; }
 .summary dt { padding-top: 2px; font-size: 0.8125rem; color: var(--ink-2); }
 .summary dd { margin: 0; overflow-wrap: anywhere; }
 .summary .warn { color: var(--warn); background: var(--warn-tint); }
@@ -159,7 +159,11 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
 .results section + section { margin-top: 32px; }
 .results h2 { margin-bottom: 8px; }
 .note { margin: -4px 0 10px; max-width: 60rem; font-size: 0.8125rem; color: var(--ink-2); }
-.summary + .note { margin: -20px 0 28px; }
+#confidence-note { margin: -20px 0 28px; }
+#candidates + section { margin-top: 32px; }
+.refusal { margin: 0 0 20px; padding: 12px 16px; color: var(--warn); background: var(--warn-tint); border: 1px solid var(--warn); }
+.refusal p { max-width: 60rem; margin: 0 0 6px; }
+.refusal .btn { margin-top: 6px; }
 .copy-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule); }
 
 /* tables (results, evidence and method metrics share one grammar) */

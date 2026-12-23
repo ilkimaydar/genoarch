@@ -522,6 +522,9 @@
         result.uncertainty = { top1_posterior: p1, top1_margin: p1 - p2, entropy_bits: entropy,
           entropy_norm: u.uidx.length > 1 ? entropy / Math.log2(u.uidx.length) : 0.0,
           gene_top1_posterior: gorder.length ? gpost[gorder[0]] : 0.0, no_known_gene_mass: noGene, open_world: nul };
+        // F01: "abstained" when the open-world test finds the best match no better than random phenotype sets, else "answered".
+        // With the test off (fewer than 20 random patients) it cannot abstain. Only present when the rank part is computed.
+        result.status = nul.abstain ? "abstained" : "answered";
         result.evidence = top.slice(0, evidenceK).map((d) => this.evidence(d, q));
       }
       if (parts.includes("next")) result.next_phenotypes = this.nextPhenotypes(q, s, post, order, nNext);

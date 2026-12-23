@@ -564,6 +564,9 @@ class Engine:
                 "gene_top1_posterior": float(gpost[gorder[0]]) if len(gorder) else 0.0,
                 "no_known_gene_mass": no_gene, "open_world": null,
             }
+            # F01: "abstained" when the open-world test finds the best match no better than random phenotype sets, else "answered".
+            # With the test off (fewer than 20 random patients) it cannot abstain. Only present when the rank part is computed.
+            result["status"] = "abstained" if null["abstain"] else "answered"
             result["evidence"] = [self.evidence(int(d), q) for d in top[:evidence_k]]
         if "next" in parts:
             result["next_phenotypes"] = self.next_phenotypes(q, s, post, order, n_next)
