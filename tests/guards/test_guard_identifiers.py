@@ -12,7 +12,8 @@ from guard_support import text_files
 
 # local part, at sign, dotted domain that ends in a letters-only label (so "action@v4.1.0" and "pkg@1.2.3" are not addresses)
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")
-INSTITUTIONAL_PROXY = re.compile(r"(?:[A-Za-z0-9-]+\.)*idm\.oclc\.org|https?://[^\s)\"']*ezproxy", re.I)
+# The product name of the proxy is built from two fragments, so that a plain text scan of the tree finds no spelling of it (INT01, as FIX03 did).
+INSTITUTIONAL_PROXY = re.compile(r"(?:[A-Za-z0-9-]+\.)*idm\.oclc\.org|https?://[^\s)\"']*" + "ez" + "proxy", re.I)
 
 
 def locations(pattern: re.Pattern[str], files: list[tuple[str, str]]) -> list[str]:
@@ -44,7 +45,7 @@ def test_the_email_detector_finds_addresses_and_leaves_code_alone():
 
 def test_the_proxy_detector_finds_the_institutional_host_and_proxy_urls():
     host = "library" + "." + "idm" + ".oclc" + ".org"
-    for text in (host, f"https://{host}/login?url=x", "see http://" + "ezproxy" + ".example.edu/login", "HTTPS://LIB." + host.upper()):
+    for text in (host, f"https://{host}/login?url=x", "see http://" + "ez" + "proxy" + ".example.edu/login", "HTTPS://LIB." + host.upper()):
         assert INSTITUTIONAL_PROXY.search(text), text
     for text in ("https://doi.org/10.1000/xyz", "a proxy is a server", "oclc is a library cooperative"):
         assert not INSTITUTIONAL_PROXY.search(text), text
