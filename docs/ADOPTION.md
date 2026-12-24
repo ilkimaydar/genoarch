@@ -53,7 +53,7 @@ Estimate: 20 to 40 minutes to a scripted batch, mostly id conversion and result 
 | Licences and sources | NOTICE lists six components with terms as read on 2026-11-29. Terms of OMIM, the second disease source and DECIPHER are marked not verified there |
 | Support | Issue tracker of the repository; `SECURITY.md` (its private reporting route is a placeholder until the owner enables it) and `CONTRIBUTING.md`; no SUPPORT file (updated 2026-12-23) |
 | Versions and change notice | Engine 0.1.0 in the footer with the HPO releases and the short commit the site was built from (`unknown` where the host has no build file); `CHANGELOG.md` and `docs/RELEASING.md` exist; the repository has no tag or release yet (updated 2026-12-23) |
-| Accessibility statement | None |
+| Accessibility statement | `docs/ACCESSIBILITY.md` (short; known gaps and what was not tested are listed; no conformance claim); linked from the page footer |
 | Evidence base | Solved Phenopacket Store cases as a proxy for undiagnosed cases (Model card). The reported accuracy was measured with the case's own paper in the index (inflated by source-publication overlap); figures with it withheld and what was not tested are in `docs/EVALUATION.md`. Expect lower accuracy on undiagnosed cohorts |
 
 A research-use pilot can be decided from README, NOTICE, Model card and Data card. A clinical-workflow decision cannot: there is no
