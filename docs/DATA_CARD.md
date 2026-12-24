@@ -56,6 +56,9 @@ is available to us.
 * Annotation depth varies by disease and source (median 12 annotations for OMIM entries, 22 for Orphanet).
 * Phenopacket Store over-represents some genes (the largest cohort has 462 cases) and holds published, solved
   cases.
+* The HPO annotations of a disease often cite the same paper that reports the test case: 5,346 of 6,726 test cases
+  (79.5%) and 2,368 of 3,619 calibration cases (65.4%). This inflates accuracy unless that paper is withheld; see the
+  Evaluation section of the [Model card](MODEL_CARD.md).
 * Excluded findings in case reports are often pertinent negatives for the true disease; this is why the fitted
   absent-term weight is 0.
 

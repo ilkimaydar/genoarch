@@ -34,6 +34,27 @@ least 2 matches of IC >= 3.
 
 ## Evaluation (test slice: 6,726 cases, 537 diseases)
 
+**Correction (December 2026).** The figures in the configuration table and in the paragraphs after it were measured with
+the case's own paper in the index and are inflated: for 5,346 of the 6,726 test cases (79.5%) that paper is cited by the
+annotations of the case's own disease. With that paper withheld, the default configuration gives (95% bootstrap
+intervals over the 537 diseases):
+
+| Default configuration, case's own paper withheld | Gene | Disease |
+| --- | --- | --- |
+| Top-1 | 0.305 (0.244-0.360) | 0.232 (0.175-0.284) |
+| Top-3 | 0.392 (0.326-0.453) | 0.316 (0.250-0.376) |
+| Top-10 | 0.489 (0.424-0.549) | 0.393 (0.324-0.453) |
+| Mean reciprocal rank | 0.367 (0.307-0.423) | 0.289 (0.228-0.344) |
+
+Expected calibration error 0.090 (0.065-0.126); AUROC of top-1 confidence for a correct top-1 0.824 (0.783-0.859).
+24.9% of cases have confidence of at least 0.5 and 57.0% of those are correct. Mean top-1 confidence is 0.318 against an
+accuracy of 0.232, so the displayed confidence is too high in this setting. The open-world test abstains on 0.300
+(0.241-0.367) of 200 test cases. These figures come from an internal re-evaluation (23 December 2026) that has not been
+peer reviewed; its files are not in this repository. They can still be optimistic, because some annotations name no
+source paper.
+
+Case's own paper in the index (inflated):
+
 | Configuration | Gene top-1 | Gene top-10 | Disease top-1 | Disease top-10 | ECE | NLL |
 | --- | --- | --- | --- | --- | --- | --- |
 | blended / all (default) | 0.658 | 0.818 | 0.613 | 0.764 | 0.119 | 2.772 |
@@ -43,7 +64,7 @@ least 2 matches of IC >= 3.
 | symmetric / all | 0.475 | 0.768 | 0.393 | 0.698 | 0.157 | 3.844 |
 | symmetric / omim | 0.466 | 0.758 | 0.404 | 0.713 | 0.136 | 3.620 |
 
-Default configuration, further metrics: gene top-3 0.737, disease top-3 0.695, gene MRR 0.712, disease MRR
+Default configuration, further metrics with the case's own paper in the index: gene top-3 0.737, disease top-3 0.695, gene MRR 0.712, disease MRR
 0.667, ECE before temperature scaling 0.609, Brier score of the top-1 0.152, AUROC of top-1 confidence for a
 correct top-1 0.891; 47.9% of cases have confidence of at least 0.5 and 91.0% of those are correct. The
 reliability diagram shows under-confidence between 0.1 and 0.5 (for example, bin 0.1-0.2: mean confidence
