@@ -207,9 +207,12 @@ def test_pages_draft_deploys_only_after_ci_and_build(yaml):
     text = path.read_text(encoding="utf-8")
     doc = load(yaml, path)
     jobs = doc["jobs"]
-    assert set(jobs) == {"ci", "build", "deploy"}
+    assert set(jobs) == {"ci", "browser", "build", "deploy"}
     assert jobs["ci"]["uses"] == "./.github/workflows/ci.yml"
-    assert jobs["build"]["needs"] == "ci" and jobs["deploy"]["needs"] == "build"
+    assert jobs["browser"]["needs"] == "ci" and jobs["build"]["needs"] == ["ci", "browser"] and jobs["deploy"]["needs"] == "build"  # UX03-10
+    assert jobs["browser"]["permissions"] == {"contents": "read"}
+    browser = "\n".join(str(step.get("run", "")) + str(step.get("env", "")) for step in jobs["browser"]["steps"])
+    assert "tests/browser/test_step1_browser.py" in browser and "GENOARCH_BROWSER_TESTS" in browser
     assert jobs["deploy"]["permissions"] == {"pages": "write", "id-token": "write"}
     assert jobs["build"]["permissions"].get("pages") != "write" and "id-token" not in jobs["build"]["permissions"]
     assert jobs["deploy"]["environment"]["name"] == "github-pages"

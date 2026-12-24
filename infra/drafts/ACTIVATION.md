@@ -7,7 +7,7 @@ checks every draft on each test run (valid YAML, permissions, timeouts and a run
 | Draft | Becomes | Needs before it works |
 | --- | --- | --- |
 | `ci.yml` | replaces `.github/workflows/ci.yml` | `requirements-dev.lock`; the scope and release branch merged (it checks `web/js/roadmap.js`) |
-| `pages.yml` | replaces `.github/workflows/pages.yml` | `ci.yml` draft active first (it is called by this file); `requirements.lock`; Pages source set to GitHub Actions |
+| `pages.yml` | replaces `.github/workflows/pages.yml` | `ci.yml` draft active first (it is called by this file); `requirements.lock`; Pages source set to GitHub Actions; the `browser` job (UX03-10) installs Playwright 1.63.0 without hashes: add it to a lock file or accept that first |
 | `security.yml` | new `.github/workflows/security.yml` | `infra/requirements-ci-tools.lock`; `tests/guards/secret_scan.py`; dependency graph on |
 | `release.yml` | new `.github/workflows/release.yml` | `ci.yml` draft active; `CHANGELOG.md` with a dated section for the tag (from the release hygiene branch) |
 | `rollback.yml` | new `.github/workflows/rollback.yml` | the `github-pages` environment; at least one release tag |
