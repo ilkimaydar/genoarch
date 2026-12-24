@@ -18,7 +18,7 @@
   const pval = (p) => (p == null ? "n/a" : p < 0.001 ? p.toExponential(1) : p.toFixed(3));
   const hpoLink = (id) => `https://hpo.jax.org/browse/term/${encodeURIComponent(id)}`;
   const mono = (s) => `<span class="mono">${esc(s)}</span>`;
-  const state = { engine: null, calibration: {}, method: null, terms: [], excluded: [], result: null, selected: 0,
+  const state = { engine: null, calibration: {}, method: null, terms: [], excluded: [], result: null, input: null, selected: 0,
     useServer: false, timer: null, token: 0, betaTouched: false, showCandidates: false, pending: null };
 
   // ------------------------------------------------------------------ routing
@@ -95,18 +95,26 @@
   // ------------------------------------------------------------------ analyze UI
   function presentIds() { return state.terms.filter((t) => t.status === "present").map((t) => t.id); }
   function absentIds() { return state.terms.filter((t) => t.status === "absent").map((t) => t.id); }
+  // F09: what was entered. A term entered by an obsolete or alternate identifier keeps it (input_id) next to the current id (id), and the analysis is
+  // asked with the identifier that was entered, so that the engine's own sentence ("HP:0009999 was mapped to its current id HP:0001083.") reaches
+  // the result. The ranking is the same either way.
+  const sentId = (t) => t.input_id || t.id;
+  const isReplaced = (t) => !!t.input_id && t.input_id !== t.id;
+  function inputBlock(terms) {
+    return { terms: terms.map((t) => ({ role: t.status, input_id: sentId(t), resolved_id: t.id, name: t.name, replaced: isReplaced(t) })) };
+  }
 
   // The line under the search box (role=status): what the last paste or search did, in words. Empty text hides it.
   function say(msg) { const el = $("#input-status"); if (el) el.textContent = msg || ""; }
 
-  function addTerm(id, status) {
+  function addTerm(id, status, inputId) {
     const eng = state.engine; if (!eng) return null;
     const [i, st] = eng.resolve(id);
     if (i === null) return null;
     const cid = eng.kb.termIds[i];
     let term = state.terms.find((t) => t.id === cid);
     if (term) term.status = status || term.status;
-    else { term = { id: cid, name: eng.kb.names[i], status: status || "present", input_id: st === "alt" ? GE.normalizeHpoId(id) : null }; state.terms.push(term); }
+    else { term = { id: cid, name: eng.kb.names[i], status: status || "present", input_id: inputId || (st === "alt" ? GE.normalizeHpoId(id) : null) }; state.terms.push(term); }
     renderTerms(); schedule();
     return term;
   }
@@ -123,9 +131,10 @@
   }
   function renderTerms() {
     const list = $("#term-list");
-    list.innerHTML = state.terms.map((t, k) => `<li class="term ${t.status === "absent" ? "is-absent" : ""}">
+    list.innerHTML = state.terms.map((t, k) => `<li class="term ${t.status === "absent" ? "is-absent" : ""}${isReplaced(t) ? " has-note" : ""}">
       <span class="t-name">${esc(t.name)}</span>
-      <a class="t-id" href="${hpoLink(t.id)}">${esc(t.id)}</a>
+      <a class="t-id" href="${hpoLink(t.id)}">${esc(t.id)}</a>${isReplaced(t) ? `
+      <span class="t-note">${esc(t.input_id)} is an obsolete or alternate identifier, replaced by ${esc(t.id)}.</span>` : ""}
       <span class="seg" role="group" aria-label="${esc(t.name)} status">
         <button type="button" data-k="${k}" data-status="present" aria-pressed="${t.status === "present"}">Present</button><button type="button" data-k="${k}" data-status="absent" aria-pressed="${t.status === "absent"}" aria-describedby="absent-note">Absent</button>
       </span>
@@ -177,13 +186,14 @@
   // F17: the sentence on the Legal page and in the export. The version is the one in the metadata of the index that produced the result.
   const derivedSentence = () => `The index is derived from HPO release ${state.engine.kb.meta.ontology_version}; see Data card.`;
   // What "Copy results as JSON" puts on the clipboard: the result as computed, with engine and status first, then the data notice (derived index, HPO statement and citation).
-  const exportDocument = (res) => Object.assign({ engine: res.engine, status: res.status, data_notice: { index: derivedSentence(), hpo_statement: HPO_NOTICE.statement, hpo_citation: HPO_NOTICE.citation } }, res);
+  const exportDocument = (res) => Object.assign({ engine: res.engine, status: res.status, data_notice: { index: derivedSentence(), hpo_statement: HPO_NOTICE.statement, hpo_citation: HPO_NOTICE.citation },
+    input: state.input }, res);
 
   async function run() {
     if (!state.engine) return;
-    const present = presentIds(), absent = absentIds();
+    const present = state.terms.filter((t) => t.status === "present").map(sentId), absent = state.terms.filter((t) => t.status === "absent").map(sentId);
     if (!present.length) { state.pending = null; $("#results").hidden = true; setStatus("Add at least one present phenotype to see a ranking."); return; }
-    const token = ++state.token;
+    const token = ++state.token, snapshot = state.terms.map((t) => Object.assign({}, t));
     setStatus("Analyzing…");
     await new Promise((r) => setTimeout(r, 20));
     try {
@@ -196,7 +206,7 @@
         res = j;
       } else res = state.engine.analyze(present, absent, opts);
       if (token !== state.token) return;
-      state.result = withStatus(res); state.selected = 0;
+      state.result = withStatus(res); state.input = inputBlock(snapshot); state.selected = 0;
       renderResults();
     } catch (e) { if (token !== state.token) return; /* a newer analysis owns the status line */ state.pending = null; setStatus(e.message || String(e), true); $("#results").hidden = true; }
   }
@@ -252,6 +262,7 @@
       ["Open-world test", owText, ow.abstain ? "warn" : ""],
       ["Entropy and margin", `${mono(num(u.entropy_bits, 2) + " bits")} (${mono(pct(u.entropy_norm))} of the maximum); top-1 margin ${mono(pct(u.top1_margin))}`, ""],
       ["Without a linked gene", `${mono(pct(u.no_known_gene_mass))} of the disease probability`, ""],
+      ["Phenotypes", phenotypesText(), ""],
       ["Settings", `${esc(modeName(s.mode))}, ${nf(s.n_universe)} diseases, T ${mono(num(s.T, 3))}, absent weight ${mono(num(s.beta, 2))}${s.calibrated ? ", fitted values" : ", user override"}`, ""],
     ];
     // F01: when the test abstains, one sentence (#refusal) replaces the two headline rows and the ranked tables fold behind a button.
@@ -286,6 +297,12 @@
     renderEvidence(); syncScrollSoon();
     applyPendingChange();
   }
+  // F09: the query as it was asked: how many phenotypes, and which identifiers were replaced by their current ones.
+  function phenotypesText() {
+    const terms = (state.input && state.input.terms) || [], np = terms.filter((t) => t.role === "present").length, na = terms.length - np;
+    const replaced = terms.filter((t) => t.replaced);
+    return `${mono(np)} present, ${mono(na)} absent.` + (replaced.length ? ` Replaced identifiers: ${replaced.map((t) => `${mono(t.input_id)} by ${mono(t.resolved_id)} (${esc(t.name)})`).join("; ")}.` : "");
+  }
   // F01: while the status is "abstained" the ranked tables and the evidence stay folded until "Show candidates anyway" is used. The tables are
   // always rendered, so folding hides and never removes data.
   function applyFold() {
@@ -307,11 +324,11 @@
   // ------------------------------------------------------------------ search box
   function setupSearch() {
     const input = $("#term-search"), list = $("#term-results");
-    let items = [], active = -1, timer = null, sayTimer = null, lastMessage = "";
+    let items = [], active = -1, timer = null, sayTimer = null, lastMessage = "", lastInfo = null;
     const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; input.removeAttribute("aria-activedescendant"); };
     const paint = () => {
       list.innerHTML = items.map((h, k) => `<li id="opt-${k}" role="option" aria-selected="${k === active}" data-k="${k}"><span class="s-name">${esc(h.name)}</span>
-        <span class="s-meta">${esc(h.id)}${h.synonym ? `, matched “${esc(h.synonym)}”` : ""}, ${h.n_diseases === 0 ? "no disease annotated to it" : h.n_diseases === 1 ? "1 disease" : `${nf(h.n_diseases)} diseases`}</span></li>`).join("");
+        <span class="s-meta">${esc(h.id)}${lastInfo && lastInfo.status === "alt" && lastInfo.resolved === h.id ? `, replaces ${esc(lastInfo.id)}` : ""}${h.synonym ? `, matched “${esc(h.synonym)}”` : ""}, ${h.n_diseases === 0 ? "no disease annotated to it" : h.n_diseases === 1 ? "1 disease" : `${nf(h.n_diseases)} diseases`}</span></li>`).join("");
       if (active >= 0) input.setAttribute("aria-activedescendant", `opt-${active}`);
     };
     // F08: the line under the box always says what the box did with the input. The count of suggestions waits for a pause in typing so that a screen
@@ -322,15 +339,17 @@
       const h = items[k]; if (!h) return;
       clearTimeout(sayTimer);
       const was = (state.terms.find((t) => t.id === h.id) || {}).status || null;
-      addTerm(h.id, "present");
-      say(was === null ? `Added ${h.name} (${h.id}) as present.` : was === "present" ? `${h.name} (${h.id}) is already in the list as present.` : `${h.name} (${h.id}) was marked absent and is now present.`);
+      const typedAlt = lastInfo && lastInfo.status === "alt" && lastInfo.resolved === h.id ? lastInfo.id : null; // the obsolete or alternate id that was typed
+      addTerm(h.id, "present", typedAlt);
+      say((was === null ? `Added ${h.name} (${h.id}) as present.` : was === "present" ? `${h.name} (${h.id}) is already in the list as present.` : `${h.name} (${h.id}) was marked absent and is now present.`) +
+        (typedAlt ? ` ${typedAlt} is an obsolete or alternate identifier, replaced by ${h.id}.` : ""));
       input.value = ""; close(); input.focus();
     };
     const refresh = () => {
       timer = null;
       if (!state.engine) return;
       const d = GE.describeSearch(state.engine, input.value, 12);
-      items = d.hits; active = d.active; lastMessage = d.message;
+      items = d.hits; active = d.active; lastMessage = d.message; lastInfo = d.info;
       sayLater(d.message);
       if (!items.length) { close(); return; }
       paint(); list.hidden = false; input.setAttribute("aria-expanded", "true");

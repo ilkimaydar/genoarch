@@ -328,6 +328,11 @@ function termRows(page) {
   });
 }
 
+// The rows of the summary under Results as { label: text }.
+function summaryRows(page) {
+  return Object.fromEntries(page.qa("#summary > div").map((r) => [text(r.querySelector("dt")), text(r.querySelector("dd"))]));
+}
+
 // F10, F11: paste text into the search box one step at a time and report what the user sees after each paste: the status line under the box,
 // the phenotype list, the search box content, whether the page took over the paste, and how many analyses ran. Each step is
 // { name, text, clear?, analysis? }: clear empties the list first; analysis says the paste should end in a new ranking.
@@ -343,7 +348,7 @@ SCENARIOS.paste_flow = async (spec) => {
     if (step.analysis) await page.waitFor(() => page.renders > before && page.settled(), 20000, "analysis after " + step.name);
     else await sleep(step.wait || 320);
     out.steps.push({ name: step.name, prevented, status_line: text(line), terms: termRows(page), search_value: box.value, renders: page.renders - before,
-      result_hidden: d.getElementById("results").hidden, status: text(d.getElementById("status")) });
+      result_hidden: d.getElementById("results").hidden, status: text(d.getElementById("status")), summary: summaryRows(page) });
   }
   if (spec.export) out.export = await page.exportJson();
   out.requests = page.requests; out.page_errors = page.errors;

@@ -120,6 +120,8 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
   padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .t-name { grid-area: name; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
 .t-id { grid-area: id; font-family: var(--mono); font-size: 0.8125rem; }
+.term.has-note { grid-template-areas: "name name name" "id seg rm" "note note note"; }
+.t-note { grid-area: note; font-size: 0.8125rem; color: var(--ink-2); overflow-wrap: anywhere; }
 .seg { grid-area: seg; display: inline-flex; border: 1px solid var(--ink-3); border-radius: 2px; background: var(--bg); }
 .seg button { height: 24px; padding: 0 10px; font: inherit; font-size: 0.8125rem; line-height: 1; color: var(--accent); background: var(--bg); border: 0; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--ink-3); }
