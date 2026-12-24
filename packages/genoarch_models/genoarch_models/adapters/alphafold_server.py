@@ -58,7 +58,7 @@ STEPS: Tuple[str, ...] = (
     "Read the AlphaFold Server terms yourself before submitting. The platform has not read them and never accepts a terms or consent screen for you.",
     "Use your own account at AlphaFold Server and only for non-commercial work at an eligible body (university, non-profit, research institute, educational, "
     "journalism or government). Do not share an account or queue jobs for other people: quotas are per person.",
-    "The key names in the job file below are this platform's own: the provider's key names were not read. Start one job in the web interface and compare "
+    "The key names in the job file are this platform's own: the provider's key names were not read. Start one job in the web interface and compare "
     "this file with the request file that comes back inside its result zip before you submit this one.",
     "Submit the job yourself. The platform never signs in, submits, polls or fetches a result for you.",
     "Keep the result with you. The platform does not accept, cache or re-serve it (OD-022 default a), and it must not feed docking or screening steps here.",

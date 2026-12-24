@@ -5,10 +5,12 @@ from genoarch_models import (
     CallMode,
     CredentialKind,
     EndUserContext,
+    LocalTableTransport,
     OperatorKind,
     OperatorProfile,
     OrgType,
     ReplayTransport,
+    SessionUserKey,
     get_adapter,
     get_registry,
     load_fixture,
@@ -134,3 +136,37 @@ def secret_like() -> Dict[str, str]:
         "email_address": "someone" + "@" + "example.org",
         "url_with_credentials": "x" + "://" + "user" + ":" + "pw" + "@" + "host",
     }
+
+
+ADAPTER_NAMES = ("cellgemma", "alphagenome", "medgemma", "alphamissense", "alphafold_server")
+CALLABLE_NAMES = ("cellgemma", "alphagenome", "medgemma", "alphamissense")  # the adapters that send something over a transport
+
+
+def ready(name: str) -> Dict[str, Any]:
+    """The keyword arguments of an `adapter.call` that the gate allows and a SYNTHETIC replay answers. Each call builds a fresh transport and key."""
+    if name == "cellgemma":
+        return {"raw_input": example("cellgemma"), "operator": operator(), "context": clean_context(),
+                "transport": ReplayTransport.from_fixture("cellgemma.synthetic.json")}
+    if name == "alphagenome":
+        return {"raw_input": example("alphagenome"), "operator": full_operator(), "context": resolved_context(),
+                "credential": SessionUserKey("example_provider", CANARY), "transport": ReplayTransport.from_fixture("alphagenome.synthetic.json")}
+    if name == "medgemma":
+        return {"raw_input": example("medgemma_hpo"), "operator": full_operator(), "context": clean_context(accepted_terms=frozenset({"hai_def_flow_down"})),
+                "transport": ReplayTransport.from_fixture("medgemma.synthetic.json")}
+    if name == "alphamissense":
+        return {"raw_input": example("alphamissense"), "operator": operator(), "context": clean_context(), "transport": LocalTableTransport.from_fixture()}
+    if name == "alphafold_server":
+        return {"raw_input": example("alphafold_server"), "operator": operator(),
+                "context": EndUserContext(call_mode=CallMode.HAND_OFF, org_type_attested=OrgType.ACADEMIC, patient_derived_input=False, eea_ch_uk=False)}
+    raise KeyError(name)
+
+
+def run_ready(name: str, **overrides: Any):
+    """Call the named adapter with its `ready` arguments, replacing any of them by keyword (`raw_input` included)."""
+    kwargs = ready(name)
+    kwargs.update(overrides)
+    kwargs.setdefault("retrieval_date", TODAY)
+    kwargs.setdefault("model_revision", FIXTURE_REVISION)
+    kwargs.setdefault("synthetic", True)
+    raw_input = kwargs.pop("raw_input")
+    return get_adapter(name).call(raw_input, **kwargs)
