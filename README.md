@@ -125,20 +125,36 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Deployment, including Clo
 ## Evaluation (test slice)
 
 Disease-disjoint split of Phenopacket Store 0.1.27: calibration slice 3,619 cases; test slice 6,726 cases from
-537 diseases. Default configuration (blended mode, OMIM + Orphanet + DECIPHER):
+537 diseases. Default configuration (blended mode, OMIM + Orphanet + DECIPHER).
 
-| Metric | Value |
-| --- | --- |
-| Gene top-1 / top-3 / top-10 | 0.658 / 0.737 / 0.818 |
-| Disease top-1 / top-10 | 0.613 / 0.764 |
-| Expected calibration error (15 bins), after / before temperature scaling | 0.119 / 0.609 |
-| Open-world test: abstain rate on in-index cases / random phenotype sets (200 cases) | 0.245 / 0.960 |
+**Correction (December 2026).** The accuracy figures first published here were inflated. For 5,346 of the 6,726 test cases
+(79.5%), the paper that reports the case is also cited by the HPO annotations of the case's own disease, so the index
+already held evidence from that paper. The right-hand column repeats the test with that paper withheld from the
+annotations of the case's disease. Use the right-hand column when quoting accuracy.
 
-All numbers come from the logged run `run_20261118T224839Z`; its summary is committed as
+| Metric | Case's own paper in the index (inflated) | Case's own paper withheld |
+| --- | --- | --- |
+| Gene top-1 | 0.658 (0.609-0.707) | **0.305 (0.244-0.360)** |
+| Gene top-3 | 0.737 (0.688-0.785) | **0.392 (0.326-0.453)** |
+| Gene top-10 | 0.818 (0.775-0.859) | **0.489 (0.424-0.549)** |
+| Disease top-1 | 0.613 (0.557-0.667) | **0.232 (0.175-0.284)** |
+| Disease top-10 | 0.764 (0.709-0.815) | **0.393 (0.324-0.453)** |
+| Expected calibration error (15 bins) | 0.119 (0.087-0.152) | **0.090 (0.065-0.126)** |
+| Open-world test: abstain rate on 200 test cases | 0.245 (0.191-0.309) | **0.300 (0.241-0.367)** |
+
+Brackets are 95% intervals (bootstrap over the 537 diseases; Wilson for the open-world test). Before temperature scaling
+the calibration error was 0.609, and the open-world test abstained on 0.960 of random phenotype sets; neither was
+repeated with the paper withheld. With the paper withheld, the displayed confidence is too high: the mean top-1 disease
+confidence is 0.318 against an accuracy of 0.232.
+
+The withheld figures come from an internal re-evaluation (23 December 2026) that has not been peer reviewed; its files are
+not in this repository. They can still be optimistic, because some annotations name no source paper.
+
+The other numbers come from the logged run `run_20261118T224839Z`; its summary is committed as
 [docs/evaluation/summary.json](docs/evaluation/summary.json) and [docs/evaluation/README.md](docs/evaluation/README.md)
 lists which logs are and are not in the repository. The evaluation uses solved phenopacket cases (Phenopacket Store 0.1.27) as a
 retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so the
-metrics above describe solved, published cases. Expect lower accuracy on undiagnosed cohorts.
+figures in both columns describe solved, published cases. Expect lower accuracy on undiagnosed cohorts.
 
 ## Parity (Python vs JavaScript)
 
