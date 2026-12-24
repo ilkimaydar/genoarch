@@ -132,6 +132,8 @@ SCENARIOS.manifest = async (spec) => {
 };
 SCENARIOS.manifest_missing = () => FU.buildManifest({});
 
+SCENARIOS.references = () => FU.REFERENCES;
+
 // F05: the fixed sentences, for a given share.
 SCENARIOS.sentences = () => ({
   no_gene: FU.noGeneHtml("49%"),

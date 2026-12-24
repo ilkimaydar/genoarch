@@ -820,6 +820,8 @@ SCENARIOS.knowledge_flow = async (spec) => {
   page.window.location.hash = "#method";
   await page.waitFor(() => byId("method-body").dataset.done, 10000, "method page");
   out.release_note = text(byId("release-note"));
+  out.references = { items: page.qa("#references li").map((x) => text(x)), links: page.qa("#references a").map((a) => a.getAttribute("href")), note: text(page.q("#references .note")),
+    heading: text(byId("references-title")), next_heading: text(byId("references").nextElementSibling), previous_heading: text(byId("references").previousElementSibling) };
   out.release_note_after_data_heading = !!(byId("release-note") && byId("release-note").previousElementSibling && byId("release-note").previousElementSibling.previousElementSibling && text(byId("release-note").previousElementSibling.previousElementSibling) === "Data");
   out.page_errors = page.errors;
   page.close();

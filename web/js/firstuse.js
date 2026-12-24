@@ -159,6 +159,7 @@
       const fig = box.querySelector("figure.reliability"), all = Array.from(box.querySelectorAll("h3")).find((h) => /^All configurations/.test(h.textContent));
       if (fig) fig.parentNode.insertBefore(note, fig.nextSibling); else if (all) all.parentNode.insertBefore(note, all);
     }
+    renderReferences(box);
     const dataHead = Array.from(box.querySelectorAll("h2")).find((h) => h.textContent === "Data");
     if (dataHead && !byId("release-note")) {
       const anchor = dataHead.nextElementSibling || dataHead;
@@ -281,6 +282,28 @@
     };
   }
 
+  // =====================================================================================================================================
+  // F19: references for the methods the Method page names (information content, best-match similarity). Each entry was copied from a row of the project's verified
+  // reference library (matched to Crossref by DOI and title, found in Europe PMC, retraction status clear); tests/fixtures/references_verification.json holds those rows and
+  // a test compares this list with it. A reference that could not be verified is not listed.
+  // =====================================================================================================================================
+  const REFERENCES = [
+    { id: "UDL-T01-G04", authors: "Köhler S, Schulz MH, Krawitz P, Bauer S, Dölken S, Ott CE, Mundlos C, Horn D, Mundlos S, Robinson PN", year: "2009",
+      title: "Clinical diagnostics in human genetics with semantic similarity searches in ontologies", venue: "Am J Hum Genet", doi: "10.1016/j.ajhg.2009.09.003", pmid: "19800049" },
+    { id: "UDL-T01-G37", authors: "Pesquita C, Faria D, Falcão AO, Lord P, Couto FM", year: "2009",
+      title: "Semantic similarity in biomedical ontologies", venue: "PLoS Comput Biol", doi: "10.1371/journal.pcbi.1000443", pmid: "19649320" },
+  ];
+  const referenceHtml = (r) => `<li>${esc(r.authors)} (${esc(r.year)}). ${esc(r.title)}. <i>${esc(r.venue)}</i>. doi:<a href="https://doi.org/${encodeURI(r.doi)}">${esc(r.doi)}</a> (PubMed ${esc(r.pmid)}).</li>`;
+  function renderReferences(box) {
+    const lim = Array.from(box.querySelectorAll("h2")).find((h) => h.textContent === "Limitations");
+    if (!lim || byId("references")) return;
+    const sec = page().createElement("section"); sec.id = "references"; sec.setAttribute("aria-labelledby", "references-title");
+    sec.innerHTML = '<h2 id="references-title">References</h2><p class="note">Background for the information content and the best-match similarity named in the definitions above. ' +
+      "A reference here does not say that this page reproduces the paper. Each was checked against Crossref and Europe PMC in the project’s reference library.</p>" +
+      `<ol class="refs">${REFERENCES.map(referenceHtml).join("")}</ol>`;
+    lim.parentNode.insertBefore(sec, lim);
+  }
+
   // app.js calls start once, when the index is loaded and before the first (empty) analysis. c: { state, examples, strict, notice }.
   function start(c) {
     ctx = c;
@@ -304,5 +327,5 @@
 
   return { UNKNOWN, nameKey, nameGroups, diseaseFlags, idList, noGeneHtml, flagLegend, exampleMessage, exampleNoteText, exampleLoaded, decorateDiseases,
     howToSentences, afterMethod, serverDetectionOn, workedExample, workedExampleText, citeLines, knowledgeAsOf, knowledgeSentence, knowledgeSentenceFor, knowledgeLine,
-    csvWithKnowledge, buildManifest, start, afterResults };
+    csvWithKnowledge, buildManifest, REFERENCES, start, afterResults };
 });
