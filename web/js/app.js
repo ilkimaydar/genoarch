@@ -376,7 +376,9 @@
     // The test compares the patient's best disease score with random phenotype sets; it does not show that the top disease is correct, and an
     // abstention does not show that no disease fits (F02). The figures in the sentence come from the method card (the evaluation logs).
     const owEval = ((state.method || {}).evaluation || {}).open_world || {}, owRate = owEval.abstain_rate_in_kb, owAuc = owEval.auroc_p_gene_removed_vs_in_kb;
-    const owNote = (lead) => owRate == null ? "" : ` ${lead}: in the evaluation (case’s own paper in the index) the test abstained for ${(owRate * 100).toFixed(1)}% of ${owEval.n_cases || "the"} test cases whose disease was in the index` +
+    // UX03-17: the strict abstain rate (the case's own paper withheld, same 200 cases) stands beside the in-index rate; it is typed once, as LPO_OPEN_WORLD.
+    const owStrict = ` (and for ${(LPO_OPEN_WORLD.abstain_rate * 100).toFixed(1)}% of the same cases with the case’s own paper withheld)`;
+    const owNote = (lead) => owRate == null ? "" : ` ${lead}: in the evaluation (case’s own paper in the index) the test abstained for ${(owRate * 100).toFixed(1)}% of ${owEval.n_cases || "the"} test cases whose disease was in the index${owStrict}` +
       (owAuc == null ? "" : `, and its p-value barely told those cases from cases with the causal gene’s diseases removed (AUROC ${num(owAuc, 3)}; 0.5 is chance)`) + ` (<a href="#method">Method</a>).`;
     // F03: p is a fraction of the random patients, so near the cutoff another run could land on the other side. The band comes from the sample count.
     const borderline = GE.isBorderline(ow.p_value, ow.alpha, ow.samples);
@@ -762,6 +764,9 @@
     disease_top1: "0.232 (0.175-0.284)", disease_top10: "0.393 (0.324-0.453)", disease_mrr: "0.289 (0.228-0.344)",
     ece_15: "0.090 (0.065-0.126)", auroc: "0.824 (0.783-0.859)", coverage: "0.249 (0.206-0.294)", accuracy_answered: "0.570 (0.454-0.656)", mean_confidence: "0.318",
   };
+  // The strict open-world abstain rate on the repository's 200-case subsample (Wilson 95% interval 0.241 to 0.367; E0b, docs/EVALUATION.md). It is kept outside LPO
+  // because LPO holds the 6,726-case figures that the method card carries; a test ties this value to docs/EVALUATION.md and, where the file is present, to E0b_results.tsv.
+  const LPO_OPEN_WORLD = { abstain_rate: 0.300, ci95: [0.241, 0.367] };
   // The one sentence beside the confidence values (F33). Its figures come from LPO above, so they have a single source in this file.
   const STRICT_VARIANT = "strict-leave-publication-out"; // the optional data/calibration_strict.json carries this marker in its "variant" field
   const firstNumber = (s) => String(s).split(" ")[0];
