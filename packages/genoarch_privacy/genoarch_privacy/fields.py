@@ -6,7 +6,7 @@ examples write Phenopacket paths relative to the phenopacket, which cannot say w
 
 `plan_fields` only decides: it returns rows (path, action, rule), the phenotype view the scorer reads and counts. It never invents an id, so `assess`
 stays deterministic. `apply_fields` produces the cleaned copy and takes the random id source as an argument. Rows appear in a fixed order, not in
-the order of the input's keys.
+the order of the input's keys: id, subject, metadata, features, interpretations, then the dropped sections, which is the order of the specification's examples.
 """
 from __future__ import annotations
 
@@ -299,15 +299,6 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
                 rows.append(_flagged("/phenopacket/subject/taxonomy", flags["terms"], "keep", "species is not identifying", payload))
             for key in sorted(k for k in subject if k not in SUBJECT_KEYS):
                 rows.append(Row(f"/phenopacket/subject/{key}", "drop", L0_RULE))
-        if "phenotypicFeatures" in pp:
-            rows.append(_flagged("/phenopacket/phenotypicFeatures", flags["terms"], "keep", "scored view (section 4.4)", payload))
-        if "interpretations" in pp:
-            if flags["gene"]:
-                rows.append(Row("/phenopacket/interpretations", "generalise", "gene symbols only (section 4.6)"))
-            elif flags["variants"]:
-                rows.append(Row("/phenopacket/interpretations", "generalise", "variant strings only (section 4.6)"))
-            else:
-                rows.append(Row("/phenopacket/interpretations", "drop", PAYLOAD_NOTE[payload]))
         meta = pp.get("metaData")
         if isinstance(meta, dict):
             if "created" in meta:
@@ -327,6 +318,15 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
                     rows.append(Row("/phenopacket/metaData/phenopacketSchemaVersion", "drop", "value is not a short code"))
             for key in sorted(k for k in meta if k not in METADATA_KEYS):
                 rows.append(Row(f"/phenopacket/metaData/{key}", "drop", L0_RULE))
+        if "phenotypicFeatures" in pp:
+            rows.append(_flagged("/phenopacket/phenotypicFeatures", flags["terms"], "keep", "scored view (section 4.4)", payload))
+        if "interpretations" in pp:
+            if flags["gene"]:
+                rows.append(Row("/phenopacket/interpretations", "generalise", "gene symbols only (section 4.6)"))
+            elif flags["variants"]:
+                rows.append(Row("/phenopacket/interpretations", "generalise", "variant strings only (section 4.6)"))
+            else:
+                rows.append(Row("/phenopacket/interpretations", "drop", PAYLOAD_NOTE[payload]))
         for key in PHENOPACKET_DROPPED:
             if key in pp:
                 rows.append(Row(f"/phenopacket/{key}", "drop", ROW_RULE))

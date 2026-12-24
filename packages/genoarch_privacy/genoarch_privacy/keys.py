@@ -12,6 +12,7 @@ import secrets
 from typing import Any, Callable
 
 from genoarch_schema.canonical import MIN_HMAC_KEY_BYTES, hmac_sha256_hex
+from genoarch_schema.case import identifier_shape
 
 from .constants import HASH_SCOPE, HASH_SCOPE_ACCOUNT, HASH_SCOPE_DEPLOYMENT
 from .models import PrivacyReport
@@ -21,7 +22,10 @@ PURPOSE_CONTEXT = b"genoarch-privacy/v1/purpose\x00"
 PURPOSES = ("spec_hash", "params_hash")
 TOKEN_PREFIX = "hmac-sha256:"
 CASE_ID_ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyz"
+CASE_ID_LETTERS = "abcdefghijklmnopqrstuvwxyz"
 CASE_ID_LENGTH = 16
+CASE_ID_LETTER_POSITIONS = (3, 7, 11, 15)  # a letter at every fourth place: no digit run is longer than three
+MAX_ID_DRAWS = 8  # draws before giving up when every draw looks like an identifier (only a broken random source does that)
 
 
 def _check_key(key: bytes) -> None:
@@ -60,11 +64,23 @@ def params_hash_token(params: Any, key: bytes) -> str:
 
 
 def new_case_id(random_bytes: Callable[[int], bytes] = secrets.token_bytes) -> str:
-    """A random case id of the F1 form `case_` plus 16 characters of [0-9a-z]. The id source is injected so that tests can fix it."""
-    raw = random_bytes(CASE_ID_LENGTH)
-    if len(raw) != CASE_ID_LENGTH:
-        raise ValueError("the random source returned the wrong number of bytes")
-    return "case_" + "".join(CASE_ID_ALPHABET[b % len(CASE_ID_ALPHABET)] for b in raw)
+    """A random case id of the F1 form `case_` plus 16 characters of [0-9a-z], a letter at every fourth place. The id source is injected for tests.
+
+    A draw whose result the F1 identifier check would call an identifier (random letters can spell `ssn`) is drawn again, so an id made here always passes
+    the request check PR-05.
+    """
+    for _ in range(MAX_ID_DRAWS):
+        raw = random_bytes(CASE_ID_LENGTH)
+        if len(raw) != CASE_ID_LENGTH:
+            raise ValueError("the random source returned the wrong number of bytes")
+        chars = []
+        for position, value in enumerate(raw):
+            alphabet = CASE_ID_LETTERS if position in CASE_ID_LETTER_POSITIONS else CASE_ID_ALPHABET
+            chars.append(alphabet[value % len(alphabet)])
+        candidate = "case_" + "".join(chars)
+        if identifier_shape(candidate) is None:
+            return candidate
+    raise ValueError("the random source kept giving ids that look like identifiers")
 
 
 def log_view(report: PrivacyReport, key: bytes) -> dict[str, Any]:
