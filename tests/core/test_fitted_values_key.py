@@ -37,7 +37,8 @@ def test_every_place_that_writes_the_flag_writes_both_keys() -> None:
     py = (ROOT / "core" / "genoarch_core" / "engine.py").read_text(encoding="utf-8")
     assert 's["fitted_values"] = ' in py and 's["calibrated"] = s["fitted_values"]' in py and '"fitted_values", "calibrated")' in py
     models = (ROOT / "api" / "genoarch_api" / "models.py").read_text(encoding="utf-8")
-    assert models.count("fitted_values: bool") == 2 and models.count("calibrated: bool = Field(description=\"Deprecated") == 2  # Settings and Health
+    assert models.count("fitted_values: bool") == 2  # Settings and Health
+    assert len(re.findall(r'calibrated: bool = Field\(\s*description="Deprecated', models)) == 2
     main = (ROOT / "api" / "genoarch_api" / "main.py").read_text(encoding="utf-8")
     assert '"fitted_values": s["fitted_values"], "calibrated": s["calibrated"]' in main
 

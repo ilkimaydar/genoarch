@@ -27,7 +27,8 @@ EVALUATION = ROOT / "docs" / "EVALUATION.md"
 OUT = ROOT / "web" / "data" / "strict_evaluation.json"
 
 CONFIGURATION = "strict|all|T_original|blended/all"
-FULL_CONFIGURATION = "full|all|T_original|blended/all"  # the same engine configuration with the case's own paper in the index (the first column of the Method table)
+# the same engine configuration with the case's own paper in the index (the first column of the Method table)
+FULL_CONFIGURATION = "full|all|T_original|blended/all"
 # method-card key -> E0b metric name (the same name unless listed)
 CARD_KEYS = ["disease_top1", "disease_top3", "disease_top10", "disease_mrr", "gene_top1", "gene_top3", "gene_top10", "gene_mrr",
              "ece_15", "mean_top1_confidence", "auroc_conf_vs_correct", "coverage_conf_ge_0.5", "accuracy_conf_ge_0.5"]
@@ -93,7 +94,8 @@ def build(e0b: Path, evaluation_text: str, configuration: str = CONFIGURATION) -
         },
         "default_config": values,
         "with_own_paper": {
-            "label": "Same file and slice, with the case's own source paper in the index (the first column of the Method table). Intervals are 95% cluster-bootstrap percentile intervals.",
+            "label": ("Same file and slice, with the case's own source paper in the index (the first column of the Method table). "
+                      "Intervals are 95% cluster-bootstrap percentile intervals."),
             "configuration": FULL_CONFIGURATION,
             "default_config": own_values,
         },

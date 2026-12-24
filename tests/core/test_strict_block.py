@@ -115,8 +115,10 @@ def small_e0b(tmp_path: Path) -> tuple[Path, str]:
     lines = [HEADER] + [f"{B.CONFIGURATION}\tstrict\tall\tT_original\tblended/all\t{m}\t{e}\t{lo}\t{hi}\t100\t90\t10\tcluster bootstrap\n"
                        for m, (e, lo, hi) in rows.items()]
     # the same metrics with the case's own paper in the index (the first column of the Method table), at higher values
-    lines += [f"{B.FULL_CONFIGURATION}\tfull\tall\tT_original\tblended/all\t{m}\t{e + 0.3:.2f}\t{lo + 0.3:.2f}\t{hi + 0.3:.2f}\t100\t90\t10\tcluster bootstrap\n"
-              for m, (e, lo, hi) in rows.items()]
+    lines += [
+        f"{B.FULL_CONFIGURATION}\tfull\tall\tT_original\tblended/all\t{m}\t{e + 0.3:.2f}\t{lo + 0.3:.2f}\t{hi + 0.3:.2f}\t100\t90\t10\tcluster bootstrap\n"
+        for m, (e, lo, hi) in rows.items()
+    ]
     path = tmp_path / "E0b_results.tsv"
     path.write_text("".join(lines), encoding="utf-8")
     sha = hashlib.sha256(path.read_bytes()).hexdigest()

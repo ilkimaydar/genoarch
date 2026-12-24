@@ -79,7 +79,10 @@ class Settings(BaseModel):
     alpha: float
     null_samples: int
     fitted_values: bool
-    calibrated: bool = Field(description="Deprecated name of fitted_values, kept for one release and equal to it (docs/DATA_CARD.md).", json_schema_extra={"deprecated": True})
+    calibrated: bool = Field(
+        description="Deprecated name of fitted_values, kept for one release and equal to it (docs/DATA_CARD.md).",
+        json_schema_extra={"deprecated": True},
+    )
     n_universe: int
     excluded_diseases: list[str]
 
@@ -205,5 +208,8 @@ class Health(BaseModel):
     default_mode: str
     default_universe: str
     fitted_values: bool
-    calibrated: bool = Field(description="Deprecated name of fitted_values, kept for one release and equal to it (docs/DATA_CARD.md).", json_schema_extra={"deprecated": True})
+    calibrated: bool = Field(
+        description="Deprecated name of fitted_values, kept for one release and equal to it (docs/DATA_CARD.md).",
+        json_schema_extra={"deprecated": True},
+    )
     research_use_only: str
