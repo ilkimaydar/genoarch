@@ -351,6 +351,32 @@ SCENARIOS.paste_flow = async (spec) => {
   return out;
 };
 
+// F08, F12: type into the search box and press keys, one step at a time, and report what the user sees: the line under the box, the suggestions, the
+// highlighted option, the phenotype list and the box content. A step is { name, type?, key?, blur?, clear?, wait? }.
+SCENARIOS.typed_flow = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, box = d.getElementById("term-search"), line = d.getElementById("input-status"), out = { steps: [] };
+  out.attrs = { describedby: box.getAttribute("aria-describedby"), help: text(d.getElementById(box.getAttribute("aria-describedby") || "none")), role: box.getAttribute("role"),
+    expanded: box.getAttribute("aria-expanded"), status_role: line.getAttribute("role") };
+  const press = (k) => { const ev = new page.window.KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }); box.dispatchEvent(ev); return ev.defaultPrevented; };
+  for (const step of spec.steps) {
+    let prevented = null;
+    if (step.clear) { page.click(d.getElementById("clear-terms")); await sleep(300); box.value = ""; }
+    if (step.type !== undefined) { box.focus(); box.value = step.type; box.dispatchEvent(new page.window.Event("input", { bubbles: true })); await sleep(step.wait || 650); }
+    if (step.key) { prevented = press(step.key); await sleep(step.wait || 650); }
+    if (step.blur) { box.blur(); await sleep(step.wait || 300); }
+    const options = page.qa("#term-results li");
+    const act = box.getAttribute("aria-activedescendant");
+    out.steps.push({ name: step.name, prevented, status_line: text(line), options: options.map((li) => text(li)), list_hidden: d.getElementById("term-results").hidden,
+      active_id: act, active_text: act ? text(d.getElementById(act)) : null, selected: options.filter((li) => li.getAttribute("aria-selected") === "true").length,
+      expanded: box.getAttribute("aria-expanded"), terms: termRows(page), value: box.value, focus: d.activeElement === box });
+  }
+  out.requests = page.requests; out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
 // What has keyboard focus, as plain data.
 function active(page) {
   const a = page.document.activeElement;

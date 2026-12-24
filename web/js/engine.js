@@ -832,6 +832,57 @@
     return finishPlan(plan, entries, current, plan.counts.entries > 1 ? `Read ${plural(plan.counts.entries, "entry", "entries")}.` : "");
   }
 
+  // F08: typed input. readQuery cleans what was typed (quotes, trailing punctuation, an HPO web address, the HPO: prefix) and says what kind of query it is;
+  // describeSearch runs the search and puts into one sentence what the box did with the input, so that no input is met with silence.
+  function readQuery(engine, raw) {
+    let q = String(raw == null ? "" : raw).trim();
+    const info = { raw: q, text: q, kind: "name", id: null, status: null, name: null, negated: false, words: 0 };
+    if (!q) { info.kind = "empty"; return info; }
+    const url = /^https?:\/\/\S+$/i.test(q) ? /\bHPO?[:_]\d+/i.exec(q) : null; // an address such as http://purl.obolibrary.org/obo/HP_0001166
+    if (url) q = url[0];
+    q = q.replace(/^[\s"'`<([{]+/, "");
+    for (let k = 0; k < 6; k++) { // trailing quotes and punctuation, and a closing bracket that has no opening one in the query
+      q = q.replace(/[\s.,;:!?"'`]+$/, "");
+      const last = q.slice(-1), open = { ")": "(", "]": "[", "}": "{", ">": "<" }[last];
+      if (open && q.split(last).length > q.split(open).length) q = q.slice(0, -1); else break;
+    }
+    const m = /^(?:HPO?\s*[:_]?\s*)(\d+)$/i.exec(q) || (/^\d{7}$/.test(q) ? [q, q] : null);
+    if (m) {
+      info.kind = "id";
+      if (m[1].length > 7) { info.status = "invalid"; info.id = q; info.text = q; return info; }
+      info.id = "HP:" + m[1].padStart(7, "0"); info.text = info.id;
+      const [i, st] = engine.resolve(info.id);
+      info.status = st; info.name = i === null ? engine.kb.otherTerms.get(info.id) || null : engine.kb.names[i];
+      info.resolved = i === null ? null : engine.kb.termIds[i];
+      return info;
+    }
+    if (/^\d+$/.test(q)) { info.kind = "number"; info.text = q; return info; }
+    info.text = q; info.words = (q.match(/[A-Za-z0-9]+/g) || []).length; info.negated = hasNegation(q);
+    return info;
+  }
+
+  function describeSearch(engine, raw, limit) {
+    limit = limit || 12;
+    const info = readQuery(engine, raw), shown = clip(info.raw, 40);
+    const hits = info.kind === "empty" || info.kind === "number" ? [] : engine.search(info.text, limit);
+    let message = "";
+    if (info.kind === "number") message = "A number alone is not read as an HPO identifier. Write it as HP: and seven digits, for example HP:0001166, or type part of the term name.";
+    else if (info.kind === "id" && info.status === "invalid") message = `“${shown}” is not a valid HPO identifier: HP: is followed by seven digits, for example HP:0001166.`;
+    else if (info.kind === "id" && info.status === "not_phenotype") {
+      message = `${info.id} is ${info.name || "not a phenotype term"}. It is not a phenotype term, so it cannot be added; only terms under Phenotypic abnormality are used.`;
+    } else if (info.kind === "id" && info.status === "unknown") message = `${info.id} is not in this index (an unknown identifier, or a term newer than this HPO release).`;
+    else if (info.kind === "id" && info.status === "alt") {
+      message = `${info.id} is an obsolete or alternate identifier. It is replaced by ${info.name} (${info.resolved}), shown below; press Enter to add it.`;
+    } else if (info.kind === "id") message = `1 suggestion: ${info.name} (${info.id}). Press Enter to add it.`;
+    else if (info.kind === "name" && !hits.length) {
+      message = `No HPO term matches “${shown}”. Try fewer or different words or a synonym, or an HPO identifier such as HP:0001166. The box takes phenotype terms, not gene or disease names.` +
+        (info.negated ? " Negated findings are not read: add the finding itself and press Absent." : "");
+    } else if (info.kind === "name") {
+      message = `${plural(hits.length, "suggestion")}${hits.length >= limit ? " shown; type more to narrow them" : ""}. Use the Up and Down arrow keys to move through them and Enter to add one.`;
+    }
+    return { info, hits, message, active: hits.length ? 0 : -1 };
+  }
+
   // What a paste would do. `current` is a Map of the listed terms (canonical id to "present" or "absent"). Returns { intercept: false } when the
   // paste should go into the search box as usual. JSON that cannot be read is reported and never loaded: a Phenopacket whose text is damaged must not
   // fall through to a plain id scan, which would add its excluded features as present.
@@ -855,5 +906,5 @@
   }
 
   return { Engine, QueryError, ENGINE_VERSION, MODES, UNIVERSES, DEFAULTS, RESEARCH_USE_ONLY, fnv1a32, mulberry32, normalizeHpoId,
-    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste };
+    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste, readQuery, describeSearch };
 });

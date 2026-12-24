@@ -307,18 +307,31 @@
   // ------------------------------------------------------------------ search box
   function setupSearch() {
     const input = $("#term-search"), list = $("#term-results");
-    let items = [], active = -1, timer = null;
+    let items = [], active = -1, timer = null, sayTimer = null, lastMessage = "";
     const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; input.removeAttribute("aria-activedescendant"); };
     const paint = () => {
       list.innerHTML = items.map((h, k) => `<li id="opt-${k}" role="option" aria-selected="${k === active}" data-k="${k}"><span class="s-name">${esc(h.name)}</span>
         <span class="s-meta">${esc(h.id)}${h.synonym ? `, matched “${esc(h.synonym)}”` : ""}, ${nf(h.n_diseases)} diseases</span></li>`).join("");
       if (active >= 0) input.setAttribute("aria-activedescendant", `opt-${active}`);
     };
-    const choose = (k) => { const h = items[k]; if (!h) return; addTerm(h.id, "present"); input.value = ""; close(); input.focus(); };
+    // F08: the line under the box always says what the box did with the input. The count of suggestions waits for a pause in typing so that a screen
+    // reader does not read one message per key; a key press that needs an answer (Enter, leaving the box) says it at once.
+    const sayLater = (msg) => { clearTimeout(sayTimer); sayTimer = setTimeout(() => say(msg), msg ? 350 : 0); };
+    const sayAgain = (msg) => { clearTimeout(sayTimer); const el = $("#input-status"); if (el) el.textContent = ""; sayTimer = setTimeout(() => say(msg), 40); };
+    const choose = (k) => {
+      const h = items[k]; if (!h) return;
+      clearTimeout(sayTimer);
+      const was = (state.terms.find((t) => t.id === h.id) || {}).status || null;
+      addTerm(h.id, "present");
+      say(was === null ? `Added ${h.name} (${h.id}) as present.` : was === "present" ? `${h.name} (${h.id}) is already in the list as present.` : `${h.name} (${h.id}) was marked absent and is now present.`);
+      input.value = ""; close(); input.focus();
+    };
     const refresh = () => {
       timer = null;
       if (!state.engine) return;
-      items = state.engine.search(input.value, 12); active = items.length ? 0 : -1;
+      const d = GE.describeSearch(state.engine, input.value, 12);
+      items = d.hits; active = d.active; lastMessage = d.message;
+      sayLater(d.message);
       if (!items.length) { close(); return; }
       paint(); list.hidden = false; input.setAttribute("aria-expanded", "true");
     };
@@ -328,10 +341,14 @@
       if (!state.engine) return;
       const plan = GE.planPaste(state.engine, text, new Map(state.terms.map((t) => [t.id, t.status])));
       if (!plan.intercept) return; // one phrase without an identifier is typed into the box as usual
-      e.preventDefault(); applyPlan(plan);
+      clearTimeout(sayTimer); e.preventDefault(); applyPlan(plan);
     });
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && timer !== null) { clearTimeout(timer); refresh(); } // a pasted id followed at once by Enter must not be dropped by the debounce
+      if (e.key === "Enter" && input.value.trim()) { // Enter never ends in silence
+        if (list.hidden) { sayAgain(lastMessage || "Nothing was added."); return; }
+        if (active < 0) { sayAgain("No suggestion is selected. Press the Down arrow key to choose one, then press Enter."); e.preventDefault(); return; }
+      }
       if (list.hidden) return;
       if (e.key === "ArrowDown") { active = Math.min(items.length - 1, active + 1); paint(); e.preventDefault(); }
       else if (e.key === "ArrowUp") { active = Math.max(0, active - 1); paint(); e.preventDefault(); }
@@ -339,7 +356,11 @@
       else if (e.key === "Escape") close();
     });
     list.addEventListener("mousedown", (e) => { const li = e.target.closest("li[data-k]"); if (li) { e.preventDefault(); choose(Number(li.dataset.k)); } });
-    input.addEventListener("blur", () => setTimeout(close, 120));
+    input.addEventListener("blur", () => { // leaving the box with text in it adds nothing; say so, so that the text is not mistaken for a term in the list
+      setTimeout(close, 120);
+      const typed = input.value.trim();
+      if (typed) { clearTimeout(sayTimer); say(`“${typed.length > 40 ? typed.slice(0, 39) + "…" : typed}” is still in the search box and was not added. Return to the box and press Enter on a suggestion to add a term.`); }
+    });
   }
 
   // ------------------------------------------------------------------ controls

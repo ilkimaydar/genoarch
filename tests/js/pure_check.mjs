@@ -69,6 +69,16 @@ SCENARIOS.term_ids = (spec) => {
   return { ids: engine.kb.termIds.slice(), names: engine.kb.names.slice(), alt: Array.from(engine.kb.altMap.keys()) };
 };
 
+// F08, F12: what the search box does with typed input: the cleaned query, the suggestions, the sentence under the box and the pre-highlighted option.
+SCENARIOS.typed_queries = (spec) => {
+  const { GE, engine } = load(spec);
+  return spec.queries.map((q) => {
+    const d = GE.describeSearch(engine, q, spec.limit || 12), i = d.info;
+    return { query: q, kind: i.kind, text: i.text, status: i.status, negated: i.negated, words: i.words, hits: d.hits.map((h) => h.id), names: d.hits.map((h) => h.name),
+      n_diseases: d.hits.map((h) => h.n_diseases), message: d.message, active: d.active };
+  });
+};
+
 async function main() {
   const [name, specPath] = process.argv.slice(2);
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};

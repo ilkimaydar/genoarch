@@ -107,8 +107,6 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
 .panel-side > :not([hidden]) + * { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
 .search { position: relative; }
 .search label { display: block; margin-bottom: 4px; }
-.input-status { margin: 8px 0 0; }
-.input-status:empty { margin: 0; }
 .suggest { position: absolute; top: 100%; left: 0; right: 0; z-index: 5; margin: 2px 0 0; padding: 0; list-style: none; max-height: 340px; overflow-y: auto;
   background: var(--bg); border: 1px solid var(--ink-3); box-shadow: 0 4px 12px rgba(20, 23, 26, 0.1); }
 .suggest li { padding: 6px 10px; border-bottom: 1px solid var(--rule); cursor: pointer; }
@@ -161,6 +159,8 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
 .results section + section { margin-top: 32px; }
 .results h2 { margin-bottom: 8px; }
 .note { margin: -4px 0 10px; max-width: 60rem; font-size: 0.8125rem; color: var(--ink-2); }
+.term-help, .input-status { margin: 6px 0 0; }
+.input-status:empty { margin: 0; }
 #confidence-note { margin: -20px 0 28px; }
 #absent-note { margin: 8px 0 0; }
 #candidates + section { margin-top: 32px; }
