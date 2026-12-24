@@ -35,7 +35,7 @@ carry an empty author address (as the FIX03 patch has it) and the same committer
 | IMP07 | `packages/genoarch_dossier`: research findings dossier in canonical JSON, Markdown and HTML, with personal data, wording and numbers checks | 25cde6e, notes c68e065 |
 | IMP09 | policy files (taking IMP09's `CONTRIBUTING.md` and `SECURITY.md`), CODEOWNERS, dependabot file, hashed lock files for Python 3.12 on Linux, inert workflow drafts, guard tests, owner settings checklist script | fcf2b24, b3f4bb8, dfe1eb6, 6c716b8, notes e3e4143 |
 | ARC01 | the "Reproducing the evaluation" pointer in `docs/EVALUATION.md` (archive not deposited; placeholders for the identifier) | c90992c |
-| FIX03 | DOI parentheses, commit-message check with a sample hook and a make target, proxy detector of the release-hygiene test built from fragments | dc268fd, f7f82c3, 2be9c7f |
+| FIX03 | DOI parentheses, commit-message check with a sample hook and a make target, proxy detector of the release-hygiene test built from fragments. Two entries came with it into `CHANGELOG.md`, under the existing "0.1.0 - unreleased" heading; no version heading or date was added | dc268fd, f7f82c3, 2be9c7f |
 
 Integration commits made by INT01 (shared files and checks):
 
@@ -80,6 +80,7 @@ Root suite (`python -m pytest -q` at the repository root, with the DOM tests' js
 | --- | --- |
 | Python 3.13, normal network, after all module and shared-file commits | `982 passed, 1 skipped, 1 warning in 144.74s (0:02:24)` |
 | Python 3.12.3 from the hashed lock, inside a network-less namespace | `982 passed, 1 skipped, 1 warning in 57.84s` (exit 0) |
+| Python 3.13, normal network, at e5773b1 (the commit that adds the first version of this report; every file the tests read was final) | `982 passed, 1 skipped, 1 warning in 82.19s (0:01:22)` |
 | Python 3.13, at the commit before the shared-file commits (the first run) | `3 failed, 852 passed, 1 skipped, 1 warning in 176.55s`; all three failures came from the merge and were fixed (CONFLICTS.md section 3) |
 
 The root 982 tests are: tests/core 345, tests/api 5, tests/js 158, tests/guards 430, tests/integration_r1 44 (collected counts). The single skip is the opt-in browser test of the
