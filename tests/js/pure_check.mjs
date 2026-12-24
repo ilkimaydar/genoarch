@@ -44,7 +44,24 @@ SCENARIOS.ranking_snapshot = (spec) => {
 // F10, F11: what pasting `text` would do, given the terms already in the list (`current`: [[id, status], ...]).
 SCENARIOS.paste_plans = (spec) => {
   const { GE, engine } = load(spec), out = {};
-  for (const c of spec.cases) out[c.name] = GE.planPaste(engine, c.text, new Map(c.current || []));
+  for (const c of spec.cases) out[c.name] = GE.planPaste(engine, c.text, new Map(c.current || []), c.opts);
+  return out;
+};
+
+// F14: the share of the index's diseases that each term is annotated to, and the default share above which a term is called uninformative.
+SCENARIOS.broad_terms = (spec) => {
+  const { GE, engine } = load(spec), out = { threshold: GE.broadThreshold(engine), eig_min_ic: engine.settings({}).eig_min_ic, terms: {} };
+  for (const id of spec.ids || []) out.terms[id] = GE.broadInfo(engine, id, spec.threshold);
+  if (spec.equivalence) { // the stated rule: above the default share if and only if the information content is below eig_min_ic
+    const kb = engine.kb, min = out.eig_min_ic; let above = 0, mismatches = [];
+    for (let i = 0; i < kb.termIds.length; i++) {
+      if (kb.cnt[i] === 0) continue;
+      const b = GE.broadInfo(engine, kb.termIds[i]);
+      if (b.uninformative) above++;
+      if (b.uninformative !== (kb.ic[i] < min)) mismatches.push([kb.termIds[i], b.share, kb.ic[i]]);
+    }
+    out.equivalence = { above, mismatches: mismatches.slice(0, 5), n_mismatches: mismatches.length };
+  }
   return out;
 };
 

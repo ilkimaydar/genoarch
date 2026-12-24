@@ -18,7 +18,7 @@
   const pval = (p) => (p == null ? "n/a" : p < 0.001 ? p.toExponential(1) : p.toFixed(3));
   const hpoLink = (id) => `https://hpo.jax.org/browse/term/${encodeURIComponent(id)}`;
   const mono = (s) => `<span class="mono">${esc(s)}</span>`;
-  const state = { engine: null, calibration: {}, method: null, terms: [], excluded: [], result: null, input: null, selected: 0,
+  const state = { engine: null, calibration: {}, method: null, terms: [], excluded: [], result: null, input: null, selected: 0, broadShare: 0.5,
     useServer: false, timer: null, token: 0, betaTouched: false, showCandidates: false, pending: null };
 
   // ------------------------------------------------------------------ routing
@@ -100,9 +100,28 @@
   // the result. The ranking is the same either way.
   const sentId = (t) => t.input_id || t.id;
   const isReplaced = (t) => !!t.input_id && t.input_id !== t.id;
+  // F14: the share of the index's diseases that a term is annotated to, and whether it is above the warning share set under Settings.
+  const broad = (t) => (state.engine ? GE.broadInfo(state.engine, t.id, state.broadShare) : null);
   function inputBlock(terms) {
-    return { terms: terms.map((t) => ({ role: t.status, input_id: sentId(t), resolved_id: t.id, name: t.name, replaced: isReplaced(t) })) };
+    const eigMin = state.engine ? state.engine.settings({}).eig_min_ic : null;
+    return { terms: terms.map((t) => {
+      const b = broad(t);
+      return { role: t.status, input_id: sentId(t), resolved_id: t.id, name: t.name, replaced: isReplaced(t), n_diseases: b ? b.n_diseases : null,
+        share_of_diseases: b ? Number(b.share.toFixed(6)) : null, uninformative: b ? b.uninformative : null };
+    }), uninformative_share_above: Number(state.broadShare.toFixed(6)), uninformative_share_default: state.engine ? Number(GE.broadThreshold(state.engine).toFixed(6)) : null,
+      uninformative_rule: `a term annotated to a larger share of the index's diseases than this is called uninformative; default exp(-eig_min_ic) with eig_min_ic ${eigMin}; a warning only, no term is blocked` };
   }
+  // The notes under a term row: a replaced identifier (F09) and an uninformative term (F14).
+  function termNotes(t) {
+    const notes = [];
+    if (isReplaced(t)) notes.push(`${esc(t.input_id)} is an obsolete or alternate identifier, replaced by ${esc(t.id)}.`);
+    const b = broad(t);
+    if (b && b.uninformative) {
+      notes.push(`<strong>Uninformative term:</strong> annotated to ${esc(nf(b.n_diseases))} of the ${esc(nf(b.n_index))} diseases in the index (${esc(pct1(b.share))}), so it separates few diseases from the rest. Choose a more specific term if one fits.`);
+    }
+    return notes;
+  }
+  const pct1 = (x) => `${(x * 100).toFixed(1)}%`;
 
   // The line under the search box (role=status): what the last paste or search did, in words. Empty text hides it.
   function say(msg) { const el = $("#input-status"); if (el) el.textContent = msg || ""; }
@@ -131,14 +150,14 @@
   }
   function renderTerms() {
     const list = $("#term-list");
-    list.innerHTML = state.terms.map((t, k) => `<li class="term ${t.status === "absent" ? "is-absent" : ""}${isReplaced(t) ? " has-note" : ""}">
+    list.innerHTML = state.terms.map((t, k) => { const notes = termNotes(t); return `<li class="term ${t.status === "absent" ? "is-absent" : ""}${notes.length ? " has-note" : ""}">
       <span class="t-name">${esc(t.name)}</span>
-      <a class="t-id" href="${hpoLink(t.id)}">${esc(t.id)}</a>${isReplaced(t) ? `
-      <span class="t-note">${esc(t.input_id)} is an obsolete or alternate identifier, replaced by ${esc(t.id)}.</span>` : ""}
+      <a class="t-id" href="${hpoLink(t.id)}">${esc(t.id)}</a>${notes.length ? `
+      <span class="t-notes">${notes.map((n) => `<span class="t-note">${n}</span>`).join("")}</span>` : ""}
       <span class="seg" role="group" aria-label="${esc(t.name)} status">
         <button type="button" data-k="${k}" data-status="present" aria-pressed="${t.status === "present"}">Present</button><button type="button" data-k="${k}" data-status="absent" aria-pressed="${t.status === "absent"}" aria-describedby="absent-note">Absent</button>
       </span>
-      <button type="button" class="remove" data-remove="${k}" aria-label="Remove ${esc(t.name)}">×</button></li>`).join("");
+      <button type="button" class="remove" data-remove="${k}" aria-label="Remove ${esc(t.name)}">×</button></li>`; }).join("");
     const np = presentIds().length, na = absentIds().length;
     $("#term-count").textContent = state.terms.length ? `${np} present, ${na} absent` : "";
     $("#term-empty").hidden = np > 0;
@@ -301,7 +320,9 @@
   function phenotypesText() {
     const terms = (state.input && state.input.terms) || [], np = terms.filter((t) => t.role === "present").length, na = terms.length - np;
     const replaced = terms.filter((t) => t.replaced);
-    return `${mono(np)} present, ${mono(na)} absent.` + (replaced.length ? ` Replaced identifiers: ${replaced.map((t) => `${mono(t.input_id)} by ${mono(t.resolved_id)} (${esc(t.name)})`).join("; ")}.` : "");
+    const broadTerms = terms.filter((t) => t.uninformative);
+    return `${mono(np)} present, ${mono(na)} absent.` + (replaced.length ? ` Replaced identifiers: ${replaced.map((t) => `${mono(t.input_id)} by ${mono(t.resolved_id)} (${esc(t.name)})`).join("; ")}.` : "") +
+      (broadTerms.length ? ` Uninformative terms (annotated to more than ${esc(pct1(state.input.uninformative_share_above))} of the diseases): ${broadTerms.map((t) => `${esc(t.name)} (${mono(t.resolved_id)}, ${esc(pct1(t.share_of_diseases))})`).join("; ")}.` : "");
   }
   // F01: while the status is "abstained" the ranked tables and the evidence stay folded until "Show candidates anyway" is used. The tables are
   // always rendered, so folding hides and never removes data.
@@ -342,7 +363,8 @@
       const typedAlt = lastInfo && lastInfo.status === "alt" && lastInfo.resolved === h.id ? lastInfo.id : null; // the obsolete or alternate id that was typed
       addTerm(h.id, "present", typedAlt);
       say((was === null ? `Added ${h.name} (${h.id}) as present.` : was === "present" ? `${h.name} (${h.id}) is already in the list as present.` : `${h.name} (${h.id}) was marked absent and is now present.`) +
-        (typedAlt ? ` ${typedAlt} is an obsolete or alternate identifier, replaced by ${h.id}.` : ""));
+        (typedAlt ? ` ${typedAlt} is an obsolete or alternate identifier, replaced by ${h.id}.` : "") +
+        (() => { const b = GE.broadInfo(state.engine, h.id, state.broadShare); return b && b.uninformative ? ` ${GE.broadWarning([b], state.broadShare)}` : ""; })());
       input.value = ""; close(); input.focus();
     };
     const refresh = () => {
@@ -358,7 +380,7 @@
     input.addEventListener("paste", (e) => { // a pasted Phenopacket, or a list of ids or term names, adds every term at once and says what it did (F10, F11)
       const text = (e.clipboardData && e.clipboardData.getData("text")) || "";
       if (!state.engine) return;
-      const plan = GE.planPaste(state.engine, text, new Map(state.terms.map((t) => [t.id, t.status])));
+      const plan = GE.planPaste(state.engine, text, new Map(state.terms.map((t) => [t.id, t.status])), { broadShare: state.broadShare });
       if (!plan.intercept) return; // one phrase without an identifier is typed into the box as usual
       clearTimeout(sayTimer); e.preventDefault(); applyPlan(plan);
     });
@@ -432,10 +454,11 @@
     $("#clear-terms").addEventListener("click", () => { state.terms = []; state.excluded = []; renderTerms(); renderExcluded(); schedule(); });
     document.querySelectorAll('input[name="universe"]').forEach((r) => r.addEventListener("change", () => { if (!state.betaTouched) $("#beta-input").value = fittedBeta(); schedule(); }));
     $("#mode-select").addEventListener("change", () => { if (!state.betaTouched) $("#beta-input").value = fittedBeta(); schedule(); });
-    $("#beta-input").addEventListener("input", () => { state.betaTouched = true; schedule(); });
+    $("#beta-input").addEventListener("input", () => { state.betaTouched = true; updateBetaNote(); schedule(); });
+    $("#broad-input").addEventListener("input", () => { setBroadShare($("#broad-input").value); renderTerms(); schedule(); });
     $("#null-select").addEventListener("change", schedule);
     $("#engine-select").addEventListener("change", (e) => { state.useServer = e.target.value === "server"; schedule(); });
-    $("#reset-settings").addEventListener("click", () => { applyDefaults(); schedule(); });
+    $("#reset-settings").addEventListener("click", () => { applyDefaults(); renderTerms(); schedule(); });
     $("#copy-json").addEventListener("click", async () => {
       const note = $("#copy-note");
       try { await navigator.clipboard.writeText(JSON.stringify(exportDocument(state.result), null, 1)); note.textContent = "Copied the results to the clipboard."; }
@@ -447,6 +470,26 @@
     const radio = document.querySelector(`input[name="universe"][value="${s.universe}"]`); if (radio) radio.checked = true;
     $("#mode-select").value = s.mode; $("#beta-input").value = s.beta; $("#null-select").value = String(s.null_samples);
     state.betaTouched = false;
+    updateBetaNote();
+    // F14: the share above which a term is flagged starts at exp(-eig_min_ic) of the loaded calibration, computed from the index at run time.
+    const share = GE.broadThreshold(state.engine);
+    state.broadShare = share; $("#broad-input").value = String(Math.round(share * 1000) / 10);
+    state.broadNote = `Default ${pct1(share)}: the share at which a term’s information content falls to ${s.eig_min_ic} nat, the least the engine asks of a phenotype it suggests next. ` +
+      "A term above the share is flagged as uninformative, never blocked.";
+    $("#broad-note").textContent = state.broadNote;
+  }
+  // F14: a value of the absent weight outside the range the field offers is still used as typed; say so.
+  function updateBetaNote() {
+    const el = $("#beta-note"), inp = $("#beta-input"); if (!el) return;
+    const v = inp.value === "" ? null : Number(inp.value), lo = Number(inp.min), hi = Number(inp.max);
+    el.textContent = v !== null && Number.isFinite(v) && (v > hi || v < lo) ? `${inp.value} is outside the range this field offers (${lo} to ${hi}). The analysis uses the value as entered.` : "";
+  }
+  // F14: the warning share, typed as a percentage from 1 to 100.
+  function setBroadShare(raw) {
+    const v = Number(raw), note = $("#broad-note");
+    if (raw !== "" && Number.isFinite(v) && v >= 1 && v <= 100) { state.broadShare = v / 100; note.textContent = state.broadNote; return true; }
+    note.textContent = `Enter a number from 1 to 100. The warning share stays at ${pct1(state.broadShare)}.`;
+    return false;
   }
   function loadExample(key, quiet) {
     const ex = EXAMPLES.find((x) => x.key === key); if (!ex || !state.engine) return;

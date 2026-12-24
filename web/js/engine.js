@@ -653,6 +653,31 @@
   const clip = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
   const withMore = (items, max) => (items.length > max ? items.slice(0, max).join("; ") + `; and ${items.length - max} more` : items.join("; "));
 
+  // F14: how many of the index's diseases a term (or a term below it) is annotated to. kb.cnt counts the diseases annotated to the term or to a
+  // descendant, so the share of the root of the phenotype tree is 1 and information content is ln(1 / share).
+  // A term above a share is called uninformative: it separates few diseases from the rest. The default share is exp(-eig_min_ic), the share at which
+  // the information content falls to eig_min_ic nats; the engine already leaves out terms below that content when it suggests the next phenotype
+  // to examine (eig_min_ic is 1.0 in the calibration, so the share is 36.8%). The page lets the user change it. It only warns: no term is blocked.
+  function broadThreshold(engine) {
+    let min = DEFAULTS.eig_min_ic;
+    try { const v = Number(engine.settings({}).eig_min_ic); if (Number.isFinite(v) && v >= 0) min = v; } catch (e) { /* the defaults stand */ }
+    return Math.exp(-min);
+  }
+  function broadInfo(engine, id, threshold) {
+    const [i] = engine.resolve(id);
+    if (i === null) return null;
+    const kb = engine.kb, share = kb.nD > 0 ? kb.cnt[i] / kb.nD : 0;
+    return { id: kb.termIds[i], name: kb.names[i], n_diseases: kb.cnt[i], n_index: kb.nD, share, ic: kb.ic[i],
+      uninformative: share > (threshold == null ? broadThreshold(engine) : threshold) };
+  }
+  const pct1 = (x) => `${(x * 100).toFixed(1)}%`;
+  // The sentence for one or more terms above the share: shown after a paste and after choosing a suggestion.
+  function broadWarning(items, threshold) {
+    const n = items.length;
+    return `Uninformative ${n === 1 ? "term" : "terms"} (annotated to more than ${pct1(threshold)} of the diseases in the index, so ${n === 1 ? "it separates" : "they separate"} ` +
+      `few diseases from the rest): ${withMore(items.map((a) => `${a.name} (${a.id}, ${pct1(a.share)})`), 6)}. ${n === 1 ? "It was" : "They were"} added; choose more specific terms if they fit.`;
+  }
+
   // F10, F11: why an entry was not added. The page and the tests use these words, so they live in one place.
   function skipReason(engine, cid, status) {
     if (status === "not_phenotype") {
@@ -673,13 +698,17 @@
 
   // Turn the entries collected from one paste into the plan: compare them with the terms already in the list and write the status sentence.
   // A list paste never changes the status of a term already listed. A Phenopacket states each feature as present or excluded, so it does.
-  function finishPlan(plan, entries, current, intro) {
+  function finishPlan(plan, entries, current, intro, ctx) {
     for (const e of entries.values()) {
       const had = current.get(e.id), term = { id: e.id, name: e.name, status: e.status, input_id: e.input_id || null, matched: e.matched || null };
       if (had === undefined) plan.add.push(Object.assign(term, { existing: false }));
       else if (had === e.status) plan.already.push(e.id);
       else if (plan.kind === "phenopacket") { plan.add.push(Object.assign(term, { existing: true })); plan.changed.push({ id: e.id, name: e.name, from: had, to: e.status }); }
       else plan.kept.push({ id: e.id, name: e.name, status: had });
+    }
+    for (const a of plan.add) {
+      const b = broadInfo(ctx.engine, a.id, ctx.threshold);
+      a.share = b.share; a.uninformative = b.uninformative;
     }
     const fresh = plan.add.filter((a) => !a.existing), nAbsent = fresh.filter((a) => a.status === "absent").length;
     const total = current.size + fresh.length, parts = [];
@@ -695,6 +724,8 @@
     if (plan.counts.repeated) parts.push(`${plural(plan.counts.repeated, "repeated entry", "repeated entries")} counted once.`);
     if (plan.skipped.length) parts.push(`Skipped ${plural(plan.skipped.length, "entry", "entries")}: ${withMore(plan.skipped.map((s) => `${s.token} (${s.reason})`), 12)}.`);
     parts.push(...plan.notes);
+    const broad = plan.add.filter((a) => a.uninformative);
+    if (broad.length) parts.push(broadWarning(broad, ctx.threshold));
     parts.push(`The list now has ${plural(total, "phenotype")}.`);
     if (plan.kind === "phenopacket") parts.push("Only the term and the excluded flag of each phenotypic feature were read; everything else in the Phenopacket, including any diagnosis, was ignored.");
     plan.total = total;
@@ -708,7 +739,7 @@
   // whose excluded value is not true or false is skipped, because reading it as present could invert its meaning. A Cohort (members) and a Family
   // (proband) are refused, as the importer of the platform schema does. The diagnosis, variants and subject are never read.
   // UNVERIFIED: the Phenopacket schema text itself was not read; the field names above come from those two sources and from Phenopacket Store files.
-  function planPhenopacket(engine, doc, current) {
+  function planPhenopacket(engine, doc, current, ctx) {
     if (Array.isArray(doc.members)) return refusePlan("This is a Phenopacket Cohort, which holds many cases. Paste one Phenopacket (one case) at a time. Nothing was added.");
     if (doc.proband !== undefined) return refusePlan("This is a Phenopacket Family. Paste the proband’s Phenopacket (the object under “proband”) on its own. Nothing was added.");
     const version = isObject(doc.metaData) ? doc.metaData.phenopacketSchemaVersion : undefined;
@@ -734,7 +765,7 @@
       if (prev.status !== status) { prev.status = "absent"; notes.add(`${id} is listed both as present and as excluded; it was added as Absent.`); }
     });
     plan.notes.push(...notes);
-    return finishPlan(plan, entries, current, `Read a Phenopacket with ${plural(plan.counts.entries, "phenotypic feature")}.`);
+    return finishPlan(plan, entries, current, `Read a Phenopacket with ${plural(plan.counts.entries, "phenotypic feature")}.`, ctx);
   }
 
   // F11: a pasted list. Every entry is read, added or skipped with a reason, and the plan says which: nothing is dropped without a word.
@@ -764,7 +795,7 @@
     });
   }
 
-  function planList(engine, t, current) {
+  function planList(engine, t, current, ctx) {
     const lines = t.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
     if (!lines.length) return { intercept: false };
     const single = lines.length === 1, plan = newPlan("list"), entries = new Map(), seenSkips = new Set();
@@ -829,7 +860,7 @@
     }
     if (!plan.counts.entries) return { intercept: false };
     if (plan.skipped.some((x) => x.reason.startsWith("no term has exactly"))) plan.notes.push("Type a name in the search box to see the terms it matches.");
-    return finishPlan(plan, entries, current, plan.counts.entries > 1 ? `Read ${plural(plan.counts.entries, "entry", "entries")}.` : "");
+    return finishPlan(plan, entries, current, plan.counts.entries > 1 ? `Read ${plural(plan.counts.entries, "entry", "entries")}.` : "", ctx);
   }
 
   // F08: typed input. readQuery cleans what was typed (quotes, trailing punctuation, an HPO web address, the HPO: prefix) and says what kind of query it is;
@@ -898,7 +929,8 @@
   // What a paste would do. `current` is a Map of the listed terms (canonical id to "present" or "absent"). Returns { intercept: false } when the
   // paste should go into the search box as usual. JSON that cannot be read is reported and never loaded: a Phenopacket whose text is damaged must not
   // fall through to a plain id scan, which would add its excluded features as present.
-  function planPaste(engine, text, current) {
+  function planPaste(engine, text, current, opts) {
+    const ctx = { engine, threshold: opts && opts.broadShare != null ? Number(opts.broadShare) : broadThreshold(engine) };
     let t = String(text == null ? "" : text).replace(/^\uFEFF/, "").trim();
     const fence = /^```[A-Za-z]*[ \t]*\r?\n([\s\S]*?)\r?\n?```$/.exec(t); // JSON copied from a chat or a document often comes in a code fence
     if (fence) t = fence[1].trim();
@@ -906,7 +938,7 @@
       if (/"(?:phenotypicFeatures|excluded)"\s*:/.test(t)) {
         return refusePlan("The pasted text contains Phenopacket fields (phenotypicFeatures or excluded) but is not a JSON object, so it was not read. Paste the whole Phenopacket, from its first { to its last }. Nothing was added.");
       }
-      return planList(engine, t, current);
+      return planList(engine, t, current, ctx);
     }
     let doc;
     try { doc = JSON.parse(t); } catch (e) {
@@ -914,9 +946,9 @@
       return refusePlan(`The pasted text starts like JSON but could not be read as JSON${at ? ` (a syntax error near character ${at[1]})` : ""}. Nothing was added.`);
     }
     if (Array.isArray(doc)) return refusePlan(`The pasted JSON is a list of ${plural(doc.length, "item")}. Genoarch reads one Phenopacket (one case) at a time; paste the object itself. Nothing was added.`);
-    return planPhenopacket(engine, doc, current);
+    return planPhenopacket(engine, doc, current, ctx);
   }
 
   return { Engine, QueryError, ENGINE_VERSION, MODES, UNIVERSES, DEFAULTS, RESEARCH_USE_ONLY, fnv1a32, mulberry32, normalizeHpoId,
-    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste, readQuery, describeSearch };
+    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste, readQuery, describeSearch, broadThreshold, broadInfo, broadWarning };
 });

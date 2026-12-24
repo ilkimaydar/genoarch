@@ -76,12 +76,16 @@
             <option value="symmetric">Symmetric best-match average</option>
           </select>
           <label for="beta-input">Weight of absent phenotypes</label>
-          <input id="beta-input" type="number" min="0" max="10" step="0.05">
+          <input id="beta-input" type="number" min="0" max="10" step="0.05" aria-describedby="beta-note">
+          <p id="beta-note" class="note" role="status" aria-live="polite"></p>
           <label for="null-select">Permutation test size</label>
           <select id="null-select">
             <option value="0">Off</option><option value="50">50 random patients</option>
             <option value="100">100 random patients</option><option value="200">200 random patients</option>
           </select>
+          <label for="broad-input">Warn about terms annotated to more than (% of diseases)</label>
+          <input id="broad-input" type="number" min="1" max="100" step="0.1" aria-describedby="broad-note">
+          <p id="broad-note" class="note"></p>
           <div id="engine-switch" hidden>
             <label for="engine-select">Compute with</label>
             <select id="engine-select"><option value="browser">This browser</option><option value="server">Genoarch server API</option></select>

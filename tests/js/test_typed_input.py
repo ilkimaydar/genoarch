@@ -113,7 +113,9 @@ def test_the_page_says_what_it_did_with_typed_input_and_keeps_keyboard_use(dom):
     assert enter["status_line"].startswith("No HPO term matches “arachnodacyly”") and enter["terms"] == nomatch["terms"]  # Enter says it again and adds nothing
     assert number["status_line"].startswith("A number alone is not read as an HPO identifier") and number["list_hidden"] is True
     assert idc["status_line"] == "1 suggestion: Myopia (HP:0000545). Press Enter to add it." and idc["options"] and idc["expanded"] == "true"
-    assert add["status_line"] == "Added Myopia (HP:0000545) as present." and add["value"] == "" and add["list_hidden"] is True and add["focus"] is True
+    # Myopia is annotated to half of the synthetic diseases, so F14 appends its uninformative-term sentence to the line that says what was added
+    assert add["status_line"].startswith("Added Myopia (HP:0000545) as present.") and "Uninformative term" in add["status_line"]
+    assert add["value"] == "" and add["list_hidden"] is True and add["focus"] is True
     assert [t["id"] for t in add["terms"]] == ["HP:0000545"]
     assert name["status_line"].startswith("3 suggestions.") and len(name["options"]) == 3
     assert leave["status_line"].startswith("“seizure” is still in the search box and was not added.") and leave["terms"] == add["terms"]

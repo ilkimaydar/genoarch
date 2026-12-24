@@ -38,7 +38,8 @@ def test_the_term_row_the_summary_and_the_export_name_both_identifiers(dom):
     assert "Replaced identifiers: HP:0009999 by HP:0001083 (Ectopia lentis); HP:0000999 by HP:0001250 (Seizure)." in summary
     # the export records what was entered and what it became
     export = out["export"]
-    assert export["input"]["terms"] == [
+    keep = ("role", "input_id", "resolved_id", "name", "replaced")  # F14 adds n_diseases, share_of_diseases and uninformative to each row
+    assert [{k: t[k] for k in keep} for t in export["input"]["terms"]] == [
         {"role": "present", "input_id": ECTOPIA_OLD, "resolved_id": ECTOPIA, "name": "Ectopia lentis", "replaced": True},
         {"role": "present", "input_id": SEIZURE_OLD, "resolved_id": SEIZURE, "name": "Seizure", "replaced": True},
         {"role": "present", "input_id": ARACHNODACTYLY, "resolved_id": ARACHNODACTYLY, "name": "Arachnodactyly", "replaced": False},

@@ -395,6 +395,34 @@ SCENARIOS.typed_flow = async (spec) => {
   return out;
 };
 
+// F14: the Settings controls. Each step is { name, set?: { selector, value }, click?: selector, paste?: text, clear?: true } and the page is
+// reported after it: the phenotype rows, the notes under the share and absent-weight inputs, the summary rows and the status line.
+SCENARIOS.settings_flow = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, out = { steps: [] }, val = (id) => d.getElementById(id).value;
+  const report = (name) => ({ name, terms: termRows(page), broad_value: val("broad-input"), broad_note: text(d.getElementById("broad-note")), beta_value: val("beta-input"),
+    beta_note: text(d.getElementById("beta-note")), summary: summaryRows(page), status: text(d.getElementById("status")), input_status: text(d.getElementById("input-status")),
+    results_hidden: d.getElementById("results").hidden });
+  out.start = report("start");
+  out.attrs = { broad: { min: d.getElementById("broad-input").min, max: d.getElementById("broad-input").max, describedby: d.getElementById("broad-input").getAttribute("aria-describedby"),
+    label: text(d.querySelector('label[for="broad-input"]')) }, beta_note_role: d.getElementById("beta-note").getAttribute("role") };
+  for (const step of spec.steps) {
+    if (step.clear) { page.click(d.getElementById("clear-terms")); await sleep(300); }
+    if (step.paste) await page.analysis(() => page.paste(step.paste));
+    if (step.set) {
+      const el = d.querySelector(step.set.selector);
+      await page.analysis(() => { el.value = step.set.value; el.dispatchEvent(new page.window.Event("input", { bubbles: true })); });
+    }
+    if (step.click) await page.analysis(() => page.click(d.querySelector(step.click)));
+    out.steps.push(report(step.name));
+  }
+  if (spec.export) out.export = await page.exportJson();
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
 // What has keyboard focus, as plain data.
 function active(page) {
   const a = page.document.activeElement;
