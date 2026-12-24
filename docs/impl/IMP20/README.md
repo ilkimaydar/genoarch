@@ -28,7 +28,7 @@ The viewer is written fresh and dependency-free. The drawing sits behind a small
 
 Serve `web/` from any static server (`python3 -m http.server --directory web 8000`) and open `structure.html`, or open the file directly (checked in Chrome 159 only). Nothing is fetched after the page's own files load. The tests:
 
-    node tests/js/structview_check.mjs                       # 44 checks, no browser, no jsdom
+    node tests/js/structview_check.mjs                       # 45 checks, no browser, no jsdom
     GENOARCH_JSDOM_PREFIX=/tmp/imp08_jsdom python -m pytest tests/js/test_structview.py tests/js/test_structview_dom.py tests/core/test_structview_static.py
 
 The DOM tests skip when jsdom is not found (jsdom is not a repository dependency). The headless-Chrome run (`IMP20_browser_smoke.py`, a scratch script kept beside the report, not in the repository) checks what jsdom cannot: real pixels, real keys, layout, files.
@@ -49,7 +49,7 @@ The DOM tests skip when jsdom is not found (jsdom is not a repository dependency
 * Confidence colouring uses four fixed bands: above 90, 70 to 90, 50 to 70, below 50, with the colours S10V quotes from Mol*. The exact edge values are not stated by S10V; this viewer uses "greater than" at each edge (90 is "confident", 70 is "low", 50 is "very low"). UNVERIFIED against the AlphaFold DB legend.
 * For an experimental file the B-factor column is not a confidence; it is shown as a column value and said to be a B-factor.
 * An optional S10 result (the example wrapper or the bare output) is read with closed vocabularies; unrecognised values become warnings. The viewer prints `gate.message` verbatim and first; when there is none it prints the codes and "S10 supplied no message text for this stop." and invents no message. `case_id`, ligand names and detector scores are never read or shown (a canary test checks this).
-* `no_structure`: no picture. A stop at the structure gate: the model is shown muted and no sites are drawn. A stop at the site gate: candidate sites are dashed and labelled "candidate only, not passed on". An empty site list reads "not resolved", never "no site". Sites carry rank, basis and the word "prediction". The "no ligands modelled" flag is shown for every predicted, user-supplied or unknown model. No mutant structure is drawn and no effect of a variant is implied.
+* `no_structure`: no picture. A stop at the structure gate: the model is shown muted and no sites are drawn. A stop at the site gate: candidate sites are dashed and labelled "candidate only, not passed on". An empty site list reads "not resolved" in every state, never "no site". Sites carry rank, basis and the word "prediction". The "no ligands modelled" flag ("a prediction can differ from an experimental map and can leave out ligands and modifications") is shown for every predicted, user-supplied or unknown model. No mutant structure is drawn and no effect of a variant is implied.
 
 ## Colour, patterns and accessibility
 

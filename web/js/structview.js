@@ -22,14 +22,13 @@
   const TEXT = Object.freeze({
     ruo: "Research use only; not clinical advice.",
     notDo: "This viewer reads a structure. It does not dock, screen, rank compounds or design anything.",
-    privacy: "Nothing leaves your browser. The file you choose is read on this page, this page makes no network request, and nothing is stored. File names are not shown. Do not put a patient name or identifier in a file; this page does not ask for one.",
+    privacy: "Nothing leaves your browser. The file you choose is read on this page. Once the page has loaded it makes no network request, and nothing is stored. File names are not shown. Do not put a patient name or identifier in a file; this page does not ask for one.",
     hypothesis: "A view is a hypothesis about geometry, not evidence of binding, mechanism or diagnosis.",
-    markerNote: "The marker shows where the variant falls. No mutant structure is drawn or compared: predicted models barely change under heavy mutation.",
+    markerNote: "The marker shows where the variant falls. No mutant structure is drawn or compared, and a predicted structure of a mutant would not be evidence of a variant effect.",
     siteNote: "A site is a prediction about geometry with a recall limit. A missing site is not a finding that there is no site.",
-    poseNote: "A ligand position in a file is a predicted pose from the file. Co-folding models often reproduce training poses; similarity to training data and physical validity were not assessed, so the pose carries no ranking meaning and no score.",
-    noLigands: "No ligands modelled: this model leaves out ligands, metals, modifications and partner molecules.",
-    notResolved: "Not resolved. Site detection did not run to completion for this result. That is not a finding that there are no sites.",
-    sitesNotRun: "No sites are shown for this input.",
+    poseNote: "A ligand position in a file is a predicted pose from the file. This viewer does not check whether the pose resembles training data or is physically valid, so the pose carries no ranking meaning and no score.",
+    noLigands: "No ligands modelled: a prediction can differ from an experimental map and can leave out ligands and modifications.",
+    notResolved: "Not resolved. No candidate site is listed for this result, and that is not a finding that there are no sites.",
     kindExperimental: "Experimental structure",
     kindPredicted: "Predicted model (a prediction, not an observation)",
     kindUser: "User-supplied prediction (class D, shown only)",
@@ -454,7 +453,7 @@
     if (vm.sites.length) {
       for (const s of vm.sites) out.push(`Candidate site S${s.rank} (a prediction; ${s.basisText}${s.p_site !== null ? `; calibrated probability ${f2(s.p_site)}${s.p_site_lower !== null ? `, lower bound ${f2(s.p_site_lower)}` : ""}` : ""}) has ${plural(s.residues.length, "residue")}: ${s.residues.slice(0, 12).join(", ")}${s.residues.length > 12 ? ", and more" : ""}${s.dashed ? "; shown dashed, candidate only, not passed on" : ""}.`);
     } else if (vm.state === "structure_stop" || vm.state === "site_stop" || vm.state === "stopped") out.push("No sites are shown: the analysis stopped, which is not a finding of no site.");
-    else if (vm.meta) out.push(TEXT.sitesNotRun);
+    else if (vm.meta) out.push(TEXT.notResolved);
     if (vm.ligands.length) out.push(`${plural(vm.ligands.length, "hetero group")} in the file ${vm.ligands.length === 1 ? "is" : "are"} listed in a table and not drawn.`);
     for (const f of vm.flags) if (f.key === "no_ligands_modelled") out.push(f.text);
     if (vm.muted) out.push("The model is shown muted because the analysis stopped.");
@@ -879,8 +878,7 @@
         box.appendChild(table("Candidate ligand-binding sites (predicted), in the order S10 ranked them", ["Site", "Basis", "Calibrated probability (lower bound)", "Residues in the S10 list", "Found in this file"],
           vm.sites.map((s) => [`S${s.rank}`, s.basisText, s.p_site === null ? "not applicable" : `${f2(s.p_site)}${s.p_site_lower !== null ? ` (${f2(s.p_site_lower)})` : ""}`, s.residues.join(", "), `${s.indices.length} of ${s.residues.length}${s.dashed ? "; candidate only, not passed on" : ""}`])));
         box.appendChild(el("p", { class: "meta", text: TEXT.siteNote }));
-      } else if (vm.meta && (vm.state === "structure_stop" || vm.state === "site_stop" || vm.state === "stopped" || vm.state === "no_structure")) box.appendChild(el("p", { text: TEXT.notResolved }));
-      else box.appendChild(el("p", { text: vm.meta ? TEXT.sitesNotRun : "No S10 result is loaded, so no sites are shown." }));
+      } else box.appendChild(el("p", { text: vm.meta ? TEXT.notResolved : "No S10 result is loaded, so no sites are shown." }));
     }
 
     function renderLigands(vm) {

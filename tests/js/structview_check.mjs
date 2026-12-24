@@ -474,6 +474,15 @@ check("T10", "structure_stop shows no sites, site_stop shows them dashed, answer
   assert.equal(site.banner.title, "Site stage stopped: candidates only, not passed on");
 });
 
+check("T14", "an S10 result with an empty site list reads 'not resolved' (S10V 4.5), never 'no site'; the no-ligands flag does not claim more than S10V does", () => {
+  const s = parseOk(fx("p0syn1_trace.synthetic.pdb")).structure, m = metaOf("s10_answered.synthetic.json"); m.sites = [];
+  const vm = V.buildViewModel({ structure: s, meta: m, choice: {} }), t = V.describeView(vm, V.DEFAULT_CAMERA);
+  assert.equal(vm.state, "answered"); assert.deepEqual(vm.sites, []);
+  assert.ok(t.includes("Not resolved. No candidate site is listed for this result, and that is not a finding that there are no sites."), t);
+  assert.ok(!/\bno site\b/i.test(t.replace(/not a finding that there are no sites/g, "")), "no bare 'no site' claim");
+  assert.match(V.TEXT.noLigands, /^No ligands modelled: a prediction can differ from an experimental map and can leave out ligands and modifications\.$/);
+});
+
 check("T11", "no information by colour alone: every band and chain style differs by pattern, width or letter in every palette, and the legend text names them", () => {
   const sig = V.BANDS.map((b) => `${b.dash.join(",")}|${b.width}`); assert.equal(new Set(sig).size, 4); assert.equal(new Set(V.BANDS.map((b) => b.key)).size, 4); assert.equal(new Set(V.BANDS.map((b) => b.pattern)).size, 4);
   assert.equal(new Set(V.CHAIN_DASH.map((d) => d.join(","))).size, V.CHAIN_DASH.length);

@@ -38,7 +38,7 @@
 
   <section class="sv-note" aria-labelledby="sv-privacy-h">
     <h2 id="sv-privacy-h">Privacy</h2>
-    <p>Nothing leaves your browser. The file you choose is read on this page, this page makes no network request, and nothing is stored. File names are not shown. Do not put a patient name or identifier in a file; this page does not ask for one.</p>
+    <p>Nothing leaves your browser. The file you choose is read on this page. Once the page has loaded it makes no network request, and nothing is stored. File names are not shown. Do not put a patient name or identifier in a file; this page does not ask for one.</p>
   </section>
 
   <section class="sv-load" aria-labelledby="sv-load-h">
@@ -180,9 +180,9 @@
         <h2 id="sv-never-h">What this view does not show</h2>
         <ul class="sv-list">
           <li>A view is a hypothesis about geometry, not evidence of binding, mechanism or diagnosis.</li>
-          <li>The marker shows where the variant falls. No mutant structure is drawn or compared: predicted models barely change under heavy mutation.</li>
+          <li>The marker shows where the variant falls. No mutant structure is drawn or compared, and a predicted structure of a mutant would not be evidence of a variant effect.</li>
           <li>A site is a prediction about geometry with a recall limit. A missing site is not a finding that there is no site.</li>
-          <li>A ligand position in a file is a predicted pose from the file. Co-folding models often reproduce training poses; similarity to training data and physical validity were not assessed, so the pose carries no ranking meaning and no score.</li>
+          <li>A ligand position in a file is a predicted pose from the file. This viewer does not check whether the pose resembles training data or is physically valid, so the pose carries no ranking meaning and no score.</li>
           <li>No docking, affinity or compound ranking is part of this viewer, and this page links to no such output.</li>
           <li>Colour is never the only cue: each confidence band also has its own line pattern and letter code, and every fact is in a table.</li>
         </ul>
@@ -201,7 +201,7 @@
 <footer class="footer">
   <div class="inner">
     <p class="ruo-footer">Research use only. Not a medical device. Not for diagnosis.</p>
-    <p class="meta mono">Structure viewer 0.1.0 (IMP20): synthetic examples only; no network request.</p>
+    <p class="meta mono">Structure viewer 0.1.0 (IMP20). The built-in examples are synthetic. After loading, the page makes no network request.</p>
     <p class="meta links"><a href="index.html">Genoarch analysis page</a></p>
   </div>
 </footer>
