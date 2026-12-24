@@ -26,9 +26,9 @@ pytest.importorskip("pydantic")
 
 import genoarch_gov as gov  # noqa: E402
 import genoarch_schema as gs  # noqa: E402
-from genoarch_connectors import (
-    EuropePmcSearch,  # noqa: E402
-    fetch,  # noqa: E402
+from genoarch_connectors import (  # noqa: E402
+    EuropePmcSearch,
+    fetch,
 )
 from genoarch_connectors import ReplayTransport as ConnectorReplay  # noqa: E402
 from genoarch_intake import convert  # noqa: E402
