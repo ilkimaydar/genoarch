@@ -1,0 +1,55 @@
+{
+  "breaks": "RN-10",
+  "document": {
+    "environment": {
+      "platform": "Linux",
+      "python": "3.13.18"
+    },
+    "request": {
+      "byok": [],
+      "ceiling_credits": 120,
+      "governance_id": "gov_example00001",
+      "knowledge_asof": "2026-12-01",
+      "stages": [
+        "phenotype_rank"
+      ]
+    },
+    "resource_pins": [
+      {
+        "date_quality": "release",
+        "pin_id": 41,
+        "published_at": "2026-09-01",
+        "resource_id": "hpo",
+        "sha256": "abababababababababababababababababababababababababababababababab",
+        "version_label": "HPO 2026-09-01"
+      }
+    ],
+    "run_id": "run_example0001",
+    "stage_runs": [
+      {
+        "attempt": 1,
+        "attempt_group": "g1",
+        "container": "sha256:abababababababababababababababababababababababababababababababab",
+        "credits": {
+          "reserved": 1,
+          "settled": 0
+        },
+        "determinism_class": "exact",
+        "failure": null,
+        "input_hash": "abababababababababababababababababababababababababababababababab",
+        "output_hash": null,
+        "placement": "t1_api",
+        "seed": 12655672608161816920,
+        "stage": "phenotype_rank",
+        "status": "RUNNING",
+        "tolerance": null,
+        "version": "1.0.0"
+      }
+    ],
+    "status": "PARTIAL"
+  },
+  "model": "RunRecord",
+  "rule": "a run that is not RUNNING has no stage still PENDING, READY, RUNNING or CANCELLING",
+  "synthetic": true,
+  "what_is_wrong": "The run is PARTIAL but a stage is still RUNNING."
+}

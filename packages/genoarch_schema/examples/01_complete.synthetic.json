@@ -1,0 +1,182 @@
+{
+  "case_spec": {
+    "assembly": "GRCh38",
+    "case_id": "case_example01",
+    "created_year": 2026,
+    "f1_case_ref": "EXAMPLE-F1-0001",
+    "inheritance_models": [
+      "AD"
+    ],
+    "knowledge_asof": "2026-12-01",
+    "modifier_hpo": [
+      "HP:0003676"
+    ],
+    "onset_hpo": "HP:0003593",
+    "pedigree": [
+      {
+        "affected": "affected",
+        "father": "F",
+        "id": "P",
+        "mother": "M",
+        "sex": "F"
+      },
+      {
+        "affected": "unaffected",
+        "id": "F",
+        "sex": "M"
+      },
+      {
+        "affected": "unaffected",
+        "id": "M",
+        "sex": "F"
+      }
+    ],
+    "phenotype_terms": [
+      {
+        "hpo_id": "HP:0001250",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001263",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001252",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000252",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001249",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000508",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001627",
+        "status": "excluded"
+      },
+      {
+        "hpo_id": "HP:0000365",
+        "status": "excluded"
+      },
+      {
+        "hpo_id": "HP:0001631",
+        "status": "excluded"
+      }
+    ],
+    "prior_tests": [
+      {
+        "analysis_scope": "EXOME_OR_GENOME_WIDE",
+        "coverage": "PER_GENE_TABLE",
+        "data_available": [
+          "REPORT_ON_FILE",
+          "VCF",
+          "CRAM_OR_BAM",
+          "COVERAGE_TABLE"
+        ],
+        "design": "TRIO",
+        "gene_count": "NOT_APPLICABLE",
+        "genome_build": "GRCh38",
+        "method": "EXOME",
+        "reanalysis": "NONE_SINCE_REPORT",
+        "report_year": 2024,
+        "result": "NEGATIVE",
+        "setting": "CLINICAL",
+        "test_id": "T01"
+      },
+      {
+        "analysis_scope": "NOT_APPLICABLE",
+        "coverage": "NONE",
+        "data_available": [
+          "REPORT_ON_FILE"
+        ],
+        "design": "PROBAND_ONLY",
+        "gene_count": "NOT_APPLICABLE",
+        "genome_build": "GRCh37",
+        "method": "CMA",
+        "reanalysis": "NONE_SINCE_REPORT",
+        "report_year": 2022,
+        "result": "NEGATIVE",
+        "setting": "CLINICAL",
+        "test_id": "T02"
+      }
+    ],
+    "prior_tests_status": "LISTED",
+    "requested_stages": [
+      "phenotype_rank"
+    ],
+    "schema_version": "2.0",
+    "sex": "F",
+    "variants": [
+      {
+        "calls": {
+          "F": "ref",
+          "M": "ref",
+          "P": "het"
+        },
+        "key": "1-100000001-A-G"
+      },
+      {
+        "calls": {
+          "F": "ref",
+          "M": "het",
+          "P": "het"
+        },
+        "key": "7-55000001-C-T"
+      }
+    ]
+  },
+  "description": "A trio with six present and three excluded phenotype terms, onset and modifier, two variants with trio calls, a prior-testing ledger (a negative trio exome and a negative array) and an open governance reference. The triage reads READY.",
+  "example_id": "01_complete",
+  "expect": {
+    "case_spec_valid": true,
+    "rerun_reasons": {
+      "T01": [
+        "ELAPSED_OVER_1Y",
+        "PHENOTYPE_UPDATED_SINCE_TEST"
+      ],
+      "T02": [
+        "ELAPSED_OVER_1Y",
+        "PHENOTYPE_UPDATED_SINCE_TEST"
+      ]
+    },
+    "spec_hash": "sha256:806fc150cf14f5eee3185f424b936a2a6e3f52b8a8778243c86bbb51ce3a6fd0",
+    "strong_negative_tests": [
+      "T01"
+    ],
+    "unmet_rules": [],
+    "verdict": "READY"
+  },
+  "intake": {
+    "ancestry_status": "DECLARED_SELF",
+    "f1_gate": "OPEN",
+    "family": {
+      "affected_relatives": "NONE",
+      "parental_consanguinity": "NO",
+      "parents_available": "BOTH",
+      "pedigree": "STRUCTURED_AVAILABLE"
+    },
+    "intake_year": 2026,
+    "phenotyping": {
+      "last_review_year": 2026,
+      "source": "CLINICIAN_CODED"
+    },
+    "prior_variants": [],
+    "prior_variants_status": "NONE_REPORTED",
+    "samples": {
+      "affected_relative_dna": "NO",
+      "parent_dna": "YES",
+      "proband_dna": "YES",
+      "proband_rna_or_tissue": "NO",
+      "resampling_possible": "YES"
+    },
+    "schema_version": "1.0"
+  },
+  "synthetic": true,
+  "title": "A complete case"
+}

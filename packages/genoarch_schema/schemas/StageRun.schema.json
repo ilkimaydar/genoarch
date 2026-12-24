@@ -1,0 +1,451 @@
+{
+  "$defs": {
+    "Abstention": {
+      "additionalProperties": false,
+      "description": "A structured \"I do not know\" (A10 2.3). `detail` takes the place of S09's `message`, `resolves_with` of A10's `next_action`.",
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{1,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "detail": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Detail",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/AbstentionReason"
+        },
+        "resolves_with": {
+          "items": {
+            "$ref": "#/$defs/ResolveWith"
+          },
+          "maxItems": 8,
+          "title": "Resolves With",
+          "type": "array"
+        },
+        "statistic": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "maxProperties": 16,
+              "patternProperties": {
+                "^[a-z][a-z0-9_]{0,31}$": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Statistic"
+        }
+      },
+      "required": [
+        "reason",
+        "detail"
+      ],
+      "title": "Abstention",
+      "type": "object"
+    },
+    "AbstentionReason": {
+      "description": "Why a stage stopped without an answer. A10's list minus `licence_forbids` and `insufficient_credits` (now `denial.code`, SF6 4.1).",
+      "enum": [
+        "below_threshold",
+        "no_evidence_found",
+        "ambiguous_mapping",
+        "input_out_of_domain",
+        "upstream_abstained",
+        "sequence_too_long",
+        "evidence_conflict"
+      ],
+      "title": "AbstentionReason",
+      "type": "string"
+    },
+    "Credits": {
+      "additionalProperties": false,
+      "description": "Credits held and booked for one stage (SF6 section 2; mirrors SL06 hold and settle). Non-negative numbers; A10 stores three decimals.",
+      "properties": {
+        "reserved": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Reserved"
+        },
+        "settled": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Settled"
+        }
+      },
+      "required": [
+        "reserved",
+        "settled"
+      ],
+      "title": "Credits",
+      "type": "object"
+    },
+    "Denial": {
+      "additionalProperties": false,
+      "description": "SF6 section 2 `denial?: { code, resolves_with }`, plus the `detail` text the SF6 example shows.\n\n`resolves_with` may be empty: SF1 gives text for only some GOV_* codes. A denied stage is re-run as a new attempt group once\n`resolves_with` changes (SF6 4.1 change 4).",
+      "properties": {
+        "code": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{2,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "resolves_with": {
+          "items": {
+            "$ref": "#/$defs/ResolveWith"
+          },
+          "maxItems": 8,
+          "title": "Resolves With",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "Denial",
+      "type": "object"
+    },
+    "Failure": {
+      "additionalProperties": false,
+      "description": "SF6 section 2 `failure?: { class, retryable }`; the JSON name of `failure_class` is `class`.",
+      "properties": {
+        "class": {
+          "$ref": "#/$defs/FailureClass"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "class",
+        "retryable"
+      ],
+      "title": "Failure",
+      "type": "object"
+    },
+    "FailureClass": {
+      "description": "SF6 section 2 `failure.class`.",
+      "enum": [
+        "stage_error",
+        "infrastructure",
+        "preempted",
+        "timeout"
+      ],
+      "title": "FailureClass",
+      "type": "string"
+    },
+    "Placement": {
+      "description": "Where a stage runs (SF6 section 2): browser, thin API, GPU worker, batch job.",
+      "enum": [
+        "t0_client",
+        "t1_api",
+        "t2_gpu",
+        "t3_job"
+      ],
+      "title": "Placement",
+      "type": "string"
+    },
+    "ResolveWith": {
+      "additionalProperties": false,
+      "description": "One typed action that would resolve an abstention or a denial (SL06, SX1, SX3, S05 and others use `{action, quantity?}`).\n\nThe closed list of actions (V04 SG-7, OD-044) is not enforced here; see `KNOWN_RESOLVE_ACTIONS`. Fields some specs add (`id`, `needs`,\n`value`; S16) and a date for `wait_until` have no agreed name yet and are not modelled.",
+      "properties": {
+        "action": {
+          "pattern": "^[a-z][a-z0-9_]{1,47}$",
+          "title": "Action",
+          "type": "string"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{1,31}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "ResolveWith",
+      "type": "object"
+    },
+    "StageStatus": {
+      "description": "A10 2.3's nine statuses plus the two SF6 4.1 adds (CANCELLING, CANCELLED). ABSTAINED is a success state; DENIED is not a failure.",
+      "enum": [
+        "PENDING",
+        "READY",
+        "RUNNING",
+        "SUCCEEDED",
+        "ABSTAINED",
+        "SKIPPED",
+        "FAILED",
+        "BLOCKED",
+        "DENIED",
+        "CANCELLING",
+        "CANCELLED"
+      ],
+      "title": "StageStatus",
+      "type": "string"
+    },
+    "Tolerance": {
+      "additionalProperties": false,
+      "description": "A relative tolerance for a `tolerance` stage (SF6 example: `{\"rel\": 1e-12}`).",
+      "properties": {
+        "rel": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Rel",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rel"
+      ],
+      "title": "Tolerance",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "SF6 section 2 `StageRun`: one attempt of one stage in one run.",
+  "properties": {
+    "abstention": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Abstention"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "attempt": {
+      "maximum": 99,
+      "minimum": 0,
+      "title": "Attempt",
+      "type": "integer"
+    },
+    "attempt_group": {
+      "pattern": "^[A-Za-z0-9_-]{1,32}$",
+      "title": "Attempt Group",
+      "type": "string"
+    },
+    "container": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Container"
+    },
+    "credits": {
+      "$ref": "#/$defs/Credits"
+    },
+    "denial": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Denial"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "determinism_class": {
+      "enum": [
+        "exact",
+        "tolerance",
+        "replay_stored_output",
+        "not_applicable"
+      ],
+      "title": "Determinism Class",
+      "type": "string"
+    },
+    "failure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Failure"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "input_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Hash"
+    },
+    "output_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Hash"
+    },
+    "placement": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Placement"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "seed": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 18446744073709551616,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Seed"
+    },
+    "stage": {
+      "pattern": "^[a-z][a-z0-9_]{1,47}$",
+      "title": "Stage",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/StageStatus"
+    },
+    "tolerance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Tolerance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "version": {
+      "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "stage",
+    "version",
+    "attempt_group",
+    "attempt",
+    "status",
+    "determinism_class",
+    "credits"
+  ],
+  "title": "StageRun",
+  "type": "object",
+  "x-genoarch-rules": {
+    "RN-01": "an abstention is present exactly when the stage status is ABSTAINED (WES COMPLETE row of the SF6 CSV)",
+    "RN-02": "a denial is present exactly when the stage status is DENIED (SF6 section 2)",
+    "RN-03": "a failure is present exactly when the stage status is FAILED (SF6 section 2)",
+    "RN-04": "output_hash is present exactly when the stage status is SUCCEEDED or ABSTAINED (an abstention has a hashed output too)",
+    "RN-05": "settled credits are zero unless the status is SUCCEEDED, ABSTAINED, CANCELLING or CANCELLED (A10 5.3: FAILED and DENIED refund in full)",
+    "RN-06": "tolerance is present exactly when determinism_class is tolerance (a tolerance class states its tolerance)",
+    "RN-07": "input_hash is required once a stage has a result: SUCCEEDED, ABSTAINED, FAILED or DENIED",
+    "RN-08": "attempt is at least 1 once a worker has claimed the stage: RUNNING, SUCCEEDED, ABSTAINED or FAILED (A10 2.4)",
+    "ST-01": "detail must not look like an email address, government number or record number"
+  }
+}

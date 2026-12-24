@@ -1,0 +1,498 @@
+{
+  "$defs": {
+    "Member": {
+      "additionalProperties": false,
+      "description": "A pseudonymous pedigree member (SF4 `Member`).",
+      "properties": {
+        "affected": {
+          "default": "unknown",
+          "enum": [
+            "affected",
+            "unaffected",
+            "unknown"
+          ],
+          "title": "Affected",
+          "type": "string"
+        },
+        "father": {
+          "anyOf": [
+            {
+              "pattern": "^(?:P|F|M|S[1-9][0-9]?)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Father"
+        },
+        "id": {
+          "pattern": "^(?:P|F|M|S[1-9][0-9]?)$",
+          "title": "Id",
+          "type": "string"
+        },
+        "mother": {
+          "anyOf": [
+            {
+              "pattern": "^(?:P|F|M|S[1-9][0-9]?)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mother"
+        },
+        "sex": {
+          "default": "unknown",
+          "enum": [
+            "F",
+            "M",
+            "unknown"
+          ],
+          "title": "Sex",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Member",
+      "type": "object"
+    },
+    "PhenotypeTerm": {
+      "additionalProperties": false,
+      "description": "One HPO term, present or excluded (Phenopacket `excluded: true`; A10 and SF4 call excluded terms absent).",
+      "properties": {
+        "hpo_id": {
+          "pattern": "^HP:[0-9]{7}$",
+          "title": "Hpo Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "present",
+            "excluded"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hpo_id",
+        "status"
+      ],
+      "title": "PhenotypeTerm",
+      "type": "object"
+    },
+    "PriorTest": {
+      "additionalProperties": false,
+      "description": "One row of the prior-testing ledger (S19 `PriorTest`).",
+      "properties": {
+        "analysis_scope": {
+          "enum": [
+            "EXOME_OR_GENOME_WIDE",
+            "GENE_PANEL",
+            "SINGLE_GENE",
+            "TARGETED_VARIANT",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ],
+          "title": "Analysis Scope",
+          "type": "string"
+        },
+        "coverage": {
+          "enum": [
+            "PER_GENE_TABLE",
+            "REGION_FILE",
+            "REPORT_STATEMENT",
+            "NONE",
+            "UNKNOWN"
+          ],
+          "title": "Coverage",
+          "type": "string"
+        },
+        "data_available": {
+          "items": {
+            "enum": [
+              "REPORT_ON_FILE",
+              "VCF",
+              "GVCF",
+              "CRAM_OR_BAM",
+              "FASTQ",
+              "TARGET_BED",
+              "COVERAGE_TABLE"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "title": "Data Available",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "design": {
+          "enum": [
+            "PROBAND_ONLY",
+            "TRIO",
+            "OTHER_FAMILY",
+            "UNKNOWN"
+          ],
+          "title": "Design",
+          "type": "string"
+        },
+        "gene_count": {
+          "enum": [
+            "LT_10",
+            "10_TO_99",
+            "100_TO_999",
+            "GE_1000",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ],
+          "title": "Gene Count",
+          "type": "string"
+        },
+        "genome_build": {
+          "enum": [
+            "GRCh37",
+            "GRCh38",
+            "T2T_CHM13",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ],
+          "title": "Genome Build",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "KARYOTYPE",
+            "FISH",
+            "CMA",
+            "MLPA_OR_TARGETED_CNV",
+            "SANGER_SINGLE_GENE",
+            "TARGETED_PANEL",
+            "EXOME",
+            "GENOME_SHORT_READ",
+            "GENOME_LONG_READ",
+            "RNA_SEQ",
+            "MITOCHONDRIAL",
+            "REPEAT_EXPANSION",
+            "METHYLATION",
+            "BIOCHEMICAL",
+            "OTHER",
+            "UNKNOWN"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "reanalysis": {
+          "enum": [
+            "NONE_SINCE_REPORT",
+            "LAB_REANALYSIS",
+            "RESEARCH_REANALYSIS",
+            "UNKNOWN"
+          ],
+          "title": "Reanalysis",
+          "type": "string"
+        },
+        "report_year": {
+          "anyOf": [
+            {
+              "maximum": 2100,
+              "minimum": 1990,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Report Year"
+        },
+        "result": {
+          "enum": [
+            "NEGATIVE",
+            "VUS_ONLY",
+            "PARTIAL_FINDING",
+            "INCONCLUSIVE_QC",
+            "UNKNOWN"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "setting": {
+          "enum": [
+            "CLINICAL",
+            "RESEARCH",
+            "DIRECT_TO_CONSUMER",
+            "UNKNOWN"
+          ],
+          "title": "Setting",
+          "type": "string"
+        },
+        "test_id": {
+          "pattern": "^T[0-9]{2}$",
+          "title": "Test Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "test_id",
+        "method",
+        "analysis_scope",
+        "gene_count",
+        "setting",
+        "report_year",
+        "result",
+        "genome_build",
+        "design",
+        "reanalysis",
+        "data_available",
+        "coverage"
+      ],
+      "title": "PriorTest",
+      "type": "object"
+    },
+    "VariantEntry": {
+      "additionalProperties": false,
+      "description": "A keyed variant with a genotype call per member (SF4 `VariantEntry`).",
+      "properties": {
+        "calls": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^(?:P|F|M|S[1-9][0-9]?)$": {
+              "enum": [
+                "ref",
+                "het",
+                "hom",
+                "hemi",
+                "nocall"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "Calls",
+          "type": "object"
+        },
+        "key": {
+          "pattern": "^(?:[1-9]|1[0-9]|2[0-2]|X|Y|MT)-[1-9][0-9]{0,9}-[ACGT]{1,50}-[ACGT]{1,50}$",
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "title": "VariantEntry",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Immutable CaseSpec v2. Lists that describe sets are sorted and de-duplicated at construction so the same case always has the same hash.",
+  "properties": {
+    "assembly": {
+      "anyOf": [
+        {
+          "enum": [
+            "GRCh38",
+            "GRCh37"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Assembly"
+    },
+    "case_id": {
+      "pattern": "^case_[0-9a-z]{8,26}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "created_year": {
+      "maximum": 2100,
+      "minimum": 2000,
+      "title": "Created Year",
+      "type": "integer"
+    },
+    "engine_mode": {
+      "default": "blended",
+      "enum": [
+        "blended",
+        "asymmetric",
+        "symmetric"
+      ],
+      "title": "Engine Mode",
+      "type": "string"
+    },
+    "f1_case_ref": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9_-]{8,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "F1 Case Ref"
+    },
+    "inheritance_models": {
+      "items": {
+        "enum": [
+          "AD",
+          "AR",
+          "XLD",
+          "XLR",
+          "MT",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "minItems": 0,
+      "title": "Inheritance Models",
+      "type": "array"
+    },
+    "knowledge_asof": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Knowledge Asof"
+    },
+    "modifier_hpo": {
+      "items": {
+        "pattern": "^HP:[0-9]{7}$",
+        "type": "string"
+      },
+      "minItems": 0,
+      "title": "Modifier Hpo",
+      "type": "array"
+    },
+    "onset_hpo": {
+      "anyOf": [
+        {
+          "pattern": "^HP:[0-9]{7}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Onset Hpo"
+    },
+    "pedigree": {
+      "items": {
+        "$ref": "#/$defs/Member"
+      },
+      "maxItems": 12,
+      "title": "Pedigree",
+      "type": "array"
+    },
+    "phenotype_terms": {
+      "items": {
+        "$ref": "#/$defs/PhenotypeTerm"
+      },
+      "maxItems": 180,
+      "title": "Phenotype Terms",
+      "type": "array"
+    },
+    "prior_tests": {
+      "items": {
+        "$ref": "#/$defs/PriorTest"
+      },
+      "maxItems": 30,
+      "title": "Prior Tests",
+      "type": "array"
+    },
+    "prior_tests_status": {
+      "default": "UNKNOWN",
+      "enum": [
+        "LISTED",
+        "NONE_DONE",
+        "UNKNOWN"
+      ],
+      "title": "Prior Tests Status",
+      "type": "string"
+    },
+    "requested_stages": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{1,47}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Requested Stages",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sex": {
+      "default": "unknown",
+      "enum": [
+        "F",
+        "M",
+        "unknown"
+      ],
+      "title": "Sex",
+      "type": "string"
+    },
+    "universe": {
+      "items": {
+        "enum": [
+          "OMIM",
+          "ORPHA",
+          "DECIPHER"
+        ],
+        "type": "string"
+      },
+      "minItems": 0,
+      "title": "Universe",
+      "type": "array"
+    },
+    "variants": {
+      "items": {
+        "$ref": "#/$defs/VariantEntry"
+      },
+      "maxItems": 25,
+      "title": "Variants",
+      "type": "array"
+    }
+  },
+  "required": [
+    "case_id",
+    "created_year",
+    "requested_stages"
+  ],
+  "title": "CaseSpec",
+  "type": "object",
+  "x-genoarch-rules": {
+    "CS-01": "a term cannot be both present and excluded",
+    "CS-02": "a pedigree must contain the proband P",
+    "CS-03": "a parent named in the pedigree must be a pedigree member",
+    "CS-04": "every variant needs a call for the proband P",
+    "CS-05": "a variant call may only name a member of the pedigree (when a pedigree is given)",
+    "CS-06": "variant keys must be distinct",
+    "CS-07": "prior_tests_status LISTED requires, and only allows, a non-empty prior_tests list",
+    "CS-08": "prior test ids must be distinct",
+    "CS-09": "at most 60 present and 120 excluded phenotype terms",
+    "CS-10": "pedigree member ids must be distinct",
+    "CS-11": "case_id and f1_case_ref must not look like an email address, phone number, government or record number",
+    "CS-12": "no field name may look like an identifier (name, email, phone, address, date of birth, national or record number)"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "breaks": "ST-02",
+  "document": {
+    "determinism_class": "exact",
+    "input_hash": "abababababababababababababababababababababababababababababababab",
+    "output_hash": "abababababababababababababababababababababababababababababababab",
+    "payload": {
+      "genes": [
+        "GENE1"
+      ]
+    },
+    "provenance": [
+      {
+        "date_quality": "release",
+        "pin_id": 41,
+        "published_at": null,
+        "resource_id": "hpo",
+        "sha256": "abababababababababababababababababababababababababababababababab",
+        "version_label": "HPO 2026-09-01"
+      }
+    ],
+    "stage": "phenotype_rank",
+    "version": "1.0.0"
+  },
+  "model": "StageResult",
+  "rule": "date_quality needs published_at",
+  "synthetic": true,
+  "what_is_wrong": "A pin states date_quality but no published_at."
+}

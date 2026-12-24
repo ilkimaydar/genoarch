@@ -1,0 +1,30 @@
+{
+  "breaks": "CS-12",
+  "document": {
+    "case_id": "case_example90",
+    "created_year": 2026,
+    "patient_name": "not a real value",
+    "phenotype_terms": [
+      {
+        "hpo_id": "HP:0001250",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001263",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001252",
+        "status": "present"
+      }
+    ],
+    "requested_stages": [
+      "phenotype_rank"
+    ],
+    "schema_version": "2.0"
+  },
+  "model": "CaseSpec",
+  "rule": "no field name may look like an identifier (name, email, phone, address, date of birth, national or record number)",
+  "synthetic": true,
+  "what_is_wrong": "A field is named like a personal identifier."
+}

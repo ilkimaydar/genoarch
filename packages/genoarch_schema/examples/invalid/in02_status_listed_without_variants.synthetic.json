@@ -1,0 +1,32 @@
+{
+  "breaks": "IN-02",
+  "document": {
+    "ancestry_status": "DECLARED_SELF",
+    "f1_gate": "OPEN",
+    "family": {
+      "affected_relatives": "NONE",
+      "parental_consanguinity": "NO",
+      "parents_available": "BOTH",
+      "pedigree": "STRUCTURED_AVAILABLE"
+    },
+    "intake_year": 2026,
+    "phenotyping": {
+      "last_review_year": 2026,
+      "source": "CLINICIAN_CODED"
+    },
+    "prior_variants": [],
+    "prior_variants_status": "LISTED",
+    "samples": {
+      "affected_relative_dna": "NO",
+      "parent_dna": "YES",
+      "proband_dna": "YES",
+      "proband_rna_or_tissue": "NO",
+      "resampling_possible": "YES"
+    },
+    "schema_version": "1.0"
+  },
+  "model": "CaseIntake",
+  "rule": "prior_variants_status LISTED requires, and only allows, a non-empty prior_variants list",
+  "synthetic": true,
+  "what_is_wrong": "prior_variants_status is LISTED but the list is empty."
+}

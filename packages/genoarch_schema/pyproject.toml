@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-schema"
+version = "0.1.0"
+description = "Genoarch shared typed contracts: CaseSpec v2, governance record, intake triage, stage and run records, canonical hashing (research use only)"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.5"]  # the repository's own floor; the package was tested with pydantic 2.14.4 only (UNVERIFIED for older versions)
+
+[project.optional-dependencies]
+# tests and tooling only; pytest's floor is the repository's own, the other floors are the major versions the tests ran with (hypothesis 6.177, jsonschema 4.26)
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_schema*"]
