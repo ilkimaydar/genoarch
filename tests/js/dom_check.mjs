@@ -507,6 +507,39 @@ SCENARIOS.focus_when_folded = async (spec) => {
   return out;
 };
 
+// F13: the opt-in permalink. Boot (spec.hash may hold a link), then run steps { name, click?, hash?, analysis?, wait? } and report the page after each:
+// the phenotype rows, the line under the box, the address, the link box and its field, the clipboard and the requests the page made.
+SCENARIOS.permalink_flow = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, w = page.window, byId = (id) => d.getElementById(id), line = byId("input-status"), field = byId("permalink-url"), out = { steps: [] };
+  const report = (name) => ({ name, terms: termRows(page), input_status: text(line), hash: w.location.hash, href: w.location.href, box_hidden: byId("permalink-box").hidden,
+    url: field.value, focus: d.activeElement ? d.activeElement.id : null,
+    selected: field.value.length > 0 && field.selectionStart === 0 && field.selectionEnd === field.value.length, results_hidden: byId("results").hidden,
+    status: text(byId("status")), summary: summaryRows(page), views: page.qa(".view").filter((v) => !v.hidden).map((v) => v.dataset.view),
+    nav_current: page.qa(".nav a[aria-current]").map((a) => a.dataset.route), clipboard: page.clipboard.slice() });
+  out.boot = report("boot");
+  const btn = byId("make-link"), copy = byId("copy-link");
+  out.attrs = { make: { tag: btn.tagName, type: btn.getAttribute("type"), describedby: btn.getAttribute("aria-describedby"), tabindex: btn.getAttribute("tabindex") },
+    copy: { tag: copy.tagName, type: copy.getAttribute("type"), tabindex: copy.getAttribute("tabindex") },
+    field: { tag: field.tagName, readonly: field.readOnly, label: text(d.querySelector('label[for="permalink-url"]')), tabindex: field.getAttribute("tabindex") },
+    note: text(byId("link-note")), note_in_dom_order_after_button: !!(btn.compareDocumentPosition(byId("link-note")) & 4),
+    status_role: line.getAttribute("role"), status_live: line.getAttribute("aria-live"),
+    hpo_links: page.qa("#term-list a, #next-list a").map((a) => ({ href: a.getAttribute("href"), target: a.getAttribute("target"), rel: a.getAttribute("rel") })) };
+  for (const step of spec.steps || []) {
+    if (step.hash !== undefined) {
+      if (step.analysis) await page.analysis(() => { w.location.hash = step.hash; });
+      else { w.location.hash = step.hash; await sleep(step.wait || 250); }
+    }
+    if (step.click) { page.click(d.querySelector(step.click)); await sleep(step.wait || 120); }
+    if (step.add) { await page.analysis(() => page.paste(step.add)); }
+    out.steps.push(report(step.name));
+  }
+  out.requests = page.requests; out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
 // F24: focus moves only if it was lost. A user who tabs to another control before the ranking is redrawn keeps that control.
 SCENARIOS.focus_not_stolen = async (spec) => {
   const page = await bootPage(spec);

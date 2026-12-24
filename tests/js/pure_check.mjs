@@ -49,6 +49,31 @@ SCENARIOS.paste_plans = (spec) => {
 };
 
 // F14: the share of the index's diseases that each term is annotated to, and the default share above which a term is called uninformative.
+// F13: the permalink helpers. spec.make: [{ name, terms: [{ id, status, input_id? }] }] gives the payload of a list; spec.read: [{ name, payload }] gives what
+// readPermalink makes of a payload. spec.roundtrip = { seed, lists, size } draws seeded random lists from the loaded index (random statuses, some entered by an
+// alternate id) and checks that every list comes back unchanged from its own payload.
+SCENARIOS.permalink = (spec) => {
+  const { GE, engine } = load(spec), out = { make: {}, read: {}, max: GE.PERMALINK_MAX };
+  for (const c of spec.make || []) out.make[c.name] = GE.permalinkPayload(c.terms);
+  for (const c of spec.read || []) out.read[c.name] = GE.readPermalink(engine, c.payload);
+  if (spec.roundtrip) {
+    const rnd = GE.mulberry32(spec.roundtrip.seed), kb = engine.kb, pool = [];
+    for (let i = 0; i < kb.termIds.length; i++) pool.push(i);
+    let checked = 0; const failures = [];
+    for (let n = 0; n < spec.roundtrip.lists; n++) {
+      const size = 1 + Math.floor(rnd() * spec.roundtrip.size), picked = new Map();
+      while (picked.size < Math.min(size, pool.length)) { const i = pool[Math.floor(rnd() * pool.length)]; picked.set(kb.termIds[i], i); }
+      const terms = Array.from(picked, ([id, i]) => ({ id, name: kb.names[i], status: rnd() < 0.3 ? "absent" : "present", input_id: null }));
+      const back = GE.readPermalink(engine, GE.permalinkPayload(terms));
+      const want = terms.map((t) => [t.id, t.status]).sort().join("|"), got = back.terms.map((t) => [t.id, t.status]).sort().join("|");
+      checked++;
+      if (want !== got) failures.push({ want, got, message: back.message });
+    }
+    out.roundtrip = { checked, failures };
+  }
+  return out;
+};
+
 SCENARIOS.broad_terms = (spec) => {
   const { GE, engine } = load(spec), out = { threshold: GE.broadThreshold(engine), eig_min_ic: engine.settings({}).eig_min_ic, terms: {} };
   for (const id of spec.ids || []) out.terms[id] = GE.broadInfo(engine, id, spec.threshold);

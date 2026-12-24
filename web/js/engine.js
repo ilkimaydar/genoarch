@@ -926,6 +926,70 @@
     return { info, hits, message, active };
   }
 
+  // F13, F20: reading a list of identifiers that came from a link or a saved file. Each entry is { token, status } with status "present" or "absent"
+  // (an entry may carry `bad`, a reason it was already found unusable, and is then skipped with that reason). The result lists the terms to put in the list
+  // (current identifiers; the identifier that was entered is kept when it is an alternate one), what was skipped and why, and notes. An identifier
+  // that is not an HPO term of this index is skipped and named, never guessed; a term listed as both present and absent is read as absent.
+  function resolveEntries(engine, entries) {
+    const out = { terms: [], skipped: [], notes: [], counts: { entries: 0, repeated: 0 } }, seen = new Map();
+    for (const e of entries) {
+      out.counts.entries++;
+      if (e.bad) { out.skipped.push({ token: clip(e.token, 40), reason: e.bad }); continue; }
+      const m = /^HP[:_](\d{1,7})$/i.exec(String(e.token).trim());
+      if (!m) { out.skipped.push({ token: clip(e.token, 40), reason: "not a valid HPO identifier" }); continue; }
+      const cid = "HP:" + m[1].padStart(7, "0"), [i, st] = engine.resolve(cid);
+      if (i === null) { out.skipped.push({ token: clip(e.token, 40), reason: skipReason(engine, cid, st) }); continue; }
+      const id = engine.kb.termIds[i], prev = seen.get(id);
+      if (!prev) { seen.set(id, { id, name: engine.kb.names[i], status: e.status, input_id: st === "alt" ? cid : null }); continue; }
+      out.counts.repeated++;
+      if (prev.status !== e.status) { prev.status = "absent"; out.notes.push(`${id} is listed as present and as absent; it was read as absent.`); }
+    }
+    out.terms = Array.from(seen.values());
+    return out;
+  }
+  const skippedSentence = (skipped) => (skipped.length ? ` Skipped ${plural(skipped.length, "entry", "entries")}: ${withMore(skipped.map((x) => `${x.token} (${x.reason})`), 12)}.` : "");
+
+  // F13: the permalink. It holds the phenotype list in the part of the address after "#analyze?", as v=1&present=HP:0001166,HP:0001083&absent=HP:0001250,
+  // and nothing else (no settings, no results, no notes). The page makes one only when the user asks and never writes it into the address bar by itself.
+  // A browser does not send the part after # to a server, so the list stays in this browser until the link is shared.
+  const PERMALINK_VERSION = "1", PERMALINK_MAX = 300;
+  function permalinkPayload(terms) {
+    const ids = (st) => terms.filter((t) => t.status === st).map((t) => t.input_id || t.id);
+    const present = ids("present"), absent = ids("absent");
+    return `v=${PERMALINK_VERSION}&present=${present.join(",")}` + (absent.length ? `&absent=${absent.join(",")}` : "");
+  }
+  // Read the part after "?" of a permalink. Strict: a missing or other version, a broken % escape or more than 300 entries is refused with a message
+  // (the page decides what it shows instead). The refusal says nothing about what the page shows afterwards, so one text serves a first load and a link
+  // pasted into the address bar of a page that is already open.
+  function readPermalink(engine, payload) {
+    const refuse = (message) => ({ ok: false, message, terms: [], skipped: [], notes: [], counts: { entries: 0, repeated: 0 } });
+    let params;
+    try {
+      params = String(payload == null ? "" : payload).split("&").filter(Boolean).map((kv) => {
+        const k = kv.indexOf("=");
+        return k < 0 ? [decodeURIComponent(kv), ""] : [decodeURIComponent(kv.slice(0, k)), decodeURIComponent(kv.slice(k + 1))];
+      });
+    } catch (e) { return refuse("The link was not read: it has a broken % escape."); }
+    const get = (key) => params.filter(([k]) => k === key).map(([, v]) => v);
+    const version = get("v");
+    if (version.length === 0) return refuse(`The link was not read: it has no version number (v=${PERMALINK_VERSION}).`);
+    if (version.length > 1) return refuse("The link was not read: it states its version more than once.");
+    if (version[0] !== PERMALINK_VERSION) return refuse(`The link was not read: it is of version ${clip(version[0], 12)} and this page reads version ${PERMALINK_VERSION}.`);
+    const split = (key) => get(key).join(",").split(",").map((x) => x.trim()).filter(Boolean);
+    const present = split("present"), absent = split("absent");
+    if (present.length + absent.length > PERMALINK_MAX) return refuse(`The link was not read: it lists ${present.length + absent.length} phenotypes and this page reads at most ${PERMALINK_MAX}.`);
+    const out = resolveEntries(engine, present.map((token) => ({ token, status: "present" })).concat(absent.map((token) => ({ token, status: "absent" }))));
+    const unread = Array.from(new Set(params.map(([k]) => k).filter((k) => !["v", "present", "absent"].includes(k))));
+    out.notes.unshift(...unread.map((k) => `The link has a part this page does not read (${clip(k, 20)}).`));
+    out.ok = out.terms.length > 0;
+    const nAbsent = out.terms.filter((t) => t.status === "absent").length;
+    out.message = out.ok ?
+      `Restored ${plural(out.terms.length, "phenotype")} from the link (${out.terms.length - nAbsent} present, ${nAbsent} absent).` +
+        (out.counts.repeated ? ` ${plural(out.counts.repeated, "repeated entry", "repeated entries")} counted once.` : "") + skippedSentence(out.skipped) + (out.notes.length ? ` ${out.notes.join(" ")}` : "") :
+      `The link was not read: it holds no phenotype this page can use.${skippedSentence(out.skipped)}`;
+    return out;
+  }
+
   // What a paste would do. `current` is a Map of the listed terms (canonical id to "present" or "absent"). Returns { intercept: false } when the
   // paste should go into the search box as usual. JSON that cannot be read is reported and never loaded: a Phenopacket whose text is damaged must not
   // fall through to a plain id scan, which would add its excluded features as present.
@@ -950,5 +1014,5 @@
   }
 
   return { Engine, QueryError, ENGINE_VERSION, MODES, UNIVERSES, DEFAULTS, RESEARCH_USE_ONLY, fnv1a32, mulberry32, normalizeHpoId,
-    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste, readQuery, describeSearch, broadThreshold, broadInfo, broadWarning };
+    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste, readQuery, describeSearch, broadThreshold, broadInfo, broadWarning, permalinkPayload, readPermalink, PERMALINK_MAX };
 });

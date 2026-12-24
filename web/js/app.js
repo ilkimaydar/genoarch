@@ -23,9 +23,14 @@
 
   // ------------------------------------------------------------------ routing
   let currentRoute = null;
+  // F13: "#analyze?v=1&present=..." is the route "analyze" with a permalink after the question mark. Returns [route, payload], payload null when there is none.
+  function splitHash() {
+    const raw = (location.hash || "").replace(/^#/, ""), k = raw.indexOf("?");
+    return k < 0 ? [raw, null] : [raw.slice(0, k), raw.slice(k + 1)];
+  }
   // Returns false when the hash is not a route and the page was left alone (see below), true after the view was set.
   function route() {
-    let r = (location.hash || "").replace(/^#/, "");
+    let [r] = splitHash();
     // F23: a hash that is the id of an element on the page (for example #main) is an in-page anchor, not a route. Once a view is showing, such a
     // hash leaves the view and the title alone; it used to open the analysis view and reset the title.
     if (!ROUTES.includes(r) && r && currentRoute && document.getElementById(r)) return false;
@@ -152,7 +157,7 @@
     const list = $("#term-list");
     list.innerHTML = state.terms.map((t, k) => { const notes = termNotes(t); return `<li class="term ${t.status === "absent" ? "is-absent" : ""}${notes.length ? " has-note" : ""}">
       <span class="t-name">${esc(t.name)}</span>
-      <a class="t-id" href="${hpoLink(t.id)}">${esc(t.id)}</a>${notes.length ? `
+      <a class="t-id" href="${hpoLink(t.id)}" target="_blank" rel="noopener noreferrer">${esc(t.id)}</a>${notes.length ? `
       <span class="t-notes">${notes.map((n) => `<span class="t-note">${n}</span>`).join("")}</span>` : ""}
       <span class="seg" role="group" aria-label="${esc(t.name)} status">
         <button type="button" data-k="${k}" data-status="present" aria-pressed="${t.status === "present"}">Present</button><button type="button" data-k="${k}" data-status="absent" aria-pressed="${t.status === "absent"}" aria-describedby="absent-note">Absent</button>
@@ -161,6 +166,7 @@
     const np = presentIds().length, na = absentIds().length;
     $("#term-count").textContent = state.terms.length ? `${np} present, ${na} absent` : "";
     $("#term-empty").hidden = np > 0;
+    $("#permalink-box").hidden = true; // a link made for an earlier list must not stay on screen as if it were this one
     updateAbsentNote();
   }
   // F03: say what the Absent control does at the current absent weight (beta). At the fitted weight, 0, it leaves the scores, the ranking and p
@@ -303,7 +309,7 @@
       <td class="act"><button type="button" class="text-button sm" data-exclude="${k}" aria-label="Rule out ${esc(x.name)}">Rule out</button></td></tr>`).join("");
     $("#next-list").innerHTML = (res.next_phenotypes || []).map((x) => `<tr>
       <td class="name">${esc(x.name)}${x.supports.length ? `<span class="sub-line">supports ${esc(x.supports[0].name)}</span>` : ""}</td>
-      <td class="id"><a href="${hpoLink(x.id)}">${esc(x.id)}</a></td>
+      <td class="id"><a href="${hpoLink(x.id)}" target="_blank" rel="noopener noreferrer">${esc(x.id)}</a></td>
       <td class="num">${num(x.eig_bits, 2)}</td><td class="num">${pct(x.p_present)}</td>
       <td class="act"><button type="button" class="btn" data-add="${esc(x.id)}" data-status="present" aria-label="Mark ${esc(x.name)} present">Present</button>
         <button type="button" class="btn neutral" data-add="${esc(x.id)}" data-status="absent" aria-label="Mark ${esc(x.name)} absent" aria-describedby="absent-note">Absent</button></td></tr>`).join("") ||
@@ -452,6 +458,7 @@
     });
     $("#show-candidates").addEventListener("click", () => { state.showCandidates = !state.showCandidates; applyFold(); syncScrollSoon(); });
     $("#clear-terms").addEventListener("click", () => { state.terms = []; state.excluded = []; renderTerms(); renderExcluded(); schedule(); });
+    setupPermalink();
     document.querySelectorAll('input[name="universe"]').forEach((r) => r.addEventListener("change", () => { if (!state.betaTouched) $("#beta-input").value = fittedBeta(); schedule(); }));
     $("#mode-select").addEventListener("change", () => { if (!state.betaTouched) $("#beta-input").value = fittedBeta(); schedule(); });
     $("#beta-input").addEventListener("input", () => { state.betaTouched = true; updateBetaNote(); schedule(); });
@@ -464,6 +471,37 @@
       try { await navigator.clipboard.writeText(JSON.stringify(exportDocument(state.result), null, 1)); note.textContent = "Copied the results to the clipboard."; }
       catch (err) { note.textContent = "The browser blocked clipboard access. Use the API or the Python package to export results."; }
     });
+  }
+  // F13: the opt-in permalink. Nothing is written to the address bar and nothing is made until the button is pressed. The link holds the phenotype list
+  // (identifiers and Present or Absent) in the part after "#", which a browser does not send to a server (see the note under the button).
+  function setupPermalink() {
+    const field = $("#permalink-url"), box = $("#permalink-box");
+    $("#make-link").addEventListener("click", () => {
+      const np = presentIds().length, na = absentIds().length;
+      if (!np) { say("There is no phenotype to put in a link. Add at least one present phenotype first."); return; }
+      if (np + na > GE.PERMALINK_MAX) { say(`A link holds at most ${GE.PERMALINK_MAX} phenotypes and the list has ${np + na}. Remove some, or use Download JSON to save the whole result.`); return; }
+      field.value = `${location.href.split("#")[0]}#analyze?${GE.permalinkPayload(state.terms)}`;
+      box.hidden = false; field.focus(); field.select();
+      say(`Link made for ${np + na} ${np + na === 1 ? "phenotype" : "phenotypes"} (${np} present, ${na} absent). It is in the box under the list and selected, so you can copy it; it was not copied for you and the address bar was not changed.`);
+    });
+    $("#copy-link").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(field.value); say("Copied the link to the clipboard."); }
+      catch (err) { field.focus(); field.select(); say("The browser blocked clipboard access. The link is selected in the box: copy it with Ctrl+C or Command+C."); }
+    });
+  }
+  // Open a link: replace the list by the one it holds. `atFirstLoad` says there is no earlier list worth keeping, so the example list stands in for a link that cannot be read.
+  function openPermalink(payload, atFirstLoad) {
+    const r = GE.readPermalink(state.engine, payload);
+    if (!r.ok) {
+      if (atFirstLoad) loadExample("marfan", true);
+      say(r.message + (atFirstLoad ? " The example list is shown instead." : " Your list was left as it is."));
+      return false;
+    }
+    state.terms = r.terms.map((t) => ({ id: t.id, name: t.name, status: t.status, input_id: t.input_id || null }));
+    state.excluded = [];
+    renderTerms(); renderExcluded(); say(r.message);
+    if (!atFirstLoad) schedule();
+    return true;
   }
   function applyDefaults() {
     const s = state.engine.settings({});
@@ -700,7 +738,13 @@
   // ------------------------------------------------------------------ boot
   async function boot() {
     route();
-    window.addEventListener("hashchange", () => { if (!route()) return; window.scrollTo(0, 0); syncScrollSoon(); const m = $("#main"); if (m) m.focus({ preventScroll: true }); }); // move keyboard and screen-reader position into the new view
+    window.addEventListener("hashchange", () => {
+      const [name, payload] = splitHash();
+      if (name === "analyze" && payload !== null && state.engine) openPermalink(payload, false); // a link pasted into the address bar of the open page
+      if (!route()) return;
+      window.scrollTo(0, 0); syncScrollSoon();
+      const m = $("#main"); if (m) m.focus({ preventScroll: true }); // move keyboard and screen-reader position into the new view
+    });
     // F23: the skip link focuses #main and leaves the address alone, so the current view and its title stay (WCAG 2.4.1).
     const skip = document.querySelector(".skip");
     if (skip) skip.addEventListener("click", (e) => { const m = $("#main"); if (!m) return; e.preventDefault(); m.focus(); });
@@ -724,7 +768,8 @@
       $("#confidence-note").innerHTML = confidenceNote(strict);
       $("#footer-versions").textContent = `Genoarch engine ${GE.ENGINE_VERSION}, HPO ${meta.ontology_version}, annotations ${ann}`;
       applyDefaults();
-      loadExample("marfan", true);
+      const [hashRoute, payload] = splitHash(); // F13: a permalink in the address opens its own list; any other address opens the example list
+      if (hashRoute === "analyze" && payload !== null) openPermalink(payload, true); else loadExample("marfan", true);
       await run();
       if (!$("#method-body").dataset.done && !$('[data-view="method"]').hidden) renderMethod();
       detectServer();

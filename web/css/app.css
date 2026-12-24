@@ -135,6 +135,13 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
 .remove:hover { color: var(--ink); background: var(--bg); border-color: var(--rule-strong); }
 .empty { margin: 8px 0; font-size: 0.8125rem; color: var(--ink-2); }
 .terms .text-button { margin-top: 8px; }
+.term-tools { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.permalink-box { margin-top: 8px; }
+.permalink-box label { display: block; margin-bottom: 4px; }
+.permalink-row { display: flex; align-items: center; gap: 8px; }
+#permalink-url { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px; font: inherit; font-family: var(--mono); font-size: 0.8125rem; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--ink-3); border-radius: 2px; }
+.link-note { margin: 8px 0 0; }
 .excluded { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--rule); }
 .excluded li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 0.8125rem; }
 .excluded .text-button { flex: none; }
