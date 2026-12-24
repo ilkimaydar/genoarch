@@ -8,19 +8,27 @@ Three targets share one build. The static build needs no server; the Docker imag
 | Static host (GitHub Pages, Cloudflare Pages) | `dist/site/` | `make static` |
 | Container (Hugging Face Docker Space, any container host) | FastAPI + `web/` | `docker build .` |
 
-## Known behaviour by target (checked 2026-11-30 at commit 8da7b0a)
+## Known behaviour by target (re-read 2026-12-23 against the integration branch `integration-r2-2026-12-23`; sizes measured 2026-11-30 at commit 8da7b0a)
 
 * Server detection is opt-in (UX01 F22). The shipped page never asks for the optional API: it requests `health` only when the host
-  puts `<meta name="genoarch-server" content="detect">` into the page (the `<head>` of `index.html`). Static hosts (Pages, Hugging
-  Face static Space, the single file) ship without the tag, so they see no request for a file that does not exist and the
+  puts `<meta name="genoarch-server" content="detect">` into the page (the `<head>` of `index.html`). Static hosts (Pages, the single file) ship without the tag, so they see no request for a file that does not exist and the
   browser console shows no failed request. A host that serves the API (the container image, or a `GENOARCH_WEB_DIR` folder you
   copy `web/` into) adds the tag to its copy of `index.html`; the page then requests `health` after the first analysis and shows
   the "Compute with" switch when the reply says `status: ok`. A file opened from disk and the single file with its index inside
   never ask, tag or not. The old guess by host name (github.io, hf.space) was removed: a Docker Space also ends in hf.space.
   Measured earlier with a headless render of the `web/` folder (before this change, with the request): 14 requests and 1.70 MB
-  per load, all to the page's own origin.
+  per load, all to the page's own origin. Since then the page also loads `js/progress.js`, `js/a11y.js`, `js/firstuse.js`, `js/worker.js` (when the
+  browser starts a worker) and `data/build-info.json`; those were not counted again.
+* Build identifier: the footer shows the first 7 characters of the commit the site was built from, read from `data/build-info.json`
+  (`{"format": "genoarch-build", "commit": "<hex>"}`) or from an embedded `ga-build` element, and `unknown` when neither exists. The file is
+  not in the repository: the deploy workflow has to write it (proposed in `docs/impl/IMP19/PATCH_NOTES.md`). On a host without it the
+  request is a 404 in the console and the footer says `unknown`; nothing else changes.
+* Analysis thread: the page runs the index build and the analysis in `js/worker.js` (a Web Worker of the same origin) and falls back to
+  the page's own thread when no worker can start. The single-file build does not contain `js/worker.js`, so it runs on the page's own thread
+  as before. `scripts/build_static.py` inlines `js/progress.js`, `js/a11y.js` and `js/firstuse.js` into the single file.
 * GitHub Pages: `pages.yml` runs on every push to `main` and has no dependency on `ci.yml`, so a push that fails the tests is
-  still deployed.
+  still deployed. A workflow that makes the deploy wait for the CI check is drafted in `docs/impl/IMP19/PATCH_NOTES.md`; copying it
+  to `.github/workflows/` is the owner's step. The DOM tests need `jsdom`, which CI does not install, so they are skipped there (see the draft).
 * `dist/` is git-ignored and not tracked. Each release build is made with `make static`. `dist/hf-space/` is a legacy artifact: no
   workflow and no step of this guide publishes it (see the Hugging Face section).
 * Container: `Dockerfile` uses the tag `python:3.12-slim` and `requirements.txt` uses minimum versions, so two builds on
@@ -153,10 +161,13 @@ repository and read `api.DecompressionStream`, `api.Blob.stream`, `api.ReadableS
 
 ## Release checklist
 
-1. `make data index calibrate parity static test lint`
+1. `make data index calibrate parity static test lint`; also `node --check web/js/worker.js web/js/progress.js` (the `lint` target and CI check `engine.js`, `app.js` and `literature.js` only).
 2. Check `dist/eval/parity/parity_report.json` (`all_pass: true`) and the evaluation summary.
 3. Commit `web/data/{index.json.gz,calibration.json,method_card.json,eval_reliability.json,literature.json}` together with the code.
    `literature.json` and `docs/LITERATURE.md` are rebuilt from a record file as described in `docs/LITERATURE.md` (Maintenance).
    After a new evaluation run, build once with `python scripts/build_static.py --eval-summary <run>/summary.json`
    to refresh `eval_reliability.json`; builds without that option (CI) reuse the committed file.
 4. Follow docs/RELEASING.md: push to `main` (Pages deploys automatically), tag, GitHub Release. Nothing is published to Hugging Face.
+5. After the deploy, open the page and check that the footer shows a 7-character build id and not `unknown` (once the workflow writes
+   `data/build-info.json`), and that the ranking appears with the note "Provisional ranking" for a moment before the abstention test finishes.
+6. Tagging a release is a separate step for the owner: no tag exists (see `docs/RELEASING.md`).
