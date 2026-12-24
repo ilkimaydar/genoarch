@@ -759,7 +759,7 @@
   const LPO = {
     gene_top1: "0.305 (0.244-0.360)", gene_top3: "0.392 (0.326-0.453)", gene_top10: "0.489 (0.424-0.549)", gene_mrr: "0.367 (0.307-0.423)",
     disease_top1: "0.232 (0.175-0.284)", disease_top10: "0.393 (0.324-0.453)", disease_mrr: "0.289 (0.228-0.344)",
-    ece_15: "0.090 (0.065-0.126)", auroc: "0.824 (0.783-0.859)", coverage: "0.249 (0.206-0.294)", accuracy_answered: "0.570 (0.454-0.656)",
+    ece_15: "0.090 (0.065-0.126)", auroc: "0.824 (0.783-0.859)", coverage: "0.249", accuracy_answered: "0.570 (0.454-0.656)",
   };
   // The one sentence beside the confidence values (F33). Its figures come from LPO above, so they have a single source in this file.
   const STRICT_VARIANT = "strict-leave-publication-out"; // the optional data/calibration_strict.json carries this marker in its "variant" field
