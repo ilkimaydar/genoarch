@@ -1,0 +1,115 @@
+{
+ "format": "genoarch-strict-evaluation",
+ "version": 1,
+ "label": "Strict leave-publication-out: the case's own source paper is withheld from the evidence (experiment E0b).",
+ "pairs_with": "evaluation.default_config of the method card: measured with the case's own paper in the index, inflated by source-publication overlap",
+ "status": "Internal re-evaluation of 23 December 2026, run by AI agents; not peer reviewed; no person has reproduced it. The files behind it are not in this repository.",
+ "source": {
+  "file": "E0b_results.tsv",
+  "sha256": "1af29794fde1b46d705e312fc9d50a477fbd47208c16bb5425095364a82dab39",
+  "bytes": 840604,
+  "configuration": "strict|all|T_original|blended/all",
+  "slice": "test",
+  "n_cases": 6726,
+  "n_cases_with_gene_in_index": 6584,
+  "n_diseases": 537,
+  "interval": "cluster bootstrap over diseases, 95% percentile",
+  "documented_in": "docs/EVALUATION.md"
+ },
+ "default_config": {
+  "disease_top1": {
+   "estimate": 0.232382,
+   "ci95": [
+    0.174835,
+    0.283509
+   ]
+  },
+  "disease_top3": {
+   "estimate": 0.315641,
+   "ci95": [
+    0.25029,
+    0.375704
+   ]
+  },
+  "disease_top10": {
+   "estimate": 0.392507,
+   "ci95": [
+    0.323866,
+    0.453375
+   ]
+  },
+  "disease_mrr": {
+   "estimate": 0.288953,
+   "ci95": [
+    0.228105,
+    0.343858
+   ]
+  },
+  "gene_top1": {
+   "estimate": 0.305134,
+   "ci95": [
+    0.243716,
+    0.360255
+   ]
+  },
+  "gene_top3": {
+   "estimate": 0.392467,
+   "ci95": [
+    0.326371,
+    0.453356
+   ]
+  },
+  "gene_top10": {
+   "estimate": 0.489368,
+   "ci95": [
+    0.424267,
+    0.548868
+   ]
+  },
+  "gene_mrr": {
+   "estimate": 0.367494,
+   "ci95": [
+    0.306566,
+    0.423144
+   ]
+  },
+  "ece_15": {
+   "estimate": 0.090412,
+   "ci95": [
+    0.064844,
+    0.126161
+   ]
+  },
+  "mean_top1_confidence": {
+   "estimate": 0.318247,
+   "ci95": [
+    0.282112,
+    0.355334
+   ]
+  },
+  "auroc_conf_vs_correct": {
+   "estimate": 0.824004,
+   "ci95": [
+    0.782886,
+    0.859215
+   ]
+  },
+  "coverage_conf_ge_0.5": {
+   "estimate": 0.249034,
+   "ci95": [
+    0.206351,
+    0.293784
+   ]
+  },
+  "accuracy_conf_ge_0.5": {
+   "estimate": 0.569552,
+   "ci95": [
+    0.453721,
+    0.656125
+   ]
+  }
+ },
+ "derived": {
+  "coverage_conf_ge_0.5": "one minus abstain_rate_conf_lt_0.5; the two interval ends are swapped"
+ }
+}

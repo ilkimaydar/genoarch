@@ -3,6 +3,7 @@
 Environment variables:
   GENOARCH_INDEX        compact index (default: <repo>/web/data/index.json.gz)
   GENOARCH_CALIBRATION  calibration JSON (default: <repo>/web/data/calibration.json)
+  GENOARCH_STRICT_EVALUATION  strict leave-publication-out values for the method card (default: <repo>/web/data/strict_evaluation.json; optional)
   GENOARCH_WEB_DIR      static web app directory served at / (default: <repo>/web)
 """
 from __future__ import annotations
@@ -121,7 +122,8 @@ def analyze(req: AnalyzeRequest) -> dict:
 @app.get("/method", tags=["meta"])
 def method() -> dict:
     """Method card: definitions, fitted parameters, data versions, evaluation summary and limits."""
-    return method_card(get_engine())
+    strict_path = _path("GENOARCH_STRICT_EVALUATION", REPO / "web" / "data" / "strict_evaluation.json")  # optional
+    return method_card(get_engine(), strict=json.loads(strict_path.read_text()) if strict_path.exists() else None)
 
 
 _web = _path("GENOARCH_WEB_DIR", REPO / "web")

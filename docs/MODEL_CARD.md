@@ -87,8 +87,10 @@ the posteriors are over-confident.
 
 Open-world test (200 test cases, 100 null patients each), case's own paper in the index: abstain rate 0.245 when the true
 disease is in the index, 0.285 after removing every disease linked to the causal gene, and 0.960 for random phenotype sets
-of the same size and specificity. AUROC of the p-value for "gene removed" vs "in index": 0.538. The test is calibrated
-under the null but is a weak detector of missing diseases when similar diseases exist. With the case's own paper withheld
+of the same size and specificity. AUROC of the p-value for "gene removed" vs "in index": 0.538. The test keeps its 0.05
+level under the null (random phenotype sets abstain 0.960 of the time) but is a weak detector of missing diseases when
+similar diseases exist. This is a statement about the p-value, not about the confidence values, which run too high without the
+case's own paper in the index. With the case's own paper withheld
 the abstain rate on the same 200 cases is 0.300 (Wilson 95% interval 0.241-0.367; 0.279 for the 43 whose disease left the
 index). The test asks whether a phenotype set resembles any disease more than random sets do, not whether the right
 disease is present, so it does not register the loss of accuracy.

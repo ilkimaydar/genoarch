@@ -62,3 +62,12 @@ def test_method_card_and_static(client):
     assert client.get("/openapi.json").status_code == 200
     page = client.get("/")
     assert page.status_code == 200 and "Research use only" in page.text
+
+
+def test_method_card_serves_the_labelled_strict_block(client):
+    m = client.get("/method").json()
+    block = m["strict_leave_publication_out"]
+    assert "case's own source paper is withheld" in block["label"] and "not peer reviewed" in block["status"]
+    # the test client's calibration has no evaluation block, so the card has no labels here
+    assert len(block["default_config"]) == 13 and block["source"]["file"] == "E0b_results.tsv"
+    assert "evaluation_labels" not in m

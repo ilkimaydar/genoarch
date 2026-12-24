@@ -183,6 +183,11 @@ The figures above are copied from the following files, which are held by the mai
 with the E0b scripts, per-case results and checksums. The strict figures therefore cannot be re-run from this repository
 alone.
 
+Thirteen of the strict values of the default configuration (blended, all sources), with their intervals, are copied into
+`web/data/strict_evaluation.json` by `scripts/build_strict_evaluation.py`, which refuses an `E0b_results.tsv` whose checksum differs
+from the one below. The method card serves them as its `strict_leave_publication_out` block, and every headline key of the card
+names its strict partner in `evaluation_labels`.
+
 | File | Bytes | sha256 |
 | --- | --- | --- |
 | `E0_leakage_audit.md` (E0 report) | 11,565 | `ff7c729569853c6ab55940a17b18012b3020c01b6c38a819af7f07995b284aa6` |

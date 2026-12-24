@@ -7,8 +7,32 @@ AI_USE = ("Genoarch code, documentation and evaluation scripts were written with
           "(Anthropic Claude) under the direction of the project owner; all reported numbers come from logged runs.")
 
 
-def method_card(engine: Engine) -> dict:
+# The words every unlabelled headline key of the card needs beside it (UX03-04, SEC01-029): the values of ``evaluation`` were measured with the
+# case's own source paper in the index and are inflated by source-publication overlap.
+OWN_PAPER = "Case's own paper in the index (inflated by source-publication overlap)"
+
+
+def evaluation_labels(evaluation: dict | None, strict: dict | None) -> dict | None:
+    """One label per headline key of ``evaluation.default_config`` and one per other block; names the strict partner key when the card has one."""
+    if not evaluation:
+        return None
+    partners = (strict or {}).get("default_config") or {}
+    labels: dict = {"default_config": {
+        key: OWN_PAPER + (f"; strict partner: strict_leave_publication_out.default_config.{key}" if key in partners
+                          else "; no strict value is stored for this key")
+        for key in (evaluation.get("default_config") or {}) if not key.startswith("n_")}}
+    for block in ("all_configs", "open_world", "next_phenotype_simulation"):
+        if block in evaluation:
+            labels[block] = OWN_PAPER + "; no strict value is stored in this card"
+    return labels
+
+
+def method_card(engine: Engine, strict: dict | None = None) -> dict:
+    """The method card. ``strict`` is the parsed web/data/strict_evaluation.json (scripts/build_strict_evaluation.py); with it the card also
+    carries the labelled strict leave-publication-out block, and every headline key names its strict partner."""
     kb, cal = engine.kb, engine.calibration or {}
+    strict_block = {k: v for k, v in strict.items() if k not in ("format", "version")} if strict else None
+    labels = evaluation_labels(cal.get("evaluation"), strict)
     meta = kb.meta or {}
     header = meta.get("annotation_header") or {}
     # F17: the version comes from the index metadata, so the sentence cannot name a release other than the one the index was built from.
@@ -70,6 +94,8 @@ def method_card(engine: Engine) -> dict:
             "evaluation_dataset": "Phenopacket Store 0.1.27 (used only to fit and evaluate; not part of the index).",
         },
         "evaluation": cal.get("evaluation"),
+        **({"evaluation_labels": labels} if labels else {}),
+        **({"strict_leave_publication_out": strict_block} if strict_block else {}),
         "limitations": [
             "Phenotype-only: no variant, segregation or inheritance input; ranks reflect HPO annotation similarity only.",
             "Knowledge is limited to diseases and gene links annotated in the HPO release; incomplete or biased "

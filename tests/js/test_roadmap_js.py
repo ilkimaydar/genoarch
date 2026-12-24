@@ -34,7 +34,8 @@ def test_wording_matches_the_python_side_that_writes_the_readme(node, tmp_path):
 def test_filters_keep_the_input_order_and_combine(node, tmp_path):
     doc = R.load(DATA)
     rows = doc["rows"]
-    filters = [{}, {"phase": "A"}, {"phase": "B"}, {"phase": "foundation"}, {"phase": "layer"}, {"status": "Built"}, {"status": "Preview built"}, {"status": "Specified"},
+    filters = [{}, {"phase": "A"}, {"phase": "B"}, {"phase": "foundation"}, {"phase": "layer"}, {"status": "Built"},
+               {"status": "Preview built"}, {"status": "Specified"},
                {"status": "Planned"}, {"phase": "A", "status": "Specified"}, {"phase": "layer", "status": "Planned"}, {"phase": "zzz"},
                {"phase": "", "status": ""}, {"phase": "foundation", "status": "Planned"}]
     out = run_node(node, tmp_path, doc, filters=filters)

@@ -99,7 +99,8 @@ def main() -> int:
     data = web / "data"
     cal = json.loads((data / "calibration.json").read_text())
     kb = read_index(data / "index.json.gz")
-    card = method_card(Engine(kb, cal))
+    strict_path = data / "strict_evaluation.json"  # optional; written by scripts/build_strict_evaluation.py from the E0b file
+    card = method_card(Engine(kb, cal), strict=json.loads(strict_path.read_text()) if strict_path.exists() else None)
     key = f"{cal['default_mode']}/{cal['default_universe']}"
     saved = data / "eval_reliability.json"
     reliability = None

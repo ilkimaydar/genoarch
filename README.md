@@ -65,7 +65,7 @@ Only part of Step 1 exists today in the released site. Three more items have a p
 
 | ID | Name | Status | Release target | Specification | Note |
 | --- | --- | --- | --- | --- | --- |
-| L1 | Calibrated confidence and composed abstention | Planned | Not set | none | Roadmap layer with no layer spec of its own. Step 1's confidence is over-confident when the case's own paper is withheld (see Evidence and limits in the README). |
+| L1 | Confidence calibrated under strict evaluation, and composed abstention (target) | Planned | Not set | none | Roadmap layer with no layer spec of its own. The name states a goal: with the case's own paper withheld (strict leave-publication-out), Step 1's confidence is over-confident (mean top-1 confidence 0.318 against disease top-1 accuracy 0.232; see Evidence and limits in the README). |
 | L2 | Dated knowledge and provenance | Planned | Not set | inside SF5 | Only the registry rules are written, inside the F5 spec; no layer spec of its own. |
 | L3 | Evidence graph | Planned | Not set | none | Roadmap layer with no layer spec of its own. |
 | L4 | Next-evidence recommendation | Planned | Not set | none | Roadmap layer with no layer spec of its own. |
