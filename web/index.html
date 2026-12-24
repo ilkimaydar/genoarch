@@ -35,7 +35,7 @@
     <noscript><p class="status error">This page needs JavaScript: the analysis runs in your browser.</p></noscript>
   </div>
   <div class="workspace">
-    <aside class="panel" aria-label="Patient phenotypes">
+    <section class="panel" aria-labelledby="terms-title">
       <div class="panel-main">
         <div class="search">
           <label for="term-search">Add an HPO term</label>
@@ -47,7 +47,7 @@
         <p id="term-help" class="note term-help">Type a term name or synonym, or paste identifiers (HP:0001166, HP_0001166 or HPO:0001166), one term name per line, or a GA4GH Phenopacket (JSON). Negated findings such as “no seizures” are not read: add the finding and press Absent.</p>
         <p id="input-status" class="note input-status" role="status" aria-live="polite"></p>
         <div class="terms">
-          <div class="terms-head"><h2>Phenotypes</h2><span id="term-count" class="meta"></span></div>
+          <div class="terms-head"><h2 id="terms-title">Phenotypes</h2><span id="term-count" class="meta"></span></div>
           <p id="example-note" class="note example-note" hidden></p>
           <ul id="term-list" class="term-list"></ul>
           <p id="list-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -106,9 +106,9 @@
           <button type="button" class="text-button sm" id="reset-settings">Restore fitted settings</button>
         </details>
       </div>
-    </aside>
+    </section>
 
-    <div class="results" id="results-region" tabindex="-1" aria-label="Results">
+    <section class="results" id="results-region" tabindex="-1" aria-labelledby="results-title">
       <p id="status" class="status" role="status">Loading the HPO index…</p>
       <section class="getting-started" id="getting-started" aria-labelledby="gs-title" hidden>
         <h2 id="gs-title">Getting started</h2>
@@ -200,7 +200,7 @@
         <p class="copy-row"><button type="button" class="btn lg" id="download-json" aria-describedby="export-short">Download JSON</button> <button type="button" class="btn lg" id="download-csv" aria-describedby="export-short">Download CSV</button> <button type="button" class="btn lg" id="copy-json">Copy results as JSON</button> <span id="copy-note" class="meta" role="status"></span></p>
         <p id="export-note" class="note export-note"><span id="export-short">A download is made in this browser from the result shown and is not sent anywhere.</span> Every file carries the research-use-only sentence and the provenance block. The CSV file starts with lines that begin with #, which describe the file; its table starts at the line that begins with “table,”. To print, use your browser’s print command: the printed page keeps the phenotype list, the results, the provenance block and the research-use-only sentence, and leaves out the controls.</p>
       </div>
-    </div>
+    </section>
   </div>
   <section class="cite-box" id="cite-this" aria-labelledby="cite-title" tabindex="-1">
     <h2 id="cite-title">Cite this</h2>
