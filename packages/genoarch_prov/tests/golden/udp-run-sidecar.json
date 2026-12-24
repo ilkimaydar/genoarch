@@ -1,0 +1,245 @@
+{
+  "absent": [
+    {
+      "abstention": {
+        "detail": "the synthetic release holds no entry for this case",
+        "next_action": "try a later release of the synthetic database",
+        "origin_reason": null,
+        "origin_stage": null,
+        "reason": "no_evidence_found",
+        "via": []
+      },
+      "credits": {
+        "reserved": 1,
+        "settled": 1
+      },
+      "determinism_class": "exact",
+      "output_hash": "1609bcb0b1efd4c71c7e8735a6a81e7adb2abd1e30c7766fccd99ef62b12be96",
+      "stage": "toy_lookup_release",
+      "status": "ABSTAINED",
+      "version": "1.0.0"
+    },
+    {
+      "credits": {
+        "reserved": 0,
+        "settled": 0
+      },
+      "denial": {
+        "code": "insufficient_credits",
+        "detail": "needs 40 credits, 25 available under the ceiling of 30",
+        "resolves_with": "raise the run ceiling or choose cheaper stages; nothing was sent or charged"
+      },
+      "determinism_class": "replay_stored_output",
+      "stage": "toy_gpu_predict",
+      "status": "DENIED",
+      "version": "1.0.0"
+    }
+  ],
+  "execution_manifest": {
+    "asof": {
+      "pin_modes": {
+        "approximate": 1,
+        "exact": 4,
+        "refused": 1
+      },
+      "requested": "2026-11-30"
+    },
+    "code": {
+      "stage_versions": {
+        "toy_float_reduce_fsum": "1.0.0",
+        "toy_float_reduce_naive": "1.0.0",
+        "toy_gpu_predict": "1.0.0",
+        "toy_live_fetch": "1.0.0",
+        "toy_lookup_release": "1.0.0",
+        "toy_permutation_null": "1.0.0"
+      }
+    },
+    "containers": {
+      "toy_float_reduce_fsum": "sha256:453a4a4de88ce6b5ea9a05448f2e8475d22254a80b66a8b50a794c9154e7c314",
+      "toy_float_reduce_naive": "sha256:139004bbb6f5efad5b17055b4d870534b3a737c57267ae897e42ae3941649837",
+      "toy_gpu_predict": "sha256:6a30b8e38dc247bed36d3b6a92938cb4fa5a53df586ee0ec672ffc2c9790efce",
+      "toy_live_fetch": "sha256:3eb6a351615cba45da4784a84c2a8e23aef4cb29b5271b8a909e64a6f84bf269",
+      "toy_lookup_release": "sha256:70439d29b6149c70d2c878df1c74eefc794e90347eb97bd606b91abad1682721",
+      "toy_permutation_null": "sha256:38ef3ed693a4424d718276038256b2ed41dd698a1029894a425bc2e4253c491f"
+    },
+    "determinism": [
+      {
+        "deterministic": false,
+        "replay_mode": "stored_output",
+        "stage": "toy_live_fetch"
+      },
+      {
+        "deterministic": true,
+        "replay_mode": "recompute",
+        "stage": "toy_lookup_release"
+      },
+      {
+        "deterministic": true,
+        "replay_mode": "recompute",
+        "stage": "toy_permutation_null"
+      },
+      {
+        "deterministic": true,
+        "replay_mode": "recompute",
+        "stage": "toy_float_reduce_fsum"
+      },
+      {
+        "deterministic": false,
+        "replay_mode": "recompute_within_tolerance",
+        "stage": "toy_float_reduce_naive"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "toy_live_fetch",
+        "sha256": "e1625c1e99a561f858b8ffda942824e1ac8556461c3a22ddb97d6d40945666be"
+      },
+      {
+        "name": "toy_permutation_null",
+        "sha256": "d31c808a8f619ca821e7c70662448ffd2bdb2b91ee17db9860a1ebab672c0887"
+      },
+      {
+        "name": "toy_float_reduce_fsum",
+        "sha256": "3007fff427ea2e7798c902e76166fcf796276206d7ff436449b687d9ec1c2b26"
+      },
+      {
+        "name": "toy_float_reduce_naive",
+        "sha256": "ffdba3e0cbc32bc9f031f69061e3f0d78ca26ffeaf62d831717865715f67fb92"
+      }
+    ],
+    "owned_elsewhere": [
+      "M03 pins",
+      "M04 build",
+      "M07 models",
+      "M08 prompts",
+      "M10 config",
+      "M12 licence"
+    ],
+    "prov": {
+      "event_seq_first": 1,
+      "event_seq_last": 30
+    },
+    "random": {
+      "decoding": "not_applicable",
+      "seeds": {
+        "toy_float_reduce_fsum": 6729399057558192266,
+        "toy_float_reduce_naive": 6183855116034238891,
+        "toy_live_fetch": 11562342189758451090,
+        "toy_permutation_null": 7301760973060074250
+      }
+    },
+    "run": {
+      "finished_at": "2026-12-23T10:00:11.172Z",
+      "run_id": "run_f87e73f1b1b3",
+      "started_at": "2026-12-23T10:00:00.000Z"
+    }
+  },
+  "format": "udp-run-sidecar/0.1 (placeholder id; owner to confirm)",
+  "ledger": {
+    "ceiling": 30,
+    "refunded": 1,
+    "spent": 5
+  },
+  "notice": "Research use only. Not a clinical report and not medical advice.",
+  "run": {
+    "engine": {
+      "name": "genoarch_dag",
+      "version": "0.1.0"
+    },
+    "environment": {
+      "platform": "synthetic-platform",
+      "python": "synthetic-python"
+    },
+    "finished_at": "2026-12-23T10:00:11.172Z",
+    "hash_scheme": "sha256",
+    "knowledge_asof": "2026-11-30",
+    "profile_hash": "1ce8079f95ebc6588f3c1b14b691b5f4384d3bbe6683766e3b814a24a0621105",
+    "run_id": "run_f87e73f1b1b3",
+    "started_at": "2026-12-23T10:00:00.000Z",
+    "status": "PARTIAL"
+  },
+  "stages": [
+    {
+      "attempt_group": "g1",
+      "cache_hit": false,
+      "container": "sha256:3eb6a351615cba45da4784a84c2a8e23aef4cb29b5271b8a909e64a6f84bf269",
+      "credits": {
+        "reserved": 1,
+        "settled": 1
+      },
+      "determinism_class": "replay_stored_output",
+      "output_hash": "e1625c1e99a561f858b8ffda942824e1ac8556461c3a22ddb97d6d40945666be",
+      "placement": "t1_api",
+      "replay_source": "retained_response_bytes",
+      "seed": 11562342189758451090,
+      "stage": "toy_live_fetch",
+      "status": "SUCCEEDED",
+      "tries": 2,
+      "unit": "record",
+      "version": "1.0.0"
+    },
+    {
+      "attempt_group": "g1",
+      "cache_hit": false,
+      "container": "sha256:38ef3ed693a4424d718276038256b2ed41dd698a1029894a425bc2e4253c491f",
+      "credits": {
+        "reserved": 1,
+        "settled": 1
+      },
+      "determinism_class": "exact",
+      "output_hash": "d31c808a8f619ca821e7c70662448ffd2bdb2b91ee17db9860a1ebab672c0887",
+      "placement": "t1_api",
+      "seed": 7301760973060074250,
+      "stage": "toy_permutation_null",
+      "status": "SUCCEEDED",
+      "tries": 1,
+      "unit": "permutation",
+      "version": "1.0.0"
+    },
+    {
+      "attempt_group": "g1",
+      "cache_hit": false,
+      "container": "sha256:453a4a4de88ce6b5ea9a05448f2e8475d22254a80b66a8b50a794c9154e7c314",
+      "credits": {
+        "reserved": 2,
+        "settled": 1
+      },
+      "determinism_class": "exact",
+      "output_hash": "3007fff427ea2e7798c902e76166fcf796276206d7ff436449b687d9ec1c2b26",
+      "placement": "t3_job",
+      "seed": 6729399057558192266,
+      "stage": "toy_float_reduce_fsum",
+      "status": "SUCCEEDED",
+      "tries": 1,
+      "unit": "reduction",
+      "version": "1.0.0"
+    },
+    {
+      "attempt_group": "g1",
+      "cache_hit": false,
+      "container": "sha256:139004bbb6f5efad5b17055b4d870534b3a737c57267ae897e42ae3941649837",
+      "credits": {
+        "reserved": 2,
+        "settled": 1
+      },
+      "determinism_class": "tolerance",
+      "output_hash": "ffdba3e0cbc32bc9f031f69061e3f0d78ca26ffeaf62d831717865715f67fb92",
+      "placement": "t3_job",
+      "seed": 6183855116034238891,
+      "stage": "toy_float_reduce_naive",
+      "status": "SUCCEEDED",
+      "tolerance": {
+        "rel": 1e-12
+      },
+      "tries": 1,
+      "unit": "reduction",
+      "version": "1.0.0"
+    }
+  ],
+  "withheld_pins": [
+    {
+      "reason": "refused",
+      "resource": "synthetic_live_api_expired"
+    }
+  ]
+}

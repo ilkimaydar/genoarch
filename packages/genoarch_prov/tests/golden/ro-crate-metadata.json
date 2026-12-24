@@ -1,0 +1,736 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.3/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "run_id",
+          "value": "run_f87e73f1b1b3"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "run_status",
+          "value": "PARTIAL"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "knowledge_asof",
+          "value": "2026-11-30"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "hash_scheme",
+          "value": "sha256"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "profile_hash",
+          "value": "1ce8079f95ebc6588f3c1b14b691b5f4384d3bbe6683766e3b814a24a0621105"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "prov_event_seq_first",
+          "value": 1
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "prov_event_seq_last",
+          "value": 30
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "prov_chain_head",
+          "value": "6d76e901df1fc3800bbb11b441d3c069ff29dbe69e44bf83eec98dd3c72ac7d2"
+        }
+      ],
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/ro/wfrun/provenance/0.6"
+        },
+        {
+          "@id": "#udp-run-profile"
+        }
+      ],
+      "datePublished": "2026-12-23",
+      "description": "SYNTHETIC EXAMPLE run record. Invented case and resources; no real data. Research use only. Not a clinical report and not medical advice. Run run_f87e73f1b1b3 ended PARTIAL; 4 of 6 stages produced an output.",
+      "hasPart": [
+        {
+          "@id": "udp-run-sidecar.json"
+        },
+        {
+          "@id": "https://example.invalid/udp-synthetic/synthetic_release_db"
+        },
+        {
+          "@id": "https://example.invalid/udp-synthetic/synthetic_container_image"
+        },
+        {
+          "@id": "https://example.invalid/udp-synthetic/synthetic_model_revision"
+        },
+        {
+          "@id": "https://example.invalid/udp-synthetic/synthetic_dated_archive"
+        },
+        {
+          "@id": "https://example.invalid/udp-synthetic/synthetic_live_api_cached"
+        }
+      ],
+      "mentions": [
+        {
+          "@id": "#act-toy_live_fetch"
+        },
+        {
+          "@id": "#act-toy_permutation_null"
+        },
+        {
+          "@id": "#act-toy_float_reduce_fsum"
+        },
+        {
+          "@id": "#act-toy_float_reduce_naive"
+        }
+      ],
+      "name": "UDP run run_f87e73f1b1b3"
+    },
+    {
+      "@id": "https://w3id.org/ro/wfrun/provenance/0.6",
+      "@type": "CreativeWork",
+      "name": "Provenance Run Crate",
+      "version": "0.6"
+    },
+    {
+      "@id": "#udp-run-profile",
+      "@type": "CreativeWork",
+      "name": "UDP run profile (placeholder id)",
+      "version": "0.1"
+    },
+    {
+      "@id": "udp-run-sidecar.json",
+      "@type": "File",
+      "encodingFormat": "application/json",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "sha256",
+          "value": "1c427a11064f98d1b488f9faa5fdc387d1d030913873ede8623ecb1bf999bf4c"
+        }
+      ],
+      "name": "UDP run sidecar"
+    },
+    {
+      "@id": "#udp-platform",
+      "@type": "SoftwareApplication",
+      "name": "genoarch_dag",
+      "softwareVersion": "0.1.0"
+    },
+    {
+      "@id": "#stage-toy_live_fetch",
+      "@type": "SoftwareApplication",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "container_digest",
+          "value": "sha256:3eb6a351615cba45da4784a84c2a8e23aef4cb29b5271b8a909e64a6f84bf269"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "placement",
+          "value": "t1_api"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "determinism_class",
+          "value": "replay_stored_output"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "unit",
+          "value": "record"
+        }
+      ],
+      "name": "toy_live_fetch",
+      "softwareVersion": "1.0.0"
+    },
+    {
+      "@id": "#stage-toy_lookup_release",
+      "@type": "SoftwareApplication",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "container_digest",
+          "value": "sha256:70439d29b6149c70d2c878df1c74eefc794e90347eb97bd606b91abad1682721"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "placement",
+          "value": "t1_api"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "determinism_class",
+          "value": "exact"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "unit",
+          "value": "record"
+        }
+      ],
+      "name": "toy_lookup_release",
+      "softwareVersion": "1.0.0"
+    },
+    {
+      "@id": "#stage-toy_permutation_null",
+      "@type": "SoftwareApplication",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "container_digest",
+          "value": "sha256:38ef3ed693a4424d718276038256b2ed41dd698a1029894a425bc2e4253c491f"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "placement",
+          "value": "t1_api"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "determinism_class",
+          "value": "exact"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "unit",
+          "value": "permutation"
+        }
+      ],
+      "name": "toy_permutation_null",
+      "softwareVersion": "1.0.0"
+    },
+    {
+      "@id": "#stage-toy_float_reduce_fsum",
+      "@type": "SoftwareApplication",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "container_digest",
+          "value": "sha256:453a4a4de88ce6b5ea9a05448f2e8475d22254a80b66a8b50a794c9154e7c314"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "placement",
+          "value": "t3_job"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "determinism_class",
+          "value": "exact"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "unit",
+          "value": "reduction"
+        }
+      ],
+      "name": "toy_float_reduce_fsum",
+      "softwareVersion": "1.0.0"
+    },
+    {
+      "@id": "#stage-toy_float_reduce_naive",
+      "@type": "SoftwareApplication",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "container_digest",
+          "value": "sha256:139004bbb6f5efad5b17055b4d870534b3a737c57267ae897e42ae3941649837"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "placement",
+          "value": "t3_job"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "determinism_class",
+          "value": "tolerance"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "unit",
+          "value": "reduction"
+        }
+      ],
+      "name": "toy_float_reduce_naive",
+      "softwareVersion": "1.0.0"
+    },
+    {
+      "@id": "#stage-toy_gpu_predict",
+      "@type": "SoftwareApplication",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "container_digest",
+          "value": "sha256:6a30b8e38dc247bed36d3b6a92938cb4fa5a53df586ee0ec672ffc2c9790efce"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "placement",
+          "value": "t2_gpu"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "determinism_class",
+          "value": "replay_stored_output"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "unit",
+          "value": "case"
+        }
+      ],
+      "name": "toy_gpu_predict",
+      "softwareVersion": "1.0.0"
+    },
+    {
+      "@id": "#act-toy_live_fetch",
+      "@type": "CreateAction",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "tries",
+          "value": 2
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "cache_hit",
+          "value": false
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "determinism_class",
+          "value": "replay_stored_output"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "seed",
+          "value": 11562342189758451090
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "prov_event_seq_first",
+          "value": 2
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "prov_event_seq_last",
+          "value": 11
+        }
+      ],
+      "endTime": "2026-12-23T10:00:11.172Z",
+      "instrument": {
+        "@id": "#stage-toy_live_fetch"
+      },
+      "name": "run toy_live_fetch",
+      "object": [
+        {
+          "@id": "https://example.invalid/udp-synthetic/synthetic_live_api_cached"
+        }
+      ],
+      "result": [
+        {
+          "@id": "#output-toy_live_fetch"
+        }
+      ],
+      "startTime": "2026-12-23T10:00:00.000Z"
+    },
+    {
+      "@id": "#output-toy_live_fetch",
+      "@type": "Dataset",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "sha256",
+          "value": "e1625c1e99a561f858b8ffda942824e1ac8556461c3a22ddb97d6d40945666be"
+        }
+      ],
+      "name": "output of toy_live_fetch"
+    },
+    {
+      "@id": "#act-toy_permutation_null",
+      "@type": "CreateAction",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "tries",
+          "value": 1
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "cache_hit",
+          "value": false
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "determinism_class",
+          "value": "exact"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "seed",
+          "value": 7301760973060074250
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "prov_event_seq_first",
+          "value": 17
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "prov_event_seq_last",
+          "value": 20
+        }
+      ],
+      "endTime": "2026-12-23T10:00:11.172Z",
+      "instrument": {
+        "@id": "#stage-toy_permutation_null"
+      },
+      "name": "run toy_permutation_null",
+      "result": [
+        {
+          "@id": "#output-toy_permutation_null"
+        }
+      ],
+      "startTime": "2026-12-23T10:00:11.172Z"
+    },
+    {
+      "@id": "#output-toy_permutation_null",
+      "@type": "Dataset",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "sha256",
+          "value": "d31c808a8f619ca821e7c70662448ffd2bdb2b91ee17db9860a1ebab672c0887"
+        }
+      ],
+      "name": "output of toy_permutation_null"
+    },
+    {
+      "@id": "#act-toy_float_reduce_fsum",
+      "@type": "CreateAction",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "tries",
+          "value": 1
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "cache_hit",
+          "value": false
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "determinism_class",
+          "value": "exact"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "seed",
+          "value": 6729399057558192266
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "prov_event_seq_first",
+          "value": 21
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "prov_event_seq_last",
+          "value": 24
+        }
+      ],
+      "endTime": "2026-12-23T10:00:11.172Z",
+      "instrument": {
+        "@id": "#stage-toy_float_reduce_fsum"
+      },
+      "name": "run toy_float_reduce_fsum",
+      "object": [
+        {
+          "@id": "#output-toy_permutation_null"
+        }
+      ],
+      "result": [
+        {
+          "@id": "#output-toy_float_reduce_fsum"
+        }
+      ],
+      "startTime": "2026-12-23T10:00:11.172Z"
+    },
+    {
+      "@id": "#output-toy_float_reduce_fsum",
+      "@type": "Dataset",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "sha256",
+          "value": "3007fff427ea2e7798c902e76166fcf796276206d7ff436449b687d9ec1c2b26"
+        }
+      ],
+      "name": "output of toy_float_reduce_fsum"
+    },
+    {
+      "@id": "#act-toy_float_reduce_naive",
+      "@type": "CreateAction",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "tries",
+          "value": 1
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "cache_hit",
+          "value": false
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "determinism_class",
+          "value": "tolerance"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "seed",
+          "value": 6183855116034238891
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "prov_event_seq_first",
+          "value": 25
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "prov_event_seq_last",
+          "value": 28
+        }
+      ],
+      "endTime": "2026-12-23T10:00:11.172Z",
+      "instrument": {
+        "@id": "#stage-toy_float_reduce_naive"
+      },
+      "name": "run toy_float_reduce_naive",
+      "object": [
+        {
+          "@id": "#output-toy_permutation_null"
+        }
+      ],
+      "result": [
+        {
+          "@id": "#output-toy_float_reduce_naive"
+        }
+      ],
+      "startTime": "2026-12-23T10:00:11.172Z"
+    },
+    {
+      "@id": "#output-toy_float_reduce_naive",
+      "@type": "Dataset",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "sha256",
+          "value": "ffdba3e0cbc32bc9f031f69061e3f0d78ca26ffeaf62d831717865715f67fb92"
+        }
+      ],
+      "name": "output of toy_float_reduce_naive"
+    },
+    {
+      "@id": "https://example.invalid/udp-synthetic/synthetic_release_db",
+      "@type": "Dataset",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "licence_class",
+          "value": "B"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "asof_status",
+          "value": "exact"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "pin_kind",
+          "value": "release_tag"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "artifact_retained",
+          "value": true
+        }
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "sha256",
+          "value": "cf27c6c9c18545dd281be2dffa81fadfe3b73b4e4fb565414936c1dfb3c834a0"
+        }
+      ],
+      "name": "synthetic_release_db synthetic-synthetic_release_db",
+      "sdDatePublished": "2026-12-23",
+      "version": "synthetic-synthetic_release_db"
+    },
+    {
+      "@id": "https://example.invalid/udp-synthetic/synthetic_container_image",
+      "@type": "Dataset",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "licence_class",
+          "value": "B"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "asof_status",
+          "value": "exact"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "pin_kind",
+          "value": "image_digest"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "artifact_retained",
+          "value": true
+        }
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "sha256",
+          "value": "acf278ebc0b8d343a5d120cbbd1bcd9191cf4bab8c61e3194c36dad0964973cc"
+        }
+      ],
+      "name": "synthetic_container_image synthetic-synthetic_container_image",
+      "sdDatePublished": "2026-12-23",
+      "version": "synthetic-synthetic_container_image"
+    },
+    {
+      "@id": "https://example.invalid/udp-synthetic/synthetic_model_revision",
+      "@type": "Dataset",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "licence_class",
+          "value": "B"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "asof_status",
+          "value": "exact"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "pin_kind",
+          "value": "commit_sha"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "artifact_retained",
+          "value": true
+        }
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "sha256",
+          "value": "f6ad7b68e8778fb69ad095f332445b5b6cc4527dbb8d064f0e09e82d6d0061fd"
+        }
+      ],
+      "name": "synthetic_model_revision synthetic-synthetic_model_revision",
+      "sdDatePublished": "2026-12-23",
+      "version": "synthetic-synthetic_model_revision"
+    },
+    {
+      "@id": "https://example.invalid/udp-synthetic/synthetic_dated_archive",
+      "@type": "Dataset",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "licence_class",
+          "value": "B"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "asof_status",
+          "value": "approximate"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "pin_kind",
+          "value": "dated_records"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "artifact_retained",
+          "value": true
+        }
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "sha256",
+          "value": "fd3b18ce3b6501bde1ea4046050be5ebc76b28164d21295d916e9b924f6c3a79"
+        }
+      ],
+      "name": "synthetic_dated_archive synthetic-synthetic_dated_archive",
+      "sdDatePublished": "2026-12-23",
+      "version": "synthetic-synthetic_dated_archive"
+    },
+    {
+      "@id": "https://example.invalid/udp-synthetic/synthetic_live_api_cached",
+      "@type": "Dataset",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "licence_class",
+          "value": "B"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "asof_status",
+          "value": "exact"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "pin_kind",
+          "value": "live_unversioned"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "artifact_retained",
+          "value": true
+        }
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "sha256",
+          "value": "18b9a350917ff688a9259e793b709ee29dfa9614c7e2b1434da37c78f767e1c7"
+        }
+      ],
+      "name": "synthetic_live_api_cached synthetic-synthetic_live_api_cached",
+      "sdDatePublished": "2026-12-23",
+      "version": "synthetic-synthetic_live_api_cached"
+    }
+  ]
+}
