@@ -14,6 +14,11 @@ calibration and method card are byte-identical between df8f0ad and the merged tr
 test_the_numbers_are_those_of_the_fixture_it_replaced recomputes the digests from the new rows, so the claim stays checkable after the old file is gone
 from the working tree.
 
+INT08 (integration r8) regenerated it a second time, for two page changes that were made on purpose: the open-world sentence of the summary now also gives the
+strict abstain rate (UX03-17, 13 summaries), and the export of the built-in example list now carries input.source (UX03-12, one export hash). The edit was
+checked before it was kept: for the eight lists of the committed index the edited fixture equals what the page prints, the export of the other twelve lists
+is byte-identical, and the number digest above still equals previous_fixture once the added parenthetical is left out.
+
 The fixture is made by tests/js/a11y_check.mjs (scenario page_ranking) on this tree's web/. Needs jsdom (except the first two tests).
 The engine itself is covered by tests/js/test_ranking_unchanged.py (IMP10), which this file does not repeat.
 """
@@ -52,13 +57,18 @@ NO_GENE_SENTENCE = re.compile(
 )
 
 
+# INT08 (UX03-17) added this parenthetical to the open-world sentence of the summary.
+# It holds the strict abstain rate, a number the earlier fixture did not have.
+STRICT_ABSTAIN_PARENTHETICAL = re.compile(r" \(and for 30\.0% of the same cases with the case’s own paper withheld\)")
+
+
 def number_digest(block: dict) -> str:
     """sha256 of every number token (ranks, percentages, scores, ratios, identifiers) of the four tables and the summary, without the IMP12 additions."""
     tokens: list[str] = []
     for field in ("genes", "diseases", "next", "hypotheses"):
         for row in block[field]:
             tokens += TOKEN.findall(DUPLICATE_NOTE.sub("", row))
-    tokens += TOKEN.findall(NO_GENE_SENTENCE.sub("", block["summary"]))
+    tokens += TOKEN.findall(STRICT_ABSTAIN_PARENTHETICAL.sub("", NO_GENE_SENTENCE.sub("", block["summary"])))
     tokens += [str(block["terms_in_list"]), str(block["status"])]
     return hashlib.sha256("\n".join(tokens).encode()).hexdigest()
 
