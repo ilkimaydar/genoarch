@@ -43,3 +43,7 @@ class NoLiveTransportError(TransportError):
 
 class ReplayMissError(TransportError):
     """The replay transport has no recorded response for the request it was given."""
+
+
+class EstimateError(ModelsError):
+    """The cost estimator was asked for something it has no row for (an unknown flavor, step or tier). The message names the kind of thing, never a value."""
