@@ -68,7 +68,7 @@ code { font-family: var(--mono); font-size: 0.8125rem; background: var(--surface
 .masthead-inner { max-width: var(--page); margin: 0 auto; padding: 0 var(--pad); min-height: 52px; display: flex; align-items: stretch;
   justify-content: space-between; flex-wrap: wrap; gap: 0 24px; }
 .brand { display: flex; align-items: center; font-size: 1.0625rem; font-weight: 600; color: var(--ink); text-decoration: none; }
-.nav { display: flex; gap: 0 20px; }
+.nav { display: flex; flex-wrap: wrap; gap: 0 20px; } /* INT03: eight links (Roadmap, Structure viewer, Models and services added by three modules) overflowed the page by up to 31 px at 561 px; the links may now wrap at any width */
 .nav a { display: flex; align-items: center; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--ink-2); text-decoration: none; }
 .nav a:hover { color: var(--ink); }
 .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
