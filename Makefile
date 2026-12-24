@@ -56,6 +56,8 @@ lint:             ## ruff and node --check, as in CI
 	node --check web/js/worker.js
 	node --check web/js/structview.js
 	node --check web/js/structview_parse.js
+	node --check web/js/modelhub.js
+	node --check web/js/modelhub_data.js
 	$(PY) packages/genoarch_gov/scripts/check_gov_calls.py core api
 
 licence-register: ## regenerate docs/LICENCE_REGISTER.md from the seed registers of packages/genoarch_resources
