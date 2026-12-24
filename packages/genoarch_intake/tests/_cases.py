@@ -3,6 +3,8 @@
 Every case here is the synthetic base of `genoarch_intake.synth` (identifiers start with SYNTH, gene tokens are made up, the transcript accession is not a
 real one) with a few operations applied. Nothing describes a real person or report.
 """
+import ast
+from pathlib import Path
 from typing import Any
 
 from genoarch_intake import synth
@@ -52,3 +54,10 @@ def blob(models: Any) -> str:
     if isinstance(models, (list, tuple)):
         return canonical_json([m.model_dump(mode="json", by_alias=True) for m in models])
     return canonical_json(models)
+
+
+def imported_top_level(module: Any) -> set[str]:
+    """The top-level names a module imports (absolute imports only), read from its source without importing anything."""
+    tree = ast.parse(Path(module.__file__).read_text(encoding="utf-8"))
+    names = {alias.name.split(".")[0] for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names}
+    return names | {(node.module or "").split(".")[0] for node in ast.walk(tree) if isinstance(node, ast.ImportFrom) and node.level == 0}
