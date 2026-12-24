@@ -85,7 +85,6 @@ address or the planned brand domain, and no other:
 * `docs/DEPLOY.md`
 * `pyproject.toml` (Homepage)
 * `scripts/build_static.py` (`SITE_URL`, used for the Roadmap links of the single-file page)
-* `web/index.html` (About, Contact)
 * `web/sitemap.xml`
 
 `tests/core/test_release_hygiene.py` fails when a file outside this list starts to contain either address, so the list stays true.
