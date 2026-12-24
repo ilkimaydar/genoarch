@@ -6,7 +6,7 @@
   const FU = window.GenoarchFirstUse; // optional (web/js/firstuse.js): first-use help, marks on rows, citation, knowledge date; every call is guarded
   const GP = window.GenoarchProgress || null; // js/progress.js (F31, F32, F36): download progress, background analysis, small screens; the page works without it
   const ROUTES = ["analyze", "method", "literature", "about", "legal"];
-  const TITLES = { analyze: "Genoarch", method: "Method | Genoarch", literature: "Literature | Genoarch", about: "About | Genoarch", legal: "Legal | Genoarch" };
+  const TITLES = { analyze: "Analyze | Genoarch", method: "Method | Genoarch", literature: "Literature | Genoarch", about: "About | Genoarch", legal: "Legal | Genoarch" };
   const EXAMPLES = [
     { key: "marfan", label: "Marfan-like", present: ["HP:0001166", "HP:0001083", "HP:0002616", "HP:0001519", "HP:0000545"], absent: [] },
     { key: "seizures", label: "Febrile and myoclonic seizures", present: ["HP:0002373", "HP:0002123", "HP:0001251", "HP:0001263"], absent: [] },

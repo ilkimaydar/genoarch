@@ -28,10 +28,10 @@ def test_a_hash_that_names_an_element_is_not_a_route(dom, view):
 
 def test_unknown_hashes_still_open_the_analysis_view(dom):
     unknown = dom("skip_link")["unknown"]
-    assert unknown["views"] == ["analyze"] and unknown["title"] == "Genoarch"
+    assert unknown["views"] == ["analyze"] and unknown["title"] == "Analyze | Genoarch"
     assert dom("skip_link")["page_errors"] == []
 
 
 def test_a_page_opened_at_the_old_skip_link_address_opens_the_analysis_view(dom):
     opened = dom("skip_link")["opened_at_main"]
-    assert opened["views"] == ["analyze"] and opened["title"] == "Genoarch" and opened["errors"] == []
+    assert opened["views"] == ["analyze"] and opened["title"] == "Analyze | Genoarch" and opened["errors"] == []
