@@ -25,7 +25,7 @@ from .abstention import export_stage_entries
 from .phenopacket_in import SCHEMA_VERSION_WRITTEN
 
 PROFILE_OUT = "phenopacket-v2/out/1"
-RUO_NOTICE = "Research use only. Not a clinical report and not a diagnosis. This file lists phenotype terms and sex only."
+RUO_NOTICE = "Research use only. Not for clinical use and not a diagnosis. This file lists phenotype terms and sex only."
 RUO_REFERENCE_ID = "udp:ruo-notice"
 DEFAULT_CREATED_BY = f"genoarch_interop {__version__}"
 DEFAULT_ENGINE_MODE = "blended"

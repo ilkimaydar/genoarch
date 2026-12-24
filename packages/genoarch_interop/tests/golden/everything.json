@@ -15,7 +15,7 @@
     "createdBy": "genoarch_interop 0.1.0",
     "externalReferences": [
      {
-      "description": "Research use only. Not a clinical report and not a diagnosis. This file lists phenotype terms and sex only.",
+      "description": "Research use only. Not for clinical use and not a diagnosis. This file lists phenotype terms and sex only.",
       "id": "udp:ruo-notice"
      }
     ],
@@ -54,14 +54,14 @@
     "sex": "FEMALE"
    }
   },
-  "content_sha256": "6919e7a8c44513dfcc9d0a7040cba1bfa35ac1e970882bfa0eb225b7de4aee26",
+  "content_sha256": "42cc4b9a298185416554fca2be0451d2f4a4c1ec94f0a3c1f5e83b6f80802035",
   "loss_manifest": [
    {
     "field": "pedigree",
     "reason": "no_slot_at_level_1"
    }
   ],
-  "ruo_notice": "Research use only. Not a clinical report and not a diagnosis. This file lists phenotype terms and sex only.",
+  "ruo_notice": "Research use only. Not for clinical use and not a diagnosis. This file lists phenotype terms and sex only.",
   "sidecar": {
    "hpo_resource_version": "2026-12-09",
    "level": 1,
