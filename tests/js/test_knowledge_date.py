@@ -72,7 +72,9 @@ def test_the_page_header_and_both_exports_carry_the_date_of_the_index(dom, mini_
     assert set(out["export"]["data_notice"]) == {"index", "hpo_statement", "hpo_citation", "knowledge"}
     lines = out["csv"].split("\r\n")
     at = lines.index(f"# knowledge_as_of: {later(onto, ann)}")
-    assert lines[at + 1].startswith("# columns:") and all(line.startswith("#") for line in lines[:at])
+    # INT08 (UX03-12): this scenario runs the built-in example list, so a "# input_source:" line now follows the knowledge line; the columns line follows it.
+    assert lines[at + 1].startswith("# input_source: built-in example set") and lines[at + 2].startswith("# columns:")
+    assert all(line.startswith("#") for line in lines[:at])
 
 
 def test_the_method_page_says_in_one_sentence_that_switching_releases_is_out_of_scope(dom, mini_kb):
