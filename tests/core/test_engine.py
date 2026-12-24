@@ -140,4 +140,4 @@ def test_real_index_marfan_like_patient(real_engine):
     r = real_engine.analyze(["HP:0001166", "HP:0001083", "HP:0002616", "HP:0001519", "HP:0000545"], [])
     assert "FBN1" in [g["symbol"] for g in r["genes"][:3]]
     assert r["uncertainty"]["open_world"]["abstain"] is False
-    assert r["next_phenotypes"] and r["evidence"] and r["settings"]["calibrated"] in (True, False)
+    assert r["next_phenotypes"] and r["evidence"] and r["settings"]["fitted_values"] in (True, False)

@@ -114,7 +114,9 @@ class Engine:
             raise QueryError("beta must be >= 0")
         s["null_samples"] = int(null_samples if null_samples is not None else s["null_samples"])
         s["alpha"] = float(alpha if alpha is not None else s["alpha"])
-        s["calibrated"] = bool(fitted) and T is None and beta is None and w is None
+        # SCOPE02-008: the flag says only that the fitted values were used. `calibrated` is its deprecated name, kept for one release (docs/DATA_CARD.md).
+        s["fitted_values"] = bool(fitted) and T is None and beta is None and w is None
+        s["calibrated"] = s["fitted_values"]
         if s["T"] <= 0:
             raise QueryError("T must be positive")
         if not 0 <= s["null_samples"] <= 1000:
@@ -532,7 +534,7 @@ class Engine:
                 "absent_used": [kb.term_label(e) for e in q["absent_used"]],
                 "unresolved": q["unresolved"], "warnings": q["warnings"],
             },
-            "settings": {k: s[k] for k in ("mode", "universe", "T", "beta", "w", "alpha", "null_samples", "calibrated")}
+            "settings": {k: s[k] for k in ("mode", "universe", "T", "beta", "w", "alpha", "null_samples", "fitted_values", "calibrated")}
             | {"n_universe": int(len(uidx)), "excluded_diseases": [kb.disease_ids[d] for d in excl]},
             "research_use_only": RESEARCH_USE_ONLY,
         }

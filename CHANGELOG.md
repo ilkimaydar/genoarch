@@ -9,6 +9,21 @@ nothing about what the platform might later do: only part of Step 1 is built (se
 
 ## [Unreleased]
 
+### Deprecated
+
+- `settings.calibrated` (result file, Python engine result, API `settings` and `GET /health`) is renamed `fitted_values`. Both keys are written, with the
+  same value, for one release; then `calibrated` is removed. The strict test shows the confidence runs too high without the case's own paper, so the old name
+  claimed more than the evidence keeps (docs/DATA_CARD.md, "Deprecated key").
+
+### Changed
+
+- The structure viewer labels the S10 number "reported probability" and prints "calibrated" only when the loaded file carries a calibration id; otherwise it
+  prints "uncalibrated".
+- The CellGemma adapter accepts a ChEMBL identifier (drug) or a gene symbol (knockdown, cytokine) and nothing else: no SMILES, no concentration, no
+  clinical-treatment kind. It stays inert.
+- The table of next terms is named "Terms that would most change the ranking", with one sentence that it is a research hypothesis, not an examination order;
+  the scope sentence says the platform will extend to existing-compound and repurposing hypotheses from public data and designs no compounds, discovers no drugs and gives no clinical advice.
+
 ### Fixed
 
 - The Getting started worked example read "could not be computed" on every first visit in a browser that runs the analysis in a

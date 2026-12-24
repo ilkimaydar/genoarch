@@ -186,7 +186,10 @@
       if (!(s.beta >= 0)) throw new QueryError("beta must be >= 0");
       s.null_samples = Math.trunc(Number(o.null_samples != null ? o.null_samples : s.null_samples));
       s.alpha = Number(o.alpha != null ? o.alpha : s.alpha);
-      s.calibrated = Object.keys(fitted).length > 0 && o.T == null && o.beta == null && o.w == null;
+      // SCOPE02-008: the flag says only that the fitted values were used; the strict test shows the confidence runs high without the case's own paper.
+      // `calibrated` is the deprecated name of the same flag, kept for one release (docs/DATA_CARD.md, "Deprecated key"); both keys always carry the same value.
+      s.fitted_values = Object.keys(fitted).length > 0 && o.T == null && o.beta == null && o.w == null;
+      s.calibrated = s.fitted_values;
       if (!(s.T > 0)) throw new QueryError("T must be positive");
       if (!(s.null_samples >= 0 && s.null_samples <= 1000)) throw new QueryError("null_samples must be in [0, 1000]");
       return s;
@@ -503,7 +506,7 @@
           present_used: q.present_used.map((p) => this.termLabel(p)), absent_used: q.absent_used.map((e) => this.termLabel(e)),
           unresolved: q.unresolved, warnings: q.warnings },
         settings: { mode: s.mode, universe: s.universe, T: s.T, beta: s.beta, w: s.w, alpha: s.alpha, null_samples: s.null_samples,
-          calibrated: s.calibrated, n_universe: u.uidx.length, excluded_diseases: excl.map((d) => kb.diseaseIds[d]) },
+          fitted_values: s.fitted_values, calibrated: s.calibrated, n_universe: u.uidx.length, excluded_diseases: excl.map((d) => kb.diseaseIds[d]) },
         research_use_only: RESEARCH_USE_ONLY,
       };
       const top = order.slice(0, topK);

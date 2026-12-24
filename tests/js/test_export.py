@@ -81,6 +81,16 @@ def test_the_json_file_holds_the_text_that_copy_results_as_json_copies(dom):
     assert [t["resolved_id"] for t in doc["input"]["terms"]] == TERMS
 
 
+def test_the_json_file_carries_fitted_values_and_the_deprecated_calibrated_key_with_the_same_value(dom):
+    # SCOPE02-008: the exported flag is fitted_values; the old key stays for one documented release (docs/DATA_CARD.md, "Deprecated key")
+    out, doc, _ = export_pair(dom)
+    settings = doc["settings"]
+    assert isinstance(settings["fitted_values"], bool) and settings["calibrated"] is settings["fitted_values"]
+    keys = list(settings)
+    assert keys.index("calibrated") == keys.index("fitted_values") + 1  # same order as the Python engine's settings
+    assert out["copy"]["settings"] == settings  # the copy button writes the same two keys
+
+
 def test_every_download_carries_the_provenance_block_and_the_research_use_only_sentence(dom):
     out, doc, csv_text = export_pair(dom)
     assert doc["research_use_only"] == RUO and list(doc["provenance"])[:3] == ["tool", "tool_version", "tool_commit"]

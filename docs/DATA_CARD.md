@@ -102,13 +102,24 @@ and then the keys of the engine result in the engine's order. The Python engine 
 | `data_notice` | the derived-index sentence (`index`), the HPO statement and citation as in NOTICE (`hpo_statement`, `hpo_citation`), and `knowledge`: the sentence `Knowledge as of <date>`, with the date read from the index metadata (see Data manifest below; `unknown` when the metadata holds no date) |
 | `input` | each phenotype as entered (`input_id`) and as resolved (`resolved_id`), its role, how many diseases it is annotated to, and the uninformative-term share used |
 | `query` | the engine's account of the query: present and absent terms, those used, unresolved entries, warnings |
-| `settings` | mode, disease sources, T, absent weight, w, alpha, random patients, whether fitted values were used, universe size, ruled-out diseases |
+| `settings` | mode, disease sources, T, absent weight, w, alpha, random patients, whether fitted values were used (`fitted_values`; `calibrated` is its deprecated copy, see below), universe size, ruled-out diseases |
 | `diseases` | the ranked diseases with score, probability and null z-score |
 | `genes` | the ranked genes with probability |
 | `uncertainty` | entropy, margin, the share of probability on diseases with no linked gene, and the open-world test |
 | `evidence` | the match evidence of the top diseases |
 | `next_phenotypes` | the terms that would most change the ranking, with expected information gain (a research hypothesis, not an examination order) |
 | `hypotheses` | gene hypotheses |
+
+#### Deprecated key: `settings.calibrated`
+
+`settings.fitted_values` says whether the fitted values (temperature, absent weight and w) were used as they are, with no override by the user. It replaces
+`settings.calibrated`, the earlier name of the same flag. The strict leave-publication-out test shows that the confidence runs too high without the case's
+own paper (disease top-1 accuracy 0.232 and gene top-1 accuracy 0.305 with the paper withheld, against 0.613 and 0.658 with it in the index), so a flag named
+calibrated could be read as a promise that the evidence does not keep.
+
+For one release both keys are written and always carry the same value: in the result file, in the Python engine result, in the `settings` object of the API
+replies and in the `GET /health` reply. After that release `calibrated` is removed; a removed key gets a new `schema_version` (see the table above). Read
+`fitted_values` from now on. A result file written before the rename has only `calibrated`, and the page still reads it.
 
 ### Files the page makes and reads
 

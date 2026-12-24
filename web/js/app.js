@@ -396,7 +396,7 @@
       ["Entropy and margin", `${mono(num(u.entropy_bits, 2) + " bits")} (${mono(pct(u.entropy_norm))} of the maximum); top-1 margin ${mono(pct(u.top1_margin))}`, ""],
       ["Without a linked gene", FU ? FU.noGeneHtml(pct(u.no_known_gene_mass)) : `${mono(pct(u.no_known_gene_mass))} of the disease probability`, ""],
       ["Phenotypes", phenotypesText(), ""],
-      ["Settings", `${esc(modeName(s.mode))}, ${nf(s.n_universe)} diseases, T ${mono(num(s.T, 3))}, absent weight ${mono(num(s.beta, 2))}${s.calibrated ? ", fitted values" : ", user override"}`, ""],
+      ["Settings", `${esc(modeName(s.mode))}, ${nf(s.n_universe)} diseases, T ${mono(num(s.T, 3))}, absent weight ${mono(num(s.beta, 2))}${(s.fitted_values !== undefined ? s.fitted_values : s.calibrated) ? ", fitted values" : ", user override"}`, ""],
     ];
     // F01: when the test abstains, one sentence (#refusal) replaces the two headline rows and the ranked tables fold behind a button.
     $("#summary").innerHTML = (abstained ? rows.slice(2) : rows).map(([l, v, cls]) => `<div${cls ? ` class="${cls}"` : ""}><dt>${l}</dt><dd>${v}</dd></div>`).join("");
