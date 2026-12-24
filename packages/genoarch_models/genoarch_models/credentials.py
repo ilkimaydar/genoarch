@@ -201,9 +201,10 @@ class PlatformHeldKey:
 
     def available(self) -> bool:
         try:
-            return bool(self._getter())
+            value = self._getter()
         except Exception:  # noqa: BLE001 - a failing getter means no key; the failure text is never kept
             return False
+        return isinstance(value, str) and bool(value.strip())  # the same test as SecretValue, so available() and authorise() agree
 
     def authorise(self, headers: MutableMapping[str, str], *, header: str = "Authorization", scheme: str = "Bearer", purpose: str = "model_call") -> None:
         try:

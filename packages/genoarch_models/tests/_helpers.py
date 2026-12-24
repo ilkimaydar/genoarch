@@ -8,6 +8,8 @@ from genoarch_models import (
     OperatorKind,
     OperatorProfile,
     OrgType,
+    ReplayTransport,
+    get_adapter,
     get_registry,
     load_fixture,
 )
@@ -79,3 +81,56 @@ def find_entry(raw: Dict[str, Any], model_id: str) -> Optional[Dict[str, Any]]:
         if item["id"] == model_id:
             return item
     return None
+
+
+def clean_context(**overrides: Any) -> EndUserContext:
+    """A context that declares no patient data and no EEA, Switzerland or UK users (the declarations the open-weights gates look for)."""
+    data: Dict[str, Any] = {"patient_derived_input": False, "eea_ch_uk": False}
+    data.update(overrides)
+    return EndUserContext(**data)
+
+
+def cellgemma_ok():
+    """An OK CellGemma response from the replay transport (SYNTHETIC)."""
+    return get_adapter("cellgemma").call(
+        example("cellgemma"), operator=operator(), context=clean_context(), retrieval_date=TODAY,
+        transport=ReplayTransport.from_fixture("cellgemma.synthetic.json"), model_revision=FIXTURE_REVISION, synthetic=True,
+    )
+
+
+def cellgemma_unavailable():
+    """An ABSTAINED_MODEL_UNAVAILABLE CellGemma response: the default guarded transport refuses."""
+    return get_adapter("cellgemma").call(
+        example("cellgemma"), operator=operator(), context=clean_context(), retrieval_date=TODAY, model_revision=FIXTURE_REVISION, synthetic=True,
+    )
+
+
+def alphagenome_needs_key():
+    """A NEEDS_USER_KEY response: the owner recorded a reading of the terms and the user attested an academic body, but holds no key."""
+    return get_adapter("alphagenome").call(
+        example("alphagenome"), operator=operator(terms_reviewed=frozenset({"alphagenome2_api"})),
+        context=clean_context(org_type_attested=OrgType.ACADEMIC), retrieval_date=TODAY, model_revision=FIXTURE_REVISION, synthetic=True,
+    )
+
+
+def alphagenome_blocked():
+    """A BLOCKED_BY_LICENCE response: a commercial operator may not use the non-commercial API."""
+    return get_adapter("alphagenome").call(
+        example("alphagenome"), operator=operator(kind=OperatorKind.COMMERCIAL), context=clean_context(org_type_attested=OrgType.ACADEMIC),
+        retrieval_date=TODAY, model_revision=FIXTURE_REVISION, synthetic=True,
+    )
+
+
+def secret_like() -> Dict[str, str]:
+    """One plainly synthetic string per hygiene screen, built at run time so that no file of the package contains a literal of that shape."""
+    return {
+        "hub_token": "hf_" + "A" * 24,
+        "google_api_key": "AIza" + "b" * 24,
+        "openai_style_key": "sk-" + "c" * 20,
+        "github_token": "ghp_" + "d" * 24,
+        "bearer_header": "Bearer " + "e" * 20,
+        "private_key_block": "-----BEGIN " + "PRIVATE KEY-----",
+        "aws_access_key": "AKIA" + "F" * 16,
+        "email_address": "someone" + "@" + "example.org",
+        "url_with_credentials": "x" + "://" + "user" + ":" + "pw" + "@" + "host",
+    }
