@@ -83,6 +83,25 @@ def test_a_name_next_to_a_placeholder_is_still_found(syn_ctx):
     assert ("Pat", "NAME", "replace", "D-NAME") in detections(syn_ctx, "Mother: [NAME_1] saw Pat")
 
 
+def test_a_url_that_runs_through_a_placeholder_is_cut_around_it_not_dropped(syn_ctx):
+    text = "see http://clinic.example.org/[NAME_1]/chart.html now"
+    found = detect_text(text, syn_ctx.detect)
+    assert [(h.cls, h.rule) for h in found] == [("URL_IP", "R-URL-SCHEME"), ("URL_IP", "R-URL-SCHEME")]
+    assert [text[h.start:h.end] for h in found] == ["http://clinic.example.org/", "/chart.html"]
+
+
+def test_no_hit_ever_covers_a_placeholder(syn_ctx):
+    text = "see http://clinic.example.org/[NAME_1]/chart.html and www.example.org/[ID_2]x for [DATE_3: day 4]"
+    for h in detect_text(text, syn_ctx.detect):
+        assert PLACEHOLDER.search(text[h.start:h.end]) is None
+
+
+def test_redaction_of_a_url_that_runs_through_a_placeholder_leaves_no_host_behind(syn_ctx):
+    out = redacted_at_e0(syn_ctx, "see http://clinic.example.org/[NAME_1]/chart.html now")
+    assert "clinic.example.org" not in out
+    assert "[NAME_1]" in out
+
+
 # --- overlap resolution ---
 
 

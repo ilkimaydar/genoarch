@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Optional
 
 from .constants import CHUNK_CHARS
@@ -146,15 +146,28 @@ def split_chunks(text: str, size: int = CHUNK_CHARS) -> list[tuple[int, str]]:
     return chunks
 
 
+def _clip_around(hit: Hit, holes: list[tuple[int, int]]) -> list[Hit]:
+    """The parts of a hit that lie outside every hole (the placeholders already in the text). A hit never swallows a placeholder, and never escapes by it."""
+    pieces = [(hit.start, hit.end)]
+    for low, high in holes:
+        clipped: list[tuple[int, int]] = []
+        for start, end in pieces:
+            if high <= start or end <= low:
+                clipped.append((start, end))
+            else:
+                clipped.extend([(start, min(end, low)), (max(start, high), end)])
+        pieces = [(start, end) for start, end in clipped if start < end]
+    return [replace(hit, start=start, end=end) for start, end in pieces]
+
+
 def detect_text(text: str, ctx: DetectContext) -> list[Hit]:
     """Resolved hits of one text, offsets in Unicode code points of `text`."""
+    holes = [(m.start(), m.end()) for m in PLACEHOLDER.finditer(text)]
     prepared = fold_text(mask_placeholders(text))
     hits: list[Hit] = []
     for offset, chunk in split_chunks(prepared):
         for h in scan_chunk(chunk, ctx):
-            hits.append(Hit(h.start + offset, h.end + offset, h.cls, h.detector, h.action, h.rule, h.value))
-    # a hit that would cover filler characters (a placeholder) is cut away from it
-    hits = [h for h in hits if FILL not in prepared[h.start:h.end]]
+            hits.extend(_clip_around(replace(h, start=h.start + offset, end=h.end + offset), holes))
     return resolve(hits)
 
 
