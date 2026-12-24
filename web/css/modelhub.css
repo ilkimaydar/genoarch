@@ -65,7 +65,11 @@
 .mh-scroll { overflow-x: auto; }
 .mh-table { min-width: 40rem; } /* a narrow screen scrolls the table; with overflow-wrap: anywhere the columns were 28 px wide, one letter per line (UX04) */
 .mh-table caption { text-align: left; padding: 4px 0; color: var(--mh-ink-2); }
-.mh-table th, .mh-table td { padding: 6px 8px; border-bottom: 1px solid var(--mh-rule); text-align: left; vertical-align: top; color: var(--mh-ink); overflow-wrap: anywhere; }
+.mh-table th, .mh-table td { padding: 6px 8px; border-bottom: 1px solid var(--mh-rule); text-align: left; vertical-align: top; color: var(--mh-ink); overflow-wrap: break-word; box-sizing: border-box; min-width: 4.5rem; }
+/* FIX04 (UX04-05): with overflow-wrap: anywhere a column could shrink below its longest word (SECONDARY filled five lines in a 39 px cell at 320 px). Now a column is
+   never narrower than 4.5rem (72 px at 16 px text), keeps its longest word whole, and the table scrolls in its own focusable region where the screen is narrower.
+   Only the source-file column keeps anywhere: its strings are long paths with no space. */
+.mh-table td.mh-src, .mh-table th.mh-src { overflow-wrap: anywhere; }
 .mh-table thead th { background: var(--mh-surface); }
 .mh-table tbody th { min-width: 9rem; overflow-wrap: normal; word-break: normal; hyphens: none; }
 .mh-src { font-family: var(--mono); font-size: 0.75rem; color: var(--mh-ink-2); }
