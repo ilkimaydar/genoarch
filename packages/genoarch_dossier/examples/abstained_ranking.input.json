@@ -1,0 +1,475 @@
+{
+  "built_from": [
+    "S01_examples/S01_worked_example.synthetic.json",
+    "S02_examples/S02_worked_example.synthetic.json",
+    "S03_examples/synthetic_trio_output.json",
+    "S04_examples/example_output.json",
+    "S05_examples/example_answered.output.json",
+    "S06_examples/S06_worked_example.synthetic.json",
+    "S07_examples (skeleton outputs)",
+    "S08_examples/example_denied.output.json",
+    "S09_examples/S09_worked_example.synthetic.json",
+    "S10_examples/example_answered.synthetic.json",
+    "S11_examples/s11_fixture.synthetic.json",
+    "S12_examples/S12_worked_example.synthetic.json",
+    "S13_examples/S13_worked_example.synthetic.json",
+    "S14_examples/S14_worked_example.synthetic.json",
+    "S15_examples/S15_dossier.synthetic.json",
+    "S16_examples/example_input.json",
+    "S17_examples/s17_input.synthetic.json"
+  ],
+  "coverage": [
+    {
+      "as_of": "2026-12-23",
+      "gene": "GENE_D",
+      "source": "Coverage report SYNTH-COV-1",
+      "state": "assessed_adequately"
+    },
+    {
+      "as_of": "2026-12-23",
+      "detail": "the first coding exon has low read depth",
+      "gene": "GENE_E",
+      "source": "Coverage report SYNTH-COV-1",
+      "state": "assessed_with_gaps"
+    },
+    {
+      "as_of": "2026-12-23",
+      "detail": "the gene is not in the targeted capture panel",
+      "gene": "GENE_C",
+      "source": "Coverage report SYNTH-COV-1",
+      "state": "not_assessed"
+    }
+  ],
+  "pins": [
+    {
+      "attribution": "SYNTHETIC attribution for Human Phenotype Ontology; a real run copies the registry's attribution text here without change.",
+      "licence_class": "A",
+      "pin_id": "pin-hpo",
+      "published_at": "2026-09-01",
+      "resource": "Human Phenotype Ontology",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "v2026-09-01"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for HPO annotations; a real run copies the registry's attribution text here without change.",
+      "licence_class": "A",
+      "pin_id": "pin-hpoa",
+      "published_at": "2026-09-02",
+      "resource": "HPO annotations",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "observed_date",
+      "version_label": "2026-09-02"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Population frequency table (SYNTHETIC); a real run copies the registry's attribution text here without change.",
+      "licence_class": "B",
+      "pin_id": "pin-freq",
+      "published_at": "2026-12-01",
+      "resource": "Population frequency table (SYNTHETIC)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "synthetic-2026-12"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Open Targets Platform (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "licence_class": "A",
+      "pin_id": "pin-ot",
+      "published_at": "2026-09-24",
+      "resource": "Open Targets Platform (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "26.09"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for ClinGen dosage sensitivity (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "licence_class": "A",
+      "pin_id": "pin-clingen",
+      "published_at": "2026-12-23",
+      "resource": "ClinGen dosage sensitivity (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "observed_date",
+      "version_label": "2026-12-23"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for GWAS Catalog (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "licence_class": "A",
+      "pin_id": "pin-gwas",
+      "published_at": "2026-12-23",
+      "resource": "GWAS Catalog (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "observed_date",
+      "version_label": "2026-12-23"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for GTEx (licence class D: id only, never cited by a row); a real run copies the registry's attribution text here without change.",
+      "licence_class": "D",
+      "pin_id": "pin-gtex",
+      "published_at": "2026-06-01",
+      "resource": "GTEx (licence class D: id only, never cited by a row)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "gtex_v8"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Structure repository (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "licence_class": "A",
+      "pin_id": "pin-struct",
+      "published_at": "2026-12-01",
+      "resource": "Structure repository (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "synthetic-2026-12"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Compound activity database (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "digest": "sha256:abababababababababababababababababababababababababababababababab",
+      "licence_class": "B",
+      "pin_id": "pin-compounds",
+      "published_at": "2026-12-01",
+      "resource": "Compound activity database (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "synthetic-2026-12"
+    }
+  ],
+  "run": {
+    "assembled_at": "2026-12-23",
+    "case_id": "SYNTH-CASE-001",
+    "knowledge_asof": "2026-12-23",
+    "run_id": "SYNTH-RUN-0002"
+  },
+  "schema": "genoarch.dossier.input/1",
+  "steps": [
+    {
+      "gaps": [
+        {
+          "code": "SET_TOO_LARGE",
+          "detail": "These phenotypes do not separate the candidate diseases at your error budget (37 diseases remain plausible). Examining Seizure, Microcephaly or Hypotonia would narrow them most.",
+          "kind": "abstention",
+          "resolves_with": [
+            {
+              "action": "Examine Seizure, Microcephaly or Hypotonia, which would narrow the candidates most."
+            }
+          ],
+          "statistic": {
+            "diseases_remaining": 37
+          }
+        }
+      ],
+      "guarantee": "stratum",
+      "model_version": "engine 0.1.0; lexical_matcher ILLUSTRATIVE-REVISION",
+      "pins": [
+        "pin-hpo",
+        "pin-hpoa"
+      ],
+      "prov": [
+        "ledger:S01"
+      ],
+      "stage": "S01",
+      "status": "ABSTAINED"
+    },
+    {
+      "guarantee": "none",
+      "model_version": "ingest 0.1.0 (SYNTHETIC)",
+      "prov": [
+        "ledger:S02"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Genome build",
+          "source": "Variant file QC summary (SYNTHETIC)",
+          "value": "GRCh38"
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Records read",
+          "source": "Variant file QC summary (SYNTHETIC)",
+          "unit": "records",
+          "value": 5120
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Records passing quality control",
+          "source": "Variant file QC summary (SYNTHETIC)",
+          "unit": "records",
+          "value": 4980
+        }
+      ],
+      "stage": "S02",
+      "status": "SUCCEEDED",
+      "summary": "The variant file was read and checked against the stated genome build."
+    },
+    {
+      "guarantee": "none",
+      "model_version": "annotate 0.1.0 (SYNTHETIC)",
+      "pins": [
+        "pin-freq"
+      ],
+      "prov": [
+        "ledger:S03"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Variants kept after the filters",
+          "source": "Filter summary (SYNTHETIC)",
+          "unit": "variants",
+          "value": 3
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Population allele frequency of 1-1000100-G-A in GENE_A",
+          "pin": "pin-freq",
+          "source": "Population frequency table (SYNTHETIC)",
+          "unit": "fraction",
+          "value": 1e-05
+        }
+      ],
+      "stage": "S03",
+      "status": "SUCCEEDED",
+      "summary": "Variants were annotated and filtered by population frequency and inheritance pattern."
+    },
+    {
+      "guarantee": "none",
+      "model_version": "points scheme 0.1.0 (SYNTHETIC)",
+      "prov": [
+        "ledger:S04"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Points for 1-1000100-G-A in GENE_A",
+          "note": "Points are shown as the stage reported them; this document does not recompute them.",
+          "source": "Points scheme (SYNTHETIC)",
+          "unit": "points",
+          "value": 6
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Points for 7-2000300-T-C in GENE_B",
+          "source": "Points scheme (SYNTHETIC)",
+          "unit": "points",
+          "value": 2
+        }
+      ],
+      "stage": "S04",
+      "status": "SUCCEEDED",
+      "summary": "Points were assigned to each kept variant by the points scheme of the stage."
+    },
+    {
+      "gaps": [
+        {
+          "blocked_by": [
+            "S01"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S01, which it depends on, gave no answer.",
+          "kind": "not_run"
+        }
+      ],
+      "prov": [
+        "ledger:S05"
+      ],
+      "stage": "S05",
+      "status": "BLOCKED"
+    },
+    {
+      "gaps": [
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run"
+        }
+      ],
+      "prov": [
+        "ledger:S06"
+      ],
+      "stage": "S06",
+      "status": "BLOCKED"
+    },
+    {
+      "gaps": [
+        {
+          "code": "no_omics_supplied",
+          "detail": "This step was skipped because no omics data were supplied.",
+          "kind": "not_run"
+        }
+      ],
+      "prov": [
+        "ledger:S07"
+      ],
+      "stage": "S07",
+      "status": "SKIPPED"
+    },
+    {
+      "gaps": [
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run"
+        }
+      ],
+      "prov": [
+        "ledger:S08"
+      ],
+      "stage": "S08",
+      "status": "BLOCKED"
+    },
+    {
+      "gaps": [
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run"
+        }
+      ],
+      "prov": [
+        "ledger:S09"
+      ],
+      "stage": "S09",
+      "status": "BLOCKED"
+    },
+    {
+      "gaps": [
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run"
+        }
+      ],
+      "prov": [
+        "ledger:S10"
+      ],
+      "stage": "S10",
+      "status": "BLOCKED"
+    },
+    {
+      "gaps": [
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run"
+        }
+      ],
+      "prov": [
+        "ledger:S11"
+      ],
+      "stage": "S11",
+      "status": "BLOCKED"
+    },
+    {
+      "gaps": [
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run"
+        }
+      ],
+      "prov": [
+        "ledger:S12"
+      ],
+      "stage": "S12",
+      "status": "BLOCKED"
+    },
+    {
+      "gaps": [
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run"
+        }
+      ],
+      "prov": [
+        "ledger:S13"
+      ],
+      "stage": "S13",
+      "status": "BLOCKED"
+    },
+    {
+      "gaps": [
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run"
+        }
+      ],
+      "prov": [
+        "ledger:S14"
+      ],
+      "stage": "S14",
+      "status": "BLOCKED"
+    },
+    {
+      "gaps": [
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run"
+        }
+      ],
+      "prov": [
+        "ledger:S15"
+      ],
+      "stage": "S15",
+      "status": "BLOCKED"
+    },
+    {
+      "guarantee": "none",
+      "model_version": "pedigree 0.1.0 (SYNTHETIC)",
+      "prov": [
+        "ledger:S16"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "derived",
+          "label": "Segregation Bayes factor for 1-1000100-G-A",
+          "source": "Pedigree stage (SYNTHETIC)",
+          "unit": "Bayes factor",
+          "value": 1.8
+        }
+      ],
+      "stage": "S16",
+      "status": "SUCCEEDED",
+      "summary": "The supplied pedigree was checked for segregation of the kept variants."
+    }
+  ],
+  "synthetic": true,
+  "synthetic_label": "SYNTHETIC EXAMPLE. Every name, identifier, number and date in this document is invented for testing; none is engine output or real data. It describes no real person and no real case."
+}
