@@ -482,6 +482,20 @@ def test_the_print_stylesheet_leaves_out_the_controls_and_keeps_what_the_printou
     assert "break-inside: avoid" in block and "display: table-header-group" in block and "print-color-adjust: exact" in block and "@page" in block
 
 
+def test_the_notes_under_the_link_and_download_controls_keep_their_space():
+    """Found in a real browser: .note has a negative top margin and came later in the stylesheet than .link-note and .export-note, so the notes under the
+    link, load and download controls sat tight under them. The two rules now come after .note and name both classes."""
+    css = (ROOT / "web" / "css" / "app.css").read_text()
+    html = (ROOT / "web" / "index.html").read_text()
+    general = css.index("\n.note {")
+    for selector in (".note.link-note", ".note.export-note"):
+        at = css.index(selector)
+        assert at > general, f"{selector} must come after the general .note rule"
+        assert re.search(re.escape(selector) + r"[^{]*\{\s*margin:\s*8px 0 0", css[at:at + 200])
+    for note_id, classes in (("link-note", "note link-note"), ("load-note", "note link-note"), ("export-note", "note export-note")):
+        assert f'<p id="{note_id}" class="{classes}">' in html, note_id
+
+
 def test_the_print_rules_sit_in_one_media_block_so_the_screen_view_is_untouched():
     css = (ROOT / "web" / "css" / "app.css").read_text()
     assert css.count("@media print") == 1 and css.rstrip().endswith("}")

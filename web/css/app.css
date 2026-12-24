@@ -141,7 +141,6 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
 .permalink-row { display: flex; align-items: center; gap: 8px; }
 #permalink-url { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px; font: inherit; font-family: var(--mono); font-size: 0.8125rem; color: var(--ink);
   background: var(--bg); border: 1px solid var(--ink-3); border-radius: 2px; }
-.link-note { margin: 8px 0 0; }
 .excluded { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--rule); }
 .excluded li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 0.8125rem; }
 .excluded .text-button { flex: none; }
@@ -176,9 +175,9 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
 .facts ul { margin: 0; padding: 0; list-style: none; }
 .facts li + li { margin-top: 4px; }
 #provenance .ruo-strong { margin-bottom: 8px; }
-.export-note { margin: 8px 0 0; }
 .results h2 { margin-bottom: 8px; }
 .note { margin: -4px 0 10px; max-width: 60rem; font-size: 0.8125rem; color: var(--ink-2); }
+.note.link-note, .note.export-note { margin: 8px 0 0; } /* after .note, which would otherwise pull them up under the control above */
 .term-help, .input-status { margin: 6px 0 0; }
 .input-status:empty { margin: 0; }
 #confidence-note { margin: -20px 0 28px; }
