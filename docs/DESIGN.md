@@ -23,14 +23,14 @@ Defined once in `:root`. The only colour literal in the stylesheet outside it is
 | --- | --- | --- |
 | `--bg` | `#ffffff` | page, inputs, text on filled controls |
 | `--surface` | `#f6f7f8` | input panel, table headers, notices |
-| `--ink`, `--ink-2`, `--ink-3` | `#14171a`, `#4a5159`, `#6b727b` | text, secondary text, placeholders and control borders |
+| `--ink`, `--ink-2`, `--ink-3` | `#14171a`, `#4a5159`, `#5f666f` | text, secondary text, placeholders and control borders |
 | `--rule`, `--rule-strong` | `#d9dde1`, `#b7bec6` | dividers; table header rule, neutral button borders |
 | `--accent`, `--accent-tint` | `#1f4e79`, `#e8eef5` | links, focus ring, Present; selected row, hover |
 | `--warn`, `--warn-tint` | `#8a4b00`, `#fbf1e3` | abstain note and errors only |
 
 Contrast (WCAG 2.x, computed from these values): ink 17.99:1 on bg, ink-2 8.04:1, accent 8.66:1, warn 6.09:1 on
-warn-tint, ink-3 4.86:1 on bg. ink-3 is used for text on bg only (4.16:1 on accent-tint). Control borders use ink-3
-because rule-strong is 1.88:1 against bg. Light theme only.
+warn-tint, ink-3 5.81:1 on bg, 5.41:1 on surface, 4.97:1 on accent-tint and 5.20:1 on warn-tint (tests/core/test_a11y_contrast.py).
+Control borders use ink-3 because rule-strong is 1.88:1 against bg. Light theme only.
 
 ## Type
 
