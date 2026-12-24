@@ -5,21 +5,21 @@ Three targets share one build. The static build needs no server; the Docker imag
 | Target | What runs | Build |
 | --- | --- | --- |
 | Single file | `dist/genoarch.html` with the index, the literature records and typefaces embedded | `make static` |
-| Static host (GitHub Pages, Hugging Face static Space, Cloudflare Pages) | `dist/site/` | `make static` |
+| Static host (GitHub Pages, Cloudflare Pages) | `dist/site/` | `make static` |
 | Container (Hugging Face Docker Space, any container host) | FastAPI + `web/` | `docker build .` |
 
 ## Known behaviour by target (checked 2026-11-30 at commit 8da7b0a)
 
-* Static hosts (Pages, Hugging Face static Space, single file over `http`): on every load the page requests `health` to detect
+* Static hosts (Pages, single file over `http`): on every load the page requests `health` to detect
   the optional API. A static host answers 404, so the browser console shows one failed request; the page then keeps the
   in-browser engine. A file opened from disk skips the request. Measured with a headless render of the `web/` folder: 14 requests
   and 1.70 MB per load, all to the page's own origin.
 * GitHub Pages: `pages.yml` runs on every push to `main` and has no dependency on `ci.yml`, so a push that fails the tests is
   still deployed.
-* `dist/` is git-ignored and not tracked. Each release build is made with `make static`; the Hugging Face upload (Option B) is
-  a copy of `dist/hf-space/` made by hand. After an upload, compare the Space file list and sizes with `dist/hf-space/`.
+* `dist/` is git-ignored and not tracked. Each release build is made with `make static`. `dist/hf-space/` is a legacy artifact: no
+  workflow and no step of this guide publishes it (see the Hugging Face section).
 * Container: `Dockerfile` uses the tag `python:3.12-slim` and `requirements.txt` uses minimum versions, so two builds on
-  different days can differ. No workflow publishes an image; the repository has no tag or release.
+  different days can differ. No workflow publishes an image; the repository has no tag or release yet (docs/RELEASING.md).
 * API service: CORS allows any origin; the application has no authentication and no rate limit (use the edge rules below
   if the service is reachable from outside a trusted network).
 
@@ -32,20 +32,17 @@ Three targets share one build. The static build needs no server; the Docker imag
 
 ## Hugging Face Space `ilkimaydar/genoarch`
 
-Option A, from GitHub Actions: add a repository secret `HF_TOKEN` (a Hugging Face token with write access),
-then run the workflow "Publish static build to the Hugging Face Space". It creates the Space with
-`sdk: static` if needed and uploads `dist/hf-space`.
+The Space is no longer a deployment target for the website. GitHub Pages is the one front end; Hugging Face is to become the
+compute, model and data layer (docs/ARCHITECTURE-HF.md). The workflow `.github/workflows/hf-space.yml` is manual only, uploads
+nothing and stops with an explanation. Do not upload `dist/hf-space/` again. The older static copy that is in the Space stays
+as it is until the owner converts or replaces it (docs/ARCHITECTURE-HF.md, section 6); that needs the owner's login on Hugging
+Face, not this repository.
 
-Option B, by hand: create a Space named `genoarch` with the Static SDK, then upload the contents of
-`dist/hf-space/` (its `README.md` carries the Space configuration) through the Files tab, one folder at a time:
-the root files, then `css/`, `fonts/`, `js/` and `data/`. The Space serves `index.html`. This route was used for the first
-deployment; it needs no token (`data/` includes `literature.json` when it exists). Build with `make static` from the committed `web/data` files so that the method card
-keeps its reliability bins (see the release checklist).
-
-Option C, container: create a Docker Space and push this repository; the `Dockerfile` listens on port 7860,
-which is the Spaces default. Hugging Face configures a Docker Space through a YAML block at the top of the `README.md`
-in the Space repository: `sdk: docker`, and `app_port` for the exposed port (default 7860). The `README.md` of this
-repository has no such block, so the Space repository needs its own, for example:
+Container option, for testing the API and not for publishing a second copy of the website: create a Docker Space and push this
+repository; the `Dockerfile` listens on port 7860, which is the Spaces default, and its image also serves `web/`, so a public
+Docker Space made from it would again duplicate the website. Hugging Face configures a Docker Space through a YAML block at the
+top of the `README.md` in the Space repository: `sdk: docker`, and `app_port` for the exposed port (default 7860). The `README.md`
+of this repository has no such block, so the Space repository needs its own, for example:
 
 ```yaml
 ---
@@ -130,4 +127,4 @@ After each deploy, purge the cache for `/index.html`, `/js/*` and `/css/*` (or v
    `literature.json` and `docs/LITERATURE.md` are rebuilt from a record file as described in `docs/LITERATURE.md` (Maintenance).
    After a new evaluation run, build once with `python scripts/build_static.py --eval-summary <run>/summary.json`
    to refresh `eval_reliability.json`; builds without that option (CI) reuse the committed file.
-4. Push to `main`; Pages deploys automatically; run the Hugging Face workflow.
+4. Follow docs/RELEASING.md: push to `main` (Pages deploys automatically), tag, GitHub Release. Nothing is published to Hugging Face.
