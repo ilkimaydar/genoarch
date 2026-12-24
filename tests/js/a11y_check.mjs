@@ -324,6 +324,34 @@ SCENARIOS.status_options = async (spec) => {
   return out;
 };
 
+// F26: what the page says when the phenotype list changes. Reports the live-region attributes and the text of the hidden list status after each action.
+SCENARIOS.list_status = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, out = { steps: {} }, status = () => d.getElementById("list-status");
+  const names = () => page.qa("#term-list .t-name").map((x) => text(x));
+  out.list_aria_live = d.getElementById("term-list").getAttribute("aria-live");
+  out.status_attrs = { role: status().getAttribute("role"), live: status().getAttribute("aria-live"), atomic: status().getAttribute("aria-atomic"), sr_only: status().classList.contains("sr-only") };
+  await page.setTerms(spec.terms);
+  await sleep(120);
+  out.after_paste = { list_status: text(status()), input_status: text(d.getElementById("input-status")), names: names() };
+  const step = async (name, action, wait) => { await action(); await sleep(wait || 150); out.steps[name] = { list_status: text(status()), input_status: text(d.getElementById("input-status")), count: text(d.getElementById("term-count")), names: names() }; };
+  const second = names()[1];
+  await step("absent", () => page.analysis(() => page.click(page.statusControl(1, "absent"))));
+  await step("present", () => page.analysis(() => page.click(page.statusControl(1, "present"))));
+  await step("remove", () => page.analysis(() => page.click(page.q("#term-list .remove"))));
+  await step("example", () => page.analysis(() => page.click(page.q('[data-example="seizures"]'))));
+  await step("clear", () => { page.click(d.getElementById("clear-terms")); return sleep(10); });
+  out.second = second;
+  // the search box: the line under it carries the count of suggestions and "No match" (since IMP10 F08), it is a polite live region
+  const input = d.getElementById("term-search"), line = d.getElementById("input-status");
+  const type = async (v) => { input.value = v; input.dispatchEvent(new page.window.Event("input", { bubbles: true })); await sleep(600); return text(line); };
+  out.search = { role: line.getAttribute("role"), live: line.getAttribute("aria-live"), many: await type(spec.query_many), none: await type("qqqzzzxx") };
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
 async function main() {
   const [name, specPath] = process.argv.slice(2);
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};
