@@ -57,7 +57,7 @@ Case's own paper in the index (reported; inflated by source-publication overlap)
 
 | Configuration | Gene top-1 | Gene top-10 | Disease top-1 | Disease top-10 | ECE | NLL |
 | --- | --- | --- | --- | --- | --- | --- |
-| blended / all (default) | 0.658 | 0.818 | 0.613 | 0.764 | 0.119 | 2.772 |
+| blended / all (default) | 0.658 | 0.818 | 0.613 | 0.764 | 0.119 | not measured in E0b |
 | blended / omim | 0.649 | 0.812 | 0.629 | 0.780 | 0.105 | 2.502 |
 | asymmetric / all | 0.638 | 0.809 | 0.601 | 0.763 | 0.121 | 2.813 |
 | asymmetric / omim | 0.638 | 0.799 | 0.609 | 0.772 | 0.107 | 2.549 |
@@ -77,7 +77,7 @@ NLL was not computed for this variant:
 | symmetric / omim | 0.173 (0.134-0.210) | 0.423 (0.359-0.484) | 0.128 (0.096-0.159) | 0.363 (0.299-0.423) | 0.165 (0.140-0.193) |
 
 Default configuration, further metrics, case's own paper in the index (reported; inflated by source-publication
-overlap): gene top-3 0.737, disease top-3 0.695, gene MRR 0.712, disease MRR 0.667, ECE before temperature scaling 0.609,
+overlap): gene top-3 0.737, disease top-3 0.695, gene MRR 0.712, disease MRR 0.667,
 Brier score of the top-1 0.152, AUROC of top-1 confidence for a correct top-1 0.891; 47.9% of cases have confidence of at
 least 0.5 and 91.0% of those are correct. The reliability diagram shows under-confidence between 0.1 and 0.5 (for example,
 bin 0.1-0.2: mean confidence 0.146, accuracy 0.363). With the case's own paper withheld (strict), at the same temperature:

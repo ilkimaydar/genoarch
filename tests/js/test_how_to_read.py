@@ -95,8 +95,9 @@ def test_the_panel_has_four_sentences_with_the_figures_of_the_summary_beside_the
     n = f"{SUMMARY['n_cases']:,}"
     assert items[0] == (f"A percentage is a model confidence, not a diagnosis: over {n} solved test cases its expected calibration error "
                         "(the average gap between a confidence and how often it was right) "
-                        f"was {SUMMARY['ece_15']:.3f} for the top disease and {SUMMARY['gene_ece_15']:.3f} for the top gene "
-                        f"with the case’s own paper in the index, and {lead(st['ece_15'])} for the top disease with that paper withheld.")
+                        f"was {SUMMARY['ece_15']:.3f} for the top disease "
+                        f"with the case’s own paper in the index and {lead(st['ece_15'])} for the top disease with that paper withheld; "
+                        "for the top gene it was not measured in E0b.")  # FIX04 item 3: no gene figure is printed
     assert items[1] == (f"The top disease was right in {SUMMARY['disease_top1']:.3f} of those cases and the top gene in {SUMMARY['gene_top1']:.3f}, "
                         f"but in only {lead(st['disease_top1'])} and {lead(st['gene_top1'])} with the case’s own paper withheld, "
                         "so expect lower accuracy for a patient whose disease is not yet published and for undiagnosed patients, "
@@ -120,22 +121,23 @@ def test_a_missing_value_is_written_as_unknown_and_never_as_a_stand_in(check):
     out = check("howto")
     full = out["full"]
     assert len(full) == 4 and all(len(SENTENCE_END.findall(t)) == 1 for t in full)
-    assert "over 100 solved test cases" in full[0] and "0.123 for the top disease and 0.200 for the top gene" in full[0]
+    assert "over 100 solved test cases" in full[0] and "0.123 for the top disease with the case’s own paper in the index" in full[0]
+    assert "0.200" not in full[0] and "for the top gene it was not measured in E0b" in full[0]  # FIX04 item 3: the gene figure is never printed
     assert "and 0.101 for the top disease" in full[0]
     assert "right in 0.500 of those cases and the top gene in 0.600, but in only 0.251 and 0.302" in full[1]
     assert "the 40% of this result" in full[2] and full[3].endswith("(this result: T 0.500, absent weight 0.00).")
     assert "read a displayed percentage for such a patient as too high (mean top-1 confidence 0.333 against a disease accuracy of 0.251)" in full[1]  # UX03-05
     assert all("unknown" not in t for t in full)
     count = lambda sentences: sum(t.count("unknown") for t in sentences)  # noqa: E731
-    assert count(out["empty"]) == 13 and count(out["nothing"]) == 13  # four + six + one + two figures, none of them replaced by a number
+    assert count(out["empty"]) == 12 and count(out["nothing"]) == 12  # three + six + one + two figures, none of them replaced by a number
     assert out["empty"] == out["nothing"]
-    assert out["no_eval"][0].count("unknown") == 3 and out["no_eval"][1].count("unknown") == 2  # the strict figures stay
+    assert out["no_eval"][0].count("unknown") == 2 and out["no_eval"][1].count("unknown") == 2  # the strict figures stay
     assert out["no_strict"][0].count("unknown") == 1 and out["no_strict"][1].count("unknown") == 4  # the evaluation figures stay
     assert out["no_result"][2].count("unknown") == 1 and out["no_result"][3].count("unknown") == 2
     # values that are not finite numbers (a string, NaN, null, Infinity, an empty string, "n/a") are unknown as well
     bad = " ".join(out["bad_values"])
     assert "unknown" in bad and not re.search(r"NaN|Infinity|null|undefined|n/a|\bx\b", bad)
-    assert out["bad_values"][0].count("unknown") == 4 and out["bad_values"][1].count("unknown") == 6
+    assert out["bad_values"][0].count("unknown") == 3 and out["bad_values"][1].count("unknown") == 6  # the gene calibration error is no longer one of the figures
     assert out["n_from_evaluation"].startswith("A percentage is a model confidence, not a diagnosis: over 6,726 solved test case")
 
 
@@ -147,7 +149,8 @@ def test_a_page_whose_method_card_lacks_a_figure_says_unknown_in_that_place_only
     out = dom("how_to_read_flow", methodBody=card)
     assert out["page_errors"] == []
     first, second = out["items"][0], out["items"][1]
-    assert f"{SUMMARY['ece_15']:.3f} for the top disease and unknown for the top gene" in first
+    assert f"{SUMMARY['ece_15']:.3f} for the top disease with the case’s own paper in the index" in first and "for the top gene it was not measured in E0b" in first
+    assert "unknown for the top gene" not in first
     assert second.startswith(f"The top disease was right in unknown of those cases and the top gene in {SUMMARY['gene_top1']:.3f}, but in only")
 
 
@@ -169,7 +172,7 @@ def test_the_method_page_shows_the_gene_calibration_error_next_to_the_disease_on
     labels = [r[0] for r in out["metric_rows"]]
     assert "Disease expected calibration error, 15 bins" in rows and "Gene expected calibration error, 15 bins" in rows
     assert labels.index("Gene expected calibration error, 15 bins") == labels.index("Disease expected calibration error, 15 bins") + 1
-    assert rows["Gene expected calibration error, 15 bins"][1:] == [f"{SUMMARY['gene_ece_15']:.3f}", "not measured"]  # no strict gene figure exists
+    assert rows["Gene expected calibration error, 15 bins"][1:] == ["not measured in E0b", "not measured"]  # FIX04 item 3: E0b has no gene calibration error, so no number is printed
     assert rows["Disease expected calibration error, 15 bins"][1].startswith(f"{SUMMARY['ece_15']:.3f} (")  # UX03-04: the first column carries its interval
 
 

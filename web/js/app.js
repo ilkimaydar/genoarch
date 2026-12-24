@@ -790,11 +790,13 @@
       `<tr><td>${esc(mode)}</td><td>${esc(u)}</td><td class="num">${num(p.T, 4)}</td><td class="num">${num(p.beta, 2)}</td><td class="num">${num(p.w, 2)}</td></tr>`)).join("");
     // Third column: figures with the case's own source paper withheld (internal re-evaluation of 2026-12-23, see docs/EVALUATION.md).
     // First column: the value of the method card with its 95% interval from the same E0b file as the third column (UX03-04; web/data/strict_evaluation.json,
-    // block with_own_paper, written by scripts/build_strict_evaluation.py). A row the E0b file does not measure (the key is left out) prints the value alone.
+    // block with_own_paper, written by scripts/build_strict_evaluation.py). A row the E0b file does not measure (negative log-likelihood, expected calibration error
+    // before temperature scaling, and the gene row that firstuse.js adds) is called without a key and prints NOT_IN_E0B in place of a number (FIX04 item 3).
     const own = ((m.strict_leave_publication_out || {}).with_own_paper || {}).default_config || {};
+    const NOT_IN_E0B = "not measured in E0b";
     const metric = (label, v, fmt, strict, key) => {
       const iv = key && own[key] && Array.isArray(own[key].ci95) ? own[key].ci95 : null;
-      const first = v == null ? "n/a" : iv ? `${fmt(v)} (${fmt(iv[0])}-${fmt(iv[1])})` : fmt(v);
+      const first = !key ? NOT_IN_E0B : v == null ? "n/a" : iv ? `${fmt(v)} (${fmt(iv[0])}-${fmt(iv[1])})` : fmt(v);
       return `<tr><td>${label}</td><td class="num">${first}</td><td class="num">${strict || "not measured"}</td></tr>`;
     };
     const f3 = (v) => Number(v).toFixed(3);

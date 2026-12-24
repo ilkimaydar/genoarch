@@ -131,8 +131,8 @@
     const u = res.uncertainty || {}, s = res.settings || {};
     return [
       `A percentage is a model confidence, not a diagnosis: over ${count(finite(dc.n_cases) ? dc.n_cases : ev.n_cases)} solved test cases its expected calibration error ` +
-        `(the average gap between a confidence and how often it was right) was ${fixed(dc.ece_15, 3)} for the top disease and ${fixed(dc.gene_ece_15, 3)} for the top gene ` +
-        `with the case’s own paper in the index, and ${lead(st.ece_15)} for the top disease with that paper withheld.`,
+        `(the average gap between a confidence and how often it was right) was ${fixed(dc.ece_15, 3)} for the top disease ` +
+        `with the case’s own paper in the index and ${lead(st.ece_15)} for the top disease with that paper withheld; for the top gene it was not measured in E0b.`,
       `The top disease was right in ${fixed(dc.disease_top1, 3)} of those cases and the top gene in ${fixed(dc.gene_top1, 3)}, but in only ${lead(st.disease_top1)} and ` +
         `${lead(st.gene_top1)} with the case’s own paper withheld, so expect lower accuracy for a patient whose disease is not yet published and for undiagnosed patients, and read a displayed percentage for such a patient as too high (mean top-1 confidence ${lead(st.mean_confidence)} against a disease accuracy of ${lead(st.disease_top1)}).`,
       `The gene value is a probability derived from disease posteriors, not a separate gene model: each disease’s probability is shared equally over its linked genes ` +
@@ -156,7 +156,7 @@
     const el = (tag, id, cls, html) => { const e = d.createElement(tag); if (id) e.id = id; if (cls) e.className = cls; e.innerHTML = html; return e; };
     const eceRow = Array.from(box.querySelectorAll("table.metrics tbody tr")).find((r) => /^Disease expected calibration error, 15 bins/.test((r.cells[0] || {}).textContent || ""));
     if (eceRow && !byId("gene-ece-row")) {
-      eceRow.parentNode.insertBefore(el("tr", "gene-ece-row", "", `<td>Gene expected calibration error, 15 bins</td><td class="num">${esc(fixed(dc.gene_ece_15, 3))}</td>` +
+      eceRow.parentNode.insertBefore(el("tr", "gene-ece-row", "", `<td>Gene expected calibration error, 15 bins</td><td class="num">not measured in E0b</td>` +
         `<td class="num">${esc(st.gene_ece_15 == null ? "not measured" : st.gene_ece_15)}</td>`), eceRow.nextSibling);
     }
     if (!byId("gene-reliability-note")) {

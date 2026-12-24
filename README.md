@@ -183,7 +183,7 @@ intervals over the 537 test diseases; the open-world rows use Wilson intervals:
 | Disease top-1 | 0.613 (0.557-0.667) | 0.232 (0.175-0.284) |
 | Disease top-10 | 0.764 (0.709-0.815) | 0.393 (0.324-0.453) |
 | Expected calibration error (15 bins) at the reported temperature 0.1736 | 0.119 (0.087-0.152) | 0.090 (0.065-0.126) |
-| Expected calibration error before temperature scaling | 0.609 | not measured |
+| Expected calibration error before temperature scaling | not measured in E0b | not measured |
 | Open-world test: abstain rate on 200 test cases | 0.245 (0.191-0.309) | 0.300 (0.241-0.367) |
 | Open-world test: abstain rate on random phenotype sets (200 cases) | 0.960 | not measured |
 

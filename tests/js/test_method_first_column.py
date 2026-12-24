@@ -63,7 +63,7 @@ def test_every_printed_cell_of_the_first_column_is_the_value_with_its_interval_a
         assert rows[label][1] == cell(est, lo, hi), label
         assert CELL.match(rows[label][2]), (label, rows[label][2])  # the strict partner, with its own interval, in the third cell
     for label in NOT_IN_E0B:
-        assert re.fullmatch(r"\d\.\d{3}", rows[label][1]) and rows[label][2] == "not measured", label  # no interval is invented
+        assert rows[label][1] == "not measured in E0b" and rows[label][2] == "not measured", label  # FIX04 item 3: E0b has no such metric, so the cell prints no number
 
 
 def test_the_headline_pair_is_printed_in_one_row_for_disease_top_one(dom) -> None:
