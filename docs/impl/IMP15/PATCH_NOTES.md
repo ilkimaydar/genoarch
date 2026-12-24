@@ -69,14 +69,20 @@ and port notes in the folder.`
 
 ## Hand-offs for the integration agent and the owners
 
-1. **F1 projection and `GovProjection` do not match.** The SF1 reference `projection()` (`SF1_examples/gate_reference.py` in the plan folder, read
-   2026-12-23) returns `governance_id`, `data_class`, `egress_ceiling`, `generative_model_use`, `controlled_access`, `status`, `governance_hash`,
-   `retention_class`, `licence_mode`, `sharing_level` and `operator_profile`. `GovProjection` in this package (SF3 section 2: "F1 CGR projection plus
-   `reid_tau`") also needs `record_version`, `deid_method`, `deployment_kind` and `contains`, and it refuses keys it does not list (all models are
-   closed), so the F1 dictionary cannot be passed as it is. The `GovernanceRecord` of `genoarch_schema` has no projection method and no `reid_tau`.
-   Either the F1 gate library (F1 backlog row 3, the `genoarch_gov` library) grows the four fields and `projection()` is cut down to the listed keys, or the caller
-   builds the projection from the record. This ten-line adapter was tried on the six SYNTHETIC records of the IMP01 fixtures (all six converted); it is
-   not in the package because the package would then depend on the governance model:
+1. **The F1 projections and `GovProjection` do not match.** SF3 section 2 types `gov` as the F1 projection plus `reid_tau`, and the four SF3
+   example requests carry a `gov` block of 11 keys, which `GovProjection` copies: `governance_id`, `record_version`, `governance_hash`, `data_class`,
+   `deid_method`, `deployment_kind`, `egress_ceiling`, `processors_allowed`, `generative_model_use`, `contains` (the seven F1 flags) and `reid_tau`.
+   The other F1 projections differ. The SF1 reference `projection()` (`SF1_examples/gate_reference.py` in the plan folder) returns `governance_id`,
+   `data_class`, `egress_ceiling`, `generative_model_use`, `controlled_access`, `status`, `governance_hash`, `retention_class`, `licence_mode`,
+   `sharing_level` and `operator_profile`. The `StageView` of the IMP14 branch (`packages/genoarch_gov/genoarch_gov/projection.py`, read only; not
+   part of this base) has 12 fields: `governance_hash`, `status`, `data_class`, `deployment_kind`, `egress_ceiling`, `generative_model_use`,
+   `retention_class`, `licence_mode`, `sharing_level`, `operator_profile`, `controlled_access` and `contains_free_text`. All models here are closed, so
+   neither can be passed as it is, and neither carries `reid_tau`. `assess` reads only `reid_tau`, `data_class`, `egress_ceiling`,
+   `contains.free_text`, `contains.genotype_data`, `governance_hash` and `record_version` (and checks `processors_allowed` for repeats); the other
+   fields are carried because the examples carry them. The `GovernanceRecord` of `genoarch_schema` has no projection method and no `reid_tau`.
+   Either the gate library's projection grows `record_version`, `contains.genotype_data` and `reid_tau` and `GovProjection` is cut to the keys it
+   reads, or the caller builds the projection from the record. This ten-line adapter was tried on the six SYNTHETIC records of the IMP01 fixtures
+   (all six converted); it is not in the package because the package would then depend on the governance model:
 
    ```python
    from genoarch_privacy.models import GovProjection
