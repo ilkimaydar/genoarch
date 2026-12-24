@@ -1,0 +1,35 @@
+{
+  "accuracy_case_with_label_only_record": {
+    "problems": [
+      "case SYN-ACC is use=accuracy but record SYNTH-EVAL-001 allows only regression_only"
+    ],
+    "reason_code": null,
+    "status": "FAIL"
+  },
+  "accuracy_case_without_its_record": {
+    "problems": [
+      "case SYN-ACC is use=accuracy but its leakage record is not supplied"
+    ],
+    "reason_code": null,
+    "status": "FAIL"
+  },
+  "label_only_record": {
+    "problems": [],
+    "reason_code": null,
+    "status": "PASS"
+  },
+  "no_records": {
+    "problems": [
+      "no leakage record was supplied"
+    ],
+    "reason_code": "NOT_RUN",
+    "status": "NOT_RUN"
+  },
+  "unstratified_record": {
+    "problems": [
+      "record SYNTH-EVAL-002 lacks: 1 split unit; 1 reference-date rule; 1 label type; 1 date granularity; 2 own-source overlap; 3 stratified metrics; 4 shift check"
+    ],
+    "reason_code": "LEAKAGE_UNSTRATIFIED",
+    "status": "NOT_RUN"
+  }
+}
