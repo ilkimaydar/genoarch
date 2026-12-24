@@ -1,5 +1,5 @@
 {
- "base_commit": "df8f0ad",
+ "base_commit": "3b6fc5e",
  "mini": {
   "expected": {
    "absent-implied": {
@@ -11,8 +11,8 @@
      "5 Zero frequency E OMIM:100004 no linked gene <0.1% 0.0 Rule out",
      "6 Orphan Marfan ORPHA:200001 FBN1 <0.1% 0.0 Rule out"
     ],
-    "export_bytes": 11400,
-    "export_sha256": "fd73c06b88ea757738fb3254544a9044e4ce4550841a3c8a190d69675428531a",
+    "export_bytes": 11445,
+    "export_sha256": "318c904df11648a7421e316894b18e8675b5369b0c99555a53fbcb837cdf0dc5",
     "genes": [
      "1SCN1A98% Epilepsy B",
      "2GENEC0.9% Focal epilepsy C",
@@ -31,7 +31,7 @@
      "Ascending tubular aorta aneurysmsupports Marfan-like A HP:0004970 0.005.0% Present Absent"
     ],
     "status": "abstained",
-    "summary": "Open-world testNot better than random sets (p = 1.000, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin0.15 bits (5.9% of the maximum); top-1 margin 96%Without a linked gene0.2% of the disease probabilityPhenotypes1 present, 1 absent.SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Open-world testNot better than random sets (p = 1.000, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin0.15 bits (5.9% of the maximum); top-1 margin 96%Without a linked gene0.2% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes1 present, 1 absent.SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 2
    },
    "abstains": {
@@ -43,8 +43,8 @@
      "5 CNV D DECIPHER:1 no linked gene 0.4% 0.0 Rule out",
      "6 Epilepsy B OMIM:100002 SCN1A 0.4% 0.0 Rule out"
     ],
-    "export_bytes": 13621,
-    "export_sha256": "3f30fc64b18c0374a34b8e43b06718de001645e2c70784c81f0abf807aff1639",
+    "export_bytes": 13666,
+    "export_sha256": "559715726f25c4a2492bacddac918fb26bb9d783dd3100bc96ec25df6ac7f19a",
     "genes": [
      "1FBN182% Marfan-like A; Orphan Marfan",
      "2GENEC4.1% Focal epilepsy C",
@@ -64,7 +64,7 @@
      "Intellectual disabilitysupports CNV D HP:0001249 0.015.3% Present Absent"
     ],
     "status": "abstained",
-    "summary": "Open-world testNot better than random sets (p = 1.000, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin1.65 bits (64% of the maximum); top-1 margin 29%Without a linked gene9.5% of the disease probabilityPhenotypes2 present, 0 absent. Uninformative terms (annotated to more than 36.8% of the diseases): Myopia (HP:0000545, 50.0%).SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Open-world testNot better than random sets (p = 1.000, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin1.65 bits (64% of the maximum); top-1 margin 29%Without a linked gene9.5% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes2 present, 0 absent. Uninformative terms (annotated to more than 36.8% of the diseases): Myopia (HP:0000545, 50.0%).SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 2
    },
    "duplicates-and-fold": {
@@ -76,8 +76,8 @@
      "5 Zero frequency E OMIM:100004 no linked gene <0.1% 0.0 Rule out",
      "6 Orphan Marfan ORPHA:200001 FBN1 <0.1% 0.0 Rule out"
     ],
-    "export_bytes": 11473,
-    "export_sha256": "298d41098ff0f9695530ff8b21e85a7fec5d937cd7989181555a90329200fe36",
+    "export_bytes": 11518,
+    "export_sha256": "321143389eff5d64b76f4ce167fcad8c8ed372c13e7a425038c65d5f50409dfe",
     "genes": [
      "1SCN1A98% Epilepsy B",
      "2GENEC0.9% Focal epilepsy C",
@@ -96,7 +96,7 @@
      "Ascending tubular aorta aneurysmsupports Marfan-like A HP:0004970 0.005.0% Present Absent"
     ],
     "status": "abstained",
-    "summary": "Open-world testNot better than random sets (p = 1.000, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin0.15 bits (5.9% of the maximum); top-1 margin 96%Without a linked gene0.2% of the disease probabilityPhenotypes2 present, 0 absent.SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Open-world testNot better than random sets (p = 1.000, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin0.15 bits (5.9% of the maximum); top-1 margin 96%Without a linked gene0.2% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes2 present, 0 absent.SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 2
    },
    "epilepsy": {
@@ -108,8 +108,8 @@
      "5 Zero frequency E OMIM:100004 no linked gene <0.1% -212824.8 Rule out",
      "6 Orphan Marfan ORPHA:200001 FBN1 <0.1% -549191.7 Rule out"
     ],
-    "export_bytes": 13006,
-    "export_sha256": "3cae072636459c463e8be58077c9facdf1e4bc4928b6242e267fb63a63e3da8b",
+    "export_bytes": 13051,
+    "export_sha256": "b065e071b6b063363256ad468c8ca84bcdbc732ad30c9b28f7690d14b9361b5d",
     "genes": [
      "1SCN1A93% Epilepsy B",
      "2GENEC1.8% Focal epilepsy C",
@@ -127,7 +127,7 @@
      "Ascending tubular aorta aneurysmsupports Marfan-like A HP:0004970 0.005.0% Present Absent"
     ],
     "status": "answered",
-    "summary": "Top geneSCN1A, 93% model confidence, derived from the disease probabilitiesTop diseaseEpilepsy B (OMIM:100002), 93%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin0.46 bits (18% of the maximum); top-1 margin 89%Without a linked gene3.7% of the disease probabilityPhenotypes2 present, 0 absent.SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Top geneSCN1A, 93%, probability derived from disease posteriorsTop diseaseEpilepsy B (OMIM:100002), 93%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin0.46 bits (18% of the maximum); top-1 margin 89%Without a linked gene3.7% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes2 present, 0 absent.SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 2
    },
    "marfan": {
@@ -139,8 +139,8 @@
      "5 Focal epilepsy C OMIM:100003 GENEC, GENED 0.3% -192501.1 Rule out",
      "6 Epilepsy B OMIM:100002 SCN1A <0.1% 0.0 Rule out"
     ],
-    "export_bytes": 12710,
-    "export_sha256": "76376552d1c6d5f572ec5da2104a4f429896d9534bb639327ac2c91b41821d68",
+    "export_bytes": 12755,
+    "export_sha256": "c3a20d95e9328297dede28ad250e6384816e2c2ec9b88e36180eb27f9b59e0ab",
     "genes": [
      "1FBN199% Orphan Marfan; Marfan-like A",
      "2GENEC0.1% Focal epilepsy C",
@@ -156,7 +156,7 @@
      "Intellectual disabilitysupports CNV D HP:0001249 0.015.3% Present Absent"
     ],
     "status": "answered",
-    "summary": "Top geneFBN1, 99% model confidence, derived from the disease probabilitiesTop diseaseOrphan Marfan (ORPHA:200001), 51%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin1.11 bits (43% of the maximum); top-1 margin 4.3%Without a linked gene1.0% of the disease probabilityPhenotypes2 present, 1 absent.SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Top geneFBN1, 99%, probability derived from disease posteriorsTop diseaseOrphan Marfan (ORPHA:200001), 51%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin1.11 bits (43% of the maximum); top-1 margin 4.3%Without a linked gene1.0% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes2 present, 1 absent.SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 3
    }
   },
@@ -207,15 +207,35 @@
    }
   ]
  },
- "note": "SYNTHETIC patients only. What the page of commit df8f0ad (the base of IMP13) shows for each list: ranked rows as text, summary, and the sha256 and size of the text 'Copy results as JSON' puts on the clipboard. Made with tests/js/a11y_check.mjs (scenario page_ranking) against an export of that commit's web/, GENOARCH_WEB_DIR set to it. 'mini' runs on the synthetic mini index, 'real' on web/data/index.json.gz with the committed calibration.",
+ "note": "SYNTHETIC patients only. What the page of this tree (integration branch after IMP10 to IMP20, commit given in base_commit) shows for each list: ranked rows as text, summary, and the sha256 and size of the text 'Copy results as JSON' puts on the clipboard. Regenerated by INT03 with tests/js/a11y_check.mjs (scenario page_ranking) because IMP12 changed the summary wording, added a possible-duplicate note to some disease rows and added data_notice.knowledge to the export; the ranks, percentages and likelihood ratios are unchanged (see previous_fixture for the file this one replaced, and docs/impl/INT03/INTEGRATION_REPORT.md for the proof).",
+ "previous_fixture": {
+  "base_commit": "df8f0ad",
+  "file_bytes": 92509,
+  "file_sha256": "7c3e13a30f6442b76b77a8e69e6eb7e13d28d6e2ad018dc18e98590d04f8a07a",
+  "numbers_sha256": {
+   "mini/absent-implied": "e7b3a11a77bd7a66863a8fc1c5e3303f900d5bd712f9f5349cf1ccc1deb64d64",
+   "mini/abstains": "025eb5108cfce7ae00f8b6b1a71b243bf9b8c0a47041068bcd3452af99c8c251",
+   "mini/duplicates-and-fold": "6c5a9021ac02ff4e9379f718e7f1c8598954e3224175dd6cc149b0c2ba97d12a",
+   "mini/epilepsy": "88f593c414a905c9f8a5d04d2cde4e72248fb126075fd3f41ad0152c4ed44970",
+   "mini/marfan": "b84d6b1c7b4eab8a4a2c79f68cb181795803278e882141ef8754f417bb351490",
+   "real/example-marfan-like": "c00b38526ea0dba64f5ad1691757552b05479d18614cb4337912c6880355ca83",
+   "real/example-nonspecific": "7526398334728b6b1714e83c481e3acd7e0bdf1e763e091616966c19957baa1e",
+   "real/example-seizures": "6e579d3564d29f6d6780a36eeed0d3b146d1c6423c71e538d681212d51f21521",
+   "real/syn1-nf1-like": "8f3756a780f278fbeb9d0ce6d276d7c5d72f3b2ef8984547070e62cf31e41123",
+   "real/syn2-achondroplasia-like": "f551fdda00893c042d9bb8258a765c0df5ffe64de78eb733cf39c475ac95771f",
+   "real/syn3-nonspecific-neurological": "2503aec357817a1a894535b76c032e067e1acd56d592e9814baad9b8e885ad83",
+   "real/syn4-with-absent": "2025c8766ed46cbd4808f3ed753e19b4e72688e60316a65e6fe316fa74b8fa28",
+   "real/syn5-forty-terms": "42eaf40e60d05cad98eb1c047b55c279464328420b143d093c0a93e89cfe377e"
+  }
+ },
  "real": {
   "expected": {
    "example-marfan-like": {
     "diseases": [
      "1 Marfanoid habitus with situs inversus OMIM:609008 no linked gene 26% 6.6 Rule out",
-     "2 Marfan syndrome ORPHA:558 no linked gene 22% 5.3 Rule out",
+     "2 Marfan syndromepossible duplicate Same name as OMIM:154700, listed separately in the index. ORPHA:558 no linked gene 22% 5.3 Rule out",
      "3 Contractural arachnodactyly, congenital OMIM:121050 FBN2 22% 5.8 Rule out",
-     "4 Marfan syndrome OMIM:154700 FBN1 22% 5.6 Rule out",
+     "4 Marfan syndromepossible duplicate Same name as ORPHA:558, listed separately in the index. OMIM:154700 FBN1 22% 5.6 Rule out",
      "5 Marfan lipodystrophy syndrome OMIM:616914 FBN1 4.2% 5.5 Rule out",
      "6 Congenital contractural arachnodactyly ORPHA:115 FBN2 0.7% 5.3 Rule out",
      "7 Homocystinuria due to cystathionine beta-synthase deficiency ORPHA:394 CBS 0.7% 4.8 Rule out",
@@ -228,8 +248,8 @@
      "14 Ectopia lentis, familial OMIM:129600 FBN1 <0.1% 5.9 Rule out",
      "15 Boudin-Mortier syndrome OMIM:619543 NPR3 <0.1% 4.6 Rule out"
     ],
-    "export_bytes": 60669,
-    "export_sha256": "1e55a3c40a53bdf4da86946ddb8f57b34bd4d4a6a2c5a364cbbb3b00ea1176ea",
+    "export_bytes": 60714,
+    "export_sha256": "07b387922aa108dfaa57975135191d5febf63b5cee94384715f16fa8a2d99c47",
     "genes": [
      "1FBN126% Marfan syndrome; Marfan lipodystrophy syndrome; 15 more",
      "2FBN223% Contractural arachnodactyly, congenital; Congenital contractural arachnodactyly; 1 more",
@@ -272,7 +292,7 @@
      "Flexion contracturesupports Contractural arachnodactyly, congenital HP:0001371 0.5537% Present Absent"
     ],
     "status": "answered",
-    "summary": "Top geneFBN1, 26% model confidence, derived from the disease probabilitiesTop diseaseMarfanoid habitus with situs inversus (OMIM:609008), 26%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin2.43 bits (18% of the maximum); top-1 margin 3.4%Without a linked gene49% of the disease probabilityPhenotypes5 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Top geneFBN1, 26%, probability derived from disease posteriorsTop diseaseMarfanoid habitus with situs inversus (OMIM:609008), 26%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin2.43 bits (18% of the maximum); top-1 margin 3.4%Without a linked gene49% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes5 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 5
    },
    "example-nonspecific": {
@@ -293,8 +313,8 @@
      "14 Chorea, childhood-onset, with psychomotor retardation OMIM:616939 GPR88 <0.1% 2.1 Rule out",
      "15 Epilepsy, early-onset, 3, with or without developmental delay OMIM:620465 ATP6V0C <0.1% 2.2 Rule out"
     ],
-    "export_bytes": 37701,
-    "export_sha256": "79e4e54cdcf42ef56c2c8ee542952f9e76511253c8d886b3332061b426e40ae7",
+    "export_bytes": 37746,
+    "export_sha256": "e26e7bead10a28b6ea868120fb25a823d3e9151d54b3cdf1e17161bf123dbe7d",
     "genes": [
      "1FGFR30.2% Severe achondroplasia-developmental delay-acanthosis nigricans syndrome; Camptodactyly, tall stature, and hearing loss syndrome; 23 more",
      "2MECP20.2% Atypical Rett syndrome; Intellectual developmental disorder, X-linked syndromic 13; 9 more",
@@ -328,7 +348,7 @@
      "Microcephalysupports Intellectual developmental disorder, autosomal recessive 51 HP:0000252 0.3519% Present Absent"
     ],
     "status": "abstained",
-    "summary": "Open-world testNot better than random sets (p = 0.980, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin12.03 bits (88% of the maximum); top-1 margin <0.1%Without a linked gene18% of the disease probabilityPhenotypes2 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Open-world testNot better than random sets (p = 0.980, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin12.03 bits (88% of the maximum); top-1 margin <0.1%Without a linked gene18% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes2 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 2
    },
    "example-seizures": {
@@ -349,8 +369,8 @@
      "14 Developmental and epileptic encephalopathy 118 OMIM:621250 TMEM63B 1.7% 2.5 Rule out",
      "15 Epileptic encephalopathy, early infantile, 32 OMIM:616366 KCNA2 1.7% 4.9 Rule out"
     ],
-    "export_bytes": 56703,
-    "export_sha256": "d2f61126735fc8bd7a5c6757ab439d9bd4a1632634c39039cfae4772e3a640b9",
+    "export_bytes": 56748,
+    "export_sha256": "cb0554fba8a5fe7a8ac3950c648544d1dcd7342fc25e1bf0028094ef43403467",
     "genes": [
      "1TBC1D246.6% Myoclonic epilepsy, familial infantile; Myoclonic epilepsy of infancy; 9 more",
      "2SCN1B6.0% Epileptic encephalopathy, early infantile, 52; Early infantile developmental and epileptic encephalopathy; 8 more",
@@ -393,7 +413,7 @@
      "Delayed speech and language developmentsupports Developmental and epileptic encephalopathy 119 HP:0000750 0.5840% Present Absent"
     ],
     "status": "answered",
-    "summary": "Top geneTBC1D24, 6.6% model confidence, derived from the disease probabilitiesTop diseaseEpileptic encephalopathy, early infantile, 52 (OMIM:617350), 5.3%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin6.52 bits (48% of the maximum); top-1 margin 0.3%Without a linked gene4.5% of the disease probabilityPhenotypes4 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Top geneTBC1D24, 6.6%, probability derived from disease posteriorsTop diseaseEpileptic encephalopathy, early infantile, 52 (OMIM:617350), 5.3%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin6.52 bits (48% of the maximum); top-1 margin 0.3%Without a linked gene4.5% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes4 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 4
    },
    "syn1-nf1-like": {
@@ -401,21 +421,21 @@
      "1 Neurofibromatosis, type III, mixed central and peripheral OMIM:162260 no linked gene 24% 8.8 Rule out",
      "2 Neurofibromatosis, familial spinal OMIM:162210 NF1 19% 9.1 Rule out",
      "3 Neurofibromatosis, type II OMIM:101000 NF2 11% 7.3 Rule out",
-     "4 Neurofibromatosis, type 1 OMIM:162200 NF1 8.8% 6.5 Rule out",
-     "5 Neurofibromatosis type 1 ORPHA:636 no linked gene 7.8% 6.0 Rule out",
+     "4 Neurofibromatosis, type 1possible duplicate Same name as ORPHA:636, listed separately in the index. OMIM:162200 NF1 8.8% 6.5 Rule out",
+     "5 Neurofibromatosis type 1possible duplicate Same name as OMIM:162200, listed separately in the index. ORPHA:636 no linked gene 7.8% 6.0 Rule out",
      "6 Chromosome 17q11.2 deletion syndrome, 1.4-mb OMIM:613675 no linked gene 7.6% 7.6 Rule out",
-     "7 Neurofibromatosis-Noonan syndrome OMIM:601321 NF1 7.4% 7.5 Rule out",
+     "7 Neurofibromatosis-Noonan syndromepossible duplicate Same name as ORPHA:638, listed separately in the index. OMIM:601321 NF1 7.4% 7.5 Rule out",
      "8 17q11 microdeletion syndrome ORPHA:97685 NF1 7.2% 5.4 Rule out",
      "9 Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion ORPHA:363700 NF1 6.7% 6.3 Rule out",
      "10 Tuberous sclerosis-2 OMIM:613254 IFNG, TSC2 0.2% 5.5 Rule out",
      "11 Mismatch repair cancer syndrome 3 OMIM:619097 MSH6 0.2% 6.6 Rule out",
      "12 Cowden syndrome ORPHA:201 PTEN 0.2% 5.5 Rule out",
      "13 Tuberous sclerosis complex ORPHA:805 IFNG, TSC1, TSC2 <0.1% 5.0 Rule out",
-     "14 Lymphangioleiomyomatosis ORPHA:538 TSC1, TSC2 <0.1% 5.7 Rule out",
+     "14 Lymphangioleiomyomatosispossible duplicate Same name as OMIM:606690, listed separately in the index. ORPHA:538 TSC1, TSC2 <0.1% 5.7 Rule out",
      "15 Full NF2-related schwannomatosis ORPHA:637 NF2 <0.1% 5.1 Rule out"
     ],
-    "export_bytes": 51901,
-    "export_sha256": "1dc9d50790a0a59228da8a4c140549aa6bc40e46cee82d6e0345a6c19463cdea",
+    "export_bytes": 51946,
+    "export_sha256": "d375ad587c1faf8a547755cde9c693c4be5691f5df10a5e6c425ce0b2a0c6cec",
     "genes": [
      "1NF149% Neurofibromatosis, familial spinal; Neurofibromatosis, type 1; 8 more",
      "2NF211% Neurofibromatosis, type II; Full NF2-related schwannomatosis; 3 more",
@@ -458,29 +478,29 @@
      "Abnormal cranial nerve morphologysupports Neurofibromatosis, type III, mixed central and peripheral HP:0001291 0.3826% Present Absent"
     ],
     "status": "answered",
-    "summary": "Top geneNF1, 49% model confidence, derived from the disease probabilitiesTop diseaseNeurofibromatosis, type III, mixed central and peripheral (OMIM:162260), 24%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin3.06 bits (22% of the maximum); top-1 margin 5.1%Without a linked gene40% of the disease probabilityPhenotypes3 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Top geneNF1, 49%, probability derived from disease posteriorsTop diseaseNeurofibromatosis, type III, mixed central and peripheral (OMIM:162260), 24%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin3.06 bits (22% of the maximum); top-1 margin 5.1%Without a linked gene40% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes3 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 3
    },
    "syn2-achondroplasia-like": {
     "diseases": [
-     "1 Achondroplasia ORPHA:15 FGFR3 49% 6.0 Rule out",
-     "2 Achondroplasia OMIM:100800 FGFR3 47% 5.8 Rule out",
+     "1 Achondroplasiapossible duplicate Same name as OMIM:100800, listed separately in the index. ORPHA:15 FGFR3 49% 6.0 Rule out",
+     "2 Achondroplasiapossible duplicate Same name as ORPHA:15, listed separately in the index. OMIM:100800 FGFR3 47% 5.8 Rule out",
      "3 Immunoskeletal dysplasia with neurodevelopmental abnormalities OMIM:617425 EXTL3 3.6% 4.1 Rule out",
      "4 Anauxetic dysplasia 3 OMIM:618853 RMP64 <0.1% 3.3 Rule out",
-     "5 Opsismodysplasia OMIM:258480 INPPL1 <0.1% 2.9 Rule out",
+     "5 Opsismodysplasiapossible duplicate Same name as ORPHA:2746, listed separately in the index. OMIM:258480 INPPL1 <0.1% 2.9 Rule out",
      "6 Cousin syndrome OMIM:260660 TBX15 <0.1% 3.1 Rule out",
      "7 SPONASTRIME dysplasia ORPHA:93357 TONSL <0.1% 2.5 Rule out",
      "8 Robinow syndrome, autosomal dominant 1 OMIM:180700 DVL1, WNT5A <0.1% 2.8 Rule out",
      "9 Cranioectodermal dysplasia 2 OMIM:613610 WDR35 <0.1% 2.8 Rule out",
-     "10 Peters-plus syndrome OMIM:261540 B3GLCT <0.1% 2.5 Rule out",
+     "10 Peters-plus syndromepossible duplicate Same name as ORPHA:709, listed separately in the index. OMIM:261540 B3GLCT <0.1% 2.5 Rule out",
      "11 Smith-Kingsmore syndrome OMIM:616638 MTOR <0.1% 3.2 Rule out",
-     "12 Pallister-Killian syndrome OMIM:601803 no linked gene <0.1% 2.0 Rule out",
+     "12 Pallister-Killian syndromepossible duplicate Same name as ORPHA:884, listed separately in the index. OMIM:601803 no linked gene <0.1% 2.0 Rule out",
      "13 Cranioectodermal dysplasia 6 OMIM:621337 CILK1 <0.1% 2.5 Rule out",
      "14 Rhizomelic skeletal dysplasia with or without Pelger-Huet anomaly OMIM:618019 LBR <0.1% 3.2 Rule out",
      "15 Spondyloepimetaphyseal dysplasia, sponastrime type OMIM:271510 TONSL <0.1% 2.7 Rule out"
     ],
-    "export_bytes": 52298,
-    "export_sha256": "9d1a57eb02c83b4b1169e3274d95e531fbada30738085d2bdb6e09f6933e87a2",
+    "export_bytes": 52343,
+    "export_sha256": "2f17f0bf4750ce5331ae06a310bf52dda1cbd7d189f14327fe46c9ca23911f03",
     "genes": [
      "1FGFR396% Achondroplasia; Achondroplasia; 23 more",
      "2EXTL33.6% Immunoskeletal dysplasia with neurodevelopmental abnormalities; Skeletal dysplasia-T-cell immunodeficiency-developmental delay syndrome",
@@ -523,7 +543,7 @@
      "Ulnar bowingsupports Achondroplasia HP:0003031 0.8149% Present Absent"
     ],
     "status": "answered",
-    "summary": "Top geneFGFR3, 96% model confidence, derived from the disease probabilitiesTop diseaseAchondroplasia (ORPHA:15), 49%Open-world testBetter than random phenotype sets (p = 0.040, 100 random patients; borderline: within 0.022 of the 0.05 cutoff, the sampling error at 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin1.23 bits (9.0% of the maximum); top-1 margin 2.8%Without a linked gene<0.1% of the disease probabilityPhenotypes5 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Top geneFGFR3, 96%, probability derived from disease posteriorsTop diseaseAchondroplasia (ORPHA:15), 49%Open-world testBetter than random phenotype sets (p = 0.040, 100 random patients; borderline: within 0.022 of the 0.05 cutoff, the sampling error at 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin1.23 bits (9.0% of the maximum); top-1 margin 2.8%Without a linked gene<0.1% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes5 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 5
    },
    "syn3-nonspecific-neurological": {
@@ -544,8 +564,8 @@
      "14 Neurodevelopmental disorder with progressive microcephaly, spasticity, and brain abnormalities OMIM:616486 MFSD2A <0.1% 1.9 Rule out",
      "15 Developmental and epileptic encephalopathy 14 OMIM:614959 KCNT1 <0.1% 1.7 Rule out"
     ],
-    "export_bytes": 43399,
-    "export_sha256": "23ec4cc897ef86b36431765b82369b5d73694f8a5bb98360d3aa9d383396d868",
+    "export_bytes": 43444,
+    "export_sha256": "b1574b6e26833a8127201f82c58c11606486b455e2db63dc10f7e558f523f3ed",
     "genes": [
      "1MECP20.4% MECP2-related severe neonatal encephalopathy; Intellectual developmental disorder, X-linked syndromic, Lubs type; 9 more",
      "2ARX0.3% Developmental and epileptic encephalopathy 1; Early infantile developmental and epileptic encephalopathy; 9 more",
@@ -579,7 +599,7 @@
      "Abnormal cerebral white matter morphologysupports Epileptic encephalopathy, early infantile, 79 HP:0002500 0.4645% Present Absent"
     ],
     "status": "abstained",
-    "summary": "Open-world testNot better than random sets (p = 0.950, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin11.56 bits (85% of the maximum); top-1 margin <0.1%Without a linked gene12% of the disease probabilityPhenotypes4 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Open-world testNot better than random sets (p = 0.950, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin11.56 bits (85% of the maximum); top-1 margin <0.1%Without a linked gene12% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes4 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 4
    },
    "syn4-with-absent": {
@@ -600,8 +620,8 @@
      "14 Non-specific early-onset epileptic encephalopathy ORPHA:442835 AARS1, ACTL6B, AP3B2, ATP1A2, +50 1.0% 3.1 Rule out",
      "15 Developmental delay with or without intellectual impairment or behavioral abnormalities OMIM:619575 TAOK1 1.0% 3.2 Rule out"
     ],
-    "export_bytes": 55936,
-    "export_sha256": "dfa168b17e973baca12203a163dcdbe4613a065f72a2ad795d8d90bc501ffb95",
+    "export_bytes": 55981,
+    "export_sha256": "fa5ad874e7ff470677a0451737e17ea9d246c270f4de67c12e477d0429482c16",
     "genes": [
      "1CHD81.6% 14q11.2 microduplication syndrome; Intellectual developmental disorder with autism and macrocephaly",
      "2NSUN61.3% Intellectual developmental disorder, autosomal recessive 82",
@@ -644,7 +664,7 @@
      "Hypertoniasupports Intellectual developmental disorder, autosomal dominant 77 HP:0001276 0.4422% Present Absent"
     ],
     "status": "answered",
-    "summary": "Top geneCHD8, 1.6% model confidence, derived from the disease probabilitiesTop diseaseIntellectual developmental disorder, autosomal recessive 82 (OMIM:620779), 1.3%Open-world testBetter than random phenotype sets (p = 0.030, 100 random patients; borderline: within 0.022 of the 0.05 cutoff, the sampling error at 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin8.16 bits (60% of the maximum); top-1 margin <0.1%Without a linked gene18% of the disease probabilityPhenotypes3 present, 2 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Top geneCHD8, 1.6%, probability derived from disease posteriorsTop diseaseIntellectual developmental disorder, autosomal recessive 82 (OMIM:620779), 1.3%Open-world testBetter than random phenotype sets (p = 0.030, 100 random patients; borderline: within 0.022 of the 0.05 cutoff, the sampling error at 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin8.16 bits (60% of the maximum); top-1 margin <0.1%Without a linked gene18% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes3 present, 2 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 5
    },
    "syn5-forty-terms": {
@@ -656,17 +676,17 @@
      "5 Neurodevelopmental disorder with behavioral, ear, and skeletal abnormalities OMIM:621263 FEM1B 1.7% 1.9 Rule out",
      "6 Multiple mitochondrial dysfunctions syndrome 9B OMIM:620887 FDXR 1.6% 1.0 Rule out",
      "7 Kabuki syndrome 1 OMIM:147920 KDM6A, KMT2D 1.5% 0.8 Rule out",
-     "8 Fanconi anemia ORPHA:84 BRCA1, BRCA2, BRIP1, ERCC4, +19 1.4% 1.5 Rule out",
+     "8 Fanconi anemiapossible duplicate Same name as OMIM:227650, listed separately in the index. ORPHA:84 BRCA1, BRCA2, BRIP1, ERCC4, +19 1.4% 1.5 Rule out",
      "9 ReNU syndrome OMIM:620851 RNU4-2 1.2% 1.0 Rule out",
      "10 ALG12-CDG ORPHA:79324 ALG12 1.2% 1.7 Rule out",
      "11 Alstr\u00f6m syndrome ORPHA:64 ALMS1 1.1% 1.3 Rule out",
      "12 Peroxisome biogenesis disorder 1A (Zellweger) OMIM:214100 PEX1 1.1% 1.1 Rule out",
      "13 Neurodevelopmental disorder with hypotonia and dysmorphic facies OMIM:619503 GNB2 1.0% 0.0 Rule out",
      "14 Williams-Beuren syndrome OMIM:194050 ELN, MLXIPL 0.9% 1.0 Rule out",
-     "15 Wiedemann-Rautenstrauch syndrome ORPHA:3455 POLR3A 0.9% 0.3 Rule out"
+     "15 Wiedemann-Rautenstrauch syndromepossible duplicate Same name as OMIM:264090, listed separately in the index. ORPHA:3455 POLR3A 0.9% 0.3 Rule out"
     ],
-    "export_bytes": 228217,
-    "export_sha256": "af8b66153b07124b4e11b987767e7dcc9623e110af396d46dab3082da49f619e",
+    "export_bytes": 228262,
+    "export_sha256": "ad18718195b22487eb7db72b52b4cddfbcec4f2e83acfd47d8ccf8dd9f32c567",
     "genes": [
      "1ZFX4.1% Intellectual developmental disorder, X-linked syndromic 37",
      "2KDM6B2.4% Stolerman neurodevelopmental syndrome",
@@ -709,7 +729,7 @@
      "Feeding difficultiessupports Intellectual developmental disorder, X-linked syndromic 37 HP:0011968 0.5656% Present Absent"
     ],
     "status": "abstained",
-    "summary": "Open-world testNot better than random sets (p = 0.475, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin9.17 bits (67% of the maximum); top-1 margin 1.7%Without a linked gene16% of the disease probabilityPhenotypes40 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "summary": "Open-world testNot better than random sets (p = 0.475, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin9.17 bits (67% of the maximum); top-1 margin 1.7%Without a linked gene16% of the disease probability sits on diseases that have no gene linked in this index. That share goes to no gene, so the genes\u2019 probabilities together fall short of 100% by the same amount. Rows of these diseases are marked \u201cno linked gene\u201d in the Diseases table.Phenotypes40 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
     "terms_in_list": 40
    }
   },

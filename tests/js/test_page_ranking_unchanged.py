@@ -1,16 +1,26 @@
 """IMP13 changes markup, styles and scripts around the result, never a number or a rank.
 
-tests/fixtures/page_ranking_before_imp13.json holds what the page of commit df8f0ad (the base of IMP13) showed for thirteen SYNTHETIC phenotype lists:
-the ranked rows of the gene, disease, next-phenotype and hypothesis tables as text, the summary, and the size and sha256 of the text that "Copy results as
-JSON" puts on the clipboard. The tests set the same lists on the page of this tree and compare. The export hash covers the whole result with its
-provenance and input blocks, so one changed digit anywhere fails it; the readable parts are compared first so that a failure says what moved.
+tests/fixtures/page_ranking_before_imp13.json holds what the page showed for thirteen SYNTHETIC phenotype lists: the ranked rows of the gene, disease,
+next-phenotype and hypothesis tables as text, the summary, and the size and sha256 of the text that "Copy results as JSON" puts on the clipboard. The tests set
+the same lists on the page of this tree and compare. The export hash covers the whole result with its provenance, input and data-notice blocks, so one changed
+digit anywhere fails it; the readable parts are compared first so that a failure says what moved.
 
-The fixture was made by tests/js/a11y_check.mjs (scenario page_ranking) against an export of that commit's web/ (GENOARCH_WEB_DIR). Needs jsdom.
+History of the fixture. IMP13 made it from the page of commit df8f0ad (the base of IMP13). The integration (INT03) regenerated it on the merged page, because
+IMP12 changed the wording of the summary, added a "possible duplicate" note to some disease rows and added data_notice.knowledge to the export, and IMP13 did
+not know of any of that. Before replacing it, INT03 ran both pages on the same thirteen lists: the old page reproduced the old fixture for all thirteen, the
+two pages differed only by those three additions, and the rank, percentage and likelihood-ratio text of every row was identical (the engine file, index,
+calibration and method card are byte-identical between df8f0ad and the merged tree, and tests/js/test_ranking_unchanged.py passes). The fixture keeps, in
+"previous_fixture", the hash of the file it replaced and one digest per list of the number tokens of the old rows; test_the_numbers_are_those_of_the_fixture_it_replaced
+recomputes the digests from the new rows, so the claim stays checkable after the old file is gone from the working tree.
+
+The fixture is made by tests/js/a11y_check.mjs (scenario page_ranking) on this tree's web/. Needs jsdom (except the first two tests).
 The engine itself is covered by tests/js/test_ranking_unchanged.py (IMP10), which this file does not repeat.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 
 from a11y_helpers import FIXTURES, a11y_session, real_index_or_skip  # noqa: F401
 
@@ -26,10 +36,34 @@ def compare(name: str, before: dict, now: dict) -> None:
 
 
 def test_the_fixture_is_synthetic_and_covers_both_indexes():
-    assert GOLDEN["base_commit"] == "df8f0ad" and "SYNTHETIC" in GOLDEN["note"]
+    assert re.fullmatch(r"[0-9a-f]{7,40}", GOLDEN["base_commit"]) and GOLDEN["previous_fixture"]["base_commit"] == "df8f0ad" and "SYNTHETIC" in GOLDEN["note"]
     assert len(GOLDEN["mini"]["patients"]) == 5 and len(GOLDEN["real"]["patients"]) == 8
     assert any(len(p["absent"]) for key in ("mini", "real") for p in GOLDEN[key]["patients"])  # the Absent control is part of the comparison
     assert any(len(p["present"]) == 40 for p in GOLDEN["real"]["patients"])  # and a long list
+
+
+TOKEN = re.compile(r"<?-?\d+(?:\.\d+)?%?")
+DUPLICATE_NOTE = re.compile(r"possible duplicate Same name as [A-Z]+:\d+, listed separately in the index\.")  # IMP12: added to a disease row, no number of the row
+NO_GENE_SENTENCE = re.compile(r" sits on diseases that have no gene linked in this index\. That share goes to no gene, so the genes’ probabilities together fall short of 100% by the same amount\. Rows of these diseases are marked “no linked gene” in the Diseases table\.")  # IMP12: added to the summary
+
+
+def number_digest(block: dict) -> str:
+    """sha256 of every number token (ranks, percentages, scores, likelihood ratios, identifiers) of the four tables and the summary, with the two IMP12 additions left out."""
+    tokens: list[str] = []
+    for field in ("genes", "diseases", "next", "hypotheses"):
+        for row in block[field]:
+            tokens += TOKEN.findall(DUPLICATE_NOTE.sub("", row))
+    tokens += TOKEN.findall(NO_GENE_SENTENCE.sub("", block["summary"]))
+    tokens += [str(block["terms_in_list"]), str(block["status"])]
+    return hashlib.sha256("\n".join(tokens).encode()).hexdigest()
+
+
+def test_the_numbers_are_those_of_the_fixture_it_replaced():
+    """The ranks, percentages and likelihood ratios of every row of the thirteen lists are the ones of the fixture made before IMP12 and IMP13."""
+    before = GOLDEN["previous_fixture"]["numbers_sha256"]
+    now = {f"{key}/{name}": number_digest(block) for key in ("mini", "real") for name, block in GOLDEN[key]["expected"].items()}
+    assert len(before) == len(now) == 13
+    assert now == before
 
 
 def test_the_page_shows_the_same_ranking_on_the_mini_index_as_before_imp13(a11y):
