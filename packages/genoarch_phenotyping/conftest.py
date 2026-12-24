@@ -4,7 +4,7 @@
 * The hypothesis property tests are skipped at collection time when hypothesis is not installed.
 * Every test runs with outgoing connections refused, unless the environment sets GENOARCH_ALLOW_NETWORK=1 (no test here needs it).
 * Session fixtures: the mini engine (the repository's 18-term fixture), the real engine (skipped when the index is not built), and the
-  proposer built on each.
+  proposer and normaliser built on each.
 """
 import importlib.util
 import json
@@ -24,7 +24,7 @@ for entry in reversed((PACKAGE_DIR, ROOT / "core", ROOT / "packages" / "genoarch
 from genoarch_core.engine import Engine  # noqa: E402
 from genoarch_core.index_io import read_index, write_index  # noqa: E402
 from genoarch_core.knowledge import KnowledgeBase  # noqa: E402
-from genoarch_phenotyping import LexicalProposer  # noqa: E402
+from genoarch_phenotyping import LexicalProposer, Normaliser  # noqa: E402
 
 MINI = ROOT / "tests" / "fixtures" / "mini"
 REAL_INDEX = ROOT / "web" / "data" / "index.json.gz"
@@ -81,3 +81,11 @@ def real_proposer(real_engine):
     return LexicalProposer.from_kb(real_engine.kb)
 
 
+@pytest.fixture(scope="session")
+def mini_normaliser(mini_engine):
+    return Normaliser(mini_engine)
+
+
+@pytest.fixture(scope="session")
+def real_normaliser(real_engine):
+    return Normaliser(real_engine)
