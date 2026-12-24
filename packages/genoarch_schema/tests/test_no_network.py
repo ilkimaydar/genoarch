@@ -60,6 +60,7 @@ def test_no_module_of_the_package_calls_a_dynamic_import_or_an_environment_reade
 WORKED_FLOW = """
 import sys
 sys.path.insert(0, sys.argv[1])
+import importlib.metadata  # pydantic calls it at the first model class; on Python 3.11 and 3.12 it imports socket itself (INT01)
 sys.modules['socket'] = None  # any import of socket from here on raises ImportError
 import genoarch_schema as g
 case = g.CaseSpec.model_validate({
