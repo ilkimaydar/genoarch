@@ -99,6 +99,12 @@
     el.textContent = same ? exampleNoteText(example.ex) : "";
   }
   let watcher = null;
+  // UX03-12: while the phenotype list is exactly an example set, a saved or copied result says so (input.source in the JSON file, one comment line in the CSV file).
+  // null for a list the visitor entered or changed, and for a list loaded from a link or a file.
+  function exampleSource() {
+    if (!(example && ctx && ctx.state && listSignature(ctx.state.terms) === example.signature)) return null;
+    return { kind: "built-in example set", key: example.ex.key, label: example.ex.label, note: "terms chosen for this page, not a patient" };
+  }
   function exampleLoaded(ex) {
     const d = page(); if (!d || !ex || !ctx || !ctx.state) return;
     example = { ex, signature: listSignature(ctx.state.terms) };
@@ -274,6 +280,8 @@
     const lines = String(csv).split("\r\n"), at = lines.findIndex((l) => l.startsWith("# columns:"));
     if (at < 0) return csv;
     lines.splice(at, 0, `# knowledge_as_of: ${knowledgeAsOf(metaOf(state))}`);
+    const src = exampleSource();
+    if (src) lines.splice(at + 1, 0, `# input_source: ${src.kind} “${src.label}” (key ${src.key}), ${src.note}`);
     return lines.join("\r\n");
   }
   // The manifest: a read-only record of the one data release this build holds, made from the provenance block (which reads the index and calibration metadata).
@@ -337,7 +345,7 @@
     try { renderKnowledge(state); } catch (e) { /* likewise */ }
   }
 
-  return { UNKNOWN, nameKey, nameGroups, diseaseFlags, idList, noGeneHtml, flagLegend, exampleMessage, exampleNoteText, exampleLoaded, decorateDiseases,
+  return { UNKNOWN, nameKey, nameGroups, diseaseFlags, idList, noGeneHtml, flagLegend, exampleMessage, exampleNoteText, exampleLoaded, exampleSource, decorateDiseases,
     howToSentences, afterMethod, serverDetectionOn, workedExample, workedExampleText, citeLines, knowledgeAsOf, knowledgeSentence, knowledgeSentenceFor, knowledgeLine,
     csvWithKnowledge, buildManifest, REFERENCES, start, afterResults };
 });

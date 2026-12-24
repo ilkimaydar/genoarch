@@ -245,10 +245,12 @@
   // F17: the sentence on the Legal page and in the export. The version is the one in the metadata of the index that produced the result.
   const derivedSentence = () => `The index is derived from HPO release ${state.engine.kb.meta.ontology_version}; see Data card.`;
   // What "Copy results as JSON" puts on the clipboard: the result as computed, with engine and status first, then the data notice (derived index, HPO statement and citation).
+  // UX03-12: a result computed from a built-in example set carries input.source, so an archived file cannot be taken for a case.
+  const inputWithSource = (input) => { const src = FU && FU.exampleSource ? FU.exampleSource() : null; return input && src ? Object.assign({}, input, { source: src }) : input; };
   const exportDocument = (res) => Object.assign({ format: res.format, schema_version: res.schema_version, engine: res.engine, status: res.status,
     research_use_only: res.research_use_only || GE.RESEARCH_USE_ONLY, provenance: res.provenance,
     data_notice: { index: derivedSentence(), hpo_statement: HPO_NOTICE.statement, hpo_citation: HPO_NOTICE.citation, knowledge: FU ? FU.knowledgeSentenceFor(state) : undefined },
-    input: state.input }, res);
+    input: inputWithSource(state.input) }, res);
 
   // F31: with a worker the ranking is computed first, without random patients, and shown as provisional; the abstention test follows (see armNull). `only.final`
   // asks for the complete analysis in one step: a saved file is compared with the final ranking and status.
