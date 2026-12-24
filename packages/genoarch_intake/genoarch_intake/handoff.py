@@ -121,8 +121,13 @@ class TranscriptMapper(Protocol):
     def map_c_to_g(self, request: HandoffRequest, snapshot: TranscriptSnapshotRef) -> Optional[str]: ...
 
 
-def build_requests(case: CaseSpec, intake: CaseIntake) -> list[HandoffRequest]:
-    """One request per reported variant, in the intake's order, with the case's assembly and the report year of the variant's test."""
+def build_requests(case: CaseSpec, intake: Optional[CaseIntake]) -> list[HandoffRequest]:
+    """One request per reported variant, in the intake's order, with the case's assembly and the report year of the variant's test.
+
+    A case without an intake has no reported variants, so it has no requests.
+    """
+    if intake is None:
+        return []
     years = {test.test_id: test.report_year for test in case.prior_tests}
     return [
         HandoffRequest(
@@ -224,8 +229,8 @@ class Handoff:
             counts[outcome.status] = counts.get(outcome.status, 0) + 1
         return HandoffReport(snapshot_id=None if self.snapshot is None else self.snapshot.snapshot_id, outcomes=outcomes, counts=dict(sorted(counts.items())))
 
-    def run(self, case: CaseSpec, intake: CaseIntake) -> HandoffReport:
-        """The outcomes for every reported variant of the intake."""
+    def run(self, case: CaseSpec, intake: Optional[CaseIntake]) -> HandoffReport:
+        """The outcomes for every reported variant of the intake (an empty report when there is no intake)."""
         return self.report(build_requests(case, intake))
 
 

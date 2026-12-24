@@ -359,12 +359,14 @@ def _done_summary(case: CaseSpec, intake: CaseIntake, result: TriageResult) -> D
     )
 
 
-def build_ledger(case: CaseSpec, intake: CaseIntake, result: TriageResult, declines: Iterable[DeclineRecord] = ()) -> IntakeLedger:
-    """The answers ledger for a case that passed the schema checks (`result` is its triage result).
+def build_ledger(case: CaseSpec, intake: Optional[CaseIntake], result: TriageResult, declines: Iterable[DeclineRecord] = ()) -> IntakeLedger:
+    """The answers ledger for a case that passed the schema checks (`result` is its triage result). Raises `ValueError` when there is no intake.
 
     A decline applies only to an item that is UNKNOWN: a decline of an answered item, of an item that does not apply to the case, or of a test or variant
     that does not exist is ignored and noted. Ancestry already declared DECLINED in the intake stays DECLINED.
     """
+    if intake is None:
+        raise ValueError("the intake ledger needs an intake and the case has none")
     entries = _answers(case, intake, result)
     index = {(e.key, e.subject): i for i, e in enumerate(entries)}
     applied: list[DeclineRecord] = []

@@ -287,3 +287,9 @@ def test_is_c_form_is_true_only_for_a_versioned_nm_coding_change():
 
 def test_the_module_imports_nothing_that_reaches_the_network_the_environment_or_the_disk():
     assert not imported_top_level(handoff) & {"socket", "urllib", "requests", "http", "httpx", "os", "subprocess", "pathlib", "ssl", "asyncio"}
+
+
+def test_a_case_without_an_intake_has_no_requests_and_an_empty_report():
+    case, _ = build()
+    assert build_requests(case, None) == []
+    assert Handoff().run(case, None) == HandoffReport(outcomes=[], counts={})

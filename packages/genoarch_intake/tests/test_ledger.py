@@ -442,3 +442,9 @@ def test_the_plan_is_the_same_bytes_every_time():
 
 def test_the_module_imports_nothing_that_reads_the_clock_the_environment_or_the_network():
     assert not imported_top_level(ledger) & {"datetime", "time", "os", "socket", "urllib", "requests", "http", "subprocess", "random"}
+
+
+def test_a_case_without_an_intake_has_no_ledger_and_the_error_says_so():
+    case, intake, result = triaged()
+    with pytest.raises(ValueError, match="needs an intake"):
+        build_ledger(case, None, result)
