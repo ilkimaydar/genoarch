@@ -72,6 +72,8 @@ Counts are as printed by pytest. "Own session" means `python -m pytest -q packag
 | Sum of the seven | 5540 passed, 6 skipped | 5540 passed, 6 skipped | 5540 passed, 6 skipped |
 
 The schema package's Python 3.13 run was made before the Python 3.12 test fix (cbd8e92) and the other two after it; the fix changes the text of one test and not the test count (the fixed test also passes on 3.13).
+The six skipped tests need inputs that are not in the repository: five need `GENOARCH_SPEC_DIR` to point at the plan's stages folder (the comparisons with the S01 worked example and variant B, the governance record and two SF6 files), one needs a Phenopacket Store release folder. With the stages folder set, the three test files that hold the five give `281 passed` and no skip (run on Python 3.13); the sixth was not run. `make test` itself (the root suite, then the loop over the seven packages) was run on Python 3.12.3 inside a network-less namespace: root `982 passed, 1 skipped, 1 warning in 54.20s`, then the seven sessions with the counts above, exit 0.
+
 IMP02 printed `790 passed, 1 skipped` for the dag package alone; here the one skipped cross-check against the schema package runs, giving 791 passed.
 
 Root suite (`python -m pytest -q` at the repository root, with the DOM tests' jsdom found at `/tmp/imp08_jsdom`):
