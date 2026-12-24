@@ -82,6 +82,20 @@ SCENARIOS.provenance = (spec) => {
     nothing: GE.provenanceBlock({}), unknown: GE.UNKNOWN };
 };
 
+// F20: the pure file helpers. spec.cells: values for csvCell; spec.names: [{ doc, ext }] for downloadName; spec.docs: export documents for resultToCsv;
+// spec.texts: [{ name, text }] for readSavedResult; spec.compare: [{ saved, res }] for compareRankings.
+SCENARIOS.export_helpers = (spec) => {
+  const { GE, engine } = load(spec), out = {};
+  out.cells = (spec.cells || []).map((v) => GE.csvCell(v));
+  out.names = (spec.names || []).map((c) => GE.downloadName(c.doc, c.ext));
+  out.csv = (spec.docs || []).map((doc) => GE.resultToCsv(doc));
+  out.read = (spec.texts || []).map((c) => Object.assign({ name: c.name }, GE.readSavedResult(engine, c.text)));
+  out.compare = (spec.compare || []).map((c) => GE.compareRankings(c.saved, c.res));
+  out.constants = { SAVED_MAX_BYTES: GE.SAVED_MAX_BYTES, SAVED_MAX_TERMS: GE.SAVED_MAX_TERMS, CSV_COLUMNS: GE.CSV_COLUMNS, SUPPORTED: GE.SUPPORTED_SCHEMA_VERSIONS,
+    FORMAT: GE.RESULT_FORMAT, SCHEMA_VERSION: GE.SCHEMA_VERSION };
+  return out;
+};
+
 SCENARIOS.broad_terms = (spec) => {
   const { GE, engine } = load(spec), out = { threshold: GE.broadThreshold(engine), eig_min_ic: engine.settings({}).eig_min_ic, terms: {} };
   for (const id of spec.ids || []) out.terms[id] = GE.broadInfo(engine, id, spec.threshold);

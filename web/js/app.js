@@ -223,7 +223,7 @@
   async function run() {
     if (!state.engine) return;
     const present = state.terms.filter((t) => t.status === "present").map(sentId), absent = state.terms.filter((t) => t.status === "absent").map(sentId);
-    if (!present.length) { state.pending = null; $("#results").hidden = true; setStatus("Add at least one present phenotype to see a ranking."); return; }
+    if (!present.length) { state.pending = null; $("#results").hidden = true; setStatus("Add at least one present phenotype to see a ranking."); return null; }
     const token = ++state.token, snapshot = state.terms.map((t) => Object.assign({}, t));
     setStatus("Analyzing…");
     await new Promise((r) => setTimeout(r, 20));
@@ -236,10 +236,11 @@
         if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : "The server rejected the request.");
         res = j;
       } else res = state.engine.analyze(present, absent, opts);
-      if (token !== state.token) return;
+      if (token !== state.token) return null;
       state.result = withProvenance(withStatus(res)); state.input = inputBlock(snapshot); state.selected = 0;
       renderResults();
-    } catch (e) { if (token !== state.token) return; /* a newer analysis owns the status line */ state.pending = null; setStatus(e.message || String(e), true); $("#results").hidden = true; }
+      return state.result;
+    } catch (e) { if (token !== state.token) return null; /* a newer analysis owns the status line */ state.pending = null; setStatus(e.message || String(e), true); $("#results").hidden = true; return null; }
   }
   // F24 (WCAG 2.4.3): Rule out, Present and Absent in the next-phenotype table, and Restore re-render the page, which removes the button that
   // had focus. The action says what changed (said in the status region once the ranking is drawn) and, for a keyboard activation, where focus
@@ -482,7 +483,7 @@
     });
     $("#show-candidates").addEventListener("click", () => { state.showCandidates = !state.showCandidates; applyFold(); syncScrollSoon(); });
     $("#clear-terms").addEventListener("click", () => { state.terms = []; state.excluded = []; renderTerms(); renderExcluded(); schedule(); });
-    setupPermalink();
+    setupPermalink(); setupExport(); setupLoad();
     document.querySelectorAll('input[name="universe"]').forEach((r) => r.addEventListener("change", () => { if (!state.betaTouched) $("#beta-input").value = fittedBeta(); schedule(); }));
     $("#mode-select").addEventListener("change", () => { if (!state.betaTouched) $("#beta-input").value = fittedBeta(); schedule(); });
     $("#beta-input").addEventListener("input", () => { state.betaTouched = true; updateBetaNote(); schedule(); });
@@ -526,6 +527,76 @@
     renderTerms(); renderExcluded(); say(r.message);
     if (!atFirstLoad) schedule();
     return true;
+  }
+  // F20: the files this page makes and reads. A download is a Blob made in this browser and handed to the browser's own save step: nothing is sent anywhere.
+  // The JSON file holds exactly the text "Copy results as JSON" copies; the CSV file holds the ranked tables with the provenance block and the research-use-only
+  // sentence in lines that begin with #. Both are made from the result on the screen, never from a new analysis.
+  const sizeText = (n) => (n < 1000 ? `${n} bytes` : `${(n / 1000).toFixed(n < 100000 ? 1 : 0)} KB`);
+  function saveFile(name, mime, text) {
+    const blob = new Blob([text], { type: mime }), url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name; a.rel = "noopener"; a.hidden = true;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000); // a browser that saves late still finds the file
+    return blob.size;
+  }
+  function setupExport() {
+    const note = $("#copy-note");
+    const download = (ext) => {
+      if (!state.result) { note.textContent = "There is no result to download yet. Add a present phenotype first."; return; }
+      const doc = exportDocument(state.result), name = GE.downloadName(doc, ext);
+      const text = ext === "csv" ? GE.resultToCsv(doc) : JSON.stringify(doc, null, 1);
+      try {
+        const size = saveFile(name, ext === "csv" ? "text/csv;charset=utf-8" : "application/json;charset=utf-8", text);
+        note.textContent = `Saved ${name} (${sizeText(size)}). It was made in this browser from the result shown; nothing was sent. Your browser may ask where to keep it.`;
+      } catch (err) { note.textContent = "The browser blocked the download. Use Copy results as JSON instead."; }
+    };
+    $("#download-json").addEventListener("click", () => download("json"));
+    $("#download-csv").addEventListener("click", () => download("csv"));
+  }
+  // The settings a saved file asks for, put into the controls of the page (the reader already checked each value). The absent weight is put in only when it is
+  // not the fitted one for the chosen mode and sources, so a file made at the fitted setting leaves the field following the fitted value as before.
+  function applySavedSettings(s) {
+    const notes = [];
+    if (s.universe) { const radio = document.querySelector(`input[name="universe"][value="${s.universe}"]`); if (radio) radio.checked = true; }
+    if (s.mode) $("#mode-select").value = s.mode;
+    if (s.null_samples !== undefined) {
+      const sel = $("#null-select"), has = Array.from(sel.options).some((o) => o.value === String(s.null_samples));
+      if (has) sel.value = String(s.null_samples); else notes.push(`The saved number of random patients (${s.null_samples}) is not offered in this page, so ${sel.value} stays.`);
+    }
+    const fitted = fittedBeta();
+    if (s.beta !== undefined && Math.abs(s.beta - fitted) > 1e-9) { state.betaTouched = true; $("#beta-input").value = String(s.beta); }
+    else { state.betaTouched = false; $("#beta-input").value = fitted; }
+    updateBetaNote();
+    return notes;
+  }
+  // Read a saved results file: refuse it with a message (the list stays as it was) or replace the list, the settings and the ruled-out diseases by the file's,
+  // compute the ranking again and say whether it matches the saved one. The saved ranking is never shown as if it were current.
+  async function loadSaved(text) {
+    if (!state.engine) { say("The HPO index is not loaded yet, so the file cannot be read. Try again in a moment. Nothing was loaded."); return; }
+    const r = GE.readSavedResult(state.engine, text);
+    if (!r.ok) { say(r.message); return; }
+    state.terms = r.terms.map((t) => ({ id: t.id, name: t.name, status: t.status, input_id: t.input_id || null }));
+    state.excluded = r.excluded.slice();
+    const extra = applySavedSettings(r.settings);
+    renderTerms(); renderExcluded();
+    clearTimeout(state.timer);
+    const res = await run();
+    const cmp = res ? GE.compareRankings(r.saved, res) : null;
+    say(r.message + (extra.length ? ` ${extra.join(" ")}` : "") + (cmp && cmp.checked ? ` ${cmp.message}` : ""));
+  }
+  function setupLoad() {
+    const input = $("#load-file");
+    $("#load-saved").addEventListener("click", () => input.click());
+    input.addEventListener("change", () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.size > GE.SAVED_MAX_BYTES) { say(`The file is larger than ${GE.SAVED_MAX_BYTES / 1000000} MB, far more than a results file from this page. Nothing was loaded.`); input.value = ""; return; }
+      const reader = new FileReader();
+      reader.onload = () => { input.value = ""; loadSaved(String(reader.result)); }; // clearing the field lets the same file be chosen again
+      reader.onerror = () => { input.value = ""; say("The file could not be read. Nothing was loaded."); };
+      reader.readAsText(file);
+    });
   }
   function applyDefaults() {
     const s = state.engine.settings({});

@@ -1058,6 +1058,149 @@
     };
   }
 
+  // =====================================================================================================================================
+  // F20: the files the page makes and reads. Pure functions: the page does the Blob, the download and the file input.
+  // =====================================================================================================================================
+  const SAVED_MAX_BYTES = 5000000, SAVED_MAX_TERMS = 300, SAVED_MAX_EXCLUDED = 200;
+  const CSV_COLUMNS = ["table", "rank", "id", "name", "probability", "score", "z_null", "linked", "eig_bits", "p_present", "note"];
+  const oneLine = (v) => String(v == null ? "" : v).replace(/\s*[\r\n]+\s*/g, " ");
+
+  // One cell of the CSV file (RFC 4180 quoting). Text that a spreadsheet would read as a formula, that is text starting with =, +, - or @, or with a tab or a
+  // carriage return, gets a leading apostrophe. Numbers are written in full and never changed, so a negative number stays a number.
+  function csvCell(v) {
+    if (v === null || v === undefined) return "";
+    if (typeof v === "number") return Number.isFinite(v) ? String(v) : "";
+    let t = String(v);
+    if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+    return /[",\r\n]/.test(t) || /^\s|\s$/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+  }
+  const joinNames = (xs, f) => (Array.isArray(xs) ? xs.map(f).join("; ") : "");
+
+  // The ranked tables of an exported result as one CSV file (lines end in CRLF, UTF-8, no byte-order mark). The lines that start with "# " come first and say what
+  // the file is: the research-use-only sentence, the status, the provenance block and the data notice. The table starts at the line that begins with "table,".
+  // Columns: table (query, gene, disease, next_phenotype or hypothesis), rank, id, name, probability, score, z_null, linked, eig_bits, p_present, note.
+  function resultToCsv(doc) {
+    const prov = isObject(doc.provenance) ? doc.provenance : {}, cal = isObject(prov.calibration) ? prov.calibration : {}, st = isObject(doc.settings) ? doc.settings : {};
+    const notice = isObject(doc.data_notice) ? doc.data_notice : {}, lines = [];
+    const meta = (k, v) => lines.push(`# ${k}: ${oneLine(v === undefined ? UNKNOWN : v)}`);
+    lines.push('# Genoarch results, CSV export. Lines that start with # describe the file; the table starts at the line that begins with "table,".');
+    meta("research_use_only", doc.research_use_only);
+    meta("format", doc.format); meta("schema_version", doc.schema_version); meta("status", doc.status);
+    if (doc.status === "abstained") meta("status_note", "the phenotypes match no disease better than random phenotype sets, so there is no top gene or disease; the rows below are candidates listed for completeness");
+    for (const k of ["engine", "tool_version", "tool_commit", "computed_by", "hpo_ontology_release", "hpo_annotation_release", "index_build_date"]) meta(k, prov[k]);
+    if (Array.isArray(prov.input_files)) for (const f of prov.input_files) meta("input_file_sha256", `${f.name} ${f.sha256}`); else meta("input_files", prov.input_files);
+    meta("calibration_created_utc", cal.created_utc); meta("calibration_variant", cal.variant); meta("calibration_fitted_on", `${oneLine(cal.fitted_on)}, ${oneLine(cal.fitted_on_cases)} cases`);
+    meta("settings", `mode ${st.mode}; disease sources ${st.universe}; T ${st.T}; absent weight ${st.beta}; w ${st.w}; random patients ${st.null_samples}`);
+    meta("ruled_out_diseases", Array.isArray(st.excluded_diseases) && st.excluded_diseases.length ? st.excluded_diseases.join("; ") : "none");
+    meta("data_notice", notice.index); meta("hpo_statement", notice.hpo_statement); meta("hpo_citation", notice.hpo_citation);
+    meta("columns", "id is an HPO term (query, next_phenotype), an NCBI Gene id (gene) or a disease id (disease); probability is the model probability, not a diagnosis; " +
+      "z_null is the disease score standardised against the random-patient null; linked lists the genes of a disease or the diseases of a gene; eig_bits is the expected information gain in bits; " +
+      "p_present is the model probability that the phenotype is present");
+    lines.push(CSV_COLUMNS.join(","));
+    const row = (o) => lines.push(CSV_COLUMNS.map((c) => csvCell(o[c])).join(","));
+    const terms = isObject(doc.input) && Array.isArray(doc.input.terms) ? doc.input.terms : [];
+    terms.forEach((t, k) => row({ table: "query", rank: k + 1, id: t.resolved_id, name: t.name,
+      note: `${t.role}${t.replaced ? `; entered as ${t.input_id}, an obsolete or alternate identifier` : ""}${t.uninformative ? "; uninformative term" : ""}` }));
+    (doc.genes || []).forEach((g) => row({ table: "gene", rank: g.rank, id: g.ncbi, name: g.symbol, probability: g.posterior, linked: joinNames(g.diseases, (d) => d.name),
+      note: Array.isArray(g.diseases) && g.n_diseases > g.diseases.length ? `${g.n_diseases} linked diseases, the first ${g.diseases.length} listed` : "" }));
+    (doc.diseases || []).forEach((d) => row({ table: "disease", rank: d.rank, id: d.id, name: d.name, probability: d.posterior, score: d.score, z_null: d.z_null, linked: Array.isArray(d.genes) ? d.genes.join("; ") : "" }));
+    (doc.next_phenotypes || []).forEach((x, k) => row({ table: "next_phenotype", rank: k + 1, id: x.id, name: x.name, linked: joinNames(x.supports, (y) => y.name), eig_bits: x.eig_bits, p_present: x.p_present }));
+    (doc.hypotheses || []).forEach((h, k) => row({ table: "hypothesis", rank: k + 1, name: h.symbol, score: h.score, linked: joinNames(h.known_diseases, (d) => d.name), note: `${h.n_evidence} matching terms` }));
+    return lines.join("\r\n") + "\r\n";
+  }
+
+  // A file name made of letters, digits and hyphens before the dot: genoarch-results, then the HPO ontology release when the result states one.
+  function downloadName(doc, ext) {
+    const clean = (x) => String(x).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const rel = doc && isObject(doc.provenance) && typeof doc.provenance.hpo_ontology_release === "string" ? clean(doc.provenance.hpo_ontology_release).slice(0, 40).replace(/-+$/, "") : "";
+    return ["genoarch-results"].concat(rel && rel !== UNKNOWN ? ["hpo", rel] : []).join("-") + "." + (clean(ext).toLowerCase() || "txt");
+  }
+
+  // Read a results file saved from this page (Download JSON, or a copy of it). Strict: the text must be JSON, an object with format "genoarch-result" and a
+  // schema_version this page lists; anything else is refused with a message and nothing is loaded. What is restored is the phenotype list (with the identifiers as
+  // entered), the settings and the ruled-out diseases; the ranking is not taken from the file but computed again with this page's data, so a file made with another
+  // HPO release or calibration is never shown as current. The notes say where the file and this page differ.
+  function readSavedResult(engine, text) {
+    const refuse = (message) => ({ ok: false, message: `${message} Nothing was loaded.`, terms: [], excluded: [], settings: {}, notes: [], skipped: [], saved: null });
+    const raw = String(text == null ? "" : text).replace(/^\uFEFF/, "");
+    if (raw.length > SAVED_MAX_BYTES) return refuse(`The file is larger than ${SAVED_MAX_BYTES / 1000000} MB, far more than a results file from this page.`);
+    let doc;
+    try { doc = JSON.parse(raw); } catch (e) { return refuse("The file is not valid JSON."); }
+    if (!isObject(doc)) return refuse("The file is JSON but not a results file: it is not an object.");
+    if (doc.format === undefined && doc.schema_version === undefined) {
+      return refuse("The file has no format and no schema_version. Results copied before these were added cannot be loaded; copy or download them again from this page.");
+    }
+    const show = (v) => clip(JSON.stringify(v), 30);
+    if (doc.format !== RESULT_FORMAT) {
+      return refuse(doc.format === undefined ? "The file has no format field, so it is not a results file made by this page." :
+        `The file is not a Genoarch results file: its format is ${show(doc.format)}, not "${RESULT_FORMAT}".`);
+    }
+    if (typeof doc.schema_version !== "string" || !SUPPORTED_SCHEMA_VERSIONS.includes(doc.schema_version)) {
+      return refuse(`${doc.schema_version === undefined ? "The file has no schema_version" : `The file has schema_version ${show(doc.schema_version)}`}; this page reads schema_version ${SUPPORTED_SCHEMA_VERSIONS.join(", ")} only.`);
+    }
+    if (!isObject(doc.input) || !Array.isArray(doc.input.terms)) return refuse("The file has no input.terms list, so it holds no phenotypes to restore.");
+    if (doc.input.terms.length > SAVED_MAX_TERMS) return refuse(`The file lists ${doc.input.terms.length} phenotypes; this page reads at most ${SAVED_MAX_TERMS}.`);
+    if (isObject(doc.settings) && Array.isArray(doc.settings.excluded_diseases) && doc.settings.excluded_diseases.length > SAVED_MAX_EXCLUDED) {
+      return refuse(`The file lists ${doc.settings.excluded_diseases.length} ruled-out diseases; this page reads at most ${SAVED_MAX_EXCLUDED}.`);
+    }
+    const entries = doc.input.terms.map((t, k) => {
+      if (!isObject(t)) return { token: `entry ${k + 1}`, bad: "it is not an object" };
+      const token = typeof t.input_id === "string" && t.input_id.trim() ? t.input_id : t.resolved_id;
+      if (t.role !== "present" && t.role !== "absent") return { token: typeof token === "string" ? token : `entry ${k + 1}`, bad: "its role is not present or absent" };
+      if (typeof token !== "string" || !token.trim()) return { token: `entry ${k + 1}`, bad: "it has no identifier" };
+      return { token, status: t.role };
+    });
+    const out = resolveEntries(engine, entries), notes = out.notes.slice(), settings = {};
+    const st = isObject(doc.settings) ? doc.settings : {};
+    if (st.mode !== undefined) { if (MODES.includes(st.mode)) settings.mode = st.mode; else notes.push(`The saved similarity (${clip(JSON.stringify(st.mode), 24)}) is not one this page offers, so the page's setting stays.`); }
+    if (st.universe !== undefined) { if (typeof st.universe === "string" && Object.prototype.hasOwnProperty.call(UNIVERSES, st.universe)) settings.universe = st.universe; else notes.push(`The saved disease sources (${clip(JSON.stringify(st.universe), 24)}) are not ones this page offers, so the page's setting stays.`); }
+    if (st.beta !== undefined) { if (typeof st.beta === "number" && Number.isFinite(st.beta) && st.beta >= 0) settings.beta = st.beta; else notes.push("The saved absent weight is not a number of at least 0, so the page's setting stays."); }
+    if (st.null_samples !== undefined) { if (Number.isInteger(st.null_samples) && st.null_samples >= 0 && st.null_samples <= 1000) settings.null_samples = st.null_samples; else notes.push("The saved number of random patients is not a whole number from 0 to 1000, so the page's setting stays."); }
+    // The ruled-out diseases: ids this index knows are restored, the others are named.
+    const excluded = [];
+    if (Array.isArray(st.excluded_diseases)) {
+      const ids = st.excluded_diseases.filter((x) => typeof x === "string"), [found, missing] = engine.resolveDiseases(ids);
+      for (const d of found) excluded.push(engine.diseaseLabel(d));
+      if (missing.length) notes.push(`Ruled-out ${missing.length === 1 ? "disease" : "diseases"} not in this index and left out: ${withMore(missing.map((m) => clip(m, 40)), 6)}.`);
+    }
+    // Where the file and this page differ: data release, calibration, fitted values. The ranking is computed again either way.
+    const now = provenanceBlock({ engine }), pv = isObject(doc.provenance) ? doc.provenance : {}, pc = isObject(pv.calibration) ? pv.calibration : {};
+    const differ = [];
+    for (const [label, was, is] of [["HPO ontology release", pv.hpo_ontology_release, now.hpo_ontology_release], ["HPO annotation release", pv.hpo_annotation_release, now.hpo_annotation_release],
+      ["calibration file", pc.created_utc, now.calibration.created_utc], ["calibration variant", pc.variant, now.calibration.variant], ["engine", pv.engine, now.engine]]) {
+      if (was !== is) differ.push(`${label}: the file says ${clip(was === undefined ? UNKNOWN : was, 30)}, this page uses ${clip(is, 30)}`);
+    }
+    let fitted = null;
+    try { fitted = engine.settings({ mode: settings.mode, universe: settings.universe }); } catch (e) { fitted = null; }
+    if (fitted && typeof st.T === "number" && Math.abs(st.T - fitted.T) > 1e-9) differ.push(`fitted temperature T: the file says ${st.T}, this page uses ${fitted.T}`);
+    if (differ.length) notes.push(`This page's data differs from the file's (${differ.join("; ")}), so the ranking, which is computed again here, can differ from the saved one.`);
+    const nAbsent = out.terms.filter((t) => t.status === "absent").length;
+    const ok = out.terms.length > 0;
+    const message = ok ? `Loaded ${plural(out.terms.length, "phenotype")} (${out.terms.length - nAbsent} present, ${nAbsent} absent), the settings and ${plural(excluded.length, "ruled-out disease")} from the saved file, in place of the current list.` +
+      (out.counts.repeated ? ` ${plural(out.counts.repeated, "repeated entry", "repeated entries")} counted once.` : "") + skippedSentence(out.skipped) + (notes.length ? ` ${notes.join(" ")}` : "") + " The ranking was computed again here." :
+      `The file holds no phenotype this page can use.${skippedSentence(out.skipped)} Nothing was loaded.`;
+    const top = (key, f) => (Array.isArray(doc[key]) ? doc[key].slice(0, 20).filter(isObject).map(f) : []);
+    return { ok, message, terms: ok ? out.terms : [], excluded: ok ? excluded : [], settings: ok ? settings : {}, notes, skipped: out.skipped,
+      saved: ok ? { status: doc.status, diseases: top("diseases", (d) => [d.id, d.posterior]), genes: top("genes", (g) => [g.symbol, g.posterior]) } : null };
+  }
+
+  // Compare the ranking just computed with the one in a saved file: the same diseases in the same order with the same probabilities (to 1e-9), the same status.
+  // With the same data and settings the engine is deterministic, so a difference means the data or the settings are not the same.
+  function compareRankings(saved, res) {
+    if (!saved || !Array.isArray(saved.diseases) || !saved.diseases.length || !res || !Array.isArray(res.diseases)) return { checked: false, same: null, compared: 0, message: "" };
+    const n = Math.min(saved.diseases.length, res.diseases.length);
+    let why = null;
+    for (let k = 0; k < n && why === null; k++) {
+      const [id, p] = saved.diseases[k], d = res.diseases[k];
+      if (d.id !== id) why = `rank ${k + 1} is ${d.id} now and ${clip(id, 20)} in the file`;
+      else if (!(typeof p === "number" && Math.abs(p - d.posterior) <= 1e-9)) why = `the probability of ${id} differs`;
+    }
+    if (why === null && saved.status !== undefined && saved.status !== res.status) why = `the status is ${res.status} now and ${clip(saved.status, 20)} in the file`;
+    return { checked: true, same: why === null, compared: n,
+      message: why === null ? `The new ranking matches the saved one (${plural(n, "disease")} compared).` : `The new ranking differs from the saved one: ${why}.` };
+  }
+
   return { Engine, QueryError, ENGINE_VERSION, MODES, UNIVERSES, DEFAULTS, RESEARCH_USE_ONLY, fnv1a32, mulberry32, normalizeHpoId,
-    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste, readQuery, describeSearch, broadThreshold, broadInfo, broadWarning, permalinkPayload, readPermalink, PERMALINK_MAX, provenanceBlock, UNKNOWN, RESULT_FORMAT, SCHEMA_VERSION, SUPPORTED_SCHEMA_VERSIONS };
+    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste, readQuery, describeSearch, broadThreshold, broadInfo, broadWarning, permalinkPayload, readPermalink, PERMALINK_MAX, provenanceBlock, UNKNOWN, RESULT_FORMAT, SCHEMA_VERSION, SUPPORTED_SCHEMA_VERSIONS,
+    SAVED_MAX_BYTES, SAVED_MAX_TERMS, SAVED_MAX_EXCLUDED, CSV_COLUMNS, csvCell, resultToCsv, downloadName, readSavedResult, compareRankings };
 });

@@ -116,6 +116,26 @@ async function bootPage(spec) {
     await page.waitFor(() => (page.renders > before || document.getElementById("status").classList.contains("error")) && page.settled(), 20000, "analysis");
     await sleep(5);
   };
+  // F20: a download is an anchor with the download attribute that points at a blob: address. jsdom has neither a save step nor createObjectURL, so the
+  // address is made here (it names the Blob the page built) and the click is caught before jsdom would try to navigate; nothing is written to disk.
+  const blobs = new Map(), downloads = [], revoked = [];
+  window.URL.createObjectURL = (blob) => { const u = `blob:http://127.0.0.1:8765/${blobs.size + 1}`; blobs.set(u, blob); return u; };
+  window.URL.revokeObjectURL = (u) => { revoked.push(u); };
+  document.addEventListener("click", (e) => {
+    const a = e.target && e.target.closest ? e.target.closest("a[download]") : null;
+    if (!a) return;
+    e.preventDefault();
+    downloads.push({ name: a.getAttribute("download"), href: a.href, rel: a.getAttribute("rel"), connected: a.isConnected, blob: blobs.get(a.href) || null });
+  }, true);
+  page.downloads = downloads; page.revoked = revoked;
+  // Choose a file in the hidden file field as a user does in the browser's dialog: the field's files list holds it and a change event is sent.
+  page.chooseFile = (name, content) => {
+    const input = document.getElementById("load-file");
+    const file = new window.File([content], name, { type: "application/json" });
+    Object.defineProperty(input, "files", { value: [file], configurable: true });
+    input.dispatchEvent(new window.Event("change", { bubbles: true }));
+    return file;
+  };
   const summary = document.getElementById("summary");
   if (summary) new window.MutationObserver(() => { page.renders++; }).observe(summary, { childList: true });
   page.booted = async () => {
@@ -570,6 +590,108 @@ SCENARIOS.provenance_flow = async (spec) => {
   return out;
 };
 
+// F20: Download JSON and Download CSV (and Copy results as JSON for comparison): what each file holds, how it was made and what the page said. spec.terms
+// replaces the list first; spec.buttons names the buttons to press, in order.
+SCENARIOS.export_flow = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  if (spec.terms) await page.setTerms(spec.terms);
+  const d = page.document, byId = (id) => d.getElementById(id), out = { downloads: [] };
+  const control = (id) => { const el = byId(id); return el ? { tag: el.tagName, type: el.getAttribute("type"), tabindex: el.getAttribute("tabindex"), disabled: el.disabled === true, hidden: el.hidden,
+    label: text(el), describedby: el.getAttribute("aria-describedby"), described_exists: el.getAttribute("aria-describedby") ? !!byId(el.getAttribute("aria-describedby")) : null,
+    described_text: el.getAttribute("aria-describedby") ? text(byId(el.getAttribute("aria-describedby"))) : null,
+    inside_results: !!el.closest("#results") } : null; };
+  out.controls = Object.fromEntries(["download-json", "download-csv", "copy-json", "load-saved"].map((id) => [id, control(id)]));
+  const file = byId("load-file");
+  out.file_input = { tag: file.tagName, type: file.getAttribute("type"), accept: file.getAttribute("accept"), hidden: file.hidden, label: file.getAttribute("aria-label") };
+  out.note_role = { copy_note: [byId("copy-note").getAttribute("role"), text(byId("copy-note"))], export_note: text(byId("export-note")), load_note: text(byId("load-note")) };
+  const after = page.requests.length;
+  for (const id of spec.buttons || ["download-json", "download-csv"]) {
+    const n = page.downloads.length;
+    page.click(byId(id));
+    await page.waitFor(() => page.downloads.length > n, 5000, "download after " + id);
+    const dl = page.downloads[page.downloads.length - 1];
+    out.downloads.push({ button: id, name: dl.name, rel: dl.rel, connected: dl.connected, href_scheme: dl.href.split(":")[0], type: dl.blob.type, size: dl.blob.size,
+      text: await dl.blob.text(), note: text(byId("copy-note")) });
+  }
+  out.copy_text = null;
+  if (spec.copy !== false) { out.copy = await page.exportJson(); out.copy_text = page.clipboard[page.clipboard.length - 1]; }
+  out.requests_since = page.requests.slice(after);
+  out.revoked = page.revoked.length;
+  out.anchors_left = page.qa("a[download]").length;
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F20: Load saved results. Boot, then run steps in order. A step may do any of: set_terms (replace the list), absent (term row numbers to mark Absent), settings
+// ({ universe, mode, beta, null_samples }), rule_out (row number of the disease table), save (press Download JSON and keep the file), reset (Clear all and
+// Restore fitted settings), file ({ name, text } or { saved: true } for the file kept by save). After each step the page is reported as data.
+SCENARIOS.load_flow = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, w = page.window, byId = (id) => d.getElementById(id), line = byId("input-status"), out = { steps: [] };
+  const change = (el, type) => el.dispatchEvent(new w.Event(type || "change", { bubbles: true }));
+  const view = (name) => ({ name, input_status: text(line), terms: termRows(page), excluded: page.qa("#excluded-list li").map((li) => text(li.querySelector("span"))),
+    controls: { universe: (d.querySelector('input[name="universe"]:checked') || {}).value || null, mode: byId("mode-select").value, beta: byId("beta-input").value, null_samples: byId("null-select").value },
+    results_hidden: byId("results").hidden, status: text(byId("status")), summary: summaryRows(page), top_diseases: page.qa("#disease-list tr .row-pick").map((b) => text(b)),
+    beta_note: text(byId("beta-note")), focus: d.activeElement ? d.activeElement.id : null, requests: page.requests.length });
+  let saved = null;
+  out.saves = [];
+  out.boot = view("boot");
+  for (const step of spec.steps || []) {
+    if (step.set_terms) await page.setTerms(step.set_terms);
+    for (const k of step.absent || []) await page.analysis(() => page.click(page.q(`#term-list button[data-k="${k}"][data-status="absent"]`)));
+    if (step.settings) {
+      const s = step.settings;
+      await page.analysis(() => {
+        if (s.universe) { const r = d.querySelector(`input[name="universe"][value="${s.universe}"]`); r.checked = true; change(r); }
+        if (s.mode) { byId("mode-select").value = s.mode; change(byId("mode-select")); }
+        if (s.beta !== undefined) { byId("beta-input").value = String(s.beta); change(byId("beta-input"), "input"); }
+        if (s.null_samples !== undefined) { byId("null-select").value = String(s.null_samples); change(byId("null-select")); }
+      });
+    }
+    if (step.rule_out !== undefined) await page.analysis(() => page.click(page.q(`#disease-list [data-exclude="${step.rule_out}"]`)));
+    if (step.save) {
+      const n = page.downloads.length;
+      page.click(byId("download-json"));
+      await page.waitFor(() => page.downloads.length > n, 5000, "download");
+      saved = await page.downloads[page.downloads.length - 1].blob.text();
+      out.saves.push({ name: page.downloads[page.downloads.length - 1].name, text: saved });
+    }
+    if (step.reset) { page.click(byId("clear-terms")); page.click(byId("reset-settings")); await sleep(350); }
+    if (step.file) {
+      line.textContent = "";
+      const input = byId("load-file"); let opened = 0; input.addEventListener("click", () => { opened++; });
+      page.click(byId("load-saved")); // the button opens the file field
+      out.opened_by_button = (out.opened_by_button || 0) + opened;
+      page.chooseFile(step.file.name || "saved-results.json", step.file.saved ? saved : step.file.text);
+      await page.waitFor(() => text(line) !== "" && page.settled(), 20000, "the message after choosing a file");
+      await sleep(30);
+    }
+    out.steps.push(view(step.name || "step"));
+  }
+  out.requests = page.requests; out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F20: the print stylesheet cannot be applied under jsdom (no print media). The test reads the @media print block and passes the selectors it hides
+// (spec.hidden); this reports, on the page with a result on it, which elements of spec.must_print sit inside a hidden selector and whether every element
+// of spec.must_hide is covered by one.
+SCENARIOS.print_css = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const out = { must_print: {}, must_hide: {} };
+  const covered = (el) => spec.hidden.filter((h) => { try { return el.matches(h) || !!el.closest(h); } catch (e) { return false; } });
+  for (const sel of spec.must_print) { const els = page.qa(sel); out.must_print[sel] = { count: els.length, hidden_by: Array.from(new Set(els.flatMap(covered))) }; }
+  for (const sel of spec.must_hide) { const els = page.qa(sel); out.must_hide[sel] = { count: els.length, uncovered: els.filter((el) => covered(el).length === 0).length }; }
+  out.bad_selectors = spec.hidden.filter((h) => { try { page.document.querySelector(h); return false; } catch (e) { return true; } });
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
 // F24: focus moves only if it was lost. A user who tabs to another control before the ranking is redrawn keeps that control.
 SCENARIOS.focus_not_stolen = async (spec) => {
   const page = await bootPage(spec);
@@ -589,7 +711,8 @@ async function main() {
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};
   if (!SCENARIOS[name]) throw new Error("unknown scenario " + name);
   const out = await SCENARIOS[name](spec);
-  process.stdout.write(JSON.stringify(out));
-  process.exit(0); // jsdom keeps timers alive
+  // jsdom keeps timers alive, so the process ends here; it waits for the write to finish first, because a pipe takes only 64 KB at once and the
+  // reports of the export scenarios are larger than that.
+  process.stdout.write(JSON.stringify(out), () => process.exit(0));
 }
 main().catch((e) => { process.stderr.write(String((e && e.stack) || e) + "\n"); process.exit(1); });

@@ -95,6 +95,54 @@ and then the keys of the engine result in the engine's order. The Python engine 
 | `next_phenotypes` | phenotypes to examine next, with expected information gain |
 | `hypotheses` | gene hypotheses |
 
+### Files the page makes and reads
+
+All of this happens in the browser; nothing is sent to a server. A file name holds only letters, digits and hyphens before its extension:
+`genoarch-results-hpo-<release>.json` or `.csv`, where `<release>` is the HPO ontology release of the provenance block (left out when that is `unknown`). The name holds
+no date or time, so the same result gives the same name and the same bytes. Every file carries the research-use-only sentence and the provenance block.
+
+**Download JSON** writes the result file above: the text that "Copy results as JSON" copies.
+
+**Download CSV** writes the ranked tables as one CSV file: UTF-8 without a byte-order mark, lines ending in CRLF, fields quoted as in RFC 4180. It starts with lines that
+begin with `# `, which say what the file is; the table starts at the line that begins with `table,`. Read it with a reader that skips comment lines (for example
+`pandas.read_csv(path, comment="#")`). A text cell that a spreadsheet could read as a formula (it starts with `=`, `+`, `-`, `@`, a tab or a carriage return) gets a
+leading apostrophe; numbers are written in full and never changed. A spreadsheet that assumes another encoding shows non-ASCII letters wrongly: import the file as UTF-8.
+
+The `# ` lines are one line that describes the file, then `research_use_only` (the sentence), `format`, `schema_version`, `status` (with a `status_note` line when it is `abstained`: the rows are then
+candidates listed for completeness, not a top gene or disease), the provenance values `engine`, `tool_version`, `tool_commit`, `computed_by`, `hpo_ontology_release`,
+`hpo_annotation_release`, `index_build_date`, `input_file_sha256` (one line per HPO source file, its name and its sha256; `input_files` when they are unknown),
+`calibration_created_utc`, `calibration_variant` and `calibration_fitted_on`, then `settings`, `ruled_out_diseases`, `data_notice`, `hpo_statement`, `hpo_citation` and
+`columns` (a one-line key to the columns).
+
+| Column | Holds |
+| --- | --- |
+| `table` | `query` (each phenotype as resolved), `gene`, `disease`, `next_phenotype` or `hypothesis` |
+| `rank` | position in its table (the order of the phenotype list for `query`) |
+| `id` | HPO term (`query`, `next_phenotype`), NCBI Gene id (`gene`) or disease id (`disease`); empty for `hypothesis` |
+| `name` | term name, gene symbol or disease name |
+| `probability` | model probability of a gene or disease (not a diagnosis) |
+| `score` | disease score; the mean matched information content of a gene hypothesis |
+| `z_null` | the disease score standardised against the random-patient null; empty when the open-world test is off |
+| `linked` | the genes of a disease; the first three diseases of a gene; the diseases a next phenotype supports; the diseases a hypothesis gene is known for |
+| `eig_bits` | expected information gain in bits (`next_phenotype` rows) |
+| `p_present` | the model probability that the phenotype is present (`next_phenotype` rows) |
+| `note` | for `query`: the role (`present` or `absent`), with a note on a replaced identifier or an uninformative term; for `gene`: how many diseases are linked when more than the first three; for `hypothesis`: the number of matching terms |
+
+**Load saved results** reads a file made by Download JSON. The file must be JSON of at most 5 MB with `format` `genoarch-result` and a `schema_version` the page lists
+(only `1.0`: a later number, a number that is not a string and a missing one are refused, not guessed at), at most 300 phenotypes and at most 200 ruled-out
+diseases. A file that fails a check is refused with a message and nothing changes. A file with neither `format` nor `schema_version`, such as results copied before
+these existed, is refused. What is restored is the phenotype list (as entered, so a replaced identifier stays visible), the settings the page offers (similarity,
+disease sources, absent weight, random patients) and the ruled-out diseases the loaded index knows; entries it cannot use are named with the reason. The ranking in the
+file is not shown. It is computed again with the data in the page, and the page says whether the new ranking matches the saved one (the same top diseases in the same
+order, probabilities equal to 1e-9, the same status) and where the data differ (HPO releases, calibration file, engine, fitted temperature or blend weight).
+
+### Phenotype link
+
+"Make a link to this list" writes `#analyze?v=1&present=HP:0001166,HP:0001083&absent=HP:0001250` after the page address: the identifiers as entered, comma separated,
+and nothing else (no settings, no results). A browser does not send the part after `#` to a server, so the list is not sent anywhere when a link is made or opened;
+anyone who gets the link can read it, and browser history keeps it. No link is made until the button is pressed. A link with another `v`, a broken `%` escape, more than
+300 entries or no usable phenotype is refused with a message, and the page keeps its own list.
+
 ## Evaluation data
 
 Phenopacket Store 0.1.27: 10,377 phenopackets. Present terms are features without `excluded`; absent terms are

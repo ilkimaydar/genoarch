@@ -53,12 +53,15 @@
           <div class="term-tools">
             <button type="button" class="text-button sm" id="clear-terms">Clear all phenotypes</button>
             <button type="button" class="text-button sm" id="make-link" aria-describedby="link-note">Make a link to this list</button>
+            <button type="button" class="text-button sm" id="load-saved" aria-describedby="load-short">Load saved results</button>
+            <input type="file" id="load-file" accept=".json,application/json" aria-label="Saved results file" hidden>
           </div>
           <div id="permalink-box" class="permalink-box" hidden>
             <label for="permalink-url">Link to this phenotype list</label>
             <div class="permalink-row"><input id="permalink-url" type="text" readonly spellcheck="false" autocomplete="off"><button type="button" class="btn" id="copy-link">Copy link</button></div>
           </div>
           <p id="link-note" class="note link-note">A link holds this list and each Present or Absent mark in the part of the address after #. A browser does not send that part to a server, so the list is not sent anywhere when you make or open a link. Anyone who has the link can read the list, and your browser history keeps it. No link is made unless you press the button. Links from a term to the HPO site open in a new tab, so the list stays here.</p>
+          <p id="load-note" class="note link-note"><span id="load-short">Load saved results reads a file made by Download JSON on this page. The file is read in this browser and is not sent anywhere.</span> It puts back the phenotypes, the settings and the ruled-out diseases, then computes the ranking again with the data in this page and says whether it matches the saved one. A file this page cannot read is refused with a message, and the list stays as it was.</p>
         </div>
       </div>
       <div class="panel-side">
@@ -175,7 +178,8 @@
           <p class="note">“unknown” means that the files this page loaded record no value for it; nothing is estimated. The same block is in the exported JSON under “provenance”.</p>
         </section>
 
-        <p class="copy-row"><button type="button" class="btn lg" id="copy-json">Copy results as JSON</button> <span id="copy-note" class="meta" role="status"></span></p>
+        <p class="copy-row"><button type="button" class="btn lg" id="download-json" aria-describedby="export-short">Download JSON</button> <button type="button" class="btn lg" id="download-csv" aria-describedby="export-short">Download CSV</button> <button type="button" class="btn lg" id="copy-json">Copy results as JSON</button> <span id="copy-note" class="meta" role="status"></span></p>
+        <p id="export-note" class="note export-note"><span id="export-short">A download is made in this browser from the result shown and is not sent anywhere.</span> Every file carries the research-use-only sentence and the provenance block. The CSV file starts with lines that begin with #, which describe the file; its table starts at the line that begins with “table,”. To print, use your browser’s print command: the printed page keeps the phenotype list, the results, the provenance block and the research-use-only sentence, and leaves out the controls.</p>
       </div>
     </div>
   </div>
