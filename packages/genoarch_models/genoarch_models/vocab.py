@@ -233,6 +233,7 @@ class ReasonCode(_StrEnum):
     CLINICAL_FRAMING_BARRED = "clinical_framing_barred"
     MEDICAL_DEVICE_FRAMING_BARRED = "medical_device_framing_barred"
     ML_TRAINING_ON_OUTPUT_BARRED = "ml_training_on_output_barred"
+    PATIENT_DATA_BARRED = "patient_data_barred"
     GATE_NOT_ACCEPTED = "gate_not_accepted"
     TERMS_UNREAD = "terms_unread"
     OWNER_DECISION_REQUIRED = "owner_decision_required"
