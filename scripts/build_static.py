@@ -132,6 +132,7 @@ def main() -> int:
     if n_roadmap < 1:
         raise SystemExit("no link to roadmap.html found in index.html")
     html = html.replace('      <a href="structure.html">Structure viewer</a>\n', "")  # IMP20: the viewer is a separate page, not part of the single file
+    html = html.replace('      <a href="models.html">Models and services</a>\n', "")  # IMP21: the models and services page is a separate page, not part of the single file
     css, n_fonts = embed_fonts((web / "css" / "app.css").read_text(), web / "fonts")
     eng_js = (web / "js" / "engine.js").read_text().replace("</script", "<\\/script")
     app_js = (web / "js" / "app.js").read_text().replace("</script", "<\\/script")
