@@ -79,7 +79,9 @@ def test_a_first_load_has_no_failed_request_and_no_console_error(browser, base, 
     page.on("pageerror", lambda e: page_errors.append(str(e)[:200]))
     page.goto(f"{base}/{page_name}", wait_until="load")
     if page_name == "index.html":  # the first load is over when the Getting started panel has its worked example or its failure sentence
-        page.wait_for_function("() => { const e = document.getElementById('gs-example'); return !!e && /top gene is|could not be computed|not available/.test(e.textContent || ''); }", timeout=90_000)
+        page.wait_for_function(
+            "() => { const e = document.getElementById('gs-example');"
+            " return !!e && /top gene is|could not be computed|not available/.test(e.textContent || ''); }", timeout=90_000)
     else:
         page.wait_for_timeout(1500)
     ctx.close()

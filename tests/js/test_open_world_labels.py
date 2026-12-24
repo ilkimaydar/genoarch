@@ -69,7 +69,7 @@ def test_the_old_labels_are_gone_from_the_page_and_the_docs():
         assert [label for label in old if label in text] == [], path.name
 
 
-# ---------------------------------------------------------------------------------------------- UX03-17 (INT08): the strict abstain rate beside the in-index one
+# ------------------------------------------------------------------------------------- UX03-17 (INT08): the strict abstain rate beside the in-index one
 STRICT_RATE = "30.0%"  # 0.300, Wilson 95% interval 0.241 to 0.367 on the same 200 cases (docs/EVALUATION.md, E0b)
 STRICT_PHRASE = f"(and for {STRICT_RATE} of the same cases with the case’s own paper withheld)"
 

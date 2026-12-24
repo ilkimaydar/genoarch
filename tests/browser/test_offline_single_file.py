@@ -70,8 +70,10 @@ def test_the_single_file_computes_and_shows_a_result_with_no_network_request(sin
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)[:200]))
         page.goto(single_file.as_uri(), wait_until="load")
-        page.wait_for_function("() => { const e = document.getElementById('gs-example'); return !!e && /top gene is|could not be computed|not available/.test(e.textContent || ''); }",
-                               timeout=120_000)
+        page.wait_for_function(
+            "() => { const e = document.getElementById('gs-example');"
+            " return !!e && /top gene is|could not be computed|not available/.test(e.textContent || ''); }",
+            timeout=120_000)
         assert "top gene is FBN1" in page.inner_text("#gs-example")  # the worked example, computed from the index embedded in the file
         page.locator('#gs-example [data-example="marfan"]').click()
         page.wait_for_function("() => !document.getElementById('results').hidden", timeout=120_000)

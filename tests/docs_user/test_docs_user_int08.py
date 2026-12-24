@@ -72,7 +72,8 @@ def test_f03_f04_f05_the_old_scope_words_are_gone_from_the_readme_and_the_docume
 # ------------------------------------------------------------------------------------------------ F06: the exported field
 def test_f06_the_guide_names_fitted_values_and_the_one_release_of_the_old_key_and_the_code_does_the_same():
     guide = flat(read("HOW_TO_READ_A_RESULT.md"))
-    assert "it is now named `fitted_values`" in guide and "For one release the file also carries the old key, with the same value and marked deprecated" in guide
+    assert "it is now named `fitted_values`" in guide
+    assert "For one release the file also carries the old key, with the same value and marked deprecated" in guide
     assert "One is an exported field named `calibrated`" not in guide and "It used to be named `calibrated`" in guide
     engine = (WEB / "js" / "engine.js").read_text(encoding="utf-8")
     assert "fitted_values" in engine and "calibrated" in engine  # both keys are still written in this release
@@ -125,7 +126,8 @@ def test_f11_the_data_page_quotes_register_version_six_with_its_own_counts():
     page = flat(read("DATA_AND_LICENCES_FOR_USERS.md"))
     want = (f"dataset register, version 6, holds {len(rows)} rows: {status['VERIFIED_OPEN']} verified open, {status['CANDIDATE']} candidates, "
             f"{status['RESTRICTED_OWNER_ACTION']} restricted and waiting for the owner, {status['REJECTED']} rejected and {status['SUPERSEDED']} superseded. "
-            f"For cost it records {cost['FREE']} rows as free, {cost['FREE_ACADEMIC']} as free for academic users, {cost['FREE_REGISTRATION']} as free with registration, "
+            f"For cost it records {cost['FREE']} rows as free, {cost['FREE_ACADEMIC']} as free for academic users, "
+            f"{cost['FREE_REGISTRATION']} as free with registration, "
             f"and {cost['UNKNOWN']} as unknown. It records no row as paid.")
     assert want in page
     assert "version 5" not in page
@@ -135,7 +137,8 @@ def test_f11_f12_the_rows_the_page_names_say_in_the_register_what_the_page_says(
     by_id = {r["merged_id"]: r for r in register_rows()}
     page = flat(read("DATA_AND_LICENCES_FOR_USERS.md"))
     ps = by_id["DSM-0001"]  # Phenopacket Store
-    assert (ps["status"], ps["licence"]) == ("VERIFIED_OPEN", "BSD-3-Clause") and "No separate licence is stated for the underlying case data" in ps["evidence_note"]
+    assert (ps["status"], ps["licence"]) == ("VERIFIED_OPEN", "BSD-3-Clause")
+    assert "No separate licence is stated for the underlying case data" in ps["evidence_note"]
     assert "row DSM-0001, checked 2026-12-23" in page and ps["verified_on"] == "2026-12-23"
     assert "lists it as verified open under BSD-3-Clause and says no separate licence is stated for the case data" in page
     hpoa = by_id["DSM-0033"]  # HPO disease annotations

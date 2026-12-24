@@ -50,7 +50,8 @@ def test_the_page_reads_the_placeholder_as_unknown_the_same_as_a_missing_file():
         " process.stdout.write(JSON.stringify({ found, missing }));"
         "})();"
     )
-    out = subprocess.run([node, "-e", script, str(ROOT / "web" / "js" / "progress.js"), FILE.read_text(encoding="utf-8")], capture_output=True, text=True, timeout=60)
+    out = subprocess.run([node, "-e", script, str(ROOT / "web" / "js" / "progress.js"), FILE.read_text(encoding="utf-8")],
+                         capture_output=True, text=True, timeout=60)
     assert out.returncode == 0, out.stderr[-1500:]
     both = json.loads(out.stdout)
     assert both["found"] == both["missing"] == {"commit": "unknown", "short": "unknown"}

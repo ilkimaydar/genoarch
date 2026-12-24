@@ -8,7 +8,6 @@ neither. The DOM tests need jsdom (see tests/js/conftest.py); the inputs are the
 from __future__ import annotations
 
 import json
-import re
 
 ARACHNODACTYLY, ECTOPIA, AORTIC = "HP:0001166", "HP:0001083", "HP:0002616"
 SOURCE = {"kind": "built-in example set", "key": "marfan", "label": "Marfan-like", "note": "terms chosen for this page, not a patient"}
@@ -41,4 +40,5 @@ def test_the_marker_is_the_only_key_added_to_the_input_block_and_says_what_the_n
     by_hand, _, _ = exports(dom, terms=[ARACHNODACTYLY, ECTOPIA, AORTIC])
     assert set(example["input"]) - set(by_hand["input"]) == {"source"}
     assert set(by_hand["input"]) - set(example["input"]) == set()
-    assert example["input"]["source"]["note"] in "Example phenotype set \u201cMarfan-like\u201d: terms chosen for this page, not a patient."  # the page's own note text
+    # the page's own note text
+    assert example["input"]["source"]["note"] in "Example phenotype set \u201cMarfan-like\u201d: terms chosen for this page, not a patient."
