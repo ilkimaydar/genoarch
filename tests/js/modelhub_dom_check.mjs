@@ -121,6 +121,25 @@ test("tables have captions and column headers, and no state message says invalid
   assert.match(p.$("#mh-states").textContent, /never say invalid key/);
 });
 
+test("every table sits in a keyboard-reachable region named after its caption, and the table itself is not the scroller (UX04: axe scrollable-region-focusable at 320 px)", () => {
+  const p = boot();
+  const tables = p.$$("table");
+  assert.ok(tables.length >= 4, "the page has its tables");
+  for (const t of tables) {
+    const caption = t.querySelector("caption").textContent;
+    const box = t.parentElement;
+    assert.ok(box.classList.contains("mh-scroll"), "a scroll box around: " + caption);
+    assert.equal(box.getAttribute("tabindex"), "0", caption);
+    assert.equal(box.getAttribute("role"), "region", caption);
+    assert.ok(box.getAttribute("aria-label").startsWith(caption), caption);
+  }
+  const names = tables.map((t) => t.parentElement.getAttribute("aria-label"));
+  assert.equal(new Set(names).size, names.length, "the region names are unique");
+  const css = fs.readFileSync(path.join(root, "web", "css", "modelhub.css"), "utf8");
+  assert.match(css, /\.mh-scroll\s*\{\s*overflow-x:\s*auto/);
+  assert.ok(!/\.mh-table\s*\{[^}]*display:\s*block/.test(css), "a table turned into a block loses its table role in some browsers");
+});
+
 test("the page makes no network call, no console output and no storage write while it loads and is used", () => {
   const p = boot();
   p.type(p.$("#mh-units"), "5");

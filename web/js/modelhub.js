@@ -379,10 +379,19 @@
       tb.appendChild(h(doc, "tr", null, h(doc, "th", { scope: "row", text: r.section }), h(doc, "td", { text: r.text }), h(doc, "td", { text: r.status }), h(doc, "td", { class: "mh-src", text: r.source })));
     });
     tbl.appendChild(tb);
-    det.appendChild(tbl);
+    det.appendChild(scrollBox(doc, tbl, card.title));
     sec.appendChild(det);
     sec.appendChild(h(doc, "p", { class: "mh-back" }, h(doc, "a", { href: "#mh-hub-h", text: "Back to the list of models and services" })));
     return sec;
+  }
+
+  /* A table that scrolls sideways on a narrow screen sits in a box that the keyboard can reach and a screen reader can name (WCAG 2.1.1, 1.4.10; axe
+     scrollable-region-focusable). The box takes its name from the caption, as the tables of the Analyze page do; the owner (a card's title) is added
+     where the same caption repeats, so that no two regions share a name. */
+  function scrollBox(doc, table, owner) {
+    const cap = table.querySelector("caption");
+    const name = (cap ? cap.textContent : "Table") + (owner ? " (" + owner + ")" : "");
+    return h(doc, "div", { class: "mh-scroll", tabindex: "0", role: "region", "aria-label": name }, table);
   }
 
   /* A table cell: the text, and the word UNVERIFIED in a tag when the field is. */
@@ -404,7 +413,7 @@
           cell(doc, r.job), cell(doc, r.gateState), cell(doc, r.licence), cell(doc, r.whoPays), h(doc, "td", { class: "mh-nc", text: r.inRelease })));
       });
       t.appendChild(tb);
-      s.appendChild(t);
+      s.appendChild(scrollBox(doc, t));
       wrap.appendChild(s);
     });
     return wrap;
@@ -424,7 +433,7 @@
         h(doc, "td", null, r.rule.text, " ", tag(doc, r.rule.status)), h(doc, "td", { class: "mh-empty", text: st.empty_value })));
     });
     t.appendChild(tb);
-    s.appendChild(t);
+    s.appendChild(scrollBox(doc, t));
     return s;
   }
 
@@ -577,7 +586,7 @@
         h(doc, "td", null, r.leaves.text, " ", tag(doc, r.leaves.status)), h(doc, "td", null, r.limit.text, " ", tag(doc, r.limit.status))));
     });
     rt.appendChild(rb);
-    run.appendChild(rt);
+    run.appendChild(scrollBox(doc, rt));
     run.appendChild(factPara(doc, "Also", data.run_plan.not_offered_row));
     const fs = h(doc, "fieldset", { class: "mh-fieldset" }, h(doc, "legend", { text: "Regulatory effect: what a run would need (nothing is sent)" }));
     fs.appendChild(h(doc, "p", null, h(doc, "label", { for: "mh-units", text: data.run_plan.units_label }), " ",
@@ -623,7 +632,7 @@
           tb.appendChild(h(doc, "tr", null, h(doc, "th", { scope: "row", text: r[0] }), h(doc, "td", { text: String(r[1]) }), h(doc, "td", { text: r[2] })));
         });
         t.appendChild(tb);
-        credits.appendChild(t);
+        credits.appendChild(scrollBox(doc, t));
         credits.appendChild(h(doc, "p", { class: "mh-fact", id: "mh-credits-billing", text: pv.billingNote }));
         credits.appendChild(h(doc, "p", { class: "mh-fact", id: "mh-credits-hold" }, "Credits held at the start (the most this run can cost): ", h(doc, "strong", { text: String(pv.hold) }),
           " for " + pv.units + " variants at " + pv.perUnit + " credits each. ", tag(doc, "UNVERIFIED")));
