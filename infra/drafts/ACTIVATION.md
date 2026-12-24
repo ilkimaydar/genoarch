@@ -30,8 +30,10 @@ checks every draft on each test run (valid YAML, permissions, timeouts and a run
   from the action's repository, replace the tag with the full 40-character SHA, keep the version as a comment, and delete the marker.
   No draft carries this marker now: every action is pinned, and each SHA was read from the action's repository on 2026-12-23.
 * `# PIN_BY_DIGEST_OWNER_STEP` in the `Dockerfile` draft means the base image is still a tag.
-* The six actions that the active workflows already use keep their existing pins (checkout v4, setup-python v5, setup-node v4,
-  configure-pages v5, upload-pages-artifact v3, deploy-pages v4). Newer major versions exist; Dependabot will propose them.
+* The six actions that the active workflows already use keep the pins the active files carry (checkout v4, setup-python v5,
+  setup-node v4, configure-pages v6.0.0, upload-pages-artifact v5.0.1, deploy-pages v5.0.1). The three Pages pins follow the
+  public `main` branch, whose `pages.yml` was bumped to them after these drafts were written (INT04 merge); no draft or
+  workflow was run, so the bump is untested here. Dependabot proposes later versions.
 
 ## After activation
 
