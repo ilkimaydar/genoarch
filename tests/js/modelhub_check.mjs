@@ -214,7 +214,7 @@ test("the AlphaFold Server card follows TERMS01 and says it is SECONDARY, with t
 
 test("the known gaps from the design and from MODEL01 are all printed", () => {
   const t = DATA.page.known_gaps.map((g) => g.text).join(" | ");
-  for (const re of [/as_of/, /rejected key or a provider limit/, /dose, a concentration/, /TERMS01/, /ABSTAINED/]) assert.match(t, re);
+  for (const re of [/as_of/, /rejected key or a provider limit/, /CellGemma adapter takes a ChEMBL identifier .* nothing else/, /TERMS01/, /ABSTAINED/]) assert.match(t, re);
 });
 
 // ------------------------------------------------------------------ why the run button is off

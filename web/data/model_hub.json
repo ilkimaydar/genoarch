@@ -97,8 +97,8 @@
     "status": "SECONDARY"
    },
    {
-    "text": "The CellGemma adapter admits a dose, a concentration and clinical-treatment wording, which the cell-perturbation spec forbids. This page offers none of them (UX02-B09).",
-    "source": "plan/ux/UX02_model_service_panels.md section 7 gap 4",
+    "text": "The CellGemma adapter takes a ChEMBL identifier (drug) or a gene symbol (knockdown, cytokine) and nothing else: it has no structure string, no concentration or other dose and no clinical-treatment kind, and an unknown key is refused (SCOPE02-002). It checks an identifier's shape only and looks nothing up. This page offers none of the refused inputs (UX02-B09).",
+    "source": "plan/ux/UX02_model_service_panels.md section 7 gap 4; packages/genoarch_models/README.md (SCOPE02-002)",
     "status": "SECONDARY"
    },
    {

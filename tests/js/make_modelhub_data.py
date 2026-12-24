@@ -406,7 +406,7 @@ PAGE = {
     "known_gaps": L(
         F("The adapter's provenance stamp has no as_of field yet, so a live call cannot say how current its knowledge is (UX02-B08).", UX + " section 7 gap 1", SE),
         F("There are no reason codes yet for a rejected key or a provider limit; the wording below is proposed (UX02-B07).", UX + " section 6", SE),
-        F("The CellGemma adapter admits a dose, a concentration and clinical-treatment wording, which the cell-perturbation spec forbids. This page offers none of them (UX02-B09).", UX + " section 7 gap 4", SE),
+        F("The CellGemma adapter takes a ChEMBL identifier (drug) or a gene symbol (knockdown, cytokine) and nothing else: it has no structure string, no concentration or other dose and no clinical-treatment kind, and an unknown key is refused (SCOPE02-002). It checks an identifier's shape only and looks nothing up. This page offers none of the refused inputs (UX02-B09).", UX + " section 7 gap 4; packages/genoarch_models/README.md (SCOPE02-002)", SE),
         F("The AlphaFold Server registry row predates the TERMS01 reading; the proposals are not applied. The AlphaFold Server card follows TERMS01 and says so (UX02-B15).", UX + " section 7 gap 3; " + T01, SE),
         F("Open decision: when a model cannot be reached, one spec says ABSTAINED and another says FAILED.", M01 + " risk 2", SE),
     ),
