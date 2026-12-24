@@ -63,7 +63,8 @@
     try { res = await fetch("data/index.json.gz", fetchOptions()); }
     catch (e) { throw new Error("The HPO index could not be loaded. Check the network connection, then press Retry."); }
     if (!res.ok) throw new Error(`The HPO index could not be loaded (HTTP ${res.status}).`);
-    try { return GP ? await GP.readBody(res, { say: (t) => setStatus(t) }) : await res.arrayBuffer(); }
+    const seq = state.loadSeq; // UX03-07: the download goes on after another file failed; its progress must not overwrite the failure sentence in the status line
+    try { return GP ? await GP.readBody(res, { say: (t) => { if (state.loadSeq === seq && !state.loadFailed) setStatus(t); } }) : await res.arrayBuffer(); }
     catch (e) { throw indexUnreadable(e); }
   }
   // The engine the page works with. With js/progress.js the index is decoded and the engine built in a worker, and the page keeps a search-only copy of the index
@@ -974,6 +975,7 @@
     if (GP) GP.setupSmallScreen({ win: window }); // F32: the Jump to results bar and the foldable phenotype list on small screens
     const A11Y = window.GenoarchA11y;
     const start = async () => {
+    state.loadSeq = (state.loadSeq || 0) + 1; state.loadFailed = false;
     const support = A11Y ? A11Y.detectSupport(window) : null; // F34: say what the browser lacks before trying to load anything
     if (support && !support.ok) { const m = A11Y.unsupportedMessage(support); setStatus(m, true); $("#data-line").textContent = m; A11Y.showFailure(document, { kind: "unsupported" }); return; }
     try {
@@ -998,6 +1000,7 @@
       detectServer();
       if (A11Y) A11Y.clearFailure(document);
     } catch (e) {
+      state.loadFailed = true;
       setStatus(e.message || String(e), true);
       $("#data-line").textContent = e.message || String(e);
       if (A11Y) A11Y.showFailure(document, { kind: "load" });

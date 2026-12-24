@@ -101,7 +101,10 @@ def open_page(browser, base):
         c.close()
 
 
-GS_DONE = "() => { const e = document.getElementById('gs-example'); return !!e && /top gene is|could not be computed|not available/.test(e.textContent || ''); }"
+GS_DONE = (
+    "() => { const e = document.getElementById('gs-example');"
+    " return !!e && /top gene is|could not be computed|not available/.test(e.textContent || ''); }"
+)
 
 
 def settled(page):
@@ -160,6 +163,9 @@ def test_retry_recovers_when_a_data_file_fails_once(browser, base):
         page.route("**/data/calibration.json", lambda route: route.abort() if state["fail"] else route.continue_())
         page.goto(base + "/index.html", wait_until="load")
         page.locator("#retry-load").wait_for(state="visible", timeout=LOAD)  # the page stops with a message and offers Retry
+        page.wait_for_load_state("networkidle")  # the index download ends after the calibration file failed
+        status = page.inner_text("#status")
+        assert "calibration file could not be loaded" in status and "Downloading" not in status, status  # UX03-07: the failure stays in the status line
         state["fail"] = False
         page.locator("#retry-load").click()
         settled(page)

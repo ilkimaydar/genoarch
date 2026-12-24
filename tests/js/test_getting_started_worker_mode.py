@@ -21,8 +21,14 @@ NODE = shutil.which("node")
 SCRIPT = r"""
 const FU = require(process.env.FIRSTUSE_PATH);
 const ex = { key: "marfan", label: "Marfan-like", present: ["HP:1", "HP:2", "HP:3"], absent: [] };
-const result = { genes: [{ symbol: "GENEX", posterior: 0.4 }], diseases: [{ name: "Disease X", id: "OMIM:1", posterior: 0.3 }], uncertainty: { no_known_gene_mass: 0.1 } };
-const light = { resolve: (id) => [id], analyze() { throw new Error("This engine holds the search tables only; the analysis runs in the background worker (backend.analyze)."); } };
+const result = {
+  genes: [{ symbol: "GENEX", posterior: 0.4 }], diseases: [{ name: "Disease X", id: "OMIM:1", posterior: 0.3 }],
+  uncertainty: { no_known_gene_mass: 0.1 },
+};
+const light = {
+  resolve: (id) => [id],
+  analyze() { throw new Error("This engine holds the search tables only; the analysis runs in the background worker (backend.analyze)."); },
+};
 const full = { resolve: (id) => [id], analyze: () => result };
 const calls = [];
 const worker = { mode: "worker", engine: light, analyze: async (present, absent, opts) => { calls.push({ present, absent, opts }); return result; } };
