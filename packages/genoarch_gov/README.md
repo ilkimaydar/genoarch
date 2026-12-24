@@ -1,6 +1,7 @@
 # genoarch_gov
 
-The case-governance gate library of Step 0 (SF1 backlog tasks 3, 7, 8, 15 and the pure part of task 2). Status: draft, built by IMP14.
+The case-governance gate library of Step 0: SF1 section 10 tasks 3 (library), 7 (DUO gate table), 8 (operator profile and signing) and 15 (acceptance harness), the pure
+part of task 2 (the hash-chain log) and the CI-grep half of task 4 (the egress-call guard). Status: draft, built by IMP14.
 
 Every example in this package is **SYNTHETIC**: no real person, case, protocol, approval or data. This is software that checks a record against rules; it is
 **not legal advice** and it does not make a legal determination.

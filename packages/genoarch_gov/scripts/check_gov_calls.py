@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Egress-call guard: find outbound network calls in functions that do not call the governance gate (SF1 backlog task 15; ENG-123).
+"""Egress-call guard: find outbound network calls in functions that do not call the governance gate.
+
+This is the "CI grep for outbound calls without gov.check" half of SF1 section 10 task 4 (ENG-122); wiring the gate into the stages is not part of it.
 
     python check_gov_calls.py [--json] [--exclude GLOB] [--gate-call NAME] [--gated-decorator NAME] [--also-flag NAME] PATH [PATH ...]
 
