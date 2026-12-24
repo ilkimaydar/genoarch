@@ -117,7 +117,8 @@ def test_cellgemma_perturbation_is_named_by_an_identifier_that_fits_the_kind():
     # SCOPE02-002: S12 and S13 admit identifiers only: a ChEMBL identifier for a drug, a gene symbol for a knockdown or a cytokine.
     adapter = get_adapter("cellgemma")
     assert adapter.validate_input(cg(perturbation={"kind": "drug", "name": "CHEMBL25"})).perturbation.name == "CHEMBL25"
-    assert adapter.validate_input(cg(perturbation={"kind": "gene_knockdown", "name": "GENEA1", "kg_sentence": "SYNTHETIC sentence."})).perturbation.kind == "gene_knockdown"
+    knockdown = cg(perturbation={"kind": "gene_knockdown", "name": "GENEA1", "kg_sentence": "SYNTHETIC sentence."})
+    assert adapter.validate_input(knockdown).perturbation.kind == "gene_knockdown"
     bad("cellgemma", cg(perturbation={"kind": "drug", "name": "SYNTHETIC drug A"}), "ChEMBL identifier")
     bad("cellgemma", cg(perturbation={"kind": "drug", "name": "CCO"}), "ChEMBL identifier")
     bad("cellgemma", cg(perturbation={"kind": "drug", "name": "chembl25"}), "ChEMBL identifier")
