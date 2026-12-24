@@ -3,8 +3,10 @@
 
 * web/data/method_card.json  method card for the Method page (same content as GET /method)
 * dist/site/                 multi-file static site (GitHub Pages, any static host)
-* dist/hf-space/             dist/site plus the Hugging Face Space README (sdk: static)
-* dist/genoarch.html         single self-contained page (index, calibration, method card, literature records and typefaces embedded)
+* dist/hf-space/             legacy: dist/site plus the Hugging Face Space README (sdk: static). Nothing publishes it any more: the
+                             Space is to become the compute, model and data layer, not a second copy of the site (docs/ARCHITECTURE-HF.md)
+* dist/genoarch.html         single self-contained page (index, calibration, method card, literature records and typefaces embedded);
+                             its Roadmap links point to the public site because roadmap.html is not part of the single file
 
 Usage: python scripts/build_static.py [--eval-summary <log-dir>/summary.json]
 
@@ -34,6 +36,11 @@ from genoarch_core.engine import Engine  # noqa: E402
 from genoarch_core.index_io import read_index  # noqa: E402
 from genoarch_core.method_card import method_card  # noqa: E402
 
+# Public address of the website, with the trailing slash. The single-file page has no neighbouring roadmap.html, so its Roadmap links are
+# rewritten to this address. When the site moves to a custom domain, change this line together with README.md, docs/DEPLOY.md,
+# web/sitemap.xml and pyproject.toml (docs/RELEASING.md lists them).
+SITE_URL = "https://ilkimaydar.github.io/genoarch/"
+
 HF_README = """---
 title: Genoarch
 colorFrom: gray
@@ -42,12 +49,12 @@ sdk: static
 app_file: index.html
 pinned: false
 license: mit
-short_description: HPO gene and disease ranking with calibrated uncertainty
+short_description: HPO gene and disease ranking with a model confidence
 ---
 
 # Genoarch
 
-Rank candidate diseases and genes for undiagnosed cases from HPO phenotype terms, with calibrated confidence, an
+Rank candidate diseases and genes for undiagnosed cases from HPO phenotype terms, with a model confidence, an
 open-world (abstain) test, next-phenotype suggestions and gene-association hypotheses. The analysis runs entirely
 in the browser on a compact index built from the HPO release {hpo}.
 
@@ -120,6 +127,9 @@ def main() -> int:
     (hf / "README.md").write_text(HF_README.format(hpo=kb.meta.get("ontology_version")))
 
     html = (web / "index.html").read_text()
+    html, n_roadmap = re.subn(r'href="roadmap\.html"', f'href="{SITE_URL}roadmap.html"', html)
+    if n_roadmap < 1:
+        raise SystemExit("no link to roadmap.html found in index.html")
     css, n_fonts = embed_fonts((web / "css" / "app.css").read_text(), web / "fonts")
     eng_js = (web / "js" / "engine.js").read_text().replace("</script", "<\\/script")
     app_js = (web / "js" / "app.js").read_text().replace("</script", "<\\/script")

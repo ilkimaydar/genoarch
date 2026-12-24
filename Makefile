@@ -5,7 +5,7 @@ STORE_DIR ?= data/phenopacket-store/$(STORE_TAG)/extracted/$(STORE_TAG)
 EVAL_OUT ?= dist/eval
 PORT ?= 8000
 
-.PHONY: help install data index calibrate parity static literature test lint check serve docker-build docker-run clean
+.PHONY: help install data index calibrate parity static literature roadmap test lint check serve docker-build docker-run clean
 
 help:             ## list the documented targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:[^#]*## /\t/'
@@ -25,12 +25,15 @@ calibrate:        ## fit (beta, w, T) on the calibration slice and evaluate on t
 parity:           ## JS-vs-Python parity on the fixed patients written by `make calibrate`
 	$(PY) scripts/parity_check.py --patients $(EVAL_OUT)/parity_patients.json --out $(EVAL_OUT)/parity
 
-static:           ## method card, dist/site, dist/hf-space and the single-file dist/genoarch.html
+static:           ## method card, dist/site, dist/hf-space (legacy, not published) and the single-file dist/genoarch.html
 	$(PY) scripts/build_static.py
 
 literature:       ## web/data/literature.json and docs/LITERATURE.md from a record file: make literature LIT_TSV=records.tsv [LIT_FLAGS=--second-pass]
 	$(PY) scripts/build_literature_json.py $(LIT_TSV) $(LIT_FLAGS)
 	$(PY) scripts/build_literature_md.py
+
+roadmap:          ## README status tables from web/data/roadmap.json (edit the data file, then run this)
+	$(PY) scripts/build_roadmap_md.py
 
 test:             ## pytest: core, API, JS parity on the mini fixture
 	$(PY) -m pytest -q
@@ -40,6 +43,7 @@ lint:             ## ruff and node --check, as in CI
 	node --check web/js/engine.js
 	node --check web/js/app.js
 	node --check web/js/literature.js
+	node --check web/js/roadmap.js
 
 check:            ## lint and test, the same gates as CI
 	$(MAKE) lint
