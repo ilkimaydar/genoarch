@@ -9,6 +9,10 @@ Inputs are SYNTHETIC: the mini fixture maps HP:0009999 (alternative id) to HP:00
 """
 from __future__ import annotations
 
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
 ARACHNODACTYLY, ECTOPIA, SEIZURE = "HP:0001166", "HP:0001083", "HP:0001250"
 ECTOPIA_OLD, SEIZURE_OLD = "HP:0009999", "HP:0000999"
 ROW_ECTOPIA = "HP:0009999 is an obsolete or alternate identifier, replaced by HP:0001083."
@@ -83,3 +87,21 @@ def test_the_ranking_engine_gives_the_same_ranking_for_the_old_and_the_current_i
     out = pure("ranking_snapshot", patients=patients)
     for key in ("diseases", "genes", "open_world", "status", "keys"):
         assert out["old"][key] == out["current"][key], key
+
+
+def test_the_summary_grid_has_a_cell_for_every_row_the_page_writes(dom):
+    """Found in a real browser (jsdom has no layout): the Phenotypes row made seven summary rows in a grid built for six, and the seventh row went into a
+    third column that the two flexible columns left almost no width, so every value in the summary printed one letter per line."""
+    out = dom("paste_flow", steps=[{"name": "paste", "text": f"{ARACHNODACTYLY} {ECTOPIA}", "clear": True, "analysis": True}])
+    rows = len(out["steps"][0]["summary"])
+    assert rows >= 7 and "Phenotypes" in out["steps"][0]["summary"]
+    css = (ROOT / "web" / "css" / "app.css").read_text()
+    rule = re.search(r"\n\.summary \{([^}]*)\}", css).group(1)
+    columns = int(re.search(r"grid-template-columns:\s*repeat\((\d+),", rule).group(1))
+    track_rows = int(re.search(r"grid-template-rows:\s*repeat\((\d+),", rule).group(1))
+    assert "grid-auto-flow: column" in rule
+    assert columns * track_rows >= rows, f"{rows} summary rows do not fit {columns} columns of {track_rows} rows"
+    # the border rules name the rows of the first column and the last row of each column: they must follow the number of rows per column
+    assert f".summary > div:nth-child(-n+{track_rows}) {{ border-right: 1px solid" in css
+    assert f".summary > div:nth-child({track_rows}), .summary > div:last-child" in css
+    assert f".summary > div:nth-child(-n+{track_rows}) {{ border-right: 0; }}" in css  # the single-column rules of narrow screens
