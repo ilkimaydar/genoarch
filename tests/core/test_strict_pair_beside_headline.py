@@ -33,7 +33,20 @@ NOT_MEASURED_WITHHELD = {"nll", "ece_15_T1"}
 PUBLIC_TEXT_SUFFIXES = {".md", ".html", ".js"}
 
 
+def is_own_git_work_tree(root: Path = ROOT) -> bool:
+    """True when ``root`` is the top folder of a git work tree. A plain ``git archive`` export, or a folder inside some other repository, is not."""
+    try:
+        top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    return bool(top) and Path(top).resolve() == root.resolve()
+
+
+NOT_A_WORK_TREE = "this folder is not a git work tree (a plain git archive export has no .git), and this test lists the files git tracks"
+
+
 def tracked_files() -> list[str]:
+    """The files git tracks. Inside a work tree a failure of ``git ls-files`` is an error, never a quiet empty list."""
     out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     return [line for line in out.splitlines() if line]
 
@@ -112,6 +125,8 @@ def rows_without_withheld_value(source: str) -> list[str]:
 
 
 def test_every_public_text_that_holds_a_headline_value_holds_its_strict_partner_beside_it():
+    if not is_own_git_work_tree():
+        pytest.skip(NOT_A_WORK_TREE)
     files = public_text_files()
     assert "README.md" in files and "docs/MODEL_CARD.md" in files and "web/index.html" in files and "web/js/app.js" in files
     holding = []
