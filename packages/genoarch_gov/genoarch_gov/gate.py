@@ -251,7 +251,7 @@ def _check(record: Any, action: Any, ctx: Any, profile: Any, now: Any) -> Decisi
     try:
         deployment = DeploymentProfile.from_any(profile)
     except ProfileError:
-        return _structural("the deployment profile is not valid").stamped(act, None)
+        return make_deny(GovCode.GOV_DEPLOYMENT_OFF, "the deployment profile is not valid, so nothing is treated as enabled").stamped(act, None)
     try:
         moment = aware_utc(now if now is not None else system_clock())
     except ValueError:

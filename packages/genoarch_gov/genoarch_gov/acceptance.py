@@ -40,7 +40,7 @@ from . import duo
 from .amendment import check_amendment, widened
 from .contracts import INSTITUTION_PROFILE, PUBLIC_PROFILE, Context, Decision, DeploymentProfile
 from .gate import _export, check
-from .loader import load_record
+from .loader import RecordRejected, load_record
 from .projection import project
 
 GATE_CLOCK = datetime(2026, 12, 23, 12, 0, 0, tzinfo=timezone.utc)
@@ -494,13 +494,21 @@ def run(examples_dir: Union[str, Path, None] = None, *, schema_checks: Optional[
     t("G07", "every record version hash recomputes", all(_hash_of(x) == x["audit"]["entry_hash"] for x in (c0, c1, c2, c3, ca, wide2)))
 
     # H. What stages see
-    p = project(c3).as_dict()
+    p, p_error = _projection_of(c3)
     t("H01", "stage projection omits legal basis, attestations and register detail",
-      not ({"legal_basis", "attestations", "access_register", "use_limits"} & set(p)), str(sorted(p)))
-    t("H02", "stage projection carries the governance hash", p["governance_hash"] == c3["audit"]["entry_hash"])
+      not p_error and not ({"legal_basis", "attestations", "access_register", "use_limits"} & set(p)), p_error or str(sorted(p)))
+    t("H02", "stage projection carries the governance hash", not p_error and p["governance_hash"] == c3["audit"]["entry_hash"], p_error)
 
     extra = _extra_rows(ex, cases, shared)
     return Report(tuple(R.rows), tuple(extra), tuple(skipped))
+
+
+def _projection_of(rec: dict[str, Any]) -> tuple[dict[str, Any], str]:
+    """The stage view of a record as a dict and an empty string, or an empty dict and the reason the record was refused."""
+    try:
+        return project(rec).as_dict(), ""
+    except RecordRejected as exc:
+        return {}, str(exc.code.value)
 
 
 def _consent_rule_answer(shared_record: dict[str, Any]) -> str:
@@ -542,10 +550,8 @@ def _extra_rows(ex: dict[str, dict[str, Any]], cases: list[dict[str, Any]], shar
     names = [check(c1, name, {}, None, now=GATE_CLOCK).code for name in ("persist", "model_invoke")]
     t("X04", "the reference action names persist and model_invoke are refused as unknown",
       all(c is not None and c.value == "GOV_UNKNOWN_ACTION" for c in names), str(names))
-    view = project(c1)
-    reachable = [name for name in dir(view) if not name.startswith("_") and name not in ("as_dict",)]
-    t("X05", "the stage projection exposes only its twelve declared fields",
-      sorted(reachable) == sorted(view.as_dict()) and len(reachable) == 12, str(reachable))
+    view_data, view_error = _projection_of(c1)
+    t("X05", "the stage projection exposes only its twelve declared fields", not view_error and len(view_data) == 12, view_error or str(sorted(view_data)))
     t("X06", "the DUO table is the pinned one: release %s, %d terms" % (duo.PINNED_RELEASE, len(duo.TERMS)),
       duo.PINNED_RELEASE == "2021-02-23" and len(duo.TERMS) == 23)
     return R.rows

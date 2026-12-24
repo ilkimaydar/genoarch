@@ -288,7 +288,10 @@ class DeploymentProfile:
             raw = fields["server_side_classes"]
             if not isinstance(raw, (list, tuple, set, frozenset)):
                 raise ProfileError("server_side_classes must be a collection of classes")
-            fields["server_side_classes"] = frozenset(raw)
+            try:
+                fields["server_side_classes"] = frozenset(raw)
+            except TypeError:
+                raise ProfileError("server_side_classes must hold only class names") from None
         return cls(**fields)
 
     def with_changes(self, **changes: Any) -> "DeploymentProfile":

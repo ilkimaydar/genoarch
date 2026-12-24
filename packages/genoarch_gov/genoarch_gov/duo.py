@@ -102,7 +102,8 @@ _PURPOSE_ONLY: frozenset[Action] = frozenset({Action.PURPOSE})
 
 @dataclass(frozen=True)
 class GateEntry:
-    """What the gate does with one term: the actions it limits, the platform purposes it applies to (None: all), and what it can produce."""
+    """What the gate does with one term: the actions whose decision it can change, the platform purposes it applies to (None: all), and what it can
+    produce. A permission that only permits (NRES, GRU) limits nothing, so its action set is empty."""
 
     abbrev: str
     role: str
@@ -118,11 +119,12 @@ def _entry(abbrev: str, role: str, outcomes: tuple[str, ...], reading: str, *, a
 
 
 GATE_TABLE: dict[str, GateEntry] = dict([
-    _entry("NRES", "research_permission", (), "permits research"),
-    _entry("GRU", "research_permission", (), "permits research"),
+    _entry("NRES", "research_permission", (), "permits research and limits nothing", actions=frozenset()),
+    _entry("GRU", "research_permission", (), "permits research and limits nothing", actions=frozenset()),
     _entry(
         "HMB", "research_permission", ("needs_human:GOV_DUO_AMBIGUOUS",),
         "permits research; excludes population-origins research by definition, so ancestry stratification goes to a human",
+        actions=_PURPOSE_ONLY, purposes=frozenset({"ancestry_stratification"}),
     ),
     _entry(
         "DS", "research_permission", ("needs_human:GOV_DUO_DISEASE", "needs_human:GOV_DUO_AMBIGUOUS"),
