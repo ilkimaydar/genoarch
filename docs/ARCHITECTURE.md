@@ -15,11 +15,22 @@
 | `api/genoarch_api/` | FastAPI app and Pydantic models; mounts `web/` at `/` |
 | `web/js/engine.js` | JavaScript port of `engine.py` (browser and Node) |
 | `web/js/app.js`, `web/index.html`, `web/css/app.css` | Static web app (Analyze, Method, Literature, About, Legal); interface rules in `docs/DESIGN.md` |
+| `web/intake.html`, `web/js/intake.js`, `web/css/intake.css` | Case intake page (S19 front end): coded form, completeness check, case file download and load; the script only wires the DOM. Not linked from the navigation yet (owner decision, see docs/impl/INT01/INTEGRATION_REPORT.md) |
+| `web/js/intake_rules.js` | Pure rules of the intake page: S19 schema check and completeness triage, identifier check, form validation, case file read and write (UMD, tested under Node against the S19 reference) |
+| `web/data/case_intake.schema.json` | JSON Schema (Draft 2020-12) of the case file the intake page writes; kept in step by hand with `intake_rules.js` and `packages/genoarch_schema`, which does not yet accept the file as it is (see docs/impl/INT01/INTEGRATION_REPORT.md) |
 | `web/js/literature.js` | Pure helpers of the Literature page: link builder, filter, stable sort, CSV and RIS text (no DOM, tested under Node) |
 | `web/data/literature.json` | Literature records and counts, built by `scripts/build_literature_json.py`; `docs/LITERATURE.md` is generated from it |
 | `web/roadmap.html`, `web/js/roadmap.js`, `web/data/roadmap.json` | Roadmap page (a page of its own, linked from the navigation): the status of every foundation, step and layer, filtered by phase and status. `scripts/build_roadmap_md.py` writes the README status tables from the same data file (`make roadmap`) |
 | `web/fonts/` | IBM Plex Sans and Mono (latin woff2) and their SIL Open Font License text, served from the same origin |
 | `scripts/` | Index build, calibration and evaluation, parity check, static build, data download, literature validation and builders, README status tables |
+| `packages/genoarch_schema/` | Shared typed contracts: CaseSpec v2, CaseIntake and S19 triage, governance record, stage and run records, canonical JSON, Phenopacket subset, JSON Schemas; pydantic only (IMP01) |
+| `packages/genoarch_phenotyping/` | Step 1 deterministic parts: 1a lexical text-to-HPO proposer, 1b normalisation, 1d specificity gate, with typed outputs and JSON Schemas; reads `core/` and `genoarch_schema` (IMP05) |
+| `packages/genoarch_dag/`, `packages/genoarch_prov/` | Stage registry, planner, in-process runner, credit ledger, gate contract and replay; hash-chained provenance log and run crate; standard library only (IMP02) |
+| `packages/genoarch_resources/` | Resource register (L02A, L02B and dataset-register TSV files), licence classes and conflict rules, version pins, content-addressed cache client with an injected fetcher, generator and guard for `docs/LICENCE_REGISTER.md`; no network unless `GENOARCH_ALLOW_NETWORK=1` (IMP03) |
+| `packages/genoarch_connectors/` | Source adapters (Europe PMC, NCBI, Ensembl, UniProt, Open Targets, ChEMBL, Monarch, AlphaFold Server preparer) behind an injected transport; replay of recorded or synthetic fixtures in tests; the live transport refuses without `GENOARCH_ALLOW_NETWORK=1` (IMP04) |
+| `packages/genoarch_dossier/` | Research findings dossier generator (S17 renderer): JSON, Markdown and self-contained HTML from stage results, with PII, wording and numbers guards; standard library only (IMP07) |
+| `tests/guards/`, `infra/drafts/` | Guard tests (secret scan, workflows, lock files, identifiers, no network) and inert workflow drafts with `infra/drafts/ACTIVATION.md`; nothing in `infra/drafts/` runs (IMP09) |
+| `requirements.lock`, `requirements-dev.lock` | Hash-pinned installs for Python 3.12 on Linux (`make install-locked`); regenerate when a requirements file changes |
 
 ## Data flow
 
