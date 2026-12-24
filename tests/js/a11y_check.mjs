@@ -352,6 +352,59 @@ SCENARIOS.list_status = async (spec) => {
   return out;
 };
 
+// F28: every rendered text node of the five views, with its colour and its background as the stylesheet gives them (custom properties resolved, because
+// jsdom does not resolve var()). Returns the distinct foreground/background pairs with a sample text and the views and states they were seen in.
+SCENARIOS.contrast_sweep = async (spec) => {
+  const out = { pairs: {}, states: [] };
+  const record = (page, label) => {
+    const w = page.window, d = page.document;
+    const parse = (c) => { const m = String(c).match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(",").map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+    const bgOf = (el) => { for (let n = el; n && n.nodeType === 1; n = n.parentElement) { const c = parse(w.getComputedStyle(n).backgroundColor); if (c && c[3] > 0) return c; } return [255, 255, 255, 1]; };
+    const rendered = (el) => { for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+      if (n.hasAttribute("hidden") || n.matches("script, style, noscript, svg") || w.getComputedStyle(n).display === "none") return false;
+      if (n.tagName === "DETAILS" && !n.open) { const sum = Array.from(n.children).find((c) => c.tagName === "SUMMARY"); if (!(sum && sum.contains(el))) return false; } }
+      return !el.closest(".sr-only"); };
+    const walker = d.createTreeWalker(d.body, w.NodeFilter.SHOW_TEXT);
+    for (let n; (n = walker.nextNode());) {
+      const t = n.nodeValue.replace(/\s+/g, " ").trim();
+      if (!t) continue;
+      const el = n.parentElement;
+      if (!el || !rendered(el)) continue;
+      const fg = parse(w.getComputedStyle(el).color), bg = bgOf(el);
+      if (!fg) continue;
+      const key = fg.slice(0, 3).join(",") + "|" + bg.slice(0, 3).join(",");
+      const e = out.pairs[key] || (out.pairs[key] = { fg: fg.slice(0, 3), bg: bg.slice(0, 3), n: 0, sample: t.slice(0, 40), where: el.tagName.toLowerCase() + (el.className ? "." + String(el.className).trim().split(/\s+/)[0] : ""), seen_in: [] });
+      e.n++; if (!e.seen_in.includes(label)) e.seen_in.push(label);
+    }
+    out.states.push(label);
+  };
+  const page = await bootPage(Object.assign({}, spec, { resolveVars: true }));
+  await page.booted();
+  const d = page.document, w = page.window;
+  d.querySelector("details.settings").open = true;
+  record(page, "analyze: answered, settings open");
+  page.click(d.getElementById("make-link")); await sleep(20); // the link box and its note
+  page.click(page.q('#disease-list [data-exclude="0"]')); await sleep(400); // a ruled-out disease: the Ruled out list
+  record(page, "analyze: link box, ruled-out list");
+  await page.setTerms(spec.abstain_terms);
+  record(page, "analyze: abstained");
+  await page.setTerms(spec.abstain_terms.concat(spec.extra_terms || []));
+  await page.analysis(() => page.click(page.statusControl(0, "absent")));
+  record(page, "analyze: with an absent term");
+  for (const route of ["method", "literature", "about", "legal"]) {
+    w.location.hash = "#" + route; await sleep(300); record(page, route);
+  }
+  out.page_errors = page.errors;
+  page.close();
+  // the failure look of the status line: a boot with a blocked index
+  const failed = await bootPage(Object.assign({}, spec, { resolveVars: true, index: "http404" }));
+  await failed.booted();
+  record(failed, "analyze: load failure");
+  out.page_errors = out.page_errors.concat(failed.errors);
+  failed.close();
+  return out;
+};
+
 async function main() {
   const [name, specPath] = process.argv.slice(2);
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};
