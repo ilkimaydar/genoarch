@@ -1,0 +1,103 @@
+{
+ "read_on": "2026-12-23",
+ "note": "Only pairings that a source gives. Every other stage code is UNMAPPED and raises; none is guessed. V01 F15 (one map for the five abstention shapes) is open for the owner.",
+ "reasons": [
+  "below_threshold",
+  "no_evidence_found",
+  "ambiguous_mapping",
+  "licence_forbids",
+  "input_out_of_domain",
+  "upstream_abstained",
+  "sequence_too_long",
+  "insufficient_credits",
+  "criteria_conflict",
+  "inseparable_candidates",
+  "evidence_conflict"
+ ],
+ "entries": [
+  {
+   "stage": "S11",
+   "stage_code": "NO_MEASURED_ACTIVES",
+   "a10_reason": "no_evidence_found",
+   "status": "example",
+   "source": "SL10_examples golden_manifest_synthetic.json, abstention_code_map"
+  },
+  {
+   "stage": "S11",
+   "stage_code": "EVIDENCE_FLOOR_NOT_MET",
+   "a10_reason": "below_threshold",
+   "status": "example",
+   "source": "SL10_examples golden_manifest_synthetic.json, abstention_code_map"
+  },
+  {
+   "stage": "S11",
+   "stage_code": "DIRECTION_ALL_OPPOSED",
+   "a10_reason": "no_evidence_found",
+   "status": "example",
+   "source": "SL10_examples golden_manifest_synthetic.json, abstention_code_map"
+  },
+  {
+   "stage": "S13",
+   "stage_code": "COVERAGE_CELLTYPE",
+   "a10_reason": "input_out_of_domain",
+   "status": "example",
+   "source": "SL10_examples golden_manifest_synthetic.json, abstention_code_map"
+  },
+  {
+   "stage": "S13",
+   "stage_code": "NO_GATED_EVIDENCE",
+   "a10_reason": "below_threshold",
+   "status": "example",
+   "source": "SL10_examples golden_manifest_synthetic.json, abstention_code_map"
+  },
+  {
+   "stage": "S13",
+   "stage_code": "LICENCE_BLOCKED",
+   "a10_reason": "licence_forbids",
+   "status": "example",
+   "source": "SL10_examples golden_manifest_synthetic.json, abstention_code_map"
+  },
+  {
+   "stage": "S01.1a",
+   "stage_code": "TOO_LITTLE_TEXT",
+   "a10_reason": "input_out_of_domain",
+   "status": "proposed_pick",
+   "source": "SL11_examples abstention_catalogue.example.json, spec_exact card; code name is mine; the S01 spec labels this message 1a"
+  },
+  {
+   "stage": "S01.1b",
+   "stage_code": "CONTRADICTORY_FINDINGS",
+   "a10_reason": "input_out_of_domain",
+   "status": "proposed_pick",
+   "source": "SL11_examples abstention_catalogue.example.json, spec_exact card; code name is mine; the S01 spec labels this message 1b"
+  },
+  {
+   "stage": "S01.1d",
+   "stage_code": "SET_TOO_LARGE",
+   "a10_reason": "below_threshold",
+   "status": "proposed_pick",
+   "source": "SL11_examples abstention_catalogue.example.json, spec_exact card; mapping is my pick, not read from the S01 contract"
+  },
+  {
+   "stage": "S08.dossier",
+   "stage_code": "NO_CANDIDATE_REACHES_EVIDENCE",
+   "a10_reason": "below_threshold",
+   "status": "proposed_pick",
+   "source": "SL11_examples abstention_catalogue.example.json, spec_exact card; mapping is my pick"
+  },
+  {
+   "stage": "S08.export",
+   "stage_code": "LEVEL2_NEEDS_ATTESTATION",
+   "a10_reason": "licence_forbids",
+   "status": "proposed_pick",
+   "source": "SL11_examples abstention_catalogue.example.json, spec_exact card; mapping is my pick; S08 uses DENIED for this case"
+  },
+  {
+   "stage": "S15.refuse",
+   "stage_code": "S15-REFUSE-RUO",
+   "a10_reason": "licence_forbids",
+   "status": "proposed_pick",
+   "source": "SL11_examples abstention_catalogue.example.json, spec_exact card; mapping is my pick; S15 calls this a refusal, not an abstention"
+  }
+ ]
+}
