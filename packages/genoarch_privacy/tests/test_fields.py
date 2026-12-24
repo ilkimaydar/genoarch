@@ -376,7 +376,7 @@ def test_a_knowledge_date_is_cut_to_its_year():
 def test_a_gene_symbol_that_is_not_shaped_like_one_is_left_out(symbol):
     fields = {"variants": [{"gene": symbol}], "phenopacket": {"interpretations": [{"diagnosis": {"genomicInterpretations": [{"gene": {"symbol": symbol}}]}}]}}
     cleaned = apply_fields(fields, "hpo+gene", ids_in_order())
-    assert cleaned["variants"] == [{}] and cleaned["phenopacket"]["interpretations"] == []
+    assert "variants" not in cleaned and cleaned["phenopacket"]["interpretations"] == []
     plan = plan_fields(fields, "hpo+gene")
     assert plan.view.genes == ()
     assert rows(fields, "hpo+gene")["/variants/0/gene"] == ("drop", "value is not shaped like a gene symbol")
@@ -394,7 +394,7 @@ def test_gene_symbols_of_the_usual_shapes_pass_and_the_left_out_ones_are_counted
 @pytest.mark.parametrize("value", ["Pat Testcase", "c.1A>G and Pat Testcase", "NM_000001.1:c.Pat Testcase", "see chart", "", 5, None])
 def test_a_variant_string_that_is_not_shaped_like_one_is_left_out(value):
     fields = {"variants": [{"gene": "KMT2D", "hgvs": value}]}
-    assert apply_fields(fields, "variants", ids_in_order())["variants"] == [{}]
+    assert "variants" not in apply_fields(fields, "variants", ids_in_order())
     assert rows(fields, "variants")["/variants/0/hgvs"] == ("drop", "value is not shaped like a variant string")
 
 
@@ -409,3 +409,4 @@ def test_a_variant_string_of_the_usual_shapes_passes(value):
 def test_a_casespec_variant_key_that_is_not_a_short_code_is_left_out(key):
     cleaned = apply_fields({"casespec": {"variants": [{"key": key}, {"key": "k1"}]}}, "variants", ids_in_order())
     assert cleaned["casespec"]["variants"] == [{"key": "k1"}]
+    assert "variants" not in apply_fields({"casespec": {"variants": [{"key": key}]}}, "variants", ids_in_order())["casespec"]

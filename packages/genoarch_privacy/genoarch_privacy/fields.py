@@ -507,7 +507,9 @@ def apply_fields(fields: Optional[dict[str, Any]], payload: str, new_id: Callabl
         if flags["sex"] and _sex_ok(cs.get("sex")):
             c["sex"] = cs["sex"]
         if flags["variants"] and isinstance(cs.get("variants"), list):
-            c["variants"] = [{"key": v["key"]} for v in cs["variants"] if isinstance(v, dict) and isinstance(v.get("key"), str) and SAFE_CODE.match(v["key"])]
+            keys = [{"key": v["key"]} for v in cs["variants"] if isinstance(v, dict) and isinstance(v.get("key"), str) and SAFE_CODE.match(v["key"])]
+            if keys:
+                c["variants"] = keys
         out["casespec"] = c
     if isinstance(fields.get("variants"), list):
         kept = []
@@ -519,8 +521,10 @@ def apply_fields(fields: Optional[dict[str, Any]], payload: str, new_id: Callabl
                 entry["gene"] = item["gene"]
             if flags["variants"] and isinstance(item.get("hgvs"), str) and HGVS_VALUE.match(item["hgvs"]):
                 entry["hgvs"] = item["hgvs"]
-            kept.append(entry)
-        out["variants"] = kept
+            if entry:
+                kept.append(entry)
+        if kept:
+            out["variants"] = kept
     return out
 
 
