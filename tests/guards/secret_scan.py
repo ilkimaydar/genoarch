@@ -254,11 +254,13 @@ def main(argv: list[str] | None = None) -> int:
     remaining, stale = apply_allowlist(findings, entries)
     for finding in remaining:
         print(finding)
-    if args.tree:
+    # The allowlist names paths of this repository, so a scan of another root (the CLI test scans a temporary folder) cannot judge it stale.
+    check_stale = args.tree and root == ROOT
+    if check_stale:
         for entry in stale:
             print(f"stale allowlist entry (matches nothing): {entry.pattern} | {entry.fingerprint}")
     print(f"{len(remaining)} finding(s) in {'the tree' if args.tree else 'the history'}; {len(findings) - len(remaining)} allowed")
-    return 1 if remaining or (args.tree and stale) else 0
+    return 1 if remaining or (check_stale and stale) else 0
 
 
 if __name__ == "__main__":
