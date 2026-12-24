@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 from typing import Optional
 
-from .constants import DATE_POLICY, DATE_POLICY_YEAR_ONLY
+from .constants import DATE_POLICY, DATE_POLICY_YEAR_ONLY, PLACEHOLDER_PATTERN
 from .hits import Hit
 from .temporal import band_text
 
@@ -119,4 +119,4 @@ def _date_suffix(hit: Hit, day0: Optional[dt.date], year_only: bool) -> str:
 
 def placeholders_in(text: str) -> list[str]:
     """The placeholders present in a text, in order."""
-    return re.findall(r"\[(?:NAME|CONTACT|ID|DATE|PLACE|ORG|URL_IP|UNRESOLVED)_[0-9]{1,4}(?::[ ][^\]\n]{1,24})?\]", text)
+    return re.findall(PLACEHOLDER_PATTERN, text)

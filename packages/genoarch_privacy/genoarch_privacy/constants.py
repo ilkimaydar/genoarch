@@ -51,6 +51,13 @@ GENOME_WARNING: Final = (
     "This case stays on this device unless you choose otherwise."
 )
 
+# The placeholders the redaction step writes, and nothing wider: a number after the class, and for a date one of three suffixes. The scanner
+# leaves exactly these alone (so a second pass over its own output changes nothing); a wider pattern would let any text hide behind brackets.
+PLACEHOLDER_PATTERN: Final = (
+    r"\[(?:(?:NAME|CONTACT|ID|PLACE|ORG|URL_IP|UNRESOLVED)_[0-9]{1,6}"
+    r"|DATE_[0-9]{1,6}(?:: (?:day -?[0-9]{1,7}|[0-9]{1,4}|no year))?)\]"
+)
+
 SPAN_CLASSES: Final = ("NAME", "CONTACT", "ID", "DATE", "AGE", "PLACE", "ORG", "FAMILY", "URL_IP", "UNRESOLVED")
 SPAN_ACTIONS: Final = ("replace", "offset", "band", "review", "keep")
 STEPS: Final = ("E0", "E1", "E2", "E3")

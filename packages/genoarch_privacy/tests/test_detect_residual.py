@@ -62,9 +62,32 @@ def test_a_placeholder_is_recognised(text):
     assert PLACEHOLDER.fullmatch(text)
 
 
-@pytest.mark.parametrize("text", ["[NAME_]", "[NAME_1", "[FOO_1]", "[name_1]", "[NAME_12345]", "NAME_1", "[AGE_1]"])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "[NAME_]", "[NAME_1", "[FOO_1]", "[name_1]", "[NAME_1234567]", "NAME_1", "[AGE_1]",
+        # text dressed as a placeholder: only the three date suffixes the redaction step writes are placeholders
+        "[NAME_1: Jane Smith]", "[ID_3: MRN 4455667]", "[DATE_2: pat.test" + AT + "ex.org]", "[DATE_1: day x]", "[DATE_1: 20266]", "[DATE_1: ]",
+        "[DATE_1: day]", "[DATE_1: no  year]", "[PLACE_1: day 3]", "[DATE_1:day 3]", "[DATE_1: day 3\n]",
+    ],
+)
 def test_a_near_miss_is_not_a_placeholder(text):
     assert PLACEHOLDER.fullmatch(text) is None
+
+
+@pytest.mark.parametrize(
+    ("text", "secret"),
+    [
+        ("Seen [NAME_1: Jane Smith] today", "Jane Smith"),
+        ("Seen [ID_3: MRN 4455667] today", "4455667"),
+        ("Seen [DATE_2: pat.test" + AT + "ex.org] today", "pat.test"),
+        ("Seen [CONTACT_1: 555-0100] today", "555-0100"),
+        ("Seen [DATE_1: 2026-03-14] today", "2026-03-14"),
+    ],
+)
+def test_text_dressed_as_a_placeholder_does_not_hide_an_identifier(syn_ctx, text, secret):
+    assert secret not in redacted_at_e0(syn_ctx, text)
+
 
 
 def test_masking_replaces_placeholders_by_filler_of_the_same_length():

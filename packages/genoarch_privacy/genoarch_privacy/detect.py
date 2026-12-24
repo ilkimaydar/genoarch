@@ -11,7 +11,7 @@ import unicodedata
 from dataclasses import dataclass, replace
 from typing import Optional
 
-from .constants import CHUNK_CHARS
+from .constants import CHUNK_CHARS, PLACEHOLDER_PATTERN
 from .data import Dictionaries, default_dictionaries
 from .guard import find_eponym_hits, find_gene_hits
 from .hits import CLASS_PRIORITY, Hit
@@ -23,7 +23,7 @@ from .temporal import find_ages, find_dates
 from .textutil import tokens
 from .vocab import Vocabulary
 
-PLACEHOLDER = re.compile(r"\[(?:NAME|CONTACT|ID|DATE|PLACE|ORG|URL_IP|UNRESOLVED)_[0-9]{1,4}(?::[ ][^\]\n]{1,24})?\]")
+PLACEHOLDER = re.compile(PLACEHOLDER_PATTERN)
 FILL = "\x00"
 TIER = {"R": 3, "T": 3, "N": 3, "G": 2, "D": 1, "U": 0, "F": -1, "M": 3}
 _DASHES = dict.fromkeys(map(ord, "\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe58\ufe63\uff0d"), "-")
