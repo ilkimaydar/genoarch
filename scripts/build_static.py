@@ -49,7 +49,6 @@ colorTo: gray
 sdk: static
 app_file: index.html
 pinned: false
-license: mit
 short_description: HPO gene and disease ranking with a model confidence
 ---
 
@@ -61,7 +60,8 @@ in the browser on a compact index built from the HPO release {hpo}.
 
 Research use only. Not a medical device. Not for diagnosis or treatment decisions.
 
-Source: https://github.com/ilkimaydar/genoarch (MIT).
+Source: https://github.com/ilkimaydar/genoarch (the code is under the MIT licence; the data files are outside it,
+and the terms of each source are in the NOTICE file there).
 """
 
 
