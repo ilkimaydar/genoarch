@@ -477,8 +477,8 @@ def test_the_print_stylesheet_leaves_out_the_controls_and_keeps_what_the_printou
         assert info["hidden_by"] == [], f"the print stylesheet hides {sel} through {info['hidden_by']}"
     for sel, info in out["must_hide"].items():
         assert info["count"] > 0 and info["uncovered"] == 0, f"{sel} is not left out of the printout"
-    # the Present and Absent buttons print as the word of the one that is pressed, not as two buttons
-    assert re.search(r'\.seg button\[aria-pressed="false"\]\s*\{\s*display:\s*none', block)
+    # the Present and Absent options print as the word of the one that is selected (checked radio), not as two options
+    assert ".seg-opt input:not(:checked) + span" in hidden
     assert "break-inside: avoid" in block and "display: table-header-group" in block and "print-color-adjust: exact" in block and "@page" in block
 
 

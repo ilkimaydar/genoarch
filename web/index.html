@@ -42,6 +42,7 @@
           <input id="term-search" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. arachnodactyly, HP:0001166"
                  role="combobox" aria-expanded="false" aria-controls="term-results" aria-autocomplete="list" aria-describedby="term-help">
           <ul id="term-results" class="suggest" role="listbox" hidden></ul>
+          <a class="skip-results" id="skip-results" href="#results-title">Skip to results</a>
         </div>
         <p id="term-help" class="note term-help">Type a term name or synonym, or paste identifiers (HP:0001166, HP_0001166 or HPO:0001166), one term name per line, or a GA4GH Phenopacket (JSON). Negated findings such as “no seizures” are not read: add the finding and press Absent.</p>
         <p id="input-status" class="note input-status" role="status" aria-live="polite"></p>
@@ -106,7 +107,7 @@
       </div>
     </aside>
 
-    <div class="results" aria-label="Results">
+    <div class="results" id="results-region" tabindex="-1" aria-label="Results">
       <p id="status" class="status" role="status">Loading the HPO index…</p>
       <section class="getting-started" id="getting-started" aria-labelledby="gs-title" hidden>
         <h2 id="gs-title">Getting started</h2>
@@ -304,6 +305,7 @@
 <script src="js/engine.js"></script>
 <script src="js/literature.js"></script>
 <script src="js/firstuse.js"></script>
+<script src="js/a11y.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

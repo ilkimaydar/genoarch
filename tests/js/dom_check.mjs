@@ -290,7 +290,7 @@ SCENARIOS.absent_toggle = async (spec) => {
   await page.booted();
   const d = page.document, byId = (id) => d.getElementById(id), out = {};
   const view = async () => ({ note: text(byId("absent-note")), note_hidden: byId("absent-note").hidden,
-    described_by: page.qa('#term-list button[data-status="absent"]').map((b) => b.getAttribute("aria-describedby")),
+    described_by: page.qa('#term-list [data-k][data-status="absent"]').map((b) => b.getAttribute("aria-describedby")),
     next_described_by: page.qa('#next-list button[data-status="absent"]').map((b) => b.getAttribute("aria-describedby")),
     export: await page.exportJson(), open_world_row: text(page.qa("#summary > div").find((r) => text(r.querySelector("dt")) === "Open-world test").querySelector("dd")) });
   await page.setTerms(spec.present);
@@ -298,7 +298,7 @@ SCENARIOS.absent_toggle = async (spec) => {
   await page.analysis(() => page.paste(spec.extra.join(" ")));
   for (const id of spec.extra) {
     const li = page.qa("#term-list li").find((x) => x.textContent.includes(id));
-    await page.analysis(() => page.click(li.querySelector('button[data-status="absent"]')));
+    await page.analysis(() => page.click(li.querySelector('[data-k][data-status="absent"]')));
   }
   out.after = await view();
   const beta = byId("beta-input");
@@ -361,7 +361,7 @@ SCENARIOS.skip_link = async (spec) => {
 // What the phenotype list shows, as plain data: name, id and which of the two status buttons is pressed.
 function termRows(page) {
   return page.qa("#term-list li").map((li) => {
-    const pressed = Array.from(li.querySelectorAll("button[aria-pressed='true']")).map((b) => b.dataset.status)[0] || null;
+    const pressed = Array.from(li.querySelectorAll("input[type='radio']:checked")).map((b) => b.dataset.status)[0] || null;
     return { name: text(li.querySelector(".t-name")), id: text(li.querySelector(".t-id")), status: pressed, text: text(li) };
   });
 }
@@ -649,7 +649,7 @@ SCENARIOS.load_flow = async (spec) => {
   out.boot = view("boot");
   for (const step of spec.steps || []) {
     if (step.set_terms) await page.setTerms(step.set_terms);
-    for (const k of step.absent || []) await page.analysis(() => page.click(page.q(`#term-list button[data-k="${k}"][data-status="absent"]`)));
+    for (const k of step.absent || []) await page.analysis(() => page.click(page.q(`#term-list [data-k="${k}"][data-status="absent"]`)));
     if (step.settings) {
       const s = step.settings;
       await page.analysis(() => {

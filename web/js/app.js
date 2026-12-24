@@ -160,8 +160,8 @@
       <span class="t-name">${esc(t.name)}</span>
       <a class="t-id" href="${hpoLink(t.id)}" target="_blank" rel="noopener noreferrer">${esc(t.id)}</a>${notes.length ? `
       <span class="t-notes">${notes.map((n) => `<span class="t-note">${n}</span>`).join("")}</span>` : ""}
-      <span class="seg" role="group" aria-label="${esc(t.name)} status">
-        <button type="button" data-k="${k}" data-status="present" aria-pressed="${t.status === "present"}">Present</button><button type="button" data-k="${k}" data-status="absent" aria-pressed="${t.status === "absent"}" aria-describedby="absent-note">Absent</button>
+      <span class="seg" role="radiogroup" aria-label="${esc(t.name)} status">
+        <label class="seg-opt"><input type="radio" name="status-${k}" value="present" data-k="${k}" data-status="present"${t.status === "present" ? " checked" : ""}><span>Present</span></label><label class="seg-opt"><input type="radio" name="status-${k}" value="absent" data-k="${k}" data-status="absent" aria-describedby="absent-note"${t.status === "absent" ? " checked" : ""}><span>Absent</span></label>
       </span>
       <button type="button" class="remove" data-remove="${k}" aria-label="Remove ${esc(t.name)}">×</button></li>`; }).join("");
     const np = presentIds().length, na = absentIds().length;
@@ -446,7 +446,7 @@
       if (t.dataset.status && t.dataset.k !== undefined) {
         const k = Number(t.dataset.k), st = t.dataset.status;
         state.terms[k].status = st; renderTerms(); schedule();
-        if (e.detail === 0) { const again = document.querySelector(`#term-list button[data-k="${k}"][data-status="${st}"]`); if (again) again.focus(); } // keep the keyboard position
+        if (e.detail === 0) { const again = document.querySelector(`#term-list [data-k="${k}"][data-status="${st}"]`); if (again) again.focus(); } // keep the keyboard position
         return;
       }
       if (t.dataset.remove !== undefined) {

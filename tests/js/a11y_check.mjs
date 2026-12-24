@@ -226,14 +226,14 @@ function tabReport(page) {
 // ------------------------------------------------------------------ scenarios
 const SCENARIOS = {};
 
-// Boot on spec.indexPath, replace the list by spec.terms[:n] for each n in spec.counts, and report the tab order each time.
+// Boot on spec.indexPath, replace the phenotype list by each list of spec.lists ({ name: [ids] }) in turn, and report the tab order each time.
 SCENARIOS.tab_stops = async (spec) => {
   const page = await bootPage(spec);
   await page.booted();
-  const out = { counts: {} };
-  for (const n of spec.counts) {
-    await page.setTerms(spec.terms.slice(0, n));
-    out.counts[n] = tabReport(page);
+  const out = { lists: {} };
+  for (const [name, ids] of Object.entries(spec.lists)) {
+    await page.setTerms(ids);
+    out.lists[name] = tabReport(page);
   }
   out.page_errors = page.errors;
   page.close();
@@ -264,6 +264,61 @@ SCENARIOS.page_ranking = async (spec) => {
       summary: text(d.getElementById("summary")), status: d.getElementById("results").dataset.status || null,
       export_sha256: sha256(exp), export_bytes: Buffer.byteLength(exp), terms_in_list: page.qa("#term-list li").length };
   }
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F25: "Skip to results": where the link is, and where focus goes with results shown and with none.
+SCENARIOS.skip_results = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, w = page.window, link = d.getElementById("skip-results"), out = {};
+  const where = () => ({ active: d.activeElement ? describe(d.activeElement) : null, active_id: d.activeElement ? d.activeElement.id : null, hash: w.location.hash, title: d.title,
+    views: page.qa(".view").filter((v) => !v.hidden).map((v) => v.dataset.view) });
+  const press = () => { const ev = new w.MouseEvent("click", { bubbles: true, cancelable: true }); link.dispatchEvent(ev); return ev.defaultPrevented; };
+  const FOLLOWING = w.Node.DOCUMENT_POSITION_FOLLOWING;
+  out.link = link ? { text: text(link), href: link.getAttribute("href"), inside_search: !!link.closest(".search"),
+    after_input: !!(d.getElementById("term-search").compareDocumentPosition(link) & FOLLOWING), before_term_list: !!(link.compareDocumentPosition(d.getElementById("term-list")) & FOLLOWING),
+    before_results: !!(link.compareDocumentPosition(d.getElementById("results")) & FOLLOWING) } : null;
+  out.before = where();
+  out.results_visible = !d.getElementById("results").hidden;
+  if (link) { link.focus(); out.prevented_shown = press(); out.shown = where(); }
+  d.getElementById("term-search").focus();
+  page.click(d.getElementById("clear-terms"));
+  await page.waitFor(() => d.getElementById("results").hidden, 5000, "results hidden");
+  out.results_hidden_now = d.getElementById("results").hidden;
+  out.status_text = text(d.getElementById("status"));
+  if (link) { link.focus(); out.prevented_hidden = press(); out.hidden_state = where(); }
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F25: the Present and Absent options of each row, and what a keyboard activation of one does to focus and to the list.
+SCENARIOS.status_options = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, out = {};
+  await page.setTerms(spec.terms);
+  const groups = () => page.qa("#term-list li").map((li) => {
+    const grp = li.querySelector(".seg");
+    return { group_role: grp.getAttribute("role"), group_label: grp.getAttribute("aria-label"), name: text(li.querySelector(".t-name")),
+      options: Array.from(grp.querySelectorAll("input")).map((i) => ({ type: i.type, name: i.name, value: i.value, status: i.dataset.status, k: i.dataset.k, checked: i.checked,
+        label: text(i.closest("label")), described_by: i.getAttribute("aria-describedby") })),
+      pressed_buttons: li.querySelectorAll("button[aria-pressed]").length, row_absent: li.classList.contains("is-absent") };
+  });
+  out.groups = groups();
+  const k = 1, term = out.groups[k].name;
+  await page.analysis(() => page.click(page.statusControl(k, "absent"))); // a keyboard activation: the control has focus and the click has detail 0
+  out.after_absent = { active: describe(d.activeElement), is_absent_control: d.activeElement === page.statusControl(k, "absent"), checked: page.statusControl(k, "absent").checked,
+    present_checked: page.statusControl(k, "present").checked, groups: groups(), counts: text(d.getElementById("term-count")) };
+  await page.analysis(() => page.click(page.statusControl(k, "present")));
+  out.after_present = { is_present_control: d.activeElement === page.statusControl(k, "present"), checked: page.statusControl(k, "present").checked, groups: groups(), counts: text(d.getElementById("term-count")) };
+  // a mouse click: a click event with detail 1 on the option; the list changes but focus is not moved by the page
+  await page.analysis(() => page.statusControl(k, "absent").dispatchEvent(new page.window.MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 })));
+  out.after_mouse = { groups: groups(), counts: text(d.getElementById("term-count")) };
+  out.term = term;
   out.page_errors = page.errors;
   page.close();
   return out;
