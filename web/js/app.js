@@ -637,10 +637,10 @@
     const [i] = state.engine.resolve(id); if (i === null) return;
     state.terms.push({ id: state.engine.kb.termIds[i], name: state.engine.kb.names[i], status });
   }
-  // Hosts that only serve static files: probing "health" there logs a 404 on every load and can never succeed.
-  const STATIC_HOSTS = /(?:^|\.)(?:github\.io|hf\.space)$/i;
+  // F22: the page asks for "health" only when the host opted in with <meta name="genoarch-server" content="detect"> (see FU.serverDetectionOn and docs/DEPLOY.md).
+  // Without the tag a static host is never asked for a file it does not have. The old guess by host name is gone: a container host can share a name ending with a static host's.
   async function detectServer() {
-    if (location.protocol === "file:" || document.getElementById("ga-index") || STATIC_HOSTS.test(location.hostname)) return;
+    if (!FU || !FU.serverDetectionOn(document, location)) return;
     try {
       const r = await fetch("health", { headers: { Accept: "application/json" } });
       const j = r.ok ? await r.json() : null;

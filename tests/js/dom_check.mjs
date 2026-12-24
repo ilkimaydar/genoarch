@@ -44,7 +44,9 @@ function calibrationResponse(spec) {
 
 async function bootPage(spec) {
   const { JSDOM, VirtualConsole, requestInterceptor } = jsdomModule();
-  const html = readFileSync(join(WEB, "index.html"), "utf8");
+  let html = readFileSync(join(WEB, "index.html"), "utf8");
+  // F22: a host that serves the API opts in with this tag; the scenarios that stub a health reply stand in for such a host (spec.noServerTag leaves it out).
+  if (spec.health && !spec.noServerTag) html = html.replace("<head>", '<head>\n<meta name="genoarch-server" content="detect">');
   const errors = [], requests = [], clipboard = [];
   const vc = new VirtualConsole();
   vc.on("jsdomError", (e) => errors.push(String((e && e.message) || e)));
@@ -760,6 +762,21 @@ SCENARIOS.how_to_read_flow = async (spec) => {
   out.figures = page.qa("#method-body figure.reliability svg").map((v) => v.getAttribute("aria-label"));
   out.all_config_note = text(byId("all-config-note")); out.all_config_links = page.qa("#all-config-note a").map((a) => a.getAttribute("href"));
   out.note_follows_all_config_table = !!(byId("all-config-note") && byId("all-config-note").previousElementSibling && byId("all-config-note").previousElementSibling.querySelector("table.metrics"));
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F22: does the page look for the API? Reports the requests the page made and whether the engine switch is shown. spec.health stands in for a host that serves the API,
+// and the opt-in tag is put into the page for it unless spec.noServerTag is set.
+SCENARIOS.server_detect_flow = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  await sleep(400); // detectServer runs after the first analysis
+  const d = page.document, out = {};
+  out.requests = page.requests.slice();
+  out.switch_hidden = d.getElementById("engine-switch").hidden;
+  out.tag = d.querySelector('meta[name="genoarch-server"]') ? d.querySelector('meta[name="genoarch-server"]').getAttribute("content") : null;
   out.page_errors = page.errors;
   page.close();
   return out;

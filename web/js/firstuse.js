@@ -169,6 +169,17 @@
     }
   }
 
+  // =====================================================================================================================================
+  // F22: the page looks for the optional API (a request for "health") only when the host asks for it with <meta name="genoarch-server" content="detect"> in the
+  // page. The shipped page has no such tag, so a static host sees no request for a file that does not exist. A page opened from disk or built with its index
+  // inside (the single file) never looks.
+  // =====================================================================================================================================
+  function serverDetectionOn(doc, loc) {
+    if (!doc || !loc) return false;
+    const tag = doc.querySelector ? doc.querySelector('meta[name="genoarch-server"]') : null;
+    return !!tag && String(tag.getAttribute("content") || "").trim().toLowerCase() === "detect" && loc.protocol !== "file:" && !doc.getElementById("ga-index");
+  }
+
   // app.js calls start once, when the index is loaded and before the first (empty) analysis. c: { state, examples, strict, notice }.
   function start(c) {
     ctx = c;
@@ -185,5 +196,5 @@
   }
 
   return { UNKNOWN, nameKey, nameGroups, diseaseFlags, idList, noGeneHtml, flagLegend, exampleMessage, exampleNoteText, exampleLoaded, decorateDiseases,
-    howToSentences, afterMethod, start, afterResults };
+    howToSentences, afterMethod, serverDetectionOn, start, afterResults };
 });

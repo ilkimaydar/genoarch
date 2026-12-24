@@ -10,10 +10,15 @@ Three targets share one build. The static build needs no server; the Docker imag
 
 ## Known behaviour by target (checked 2026-11-30 at commit 8da7b0a)
 
-* Static hosts (Pages, single file over `http`): on every load the page requests `health` to detect
-  the optional API. A static host answers 404, so the browser console shows one failed request; the page then keeps the
-  in-browser engine. A file opened from disk skips the request. Measured with a headless render of the `web/` folder: 14 requests
-  and 1.70 MB per load, all to the page's own origin.
+* Server detection is opt-in (UX01 F22). The shipped page never asks for the optional API: it requests `health` only when the host
+  puts `<meta name="genoarch-server" content="detect">` into the page (the `<head>` of `index.html`). Static hosts (Pages, Hugging
+  Face static Space, the single file) ship without the tag, so they see no request for a file that does not exist and the
+  browser console shows no failed request. A host that serves the API (the container image, or a `GENOARCH_WEB_DIR` folder you
+  copy `web/` into) adds the tag to its copy of `index.html`; the page then requests `health` after the first analysis and shows
+  the "Compute with" switch when the reply says `status: ok`. A file opened from disk and the single file with its index inside
+  never ask, tag or not. The old guess by host name (github.io, hf.space) was removed: a Docker Space also ends in hf.space.
+  Measured earlier with a headless render of the `web/` folder (before this change, with the request): 14 requests and 1.70 MB
+  per load, all to the page's own origin.
 * GitHub Pages: `pages.yml` runs on every push to `main` and has no dependency on `ci.yml`, so a push that fails the tests is
   still deployed.
 * `dist/` is git-ignored and not tracked. Each release build is made with `make static`. `dist/hf-space/` is a legacy artifact: no

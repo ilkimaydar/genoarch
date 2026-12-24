@@ -90,6 +90,25 @@ SCENARIOS.howto = () => {
   };
 };
 
+// F22: the opt-in rule for server detection, on small stand-ins for the document and the location.
+SCENARIOS.server_rule = () => {
+  const doc = (content, embedded) => ({
+    querySelector: (sel) => (sel === 'meta[name="genoarch-server"]' && content !== undefined ? { getAttribute: () => content } : null),
+    getElementById: (id) => (id === "ga-index" && embedded ? {} : null),
+  });
+  return {
+    detect: FU.serverDetectionOn(doc("detect"), { protocol: "https:" }),
+    detect_upper_and_spaces: FU.serverDetectionOn(doc("  Detect "), { protocol: "http:" }),
+    off: FU.serverDetectionOn(doc("off"), { protocol: "https:" }),
+    empty: FU.serverDetectionOn(doc(""), { protocol: "https:" }),
+    no_tag: FU.serverDetectionOn(doc(undefined), { protocol: "https:" }),
+    from_disk: FU.serverDetectionOn(doc("detect"), { protocol: "file:" }),
+    embedded_index: FU.serverDetectionOn(doc("detect", true), { protocol: "https:" }),
+    no_document: FU.serverDetectionOn(null, { protocol: "https:" }),
+    no_location: FU.serverDetectionOn(doc("detect"), null),
+  };
+};
+
 // F05: the fixed sentences, for a given share.
 SCENARIOS.sentences = () => ({
   no_gene: FU.noGeneHtml("49%"),
