@@ -134,7 +134,7 @@ def test_source_page_loads_nothing_from_other_hosts():
 
 
 def test_scripts_only_fetch_relative_paths():
-    for name in ("app.js", "engine.js", "literature.js", "roadmap.js"):
+    for name in ("app.js", "engine.js", "literature.js", "roadmap.js", "firstuse.js"):
         js = (WEB / "js" / name).read_text()
         assert script_problems(js) == [], name
     roadmap = (WEB / "js" / "roadmap.js").read_text()

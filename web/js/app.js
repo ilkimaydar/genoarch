@@ -3,6 +3,7 @@
   "use strict";
   const GE = window.GenoarchEngine;
   const GL = window.GenoarchLiterature;
+  const FU = window.GenoarchFirstUse; // optional (web/js/firstuse.js): first-use help, marks on rows, citation, knowledge date; every call is guarded
   const ROUTES = ["analyze", "method", "literature", "about", "legal"];
   const TITLES = { analyze: "Genoarch", method: "Method | Genoarch", literature: "Literature | Genoarch", about: "About | Genoarch", legal: "Legal | Genoarch" };
   const EXAMPLES = [
@@ -293,7 +294,7 @@
       ["Top disease", d ? `${esc(d.name)} (${mono(d.id)}), ${mono(pct(d.posterior))}` : "none", ""],
       ["Open-world test", owText, ow.abstain ? "warn" : ""],
       ["Entropy and margin", `${mono(num(u.entropy_bits, 2) + " bits")} (${mono(pct(u.entropy_norm))} of the maximum); top-1 margin ${mono(pct(u.top1_margin))}`, ""],
-      ["Without a linked gene", `${mono(pct(u.no_known_gene_mass))} of the disease probability`, ""],
+      ["Without a linked gene", FU ? FU.noGeneHtml(pct(u.no_known_gene_mass)) : `${mono(pct(u.no_known_gene_mass))} of the disease probability`, ""],
       ["Phenotypes", phenotypesText(), ""],
       ["Settings", `${esc(modeName(s.mode))}, ${nf(s.n_universe)} diseases, T ${mono(num(s.T, 3))}, absent weight ${mono(num(s.beta, 2))}${s.calibrated ? ", fitted values" : ", user override"}`, ""],
     ];
@@ -327,6 +328,7 @@
       <td><ul class="evlist">${h.evidence.map((e) => `<li><b>${esc(e.term.name)}</b> <span class="sub">(shares ${esc(e.mica.name)}, IC ${num(e.ic, 1)}, via ${esc(e.via_disease.name)})</span></li>`).join("")}</ul></td></tr>`).join("") ||
       `<tr><td colspan="3" class="empty-row">No gene outside the top diseases matches two or more specific phenotypes of this patient.</td></tr>`;
     renderEvidence(); renderProvenance(res); syncScrollSoon();
+    if (FU) FU.afterResults({ state });
     applyPendingChange();
   }
   // F15: the provenance block as it is in the export, in plain words: it is on the page so that a screenshot or a printout carries it too.
@@ -514,12 +516,12 @@
       catch (err) { field.focus(); field.select(); say("The browser blocked clipboard access. The link is selected in the box: copy it with Ctrl+C or Command+C."); }
     });
   }
-  // Open a link: replace the list by the one it holds. `atFirstLoad` says there is no earlier list worth keeping, so the example list stands in for a link that cannot be read.
+  // Open a link: replace the list by the one it holds. `atFirstLoad` says there is no earlier list worth keeping: a link that cannot be read leaves the list empty
+  // (F05: the page no longer puts an example list in its place, so nothing on the screen can be taken for the visitor's own patient).
   function openPermalink(payload, atFirstLoad) {
     const r = GE.readPermalink(state.engine, payload);
     if (!r.ok) {
-      if (atFirstLoad) loadExample("marfan", true);
-      say(r.message + (atFirstLoad ? " The example list is shown instead." : " Your list was left as it is."));
+      say(r.message + (atFirstLoad ? " The list is empty." : " Your list was left as it is."));
       return false;
     }
     state.terms = r.terms.map((t) => ({ id: t.id, name: t.name, status: t.status, input_id: t.input_id || null }));
@@ -629,6 +631,7 @@
     state.terms = []; state.excluded = [];
     ex.present.forEach((id) => addTermQuiet(id, "present")); ex.absent.forEach((id) => addTermQuiet(id, "absent"));
     renderTerms(); renderExcluded(); if (!quiet) schedule();
+    if (FU && !quiet) FU.exampleLoaded(ex); // F05: say that the list is an example, not a patient
   }
   function addTermQuiet(id, status) {
     const [i] = state.engine.resolve(id); if (i === null) return;
@@ -863,8 +866,9 @@
       $("#confidence-note").innerHTML = confidenceNote(strict);
       $("#footer-versions").textContent = `Genoarch engine ${GE.ENGINE_VERSION}, HPO ${meta.ontology_version}, annotations ${ann}`;
       applyDefaults();
-      const [hashRoute, payload] = splitHash(); // F13: a permalink in the address opens its own list; any other address opens the example list
-      if (hashRoute === "analyze" && payload !== null) openPermalink(payload, true); else loadExample("marfan", true);
+      const [hashRoute, payload] = splitHash(); // F13: a permalink in the address opens its own list; any other address opens an empty list (F05: examples are buttons)
+      if (hashRoute === "analyze" && payload !== null) openPermalink(payload, true);
+      if (FU) FU.start({ state, examples: EXAMPLES, strict: LPO, notice: HPO_NOTICE });
       await run();
       if (!$("#method-body").dataset.done && !$('[data-view="method"]').hidden) renderMethod();
       detectServer();

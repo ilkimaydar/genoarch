@@ -47,6 +47,7 @@
         <p id="input-status" class="note input-status" role="status" aria-live="polite"></p>
         <div class="terms">
           <div class="terms-head"><h2>Phenotypes</h2><span id="term-count" class="meta"></span></div>
+          <p id="example-note" class="note example-note" hidden></p>
           <ul id="term-list" class="term-list" aria-live="polite"></ul>
           <p id="absent-note" class="note" hidden></p>
           <p id="term-empty" class="empty" hidden>Add at least one present phenotype to start the analysis.</p>
@@ -133,6 +134,7 @@
         <section aria-labelledby="diseases-title">
           <h2 id="diseases-title">Diseases</h2>
           <p class="note">Select a disease to show the evidence for its match.</p>
+          <p class="note flag-legend" id="disease-flags-note" hidden></p>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Diseases table">
             <table class="grid diseases" aria-labelledby="diseases-title">
               <thead><tr><th scope="col" class="rk">Rank</th><th scope="col">Disease</th><th scope="col">Identifier</th><th scope="col">Genes</th><th scope="col" class="prob">Probability</th>
@@ -282,6 +284,7 @@
 </footer>
 <script src="js/engine.js"></script>
 <script src="js/literature.js"></script>
+<script src="js/firstuse.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

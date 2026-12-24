@@ -121,6 +121,9 @@ test_cases.jsonl, open_world_cases.jsonl, next_phenotype_sim.jsonl and run.log a
   overlap). With that paper withheld, disease top-1 is 0.232 and gene top-1 is 0.305 instead of 0.613 and 0.658, and the
   fitted temperature leaves the posteriors over-confident. The strict figures can still be optimistic for cases not yet
   published; what was not tested is listed in [EVALUATION.md](EVALUATION.md).
-* Duplicate OMIM and Orphanet entries split probability in the "all" universe.
+* Duplicate OMIM and Orphanet entries split probability in the "all" universe. The index does not merge entries of different sources and holds no link between
+  them, so the page can only compare names: it marks a ranked disease as "possible duplicate" when the index holds an entry of another source, one of the sources the
+  ranking uses, with the same name (letters and digits, case ignored), and marks a disease with no linked gene as "no linked gene". The probability of such a disease goes to no gene, so the
+  gene probabilities together fall short of 100% by the "Without a linked gene" share shown in the summary. A name match is not proof of the same condition.
 * Ties in the asymmetric score are broken by disease position; the blended mode reduces such ties.
 * Gene hypotheses reflect phenotype overlap only.

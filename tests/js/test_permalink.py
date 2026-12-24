@@ -18,7 +18,8 @@ import pytest
 
 ARACH, ECTOPIA, SEIZURE, MYOPIA, ID = "HP:0001166", "HP:0001083", "HP:0001250", "HP:0000545", "HP:0001249"
 LINK = f"v=1&present={ARACH},{ECTOPIA}&absent={SEIZURE}"
-EXAMPLE_PAYLOAD = "v=1&present=HP:0001166,HP:0001083,HP:0002616,HP:0001519,HP:0000545"  # what the page lists at first load (the Marfan-like example)
+# the list of the Marfan-like example set (the page opens with an empty list; the example is one button away)
+EXAMPLE_PAYLOAD = "v=1&present=HP:0001166,HP:0001083,HP:0002616,HP:0001519,HP:0000545"
 
 
 def pairs(read):
@@ -183,11 +184,12 @@ def test_there_is_nothing_to_link_when_no_phenotype_is_present(dom):
     assert out["steps"][0]["input_status"] == "There is no phenotype to put in a link. Add at least one present phenotype first."
 
 
-def test_a_link_that_cannot_be_read_at_first_load_shows_the_example_list_and_says_why(dom):
+def test_a_link_that_cannot_be_read_at_first_load_leaves_the_list_empty_and_says_why(dom):
+    # F05: the page no longer puts the example list in its place, so nothing on the screen can be taken for the visitor's own patient
     out = flow(dom, hash="#analyze?v=9&present=HP:0001166")
     boot = out["boot"]
-    assert boot["input_status"] == "The link was not read: it is of version 9 and this page reads version 1. The example list is shown instead."
-    assert [t["id"] for t in boot["terms"]] == ["HP:0001166", "HP:0001083", "HP:0002616", "HP:0001519", "HP:0000545"]
+    assert boot["input_status"] == "The link was not read: it is of version 9 and this page reads version 1. The list is empty."
+    assert boot["terms"] == [] and boot["results_hidden"] is True
 
 
 def test_a_link_pasted_into_the_open_page_replaces_the_list_and_a_bad_one_leaves_it(dom):

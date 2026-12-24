@@ -136,6 +136,7 @@ def main() -> int:
     b64 = base64.b64encode((data / "index.json.gz").read_bytes()).decode("ascii")
     b64 = "\n".join(b64[i:i + 4096] for i in range(0, len(b64), 4096))
     lit_js = (web / "js" / "literature.js").read_text().replace("</script", "<\\/script")
+    fu_js = (web / "js" / "firstuse.js").read_text().replace("</script", "<\\/script")
     html = html.replace('<link rel="stylesheet" href="css/app.css">', f"<style>\n{css}</style>")
     payload = (f'<script type="application/octet-stream" id="ga-index">\n{b64}\n</script>\n'
                f'<script type="application/json" id="ga-calibration">{inline_json(cal)}</script>\n'
@@ -147,7 +148,8 @@ def main() -> int:
     html, n1 = re.subn(r'<script src="js/engine\.js"></script>', lambda m: payload + f"<script>\n{eng_js}</script>", html)
     html, n2 = re.subn(r'<script src="js/app\.js"></script>', lambda m: f"<script>\n{app_js}</script>", html)
     html, n3 = re.subn(r'<script src="js/literature\.js"></script>', lambda m: f"<script>\n{lit_js}</script>", html)
-    if n1 != 1 or n2 != 1 or n3 != 1:
+    html, n4 = re.subn(r'<script src="js/firstuse\.js"></script>', lambda m: f"<script>\n{fu_js}</script>", html)
+    if n1 != 1 or n2 != 1 or n3 != 1 or n4 != 1:
         raise SystemExit("script tags not found in index.html")
     single = out / "genoarch.html"
     single.write_text(html)

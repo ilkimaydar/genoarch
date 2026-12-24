@@ -1,0 +1,95 @@
+// Checks of the pure helpers in web/js/firstuse.js under Node: no DOM, no network, no clock, no random numbers.
+// Usage: node tests/js/firstuse_check.mjs <scenario> <spec.json>      (prints one JSON object on stdout)
+//
+// The scenarios read the page's own modules (web/js/engine.js, web/js/firstuse.js) and, where a scenario says so, the committed index and calibration
+// (spec.indexPath, spec.calibrationPath). The inputs are HPO ids of the page's example sets or made-up records labelled SYNTHETIC; no patient data.
+// The pytest wrappers are tests/js/test_first_use.py and the tests that follow it for later findings of the same file.
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(here, "..", "..");
+const require = createRequire(import.meta.url);
+const GE = require(join(ROOT, "web", "js", "engine.js"));
+const FU = require(join(ROOT, "web", "js", "firstuse.js"));
+
+async function load(spec) {
+  const doc = await GE.decodeIndexBytes(readFileSync(spec.indexPath));
+  const calibration = spec.calibrationPath ? JSON.parse(readFileSync(spec.calibrationPath, "utf8")) : {};
+  return { doc, calibration, engine: new GE.Engine(doc, calibration) };
+}
+
+const SCENARIOS = {};
+
+// F05: marks on ranked diseases. SYNTHETIC records: three sources, a name that differs only in case and punctuation, and two entries of one source with one name.
+SCENARIOS.flags_synthetic = () => {
+  const kb = {
+    diseaseIds: ["OMIM:900001", "ORPHA:900001", "DECIPHER:900001", "OMIM:900002", "OMIM:900003", "OMIM:900004", "ORPHA:900005"],
+    diseaseNames: ["Example syndrome X", "example syndrome  X.", "EXAMPLE SYNDROME X", "Example syndrome Y", "Example syndrome Z", "Example syndrome Z", "Example syndrome Q"],
+  };
+  const ranked = [
+    { id: "OMIM:900001", name: "Example syndrome X", genes: ["GENEA"] },
+    { id: "ORPHA:900001", name: "example syndrome  X.", genes: [] },
+    { id: "OMIM:900002", name: "Example syndrome Y", genes: [] },
+    { id: "OMIM:900003", name: "Example syndrome Z", genes: ["GENEB", "GENEC"] },
+    { id: "ORPHA:900005", name: "Example syndrome Q", genes: ["GENED"] },
+  ];
+  const sources = (u) => GE.UNIVERSES[u];
+  return {
+    universes: GE.UNIVERSES,
+    all: FU.diseaseFlags(kb, ranked, sources("all")),
+    omim: FU.diseaseFlags(kb, ranked, sources("omim")),
+    no_universe: FU.diseaseFlags(kb, ranked, null),
+    no_kb: FU.diseaseFlags(null, ranked, sources("all")),
+    keys: ["Marfan syndrome", "MARFAN  SYNDROME.", "Marfan-syndrome", "", null].map((n) => FU.nameKey(n)),
+    ids: [FU.idList(["A:1"]), FU.idList(["A:1", "A:2", "A:3"]), FU.idList(["A:1", "A:2", "A:3", "A:4", "A:5"])],
+  };
+};
+
+// F05: the three example sets of the page on the committed index: what the marks say about the ranked diseases, and whether the probabilities of the genes
+// add up to what the page says they add up to (1 minus the share without a linked gene), in both disease-source settings.
+const EXAMPLES = {
+  marfan: ["HP:0001166", "HP:0001083", "HP:0002616", "HP:0001519", "HP:0000545"],
+  seizures: ["HP:0002373", "HP:0002123", "HP:0001251", "HP:0001263"],
+  nonspecific: ["HP:0001263", "HP:0001249"],
+};
+SCENARIOS.real_examples = async (spec) => {
+  const { engine } = await load(spec), out = {};
+  for (const [key, ids] of Object.entries(EXAMPLES)) {
+    out[key] = {};
+    for (const universe of ["all", "omim"]) {
+      const full = engine.analyze(ids, [], { null_samples: 0, top_k: 100000, universe });
+      const shown = engine.analyze(ids, [], { null_samples: 0, top_k: 20, universe });
+      const flags = FU.diseaseFlags(engine.kb, shown.diseases.slice(0, 15), GE.UNIVERSES[universe]);
+      out[key][universe] = {
+        gene_sum: full.genes.reduce((a, g) => a + g.posterior, 0), disease_sum: full.diseases.reduce((a, d) => a + d.posterior, 0),
+        no_known_gene_mass: full.uncertainty.no_known_gene_mass, n_genes: full.genes.length, n_diseases: full.diseases.length,
+        top15: shown.diseases.slice(0, 15).map((d, k) => ({ rank: d.rank, id: d.id, name: d.name, n_genes: d.genes.length, posterior: d.posterior, no_gene: flags[k].no_gene, same_name: flags[k].same_name })),
+      };
+    }
+  }
+  return out;
+};
+
+// F05: the fixed sentences, for a given share.
+SCENARIOS.sentences = () => ({
+  no_gene: FU.noGeneHtml("49%"),
+  legend_both: FU.flagLegend([{ no_gene: true, same_name: [] }, { no_gene: false, same_name: ["ORPHA:1"] }]),
+  legend_gene_only: FU.flagLegend([{ no_gene: true, same_name: [] }]),
+  legend_dup_only: FU.flagLegend([{ no_gene: false, same_name: ["ORPHA:1"] }]),
+  legend_none: FU.flagLegend([{ no_gene: false, same_name: [] }]),
+  example_one: FU.exampleMessage({ label: "Test set", present: ["HP:1"], absent: [] }),
+  example_many: FU.exampleMessage({ label: "Test set", present: ["HP:1", "HP:2"], absent: ["HP:3"] }),
+  example_note: FU.exampleNoteText({ label: "Test set" }),
+});
+
+async function main() {
+  const [name, specPath] = process.argv.slice(2);
+  const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};
+  if (!SCENARIOS[name]) throw new Error("unknown scenario " + name);
+  const out = await SCENARIOS[name](spec);
+  process.stdout.write(JSON.stringify(out), () => process.exit(0));
+}
+main().catch((e) => { process.stderr.write(String((e && e.stack) || e) + "\n"); process.exit(1); });

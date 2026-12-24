@@ -138,9 +138,15 @@ async function bootPage(spec) {
   };
   const summary = document.getElementById("summary");
   if (summary) new window.MutationObserver(() => { page.renders++; }).observe(summary, { childList: true });
+  // F05: the page now starts with an empty phenotype list (the examples are buttons). The scenarios that look at a result begin where the page used to open,
+  // with the Marfan-like example, which they now choose through its own button. spec.empty keeps the real first-load state, and a link in the address
+  // (a "?" after the route) is the list the page opens with, so no example is chosen then.
   page.booted = async () => {
     await page.waitFor(() => /HPO/.test(document.getElementById("footer-versions").textContent) || document.getElementById("status").classList.contains("error"), 20000, "boot");
     if (!document.getElementById("results").hidden) await page.waitFor(page.settled, 5000, "first analysis");
+    page.firstLoad = { input_status: text(document.getElementById("input-status")), results_hidden: document.getElementById("results").hidden }; // before any example is chosen
+    const example = document.querySelector('[data-example="marfan"]');
+    if (!spec.empty && example && !document.getElementById("status").classList.contains("error") && !/\?/.test(spec.hash || "")) await page.analysis(() => page.click(example));
     await sleep(30);
   };
   // Replace the phenotype list (two or more HPO ids: the paste handler adds them all at once) and wait for the analysis they trigger.
@@ -370,7 +376,7 @@ SCENARIOS.paste_flow = async (spec) => {
   const page = await bootPage(spec);
   await page.booted();
   const d = page.document, out = { steps: [] }, box = d.getElementById("term-search"), line = d.getElementById("input-status");
-  out.status_line = { present: !!line, role: line && line.getAttribute("role"), live: line && line.getAttribute("aria-live"), text: line && text(line) };
+  out.status_line = { present: !!line, role: line && line.getAttribute("role"), live: line && line.getAttribute("aria-live"), text: page.firstLoad.input_status }; // the line at first load: nothing is announced before the user acts
   for (const step of spec.steps) {
     if (step.clear) { page.click(d.getElementById("clear-terms")); await sleep(300); }
     const before = page.renders;
@@ -687,6 +693,48 @@ SCENARIOS.print_css = async (spec) => {
   for (const sel of spec.must_print) { const els = page.qa(sel); out.must_print[sel] = { count: els.length, hidden_by: Array.from(new Set(els.flatMap(covered))) }; }
   for (const sel of spec.must_hide) { const els = page.qa(sel); out.must_hide[sel] = { count: els.length, uncovered: els.filter((el) => covered(el).length === 0).length }; }
   out.bad_selectors = spec.hidden.filter((h) => { try { page.document.querySelector(h); return false; } catch (e) { return true; } });
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F05: the first-use state and the marks on the Diseases table. The page is booted in its real first-load state (spec.empty is set here). The report holds what a
+// visitor sees before doing anything, after choosing an example set, after one more change of the list, and after Clear all phenotypes.
+function diseaseMarks(page) {
+  const d = page.document, byId = (id) => d.getElementById(id);
+  const rowFor = (label) => { const r = page.qa("#summary > div").find((x) => text(x.querySelector("dt")) === label); return r ? text(r.querySelector("dd")) : null; };
+  return {
+    rows: page.qa("#disease-list tr").map((tr) => ({ rank: text(tr.querySelector(".rk")), id: text(tr.querySelector(".id")), name: text(tr.querySelector(".row-pick")), genes: text(tr.querySelector("td.mono-list")),
+      classes: tr.className.split(/\s+/).filter(Boolean), flags: Array.from(tr.querySelectorAll(".flag")).map((f) => ({ text: text(f), classes: f.className.split(/\s+/).filter(Boolean) })),
+      line: tr.querySelector(".flag-line") ? text(tr.querySelector(".flag-line")) : null })),
+    legend: byId("disease-flags-note") ? text(byId("disease-flags-note")) : null, legend_hidden: byId("disease-flags-note") ? byId("disease-flags-note").hidden : null,
+    no_gene_row: rowFor("Without a linked gene"), summary_labels: page.qa("#summary dt").map((x) => text(x)),
+  };
+}
+SCENARIOS.first_use_flow = async (spec) => {
+  spec = Object.assign({ empty: true }, spec);
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, byId = (id) => d.getElementById(id), out = {};
+  const view = () => ({ terms: page.qa("#term-list .t-name").map((x) => text(x)), results_hidden: byId("results").hidden, status: text(byId("status")), input_status: text(byId("input-status")),
+    example_note: text(byId("example-note")), example_note_hidden: byId("example-note").hidden, renders: page.renders, summary_text: text(byId("summary")) });
+  out.boot = view();
+  out.buttons = page.qa("[data-example]").map((b) => ({ key: b.dataset.example, label: text(b), tag: b.tagName, type: b.getAttribute("type") }));
+  out.requests_at_boot = page.requests.slice();
+  const marfan = d.querySelector('[data-example="marfan"]');
+  await page.analysis(() => page.click(marfan));
+  out.example = Object.assign(view(), diseaseMarks(page));
+  out.example_status_region = { role: byId("input-status").getAttribute("role"), live: byId("input-status").getAttribute("aria-live"), note_live: byId("example-note").getAttribute("aria-live"), note_role: byId("example-note").getAttribute("role") };
+  // one more change of the list: the example is no longer the list, so the note goes
+  await page.analysis(() => page.click(page.q('#term-list [data-remove="0"]')));
+  await sleep(20);
+  out.after_remove = view();
+  // the example again, then Clear all phenotypes
+  await page.analysis(() => page.click(marfan));
+  out.example_again = view();
+  page.click(byId("clear-terms"));
+  await sleep(450);
+  out.after_clear = view();
   out.page_errors = page.errors;
   page.close();
   return out;
