@@ -1,0 +1,13 @@
+##fileformat=VCFv4.3
+##GVCFBlock0-10=minGQ=0(inclusive),maxGQ=10(exclusive)
+##contig=<ID=1,length=249250621>
+##contig=<ID=7,length=159138663>
+##contig=<ID=MT,length=16569>
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##ALT=<ID=NON_REF,Description="any">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SYN-P
+1	10000	.	A	<NON_REF>	.	.	END=10500	GT	0/0
+1	10501	.	C	<NON_REF>	.	.	END=11000	GT	0/0
+1	11001	.	T	<*>	.	.	END=11500	GT	0/0
+7	5000	.	G	A,<NON_REF>	60	.	.	GT	0/1
+7	5100	.	G	.	.	.	.	GT	0/0
