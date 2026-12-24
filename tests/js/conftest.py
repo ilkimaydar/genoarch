@@ -1,8 +1,14 @@
 """Fixtures for the DOM tests in this folder.
 
-jsdom is not a dependency of the repository. The tests that need it skip with a message when it cannot be found. To run them:
+jsdom is a development dependency of these tests only (tests/js/package.json pins jsdom and axe-core; nothing in web/ or the Python code uses them).
+The tests that need it skip with a message when it cannot be found. To run them:
 
-    npm install --prefix /tmp/imp08_jsdom jsdom        # outside the repository
+    npm ci --prefix tests/js --ignore-scripts          # installs into tests/js/node_modules, which git ignores
+    python -m pytest tests/js -q
+
+or install jsdom anywhere outside the repository and point the tests at it:
+
+    npm install --prefix /tmp/imp08_jsdom jsdom
     GENOARCH_JSDOM_PREFIX=/tmp/imp08_jsdom python -m pytest tests/js -q      # the variable is optional when the prefix is the default
 
 Each test starts `node tests/js/dom_check.mjs <scenario> <spec.json>`, which boots the real page from web/ in jsdom with a stubbed
@@ -19,7 +25,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_PREFIXES = ["/tmp/imp08_jsdom", "/tmp/genoarch_jsdom"]
+DEFAULT_PREFIXES = [str(ROOT / "tests" / "js"), "/tmp/imp08_jsdom", "/tmp/genoarch_jsdom"]
 
 
 def _jsdom_prefix() -> str | None:
