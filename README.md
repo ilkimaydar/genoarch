@@ -3,8 +3,9 @@
 **Website: [ilkimaydar.github.io/genoarch](https://ilkimaydar.github.io/genoarch/)** · [Hugging Face Space](https://huggingface.co/spaces/ilkimaydar/genoarch) · [Data card](docs/DATA_CARD.md) · [Literature](docs/LITERATURE.md) · [Deploy](docs/DEPLOY.md)
 
 Genoarch ranks candidate diseases and genes for undiagnosed cases from a patient's phenotype terms (Human Phenotype
-Ontology, HPO), states how confident the ranking is, flags phenotype sets that no known disease explains, suggests the next
-phenotype worth examining, and lists gene-association hypotheses for follow-up.
+Ontology, HPO), gives a model confidence for the ranking, flags phenotype sets that match known diseases no better than
+random phenotype sets of similar specificity, suggests the next phenotype worth examining, and lists gene-association
+hypotheses for follow-up.
 
 **Research use only. Genoarch is not a medical device and must not be used for diagnosis, treatment or any clinical decision.**
 
@@ -23,7 +24,7 @@ phenotype worth examining, and lists gene-association hypotheses for follow-up.
 | --- | --- |
 | Ranked diseases | Resnik best-match average (BMA) between patient terms and HPO disease annotations; asymmetric, symmetric and a blended mode |
 | Ranked genes | Gene probability = sum of linked disease probabilities, split across a disease's genes |
-| Calibrated confidence | Softmax over diseases with a temperature fitted on a held-out slice of Phenopacket Store |
+| Model confidence | Softmax over diseases with a temperature fitted on a disease-disjoint calibration slice of Phenopacket Store; over-confident when the case's own paper is withheld from the evidence (see Evaluation) |
 | Uncertainty | Top-1 probability, top-1 margin, entropy (bits, normalised), probability on diseases without a linked gene |
 | Open-world flag | Permutation null (IC-matched random phenotype sets), max-T statistic; abstain when p > 0.05 |
 | Next phenotypes | Expected information gain over the current disease posterior |
@@ -145,10 +146,16 @@ annotations of the case's disease. Use the right-hand column when quoting accura
 Brackets are 95% intervals (bootstrap over the 537 diseases; Wilson for the open-world test). Before temperature scaling
 the calibration error was 0.609, and the open-world test abstained on 0.960 of random phenotype sets; neither was
 repeated with the paper withheld. With the paper withheld, the displayed confidence is too high: the mean top-1 disease
-confidence is 0.318 against an accuracy of 0.232.
+confidence is 0.318 against an accuracy of 0.232. With the paper in the index the confidence is under-confident instead
+(0.501 against 0.613). Refitting the temperature on the calibration slice under the same removal gives 0.2478; this site
+still uses 0.1736. For papers published in 2020 or later the withheld figures are lower still: disease top-1 0.14
+(0.08-0.21) and gene top-1 0.18 (0.12-0.25). The open-world test asks whether a phenotype set resembles any disease more
+than random sets do, not whether the right disease is present, so it does not register the loss; in the second column,
+43 of the 200 cases have their disease removed from the index.
 
 The withheld figures come from an internal re-evaluation (23 December 2026) that has not been peer reviewed; its files are
-not in this repository. They can still be optimistic, because some annotations name no source paper.
+not in this repository. They can still be optimistic, because some annotations name no source paper. Method, all tables,
+the sources with their checksums and what was not tested: [docs/EVALUATION.md](docs/EVALUATION.md).
 
 The other numbers come from the logged run `run_20261118T224839Z`; its summary is committed as
 [docs/evaluation/summary.json](docs/evaluation/summary.json) and [docs/evaluation/README.md](docs/evaluation/README.md)
@@ -168,6 +175,9 @@ one to `dist/eval/parity/parity_report.json`.
 
 * Phenotype-only ranking; no variant, inheritance or segregation input in this version.
 * Accuracy and calibration are bounded by HPO annotation coverage and by how cases were phenotyped.
+* The reported accuracy was measured with the case's own source paper in the index (inflated by source-publication
+  overlap): under two-fifths of the reported disease top-1 and under half of the reported gene top-1 remain when that paper
+  is withheld (see Evaluation).
 * Absent phenotypes are accepted and used for suggestions, but their ranking weight was fitted to 0 on the
   calibration slice (penalising them lowered accuracy there); users can override it.
 * The open-world test rarely detects a missing disease when similar diseases exist (abstain 0.285 after removing
