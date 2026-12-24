@@ -175,7 +175,8 @@ def test_normalise_turns_tuples_into_lists_and_refuses_unserialisable_values():
 
 def test_normalise_gives_an_integral_float_back_as_an_int_and_keeps_other_floats():
     out = normalise({"a": 2.0, "b": 2.5, "c": 1e21})
-    assert out == {"a": 2, "b": 2.5, "c": 1e21} and type(out["a"]) is int and type(out["b"]) is float and type(out["c"]) is float
+    assert out == {"a": 2, "b": 2.5, "c": 1e21}
+    assert type(out["a"]) is int and type(out["b"]) is float and type(out["c"]) is float  # noqa: E721 (the exact types are the point: a plain int, not a float or a bool)
 
 
 CORPUS = ({"b": [1, 2.5, None, True, 1e-7, 1e21, 123456789012345680000.0], "a": "\u00e9"}, [], 3, 2.0, "x", {"n": {"m": [{}]}}, {"\U0001f600": 1, "\uffff": 2},
