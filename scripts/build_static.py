@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 import re
 import shutil
 import sys
@@ -130,6 +131,7 @@ def main() -> int:
     html, n_roadmap = re.subn(r'href="roadmap\.html"', f'href="{SITE_URL}roadmap.html"', html)
     if n_roadmap < 1:
         raise SystemExit("no link to roadmap.html found in index.html")
+    html = html.replace('      <a href="structure.html">Structure viewer</a>\n', "")  # IMP20: the viewer is a separate page, not part of the single file
     css, n_fonts = embed_fonts((web / "css" / "app.css").read_text(), web / "fonts")
     eng_js = (web / "js" / "engine.js").read_text().replace("</script", "<\\/script")
     app_js = (web / "js" / "app.js").read_text().replace("</script", "<\\/script")
@@ -137,10 +139,15 @@ def main() -> int:
     b64 = "\n".join(b64[i:i + 4096] for i in range(0, len(b64), 4096))
     lit_js = (web / "js" / "literature.js").read_text().replace("</script", "<\\/script")
     fu_js = (web / "js" / "firstuse.js").read_text().replace("</script", "<\\/script")
+    a11y_js = (web / "js" / "a11y.js").read_text().replace("</script", "<\\/script")  # IMP13: failure states and keyboard help
+    prog_js = (web / "js" / "progress.js").read_text().replace("</script", "<\\/script")  # IMP19: progress, build id, small screens
     html = html.replace('<link rel="stylesheet" href="css/app.css">', f"<style>\n{css}</style>")
     payload = (f'<script type="application/octet-stream" id="ga-index">\n{b64}\n</script>\n'
                f'<script type="application/json" id="ga-calibration">{inline_json(cal)}</script>\n'
                f'<script type="application/json" id="ga-method">{inline_json(card)}</script>\n')
+    build = os.environ.get("GENOARCH_BUILD_COMMIT", "").strip().lower()  # IMP19 F36: set by the deploy workflow (github.sha); absent for a local build
+    if re.fullmatch(r"[0-9a-f]{7,40}", build):
+        payload += f'<script type="application/json" id="ga-build">{inline_json({"format": "genoarch-build", "commit": build})}</script>\n'
     lit_file = data / "literature.json"
     lit_text = lit_file.read_text(encoding="utf-8") if lit_file.exists() else ""
     if lit_text.strip():  # an empty file is treated like a missing one; invalid JSON stops the build
@@ -149,7 +156,9 @@ def main() -> int:
     html, n2 = re.subn(r'<script src="js/app\.js"></script>', lambda m: f"<script>\n{app_js}</script>", html)
     html, n3 = re.subn(r'<script src="js/literature\.js"></script>', lambda m: f"<script>\n{lit_js}</script>", html)
     html, n4 = re.subn(r'<script src="js/firstuse\.js"></script>', lambda m: f"<script>\n{fu_js}</script>", html)
-    if n1 != 1 or n2 != 1 or n3 != 1 or n4 != 1:
+    html, n5 = re.subn(r'<script src="js/a11y\.js"></script>', lambda m: f"<script>\n{a11y_js}</script>", html)
+    html, n6 = re.subn(r'<script src="js/progress\.js"></script>', lambda m: f"<script>\n{prog_js}</script>", html)
+    if n1 != 1 or n2 != 1 or n3 != 1 or n4 != 1 or n5 != 1 or n6 != 1:
         raise SystemExit("script tags not found in index.html")
     single = out / "genoarch.html"
     single.write_text(html)
