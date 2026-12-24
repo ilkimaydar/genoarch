@@ -45,7 +45,7 @@ found). Without `GENOARCH_SPEC_DIR` the tests that read the spec-owned example f
 stay skipped there. The CI workflow was not run in this task.
 
 Two things stay out of CI on purpose: the mutation self-check (`python tools/selfcheck.py`, several minutes) and the T1 runner over the real
-examples (`python -m genoarch_qa t1 SPEC_DIR`, about a minute and a half; it needs the spec folders).
+examples (`python -m genoarch_qa t1 SPEC_DIR`, about a minute of processor time and three minutes of wall clock on the loaded machine; it needs the spec folders).
 
 ## 3. `Makefile` (same changes for developers)
 
