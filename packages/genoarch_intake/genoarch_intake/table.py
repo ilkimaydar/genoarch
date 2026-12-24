@@ -56,11 +56,11 @@ EXTRA_PROPERTIES = ("present_phenotypes", "absent_phenotypes")  # CaseSpec prope
 class TableError(ValueError):
     """The rule table is not valid. `problems` lists every problem found, each starting with where it is."""
 
-    def __init__(self, problems: list[str]) -> None:
+    def __init__(self, problems: list[str], what: str = "rule table") -> None:
         self.problems = list(problems)
         shown = "; ".join(self.problems[:8])
         more = f" (and {len(self.problems) - 8} more)" if len(self.problems) > 8 else ""
-        super().__init__(f"{len(self.problems)} problem(s) in the rule table: {shown}{more}")
+        super().__init__(f"{len(self.problems)} problem(s) in the {what}: {shown}{more}")
 
 
 # ---- YAML -----------------------------------------------------------------------------------------------------------------------
@@ -81,12 +81,12 @@ def _construct_unique_mapping(loader: _UniqueKeyLoader, node: yaml.MappingNode, 
 _UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_unique_mapping)
 
 
-def load_yaml_text(text: str) -> Any:
-    """Parse YAML with the safe loader and refuse duplicate keys. Raises TableError for a YAML syntax problem."""
+def load_yaml_text(text: str, what: str = "rule table") -> Any:
+    """Parse YAML with the safe loader and refuse duplicate keys. Raises TableError (naming `what`) for a YAML syntax problem."""
     try:
         return yaml.load(text, Loader=_UniqueKeyLoader)  # noqa: S506 - the loader is a SafeLoader subclass
     except yaml.YAMLError as exc:
-        raise TableError([f"yaml: {str(exc).splitlines()[0] if str(exc) else 'syntax error'}"]) from exc
+        raise TableError([f"yaml: {str(exc).splitlines()[0] if str(exc) else 'syntax error'}"], what) from exc
 
 
 # ---- shape of the table (pydantic, strict about keys) ---------------------------------------------------------------------------------

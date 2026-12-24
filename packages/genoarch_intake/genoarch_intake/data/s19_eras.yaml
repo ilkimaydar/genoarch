@@ -1,0 +1,49 @@
+# Technology-era table for the restart at primary analysis, stage 2a (task IMP17, S19 backlog task 4).
+#
+# What is verified: the TRIGGER. Austin-Tse et al. 2022 (AT22, PMC8993917), Table 2 "Suggested steps of reanalysis based on events since initial
+# analysis", read through Europe PMC full text on 2026-12-23, lists significant improvements in library preparation or sequencing technology as a
+# reason to restart at primary analysis, that is, from the first step. S19 section 4.2 names that restart "2a" and says it is not computed because no
+# era table exists (S19-04).
+#
+# What is NOT verified, and so is not filled in: THE YEARS. Neither the plan folder nor AT22 Table 2 gives a year, a platform generation or a
+# library-preparation version after which a laboratory's report counts as technology-superseded. Every `superseded_before_year` below is therefore
+# null and every row is UNVERIFIED. With this table the engine reports `NOT_COMPUTED` for the 2a restart, which is what S19 does today. A reviewed table
+# (owner decision D-S19-6, clinician review) replaces the nulls; a row may be VERIFIED only with a `source` and a year. Tests use SYNTHETIC years that
+# make no claim about any technology.
+#
+# `applies` says whether the AT22 trigger concerns the method at all: it is about library preparation and sequencing, so it is read here as applying
+# to the five sequencing-based methods only (true), not to the others (false); UNKNOWN and OTHER are not specific enough (null). That reading is mine
+# and is UNVERIFIED too.
+format: genoarch-technology-era-table/1
+profile: s19-era-v0
+as_of: "2026-12-23"
+stage: "2a"
+reason: TECHNOLOGY_ERA_SUPERSEDED
+trigger:
+  source: "AT22 Table 2 (PMC8993917), read via Europe PMC full text on 2026-12-23"
+  verified: true
+  summary: "A significant improvement in library preparation or sequencing technology since the first analysis is a reason to restart at primary analysis."
+sources:
+  - "AT22: Austin-Tse CA et al. 2022, Best practices for the interpretation and reporting of clinical whole genome sequencing, npj Genomic Medicine (PMC8993917), Table 2"
+  - "S19 - Case intake and completeness triage, section 4.2 and risk S19-04"
+unverified:
+  - "every boundary year (none was found in the plan folder or in AT22 Table 2)"
+  - "the reading that the trigger applies to sequencing-based methods only"
+  - "the idea that one threshold year per method is enough to describe technology generations"
+methods:
+  - {method: KARYOTYPE, applies: false, superseded_before_year: null, status: UNVERIFIED, source: null, note: "Not a library or sequencing test."}
+  - {method: FISH, applies: false, superseded_before_year: null, status: UNVERIFIED, source: null, note: "Not a library or sequencing test."}
+  - {method: CMA, applies: false, superseded_before_year: null, status: UNVERIFIED, source: null, note: "Array platform generations are not the AT22 trigger."}
+  - {method: MLPA_OR_TARGETED_CNV, applies: false, superseded_before_year: null, status: UNVERIFIED, source: null, note: "Not a library or sequencing test."}
+  - {method: SANGER_SINGLE_GENE, applies: false, superseded_before_year: null, status: UNVERIFIED, source: null, note: "Read as not concerned by next-generation library technology."}
+  - {method: TARGETED_PANEL, applies: true, superseded_before_year: null, status: UNVERIFIED, source: null, note: "No boundary year found."}
+  - {method: EXOME, applies: true, superseded_before_year: null, status: UNVERIFIED, source: null, note: "No boundary year found."}
+  - {method: GENOME_SHORT_READ, applies: true, superseded_before_year: null, status: UNVERIFIED, source: null, note: "No boundary year found."}
+  - {method: GENOME_LONG_READ, applies: true, superseded_before_year: null, status: UNVERIFIED, source: null, note: "No boundary year found."}
+  - {method: RNA_SEQ, applies: true, superseded_before_year: null, status: UNVERIFIED, source: null, note: "No boundary year found."}
+  - {method: MITOCHONDRIAL, applies: false, superseded_before_year: null, status: UNVERIFIED, source: null, note: "Not assessed; neither S19 nor AT22 Table 2 treats it separately."}
+  - {method: REPEAT_EXPANSION, applies: false, superseded_before_year: null, status: UNVERIFIED, source: null, note: "Not a library or sequencing test."}
+  - {method: METHYLATION, applies: false, superseded_before_year: null, status: UNVERIFIED, source: null, note: "Not a library or sequencing test."}
+  - {method: BIOCHEMICAL, applies: false, superseded_before_year: null, status: UNVERIFIED, source: null, note: "Not a library or sequencing test."}
+  - {method: OTHER, applies: null, superseded_before_year: null, status: UNVERIFIED, source: null, note: "Too unspecific to read."}
+  - {method: UNKNOWN, applies: null, superseded_before_year: null, status: UNVERIFIED, source: null, note: "Too unspecific to read."}

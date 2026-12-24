@@ -168,16 +168,16 @@ def _to_fraction(value: Union[int, str]) -> Fraction:
     try:
         return Fraction(value)
     except (ValueError, ZeroDivisionError) as exc:
-        raise TableError([f"units: {value!r} is not a number"]) from exc
+        raise TableError([f"units: {value!r} is not a number"], "onset class table") from exc
 
 
 def compile_onset_table(text: str) -> OnsetTable:
     """Parse and validate the table text; raises `TableError` listing every problem."""
-    raw = load_yaml_text(text)
+    raw = load_yaml_text(text, "onset class table")
     try:
         doc = TableDoc.model_validate(raw)
     except ValidationError as exc:
-        raise TableError([f"shape: {path}" for path in safe_error_paths(exc)]) from exc
+        raise TableError([f"shape: {path}" for path in safe_error_paths(exc)], "onset class table") from exc
     problems: list[str] = []
     unit_days = {name: _to_fraction(value) for name, value in doc.units.items()}
     if set(unit_days) != set(UNIT_NAMES):
@@ -231,7 +231,7 @@ def compile_onset_table(text: str) -> OnsetTable:
             seen.add(parent)
             stack.extend(by_id[parent].parents)
     if problems:
-        raise TableError(problems)
+        raise TableError(problems, "onset class table")
     digest = "sha256:" + sha256_hex(doc)
     return OnsetTable(
         classes=tuple(rows), root=doc.root, unit_days=unit_days, sources=tuple(doc.sources), unverified=tuple(doc.unverified), digest=digest, by_id=by_id
