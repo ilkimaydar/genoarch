@@ -423,6 +423,46 @@ SCENARIOS.target_sizes = async (spec) => {
   return out;
 };
 
+// F34: a failed load (spec.index: "http404", "http500", "network", "garbage", "truncated"; spec.noDecompression; spec.calibration: "missing"), what the page then
+// offers, and a retry once the failure is gone (the index mode is switched to "ok" first when spec.recover is true).
+SCENARIOS.failure_state = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, byId = (id) => d.getElementById(id);
+  const controls = () => page.qa(".panel input, .panel select, .panel button, .panel textarea");
+  const view = () => ({ status: text(byId("status")), status_error: byId("status").classList.contains("error"), data_line: text(byId("data-line")), input_status: text(byId("input-status")),
+    controls: controls().length, disabled: controls().filter((c) => c.disabled).length, search_disabled: byId("term-search").disabled,
+    examples_disabled: page.qa("#example-buttons button").map((b) => b.disabled), retry_hidden: byId("load-retry").hidden, retry_text: text(byId("retry-load")),
+    active: d.activeElement ? d.activeElement.id : null, results_hidden: byId("results").hidden, raw_detail: /Detail:|Failed to fetch/.test(text(byId("status")) + text(byId("data-line"))) });
+  const out = { failed: view(), index_requests: page.requests.filter((r) => r.url === "data/index.json.gz").length };
+  if (spec.focus_search_first) { /* handled by the caller: boot already ran */ }
+  if (spec.recover) {
+    page.mode.index = "ok"; if (spec.calibration) spec.calibration = "ok";
+    byId("retry-load").focus();
+    await page.analysis(() => byId("retry-load").click());
+    await sleep(60);
+    out.recovered = view();
+    out.requests = page.requests.filter((r) => r.url === "data/index.json.gz").map((r) => r.cache);
+    out.terms = page.qa("#term-list li").length;
+  }
+  out.console = page.consoleLines.filter((l) => /^warn/.test(l)).length;
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F34: JavaScript off. The page is parsed with scripting disabled (no script runs), so the contents of <noscript> are real elements; what is hidden is
+// what the stylesheet in the noscript block hides.
+SCENARIOS.no_script = async (spec) => {
+  const page = await bootPage(Object.assign({}, spec, { scripting: false }));
+  const d = page.document, w = page.window, shown = (sel) => { const el = d.querySelector(sel); return !!el && w.getComputedStyle(el).display !== "none" && !el.hidden; };
+  const out = { loading_texts_shown: ["#data-line", "#status", "#lit-status", "#method-body"].filter(shown), workspace_shown: shown(".workspace"),
+    noscript_messages: page.qa("noscript p").map((p) => ({ text: text(p), shown: w.getComputedStyle(p).display !== "none" })),
+    head_noscript_style: !!d.querySelector("head noscript style, head style") };
+  page.close();
+  return out;
+};
+
 async function main() {
   const [name, specPath] = process.argv.slice(2);
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};

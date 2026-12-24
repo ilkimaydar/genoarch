@@ -124,6 +124,33 @@ After each deploy, purge the cache for `/index.html`, `/js/*` and `/css/*` (or v
 * WAF managed rules on; a rate-limiting rule on the API paths (for example 60 requests per minute per IP).
 * No cookies or accounts exist in this version; the static app sends no phenotype data to any server.
 
+## Browser support
+
+The page needs the browser features below. The list comes from the code, not from a guess: `web/js/a11y.js` (`REQUIRED`) feature-detects each of them when the
+page starts, and when one is missing the page says which, turns the phenotype controls off and prints the browsers that have all of them. The first versions come
+from MDN browser-compat-data 8.1.14 (npm package, read on 2026-12-23); the data has no separate entry for the gzip format of `DecompressionStream`. A test
+(`tests/js/test_browser_support.py`) keeps this table and `REQUIRED` in step.
+
+| Feature | Used for | Chrome | Edge | Firefox | Safari |
+|---|---|---|---|---|---|
+| fetch | loads the index and the calibration file | 42 | 14 | 39 | 10.1 |
+| DecompressionStream | reads the gzip-compressed index | 80 | 80 | 113 | 16.4 |
+| Blob.prototype.stream | feeds the index to the decompressor | 76 | 79 | 69 | 14.1 |
+| ReadableStream.prototype.pipeThrough | connects the stream to the decompressor | 59 | 79 | 102 | 10.1 |
+| Response | collects the decompressed index | 42 | 14 | 39 | 10.1 |
+| TextDecoder | reads the index text | 38 | 79 | 19 | 10.1 |
+| TextEncoder | hashes text for the provenance block | 38 | 79 | 18 | 10.1 |
+| Array.prototype.flatMap | draws the Method page | 69 | 79 | 62 | 12 |
+| **Page as a whole** | the largest of the above | **80** | **80** | **113** | **16.4** |
+
+Optional features (the page runs without them; the one function that needs each is off): `URL.createObjectURL` (Download JSON and CSV), `FileReader` (Load
+saved results) and `navigator.clipboard.writeText` (the copy buttons).
+
+What this does not say: these are the versions in which the features first exist, not versions on which Genoarch was run. It was run only in Chrome for Testing
+159 (and in jsdom), with the keyboard; no run was made in Firefox, Safari or Edge. A browser older than the table fails the detection with a plain message; a
+browser newer than the table may still have a layout or script problem that nobody has seen. To re-check the table, install `@mdn/browser-compat-data` outside the
+repository and read `api.DecompressionStream`, `api.Blob.stream`, `api.ReadableStream.pipeThrough` and the other entries for the four browsers.
+
 ## Release checklist
 
 1. `make data index calibrate parity static test lint`

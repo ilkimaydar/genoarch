@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 28V15a9 9 0 0 1 18 0v13' fill='none' stroke='%2314171a' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/app.css">
+<noscript><style>#data-line, #status, #lit-status, #method-body, .workspace { display: none; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -120,6 +121,7 @@
         <h3>Worked example</h3>
         <p id="gs-example"></p>
       </section>
+      <p id="load-retry" class="load-retry" hidden><button type="button" class="btn lg" id="retry-load">Retry</button></p>
       <div id="results" hidden>
         <h2 id="results-title" tabindex="-1">Results</h2>
         <p class="meta knowledge-line" id="knowledge-line"></p>
@@ -211,6 +213,7 @@
 <!-- METHOD -->
 <section class="view prose-view" data-view="method" aria-labelledby="method-title" hidden>
   <h1 id="method-title">Method card</h1>
+  <noscript><p class="status error">This page needs JavaScript to show the method card.</p></noscript>
   <div id="method-body" class="prose"><p class="status">Loading the method card…</p></div>
 </section>
 

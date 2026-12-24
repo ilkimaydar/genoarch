@@ -46,15 +46,17 @@
   }
 
   // ------------------------------------------------------------------ data
+  // F34: a retry asks the network again instead of the browser's cache.
+  const fetchOptions = () => (state.retrying ? { cache: "reload" } : undefined);
   async function loadIndex() {
     const emb = document.getElementById("ga-index");
     if (emb && emb.textContent.trim()) return GE.decodeIndexBytes(GE.base64ToBytes(emb.textContent));
     let res;
-    try { res = await fetch("data/index.json.gz"); }
-    catch (e) { throw new Error("The HPO index could not be loaded. Check the network connection and reload the page."); }
+    try { res = await fetch("data/index.json.gz", fetchOptions()); }
+    catch (e) { throw new Error("The HPO index could not be loaded. Check the network connection, then press Retry."); }
     if (!res.ok) throw new Error(`The HPO index could not be loaded (HTTP ${res.status}).`);
     try { return await GE.decodeIndexBytes(await res.arrayBuffer()); }
-    catch (e) { throw new Error("The HPO index could not be read, so the file may be incomplete or damaged. Reload the page. Detail: " + (e && e.message ? e.message : e)); }
+    catch (e) { console.warn("Genoarch: the index could not be decoded:", e); throw new Error("The HPO index could not be read, so the file may be incomplete or damaged. Press Retry; if this message stays, the site files are incomplete."); }
   }
   async function loadJSON(id, url) {
     const emb = document.getElementById(id);
@@ -72,7 +74,7 @@
       try { doc = JSON.parse(emb.textContent); } catch (e) { throw calibrationError("is not valid JSON"); }
     } else {
       let res;
-      try { res = await fetch("data/calibration.json"); } catch (e) { throw calibrationError("could not be loaded"); }
+      try { res = await fetch("data/calibration.json", fetchOptions()); } catch (e) { throw calibrationError("could not be loaded"); }
       if (!res.ok) throw calibrationError(`could not be loaded (HTTP ${res.status})`);
       try { doc = await res.json(); } catch (e) { throw calibrationError("is not valid JSON"); }
     }
@@ -855,6 +857,10 @@
     }
     setupSearch(); setupControls();
     if (GL) setupLiterature();
+    const A11Y = window.GenoarchA11y;
+    const start = async () => {
+    const support = A11Y ? A11Y.detectSupport(window) : null; // F34: say what the browser lacks before trying to load anything
+    if (support && !support.ok) { const m = A11Y.unsupportedMessage(support); setStatus(m, true); $("#data-line").textContent = m; A11Y.showFailure(document, { kind: "unsupported" }); return; }
     try {
       const [doc, cal, mc] = await Promise.all([loadIndex(), loadCalibration(), loadJSON("ga-method", "data/method_card.json")]);
       state.calibration = cal; state.method = mc;
@@ -873,10 +879,15 @@
       await run();
       if (!$("#method-body").dataset.done && !$('[data-view="method"]').hidden) renderMethod();
       detectServer();
+      if (A11Y) A11Y.clearFailure(document);
     } catch (e) {
       setStatus(e.message || String(e), true);
       $("#data-line").textContent = e.message || String(e);
+      if (A11Y) A11Y.showFailure(document, { kind: "load" });
     }
+    };
+    if (A11Y) A11Y.onRetry(() => { state.retrying = true; setStatus("Loading the HPO index…"); return start(); });
+    await start();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

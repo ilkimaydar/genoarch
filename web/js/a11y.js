@@ -73,12 +73,102 @@
     }, true);
   }
 
+  // ------------------------------------------------------------------ F34: what the browser must provide, and the failure state
+  // Every browser feature the page's scripts need, with the first version of each browser that has it, from MDN browser-compat-data 8.1.14 (read from the
+  // npm package of that version on 2026-12-23; the gzip format of DecompressionStream has no entry of its own there). Versions are the ones the data gives
+  // for Chrome, Edge, Firefox and Safari; the mobile versions of those browsers are the same or later in the data. test: (window) -> boolean.
+  const has = (w, name) => typeof w[name] === "function";
+  const REQUIRED = [
+    { id: "fetch", why: "loads the HPO index and the calibration file", test: (w) => has(w, "fetch"), since: { chrome: "42", edge: "14", firefox: "39", safari: "10.1" } },
+    { id: "DecompressionStream", why: "reads the gzip-compressed HPO index", test: (w) => has(w, "DecompressionStream"), since: { chrome: "80", edge: "80", firefox: "113", safari: "16.4" } },
+    { id: "Blob.prototype.stream", why: "feeds the compressed index to the decompressor", test: (w) => !!(w.Blob && w.Blob.prototype && typeof w.Blob.prototype.stream === "function"),
+      since: { chrome: "76", edge: "79", firefox: "69", safari: "14.1" } },
+    { id: "ReadableStream.prototype.pipeThrough", why: "connects the index stream to the decompressor", test: (w) => !!(w.ReadableStream && w.ReadableStream.prototype && typeof w.ReadableStream.prototype.pipeThrough === "function"),
+      since: { chrome: "59", edge: "79", firefox: "102", safari: "10.1" } },
+    { id: "Response", why: "collects the decompressed index", test: (w) => has(w, "Response"), since: { chrome: "42", edge: "14", firefox: "39", safari: "10.1" } },
+    { id: "TextDecoder", why: "reads the index text", test: (w) => has(w, "TextDecoder"), since: { chrome: "38", edge: "79", firefox: "19", safari: "10.1" } },
+    { id: "TextEncoder", why: "hashes text for the provenance block", test: (w) => has(w, "TextEncoder"), since: { chrome: "38", edge: "79", firefox: "18", safari: "10.1" } },
+    { id: "Array.prototype.flatMap", why: "draws the Method page", test: (w) => !!(w.Array && typeof w.Array.prototype.flatMap === "function"), since: { chrome: "69", edge: "79", firefox: "62", safari: "12" } },
+  ];
+  // Features whose absence takes one function away, not the page: said in the statement, not as a failure.
+  const OPTIONAL = [
+    { id: "URL.createObjectURL", why: "Download JSON and Download CSV", test: (w) => !!(w.URL && typeof w.URL.createObjectURL === "function") },
+    { id: "FileReader", why: "Load saved results", test: (w) => has(w, "FileReader") },
+    { id: "navigator.clipboard.writeText", why: "the copy buttons", test: (w) => !!(w.navigator && w.navigator.clipboard && typeof w.navigator.clipboard.writeText === "function") },
+  ];
+  const BROWSER_NAMES = { chrome: "Chrome", edge: "Edge", firefox: "Firefox", safari: "Safari" };
+  const versionKey = (v) => String(v).split(".").map(Number);
+  const newer = (a, b) => { const x = versionKey(a), y = versionKey(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return false; };
+  // The first version of each browser that has every required feature: the largest of the per-feature versions.
+  function minimumVersions(list) {
+    const out = {};
+    for (const f of list || REQUIRED) for (const [b, v] of Object.entries(f.since)) if (!out[b] || newer(v, out[b])) out[b] = v;
+    return out;
+  }
+  const browserList = (min) => Object.keys(BROWSER_NAMES).filter((b) => min[b]).map((b) => `${BROWSER_NAMES[b]} ${min[b]}`).join(", ");
+  // Feature detection on a window. Nothing is guessed from the user agent string.
+  function detectSupport(win) {
+    const w = win || (typeof window !== "undefined" ? window : globalThis);
+    const check = (f) => { try { return !!f.test(w); } catch (e) { return false; } };
+    const missing = REQUIRED.filter((f) => !check(f)), optionalMissing = OPTIONAL.filter((f) => !check(f));
+    return { ok: missing.length === 0, missing: missing.map((f) => ({ id: f.id, why: f.why })), optional_missing: optionalMissing.map((f) => ({ id: f.id, why: f.why })),
+      minimum: minimumVersions(REQUIRED), browsers: browserList(minimumVersions(REQUIRED)) };
+  }
+  // The list of browsers is written only here, after detection found something missing.
+  function unsupportedMessage(support) {
+    const lacks = support.missing.map((m) => `${m.id} (${m.why})`).join("; ");
+    return `This browser cannot run Genoarch: it lacks ${lacks}. Browsers that have every feature the page needs, by the first version that does (MDN browser-compat-data 8.1.14): ${support.browsers}.`;
+  }
+
+  const FORM_CONTROLS = "input, select, button, textarea";
+  const mine = new WeakSet();
+  // Turn the phenotype controls off (they could only do nothing), say why, and show Retry unless the browser itself is the problem.
+  function showFailure(doc, opts) {
+    const kind = (opts && opts.kind) || "load";
+    const active = doc.activeElement;
+    let lostFocus = false;
+    doc.querySelectorAll(`.panel ${FORM_CONTROLS.split(", ").join(", .panel ")}`).forEach((el) => {
+      if (el.disabled) return;
+      el.disabled = true; mine.add(el);
+      if (el === active) lostFocus = true;
+    });
+    const say = doc.getElementById("input-status");
+    if (say) say.textContent = kind === "unsupported" ? "The phenotype controls are off because this browser lacks a feature the page needs." : "The phenotype controls are off because the HPO index did not load. Use Retry.";
+    const row = doc.getElementById("load-retry"), btn = doc.getElementById("retry-load");
+    if (row) row.hidden = kind === "unsupported";
+    if (btn) { btn.disabled = false; btn.textContent = "Retry"; if (lostFocus && kind !== "unsupported") btn.focus(); }
+    return { disabled: doc.querySelectorAll(".panel :disabled").length, retry_shown: !!row && !row.hidden };
+  }
+  // Back to a working page: the controls this module turned off are on again.
+  function clearFailure(doc) {
+    let restored = false;
+    doc.querySelectorAll(`.panel ${FORM_CONTROLS.split(", ").join(", .panel ")}`).forEach((el) => { if (mine.has(el)) { el.disabled = false; mine.delete(el); restored = true; } });
+    const row = doc.getElementById("load-retry"); if (row) row.hidden = true;
+    const say = doc.getElementById("input-status"); if (say && restored) say.textContent = "";
+    return restored;
+  }
+  let retryAction = null;
+  const onRetry = (fn) => { retryAction = fn; };
+  function wireRetry(doc) {
+    doc.addEventListener("click", async (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest("#retry-load") : null;
+      if (!btn || !retryAction || btn.disabled) return;
+      e.preventDefault();
+      const hadFocus = doc.activeElement === btn;
+      btn.disabled = true; btn.textContent = "Retrying…";
+      try { await retryAction(); } finally { btn.disabled = false; btn.textContent = "Retry"; }
+      const row = doc.getElementById("load-retry"), search = doc.getElementById("term-search");
+      if (hadFocus && row && row.hidden && search && !search.disabled) search.focus(); // the button is gone: focus goes to the first control, not to nowhere
+    });
+  }
+
   // ------------------------------------------------------------------ wiring
   // One delegated listener per page, so that it also works for controls that are drawn later. The address is left alone (like the first skip link, F23).
   function install(doc) {
     if (installed.has(doc)) return;
     installed.add(doc);
     watchList(doc);
+    wireRetry(doc);
     doc.addEventListener("click", (e) => {
       const link = e.target && e.target.closest ? e.target.closest("#skip-results") : null;
       if (!link) return;
@@ -87,5 +177,6 @@
     });
   }
 
-  return { VERSION, resultsTarget, skipToResults, removedMessage, markedMessage, clearedMessage, exampleMessage, announce, install };
+  return { VERSION, resultsTarget, skipToResults, removedMessage, markedMessage, clearedMessage, exampleMessage, announce, REQUIRED, OPTIONAL, minimumVersions, detectSupport,
+    unsupportedMessage, showFailure, clearFailure, onRetry, install };
 });
