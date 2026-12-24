@@ -24,6 +24,14 @@ HYPOTHESIS_TESTS = ["tests/test_properties_key.py", "tests/test_properties_casca
 collect_ignore = [] if importlib.util.find_spec("hypothesis") else HYPOTHESIS_TESTS
 
 
+if importlib.util.find_spec("hypothesis"):
+    from hypothesis import settings
+
+    # No example database on disk (it would put a `.hypothesis` directory in the package), and no wall-clock deadline on a shared machine.
+    settings.register_profile("genoarch", database=None, deadline=None)
+    settings.load_profile("genoarch")
+
+
 def network_allowed() -> bool:
     """True only when the environment explicitly opts in."""
     return os.environ.get("GENOARCH_ALLOW_NETWORK") == "1"
