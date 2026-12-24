@@ -30,3 +30,24 @@ In scope: the code in this repository, its build and deployment workflows, and t
 Out of scope: third-party data sources and services (the HPO project, GitHub, Hugging Face), and any clinical use of the output,
 which is not permitted. A wrong or overstated research claim is not a security problem; use the "Data, claim or literature report"
 issue form for it.
+
+## If a secret has reached the repository
+
+Treat it as leaked from the moment it was pushed. Deleting the line in a later commit does not remove it from the history.
+
+1. Revoke or rotate it at the service that issued it. Do this first.
+2. Tell the owner through the private route above, not in a public issue, and say which file and commit.
+3. Only the owner decides whether the history is rewritten; a rewrite breaks every clone, so it is the last step, not the first.
+
+## What the repository does to protect itself
+
+* Tests in `tests/guards/` fail on a credential-shaped string, an e-mail address or an institutional proxy address in any tracked
+  file, on any remote resource in the website, and on any import in `core/` other than the standard library and numpy.
+* Python packages are pinned with hashes in `requirements.lock` and `requirements-dev.lock`, and workflow drafts install them with
+  `--require-hashes`.
+* Workflow drafts in `infra/drafts/` use a read-only token by default, give write access to one job at a time, pin third-party
+  actions by commit, and never use `pull_request_target`. A draft has no effect until the owner copies it into
+  `.github/workflows/`.
+* Settings that only the owner can switch on (two-factor sign-in, secret push protection, Dependabot, the branch ruleset, private
+  vulnerability reporting) are listed by `python scripts/owner_settings_checklist.py`. Whether each one is on is not recorded in
+  this repository.

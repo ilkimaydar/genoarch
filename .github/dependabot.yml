@@ -1,0 +1,52 @@
+# Dependabot version updates (owner checklist items OS-054 to OS-056). GitHub reads this file from the default branch.
+# Each ecosystem runs weekly and groups its updates, so one week gives at most one pull request per ecosystem.
+#
+# Limits to check after the first run (UNVERIFIED, none of them read in the GitHub documentation this session):
+#  * The pip ecosystem reads requirements.txt and requirements-dev.txt. It may not recognise the hash-pinned lock files
+#    (requirements.lock, requirements-dev.lock) by their names, so regenerate them by hand when a range is bumped. The command
+#    is in CONTRIBUTING.md. The weekly pip-audit job in the security workflow draft covers known vulnerabilities in the locked
+#    versions either way.
+#  * The github-actions ecosystem reads .github/workflows/, not infra/drafts/. A draft gets its first update pull request
+#    after the owner activates it.
+#  * The docker ecosystem reads the root Dockerfile. After the digest pin (owner step in infra/drafts/ACTIVATION.md) it
+#    proposes digest and tag changes together.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:30"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 3
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: ci
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:45"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 3
+    groups:
+      python-dependencies:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: deps
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: docker
