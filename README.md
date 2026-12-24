@@ -122,7 +122,7 @@ The same table, with filters by phase and status, is on the [Roadmap page](https
    Absent, or start from one of the example cases.
 3. Read the results: ranked genes and diseases with a model confidence; the uncertainty summary (top-1 probability, margin, entropy
    and the open-world flag, which says when the phenotypes match known diseases no better than random phenotype sets do);
-   phenotypes worth examining next; gene hypotheses; and the evidence behind each disease.
+   the terms that would most change the ranking (a research hypothesis, not an examination order); gene hypotheses; and the evidence behind each disease.
 4. Copy the results as JSON if you want to keep them. The settings (disease sources, similarity mode, permutation test size) start
    at the fitted values.
 
@@ -150,7 +150,7 @@ available as a single-file build (`make static`, then open `dist/genoarch.html`)
 | Model confidence | Softmax over diseases with a temperature fitted on a disease-disjoint calibration slice of Phenopacket Store; over-confident when the case's own paper is withheld from the evidence (see Evidence and limits) |
 | Uncertainty | Top-1 probability, top-1 margin, entropy (bits, normalised), probability on diseases without a linked gene |
 | Open-world flag | Permutation null (IC-matched random phenotype sets), max-T statistic; abstain when p > 0.05 |
-| Next phenotypes | Expected information gain over the current disease posterior |
+| Terms that would most change the ranking | Expected information gain over the current disease posterior |
 | Gene hypotheses | Genes outside the top diseases that share specific (high-IC) phenotypes with the patient, with the evidence terms |
 | Evidence | Per disease: patient term, closest annotation, most informative shared ancestor, IC, annotated frequency |
 

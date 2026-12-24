@@ -65,3 +65,16 @@ def test_006_the_method_card_and_the_api_do_not_tell_anyone_what_to_examine():
     assert "examine" not in card["intended_use"]
     api = (ROOT / "api" / "genoarch_api" / "main.py").read_text(encoding="utf-8")
     assert "Terms that would most change the ranking" in api and HYPOTHESIS in api
+
+
+# ---- SCOPE02-007: the README
+def test_007_the_readme_words_are_gone_from_every_shipped_file():
+    assert hits(r"examin(?:e|ing) next|worth examining") == []
+
+
+def test_007_the_readme_names_the_table_and_says_once_that_it_is_a_hypothesis():
+    raw = README.read_text(encoding="utf-8")
+    text = flat(raw)
+    assert text.count(HYPOTHESIS) == 1
+    assert f"the terms that would most change the ranking (a {HYPOTHESIS})" in text
+    assert f"| {TABLE_NAME} |" in raw
