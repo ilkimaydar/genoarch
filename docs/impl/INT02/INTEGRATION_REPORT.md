@@ -39,7 +39,7 @@ Shared-file commits (one per file): `38714c3` Makefile, `02aa864` `.github/workf
 | `python scripts/build_static.py && git diff --exit-code -- web/data` | build exit 0, diff clean (both branches); `dist/genoarch.html` has no `<script src=` and no `structure.html` |
 | `python tests/guards/secret_scan.py --tree` | `0 finding(s) in the tree; 7 allowed` (both branches) |
 | `python packages/genoarch_gov/scripts/check_gov_calls.py core api` | 12 files scanned, 0 findings |
-| `genoarch.ai` in `web/` | absent (test in `tests/integration_r2`, string built from two pieces) |
+| The unregistered domain name in `web/` | absent (test in `tests/integration_r2`, the name is built from two pieces there) |
 | Ranking for existing fixtures before/after the UX branches (IMP10 check, `tests/js/test_ranking_unchanged.py`) | 3 passed: ranking numbers byte-identical |
 
 ### Tests
@@ -127,7 +127,7 @@ Rejected or not applied:
 * Register names: the 34 L02 ids cited by the model registry all exist in the resource register; MODEL01 licence class names equal IMP03's. Gate processor names against the register: `gnomad` to L02A-01, `clinvar` to L02A-02, `ensembl_rest` to L02B-046 resolve; `inference_provider_a` and `platform_worker` have no register row (pinned in the test as a known gap).
 * No network: no network library is imported in the r2 tests and every package has a no-network test; the walk runs with sockets blocked.
 * Whole-tree scan: 0 findings (email, token, proxy classes), 7 allowed synthetic strings. No real patient data (all fixtures are labelled synthetic).
-* `genoarch.ai` absent from `web/`.
+* The unregistered domain name is absent from `web/` (every user-facing file).
 
 ## 8. The walk and the interface gaps it found
 
