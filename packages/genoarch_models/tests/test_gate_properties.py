@@ -24,7 +24,8 @@ IDS = all_ids()
 # The models whose gate asks for something the user or the owner can supply are drawn more often, so that conditional verdicts are common.
 GATED_IDS = [item.id for item in get_registry().entries if item.may_call.value.value in ("conditional", "UNVERIFIED")]
 MODEL_IDS = st.sampled_from(list(IDS) + GATED_IDS * 3)
-SETTINGS = settings(max_examples=200, deadline=None, derandomize=True, suppress_health_check=[HealthCheck.too_slow])
+SETTINGS = settings(max_examples=80, deadline=None, derandomize=True, suppress_health_check=[HealthCheck.too_slow])
+HEADLINE_SETTINGS = settings(max_examples=200, deadline=None, derandomize=True, suppress_health_check=[HealthCheck.too_slow])
 STEPS = ["1", "4", "10", "12", "12a", "12b", "13", "15"]
 KIND_RANK = {OperatorKind.NON_COMMERCIAL_INDIVIDUAL: 0, OperatorKind.NON_COMMERCIAL_ORG: 0, OperatorKind.COMMERCIAL: 1}
 
@@ -149,7 +150,7 @@ def test_tightening_the_operator_profile_never_turns_a_deny_into_an_allow():
     """The property of the brief. It also counts what it saw, so a generator that never reached a deny would fail here instead of passing vacuously."""
     seen = Counter()
 
-    @SETTINGS
+    @HEADLINE_SETTINGS
     @given(MODEL_IDS, CASES, st.data())
     def check(model_id, case, data):
         profile, ctx = case

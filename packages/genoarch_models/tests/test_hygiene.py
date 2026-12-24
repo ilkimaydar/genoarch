@@ -163,7 +163,9 @@ def test_the_readme_has_the_runnable_example_and_the_does_not_do_list():
     text = (PACKAGE_DIR / "README.md").read_text(encoding="utf-8")
     assert "## What this does not do" in text and "### A runnable example" in text
     lowered = text.lower()
-    phrases = ("makes no live model call", "creates no account and no key", "accepts no terms", "runs no inference", "no clinical output and no drug-design output")
+    phrases = (
+        "makes no live model call", "creates no account and no key", "accepts no terms", "runs no inference", "no clinical output and no drug-design output",
+    )
     for phrase in phrases:
         assert phrase in lowered, phrase
 
