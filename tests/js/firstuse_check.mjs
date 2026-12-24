@@ -76,7 +76,7 @@ SCENARIOS.real_examples = async (spec) => {
 // F04: the four sentences, with every figure present, with parts missing, and with values that are not numbers. SYNTHETIC figures, chosen so that each differs from the others.
 SCENARIOS.howto = () => {
   const ev = { n_cases: 100, default_config: { n_cases: 100, ece_15: 0.12345, gene_ece_15: 0.2, disease_top1: 0.5, gene_top1: 0.6 } };
-  const strict = { ece_15: "0.101 (0.050-0.150)", disease_top1: "0.251 (0.200-0.300)", gene_top1: "0.302" };
+  const strict = { ece_15: "0.101 (0.050-0.150)", disease_top1: "0.251 (0.200-0.300)", gene_top1: "0.302", mean_confidence: "0.333" };
   const res = { uncertainty: { no_known_gene_mass: 0.4 }, settings: { T: 0.5, beta: 0 } };
   return {
     full: FU.howToSentences({ evaluation: ev, strict, result: res }),

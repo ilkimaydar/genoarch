@@ -128,7 +128,7 @@
         `(the average gap between a confidence and how often it was right) was ${fixed(dc.ece_15, 3)} for the top disease and ${fixed(dc.gene_ece_15, 3)} for the top gene ` +
         `with the case’s own paper in the index, and ${lead(st.ece_15)} for the top disease with that paper withheld.`,
       `The top disease was right in ${fixed(dc.disease_top1, 3)} of those cases and the top gene in ${fixed(dc.gene_top1, 3)}, but in only ${lead(st.disease_top1)} and ` +
-        `${lead(st.gene_top1)} with the case’s own paper withheld, so expect lower accuracy for a patient whose disease is not yet published and for undiagnosed patients.`,
+        `${lead(st.gene_top1)} with the case’s own paper withheld, so expect lower accuracy for a patient whose disease is not yet published and for undiagnosed patients, and read a displayed percentage for such a patient as too high (mean top-1 confidence ${lead(st.mean_confidence)} against a disease accuracy of ${lead(st.disease_top1)}).`,
       `The gene value is a probability derived from disease posteriors, not a separate gene model: each disease’s probability is shared equally over its linked genes ` +
         `and a gene adds up its shares, so the ${whole(u.no_known_gene_mass)} of this result that sits on diseases with no linked gene goes to no gene.`,
       `Entropy measures how spread out the disease probabilities are and the top-1 margin is the gap between the first and second disease, so low entropy with a large ` +

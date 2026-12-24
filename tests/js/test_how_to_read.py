@@ -99,7 +99,9 @@ def test_the_panel_has_four_sentences_with_the_figures_of_the_summary_beside_the
                         f"with the case’s own paper in the index, and {lead(st['ece_15'])} for the top disease with that paper withheld.")
     assert items[1] == (f"The top disease was right in {SUMMARY['disease_top1']:.3f} of those cases and the top gene in {SUMMARY['gene_top1']:.3f}, "
                         f"but in only {lead(st['disease_top1'])} and {lead(st['gene_top1'])} with the case’s own paper withheld, "
-                        "so expect lower accuracy for a patient whose disease is not yet published and for undiagnosed patients.")
+                        "so expect lower accuracy for a patient whose disease is not yet published and for undiagnosed patients, "
+                        f"and read a displayed percentage for such a patient as too high (mean top-1 confidence {lead(st['mean_confidence'])} "
+                        f"against a disease accuracy of {lead(st['disease_top1'])}).")
     assert out["links"] == ["#method"]
 
 
@@ -122,17 +124,18 @@ def test_a_missing_value_is_written_as_unknown_and_never_as_a_stand_in(check):
     assert "and 0.101 for the top disease" in full[0]
     assert "right in 0.500 of those cases and the top gene in 0.600, but in only 0.251 and 0.302" in full[1]
     assert "the 40% of this result" in full[2] and full[3].endswith("(this result: T 0.500, absent weight 0.00).")
+    assert "read a displayed percentage for such a patient as too high (mean top-1 confidence 0.333 against a disease accuracy of 0.251)" in full[1]  # UX03-05
     assert all("unknown" not in t for t in full)
     count = lambda sentences: sum(t.count("unknown") for t in sentences)  # noqa: E731
-    assert count(out["empty"]) == 11 and count(out["nothing"]) == 11  # four + four + one + two figures, none of them replaced by a number
+    assert count(out["empty"]) == 13 and count(out["nothing"]) == 13  # four + six + one + two figures, none of them replaced by a number
     assert out["empty"] == out["nothing"]
     assert out["no_eval"][0].count("unknown") == 3 and out["no_eval"][1].count("unknown") == 2  # the strict figures stay
-    assert out["no_strict"][0].count("unknown") == 1 and out["no_strict"][1].count("unknown") == 2  # the evaluation figures stay
+    assert out["no_strict"][0].count("unknown") == 1 and out["no_strict"][1].count("unknown") == 4  # the evaluation figures stay
     assert out["no_result"][2].count("unknown") == 1 and out["no_result"][3].count("unknown") == 2
     # values that are not finite numbers (a string, NaN, null, Infinity, an empty string, "n/a") are unknown as well
     bad = " ".join(out["bad_values"])
     assert "unknown" in bad and not re.search(r"NaN|Infinity|null|undefined|n/a|\bx\b", bad)
-    assert out["bad_values"][0].count("unknown") == 4 and out["bad_values"][1].count("unknown") == 4
+    assert out["bad_values"][0].count("unknown") == 4 and out["bad_values"][1].count("unknown") == 6
     assert out["n_from_evaluation"].startswith("A percentage is a model confidence, not a diagnosis: over 6,726 solved test case")
 
 

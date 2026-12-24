@@ -108,6 +108,9 @@ slice under its own strict index (3,026 of 3,619 cases; the 593 whose disease va
 from 0.1736 to 0.2478; a binary cross-entropy refit that includes them gives 0.2253. The rule answers 47.9% of cases on the
 full index (91.0% correct), 24.9% under strict removal with the reported temperature (57.0% correct) and 13.1% after the
 refit (68.7% correct).
+The strict share of cases answered, 0.249 (0.206-0.294), is one minus the strict abstain rate of the table (0.751, interval 0.706-0.794): the
+intervals are percentile bootstrap intervals, which map to one minus their two ends (E0b_results.tsv, the abstain row of the strict, reported-temperature
+configuration).
 
 The open-world test (100 null patients, abstain when p is above 0.05; the repository's 200-case subsample) abstains for
 24.5% of cases on the full index and 30.0% under strict removal (Wilson 95% interval 24.1% to 36.7%), and for 27.9% of the

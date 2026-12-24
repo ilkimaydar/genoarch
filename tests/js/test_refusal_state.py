@@ -51,7 +51,7 @@ def test_show_candidates_anyway_unfolds_and_the_state_is_kept_only_while_abstain
     assert expanded["candidates_hidden"] is False and expanded["evidence_hidden"] is False
     assert expanded["refusal_hidden"] is False  # the sentence stays above the tables
     assert "Top gene" not in expanded["summary_labels"]  # the headline does not come back
-    assert expanded["confidence_note"] and "calibrated on the full index" in expanded["confidence_note"]  # the note sits with the tables
+    assert expanded["confidence_note"] and "fitted on the full index" in expanded["confidence_note"]  # the note sits with the tables
     # another analysis of the same terms (a different permutation size) is still abstained: the choice is kept
     kept = steps["rerun_expanded"]
     assert kept["result_status"] == "abstained" and kept["button"]["expanded"] == "true" and kept["candidates_hidden"] is False

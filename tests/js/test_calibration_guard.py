@@ -87,10 +87,10 @@ def test_valid_calibration_gives_a_ranking_and_the_point_of_use_sentence(dom):
     assert out["status_error"] is False and out["results_hidden"] is False
     assert out["gene_rows"] > 0 and "probability derived from disease posteriors" in out["summary"]  # F04: the gene value is labelled as derived
     assert out["settings_row"].endswith("fitted values")
-    # one plain sentence beside the confidence: calibrated on the full index, and the strict pair
+    # one plain sentence beside the confidence: fitted on the full index, too high without the case's own paper, and the strict pair (UX03-01, UX03-05)
     note = out["confidence_note"]
-    assert "calibrated on the full index" in note
-    assert "0.232" in note and "0.305" in note and "(disease)" in note and "(gene)" in note
+    assert "fitted on the full index" in note and "runs too high" in note and "calibrated" not in note
+    assert "0.232" in note and "0.305" in note and "(disease)" in note and "(gene)" in note and "0.318" in note
     assert "0.613" not in note and "0.658" not in note
     assert out["confidence_note_links"] == ["#method"]
     assert out["page_errors"] == []
