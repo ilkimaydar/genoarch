@@ -1,13 +1,12 @@
 """Property tests of the verdict rules. The oracle below is written from the SL10 text, not from `rules.py`."""
 from __future__ import annotations
 
-from hypothesis import given
-from hypothesis import strategies as st
-
 from genoarch_qa import engine, rules
 from genoarch_qa.engine import Measurement
 from genoarch_qa.models import GateVerdict, GoldenDiff
 from genoarch_qa.registry import Criterion
+from hypothesis import given
+from hypothesis import strategies as st
 
 LEGAL = {
     "blocker": [("PASS", None), ("FAIL", None), ("NOT_RUN", "NOT_RUN"), ("NOT_RUN", "PIN_DRIFT"), ("NOT_RUN", "OWNER_INPUT_MISSING"),
@@ -107,15 +106,17 @@ def test_release_means_no_row_stops_it(rows):
 def test_engine_verdicts_always_validate(rows, unattributed):
     """Any legal rows through `build_verdict` give a document that passes every GV rule, including the exact message."""
     criteria = [Criterion.model_validate({"criterion_id": f"C-{i}", "stage": "S01", "target": "R1", "class": cls, "alpha": None,
-                                          "threshold_ref": {"spec": "S01", "section": "8", "text": "invented"}, "threshold_status": "SET", "threshold_basis": None,
-                                          "id_source": "spec", "test_exists": True, "class_basis": "invented"}) for i, (cls, _, _) in enumerate(rows)]
+                                          "threshold_ref": {"spec": "S01", "section": "8", "text": "invented"}, "threshold_status": "SET",
+                                          "threshold_basis": None, "id_source": "spec", "test_exists": True, "class_basis": "invented"})
+                for i, (cls, _, _) in enumerate(rows)]
     pins = {"hpo": "x"}
     measurements = [Measurement(criterion_id=f"C-{i}", status=s, measured=None if s in ("NOT_RUN", "BLOCKED") else "ok", reason_code=r, pins=pins)
                     for i, (_, s, r) in enumerate(rows)]
     built = engine.assemble_rows(criteria, measurements, pins)
-    verdict = engine.build_verdict("R1-x", "R1", pins, built, GoldenDiff(identical=0, changed_attributed=0, changed_unattributed=unattributed)) if built else None
-    if verdict is None:
+    if not built:
         return
+    diff = GoldenDiff(identical=0, changed_attributed=0, changed_unattributed=unattributed)
+    verdict = engine.build_verdict("R1-x", "R1", pins, built, diff)
     assert GateVerdict.model_validate(verdict.model_dump(mode="json", by_alias=True)) == verdict
     assert (verdict.message is not None) == (verdict.verdict == "ABSTAINED_NO_DECISION")
     assert verdict.verdict == oracle(rows, unattributed)

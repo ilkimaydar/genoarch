@@ -58,7 +58,10 @@ def _fail(rule_id: str) -> PydanticCustomError:
 
 
 def _is_number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    """A JSON number: an int of any size, or a finite float. A bool is not a number."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    return isinstance(value, int) or math.isfinite(value)
 
 
 # ---------------------------------------------------------------------------------------------------------------- golden cases

@@ -5,9 +5,8 @@ import json
 from pathlib import Path
 
 import pytest
-from pydantic import ValidationError
-
 from genoarch_qa import models, rules
+from pydantic import ValidationError
 
 from . import _helpers as h
 

@@ -61,7 +61,8 @@ def t2_case(**over: Any) -> dict[str, Any]:
 
 def t3_case(**over: Any) -> dict[str, Any]:
     """A valid T3 case (as-of replay)."""
-    doc = t2_case(case_id="T3-SYN-001", tier="T3", asof="2024-01-04", replay={"runs": 2, "must_match": "output_hash"}, expected={"output_hash": "SYNTHETIC-HASH-0004"})
+    doc = t2_case(case_id="T3-SYN-001", tier="T3", asof="2024-01-04", replay={"runs": 2, "must_match": "output_hash"},
+                  expected={"output_hash": "SYNTHETIC-HASH-0004"})
     doc.update(over)
     return doc
 
@@ -84,8 +85,8 @@ def record(**over: Any) -> dict[str, Any]:
     """A valid, complete leakage record with the label-only guard result (no intervention yet)."""
     doc: dict[str, Any] = {
         "record_id": "SYNTH-EVAL-001",
-        "declared": {"pins": {"hpo": "release B (synthetic)"}, "split_unit_made_disjoint": "disease", "reference_date_rule": "earliest of four PubMed date fields",
-                     "label_type": "latest-release", "date_granularity": "per case"},
+        "declared": {"pins": {"hpo": "release B (synthetic)"}, "split_unit_made_disjoint": "disease",
+                     "reference_date_rule": "earliest of four PubMed date fields", "label_type": "latest-release", "date_granularity": "per case"},
         "own_source_overlap": {"definition": "the case's source publication is cited in index rows of its own disease", "calibration_share": 0.5,
                                "evaluation_share": 0.7},
         "stratified_metrics": [{"metric": "disease top-1", "overlap": 0.6, "no_overlap": 0.3, "within_disease_difference": 0.25},

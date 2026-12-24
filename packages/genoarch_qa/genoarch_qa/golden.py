@@ -72,11 +72,11 @@ def values_match(kind: str, expected: Any, abs_tol: Optional[float], actual: Any
         ok = left is not None and left == right
         return ok, "" if ok else "value differs"
     if kind == "abs_tol":
-        if not _is_number(actual) or not math.isfinite(actual):
-            return False, "actual is not a finite number"
-        if not _is_number(expected) or abs_tol is None:
-            return False, "the rule needs a number and an abs_tol"
         try:
+            if not _is_number(actual) or not (isinstance(actual, int) or math.isfinite(actual)):
+                return False, "actual is not a finite number"
+            if not _is_number(expected) or abs_tol is None:
+                return False, "the rule needs a number and an abs_tol"
             ok = abs(actual - expected) <= abs_tol
         except OverflowError:
             return False, "numbers too large to compare"
@@ -157,16 +157,17 @@ def golden_measurement(diff: GoldenDiff, suite_ran: bool, changes_approved: bool
 
 
 def update_refusals(old_hash: str, new_hash: str, approvers: Sequence[str], reason: str, update_commit: str, code_commit: str,
-                    min_approvers: int = 1) -> list[str]:
+                    min_approvers: int = 1, unchanged: Optional[bool] = None) -> list[str]:
     """Why an update of an expected value must be refused (D-SL10-3): an empty approver or reason, too few distinct approvers, an unchanged value, or the
-    update made in the commit under test. Empty means the update may be recorded. `min_approvers` is the owner's decision, not a constant of the spec."""
+    update made in the commit under test. Empty means the update may be recorded. `min_approvers` is the owner's decision, not a constant of the spec.
+    `unchanged` overrides the comparison of the two hashes (used when only field rules change)."""
     problems: list[str] = []
     named = {a.strip() for a in approvers if a and a.strip()}
     if len(named) < max(1, min_approvers):
         problems.append(f"needs {max(1, min_approvers)} distinct named approver(s)")
     if not reason or not reason.strip():
         problems.append("needs a reason")
-    if _bare(old_hash) == _bare(new_hash):
+    if (_bare(old_hash) == _bare(new_hash)) if unchanged is None else unchanged:
         problems.append("the expected value is unchanged")
     if not update_commit or not code_commit or update_commit == code_commit:
         problems.append("the update must be a commit apart from the code under test")
@@ -177,7 +178,10 @@ def apply_update(case: GoldenCase, new_hash: Optional[str], new_fields: Optional
                  approved_on: str, update_commit: str, code_commit: str, min_approvers: int = 1) -> GoldenCase:
     """A copy of `case` with new expected values, after the refusals above are clear. The old case is not changed (models are frozen)."""
     old_hash = case.expected.output_hash or ""
-    problems = update_refusals(old_hash, new_hash or old_hash, approvers, reason, update_commit, code_commit, min_approvers)
+    hash_same = new_hash is None or _bare(new_hash) == _bare(old_hash)
+    fields_same = new_fields is None or list(new_fields) == list(case.expected.fields)
+    problems = update_refusals(old_hash, new_hash or old_hash, approvers, reason, update_commit, code_commit, min_approvers,
+                               unchanged=hash_same and fields_same)
     if new_hash is None and new_fields is None:
         problems.append("nothing to update")
     if problems:

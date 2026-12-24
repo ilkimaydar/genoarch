@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 
 import pytest
-
 from genoarch_qa import engine, rules
 from genoarch_qa.engine import Measurement, MeasurementError
 from genoarch_qa.models import GateVerdict, GoldenDiff
@@ -18,7 +17,8 @@ def crit(cid="C-1", cls="blocker", status="SET", test=True, target="R1", alpha=N
     return Criterion.model_validate({
         "criterion_id": cid, "stage": "S01", "target": target, "class": cls, "alpha": alpha,
         "threshold_ref": {"spec": "S01", "section": "8", "text": "invented threshold"}, "threshold_status": status,
-        "threshold_basis": "left open in the invented spec" if status == "UNSET" else None, "id_source": "spec", "test_exists": test, "class_basis": "invented"})
+        "threshold_basis": "left open in the invented spec" if status == "UNSET" else None, "id_source": "spec", "test_exists": test,
+        "class_basis": "invented"})
 
 
 def meas(cid="C-1", status="PASS", measured="ok", reason=None, pins=None, note=None) -> Measurement:
@@ -136,7 +136,8 @@ def test_measurements_of_other_target_criteria_are_ignored_when_known():
 
 
 def test_a_criterion_with_no_test_takes_no_measurement():
-    assert engine.row_for(crit(status="UNSET", test=False), None, PINS).note and "no acceptance test" in engine.row_for(crit(status="UNSET", test=False), None, PINS).note
+    note = engine.row_for(crit(status="UNSET", test=False), None, PINS).note
+    assert note is not None and "no acceptance test" in note
     with pytest.raises(MeasurementError):
         engine.row_for(crit(status="UNSET", test=False), meas(), PINS)
 
