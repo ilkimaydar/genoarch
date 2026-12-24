@@ -627,6 +627,121 @@
     return p != null && half != null && Math.abs(p - alpha) <= half;
   }
 
+  // =====================================================================================================================================
+  // Page helpers with no Python counterpart (UX01 group B): reading pasted input, provenance and export.
+  // Pure functions: no DOM, no network, no clock and no storage. None of them changes what Engine.analyze returns; the page puts its own
+  // keys around the engine result, so the Python and JavaScript engines stay comparable key by key (scripts/parity_check.py).
+  // =====================================================================================================================================
+  const isObject = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + "s"}`;
+  const clip = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+  const withMore = (items, max) => (items.length > max ? items.slice(0, max).join("; ") + `; and ${items.length - max} more` : items.join("; "));
+
+  // F10, F11: why an entry was not added. The page and the tests use these words, so they live in one place.
+  function skipReason(engine, cid, status) {
+    if (status === "not_phenotype") {
+      const nm = engine.kb.otherTerms.get(cid);
+      return `not a phenotype term${nm ? ` (${nm})` : ""}; only terms under Phenotypic abnormality are used`;
+    }
+    if (status === "unknown") return "not in this index (an unknown identifier, or a term newer than this HPO release)";
+    return "not a valid HPO identifier";
+  }
+
+  // A paste plan says what a paste would do without doing it: terms to add (or to switch to another status), terms that were already listed,
+  // entries that were skipped with the reason, and the sentence for the status line. The page applies it; tests read it.
+  function newPlan(kind) {
+    return { intercept: true, kind, message: "", add: [], already: [], changed: [], kept: [], skipped: [], notes: [], counts: { entries: 0, repeated: 0 } };
+  }
+  function refusePlan(message) { const p = newPlan("error"); p.message = message; return p; }
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  // Turn the entries collected from one paste into the plan: compare them with the terms already in the list and write the status sentence.
+  // A list paste never changes the status of a term already listed. A Phenopacket states each feature as present or excluded, so it does.
+  function finishPlan(plan, entries, current, intro) {
+    for (const e of entries.values()) {
+      const had = current.get(e.id), term = { id: e.id, name: e.name, status: e.status, input_id: e.input_id };
+      if (had === undefined) plan.add.push(Object.assign(term, { existing: false }));
+      else if (had === e.status) plan.already.push(e.id);
+      else if (plan.kind === "phenopacket") { plan.add.push(Object.assign(term, { existing: true })); plan.changed.push({ id: e.id, name: e.name, from: had, to: e.status }); }
+      else plan.kept.push({ id: e.id, name: e.name, status: had });
+    }
+    const fresh = plan.add.filter((a) => !a.existing), nAbsent = fresh.filter((a) => a.status === "absent").length;
+    const total = current.size + fresh.length, parts = [];
+    if (intro) parts.push(intro);
+    if (fresh.length) {
+      parts.push(`Added ${plural(fresh.length, "phenotype")}${plan.kind === "phenopacket" ? ` (${fresh.length - nAbsent} present, ${nAbsent} absent)` : ""}: ` +
+        `${withMore(fresh.map((a) => `${a.name} (${a.id})`), 6)}.`);
+    } else parts.push("No phenotype was added.");
+    if (plan.changed.length) parts.push(`Changed ${plural(plan.changed.length, "phenotype")} already in the list: ${withMore(plan.changed.map((c) => `${c.name} (${c.id}) from ${cap(c.from)} to ${cap(c.to)}`), 6)}.`);
+    if (plan.kept.length) parts.push(`Left as they are: ${withMore(plan.kept.map((k) => `${k.name} (${k.id}) stays ${cap(k.status)}`), 6)}.`);
+    if (plan.already.length) parts.push(`${plural(plan.already.length, "phenotype")} ${plan.already.length === 1 ? "was" : "were"} already in the list.`);
+    if (plan.counts.repeated) parts.push(`${plural(plan.counts.repeated, "repeated entry", "repeated entries")} counted once.`);
+    if (plan.skipped.length) parts.push(`Skipped ${plural(plan.skipped.length, "entry", "entries")}: ${withMore(plan.skipped.map((s) => `${s.token} (${s.reason})`), 12)}.`);
+    parts.push(...plan.notes);
+    parts.push(`The list now has ${plural(total, "phenotype")}.`);
+    if (plan.kind === "phenopacket") parts.push("Only the term and the excluded flag of each phenotypic feature were read; everything else in the Phenopacket, including any diagnosis, was ignored.");
+    plan.total = total;
+    plan.message = parts.join(" ");
+    return plan;
+  }
+
+  // F10: a GA4GH Phenopacket (version 2, JSON). What is read, taken from core/genoarch_core/phenopackets.py (the repository's reader) and from
+  // SF4 in the plan files: phenotypicFeatures[].type.id, phenotypicFeatures[].excluded (true means the feature was looked for and is not there),
+  // and metaData.phenopacketSchemaVersion (version 2.x accepted). A feature with excluded true becomes Absent and never Present; a feature
+  // whose excluded value is not true or false is skipped, because reading it as present could invert its meaning. A Cohort (members) and a Family
+  // (proband) are refused, as the importer of the platform schema does. The diagnosis, variants and subject are never read.
+  // UNVERIFIED: the Phenopacket schema text itself was not read; the field names above come from those two sources and from Phenopacket Store files.
+  function planPhenopacket(engine, doc, current) {
+    if (Array.isArray(doc.members)) return refusePlan("This is a Phenopacket Cohort, which holds many cases. Paste one Phenopacket (one case) at a time. Nothing was added.");
+    if (doc.proband !== undefined) return refusePlan("This is a Phenopacket Family. Paste the proband’s Phenopacket (the object under “proband”) on its own. Nothing was added.");
+    const version = isObject(doc.metaData) ? doc.metaData.phenopacketSchemaVersion : undefined;
+    if (typeof version === "string" && !/^2(\.|$)/.test(version)) return refusePlan(`This Phenopacket states schema version ${clip(version, 20)}; only version 2 is read. Nothing was added.`);
+    if (!Array.isArray(doc.phenotypicFeatures)) {
+      return refusePlan("The pasted JSON has no phenotypicFeatures list, so there is nothing to add. Genoarch reads GA4GH Phenopackets (version 2). " +
+        "To reopen a result saved from this page, use Load saved results. Nothing was added.");
+    }
+    const plan = newPlan("phenopacket"), entries = new Map(), notes = new Set();
+    doc.phenotypicFeatures.forEach((f, k) => {
+      plan.counts.entries++;
+      const raw = isObject(f) && isObject(f.type) ? f.type.id : undefined;
+      if (typeof raw !== "string" || !raw.trim()) { plan.skipped.push({ token: `feature ${k + 1}`, reason: "the feature has no type.id" }); return; }
+      const token = clip(raw.trim(), 40), cid = normalizeHpoId(raw);
+      if (cid === null) { plan.skipped.push({ token, reason: /^HPO?[:_]/i.test(raw.trim()) ? "not a valid HPO identifier" : "not an HPO term" }); return; }
+      const ex = f.excluded;
+      if (ex !== undefined && typeof ex !== "boolean") { plan.skipped.push({ token, reason: "excluded is not true or false, so the feature was not read" }); return; }
+      const status = ex === true ? "absent" : "present", [i, st] = engine.resolve(cid);
+      if (i === null) { plan.skipped.push({ token, reason: skipReason(engine, cid, st) }); return; }
+      const id = engine.kb.termIds[i], prev = entries.get(id);
+      if (!prev) { entries.set(id, { id, name: engine.kb.names[i], status, input_id: st === "alt" ? cid : null }); return; }
+      plan.counts.repeated++;
+      if (prev.status !== status) { prev.status = "absent"; notes.add(`${id} is listed both as present and as excluded; it was added as Absent.`); }
+    });
+    plan.notes.push(...notes);
+    return finishPlan(plan, entries, current, `Read a Phenopacket with ${plural(plan.counts.entries, "phenotypic feature")}.`);
+  }
+
+  // What a paste would do. `current` is a Map of the listed terms (canonical id to "present" or "absent"). Returns { intercept: false } when the
+  // paste should go into the search box as usual. JSON that cannot be read is reported and never loaded: a Phenopacket whose text is damaged must not
+  // fall through to a plain id scan, which would add its excluded features as present.
+  function planPaste(engine, text, current) {
+    let t = String(text == null ? "" : text).replace(/^\uFEFF/, "").trim();
+    const fence = /^```[A-Za-z]*[ \t]*\r?\n([\s\S]*?)\r?\n?```$/.exec(t); // JSON copied from a chat or a document often comes in a code fence
+    if (fence) t = fence[1].trim();
+    if (!(t[0] === "{" || /^\[\s*\{/.test(t))) {
+      if (/"(?:phenotypicFeatures|excluded)"\s*:/.test(t)) {
+        return refusePlan("The pasted text contains Phenopacket fields (phenotypicFeatures or excluded) but is not a JSON object, so it was not read. Paste the whole Phenopacket, from its first { to its last }. Nothing was added.");
+      }
+      return { intercept: false };
+    }
+    let doc;
+    try { doc = JSON.parse(t); } catch (e) {
+      const at = /position (\d+)/.exec(String((e && e.message) || ""));
+      return refusePlan(`The pasted text starts like JSON but could not be read as JSON${at ? ` (a syntax error near character ${at[1]})` : ""}. Nothing was added.`);
+    }
+    if (Array.isArray(doc)) return refusePlan(`The pasted JSON is a list of ${plural(doc.length, "item")}. Genoarch reads one Phenopacket (one case) at a time; paste the object itself. Nothing was added.`);
+    return planPhenopacket(engine, doc, current);
+  }
+
   return { Engine, QueryError, ENGINE_VERSION, MODES, UNIVERSES, DEFAULTS, RESEARCH_USE_ONLY, fnv1a32, mulberry32, normalizeHpoId,
-    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline };
+    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste };
 });

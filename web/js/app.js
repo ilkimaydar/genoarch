@@ -96,6 +96,9 @@
   function presentIds() { return state.terms.filter((t) => t.status === "present").map((t) => t.id); }
   function absentIds() { return state.terms.filter((t) => t.status === "absent").map((t) => t.id); }
 
+  // The line under the search box (role=status): what the last paste or search did, in words. Empty text hides it.
+  function say(msg) { const el = $("#input-status"); if (el) el.textContent = msg || ""; }
+
   function addTerm(id, status) {
     const eng = state.engine; if (!eng) return null;
     const [i, st] = eng.resolve(id);
@@ -103,9 +106,20 @@
     const cid = eng.kb.termIds[i];
     let term = state.terms.find((t) => t.id === cid);
     if (term) term.status = status || term.status;
-    else { term = { id: cid, name: eng.kb.names[i], status: status || "present", alt: st === "alt" ? id : null }; state.terms.push(term); }
+    else { term = { id: cid, name: eng.kb.names[i], status: status || "present", input_id: st === "alt" ? GE.normalizeHpoId(id) : null }; state.terms.push(term); }
     renderTerms(); schedule();
     return term;
+  }
+  // Apply what GE.planPaste decided: add the terms, switch the status of listed ones the plan changes, and say it all in the status line.
+  function applyPlan(plan) {
+    let changed = false;
+    for (const a of plan.add) {
+      const t = state.terms.find((x) => x.id === a.id);
+      if (!t) { state.terms.push({ id: a.id, name: a.name, status: a.status, input_id: a.input_id || null }); changed = true; }
+      else if (t.status !== a.status) { t.status = a.status; changed = true; }
+    }
+    say(plan.message);
+    if (changed) { renderTerms(); schedule(); }
   }
   function renderTerms() {
     const list = $("#term-list");
@@ -306,10 +320,13 @@
       paint(); list.hidden = false; input.setAttribute("aria-expanded", "true");
     };
     input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(refresh, 90); });
-    input.addEventListener("paste", (e) => { // a pasted list of HPO ids (comma, space or line separated) adds every id at once
+    input.addEventListener("paste", (e) => { // a pasted Phenopacket, or a list of HPO ids (comma, space or line separated), adds every term at once
       const text = (e.clipboardData && e.clipboardData.getData("text")) || "";
+      if (!state.engine) return;
+      const plan = GE.planPaste(state.engine, text, new Map(state.terms.map((t) => [t.id, t.status])));
+      if (plan.intercept) { e.preventDefault(); applyPlan(plan); return; } // F10: Phenopacket JSON, or JSON that cannot be read, is never typed into the box
       const ids = text.match(/\bHP[:_]\d{1,7}\b/gi) || [];
-      if (ids.length < 2 || !state.engine) return; // a single term or free text pastes as usual
+      if (ids.length < 2) return; // a single term or free text pastes as usual
       e.preventDefault();
       for (const id of new Set(ids.map((x) => GE.normalizeHpoId(x)))) {
         const [i] = state.engine.resolve(id); // unknown ids and non-phenotype terms are skipped

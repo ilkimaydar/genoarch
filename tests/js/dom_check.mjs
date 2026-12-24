@@ -96,6 +96,7 @@ async function bootPage(spec) {
     const ev = new window.Event("paste", { bubbles: true, cancelable: true });
     Object.defineProperty(ev, "clipboardData", { value: { getData: () => text } });
     input.dispatchEvent(ev);
+    return ev.defaultPrevented; // true when the page handled the paste itself and the text was not typed into the box
   };
   page.settled = () => { const s = document.getElementById("status"); return !/^Analyzing/.test(s.textContent); };
   // Run an action that schedules an analysis and wait until its result is on the page (or an error status replaced it).
@@ -316,6 +317,37 @@ SCENARIOS.skip_link = async (spec) => {
   await at.booted();
   out.opened_at_main = { views: at.qa(".view").filter((v) => !v.hidden).map((v) => v.dataset.view), title: at.document.title, errors: at.errors };
   at.close();
+  return out;
+};
+
+// What the phenotype list shows, as plain data: name, id and which of the two status buttons is pressed.
+function termRows(page) {
+  return page.qa("#term-list li").map((li) => {
+    const pressed = Array.from(li.querySelectorAll("button[aria-pressed='true']")).map((b) => b.dataset.status)[0] || null;
+    return { name: text(li.querySelector(".t-name")), id: text(li.querySelector(".t-id")), status: pressed, text: text(li) };
+  });
+}
+
+// F10, F11: paste text into the search box one step at a time and report what the user sees after each paste: the status line under the box,
+// the phenotype list, the search box content, whether the page took over the paste, and how many analyses ran. Each step is
+// { name, text, clear?, analysis? }: clear empties the list first; analysis says the paste should end in a new ranking.
+SCENARIOS.paste_flow = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, out = { steps: [] }, box = d.getElementById("term-search"), line = d.getElementById("input-status");
+  out.status_line = { present: !!line, role: line && line.getAttribute("role"), live: line && line.getAttribute("aria-live"), text: line && text(line) };
+  for (const step of spec.steps) {
+    if (step.clear) { page.click(d.getElementById("clear-terms")); await sleep(300); }
+    const before = page.renders;
+    const prevented = page.paste(step.text);
+    if (step.analysis) await page.waitFor(() => page.renders > before && page.settled(), 20000, "analysis after " + step.name);
+    else await sleep(step.wait || 320);
+    out.steps.push({ name: step.name, prevented, status_line: text(line), terms: termRows(page), search_value: box.value, renders: page.renders - before,
+      result_hidden: d.getElementById("results").hidden, status: text(d.getElementById("status")) });
+  }
+  if (spec.export) out.export = await page.exportJson();
+  out.requests = page.requests; out.page_errors = page.errors;
+  page.close();
   return out;
 };
 

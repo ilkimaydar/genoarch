@@ -41,6 +41,13 @@ SCENARIOS.ranking_snapshot = (spec) => {
   return out;
 };
 
+// F10, F11: what pasting `text` would do, given the terms already in the list (`current`: [[id, status], ...]).
+SCENARIOS.paste_plans = (spec) => {
+  const { GE, engine } = load(spec), out = {};
+  for (const c of spec.cases) out[c.name] = GE.planPaste(engine, c.text, new Map(c.current || []));
+  return out;
+};
+
 async function main() {
   const [name, specPath] = process.argv.slice(2);
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};
