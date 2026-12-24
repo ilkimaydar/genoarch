@@ -139,6 +139,11 @@ async function bootPage(spec) {
   if (summary) new window.MutationObserver(() => { page.renders++; }).observe(summary, { childList: true });
   page.booted = async () => {
     await page.waitFor(() => /HPO/.test(document.getElementById("footer-versions").textContent) || document.getElementById("status").classList.contains("error"), 40000, "boot");
+    // IMP12 (F05): the page starts with an empty list. The scenarios written for the old start choose the first example here (integration step, INT02).
+    const first = document.querySelector('[data-example="marfan"]');
+    if (document.getElementById("results").hidden && first && !spec.empty && !document.getElementById("status").classList.contains("error") && !/present=/.test(spec.hash || "")) {
+      await page.analysis(() => page.click(first));
+    }
     if (!document.getElementById("results").hidden) await page.waitFor(page.settled, 8000, "first analysis");
     await sleep(40);
   };

@@ -11,6 +11,9 @@ export function register(SCENARIOS, T) {
   async function firstRanking(page) {
     const d = page.document;
     await page.waitFor(() => /HPO/.test(text(d.getElementById("footer-versions"))) || d.getElementById("status").classList.contains("error"), 20000, "boot");
+    // IMP12 (F05): the page starts with an empty list; choose the first example, as the page did by itself before (integration step, INT02).
+    const first = d.querySelector('[data-example="marfan"]');
+    if (d.getElementById("results").hidden && first && !d.getElementById("status").classList.contains("error")) page.click(first);
     await page.waitFor(() => !d.getElementById("results").hidden || d.getElementById("status").classList.contains("error"), 20000, "first ranking");
     await sleep(20);
   }
