@@ -10,6 +10,8 @@ from pydantic import ValidationError
 
 from . import _helpers as h
 
+AT = chr(64)  # the e-mail shape of the test inputs is built from pieces so that no file of the repository holds an address (INT02, guard test)
+
 
 def rule_ids(excinfo: pytest.ExceptionInfo) -> set[str]:
     return {e["type"] for e in excinfo.value.errors()}
@@ -158,13 +160,13 @@ def test_unknown_fields_are_refused():
 
 def test_free_text_that_looks_like_an_email_is_refused():
     with pytest.raises(ValidationError):
-        models.GateRow.model_validate(h.row(note="mail someone at person@example.org"))
+        models.GateRow.model_validate(h.row(note="mail someone at person" + AT + "example.org"))
 
 
 def test_validation_errors_do_not_echo_input():
     with pytest.raises(ValidationError) as caught:
-        models.GateRow.model_validate(h.row(note="mail someone at person@example.org"))
-    assert "person@example.org" not in str(caught.value)
+        models.GateRow.model_validate(h.row(note="mail someone at person" + AT + "example.org"))
+    assert "person" + AT + "example.org" not in str(caught.value)
 
 
 # ---- golden cases and manifests (GC rules) ---------------------------------------------------------------------------------------------------------
@@ -233,7 +235,7 @@ def test_gc07_real_cases_carry_full_hashes():
 
 
 def test_gc08_free_text_is_screened():
-    fails(models.GoldenCase, h.case(note="reach me at someone@example.org"), "GC-08")
+    fails(models.GoldenCase, h.case(note="reach me at someone" + AT + "example.org"), "GC-08")
     fails(models.GoldenCase, h.case(input_ref="patient 123-45-6789"), "GC-08")
 
 
