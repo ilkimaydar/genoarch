@@ -21,6 +21,9 @@ DRAFTS = ROOT / "infra" / "drafts"
 WORKFLOWS = ROOT / ".github" / "workflows"
 LEGACY = {"ci.yml", "pages.yml"}
 LIGHT_ALWAYS = {"hf-space.yml"}  # manual and not part of the hardening (the scope work disables it); it gets the light rules only
+# The one secret an active workflow may reference besides GITHUB_TOKEN: the owner's shield scan (public main, commit 738b4e9) passes
+# SHIELD_DENYLIST to one reusable workflow that is pinned by commit. No draft may reference any secret.
+SECRETS_ALLOWED = {WORKFLOWS / "shield.yml": frozenset({"SHIELD_DENYLIST"})}
 DRAFT_FILES = sorted(DRAFTS.glob("*.yml"))
 WORKFLOW_FILES = sorted(WORKFLOWS.glob("*.yml"))
 ALL_FILES = DRAFT_FILES + WORKFLOW_FILES
@@ -63,8 +66,31 @@ def test_every_action_is_pinned_by_commit_or_marked(path):
 
 @pytest.mark.parametrize("path", ALL_FILES, ids=label)
 def test_workflow_structure(yaml, path):
-    problems = wc.check_workflow(load(yaml, path), path.read_text(encoding="utf-8"), strict=strict_for(path))
+    problems = wc.check_workflow(load(yaml, path), path.read_text(encoding="utf-8"), strict=strict_for(path),
+                                 allowed_secrets=SECRETS_ALLOWED.get(path, frozenset()))
     assert problems == [], label(path)
+
+
+def test_the_shield_workflow_passes_one_named_secret_to_one_pinned_reusable_workflow(yaml):
+    """The allowance above is as narrow as the file: no write permission, one pinned reusable workflow, one secret, no ``inherit``."""
+    path = WORKFLOWS / "shield.yml"
+    if not path.is_file():
+        pytest.skip("shield.yml is not in .github/workflows/")
+    text = path.read_text(encoding="utf-8")
+    doc = load(yaml, path)
+    assert doc["permissions"] == {}
+    assert len(doc["jobs"]) == 1
+    (job,) = doc["jobs"].values()
+    assert re.fullmatch(r"[\w.-]+/[\w.-]+/\.github/workflows/[\w.-]+\.yml@[0-9a-f]{40}", job["uses"]), job["uses"]
+    assert job["permissions"] == {"contents": "read"}
+    assert set(job["secrets"]) == {"SHIELD_DENYLIST"} and job["secrets"] != "inherit"
+    assert set(wc.SECRET_REFERENCE.findall(text)) == {"SHIELD_DENYLIST"}
+    # without the per-file allowance the strict check refuses the secret, with another name it refuses it even with the allowance,
+    # and the allowance table names no draft
+    assert wc.check_workflow(doc, text, strict=True) != []
+    assert wc.check_workflow(doc, text.replace("SHIELD_DENYLIST", "OTHER_NAME"), strict=True, allowed_secrets=frozenset({"SHIELD_DENYLIST"})) != []
+    assert wc.check_workflow(doc, text, strict=True, allowed_secrets=frozenset({"SHIELD_DENYLIST"})) == []
+    assert all(p.parent == WORKFLOWS for p in SECRETS_ALLOWED)
 
 
 def test_checker_flags_each_kind_of_bad_workflow(yaml):

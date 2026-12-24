@@ -64,8 +64,11 @@ def _permissions_problem(value: Any, where: str) -> str | None:
     return None
 
 
-def check_workflow(doc: Any, text: str, *, strict: bool) -> list[str]:
-    """Problems in a parsed workflow. strict adds the job-level rules that the drafts follow."""
+def check_workflow(doc: Any, text: str, *, strict: bool, allowed_secrets: frozenset[str] = frozenset()) -> list[str]:
+    """Problems in a parsed workflow. strict adds the job-level rules that the drafts follow.
+
+    allowed_secrets names the secrets (besides GITHUB_TOKEN) that this one file may reference. The caller grants it per file; a draft gets none.
+    """
     if not isinstance(doc, dict):
         return ["not a mapping"]
     problems = check_uses_lines(text)
@@ -83,7 +86,7 @@ def check_workflow(doc: Any, text: str, *, strict: bool) -> list[str]:
         elif strict and any(level == "write" for level in doc["permissions"].values()):
             problems.append("the top-level permissions grant write; grant it in the one job that needs it")
     if strict:
-        for name in sorted(set(SECRET_REFERENCE.findall(text)) - {"GITHUB_TOKEN"}):
+        for name in sorted(set(SECRET_REFERENCE.findall(text)) - {"GITHUB_TOKEN"} - set(allowed_secrets)):
             problems.append(f"references secrets.{name}; a draft may use only GITHUB_TOKEN")
     jobs = doc.get("jobs")
     if not isinstance(jobs, dict) or not jobs:
