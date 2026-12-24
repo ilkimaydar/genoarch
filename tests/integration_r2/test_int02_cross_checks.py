@@ -10,15 +10,14 @@ import os
 import re
 import subprocess
 import sys
-from pathlib import Path
 
 import pytest
 from int02_support import FIXTURES, GOV_EXAMPLES, PACKAGES, REGISTER_SEED, ROOT
 
 pytest.importorskip("pydantic")
 
-import genoarch_interop.phenopacket_in as interop_in  # noqa: E402
 import genoarch_intake.bridge as bridge  # noqa: E402
+import genoarch_interop.phenopacket_in as interop_in  # noqa: E402
 import genoarch_models.envelope as model_envelope  # noqa: E402
 import genoarch_models.registry as model_registry  # noqa: E402
 import genoarch_resources as resources  # noqa: E402
@@ -36,13 +35,13 @@ def test_file_and_record_versions_agree_across_the_packages():
     page = json.loads((FIXTURES / "golden_complete.synthetic.json").read_text(encoding="utf-8"))
     assert page["file_version"] == bridge.FILE_VERSION == "1.0"  # the page's file (IMP06) and the bridge (IMP17)
     converted = convert(page, case_id="case_synth00006")
-    assert converted.ok and converted.case.schema_version == schema_case.CASE_SPEC_SCHEMA_VERSION == "2.0"  # the bridge writes the schema package's record
+    assert converted.ok
+    assert converted.case.schema_version == schema_case.CASE_SPEC_SCHEMA_VERSION == "2.0"  # the bridge writes the schema package's record
     assert converted.intake.schema_version == gs.intake.INTAKE_SCHEMA_VERSION == "1.0"
     versions = {json.loads(p.read_text(encoding="utf-8")).get("schema_version") for p in GOV_EXAMPLES.glob("cgr_c*.synthetic.json")}
     assert versions == {schema_gov.SCHEMA_VERSION} == {"cgr/1.0"}  # IMP14's examples carry the version that IMP01 holds
     assert interop_in.SCHEMA_VERSION_WRITTEN == "2.0"  # the Phenopacket version IMP16 writes ...
-    assert '"phenopacketSchemaVersion": "2.0"' in (PACKAGES / "genoarch_schema" / "genoarch_schema" / "phenopacket.py").read_text(encoding="utf-8").replace("'", '"') or \
-        'phenopacketSchemaVersion": "2.0"' in (PACKAGES / "genoarch_schema" / "genoarch_schema" / "phenopacket.py").read_text(encoding="utf-8")
+    assert '"phenopacketSchemaVersion": "2.0"' in (PACKAGES / "genoarch_schema" / "genoarch_schema" / "phenopacket.py").read_text(encoding="utf-8")  # IMP01 too
     assert model_registry.SCHEMA_VERSION == 1 and model_envelope.ENVELOPE_VERSION == 1  # MODEL01 holds its own two integers, nothing else shares them
     assert json.loads(MODELS_JSON.read_text(encoding="utf-8"))["schema_version"] == model_registry.SCHEMA_VERSION
 
@@ -62,15 +61,15 @@ def test_the_licence_vocabulary_of_the_model_registry_is_the_one_of_the_resource
 
 
 def test_processor_names_of_the_governance_examples_against_the_register_are_a_pinned_gap():
-    """IMP14's examples name processors by short words; the register keys rows by id. Two of the five resolve by name, three have no row."""
+    """IMP14's examples name processors by short words; the register keys rows by id. Three of the five resolve by name, two have no row."""
     reg = Register.from_files(sorted(REGISTER_SEED.glob("*.tsv")))
     names: set[str] = set()
     for path in GOV_EXAMPLES.glob("cgr_c*.synthetic.json"):
         names.update(json.loads(path.read_text(encoding="utf-8")).get("processors_allowed", []))
     found = {n: sorted(r.id for r in reg.by_id.values() if n.replace("_", " ") in r.name.lower() or n in r.name.lower()) for n in sorted(names)}
     assert sorted(names) == ["clinvar", "ensembl_rest", "gnomad", "inference_provider_a", "platform_worker"]
-    assert found["gnomad"] and found["clinvar"]
-    assert [n for n in names if not found[n]] == ["ensembl_rest", "inference_provider_a", "platform_worker"]
+    assert found["gnomad"] == ["L02A-01"] and found["clinvar"] == ["L02A-02"] and found["ensembl_rest"] == ["L02B-046"]
+    assert sorted(n for n in names if not found[n]) == ["inference_provider_a", "platform_worker"]
 
 
 def test_no_integration_test_imports_a_network_library_or_sets_the_network_switch():
@@ -92,8 +91,9 @@ def test_every_package_has_a_test_that_names_the_no_network_rule():
 
 def test_the_unregistered_domain_is_in_no_user_facing_file_under_web():
     needle = "genoarch" + ".ai"  # built from two pieces so that this file does not hold it
-    hits = [str(p.relative_to(ROOT)) for p in sorted((ROOT / "web").rglob("*")) if p.is_file() and p.suffix in (".html", ".js", ".css", ".json", ".xml", ".txt", ".webmanifest")
-            and needle in p.read_text(encoding="utf-8", errors="ignore")]
+    suffixes = (".html", ".js", ".css", ".json", ".xml", ".txt", ".webmanifest")
+    files = [p for p in sorted((ROOT / "web").rglob("*")) if p.is_file() and p.suffix in suffixes]
+    hits = [str(p.relative_to(ROOT)) for p in files if needle in p.read_text(encoding="utf-8", errors="ignore")]
     assert hits == []
 
 
