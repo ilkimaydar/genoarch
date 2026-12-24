@@ -132,6 +132,11 @@ def make_corpus(corpus_id: str, corpus_date: str, source: str, records: list[Cor
     return CorpusIndex(corpus_id, corpus_date, source, tuple(records), ontology, digest)
 
 
+def _record(position: int, item: dict[str, Any]) -> CorpusRecord:
+    """The record at 0-based `position` from its JSON description."""
+    return CorpusRecord(f"R{position + 1:06d}", frozenset(item["closed"]), frozenset(item["own"]), frozenset(item.get("genes", [])), item.get("sex"))
+
+
 def corpus_from_dict(doc: dict[str, Any]) -> CorpusIndex:
     """Parse the JSON form. Records are given one by one (`records`) or as repeated groups (`groups`: a count and one shared description)."""
     if doc.get("format") != CORPUS_FORMAT:
@@ -140,12 +145,10 @@ def corpus_from_dict(doc: dict[str, Any]) -> CorpusIndex:
     ontology = SliceOntology(onto["closure"], onto["organ_systems"], onto.get("source", {"kind": "slice"}))
     records: list[CorpusRecord] = []
     for item in doc.get("records", []):
-        records.append(CorpusRecord(f"R{len(records) + 1:06d}", frozenset(item["closed"]), frozenset(item["own"]), frozenset(item.get("genes", [])), item.get("sex")))
+        records.append(_record(len(records), item))
     for group in doc.get("groups", []):
         for _ in range(int(group["count"])):
-            records.append(
-                CorpusRecord(f"R{len(records) + 1:06d}", frozenset(group["closed"]), frozenset(group["own"]), frozenset(group.get("genes", [])), group.get("sex")),
-            )
+            records.append(_record(len(records), group))
     for rec in records:
         if not all(HPO_ID.match(t) for t in rec.closed) or not rec.own <= rec.closed or rec.sex not in (None, "F", "M"):
             raise ValueError("a corpus record is malformed")

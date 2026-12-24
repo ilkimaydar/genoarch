@@ -174,6 +174,11 @@ def _terms_of(phenopacket: Any, casespec: Any) -> list[str]:
     return sorted(found)
 
 
+def _flagged(path: str, on: bool, action: str, rule: str, payload: str) -> Row:
+    """A row that keeps (or generalises) the field when the payload carries it, and drops it with the payload's reason when it does not."""
+    return Row(path, action if on else "drop", rule if on else PAYLOAD_NOTE[payload])
+
+
 def _variant_rows(variants: Any, payload: str, flags: dict[str, bool], rows: list[Row]) -> None:
     if not isinstance(variants, list):
         rows.append(Row("/variants", "drop", L0_RULE))
@@ -186,9 +191,9 @@ def _variant_rows(variants: Any, payload: str, flags: dict[str, bool], rows: lis
         for key in sorted(item):
             path = f"{base}/{key}"
             if key == "gene":
-                rows.append(Row(path, "keep" if flags["gene"] else "drop", "gene symbol is part of the view" if flags["gene"] else PAYLOAD_NOTE[payload]))
+                rows.append(_flagged(path, flags["gene"], "keep", "gene symbol is part of the view", payload))
             elif key == "hgvs":
-                rows.append(Row(path, "keep" if flags["variants"] else "drop", "variant string is the payload" if flags["variants"] else PAYLOAD_NOTE[payload]))
+                rows.append(_flagged(path, flags["variants"], "keep", "variant string is the payload", payload))
             elif key == "zygosity":
                 rows.append(Row(path, "drop", "zygosity is not part of any payload"))
             else:
@@ -227,16 +232,16 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
                 else:
                     rows.append(Row("/phenopacket/subject/timeAtLastEncounter", "drop", "age not released by this payload or not readable as a duration"))
             if "sex" in subject:
-                rows.append(Row("/phenopacket/subject/sex", "keep" if flags["sex"] else "drop", "sex is part of the scored view" if flags["sex"] else PAYLOAD_NOTE[payload]))
+                rows.append(_flagged("/phenopacket/subject/sex", flags["sex"], "keep", "sex is part of the scored view", payload))
             for key in ("karyotypicSex", "vitalStatus"):
                 if key in subject:
                     rows.append(Row(f"/phenopacket/subject/{key}", "drop", "not part of the scored view"))
             if "taxonomy" in subject:
-                rows.append(Row("/phenopacket/subject/taxonomy", "keep" if flags["terms"] else "drop", "species is not identifying" if flags["terms"] else PAYLOAD_NOTE[payload]))
+                rows.append(_flagged("/phenopacket/subject/taxonomy", flags["terms"], "keep", "species is not identifying", payload))
             for key in sorted(k for k in subject if k not in SUBJECT_KEYS):
                 rows.append(Row(f"/phenopacket/subject/{key}", "drop", L0_RULE))
         if "phenotypicFeatures" in pp:
-            rows.append(Row("/phenopacket/phenotypicFeatures", "keep" if flags["terms"] else "drop", "scored view (section 4.4)" if flags["terms"] else PAYLOAD_NOTE[payload]))
+            rows.append(_flagged("/phenopacket/phenotypicFeatures", flags["terms"], "keep", "scored view (section 4.4)", payload))
         if "interpretations" in pp:
             if flags["gene"]:
                 rows.append(Row("/phenopacket/interpretations", "generalise", "gene symbols only (section 4.6)"))
@@ -247,7 +252,7 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
         meta = pp.get("metaData")
         if isinstance(meta, dict):
             if "created" in meta:
-                rows.append(Row("/phenopacket/metaData/created", "generalise" if flags["terms"] else "drop", "year only (D-SF3-4 option b)" if flags["terms"] else PAYLOAD_NOTE[payload]))
+                rows.append(_flagged("/phenopacket/metaData/created", flags["terms"], "generalise", "year only (D-SF3-4 option b)", payload))
             for key in ("createdBy", "submittedBy", "externalReferences", "updates"):
                 if key in meta:
                     rows.append(Row(f"/phenopacket/metaData/{key}", "drop", ROW_RULE))
@@ -268,14 +273,14 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
         if "knowledge_asof" in cs:
             rows.append(Row("/casespec/knowledge_asof", "generalise", "year only (D-SF3-4 option b)"))
         if "phenotype_terms" in cs:
-            rows.append(Row("/casespec/phenotype_terms", "keep" if flags["terms"] else "drop", "scored view; excluded terms dropped" if flags["terms"] else PAYLOAD_NOTE[payload]))
+            rows.append(_flagged("/casespec/phenotype_terms", flags["terms"], "keep", "scored view; excluded terms dropped", payload))
         for key in ("onset_hpo", "modifier_hpo"):
             if key in cs:
                 rows.append(Row(f"/casespec/{key}", "drop", "onset and modifiers are not part of the scored view (the corpus index holds none)"))
         if "sex" in cs:
-            rows.append(Row("/casespec/sex", "keep" if flags["sex"] else "drop", "sex is part of the scored view" if flags["sex"] else PAYLOAD_NOTE[payload]))
+            rows.append(_flagged("/casespec/sex", flags["sex"], "keep", "sex is part of the scored view", payload))
         if "variants" in cs:
-            rows.append(Row("/casespec/variants", "generalise" if flags["variants"] else "drop", "variant keys only, calls dropped (section 4.6)" if flags["variants"] else PAYLOAD_NOTE[payload]))
+            rows.append(_flagged("/casespec/variants", flags["variants"], "generalise", "variant keys only, calls dropped (section 4.6)", payload))
         for key in ("pedigree", "prior_tests"):
             if key in cs:
                 rows.append(Row(f"/casespec/{key}", "drop", "pedigree and prior-test ledger can identify a family or a laboratory"))

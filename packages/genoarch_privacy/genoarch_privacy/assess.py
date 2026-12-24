@@ -23,7 +23,15 @@ from ._types import safe_error_paths
 from ._version import __version__
 from .canonical_ import sha256_of
 from .constants import (
-    DATE_POLICY, DATE_POLICY_YEAR_ONLY, GENOME_WARNING, HASH_SCOPE, MAX_LADDER_LEVEL, MAX_TEXT_CHARS, RULES_SNAPSHOT, SCORED_PAYLOADS, TAU_DEFAULT,
+    DATE_POLICY,
+    DATE_POLICY_YEAR_ONLY,
+    GENOME_WARNING,
+    HASH_SCOPE,
+    MAX_LADDER_LEVEL,
+    MAX_TEXT_CHARS,
+    RULES_SNAPSHOT,
+    SCORED_PAYLOADS,
+    TAU_DEFAULT,
 )
 from .corpus import CorpusIndex
 from .data import Dictionaries
@@ -31,7 +39,16 @@ from .detect import DetectContext, build_context, detect_text, language_problem
 from .fields import FieldPlan, Row, plan_fields, text_has_variant_string
 from .labels import LabelTable
 from .models import (
-    Abstain, FieldAction, LabelTableStamp, PrivacyReport, PrivacyRequest, RedactedText, Resources, Risk, RulesSnapshot, Span,
+    Abstain,
+    FieldAction,
+    LabelTableStamp,
+    PrivacyReport,
+    PrivacyRequest,
+    RedactedText,
+    Resources,
+    Risk,
+    RulesSnapshot,
+    Span,
 )
 from .redact import RedactionOptions, redact
 from .rules import rules_manifest
@@ -106,15 +123,22 @@ def _resources(ctx: AssessContext, corpus: Optional[CorpusIndex], governance_has
     )
 
 
-def _blocked(reason: str, ctx: AssessContext, corpus: Optional[CorpusIndex], *, governance_hash: str = ZERO_HASH, record_version: int = 1, tau: float = TAU_DEFAULT,
-             effective: str = "C3", genomic: bool = False, notices: Optional[list[str]] = None) -> PrivacyReport:
+def _abstain(code: str, message: str, resolves_with: list[str]) -> Abstain:
+    return Abstain(code=code, message=message, resolves_with=resolves_with)  # type: ignore[arg-type]
+
+
+def _blocked(reason: str, ctx: AssessContext, corpus: Optional[CorpusIndex], notices: list[str]) -> PrivacyReport:
+    """A report for a request that cannot be assessed at all: effective class C3, nothing scored, nothing redacted."""
+    risk = Risk(
+        direct_residual=0, k_hat=None, public_match=False, genomic=False, score=1.0, tau=TAU_DEFAULT, corpus_id=corpus.corpus_id if corpus else NO_CORPUS_ID,
+    )
     return PrivacyReport(
-        risk=Risk(direct_residual=0, k_hat=None, public_match=False, genomic=genomic, score=1.0, tau=tau, corpus_id=corpus.corpus_id if corpus else NO_CORPUS_ID),
-        effective_class=effective,  # type: ignore[arg-type]
+        risk=risk,
+        effective_class="C3",
         verdict="abstain",
         label="identifiable",
-        abstain=Abstain(code="PRIV_BLOCKED", message=messages.blocked(reason), resolves_with=messages.RESOLVES_BLOCKED),
-        resources=_resources(ctx, corpus, governance_hash, record_version, ctx.date_policy == DATE_POLICY_YEAR_ONLY, notices or []),
+        abstain=_abstain("PRIV_BLOCKED", messages.blocked(reason), messages.RESOLVES_BLOCKED),
+        resources=_resources(ctx, corpus, ZERO_HASH, 1, ctx.date_policy == DATE_POLICY_YEAR_ONLY, notices),
     )
 
 
@@ -122,7 +146,7 @@ def _invalid_report(error: ValidationError, ctx: AssessContext, corpus: Optional
     rules = sorted({m.group(0) for e in error.errors(include_input=False, include_url=False) for m in re.finditer(r"PR-[0-9]{2}", str(e.get("msg", "")))})
     where = rules or safe_error_paths(error, limit=5)
     notice = "the request was not valid, so its governance fields were not read; the report carries placeholder governance values"
-    return _blocked("the request is not valid (" + ", ".join(where) + ")", ctx, corpus, notices=[notice])
+    return _blocked("the request is not valid (" + ", ".join(where) + ")", ctx, corpus, [notice])
 
 
 def _contradictions(gov_class: str, free_text: bool, per_text: list[tuple[str, int]], identifier_fields: int) -> tuple[list[str], int]:
@@ -229,28 +253,20 @@ def assess(request: Union[PrivacyRequest, Mapping], *, corpus: Optional[CorpusIn
     verdict = "pass"
     if outward:
         if reasons or corpus_problem:
-            abstain = Abstain(code="PRIV_BLOCKED", message=messages.blocked("; ".join(reasons[:2]) or str(corpus_problem)), resolves_with=messages.RESOLVES_BLOCKED)
+            reason = "; ".join(reasons[:2]) or str(corpus_problem)
+            abstain = _abstain("PRIV_BLOCKED", messages.blocked(reason), messages.RESOLVES_BLOCKED)
         elif residual:
-            abstain = Abstain(
-                code="PRIV_IDENTIFIERS_REMAIN", message=messages.identifiers_remain(residual, ["UNRESOLVED"]), resolves_with=messages.RESOLVES_IDENTIFIERS_REMAIN,
-            )
+            abstain = _abstain("PRIV_IDENTIFIERS_REMAIN", messages.identifiers_remain(residual, ["UNRESOLVED"]), messages.RESOLVES_IDENTIFIERS_REMAIN)
         elif contradictions:
-            abstain = Abstain(
-                code="PRIV_CLASS_CONTRADICTION", message=messages.class_contradiction(gov.data_class, n_ident), resolves_with=messages.RESOLVES_CLASS_CONTRADICTION,
-            )
+            abstain = _abstain("PRIV_CLASS_CONTRADICTION", messages.class_contradiction(gov.data_class, n_ident), messages.RESOLVES_CLASS_CONTRADICTION)
         elif scoring is not None:
             g0 = scoring.at("g0")
             if scoring.public_match_id is not None:
                 k_hat, public_flag = g0.k_hat, True
-                abstain = Abstain(
-                    code="PRIV_PUBLIC_MATCH", message=messages.public_match(scoring.public_match_id), resolves_with=messages.RESOLVES_PUBLIC_MATCH,
-                )
+                abstain = _abstain("PRIV_PUBLIC_MATCH", messages.public_match(scoring.public_match_id), messages.RESOLVES_PUBLIC_MATCH)
             elif g0.k_hat == 0:
                 k_hat = 0
-                abstain = Abstain(
-                    code="PRIV_PROFILE_UNCOVERED", message=messages.profile_uncovered(corpus.corpus_id),  # type: ignore[union-attr]
-                    resolves_with=messages.resolves_uncovered(scoring.passing_level),
-                )
+                abstain = _abstain("PRIV_PROFILE_UNCOVERED", messages.profile_uncovered(corpus.corpus_id), messages.resolves_uncovered(scoring.passing_level))  # type: ignore[union-attr]
             elif g0.k_hat < scoring.need:
                 if scoring.passing_level is not None:
                     k_hat, verdict = g0.k_hat, "generalise"
@@ -258,10 +274,8 @@ def assess(request: Union[PrivacyRequest, Mapping], *, corpus: Optional[CorpusIn
                 else:
                     top = scoring.highest
                     k_hat = top.k_hat
-                    abstain = Abstain(
-                        code="PRIV_RISK_ABOVE_TAU", message=messages.risk_above_tau(top.k_hat, risk_score(top.k_hat), tau),
-                        resolves_with=messages.resolves_risk_above_tau(None),
-                    )
+                    text = messages.risk_above_tau(top.k_hat, risk_score(top.k_hat), tau)
+                    abstain = _abstain("PRIV_RISK_ABOVE_TAU", text, messages.resolves_risk_above_tau(None))
             else:
                 k_hat = g0.k_hat
         if abstain is None and dest.payload in ("text", "export") and any(s.action in ("replace", "offset", "band") for s in final):

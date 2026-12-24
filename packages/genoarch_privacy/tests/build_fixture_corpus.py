@@ -15,7 +15,11 @@ PACKAGE = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(PACKAGE), str(PACKAGE.parent / "genoarch_schema")]
 
 from genoarch_privacy.corpus import (  # noqa: E402
-    CORPUS_FORMAT, FIXTURE_MARKER, FIXTURE_NAME, IndexOntology, slice_for,
+    CORPUS_FORMAT,
+    FIXTURE_MARKER,
+    FIXTURE_NAME,
+    IndexOntology,
+    slice_for,
 )
 from genoarch_privacy.data import DATA_DIR  # noqa: E402
 

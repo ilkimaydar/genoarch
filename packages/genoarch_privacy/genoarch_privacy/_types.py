@@ -33,7 +33,8 @@ _SAFE_PATH_PART = re.compile(r"^[A-Za-z0-9_\[\]-]{1,40}$")
 def safe_error_paths(error: ValidationError, limit: int = 20) -> list[str]:
     """Field paths of a pydantic ValidationError, never the values.
 
-    A path part that is not a short identifier-like token is replaced by `<invalid_key>`, because a dictionary key can itself carry a value.
+    A path part that is not a short identifier-like token is replaced by `<invalid_key>`, because a dictionary key can itself carry a value, and the key
+    of an unexpected field is replaced by `<unknown_field>`.
     """
     paths: set[str] = set()
     for item in error.errors(include_input=False, include_url=False):
@@ -41,5 +42,7 @@ def safe_error_paths(error: ValidationError, limit: int = 20) -> list[str]:
         if not parts:
             paths.add("<model>")
             continue
+        if item.get("type") == "extra_forbidden":  # the unknown key is input, not a field name of ours
+            parts[-1] = "<unknown_field>"
         paths.add(".".join(str(p) if _SAFE_PATH_PART.match(str(p)) else "<invalid_key>" for p in parts))
     return sorted(paths)[:limit]
