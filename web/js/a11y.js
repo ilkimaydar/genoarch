@@ -162,6 +162,47 @@
     });
   }
 
+  // ------------------------------------------------------------------ F30: pages of the literature table
+  // The Literature view used to draw all records (619 rows, over 2,000 links) in one table. It draws LIT_PAGE_SIZE at a time, with a pager above and below.
+  const LIT_PAGE_SIZE = 50;
+  const group = (n) => Number(n).toLocaleString("en-US");
+  // The window of a list of `total` items at `page` (0-based, clamped): the item numbers shown (1-based, inclusive), the number of pages and the sentence for the count line.
+  function pageInfo(total, page, size) {
+    const per = size || LIT_PAGE_SIZE, pages = Math.max(1, Math.ceil(total / per)), at = Math.min(Math.max(0, page | 0), pages - 1);
+    const from = total ? at * per + 1 : 0, to = Math.min(total, (at + 1) * per);
+    return { total, page: at, pages, from, to, hasPrev: at > 0, hasNext: at < pages - 1, size: per };
+  }
+  const pagerHtml = (i) => `<button type="button" class="btn neutral" data-lit-page="${i.page - 1}" data-lit-dir="prev" aria-disabled="${!i.hasPrev}">Previous page</button> ` +
+    `<span class="meta">Page ${i.page + 1} of ${i.pages}</span> <button type="button" class="btn neutral" data-lit-page="${i.page + 1}" data-lit-dir="next" aria-disabled="${!i.hasNext}">Next page</button>`;
+  // Draw both pagers. A pager button that had focus is replaced, so focus goes to the same button of the new pager, or to the table when that one is now disabled.
+  function renderPagers(doc, info) {
+    const active = doc.activeElement, mineBtn = active && active.closest ? active.closest("[data-lit-dir]") : null;
+    const was = mineBtn ? { box: mineBtn.closest(".lit-pager").id, dir: mineBtn.dataset.litDir } : null;
+    for (const id of ["lit-pager-top", "lit-pager-bottom"]) {
+      const box = doc.getElementById(id);
+      if (!box) continue;
+      box.hidden = info.pages <= 1;
+      box.innerHTML = info.pages <= 1 ? "" : pagerHtml(info);
+    }
+    if (was) {
+      const again = doc.querySelector(`#${was.box} [data-lit-dir="${was.dir}"]`);
+      const target = again && again.getAttribute("aria-disabled") !== "true" ? again : doc.querySelector(".lit-scroll");
+      if (target) target.focus();
+    }
+  }
+  const countText = (i, library) => (i.pages <= 1 ? `Showing ${group(i.total)} of ${group(library)}` :
+    `Showing ${group(i.from)} to ${group(i.to)} of ${group(i.total)} matching records (page ${i.page + 1} of ${i.pages}); ${group(library)} in the library`);
+  // "Skip past the literature table" moves focus to the element after the table and its lower pager.
+  function wireLiterature(doc) {
+    doc.addEventListener("click", (e) => {
+      const link = e.target && e.target.closest ? e.target.closest("#lit-skip") : null;
+      if (!link) return;
+      e.preventDefault();
+      const after = doc.getElementById("lit-after");
+      if (after) after.focus();
+    });
+  }
+
   // ------------------------------------------------------------------ wiring
   // One delegated listener per page, so that it also works for controls that are drawn later. The address is left alone (like the first skip link, F23).
   function install(doc) {
@@ -169,6 +210,7 @@
     installed.add(doc);
     watchList(doc);
     wireRetry(doc);
+    wireLiterature(doc);
     doc.addEventListener("click", (e) => {
       const link = e.target && e.target.closest ? e.target.closest("#skip-results") : null;
       if (!link) return;
@@ -178,5 +220,5 @@
   }
 
   return { VERSION, resultsTarget, skipToResults, removedMessage, markedMessage, clearedMessage, exampleMessage, announce, REQUIRED, OPTIONAL, minimumVersions, detectSupport,
-    unsupportedMessage, showFailure, clearFailure, onRetry, install };
+    unsupportedMessage, showFailure, clearFailure, onRetry, LIT_PAGE_SIZE, pageInfo, renderPagers, countText, install };
 });

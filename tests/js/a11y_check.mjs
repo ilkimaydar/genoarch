@@ -463,6 +463,36 @@ SCENARIOS.no_script = async (spec) => {
   return out;
 };
 
+// F30: the Literature view in pages (spec.literature holds the SYNTHETIC records). Walks the pager and reports rows, count line, pagers and focus.
+SCENARIOS.literature_pages = async (spec) => {
+  const page = await bootPage(Object.assign({}, spec, { hash: "#literature" }));
+  await page.booted();
+  const d = page.document, w = page.window, byId = (id) => d.getElementById(id);
+  await page.waitFor(() => page.qa("#lit-rows tr").length > 0, 10000, "literature rows");
+  const view = () => ({ rows: page.qa("#lit-rows tr").length, first: text(page.q("#lit-rows tr .lit-ref")), count: text(byId("lit-count")), live: byId("lit-count").getAttribute("aria-live"),
+    top_hidden: byId("lit-pager-top").hidden, bottom_hidden: byId("lit-pager-bottom").hidden, top_text: text(byId("lit-pager-top")),
+    disabled: ["prev", "next"].map((dir) => { const b = page.q(`#lit-pager-top [data-lit-dir="${dir}"]`); return b ? b.getAttribute("aria-disabled") : null; }),
+    active: d.activeElement ? (d.activeElement.id || describe(d.activeElement)) : null, links: page.qa("#lit-rows a").length, interactive: page.qa("#lit-table a, #lit-table button").length });
+  const out = { first_page: view() };
+  const next = (where) => page.click(page.q(`#lit-pager-${where} [data-lit-dir="next"]`));
+  const prev = (where) => page.click(page.q(`#lit-pager-${where} [data-lit-dir="prev"]`));
+  next("top"); await sleep(20); out.second_page = view();
+  next("bottom"); await sleep(20); out.last_page = view();
+  next("bottom"); await sleep(20); out.past_the_end = view(); // the button is aria-disabled: nothing happens, focus stays or goes to the table
+  prev("bottom"); await sleep(20); out.back_one = view();
+  page.click(page.q('#lit-table th button[data-sort="year"]')); await sleep(20); out.sorted = view(); // a new sort goes back to the first page
+  const q = byId("lit-q"); q.value = "record 12"; q.dispatchEvent(new w.Event("input", { bubbles: true })); await sleep(20);
+  out.filtered = view(); // a new filter goes back to the first page
+  q.value = ""; q.dispatchEvent(new w.Event("input", { bubbles: true })); await sleep(20);
+  const skip = byId("lit-skip"), ev = new w.MouseEvent("click", { bubbles: true, cancelable: true }); skip.dispatchEvent(ev);
+  out.skip = { prevented: ev.defaultPrevented, active: d.activeElement.id, after_table: !!(byId("lit-table").compareDocumentPosition(byId("lit-after")) & w.Node.DOCUMENT_POSITION_FOLLOWING),
+    before_table: !!(skip.compareDocumentPosition(byId("lit-table")) & w.Node.DOCUMENT_POSITION_FOLLOWING), hash: w.location.hash };
+  out.copy = { csv: text(byId("lit-copy-csv")), ris: text(byId("lit-copy-ris")) };
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
 async function main() {
   const [name, specPath] = process.argv.slice(2);
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};

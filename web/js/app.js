@@ -749,7 +749,7 @@
   // ------------------------------------------------------------------ literature page
   // Records are read from data/literature.json (or the copy embedded in the single-file build) the first time the page is opened.
   // Filter and sort state lives in this object only: the hash never carries it. Pure helpers (filter, sort, links) are in literature.js.
-  const lit = { opened: false, entries: [], meta: {}, q: "", topic: "", role: "", free: false, sort: { key: "year", dir: "desc" }, shown: [] };
+  const lit = { opened: false, entries: [], meta: {}, q: "", topic: "", role: "", free: false, sort: { key: "year", dir: "desc" }, shown: [], page: 0, sig: "" };
   const SORT_DEFAULT_DIR = { year: "desc", author: "asc", topic: "asc" };
   const SORT_WORDS = { year: { asc: "year, oldest first", desc: "year, newest first" }, author: { asc: "first author, A to Z", desc: "first author, Z to A" },
     topic: { asc: "topic, A to Z", desc: "topic, Z to A" } };
@@ -801,9 +801,15 @@
   function renderLiterature() {
     const f = { q: lit.q, topic: lit.topic, role: lit.role, free: lit.free };
     lit.shown = GL.sortRecords(GL.filterRecords(lit.entries, f), lit.sort.key, lit.sort.dir);
-    $("#lit-rows").innerHTML = lit.shown.map(litRow).join("") ||
+    // F30: one page of the table at a time; a new filter or sort goes back to the first page
+    const A = window.GenoarchA11y, sig = JSON.stringify([f, lit.sort]);
+    if (sig !== lit.sig) { lit.sig = sig; lit.page = 0; }
+    const info = A ? A.pageInfo(lit.shown.length, lit.page, A.LIT_PAGE_SIZE) : null;
+    if (info) lit.page = info.page;
+    $("#lit-rows").innerHTML = (info ? lit.shown.slice(info.from ? info.from - 1 : 0, info.to) : lit.shown).map(litRow).join("") ||
       `<tr><td colspan="7" class="empty-row">No record matches these filters.</td></tr>`;
-    $("#lit-count").textContent = `Showing ${nf(lit.shown.length)} of ${nf(lit.entries.length)}`;
+    $("#lit-count").textContent = info ? A.countText(info, lit.entries.length) : `Showing ${nf(lit.shown.length)} of ${nf(lit.entries.length)}`;
+    if (info) A.renderPagers(document, info);
     $("#lit-caption").textContent = `Literature records, sorted by ${SORT_WORDS[lit.sort.key][lit.sort.dir]}.`;
     document.querySelectorAll("#lit-table th button[data-sort]").forEach((b) => {
       const on = b.dataset.sort === lit.sort.key;
@@ -832,6 +838,10 @@
       try { await navigator.clipboard.writeText(text); note.textContent = `Copied ${lit.shown.length} record${lit.shown.length === 1 ? "" : "s"} as ${label} to the clipboard.`; }
       catch (err) { note.textContent = "The browser blocked clipboard access."; }
     };
+    document.addEventListener("click", (e) => { // F30: the pager buttons (an aria-disabled one stays focusable and does nothing)
+      const b = e.target.closest ? e.target.closest("[data-lit-page]") : null;
+      if (b && b.getAttribute("aria-disabled") !== "true") { lit.page = Number(b.dataset.litPage); renderLiterature(); }
+    });
     $("#lit-copy-csv").addEventListener("click", () => copy(GL.toCSV(lit.shown), "CSV"));
     $("#lit-copy-ris").addEventListener("click", () => copy(GL.toRIS(lit.shown), "RIS"));
   }
