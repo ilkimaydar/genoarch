@@ -82,6 +82,9 @@ The rules follow SL06 section 4.9 and the registry rows cited in each entry. Exa
 * It produces no clinical output and no drug-design output; candidates it parses are flagged as needing validation and review.
 * It does not decide anything the registry could not source: where a plan file did not give a fact, the entry says UNVERIFIED.
 * It does not buy, price or schedule compute; the estimator reads a table and does arithmetic.
+* The CellGemma input takes identifiers only (SCOPE02-002; S12 admits curated database identifiers, S13 refuses dose, patient or response wording): a ChEMBL
+  identifier for a drug, a gene symbol for a gene knockdown or a cytokine. It has no structure string (SMILES), no concentration or other dose and no
+  clinical-treatment kind, and an unknown key is refused. An identifier is checked for its shape only; nothing is looked up and no model is run.
 
 ## UNVERIFIED in this version
 

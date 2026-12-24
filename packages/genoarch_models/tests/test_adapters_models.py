@@ -113,23 +113,52 @@ def test_cellgemma_accepts_the_edges_of_top_k(top_k):
     assert get_adapter("cellgemma").validate_input(cg(top_k=top_k)).top_k == top_k
 
 
-def test_cellgemma_perturbation_fields_must_fit_the_kind():
-    drug = {"kind": "drug", "name": "SYNTHETIC drug A", "smiles": "C", "concentration": "1 uM"}
-    assert get_adapter("cellgemma").validate_input(cg(perturbation=drug)).perturbation.kind == "drug"
-    bad("cellgemma", cg(perturbation={"kind": "gene_knockdown", "name": "x", "smiles": "C"}), "belong to a drug")
-    bad("cellgemma", cg(perturbation={"kind": "drug", "name": "x", "kg_sentence": "s"}), "belongs to a gene knockdown")
-    bad("cellgemma", cg(perturbation={"kind": "other", "name": "x"}), "kind")
+def test_cellgemma_perturbation_is_named_by_an_identifier_that_fits_the_kind():
+    # SCOPE02-002: S12 and S13 admit identifiers only: a ChEMBL identifier for a drug, a gene symbol for a knockdown or a cytokine.
+    adapter = get_adapter("cellgemma")
+    assert adapter.validate_input(cg(perturbation={"kind": "drug", "name": "CHEMBL25"})).perturbation.name == "CHEMBL25"
+    assert adapter.validate_input(cg(perturbation={"kind": "gene_knockdown", "name": "GENEA1", "kg_sentence": "SYNTHETIC sentence."})).perturbation.kind == "gene_knockdown"
+    bad("cellgemma", cg(perturbation={"kind": "drug", "name": "SYNTHETIC drug A"}), "ChEMBL identifier")
+    bad("cellgemma", cg(perturbation={"kind": "drug", "name": "CCO"}), "ChEMBL identifier")
+    bad("cellgemma", cg(perturbation={"kind": "drug", "name": "chembl25"}), "ChEMBL identifier")
+    bad("cellgemma", cg(perturbation={"kind": "drug", "name": "CHEMBL0"}), "ChEMBL identifier")
+    bad("cellgemma", cg(perturbation={"kind": "gene_knockdown", "name": "SYNTHETIC knockdown of GENEA1"}), "gene symbol")
+    bad("cellgemma", cg(perturbation={"kind": "cytokine", "name": "CHEMBL25 at 10 mg"}), "gene symbol")
+    bad("cellgemma", cg(perturbation={"kind": "drug", "name": "CHEMBL25", "kg_sentence": "s"}), "belongs to a gene knockdown")
+    bad("cellgemma", cg(perturbation={"kind": "other", "name": "X"}), "kind")
 
 
-@pytest.mark.parametrize("kind", ["drug", "gene_knockdown", "cytokine", "clinical_treatment"])
-def test_cellgemma_accepts_each_perturbation_kind(kind):
-    assert get_adapter("cellgemma").validate_input(cg(perturbation={"kind": kind, "name": "SYNTHETIC perturbation"})).perturbation.kind == kind
+def test_cellgemma_input_model_has_no_structure_string_no_dose_and_no_clinical_treatment():
+    # SCOPE02-002: smiles, concentration and the clinical_treatment kind are gone from the input model; an unknown key is refused, not ignored.
+    from genoarch_models.adapters import cellgemma
+
+    assert set(cellgemma.Perturbation.model_fields) == {"kind", "name", "kg_sentence"}
+    assert "clinical_treatment" not in cellgemma.PERTURBATION_TYPES
+    assert set(cellgemma.PERTURBATION_TYPES) == {"drug", "gene_knockdown", "cytokine"}
+    schema = cellgemma.CellGemmaInput.model_json_schema()
+    flat = str(schema)
+    assert "smiles" not in flat and "concentration" not in flat and "clinical_treatment" not in flat
+    bad("cellgemma", cg(perturbation={"kind": "drug", "name": "CHEMBL25", "smiles": "C"}), "perturbation")
+    bad("cellgemma", cg(perturbation={"kind": "drug", "name": "CHEMBL25", "concentration": "1 uM"}), "perturbation")
+    bad("cellgemma", cg(perturbation={"kind": "clinical_treatment", "name": "CHEMBL25"}), "kind")
+
+
+def test_cellgemma_stays_inert_it_prepares_and_parses_and_runs_no_model():
+    assert "runs nothing" in get_adapter("cellgemma").execution
+    _, request = request_for("cellgemma", example("cellgemma"))
+    assert request.synthetic is True and set(request.payload["perturbation"]) <= {"kind", "name", "kg_sentence"}
+
+
+@pytest.mark.parametrize("kind,name", [("drug", "CHEMBL25"), ("gene_knockdown", "GENEA1"), ("cytokine", "IFNG")])
+def test_cellgemma_accepts_each_perturbation_kind(kind, name):
+    assert get_adapter("cellgemma").validate_input(cg(perturbation={"kind": kind, "name": name})).perturbation.kind == kind
 
 
 def test_cellgemma_refuses_an_address_in_a_free_text_field():
     mail = secret_like()["email_address"]
     bad("cellgemma", cg(global_prior_line="mean " + mail), "email_address")
-    bad("cellgemma", cg(perturbation={"kind": "cytokine", "name": "x " + mail}), "email_address")
+    bad("cellgemma", cg(perturbation={"kind": "gene_knockdown", "name": "GENEA1", "kg_sentence": "x " + mail}), "email_address")
+    bad("cellgemma", cg(perturbation={"kind": "cytokine", "name": "x " + mail}), "gene symbol")
 
 
 def test_cellgemma_request_orders_genes_by_value_then_symbol_whatever_the_input_order():
@@ -156,7 +185,7 @@ def test_cellgemma_request_carries_the_sampling_settings_of_the_card_and_the_pro
 
 def test_cellgemma_request_drops_empty_perturbation_fields_and_keeps_the_decoder():
     _, request = request_for("cellgemma", example("cellgemma"))
-    assert "smiles" not in request.payload["perturbation"] and request.payload["decoder"] == "tahoe"
+    assert set(request.payload["perturbation"]) == {"kind", "name", "kg_sentence"} and request.payload["decoder"] == "tahoe"
 
 
 def test_cellgemma_response_is_ranked_with_directions_and_the_documented_labels():

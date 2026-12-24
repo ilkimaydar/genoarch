@@ -83,7 +83,7 @@
       "perturbation": {
         "kg_sentence": "SYNTHETIC sentence: GENEA1 is an invented gene.",
         "kind": "gene_knockdown",
-        "name": "SYNTHETIC knockdown of GENEA1"
+        "name": "GENEA1"
       },
       "pseudobulk": true,
       "top_k": 4

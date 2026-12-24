@@ -2,13 +2,18 @@
 
 What the plan files say about the model (DS02 note "Model inputs - CellGemma", read 2026-12-23 from the Hub model card of google/cellgemma-e4b):
 
-* the prompt is a fixed preamble, then a perturbation description (a drug with name, SMILES and concentration with units; a gene knockdown with a
-  knowledge-graph sentence; a cytokine; or a clinical treatment);
+* the prompt is a fixed preamble, then a perturbation description (the card lists a drug with name, SMILES and concentration with units; a gene
+  knockdown with a knowledge-graph sentence; a cytokine; or a clinical treatment);
 * the source expression is the top 1,000 expressed genes of the control state: pseudobulked, protein-coding, library-size normalised, log1p, upper-case
   HGNC symbols; a mean global prediction line follows;
 * the output is a ranking of residual differentially expressed genes marked up or down, then dataset-specific expression decoders;
 * sampling: temperature 0.7, up to 8,192 new tokens;
 * the card limits: not for clinical use, experimental validation required, and the decoders do not transfer across normalisation or technology.
+
+What this adapter admits is narrower than the card (SCOPE02-002; S12 admits curated database identifiers only, S13 refuses dose, patient or response wording):
+a drug is named by a ChEMBL identifier, a gene knockdown or a cytokine by a gene symbol. There is no structure string (SMILES), no concentration or
+other dose, and no clinical-treatment kind in the input model; an unknown key is refused. An identifier is checked for its shape only: this adapter
+looks nothing up and runs no model.
 
 Everything else here is UNVERIFIED: the verbatim preamble (so this adapter never renders a prompt; the runner that holds the weights does), the request and
 response keys (this package's own names) and the output token spelling (`+GENE` and `-GENE` is this adapter's reading of "marked up or down").
@@ -29,8 +34,9 @@ from ..vocab import CallMode
 from .base import AdapterDescription, ModelAdapter, check_free_text, reject_unknown_keys, require_keys, require_mapping
 
 DECODERS: Tuple[str, ...] = ("tahoe", "l1000", "emeraldbay", "sciplex", "nadig", "replogle", "vcc", "norman", "parse", "dong", "tisch")
-PERTURBATION_TYPES: Tuple[str, ...] = ("drug", "gene_knockdown", "cytokine", "clinical_treatment")
+PERTURBATION_TYPES: Tuple[str, ...] = ("drug", "gene_knockdown", "cytokine")  # no clinical-treatment kind (S12 and S13 admission)
 GENE_SYMBOL = r"^[A-Z][A-Z0-9._-]{0,24}$"
+CHEMBL_ID = r"^CHEMBL[1-9][0-9]{0,9}$"  # the shape of a ChEMBL identifier; whether it exists is not checked here
 MAX_CONTROL_GENES = 1000  # "the top 1,000 expressed genes of the control state" (DS02 note)
 SAMPLING = {"temperature": 0.7, "max_new_tokens": 8192}  # from the model card as read by DS02
 ROUTE = "rank_perturbation_effects"
@@ -42,16 +48,19 @@ class GeneValue(StrictModel):
 
 
 class Perturbation(StrictModel):
-    kind: Literal["drug", "gene_knockdown", "cytokine", "clinical_treatment"]
-    name: ShortText
-    smiles: Optional[ShortText] = None
-    concentration: Optional[ShortText] = None  # with units, as the card asks for a drug
+    """Identifiers only (S12 and S13 admission): `name` is a ChEMBL identifier for a drug and an upper-case gene symbol for a knockdown or a cytokine."""
+
+    kind: Literal["drug", "gene_knockdown", "cytokine"]
+    name: str = Field(min_length=1, max_length=64)
     kg_sentence: Optional[ShortText] = None  # the knowledge-graph sentence the card asks for with a knockdown
 
     @model_validator(mode="after")
-    def _fields_fit_the_kind(self) -> "Perturbation":
-        if self.kind != "drug" and (self.smiles is not None or self.concentration is not None):
-            raise ValueError("smiles and concentration belong to a drug perturbation")
+    def _name_fits_the_kind(self) -> "Perturbation":
+        if self.kind == "drug":
+            if re.match(CHEMBL_ID, self.name) is None:
+                raise ValueError("a drug perturbation is named by a ChEMBL identifier such as CHEMBL25 and nothing else (S12 and S13 admit identifiers only)")
+        elif re.match(GENE_SYMBOL, self.name) is None:
+            raise ValueError("a gene knockdown or a cytokine is named by an upper-case gene symbol and nothing else (S13 admits identifiers only)")
         if self.kind != "gene_knockdown" and self.kg_sentence is not None:
             raise ValueError("a knowledge-graph sentence belongs to a gene knockdown")
         return self
@@ -106,10 +115,8 @@ class CellGemmaAdapter(ModelAdapter):
     def validate_input(self, raw: Mapping[str, Any]) -> CellGemmaInput:
         validated = self._validate(CellGemmaInput, raw)
         check_free_text(validated.perturbation.name, "perturbation.name")
-        for field in ("smiles", "concentration", "kg_sentence"):
-            value = getattr(validated.perturbation, field)
-            if value is not None:
-                check_free_text(value, f"perturbation.{field}")
+        if validated.perturbation.kg_sentence is not None:
+            check_free_text(validated.perturbation.kg_sentence, "perturbation.kg_sentence")
         if validated.global_prior_line is not None:
             check_free_text(validated.global_prior_line, "global_prior_line")
         return validated
