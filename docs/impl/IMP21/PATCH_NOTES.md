@@ -27,7 +27,8 @@ A **separate page, `web/models.html`**, not a section of `index.html`. Reasons: 
 
 * **CI and Makefile.** Add `node --check web/js/modelhub.js web/js/modelhub_data.js` next to the other `node --check` lines.
 * **README.md / docs/ARCHITECTURE.md** (if kept): one sentence that the models and services page is a preview connected to nothing (see `docs/impl/IMP21/README.md`). No claim about accuracy or clinical use.
-* **MODEL01 follow-ups the page prints as open:** no `as_of` field in the stamp; no reason codes for a rejected key or provider limit; the CellGemma adapter admits dose, concentration and clinical-treatment wording; the AlphaFold Server registry row predates TERMS01; ABSTAINED versus FAILED for an unreachable model. When MODEL01 changes, update `make_modelhub_data.py` and regenerate.
+* **MODEL01 follow-ups the page prints as open:** no `as_of` field in the stamp; no reason codes for a rejected key or provider limit; the AlphaFold Server registry row predates TERMS01; ABSTAINED versus FAILED for an unreachable model. When MODEL01 changes, update `make_modelhub_data.py` and regenerate.
+* **CellGemma wording (closed; corrected here by FIX05 item 2, after FIX04 item 1 corrected the page):** this note first listed it as an open gap. Since SCOPE02-002 the adapter takes a ChEMBL identifier (drug) or a gene symbol (knockdown, cytokine) and nothing else: no structure string, no concentration or other dose, no clinical-treatment kind, an unknown key is refused, and an identifier is checked for its shape only (`packages/genoarch_models/genoarch_models/adapters/cellgemma.py`, `packages/genoarch_models/README.md`). The page says so in its known-gaps list, which `make_modelhub_data.py` generates.
 
 ## Things that may break when branches meet
 

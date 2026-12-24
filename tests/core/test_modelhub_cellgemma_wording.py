@@ -58,3 +58,14 @@ def test_the_line_agrees_with_the_adapter_and_with_the_package_readme():
     assert re.search(r'PERTURBATION_TYPES.*=\s*\("drug", "gene_knockdown", "cytokine"\)', adapter), "the adapter admits three kinds and no clinical-treatment kind"
     assert "smiles" not in adapter.split("class CellGemmaInput", 1)[1].lower().split("class CellGemmaAdapter", 1)[0]
     assert "no concentration or other dose and no" in readme and "clinical-treatment kind" in readme
+
+
+def test_no_document_says_the_cellgemma_adapter_admits_a_dose_or_clinical_wording_and_the_patch_note_states_the_closed_gap() -> None:
+    """FIX05 item 2 (CLOSE17 N17-01): docs/impl/IMP21/PATCH_NOTES.md line 30 still listed the old gap after FIX04 item 1 corrected the page."""
+    documents = [ROOT / "README.md", ROOT / "CHANGELOG.md", *sorted((ROOT / "docs").rglob("*.md")), *sorted((ROOT / "packages").glob("*/README.md"))]
+    found = [(p.relative_to(ROOT).as_posix(), n) for p in documents for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1) if OLD_CLAIM.search(line)]
+    assert found == [], found
+    note = (ROOT / "docs" / "impl" / "IMP21" / "PATCH_NOTES.md").read_text(encoding="utf-8")
+    line = next(ln for ln in note.splitlines() if ln.startswith("* **CellGemma wording"))
+    for needle in ("ChEMBL identifier", "gene symbol", "nothing else", "no structure string", "no concentration or other dose", "no clinical-treatment kind", "SCOPE02-002"):
+        assert needle in line, needle
