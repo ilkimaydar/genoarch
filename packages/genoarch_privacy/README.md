@@ -149,7 +149,8 @@ know. They say nothing about real clinical text, real names, other languages, sc
   rule, title, label or context points to is found only as an unknown capitalised word, which abstains at an outward step.
 - The browser Worker has not been built, and neither has a statistical NER model: detectors are rules, dictionaries and the label table. The F3 tasks
   F3-04, F3-05, F3-07 (a published corpus snapshot), F3-09 (the ladder simulator), F3-10 (the egress call) and the ladder levels g2 and g4 are not
-  built either.
+  built either. Neither is the VCF header list of F3-06: SF3 says VCF headers follow the allow-list of S02, and S02 names the free-text header keys it
+  keeps out of storage (`##commandline`, `##source`, `##SAMPLE`, `##PEDIGREE`, `##reference`) but gives no list, so no header policy was invented here.
 - It does not find identifiers that are spelled out, split by zero-width characters or digits separated by spaces, text in other languages (such text is
   not scanned and is left out of the output), text in images, or identifiers in lower case that no context marks.
 - A bare seven-digit number written with spaces or dots is not read as a phone number; a number of six to eight digits is flagged for review instead.
