@@ -1,0 +1,80 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "chembl_mechanism_chembl9999901",
+  "adapter": "chembl.mechanism",
+  "note": "ChEMBL mechanism rows for a target. The request form is A4 section 2.6. S11 M2 names action_type, direct_interaction, max_phase and mechanism_refs. The keys mechanisms, page_meta.total_count, molecule_chembl_id, target_chembl_id and mechanism_of_action are from the author's knowledge (UNVERIFIED). Fake ids. The second row omits mechanism_of_action on purpose.",
+  "plan_sections": [
+    "A4 2.6",
+    "S11 M2"
+  ],
+  "unverified_fields": [
+    "mechanisms",
+    "page_meta.total_count",
+    "mechanisms.molecule_chembl_id",
+    "mechanisms.target_chembl_id",
+    "mechanisms.mechanism_of_action",
+    "mechanism_refs element keys (none modelled)"
+  ],
+  "request_key": "rk1:00305b0c6762b349040585c17fead2eec71cd147cb3118491266fbb194a5b671",
+  "request": {
+    "method": "GET",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+    "params": [
+      [
+        "target_chembl_id",
+        "CHEMBL9999901"
+      ],
+      [
+        "limit",
+        "100"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "page_meta": {
+          "total_count": 2
+        },
+        "mechanisms": [
+          {
+            "molecule_chembl_id": "CHEMBL9999902",
+            "target_chembl_id": "CHEMBL9999901",
+            "action_type": "INHIBITOR",
+            "direct_interaction": true,
+            "max_phase": 4,
+            "mechanism_of_action": "Synthetic protein A inhibitor",
+            "mechanism_refs": [
+              {}
+            ]
+          },
+          {
+            "molecule_chembl_id": "CHEMBL9999903",
+            "target_chembl_id": "CHEMBL9999901",
+            "action_type": "MODULATOR",
+            "direct_interaction": false,
+            "max_phase": 2,
+            "mechanism_refs": []
+          }
+        ]
+      }
+    }
+  }
+}

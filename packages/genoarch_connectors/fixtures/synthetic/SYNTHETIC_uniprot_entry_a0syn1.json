@@ -1,0 +1,87 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "uniprot_entry_a0syn1",
+  "adapter": "uniprot.entry",
+  "note": "UniProt entry. The request form and the fields list come from A4 section 2.7 and S10 section 3. The plan gives no response keys: every key below is from the author's knowledge of the service (UNVERIFIED). Fake accession, gene and sequence.",
+  "plan_sections": [
+    "A4 2.7",
+    "S10 3"
+  ],
+  "unverified_fields": [
+    "results",
+    "primaryAccession",
+    "uniProtkbId",
+    "genes.geneName.value",
+    "organism.taxonId",
+    "sequence.value",
+    "sequence.length",
+    "features.type",
+    "features.location.start.value",
+    "features.location.end.value",
+    "features.description"
+  ],
+  "request_key": "rk1:ecfeccd117a5763d92fb2293cacf9c77d808c10d31f9009765b30e272bae60ef",
+  "request": {
+    "method": "GET",
+    "url": "https://rest.uniprot.org/uniprotkb/A0SYN1.json",
+    "params": [
+      [
+        "fields",
+        "accession,sequence,ft_domain"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "primaryAccession": "A0SYN1",
+        "uniProtkbId": "GENEA_SYNTH",
+        "genes": [
+          {
+            "geneName": {
+              "value": "GENE_A"
+            }
+          }
+        ],
+        "organism": {
+          "taxonId": 9606
+        },
+        "sequence": {
+          "value": "MSYNTHETICGENEAAAKKLLVVTTPPNNDDEEQQRRFFWWYYHHCCIIMMSSGG",
+          "length": 55
+        },
+        "features": [
+          {
+            "type": "Domain",
+            "location": {
+              "start": {
+                "value": 3
+              },
+              "end": {
+                "value": 12
+              }
+            },
+            "description": "Synthetic domain A"
+          }
+        ]
+      }
+    }
+  }
+}

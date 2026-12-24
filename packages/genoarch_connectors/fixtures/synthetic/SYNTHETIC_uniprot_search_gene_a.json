@@ -1,0 +1,107 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "uniprot_search_gene_a",
+  "adapter": "uniprot.search",
+  "note": "UniProt search by gene symbol in human. The request form and the fields list are A4 section 2.7's example. The plan gives no response keys: every key below is from the author's knowledge of the service (UNVERIFIED). Fake accession, gene and features.",
+  "plan_sections": [
+    "A4 2.7"
+  ],
+  "unverified_fields": [
+    "results",
+    "primaryAccession",
+    "uniProtkbId",
+    "genes.geneName.value",
+    "organism.taxonId",
+    "sequence.value",
+    "sequence.length",
+    "features.type",
+    "features.location.start.value",
+    "features.location.end.value",
+    "features.description",
+    "size query parameter"
+  ],
+  "request_key": "rk1:76d5e7c4dd81580e21ea803f0ddddb684acce4c6493ad530eff6cd900cd02acd",
+  "request": {
+    "method": "GET",
+    "url": "https://rest.uniprot.org/uniprotkb/search",
+    "params": [
+      [
+        "query",
+        "gene:GENE_A AND organism_id:9606"
+      ],
+      [
+        "size",
+        "5"
+      ],
+      [
+        "fields",
+        "accession,ft_domain,ft_variant"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "results": [
+          {
+            "primaryAccession": "A0SYN1",
+            "uniProtkbId": "GENEA_SYNTH",
+            "genes": [
+              {
+                "geneName": {
+                  "value": "GENE_A"
+                }
+              }
+            ],
+            "organism": {
+              "taxonId": 9606
+            },
+            "features": [
+              {
+                "type": "Domain",
+                "location": {
+                  "start": {
+                    "value": 3
+                  },
+                  "end": {
+                    "value": 12
+                  }
+                },
+                "description": "Synthetic domain A"
+              },
+              {
+                "type": "Natural variant",
+                "location": {
+                  "start": {
+                    "value": 20
+                  },
+                  "end": {
+                    "value": 20
+                  }
+                },
+                "description": "Synthetic variant note"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

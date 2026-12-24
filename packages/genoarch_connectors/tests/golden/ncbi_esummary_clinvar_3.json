@@ -1,0 +1,111 @@
+{
+  "content_hash": "sha256:b2cd1fb6def84cd7259815bfc8f4258ab05b6c4e96bf96edb162e1aa147d0ce7",
+  "db": "clinvar",
+  "endpoint": "ncbi.esummary",
+  "licence_class": "B",
+  "licence_note": "NCBI asserts no copyright over the records it distributes (A4 section 2.2); the register's class is B (attribution) with the diagnostic-use limit.",
+  "licence_taint": null,
+  "missing_ids": [],
+  "origin": "replay:RECORDED:2026-12-23",
+  "query": "db=clinvar&id=5049046%2C5048645%2C5048528&retmode=json&tool=udp-research",
+  "records": [
+    {
+      "accession_version": "VCV005049046.1",
+      "canonical_spdi": "NC_000015.10:48434645:AAAA:AAA",
+      "cdna_change": "c.6564del",
+      "genes": [
+        "FBN1"
+      ],
+      "germline_classification": "Likely pathogenic",
+      "germline_last_evaluated": "2023-01-23",
+      "germline_review_status": "no assertion criteria provided",
+      "grch38_chr": "15",
+      "grch38_start": 48434646,
+      "grch38_stop": 48434646,
+      "molecular_consequences": [
+        "frameshift variant"
+      ],
+      "protein_change": "F2188fs",
+      "rcv_ids": [
+        "RCV007142569"
+      ],
+      "scv_ids": [
+        "SCV008161835"
+      ],
+      "title": "NM_000138.5(FBN1):c.6564del (p.Phe2188fs)",
+      "traits": [
+        "Intellectual disability"
+      ],
+      "uid": "5049046",
+      "variant_type": "Deletion"
+    },
+    {
+      "accession_version": "VCV005048645.1",
+      "canonical_spdi": "NC_000015.10:48511182:C:T",
+      "cdna_change": "NM_000138.5(FBN1):c.1589-1014G>A",
+      "genes": [
+        "FBN1"
+      ],
+      "germline_classification": "Likely pathogenic",
+      "germline_last_evaluated": "2024-10-22",
+      "germline_review_status": "no assertion criteria provided",
+      "grch38_chr": "15",
+      "grch38_start": 48511183,
+      "grch38_stop": 48511183,
+      "molecular_consequences": [
+        "intron variant"
+      ],
+      "protein_change": "",
+      "rcv_ids": [
+        "RCV007142173"
+      ],
+      "scv_ids": [
+        "SCV008163017"
+      ],
+      "title": "NM_000138.5(FBN1):c.1589-1014G>A",
+      "traits": [
+        "Marfan and Marfan-related disorder"
+      ],
+      "uid": "5048645",
+      "variant_type": "single nucleotide variant"
+    },
+    {
+      "accession_version": "VCV005048528.1",
+      "canonical_spdi": "NC_000015.10:48465825:C:G",
+      "cdna_change": "c.4780G>C",
+      "genes": [
+        "FBN1"
+      ],
+      "germline_classification": "Likely pathogenic",
+      "germline_last_evaluated": "2025-01-29",
+      "germline_review_status": "no assertion criteria provided",
+      "grch38_chr": "15",
+      "grch38_start": 48465826,
+      "grch38_stop": 48465826,
+      "molecular_consequences": [
+        "missense variant"
+      ],
+      "protein_change": "G1594R",
+      "rcv_ids": [
+        "RCV007140681"
+      ],
+      "scv_ids": [
+        "SCV008161603"
+      ],
+      "title": "NM_000138.5(FBN1):c.4780G>C (p.Gly1594Arg)",
+      "traits": [
+        "Early-onset hearing loss"
+      ],
+      "uid": "5048528",
+      "variant_type": "single nucleotide variant"
+    }
+  ],
+  "release": null,
+  "request_key": "rk1:bcf3cc95f4b5b91b3945a82b06f866fe695a1c08b83c9daf86b0b70fed7897b2",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 3,
+  "source": "NCBI E-utilities: ClinVar",
+  "terms_note": "Credit ClinVar and state that its records are not for direct diagnostic use (CE-024, L02A-02). A4 section 2.2 prefers the bulk mirror to per-variant E-utilities calls; use this adapter for interactive lookups only. Keep the SCV ids: esummary does not carry the submitter.",
+  "total_count": 3,
+  "truncated": false
+}

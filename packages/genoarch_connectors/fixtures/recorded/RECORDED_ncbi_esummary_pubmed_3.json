@@ -1,0 +1,563 @@
+{
+  "fixture_format": 1,
+  "kind": "RECORDED",
+  "synthetic": false,
+  "fixture_id": "ncbi_esummary_pubmed_3",
+  "adapter": "ncbi.esummary",
+  "recorded_on": "2026-12-23",
+  "note": "PubMed esummary (JSON) for the ids returned by the esearch fixture.",
+  "redactions": [],
+  "plan_sections": [
+    "A4 2.9",
+    "CE-065"
+  ],
+  "request_key": "rk1:e1db79c6dbb1537d5e2534285022d676bd5dd0b4da020e8cd4b8de5c88620c80",
+  "request": {
+    "method": "GET",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+    "params": [
+      [
+        "db",
+        "pubmed"
+      ],
+      [
+        "id",
+        "43163207,43139897,43085943"
+      ],
+      [
+        "retmode",
+        "json"
+      ],
+      [
+        "tool",
+        "udp-research"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json; charset=UTF-8"
+      ],
+      [
+        "x-ratelimit-limit",
+        "3"
+      ],
+      [
+        "x-ratelimit-remaining",
+        "1"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "header": {
+          "type": "esummary",
+          "version": "0.3"
+        },
+        "result": {
+          "uids": [
+            "43163207",
+            "43139897",
+            "43085943"
+          ],
+          "43163207": {
+            "uid": "43163207",
+            "pubdate": "2026 Oct",
+            "epubdate": "2026 Nov 10",
+            "source": "NAR Mol Med",
+            "authors": [
+              {
+                "name": "Carati F",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Urizar E",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Bouysran Y",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Reggiani C",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "You-Hout T",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Cugnon G",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Dubois F",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Verboogen L",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Hanna N",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Arnaud P",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Verstraeten A",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Van Den Heuvel LJF",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Mosquera LM",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Lenaerts T",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "De Paepe A",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "De Backer J",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Jondeau G",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Coucke PJ",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Loeys B",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Boileau C",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Alderweireldt R",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Smits G",
+                "authtype": "Author",
+                "clusterid": ""
+              }
+            ],
+            "lastauthor": "Smits G",
+            "title": "Leveraging the importance of amino acid's type to improve the prediction of missense pathogenicity.",
+            "sorttitle": "leveraging the importance of amino acid s type to improve the prediction of missense pathogenicity",
+            "volume": "3",
+            "issue": "4",
+            "pages": "ugag049",
+            "lang": [
+              "eng"
+            ],
+            "nlmuniqueid": "9918752080106676",
+            "issn": "",
+            "essn": "2976-856X",
+            "pubtype": [
+              "Journal Article"
+            ],
+            "recordstatus": "PubMed",
+            "pubstatus": "258",
+            "articleids": [
+              {
+                "idtype": "pubmed",
+                "idtypen": 1,
+                "value": "43163207"
+              },
+              {
+                "idtype": "pmc",
+                "idtypen": 8,
+                "value": "PMC13848477"
+              },
+              {
+                "idtype": "pmcid",
+                "idtypen": 5,
+                "value": "pmc-id: PMC13848477;"
+              },
+              {
+                "idtype": "doi",
+                "idtypen": 3,
+                "value": "10.1093/narmme/ugag049"
+              },
+              {
+                "idtype": "pii",
+                "idtypen": 4,
+                "value": "ugag049"
+              }
+            ],
+            "history": [
+              {
+                "pubstatus": "received",
+                "date": "2026/02/14 00:00"
+              },
+              {
+                "pubstatus": "revised",
+                "date": "2026/09/18 00:00"
+              },
+              {
+                "pubstatus": "accepted",
+                "date": "2026/10/07 00:00"
+              },
+              {
+                "pubstatus": "medline",
+                "date": "2026/12/10 11:33"
+              },
+              {
+                "pubstatus": "pubmed",
+                "date": "2026/12/10 11:32"
+              },
+              {
+                "pubstatus": "entrez",
+                "date": "2026/12/10 06:04"
+              },
+              {
+                "pubstatus": "pmc-release",
+                "date": "2026/11/10 00:00"
+              }
+            ],
+            "references": [],
+            "attributes": [
+              "Has Abstract"
+            ],
+            "pmcrefcount": 67,
+            "fulljournalname": "NAR molecular medicine",
+            "elocationid": "doi: 10.1093/narmme/ugag049",
+            "doctype": "citation",
+            "srccontriblist": [],
+            "booktitle": "",
+            "medium": "",
+            "edition": "",
+            "publisherlocation": "",
+            "publishername": "",
+            "srcdate": "",
+            "reportnumber": "",
+            "availablefromurl": "",
+            "locationlabel": "",
+            "doccontriblist": [],
+            "docdate": "",
+            "bookname": "",
+            "chapter": "",
+            "sortpubdate": "2026/11/10 00:00",
+            "sortfirstauthor": "Carati F",
+            "vernaculartitle": ""
+          },
+          "43139897": {
+            "uid": "43139897",
+            "pubdate": "2026 Dec 4",
+            "epubdate": "2026 Dec 4",
+            "source": "EMBO Mol Med",
+            "authors": [
+              {
+                "name": "Yao Q",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Pan Z",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Tian L",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Kong W",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Liu H",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Zhu J",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Zhou Z",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Liu X",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Ma B",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Jiang W",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Wang K",
+                "authtype": "Author",
+                "clusterid": ""
+              }
+            ],
+            "lastauthor": "Wang K",
+            "title": "Mature iPSC-derived vascular smooth muscle cells reveal a role for STAT1 in phenotypic switching in Marfan syndrome.",
+            "sorttitle": "mature ipsc derived vascular smooth muscle cells reveal a role for stat1 in phenotypic switching in marfan syndrome",
+            "volume": "",
+            "issue": "",
+            "pages": "",
+            "lang": [
+              "eng"
+            ],
+            "nlmuniqueid": "101487380",
+            "issn": "1757-4676",
+            "essn": "1757-4684",
+            "pubtype": [
+              "Journal Article"
+            ],
+            "recordstatus": "PubMed - as supplied by publisher",
+            "pubstatus": "10",
+            "articleids": [
+              {
+                "idtype": "pubmed",
+                "idtypen": 1,
+                "value": "43139897"
+              },
+              {
+                "idtype": "doi",
+                "idtypen": 3,
+                "value": "10.1038/s44321-026-00571-w"
+              },
+              {
+                "idtype": "pii",
+                "idtypen": 4,
+                "value": "10.1038/s44321-026-00571-w"
+              }
+            ],
+            "history": [
+              {
+                "pubstatus": "received",
+                "date": "2026/03/26 00:00"
+              },
+              {
+                "pubstatus": "accepted",
+                "date": "2026/11/13 00:00"
+              },
+              {
+                "pubstatus": "revised",
+                "date": "2026/10/26 00:00"
+              },
+              {
+                "pubstatus": "medline",
+                "date": "2026/12/05 05:34"
+              },
+              {
+                "pubstatus": "pubmed",
+                "date": "2026/12/05 05:34"
+              },
+              {
+                "pubstatus": "entrez",
+                "date": "2026/12/04 23:18"
+              }
+            ],
+            "references": [],
+            "attributes": [
+              "Has Abstract"
+            ],
+            "pmcrefcount": "",
+            "fulljournalname": "EMBO molecular medicine",
+            "elocationid": "doi: 10.1038/s44321-026-00571-w",
+            "doctype": "citation",
+            "srccontriblist": [],
+            "booktitle": "",
+            "medium": "",
+            "edition": "",
+            "publisherlocation": "",
+            "publishername": "",
+            "srcdate": "",
+            "reportnumber": "",
+            "availablefromurl": "",
+            "locationlabel": "",
+            "doccontriblist": [],
+            "docdate": "",
+            "bookname": "",
+            "chapter": "",
+            "sortpubdate": "2026/12/04 00:00",
+            "sortfirstauthor": "Yao Q",
+            "vernaculartitle": ""
+          },
+          "43085943": {
+            "uid": "43085943",
+            "pubdate": "2026 Nov 26",
+            "epubdate": "2026 Nov 26",
+            "source": "Intern Med",
+            "authors": [
+              {
+                "name": "Tominaga K",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Tanaka N",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Hayashi Y",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Kadoya M",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Yagi H",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Aono-Setoguchi H",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Takeda N",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Takeda N",
+                "authtype": "Author",
+                "clusterid": ""
+              },
+              {
+                "name": "Mikata T",
+                "authtype": "Author",
+                "clusterid": ""
+              }
+            ],
+            "lastauthor": "Mikata T",
+            "title": "Dual Molecular Diagnosis of Myotonic Dystrophy Type 1 and Marfan Syndrome in a Patient with Composite Neuromuscular and Aortic Manifestations.",
+            "sorttitle": "dual molecular diagnosis of myotonic dystrophy type 1 and marfan syndrome in a patient with composite neuromuscular and aortic manifestations",
+            "volume": "",
+            "issue": "",
+            "pages": "",
+            "lang": [
+              "eng"
+            ],
+            "nlmuniqueid": "9204241",
+            "issn": "0918-2918",
+            "essn": "1349-7235",
+            "pubtype": [
+              "Journal Article"
+            ],
+            "recordstatus": "PubMed - as supplied by publisher",
+            "pubstatus": "10",
+            "articleids": [
+              {
+                "idtype": "pubmed",
+                "idtypen": 1,
+                "value": "43085943"
+              },
+              {
+                "idtype": "doi",
+                "idtypen": 3,
+                "value": "10.2169/internalmedicine.8176-26"
+              }
+            ],
+            "history": [
+              {
+                "pubstatus": "medline",
+                "date": "2026/11/25 23:31"
+              },
+              {
+                "pubstatus": "pubmed",
+                "date": "2026/11/25 23:31"
+              },
+              {
+                "pubstatus": "entrez",
+                "date": "2026/11/25 21:03"
+              }
+            ],
+            "references": [],
+            "attributes": [
+              "Has Abstract"
+            ],
+            "pmcrefcount": "",
+            "fulljournalname": "Internal medicine (Tokyo, Japan)",
+            "elocationid": "doi: 10.2169/internalmedicine.8176-26",
+            "doctype": "citation",
+            "srccontriblist": [],
+            "booktitle": "",
+            "medium": "",
+            "edition": "",
+            "publisherlocation": "",
+            "publishername": "",
+            "srcdate": "",
+            "reportnumber": "",
+            "availablefromurl": "",
+            "locationlabel": "",
+            "doccontriblist": [],
+            "docdate": "",
+            "bookname": "",
+            "chapter": "",
+            "sortpubdate": "2026/11/26 00:00",
+            "sortfirstauthor": "Tominaga K",
+            "vernaculartitle": ""
+          }
+        }
+      }
+    }
+  }
+}

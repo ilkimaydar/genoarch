@@ -1,0 +1,24 @@
+{
+  "content_hash": "sha256:e769ba38a3f08e6c41c90c6912d8cb0e5c9e1faaa817e7181606ee0f009fd531",
+  "db": "pubmed",
+  "endpoint": "ncbi.esearch",
+  "ids": [],
+  "licence_class": "B",
+  "licence_note": "A4 section 2.9 says public domain; CE-065 sets class B because abstracts may be publisher copyright. Class B is used.",
+  "licence_taint": null,
+  "origin": "replay:RECORDED:2026-12-23",
+  "query": "db=pubmed&retmax=3&retmode=json&retstart=0&term=genoarchzeroqx&tool=udp-research",
+  "query_translation": "genoarchzeroqx",
+  "release": null,
+  "request_key": "rk1:60cad07d3b9d6e4f9f19a3771876201b0b92bb8a39cce585f74722466ccfb447",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "retstart": 0,
+  "returned_count": 0,
+  "source": "NCBI E-utilities: PubMed",
+  "terms_note": "NLM terms apply (L02A-51). Abstracts may be publisher copyright (CE-065), so this package drops abstracts and affiliations. A4 says `tool` and `email` are required by policy; the project sends no email, so how NCBI treats that is UNVERIFIED.",
+  "total_count": 0,
+  "truncated": false,
+  "warnings": [
+    "No items found."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "monarch_association_mondo_9999901",
+  "adapter": "monarch.association",
+  "note": "Monarch association for a fake disease. The request form is A4 section 2.1 (disease to phenotype profile). A4 gives no response keys: items, total, subject, subject_label, predicate, object and object_label are from the author's knowledge (UNVERIFIED). Fake identifiers.",
+  "plan_sections": [
+    "A4 2.1"
+  ],
+  "unverified_fields": [
+    "items",
+    "total",
+    "items.subject",
+    "items.subject_label",
+    "items.predicate",
+    "items.object",
+    "items.object_label"
+  ],
+  "request_key": "rk1:c28f73074dda3ee7f7551842738634be728574d9f07a7ac91d5b755d035f020b",
+  "request": {
+    "method": "GET",
+    "url": "https://api.monarchinitiative.org/v3/api/association",
+    "params": [
+      [
+        "subject",
+        "MONDO:9999901"
+      ],
+      [
+        "category",
+        "biolink:DiseaseToPhenotypicFeatureAssociation"
+      ],
+      [
+        "limit",
+        "100"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "total": 2,
+        "items": [
+          {
+            "subject": "MONDO:9999901",
+            "subject_label": "Synthetic disease A",
+            "predicate": "biolink:has_phenotype",
+            "object": "HP:9999901",
+            "object_label": "Synthetic phenotype A"
+          },
+          {
+            "subject": "MONDO:9999901",
+            "subject_label": "Synthetic disease A",
+            "predicate": "biolink:has_phenotype",
+            "object": "HP:9999902",
+            "object_label": "Synthetic phenotype B"
+          }
+        ]
+      }
+    }
+  }
+}
