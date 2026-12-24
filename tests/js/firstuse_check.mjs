@@ -73,6 +73,23 @@ SCENARIOS.real_examples = async (spec) => {
   return out;
 };
 
+// F04: the four sentences, with every figure present, with parts missing, and with values that are not numbers. SYNTHETIC figures, chosen so that each differs from the others.
+SCENARIOS.howto = () => {
+  const ev = { n_cases: 100, default_config: { n_cases: 100, ece_15: 0.12345, gene_ece_15: 0.2, disease_top1: 0.5, gene_top1: 0.6 } };
+  const strict = { ece_15: "0.101 (0.050-0.150)", disease_top1: "0.251 (0.200-0.300)", gene_top1: "0.302" };
+  const res = { uncertainty: { no_known_gene_mass: 0.4 }, settings: { T: 0.5, beta: 0 } };
+  return {
+    full: FU.howToSentences({ evaluation: ev, strict, result: res }),
+    no_eval: FU.howToSentences({ strict, result: res }),
+    no_strict: FU.howToSentences({ evaluation: ev, result: res }),
+    no_result: FU.howToSentences({ evaluation: ev, strict }),
+    empty: FU.howToSentences({}),
+    nothing: FU.howToSentences(),
+    bad_values: FU.howToSentences({ evaluation: { default_config: { ece_15: "x", gene_ece_15: NaN, disease_top1: null, gene_top1: Infinity } }, strict: { ece_15: "n/a", gene_top1: "" }, result: res }),
+    n_from_evaluation: FU.howToSentences({ evaluation: { n_cases: 6726 } })[0].slice(0, 80),
+  };
+};
+
 // F05: the fixed sentences, for a given share.
 SCENARIOS.sentences = () => ({
   no_gene: FU.noGeneHtml("49%"),

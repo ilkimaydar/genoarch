@@ -287,10 +287,10 @@
       `Better than random phenotype sets (${owP}).${owNote("This does not show that the top disease is correct")}`;
     const ann = $("#result-announce"), said = state.pending && state.pending.said ? state.pending.said + " " : "";
     if (ann && abstained) ann.textContent = `${said}Result updated. No top gene or disease is shown: the phenotypes match no disease better than random phenotype sets (p = ${pval(ow.p_value)}${borderline ? ", borderline" : ""}). Add more specific phenotype terms, or choose Show candidates anyway.`;
-    else if (ann) ann.textContent = said + "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} model confidence.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +
+    else if (ann) ann.textContent = said + "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} probability derived from disease posteriors.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +
       (ow.p_value == null ? "" : ow.abstain ? " Open-world test: abstain, not better than random phenotype sets." : ` Open-world test: better than random phenotype sets${borderline ? ", borderline" : ""}.`);
     const rows = [
-      ["Top gene", g ? `<span class="sym">${esc(g.symbol)}</span>, ${mono(pct(g.posterior))} model confidence, derived from the disease probabilities` : "none", ""],
+      ["Top gene", g ? `<span class="sym">${esc(g.symbol)}</span>, ${mono(pct(g.posterior))}, probability derived from disease posteriors` : "none", ""],
       ["Top disease", d ? `${esc(d.name)} (${mono(d.id)}), ${mono(pct(d.posterior))}` : "none", ""],
       ["Open-world test", owText, ow.abstain ? "warn" : ""],
       ["Entropy and margin", `${mono(num(u.entropy_bits, 2) + " bits")} (${mono(pct(u.entropy_norm))} of the maximum); top-1 margin ${mono(pct(u.top1_margin))}`, ""],
@@ -696,7 +696,7 @@
       <div class="table-scroll"><table class="metrics"><thead><tr><th>Metric</th><th class="num">Case’s own paper in the index</th><th class="num">Case’s own paper withheld</th></tr></thead><tbody>
         ${metric("Gene top-1 accuracy", dc.gene_top1, f3, LPO.gene_top1)}${metric("Gene top-3 accuracy", dc.gene_top3, f3, LPO.gene_top3)}${metric("Gene top-10 accuracy", dc.gene_top10, f3, LPO.gene_top10)}${metric("Gene mean reciprocal rank", dc.gene_mrr, f3, LPO.gene_mrr)}
         ${metric("Disease top-1 accuracy", dc.disease_top1, f3, LPO.disease_top1)}${metric("Disease top-10 accuracy", dc.disease_top10, f3, LPO.disease_top10)}${metric("Disease mean reciprocal rank", dc.disease_mrr, f3, LPO.disease_mrr)}
-        ${metric("Negative log-likelihood of the true disease", dc.nll, f3)}${metric("Expected calibration error, 15 bins", dc.ece_15, f3, LPO.ece_15)}${metric("Expected calibration error before temperature scaling", dc.ece_15_T1, f3)}
+        ${metric("Negative log-likelihood of the true disease", dc.nll, f3)}${metric("Disease expected calibration error, 15 bins", dc.ece_15, f3, LPO.ece_15)}${metric("Expected calibration error before temperature scaling", dc.ece_15_T1, f3)}
         ${metric("AUROC of confidence for a correct top-1", dc.auroc_conf_vs_correct, f3, LPO.auroc)}${metric("Share of cases with confidence at least 0.5", dc["coverage_conf_ge_0.5"], f3, LPO.coverage)}${metric("Top-1 accuracy within that share", dc["accuracy_conf_ge_0.5"], f3, LPO.accuracy_answered)}
       </tbody></table></div>
       <p>Strict leave-publication-out removes the case’s paper (its PMID) from the annotation rows of the case’s disease, drops rows that cite no other PMID, removes a disease left with no annotation from the index (its cases count as misses) and re-pools the rest by the repository’s rule. Second-column intervals are 95% cluster-bootstrap intervals over the 537 test diseases. For papers published in 2020 or later, strict disease top-1 is 0.14 (0.08-0.21) and gene top-1 is 0.18 (0.12-0.25). At the reported temperature (T 0.1736) the strict confidence values are over-confident: mean top-1 confidence 0.318 against disease top-1 accuracy 0.232 (a refit under the same removal gives T 0.2478). The second column comes from an internal analysis (E0b) that has not been peer reviewed. Method, all tables and sources: <a href="https://github.com/ilkimaydar/genoarch/blob/main/docs/EVALUATION.md">docs/EVALUATION.md</a>.</p>
@@ -725,6 +725,7 @@
       <h2>Limitations</h2><ul>${m.limitations.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <h2>License</h2><p>${esc(m.license)}</p>
       <h2>AI-use disclosure</h2><p>${esc(m.ai_use_disclosure)}</p>`;
+    if (FU) FU.afterMethod(box, state);
     box.dataset.done = "1"; syncScrollSoon();
   }
   function reliabilitySVG(bins) {

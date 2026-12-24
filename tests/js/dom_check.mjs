@@ -740,6 +740,31 @@ SCENARIOS.first_use_flow = async (spec) => {
   return out;
 };
 
+// F04: the "How to read this" panel, the labels of the gene value and the Method page additions. The example set is chosen first (see page.booted), so a result is on the page.
+SCENARIOS.how_to_read_flow = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, byId = (id) => d.getElementById(id), out = {};
+  const row = (label) => { const r = page.qa("#summary > div").find((x) => text(x.querySelector("dt")) === label); return r ? text(r.querySelector("dd")) : null; };
+  out.items = page.qa("#howto-list li").map((li) => text(li));
+  out.heading = text(byId("howto-title")); out.in_results = byId("results").contains(byId("howto")); out.links = page.qa("#howto-list a").map((a) => a.getAttribute("href"));
+  out.labelledby = byId("howto").getAttribute("aria-labelledby");
+  out.settings_row = row("Settings"); out.top_gene_row = row("Top gene"); out.no_gene_row = row("Without a linked gene"); out.announce = text(byId("result-announce"));
+  out.genes_note = text(byId("genes-note")); out.genes_table_describedby = page.q("table.genes").getAttribute("aria-describedby");
+  page.window.location.hash = "#method";
+  await page.waitFor(() => byId("method-body").dataset.done, 10000, "method page");
+  const metrics = page.qa("#method-body table.metrics").find((t) => text(t.querySelector("th")) === "Metric");
+  out.metric_rows = metrics ? Array.from(metrics.querySelectorAll("tbody tr")).map((tr) => Array.from(tr.cells).map((c) => text(c))) : null;
+  out.gene_reliability_note = text(byId("gene-reliability-note"));
+  out.note_follows_figure = !!(byId("gene-reliability-note") && byId("gene-reliability-note").previousElementSibling && byId("gene-reliability-note").previousElementSibling.matches("figure.reliability"));
+  out.figures = page.qa("#method-body figure.reliability svg").map((v) => v.getAttribute("aria-label"));
+  out.all_config_note = text(byId("all-config-note")); out.all_config_links = page.qa("#all-config-note a").map((a) => a.getAttribute("href"));
+  out.note_follows_all_config_table = !!(byId("all-config-note") && byId("all-config-note").previousElementSibling && byId("all-config-note").previousElementSibling.querySelector("table.metrics"));
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
 // F24: focus moves only if it was lost. A user who tabs to another control before the ranking is redrawn keeps that control.
 SCENARIOS.focus_not_stolen = async (spec) => {
   const page = await bootPage(spec);

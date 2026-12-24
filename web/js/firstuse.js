@@ -108,6 +108,67 @@
     if (!watcher && list && typeof MutationObserver === "function") { watcher = new MutationObserver(syncExampleNote); watcher.observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-pressed"] }); }
   }
 
+  // =====================================================================================================================================
+  // F04: "How to read this", four sentences under the summary of a result. Every figure in them is read when the page draws a result: the evaluation figures
+  // from the method card the page has loaded (written by scripts/build_static.py from the evaluation summary, docs/evaluation/summary.json, which a test
+  // compares with it), the figures with the case's own paper withheld from the page's strict-figure table (ctx.strict, tested against docs/EVALUATION.md), and the
+  // rest from the result on the screen. A figure that is missing is written as the literal string "unknown", never as a stand-in number.
+  // =====================================================================================================================================
+  const finite = (v) => typeof v === "number" && Number.isFinite(v);
+  const fixed = (v, d) => (finite(v) ? v.toFixed(d) : UNKNOWN);
+  const count = (v) => (finite(v) ? Math.round(v).toLocaleString("en-US") : UNKNOWN);
+  const whole = (v) => (finite(v) ? `${Math.round(v * 100)}%` : UNKNOWN);
+  // A figure with its interval is written as a value, a space and the interval in brackets: the leading number is the point value.
+  const lead = (s) => { const t = String(s == null ? "" : s).trim().split(/\s+/)[0]; return t !== "" && Number.isFinite(Number(t)) ? t : UNKNOWN; };
+  function howToSentences(inp) {
+    const ev = (inp && inp.evaluation) || {}, dc = ev.default_config || {}, st = (inp && inp.strict) || {}, res = (inp && inp.result) || {};
+    const u = res.uncertainty || {}, s = res.settings || {};
+    return [
+      `A percentage is a model confidence, not a diagnosis: over ${count(finite(dc.n_cases) ? dc.n_cases : ev.n_cases)} solved test cases its expected calibration error ` +
+        `(the average gap between a confidence and how often it was right) was ${fixed(dc.ece_15, 3)} for the top disease and ${fixed(dc.gene_ece_15, 3)} for the top gene ` +
+        `with the case’s own paper in the index, and ${lead(st.ece_15)} for the top disease with that paper withheld.`,
+      `The top disease was right in ${fixed(dc.disease_top1, 3)} of those cases and the top gene in ${fixed(dc.gene_top1, 3)}, but in only ${lead(st.disease_top1)} and ` +
+        `${lead(st.gene_top1)} with the case’s own paper withheld, so expect lower accuracy for a patient whose disease is not yet published and for undiagnosed patients.`,
+      `The gene value is a probability derived from disease posteriors, not a separate gene model: each disease’s probability is shared equally over its linked genes ` +
+        `and a gene adds up its shares, so the ${whole(u.no_known_gene_mass)} of this result that sits on diseases with no linked gene goes to no gene.`,
+      `Entropy measures how spread out the disease probabilities are and the top-1 margin is the gap between the first and second disease, so low entropy with a large ` +
+        `margin means one disease stands out, while T sets how sharply scores become probabilities and the absent weight sets how much a phenotype marked Absent lowers ` +
+        `a disease that lists it (this result: T ${fixed(s.T, 3)}, absent weight ${fixed(s.beta, 2)}).`,
+    ];
+  }
+  function renderHowToRead(state) {
+    const ul = byId("howto-list"); if (!ul) return;
+    const sentences = howToSentences({ evaluation: (state.method || {}).evaluation, strict: ctx && ctx.strict, result: state.result });
+    ul.innerHTML = sentences.map((t, k) => `<li>${k === 0 ? `${esc(t.slice(0, -1))} (<a href="#method">Method</a>).` : esc(t)}</li>`).join("");
+  }
+
+  // The Method page: the gene calibration error row, a note on the gene reliability plot, and a note that says which table is without a strict column.
+  // app.js calls afterMethod once, after it has written the page into `box`.
+  function afterMethod(box, state) {
+    const d = page(); if (!d || !box) return;
+    const ev = (state && state.method && state.method.evaluation) || {}, dc = ev.default_config || {}, st = (ctx && ctx.strict) || {};
+    const el = (tag, id, cls, html) => { const e = d.createElement(tag); if (id) e.id = id; if (cls) e.className = cls; e.innerHTML = html; return e; };
+    const eceRow = Array.from(box.querySelectorAll("table.metrics tbody tr")).find((r) => /^Disease expected calibration error, 15 bins/.test((r.cells[0] || {}).textContent || ""));
+    if (eceRow && !byId("gene-ece-row")) {
+      eceRow.parentNode.insertBefore(el("tr", "gene-ece-row", "", `<td>Gene expected calibration error, 15 bins</td><td class="num">${esc(fixed(dc.gene_ece_15, 3))}</td>` +
+        `<td class="num">${esc(st.gene_ece_15 == null ? "not measured" : st.gene_ece_15)}</td>`), eceRow.nextSibling);
+    }
+    if (!byId("gene-reliability-note")) {
+      const note = el("p", "gene-reliability-note", "note", "A reliability plot of the gene probability is not shown. The evaluation records in this repository hold the gene expected calibration " +
+        "error (row above) but no binned gene data, and the per-case results behind them are not committed (<code>docs/evaluation/README.md</code>), so the plot is open work.");
+      const fig = box.querySelector("figure.reliability"), all = Array.from(box.querySelectorAll("h3")).find((h) => /^All configurations/.test(h.textContent));
+      if (fig) fig.parentNode.insertBefore(note, fig.nextSibling); else if (all) all.parentNode.insertBefore(note, all);
+    }
+    const all = Array.from(box.querySelectorAll("h3")).find((h) => /^All configurations/.test(h.textContent));
+    if (all && !byId("all-config-note")) {
+      const table = all.nextElementSibling; // the table-scroll box that follows the heading
+      const note = el("p", "all-config-note", "note", "Every figure in this table was measured with the case’s own paper in the index. With that paper withheld, the default configuration " +
+        `(blended mode, all disease sources) gives gene top-1 ${esc(lead(st.gene_top1))} and disease top-1 ${esc(lead(st.disease_top1))} (table above); the strict figures for the other ` +
+        'configurations are in <a href="https://github.com/ilkimaydar/genoarch/blob/main/docs/MODEL_CARD.md">docs/MODEL_CARD.md</a> and are not shown on this page.');
+      if (table) table.parentNode.insertBefore(note, table.nextSibling);
+    }
+  }
+
   // app.js calls start once, when the index is loaded and before the first (empty) analysis. c: { state, examples, strict, notice }.
   function start(c) {
     ctx = c;
@@ -120,7 +181,9 @@
     if (!state || !state.result || !state.engine) return;
     try { decorateDiseases(state.result, state.useServer ? null : state.engine.kb); } // a server may hold another index, so names are compared only with this page's own
     catch (e) { /* the marks are an aid: a failure here must never take the ranking off the screen */ }
+    try { renderHowToRead(state); } catch (e) { /* likewise */ }
   }
 
-  return { UNKNOWN, nameKey, nameGroups, diseaseFlags, idList, noGeneHtml, flagLegend, exampleMessage, exampleNoteText, exampleLoaded, decorateDiseases, start, afterResults };
+  return { UNKNOWN, nameKey, nameGroups, diseaseFlags, idList, noGeneHtml, flagLegend, exampleMessage, exampleNoteText, exampleLoaded, decorateDiseases,
+    howToSentences, afterMethod, start, afterResults };
 });

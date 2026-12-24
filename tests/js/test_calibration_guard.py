@@ -85,7 +85,7 @@ def test_the_validator_rejects_and_names_the_problem(node, label, doc, expected)
 def test_valid_calibration_gives_a_ranking_and_the_point_of_use_sentence(dom):
     out = dom("calibration_boot")
     assert out["status_error"] is False and out["results_hidden"] is False
-    assert out["gene_rows"] > 0 and "model confidence" in out["summary"]
+    assert out["gene_rows"] > 0 and "probability derived from disease posteriors" in out["summary"]  # F04: the gene value is labelled as derived
     assert out["settings_row"].endswith("fitted values")
     # one plain sentence beside the confidence: calibrated on the full index, and the strict pair
     note = out["confidence_note"]

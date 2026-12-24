@@ -117,14 +117,19 @@
           <button type="button" class="btn" id="show-candidates" aria-expanded="false" aria-controls="candidates evidence-section">Show candidates anyway</button>
         </div>
         <dl class="summary" id="summary" aria-label="Summary of the analysis"></dl>
+        <section class="howto" id="howto" aria-labelledby="howto-title">
+          <h3 id="howto-title">How to read this</h3>
+          <ul class="howto-list" id="howto-list"></ul>
+        </section>
 
         <div id="candidates">
         <p class="note" id="confidence-note"></p>
 
         <section aria-labelledby="genes-title">
           <h2 id="genes-title">Genes</h2>
+          <p class="note" id="genes-note">Each gene value is a probability derived from disease posteriors: the probability of a disease is shared equally over its linked genes, and a gene adds up its shares.</p>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Genes table">
-            <table class="grid genes" aria-labelledby="genes-title">
+            <table class="grid genes" aria-labelledby="genes-title" aria-describedby="genes-note">
               <thead><tr><th scope="col" class="rk">Rank</th><th scope="col">Gene</th><th scope="col" class="prob">Probability</th><th scope="col">Linked diseases</th></tr></thead>
               <tbody id="gene-list"></tbody>
             </table>
