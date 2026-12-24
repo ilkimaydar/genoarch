@@ -1,6 +1,6 @@
 # INT04 integration report (fourth integration: the public main merged in)
 
-Run date 2026-12-24. Author: INT04. Local only: nothing was pushed, tagged, released, uploaded or e-mailed, no workflow ran, no version is claimed, and the clone has no remote. Research use only. No outside request was made.
+Run date 2026-12-24. Author: INT04. Local only: nothing was pushed, tagged, released, uploaded or e-mailed, no workflow ran, no version is claimed; the clone has no remote. Research use only. No outside request was made.
 
 ## 1. Short answer
 
@@ -13,10 +13,10 @@ Run date 2026-12-24. Author: INT04. Local only: nothing was pushed, tagged, rele
 | Remote commit | Content | How it landed |
 | --- | --- | --- |
 | 738b4e9 shield scan and tighter workflow access | `shield.yml`, `dependabot.yml`, `SECURITY.md` new; `ci.yml`, `hf-space.yml`, `pages.yml` changed | `shield.yml`, `pages.yml` and the `ci.yml` change (`persist-credentials: false`) kept as the remote has them; the other three files conflicted (C8 to C10) |
-| 5c33edd, adf1673 docs and README corrections | strict pair beside the inflated values in the data card, model card and README | the integration already held the same figures in a fuller form; remote labels merged in (C1 to C4) |
+| 5c33edd, adf1673 docs and README | strict pair beside the inflated values in the data card, model card, README | the integration already held the same figures in fuller form; remote labels merged in (C1 to C4) |
 | ceb69cb, 73da282 Method page and chart | third column on the Method page, case counts as numbers | integration's page kept, `Number(b.n)` taken (C5 to C7) |
 
-The remote changed no engine, data or fixture file (`web/js/engine.js`, `core/`, `web/data/` and `tests/fixtures/` are byte-identical between r3 and r4), so the ranking fixture was not regenerated (sha256 `73bcee6e...3595`, as INT03 left it); the IMP10 byte check passes.
+The remote changed no engine, data or fixture file (`web/js/engine.js`, `core/`, `web/data/`, `tests/fixtures/` are byte-identical between r3 and r4), so the ranking fixture was not regenerated (sha256 `73bcee6e...3595`); the IMP10 byte check passes.
 
 ## 3. Conflicts and decisions (full table: `docs/impl/INT04/CONFLICTS.md`)
 
@@ -39,7 +39,7 @@ Seven files conflicted; ten hunks were edited by hand. Rule: the remote's accura
 | Simulation branch | 265 Node, 73 pytest, 1,275 root with sim | 265 Node, 73 pytest, 1,287 root with sim; `node --check web/sim/js/*.js` ok (27 files); root DOM suite on it: 647 passed, 1 warning in 274 s |
 | Headless Chrome on `dist/site` (127.0.0.1) | IMP20 41 of 41, IMP21 39 of 39 | IMP20 41 of 41, IMP21 39 of 39; a scratch check of the rendered Method page 7 of 7 (0.613 beside 0.232, 0.658 beside 0.305, three rows say "not measured", no outside request) |
 
-Also: ruff all checks passed (core, api, scripts, tests, packages); `node --check` ok on 14 `web/js` files; static build exit 0 and `git diff --exit-code -- web/data` clean; the repository secret scan 0 findings, 7 allowed, on both trees.
+Also: ruff passed; `node --check` ok on 14 `web/js` files; static build exit 0, `git diff --exit-code -- web/data` clean; the repository secret scan 0 findings, 7 allowed, on both trees.
 
 ## 5. Failures after the merge, with causes
 
@@ -58,7 +58,8 @@ All four were caused by the merge, not by a module.
 ## 7. Open items
 
 * CI has no jsdom, so the DOM tests skip there; the merged `ci.yml` and the drafts were not run. What the owner's reusable shield workflow scans was not read (it lives in another repository): UNVERIFIED.
-* The strict-share interval of the public Method page; the dependabot cooldown covers github-actions only.
+* The strict-share interval of the public Method page is unconfirmed; the cooldown covers github-actions only.
+* The bundle verifies, but `git clone` of it alone fails: the base commit e719603 is a shallow boundary of this clone (as for the INT02 and INT03 bundles). `git fetch` into a repository with that commit works (tested).
 * REPO03 edits the README and roadmap on the same main: this branch changes three phrases in the README evaluation section, so expect a small textual conflict there.
 * The CHANGELOG has no line for the shield scan or the workflow hardening. INT03's open items stand.
 
