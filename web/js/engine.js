@@ -1019,6 +1019,9 @@
   // never a guess and never a value taken from somewhere else (not the date of a file, not the commit history, not the clock).
   // =====================================================================================================================================
   const UNKNOWN = "unknown";
+  // F37: the version of the result file that the page exports, saves and loads. A change that only adds keys keeps the major number; a change that
+  // removes or renames a key, or changes what one means, needs a new number and an upgrade path (docs/DATA_CARD.md, Result file). Files carry the format name too.
+  const RESULT_FORMAT = "genoarch-result", SCHEMA_VERSION = "1.0", SUPPORTED_SCHEMA_VERSIONS = [SCHEMA_VERSION];
   const known = (v) => (v === undefined || v === null || (typeof v === "string" && v.trim() === "") ? UNKNOWN : v);
   // What a server says about its index (GET health), written in the shape of the index metadata so that one reader serves both.
   function serverMeta(health) {
@@ -1049,9 +1052,12 @@
         bytes: known(isObject(f) ? f.bytes : undefined), url: known(isObject(f) ? f.url : undefined) })) : UNKNOWN,
       calibration: { created_utc: known(cal.created_utc), version: known(cal.version), variant: known(cal.variant), engine_version: known(cal.engine),
         fitted_on: known(fitted.dataset), fitted_on_cases: known(fitted.n_cases) },
+      // F37: reserved for the provenance pins of the stage results this result was computed from (the stage envelope of the platform's schema package lists
+      // them in its `provenance`). Step 1 starts from a phenotype list and has no upstream stage, so the list is always empty here.
+      upstream: [],
     };
   }
 
   return { Engine, QueryError, ENGINE_VERSION, MODES, UNIVERSES, DEFAULTS, RESEARCH_USE_ONLY, fnv1a32, mulberry32, normalizeHpoId,
-    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste, readQuery, describeSearch, broadThreshold, broadInfo, broadWarning, permalinkPayload, readPermalink, PERMALINK_MAX, provenanceBlock, UNKNOWN };
+    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste, readQuery, describeSearch, broadThreshold, broadInfo, broadWarning, permalinkPayload, readPermalink, PERMALINK_MAX, provenanceBlock, UNKNOWN, RESULT_FORMAT, SCHEMA_VERSION, SUPPORTED_SCHEMA_VERSIONS };
 });

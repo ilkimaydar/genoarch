@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ENGINE_JS = ROOT / "web" / "js" / "engine.js"
 ABSENT = "unknown"
 BLOCK_KEYS = ["tool", "tool_version", "tool_commit", "engine", "computed_by", "hpo_ontology_release", "hpo_annotation_release", "index_build_date",
-              "index_counts", "input_files", "calibration"]
+              "index_counts", "input_files", "calibration", "upstream"]
 CAL_KEYS = ["created_utc", "version", "variant", "engine_version", "fitted_on", "fitted_on_cases"]
 
 
@@ -44,6 +44,7 @@ def expected_from_files(meta: dict, cal: dict, engine_version: str) -> dict:
         "calibration": {
             "created_utc": cal.get("created_utc", ABSENT), "version": cal.get("version", ABSENT), "variant": cal.get("variant", ABSENT),
             "engine_version": cal.get("engine", ABSENT), "fitted_on": fitted.get("dataset", ABSENT), "fitted_on_cases": fitted.get("n_cases", ABSENT)},
+        "upstream": [],  # F37: reserved for the pins of upstream stage results; Step 1 has none
     }
 
 
@@ -130,7 +131,7 @@ def test_the_page_puts_the_block_in_the_result_the_section_and_the_export(dom, m
     view = out["browser"]
     export = view["export"]
     assert export["provenance"] == expected_from_files(meta, cal, export["provenance"]["tool_version"])
-    assert list(export)[:4] == ["engine", "status", "provenance", "data_notice"]
+    assert list(export)[:7] == ["format", "schema_version", "engine", "status", "research_use_only", "provenance", "data_notice"]
     # the section on the page is drawn from the result object, so the result object carries the block
     assert view["section_in_results"] is True and view["heading"] == "Provenance of this result"
     rows = view["rows"]

@@ -64,10 +64,36 @@ carries it, and it is in the export under `provenance`.
 | `index_counts` | terms, diseases, genes, annotations | `meta.counts` |
 | `input_files` | one `{name, sha256, bytes, url}` per HPO file the index was built from, or `unknown` | `meta.inputs` |
 | `calibration` | `created_utc`, `version`, `variant`, `engine_version`, `fitted_on`, `fitted_on_cases` | the calibration file (`variant` is named only by the optional strict file) |
+| `upstream` | an empty list: reserved for the provenance pins of the stage results a later step computes from; Step 1 has none | none |
 
 The hash of the index file itself is not in its metadata, so it is not in the block; it is given under Processing into the index above. For a result the optional
 API computed, the page cannot read the server's files: the release identifiers and counts come from the server's `GET /health` reply, the engine string from
 the server's result, and everything else is `unknown`. The page's own index is never described as the server's.
+
+### Result file
+
+The export is one JSON object with `format` `genoarch-result` and `schema_version` `1.0` (a string). Its top-level keys, in this order, are the page's own keys
+and then the keys of the engine result in the engine's order. The Python engine returns the same engine keys; it has no `format`, `schema_version`,
+`provenance`, `data_notice` or `input`.
+
+| Key | Holds |
+| --- | --- |
+| `format` | `genoarch-result` |
+| `schema_version` | `1.0`: additive changes keep the number; a change that removes or renames a key, or changes what one means, gets a new number |
+| `engine` | the engine string |
+| `status` | `answered`, or `abstained` when the open-world test finds the phenotypes no better than random phenotype sets (a result without the field gets it from the page) |
+| `research_use_only` | the research-use-only sentence, as in the method card |
+| `provenance` | the block above |
+| `data_notice` | the derived-index sentence and the HPO statement and citation, as in NOTICE |
+| `input` | each phenotype as entered (`input_id`) and as resolved (`resolved_id`), its role, how many diseases it is annotated to, and the uninformative-term share used |
+| `query` | the engine's account of the query: present and absent terms, those used, unresolved entries, warnings |
+| `settings` | mode, disease sources, T, absent weight, w, alpha, random patients, whether fitted values were used, universe size, ruled-out diseases |
+| `diseases` | the ranked diseases with score, probability and null z-score |
+| `genes` | the ranked genes with probability |
+| `uncertainty` | entropy, margin, the share of probability on diseases with no linked gene, and the open-world test |
+| `evidence` | the match evidence of the top diseases |
+| `next_phenotypes` | phenotypes to examine next, with expected information gain |
+| `hypotheses` | gene hypotheses |
 
 ## Evaluation data
 

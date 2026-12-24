@@ -17,7 +17,7 @@ def test_the_export_carries_the_derived_sentence_with_the_version_of_the_loaded_
     out = dom("data_notice", terms=ANSWER)
     version = mini_kb.meta["ontology_version"]  # the page ran on the mini index, so this is its version and not the real one
     assert out["export"]["data_notice"]["index"] == f"The index is derived from HPO release {version}; see Data card."
-    assert list(out["export"])[:4] == ["engine", "status", "provenance", "data_notice"]
+    assert list(out["export"])[:7] == ["format", "schema_version", "engine", "status", "research_use_only", "provenance", "data_notice"]
     assert out["page_errors"] == []
 
 

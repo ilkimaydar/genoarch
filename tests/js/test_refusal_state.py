@@ -64,7 +64,7 @@ def test_show_candidates_anyway_unfolds_and_the_state_is_kept_only_while_abstain
 def test_the_export_carries_status_and_every_candidate(dom):
     out = dom("refusal_flow", abstain_terms=ABSTAIN, answer_terms=ANSWER)
     export = out["export"]  # taken while the page is abstained and folded
-    assert export["status"] == "abstained" and list(export)[:2] == ["engine", "status"]
+    assert export["status"] == "abstained" and list(export)[:4] == ["format", "schema_version", "engine", "status"]  # F37 puts format and schema_version first
     assert export["uncertainty"]["open_world"]["abstain"] is True
     assert len(export["genes"]) > 0 and len(export["diseases"]) > 0 and len(export["evidence"]) > 0
     assert len(export["next_phenotypes"]) > 0

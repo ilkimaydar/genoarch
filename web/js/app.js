@@ -205,7 +205,8 @@
   // F15: the provenance block of a result: read from the files the page loaded (index metadata and calibration), "unknown" where they hold nothing. A
   // result a server computed gets the block from what that server's health reply says, never from this page's own index, which may differ from the server's.
   const provenanceFor = (res) => (state.useServer ? GE.provenanceBlock({ health: state.serverHealth, engineString: res.engine }) : GE.provenanceBlock({ engine: state.engine }));
-  function withProvenance(res) { if (res) res.provenance = provenanceFor(res); return res; }
+  // F37: the keys the page adds to the result it holds: the file format and its schema_version, and the provenance block.
+  function withProvenance(res) { if (res) { res.format = GE.RESULT_FORMAT; res.schema_version = GE.SCHEMA_VERSION; res.provenance = provenanceFor(res); } return res; }
   // F18: the HPO statement and citation exactly as NOTICE gives them (also printed on the Legal page). Tests compare both with NOTICE and the
   // releases in the statement with the index metadata, so a new HPO release cannot leave an old statement behind.
   const HPO_NOTICE = {
@@ -215,7 +216,8 @@
   // F17: the sentence on the Legal page and in the export. The version is the one in the metadata of the index that produced the result.
   const derivedSentence = () => `The index is derived from HPO release ${state.engine.kb.meta.ontology_version}; see Data card.`;
   // What "Copy results as JSON" puts on the clipboard: the result as computed, with engine and status first, then the data notice (derived index, HPO statement and citation).
-  const exportDocument = (res) => Object.assign({ engine: res.engine, status: res.status, provenance: res.provenance,
+  const exportDocument = (res) => Object.assign({ format: res.format, schema_version: res.schema_version, engine: res.engine, status: res.status,
+    research_use_only: res.research_use_only || GE.RESEARCH_USE_ONLY, provenance: res.provenance,
     data_notice: { index: derivedSentence(), hpo_statement: HPO_NOTICE.statement, hpo_citation: HPO_NOTICE.citation }, input: state.input }, res);
 
   async function run() {
