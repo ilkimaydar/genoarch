@@ -1,0 +1,464 @@
+{
+ "_synthetic": true,
+ "_note": "SYNTHETIC fixture for the Genoarch model hub tests. Extracted by script from the state of the SIM01 simulation engine (persona researcher_free); only the fields the hub reads are kept. No real account, person or payment.",
+ "schema": 1,
+ "config": {
+  "billing_enabled": true
+ },
+ "session": {
+  "workspace_id": "sim_ws_5a3a192efb34"
+ },
+ "workspaces": {
+  "sim_ws_5a3a192efb34": {
+   "id": "sim_ws_5a3a192efb34",
+   "billing_subject": "sim_bs_820999b0d7c3"
+  }
+ },
+ "ledger": {
+  "heads": {
+   "sim_bs_820999b0d7c3": {
+    "balance": {
+     "promo": 0,
+     "free": 263,
+     "purchased": 0
+    },
+    "last_seq": 26,
+    "overdraft_ever": false,
+    "expiring": [
+     1
+    ]
+   },
+   "sim_bs_f5e804ca3321": {
+    "balance": {
+     "promo": 0,
+     "free": 4110,
+     "purchased": 5000
+    },
+    "last_seq": 69,
+    "overdraft_ever": false,
+    "expiring": [
+     2,
+     63
+    ]
+   },
+   "sim_bs_b007d619db3e": {
+    "balance": {
+     "promo": 0,
+     "free": 19906,
+     "purchased": 0
+    },
+    "last_seq": 99,
+    "overdraft_ever": false,
+    "expiring": [
+     3,
+     36
+    ]
+   }
+  },
+  "holds": {
+   "sim_run_26890534faab:variant_consequence": {
+    "billing_subject": "sim_bs_820999b0d7c3",
+    "run_id": "sim_run_26890534faab",
+    "stage_run_id": "sim_run_26890534faab:variant_consequence",
+    "requested": 3,
+    "amounts": {
+     "free": 3
+    },
+    "total": 3,
+    "status": "closed",
+    "first_seq": 5,
+    "settled": 3
+   },
+   "sim_run_26890534faab:variant_frequency": {
+    "billing_subject": "sim_bs_820999b0d7c3",
+    "run_id": "sim_run_26890534faab",
+    "stage_run_id": "sim_run_26890534faab:variant_frequency",
+    "requested": 3,
+    "amounts": {
+     "free": 3
+    },
+    "total": 3,
+    "status": "closed",
+    "first_seq": 6,
+    "settled": 0
+   },
+   "sim_run_26890534faab:variant_clinical_assertion": {
+    "billing_subject": "sim_bs_820999b0d7c3",
+    "run_id": "sim_run_26890534faab",
+    "stage_run_id": "sim_run_26890534faab:variant_clinical_assertion",
+    "requested": 3,
+    "amounts": {
+     "free": 3
+    },
+    "total": 3,
+    "status": "closed",
+    "first_seq": 7,
+    "settled": 3
+   },
+   "sim_run_26890534faab:expression_evidence": {
+    "billing_subject": "sim_bs_820999b0d7c3",
+    "run_id": "sim_run_26890534faab",
+    "stage_run_id": "sim_run_26890534faab:expression_evidence",
+    "requested": 10,
+    "amounts": {
+     "free": 10
+    },
+    "total": 10,
+    "status": "closed",
+    "first_seq": 8,
+    "settled": 10
+   },
+   "sim_run_26890534faab:mechanism_context": {
+    "billing_subject": "sim_bs_820999b0d7c3",
+    "run_id": "sim_run_26890534faab",
+    "stage_run_id": "sim_run_26890534faab:mechanism_context",
+    "requested": 10,
+    "amounts": {
+     "free": 10
+    },
+    "total": 10,
+    "status": "closed",
+    "first_seq": 9,
+    "settled": 10
+   },
+   "sim_run_26890534faab:target_assessment": {
+    "billing_subject": "sim_bs_820999b0d7c3",
+    "run_id": "sim_run_26890534faab",
+    "stage_run_id": "sim_run_26890534faab:target_assessment",
+    "requested": 10,
+    "amounts": {
+     "free": 10
+    },
+    "total": 10,
+    "status": "closed",
+    "first_seq": 10,
+    "settled": 6
+   },
+   "sim_run_26890534faab:structure_resolve": {
+    "billing_subject": "sim_bs_820999b0d7c3",
+    "run_id": "sim_run_26890534faab",
+    "stage_run_id": "sim_run_26890534faab:structure_resolve",
+    "requested": 5,
+    "amounts": {
+     "free": 5
+    },
+    "total": 5,
+    "status": "closed",
+    "first_seq": 11,
+    "settled": 5
+   },
+   "sim_run_26890534faab:repurposing_hypotheses": {
+    "billing_subject": "sim_bs_820999b0d7c3",
+    "run_id": "sim_run_26890534faab",
+    "stage_run_id": "sim_run_26890534faab:repurposing_hypotheses",
+    "requested": 15,
+    "amounts": {
+     "free": 15
+    },
+    "total": 15,
+    "status": "closed",
+    "first_seq": 12,
+    "settled": 0
+   },
+   "sim_run_1128a6992598:variant_consequence": {
+    "billing_subject": "sim_bs_f5e804ca3321",
+    "run_id": "sim_run_1128a6992598",
+    "stage_run_id": "sim_run_1128a6992598:variant_consequence",
+    "requested": 2,
+    "amounts": {
+     "free": 2
+    },
+    "total": 2,
+    "status": "closed",
+    "first_seq": 27,
+    "settled": 2
+   },
+   "sim_run_1128a6992598:mechanism_context": {
+    "billing_subject": "sim_bs_f5e804ca3321",
+    "run_id": "sim_run_1128a6992598",
+    "stage_run_id": "sim_run_1128a6992598:mechanism_context",
+    "requested": 8,
+    "amounts": {
+     "free": 8
+    },
+    "total": 8,
+    "status": "closed",
+    "first_seq": 28,
+    "settled": 8
+   },
+   "sim_run_1128a6992598:structure_resolve": {
+    "billing_subject": "sim_bs_f5e804ca3321",
+    "run_id": "sim_run_1128a6992598",
+    "stage_run_id": "sim_run_1128a6992598:structure_resolve",
+    "requested": 2,
+    "amounts": {
+     "free": 2
+    },
+    "total": 2,
+    "status": "closed",
+    "first_seq": 29,
+    "settled": 2
+   },
+   "sim_run_7ea75cf0f560:variant_consequence": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_7ea75cf0f560",
+    "stage_run_id": "sim_run_7ea75cf0f560:variant_consequence",
+    "requested": 3,
+    "amounts": {
+     "free": 3
+    },
+    "total": 3,
+    "status": "closed",
+    "first_seq": 37,
+    "settled": 3
+   },
+   "sim_run_7ea75cf0f560:variant_clinical_assertion": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_7ea75cf0f560",
+    "stage_run_id": "sim_run_7ea75cf0f560:variant_clinical_assertion",
+    "requested": 3,
+    "amounts": {
+     "free": 3
+    },
+    "total": 3,
+    "status": "closed",
+    "first_seq": 38,
+    "settled": 3
+   },
+   "sim_run_7ea75cf0f560:mechanism_context": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_7ea75cf0f560",
+    "stage_run_id": "sim_run_7ea75cf0f560:mechanism_context",
+    "requested": 10,
+    "amounts": {
+     "free": 10
+    },
+    "total": 10,
+    "status": "closed",
+    "first_seq": 39,
+    "settled": 10
+   },
+   "sim_run_7ea75cf0f560:target_assessment": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_7ea75cf0f560",
+    "stage_run_id": "sim_run_7ea75cf0f560:target_assessment",
+    "requested": 10,
+    "amounts": {
+     "free": 10
+    },
+    "total": 10,
+    "status": "closed",
+    "first_seq": 40,
+    "settled": 10
+   },
+   "sim_run_7ea75cf0f560:structure_resolve": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_7ea75cf0f560",
+    "stage_run_id": "sim_run_7ea75cf0f560:structure_resolve",
+    "requested": 2,
+    "amounts": {
+     "free": 2
+    },
+    "total": 2,
+    "status": "closed",
+    "first_seq": 41,
+    "settled": 2
+   },
+   "sim_run_eb065efc4c35:variant_consequence": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_eb065efc4c35",
+    "stage_run_id": "sim_run_eb065efc4c35:variant_consequence",
+    "requested": 2,
+    "amounts": {
+     "free": 2
+    },
+    "total": 2,
+    "status": "closed",
+    "first_seq": 52,
+    "settled": 2
+   },
+   "sim_run_eb065efc4c35:expression_evidence": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_eb065efc4c35",
+    "stage_run_id": "sim_run_eb065efc4c35:expression_evidence",
+    "requested": 6,
+    "amounts": {
+     "free": 6
+    },
+    "total": 6,
+    "status": "closed",
+    "first_seq": 53,
+    "settled": 6
+   },
+   "sim_run_eb065efc4c35:structure_predict": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_eb065efc4c35",
+    "stage_run_id": "sim_run_eb065efc4c35:structure_predict",
+    "requested": 720,
+    "amounts": {
+     "free": 720
+    },
+    "total": 720,
+    "status": "closed",
+    "first_seq": 54,
+    "settled": 257
+   },
+   "sim_run_52f21d5def44:structure_predict": {
+    "billing_subject": "sim_bs_f5e804ca3321",
+    "run_id": "sim_run_52f21d5def44",
+    "stage_run_id": "sim_run_52f21d5def44:structure_predict",
+    "requested": 480,
+    "amounts": {
+     "free": 480
+    },
+    "total": 480,
+    "status": "closed",
+    "first_seq": 64,
+    "settled": 186
+   },
+   "sim_run_52f21d5def44:target_assessment": {
+    "billing_subject": "sim_bs_f5e804ca3321",
+    "run_id": "sim_run_52f21d5def44",
+    "stage_run_id": "sim_run_52f21d5def44:target_assessment",
+    "requested": 4,
+    "amounts": {
+     "free": 4
+    },
+    "total": 4,
+    "status": "closed",
+    "first_seq": 65,
+    "settled": 4
+   },
+   "sim_run_d750d3cded37:variant_consequence": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_d750d3cded37",
+    "stage_run_id": "sim_run_d750d3cded37:variant_consequence",
+    "requested": 6,
+    "amounts": {
+     "free": 6
+    },
+    "total": 6,
+    "status": "closed",
+    "first_seq": 70,
+    "settled": 6
+   },
+   "sim_run_d750d3cded37:variant_clinical_assertion": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_d750d3cded37",
+    "stage_run_id": "sim_run_d750d3cded37:variant_clinical_assertion",
+    "requested": 6,
+    "amounts": {
+     "free": 6
+    },
+    "total": 6,
+    "status": "closed",
+    "first_seq": 71,
+    "settled": 6
+   },
+   "sim_run_d750d3cded37:mechanism_context": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_d750d3cded37",
+    "stage_run_id": "sim_run_d750d3cded37:mechanism_context",
+    "requested": 20,
+    "amounts": {
+     "free": 20
+    },
+    "total": 20,
+    "status": "closed",
+    "first_seq": 72,
+    "settled": 20
+   },
+   "sim_run_d750d3cded37:target_assessment": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_d750d3cded37",
+    "stage_run_id": "sim_run_d750d3cded37:target_assessment",
+    "requested": 20,
+    "amounts": {
+     "free": 20
+    },
+    "total": 20,
+    "status": "closed",
+    "first_seq": 73,
+    "settled": 20
+   },
+   "sim_run_d750d3cded37:structure_resolve": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_d750d3cded37",
+    "stage_run_id": "sim_run_d750d3cded37:structure_resolve",
+    "requested": 5,
+    "amounts": {
+     "free": 5
+    },
+    "total": 5,
+    "status": "closed",
+    "first_seq": 74,
+    "settled": 5
+   },
+   "sim_run_d2cd82226224:variant_consequence": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_d2cd82226224",
+    "stage_run_id": "sim_run_d2cd82226224:variant_consequence",
+    "requested": 4,
+    "amounts": {
+     "free": 4
+    },
+    "total": 4,
+    "status": "closed",
+    "first_seq": 85,
+    "settled": 4
+   },
+   "sim_run_d2cd82226224:variant_clinical_assertion": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_d2cd82226224",
+    "stage_run_id": "sim_run_d2cd82226224:variant_clinical_assertion",
+    "requested": 4,
+    "amounts": {
+     "free": 4
+    },
+    "total": 4,
+    "status": "closed",
+    "first_seq": 86,
+    "settled": 4
+   },
+   "sim_run_d2cd82226224:mechanism_context": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_d2cd82226224",
+    "stage_run_id": "sim_run_d2cd82226224:mechanism_context",
+    "requested": 16,
+    "amounts": {
+     "free": 16
+    },
+    "total": 16,
+    "status": "closed",
+    "first_seq": 87,
+    "settled": 16
+   },
+   "sim_run_d2cd82226224:target_assessment": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_d2cd82226224",
+    "stage_run_id": "sim_run_d2cd82226224:target_assessment",
+    "requested": 16,
+    "amounts": {
+     "free": 16
+    },
+    "total": 16,
+    "status": "closed",
+    "first_seq": 88,
+    "settled": 16
+   },
+   "sim_run_d2cd82226224:structure_resolve": {
+    "billing_subject": "sim_bs_b007d619db3e",
+    "run_id": "sim_run_d2cd82226224",
+    "stage_run_id": "sim_run_d2cd82226224:structure_resolve",
+    "requested": 4,
+    "amounts": {
+     "free": 4
+    },
+    "total": 4,
+    "status": "closed",
+    "first_seq": 89,
+    "settled": 4
+   }
+  }
+ }
+}
