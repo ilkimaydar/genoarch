@@ -806,6 +806,26 @@ SCENARIOS.getting_started_flow = async (spec) => {
   return out;
 };
 
+// F16: "Knowledge as of" in the result header, the JSON export, the CSV export and the sentence on the Method page.
+SCENARIOS.knowledge_flow = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, byId = (id) => d.getElementById(id), out = {};
+  out.line = text(byId("knowledge-line"));
+  out.line_follows_heading = byId("knowledge-line").previousElementSibling === byId("results-title");
+  out.export = await page.exportJson();
+  page.click(byId("download-csv"));
+  await page.waitFor(() => page.downloads.length > 0 && page.downloads[page.downloads.length - 1].blob, 5000, "csv download");
+  out.csv = await page.downloads[page.downloads.length - 1].blob.text();
+  page.window.location.hash = "#method";
+  await page.waitFor(() => byId("method-body").dataset.done, 10000, "method page");
+  out.release_note = text(byId("release-note"));
+  out.release_note_after_data_heading = !!(byId("release-note") && byId("release-note").previousElementSibling && byId("release-note").previousElementSibling.previousElementSibling && text(byId("release-note").previousElementSibling.previousElementSibling) === "Data");
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
 // F24: focus moves only if it was lost. A user who tabs to another control before the ranking is redrawn keeps that control.
 SCENARIOS.focus_not_stolen = async (spec) => {
   const page = await bootPage(spec);

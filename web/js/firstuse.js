@@ -159,6 +159,13 @@
       const fig = box.querySelector("figure.reliability"), all = Array.from(box.querySelectorAll("h3")).find((h) => /^All configurations/.test(h.textContent));
       if (fig) fig.parentNode.insertBefore(note, fig.nextSibling); else if (all) all.parentNode.insertBefore(note, all);
     }
+    const dataHead = Array.from(box.querySelectorAll("h2")).find((h) => h.textContent === "Data");
+    if (dataHead && !byId("release-note")) {
+      const anchor = dataHead.nextElementSibling || dataHead;
+      anchor.parentNode.insertBefore(el("p", "release-note", "note", `${esc(knowledgeSentence(state && state.engine && state.engine.kb ? state.engine.kb.meta : {}))}. ` +
+        "This page holds one data release at a time, and switching between releases is not supported in this version; " +
+        "the read-only record of the release is <code>web/data/data_manifest.json</code> in the repository."), anchor.nextSibling);
+    }
     const all = Array.from(box.querySelectorAll("h3")).find((h) => /^All configurations/.test(h.textContent));
     if (all && !byId("all-config-note")) {
       const table = all.nextElementSibling; // the table-scroll box that follows the heading
@@ -228,6 +235,52 @@
     ul.innerHTML = lines.map((t) => `<li>${esc(t)}</li>`).join("");
   }
 
+  // =====================================================================================================================================
+  // F16: "Knowledge as of <date>". The date is the later of the two HPO release dates the index metadata holds (ontology release, annotation release); a result a
+  // server computed uses the server's own reply. "unknown" when no date can be read. The page holds one data release at a time: the manifest (data_manifest.json)
+  // describes it and does not switch between releases.
+  // =====================================================================================================================================
+  const isoDate = (v) => { const m = /^(\d{4}-\d{2}-\d{2})(?!\d)/.exec(String(v == null ? "" : v)); return m ? m[1] : null; };
+  function knowledgeAsOf(meta) {
+    const m = meta || {};
+    const dates = [m.ontology_version, (m.annotation_header || {}).version].map(isoDate).filter(Boolean).sort();
+    return dates.length ? dates[dates.length - 1] : UNKNOWN;
+  }
+  const knowledgeSentence = (meta) => `Knowledge as of ${knowledgeAsOf(meta)}`;
+  function metaOf(state) { // the metadata of the data the result on the screen was computed on
+    if (state && state.useServer && state.serverHealth) return { ontology_version: state.serverHealth.ontology_version, annotation_header: { version: state.serverHealth.annotation_version } };
+    return state && state.engine && state.engine.kb && state.engine.kb.meta ? state.engine.kb.meta : {};
+  }
+  const knowledgeSentenceFor = (state) => knowledgeSentence(metaOf(state));
+  const knowledgeLine = (meta) => `${knowledgeSentence(meta)}: HPO ontology release ${(meta || {}).ontology_version || UNKNOWN}, annotation release ${((meta || {}).annotation_header || {}).version || UNKNOWN}.`;
+  function renderKnowledge(state) {
+    const el = byId("knowledge-line"); if (el) el.textContent = knowledgeLine(metaOf(state));
+  }
+  // The CSV export gets one more line of its description, before the line that describes the columns.
+  function csvWithKnowledge(csv, state) {
+    const lines = String(csv).split("\r\n"), at = lines.findIndex((l) => l.startsWith("# columns:"));
+    if (at < 0) return csv;
+    lines.splice(at, 0, `# knowledge_as_of: ${knowledgeAsOf(metaOf(state))}`);
+    return lines.join("\r\n");
+  }
+  // The manifest: a read-only record of the one data release this build holds, made from the provenance block (which reads the index and calibration metadata).
+  function buildManifest(prov) {
+    const p = prov || {}, cal = p.calibration || {};
+    const pick = (f) => ({ name: f.name, sha256: f.sha256, bytes: f.bytes, url: f.url });
+    return {
+      format: "genoarch-data-manifest", schema_version: "1.0", read_only: true,
+      description: "The data release this build holds, read from the metadata of data/index.json.gz and data/calibration.json. It is a record, not a switch: this version holds one release.",
+      releases: [{
+        knowledge_as_of: knowledgeAsOf({ ontology_version: p.hpo_ontology_release, annotation_header: { version: p.hpo_annotation_release } }),
+        hpo_ontology_release: p.hpo_ontology_release == null ? UNKNOWN : p.hpo_ontology_release,
+        hpo_annotation_release: p.hpo_annotation_release == null ? UNKNOWN : p.hpo_annotation_release,
+        index_file: "data/index.json.gz", index_build_date: p.index_build_date == null ? UNKNOWN : p.index_build_date, index_counts: p.index_counts || UNKNOWN,
+        sources: Array.isArray(p.input_files) ? p.input_files.map(pick) : UNKNOWN,
+        calibration: { file: "data/calibration.json", created_utc: cal.created_utc, variant: cal.variant, fitted_on: cal.fitted_on, fitted_on_cases: cal.fitted_on_cases },
+      }],
+    };
+  }
+
   // app.js calls start once, when the index is loaded and before the first (empty) analysis. c: { state, examples, strict, notice }.
   function start(c) {
     ctx = c;
@@ -246,8 +299,10 @@
     try { decorateDiseases(state.result, state.useServer ? null : state.engine.kb); } // a server may hold another index, so names are compared only with this page's own
     catch (e) { /* the marks are an aid: a failure here must never take the ranking off the screen */ }
     try { renderHowToRead(state); } catch (e) { /* likewise */ }
+    try { renderKnowledge(state); } catch (e) { /* likewise */ }
   }
 
   return { UNKNOWN, nameKey, nameGroups, diseaseFlags, idList, noGeneHtml, flagLegend, exampleMessage, exampleNoteText, exampleLoaded, decorateDiseases,
-    howToSentences, afterMethod, serverDetectionOn, workedExample, workedExampleText, citeLines, start, afterResults };
+    howToSentences, afterMethod, serverDetectionOn, workedExample, workedExampleText, citeLines, knowledgeAsOf, knowledgeSentence, knowledgeSentenceFor, knowledgeLine,
+    csvWithKnowledge, buildManifest, start, afterResults };
 });

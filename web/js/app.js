@@ -218,7 +218,8 @@
   // What "Copy results as JSON" puts on the clipboard: the result as computed, with engine and status first, then the data notice (derived index, HPO statement and citation).
   const exportDocument = (res) => Object.assign({ format: res.format, schema_version: res.schema_version, engine: res.engine, status: res.status,
     research_use_only: res.research_use_only || GE.RESEARCH_USE_ONLY, provenance: res.provenance,
-    data_notice: { index: derivedSentence(), hpo_statement: HPO_NOTICE.statement, hpo_citation: HPO_NOTICE.citation }, input: state.input }, res);
+    data_notice: { index: derivedSentence(), hpo_statement: HPO_NOTICE.statement, hpo_citation: HPO_NOTICE.citation, knowledge: FU ? FU.knowledgeSentenceFor(state) : undefined },
+    input: state.input }, res);
 
   async function run() {
     if (!state.engine) return;
@@ -546,7 +547,7 @@
     const download = (ext) => {
       if (!state.result) { note.textContent = "There is no result to download yet. Add a present phenotype first."; return; }
       const doc = exportDocument(state.result), name = GE.downloadName(doc, ext);
-      const text = ext === "csv" ? GE.resultToCsv(doc) : JSON.stringify(doc, null, 1);
+      const text = ext === "csv" ? (FU ? FU.csvWithKnowledge(GE.resultToCsv(doc), state) : GE.resultToCsv(doc)) : JSON.stringify(doc, null, 1);
       try {
         const size = saveFile(name, ext === "csv" ? "text/csv;charset=utf-8" : "application/json;charset=utf-8", text);
         note.textContent = `Saved ${name} (${sizeText(size)}). It was made in this browser from the result shown; nothing was sent. Your browser may ask where to keep it.`;

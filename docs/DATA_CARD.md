@@ -70,6 +70,21 @@ The hash of the index file itself is not in its metadata, so it is not in the bl
 API computed, the page cannot read the server's files: the release identifiers and counts come from the server's `GET /health` reply, the engine string from
 the server's result, and everything else is `unknown`. The page's own index is never described as the server's.
 
+### Data manifest and "Knowledge as of"
+
+`web/data/data_manifest.json` is a read-only record of the one data release a build holds. It lists only what the metadata of `data/index.json.gz` and
+`data/calibration.json` already holds, made by the page's own `buildManifest` from the provenance block (`node tests/js/firstuse_check.mjs manifest <spec>`, with a
+spec naming the two files; a test regenerates it and compares). Keys: `format` (`genoarch-data-manifest`), `schema_version` (`1.0`), `read_only` (`true`),
+`description`, and `releases`, a list with one entry in this version: `knowledge_as_of`, `hpo_ontology_release`, `hpo_annotation_release`, `index_file`,
+`index_build_date` (`unknown`: the index metadata holds none), `index_counts`, `sources` (for each HPO input file its `name`, `sha256`, `bytes` and `url`, as the
+index metadata records them) and `calibration` (`file`, `created_utc`, `variant`, `fitted_on`, `fitted_on_cases`). A value the metadata does not hold is the string
+`unknown`. The hash of the index file itself is not in its own metadata, so the manifest has none; the evaluation record `docs/evaluation/summary.json` gives it for the
+committed index. Switching between releases is out of scope: the manifest describes one release and the page holds one.
+
+`Knowledge as of <date>` is shown under the heading of a result, written into the JSON export (`data_notice.knowledge`) and the CSV export (`# knowledge_as_of:`). The
+date is the later of the two release dates in the index metadata (`ontology_version` and `annotation_header.version`); for a result a server computed it is the later of
+the two dates in the server's `/health` reply; it is `unknown` when none can be read.
+
 ### Result file
 
 The export is one JSON object with `format` `genoarch-result` and `schema_version` `1.0` (a string). Its top-level keys, in this order, are the page's own keys
@@ -84,7 +99,7 @@ and then the keys of the engine result in the engine's order. The Python engine 
 | `status` | `answered`, or `abstained` when the open-world test finds the phenotypes no better than random phenotype sets (a result without the field gets it from the page) |
 | `research_use_only` | the research-use-only sentence, as in the method card |
 | `provenance` | the block above |
-| `data_notice` | the derived-index sentence and the HPO statement and citation, as in NOTICE |
+| `data_notice` | the derived-index sentence (`index`), the HPO statement and citation as in NOTICE (`hpo_statement`, `hpo_citation`), and `knowledge`: the sentence `Knowledge as of <date>`, with the date read from the index metadata (see Data manifest below; `unknown` when the metadata holds no date) |
 | `input` | each phenotype as entered (`input_id`) and as resolved (`resolved_id`), its role, how many diseases it is annotated to, and the uninformative-term share used |
 | `query` | the engine's account of the query: present and absent terms, those used, unresolved entries, warnings |
 | `settings` | mode, disease sources, T, absent weight, w, alpha, random patients, whether fitted values were used, universe size, ruled-out diseases |
@@ -111,8 +126,8 @@ leading apostrophe; numbers are written in full and never changed. A spreadsheet
 The `# ` lines are one line that describes the file, then `research_use_only` (the sentence), `format`, `schema_version`, `status` (with a `status_note` line when it is `abstained`: the rows are then
 candidates listed for completeness, not a top gene or disease), the provenance values `engine`, `tool_version`, `tool_commit`, `computed_by`, `hpo_ontology_release`,
 `hpo_annotation_release`, `index_build_date`, `input_file_sha256` (one line per HPO source file, its name and its sha256; `input_files` when they are unknown),
-`calibration_created_utc`, `calibration_variant` and `calibration_fitted_on`, then `settings`, `ruled_out_diseases`, `data_notice`, `hpo_statement`, `hpo_citation` and
-`columns` (a one-line key to the columns).
+`calibration_created_utc`, `calibration_variant` and `calibration_fitted_on`, then `settings`, `ruled_out_diseases`, `data_notice`, `hpo_statement`, `hpo_citation`,
+`knowledge_as_of` (the date alone) and `columns` (a one-line key to the columns).
 
 | Column | Holds |
 | --- | --- |

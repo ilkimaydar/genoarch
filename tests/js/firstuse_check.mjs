@@ -109,6 +109,29 @@ SCENARIOS.server_rule = () => {
   };
 };
 
+// F16: the knowledge date from metadata of several shapes (SYNTHETIC dates), the CSV line, and the manifest of the committed index.
+SCENARIOS.knowledge = () => {
+  const meta = (o, a) => ({ ontology_version: o, annotation_header: a === undefined ? undefined : { version: a } });
+  const csv = ["# Genoarch results", "# engine: x", "# columns: a", "table,rank", "query,1", ""].join("\r\n");
+  const state = { engine: { kb: { meta: meta("2030-01-05", "2030-01-09") } } };
+  return {
+    both: FU.knowledgeAsOf(meta("2030-01-05", "2030-01-09")), reversed: FU.knowledgeAsOf(meta("2030-02-01", "2030-01-09")),
+    only_ontology: FU.knowledgeAsOf(meta("2030-01-05")), only_annotation: FU.knowledgeAsOf({ annotation_header: { version: "2030-03-04" } }),
+    with_prefix: FU.knowledgeAsOf(meta("v2030-01-05", "2030-01-06T10:00:00Z")), none: FU.knowledgeAsOf({}), nothing: FU.knowledgeAsOf(null), not_dates: FU.knowledgeAsOf(meta("latest", "n/a")),
+    sentence: FU.knowledgeSentence(meta("2030-01-05", "2030-01-09")), sentence_unknown: FU.knowledgeSentence({}),
+    line: FU.knowledgeLine(meta("2030-01-05", "2030-01-09")), line_unknown: FU.knowledgeLine({}),
+    for_page: FU.knowledgeSentenceFor(state),
+    for_server: FU.knowledgeSentenceFor({ useServer: true, serverHealth: { ontology_version: "2031-05-06", annotation_version: "2031-05-07" }, engine: state.engine }),
+    for_server_without_reply: FU.knowledgeSentenceFor({ useServer: true, serverHealth: null, engine: state.engine }),
+    csv: FU.csvWithKnowledge(csv, state), csv_without_columns: FU.csvWithKnowledge("# a\r\ntable,rank\r\n", state),
+  };
+};
+SCENARIOS.manifest = async (spec) => {
+  const { engine } = await load(spec);
+  return FU.buildManifest(GE.provenanceBlock({ engine }));
+};
+SCENARIOS.manifest_missing = () => FU.buildManifest({});
+
 // F05: the fixed sentences, for a given share.
 SCENARIOS.sentences = () => ({
   no_gene: FU.noGeneHtml("49%"),
