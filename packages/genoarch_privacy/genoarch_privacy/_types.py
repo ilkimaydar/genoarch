@@ -27,7 +27,7 @@ GovernanceId = Annotated[str, StringConstraints(pattern=r"^gov_[0-9a-z]{8,26}$")
 LangTag = Annotated[str, StringConstraints(pattern=r"^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,3}$")]
 CorpusId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$")]
 
-_SAFE_PATH_PART = re.compile(r"^[A-Za-z0-9_\[\]-]{1,40}$")
+_SAFE_PATH_PART = re.compile(r"^(?:[A-Za-z0-9_\[\]-]{1,40}|<unknown_field>)$")
 
 
 def safe_error_paths(error: ValidationError, limit: int = 20) -> list[str]:

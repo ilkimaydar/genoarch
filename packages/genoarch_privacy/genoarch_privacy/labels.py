@@ -168,12 +168,13 @@ def default_label_table() -> LabelTable:
 
 
 def synthetic_label_table() -> LabelTable:
-    """A tiny table of invented labels for unit tests that must not depend on the repository index. Marked SYNTHETIC in its source."""
+    """A small table for unit tests that must not depend on the repository index: a few ordinary labels, three well-known eponymous disease names and
+    five gene symbols (two of them invented). Marked SYNTHETIC in its source; it is not derived from any ontology release."""
     labels = [
         "Mockfield syndrome 1", "Mockfield syndrome 2", "Testcase de Sample syndrome", "Stubbs sign", "Seizure", "Global developmental delay",
         "Abnormality of the nervous system", "Hypotonia", "Microcephaly", "EEG abnormality", "Recurrent infections caused by Fakeus testii",
+        "Cornelia de Lange syndrome", "Horner syndrome", "Marfan syndrome",
     ]
-    return build_label_table(
-        labels, ["SYNTHGENE1", "SYNTHGENE2", "MOCKG1"],
-        {"kind": "synthetic", "note": "SYNTHETIC table of invented labels for unit tests; not derived from any ontology"}, kind="synthetic",
-    )
+    genes = ["SCN1A", "KMT2D", "SYNTHGENE1", "SYNTHGENE2", "MOCKG1"]
+    source = {"kind": "synthetic", "note": "SYNTHETIC table of a few labels for unit tests; not derived from any ontology release"}
+    return build_label_table(labels, genes, source, kind="synthetic")
