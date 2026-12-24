@@ -1,0 +1,30 @@
+{
+  "dialect": "alphafoldserver",
+  "jobs": [
+    {
+      "entities": [
+        {
+          "copies": 2,
+          "sequence": "ACDEFGHIKLMNPQRSTVWY",
+          "type": "protein"
+        },
+        {
+          "code": "ATP",
+          "copies": 1,
+          "type": "ligand"
+        },
+        {
+          "copies": 2,
+          "name": "magnesium",
+          "type": "ion"
+        }
+      ],
+      "name": "synthetic example job",
+      "seeds": [],
+      "template_control": {
+        "mode": "off"
+      }
+    }
+  ],
+  "version": 1
+}

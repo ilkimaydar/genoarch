@@ -153,7 +153,8 @@ class HandOffPackage(StrictModel):
 
     executed: Literal[False] = False
     job_file_name: ShortText
-    job_file_text: Text
+    # 40 entities of 5,000 residues are about 300 KB of JSON, so `Text` (1,200 characters) would crash on a real job
+    job_file_text: str = Field(min_length=1, max_length=1_000_000)
     job_file_sha256: Sha256Prefixed
     instructions: Tuple[Text, ...]
     banner: Text

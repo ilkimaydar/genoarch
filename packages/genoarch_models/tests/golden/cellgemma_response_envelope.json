@@ -1,0 +1,88 @@
+{
+  "envelope_version": 1,
+  "kind": "response",
+  "status": "OK",
+  "model_id": "cellgemma_e4b",
+  "adapter": "cellgemma",
+  "model_revision": "0000000000000000000000000000000000000000",
+  "licence_class": "OPEN_ATTRIBUTION_OTHER",
+  "platform_class": "B",
+  "retrieval_date": "2026-12-23",
+  "call_mode": "platform_call",
+  "input_hash": "sha256:528089591ae22d024f07fd5b9159e7f31d64b32a041dac201aff5fc777f8d880",
+  "provenance": {
+    "stamp": "sha256:4dace41906a739c6cbedc9dd9556fc96df8df386c4da5efc9f473b7b7761b313",
+    "adapter": "cellgemma",
+    "adapter_version": "0.1.0",
+    "model_id": "cellgemma_e4b",
+    "model_revision": "0000000000000000000000000000000000000000",
+    "licence_class": "OPEN_ATTRIBUTION_OTHER",
+    "registry_digest": "sha256:8c35980228d207f433a4bf45abc713877f488d1d61deea3e960003c306cab82d",
+    "input_hash": "sha256:528089591ae22d024f07fd5b9159e7f31d64b32a041dac201aff5fc777f8d880",
+    "retrieval_date": "2026-12-23",
+    "licence_read_date": "2026-12-23",
+    "synthetic": true
+  },
+  "result": {
+    "ranked": [
+      {
+        "rank": 1,
+        "direction": "up",
+        "gene": "GENEA1"
+      },
+      {
+        "rank": 2,
+        "direction": "down",
+        "gene": "GENEB2"
+      },
+      {
+        "rank": 3,
+        "direction": "up",
+        "gene": "GENEC3"
+      },
+      {
+        "rank": 4,
+        "direction": "down",
+        "gene": "GENED4"
+      }
+    ],
+    "up": [
+      "GENEA1",
+      "GENEC3"
+    ],
+    "down": [
+      "GENEB2",
+      "GENED4"
+    ],
+    "decoded": {
+      "tahoe": {
+        "GENEA1": 0.5,
+        "GENEB2": -0.25
+      }
+    },
+    "decoder": "tahoe"
+  },
+  "reason_code": null,
+  "reason": null,
+  "reason_tags": [],
+  "resolves_with": [],
+  "labels": [
+    "model_generated",
+    "experimental_validation_required",
+    "research_use_only"
+  ],
+  "taint": [
+    "research_use_only"
+  ],
+  "obligations": [
+    "Show the card's warning that experimental validation is required with every result (DS02 CellGemma note).",
+    "Check the assay normalisation against the decoder's training assay before decoding (A2 section 2.2).",
+    "No method paper exists: the method citation is UNVERIFIED and not citable (A2 section 2.2)."
+  ],
+  "unverified_keys": [
+    "request.payload.* (this package's own key names; the runner's prompt format was not read)",
+    "response.body.ranked_tokens (own name; the card says ranked genes marked up or down)",
+    "response.body.decoded (own name)"
+  ],
+  "synthetic": true
+}

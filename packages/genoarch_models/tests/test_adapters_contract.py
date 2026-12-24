@@ -431,7 +431,8 @@ def test_a_blocked_response_has_the_registry_pinned_revision_or_a_label_never_a_
     response = run_ready("alphagenome", operator=operator(kind=OperatorKind.COMMERCIAL), model_revision=None)
     assert response.model_revision == "not_pinned" and response.status == ResponseStatus.BLOCKED_BY_LICENCE
     pinned = run_ready(
-        "alphamissense", operator=operator(kind=OperatorKind.COMMERCIAL, billing_enabled=True), context=EndUserContext(clinical_framing=True), model_revision=None
+        "alphamissense", operator=operator(kind=OperatorKind.COMMERCIAL, billing_enabled=True), context=EndUserContext(clinical_framing=True),
+        model_revision=None,
     )
     assert pinned.model_revision == get_registry().get("alphamissense_v3").revision.pinned
 
