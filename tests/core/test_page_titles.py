@@ -40,3 +40,23 @@ def test_no_two_pages_of_the_site_share_a_title():
         title = page_title(page.name)
         assert title not in seen, f"{page.name} and {seen[title]} both read {title!r}"
         seen[title] = page.name
+
+
+# ---------------------------------------------------------------------------------------------- UX04-10: the Cite heading with scripting off
+def cite_section() -> str:
+    html = (WEB / "index.html").read_text(encoding="utf-8")
+    return re.search(r'<section class="cite-box" id="cite-this".*?</section>', html, re.S).group(0)
+
+
+def test_the_cite_heading_has_a_sentence_under_it_for_a_visitor_without_scripts():
+    section = cite_section()
+    sentence = re.search(r"<noscript>\s*<p[^>]*>(.*?)</p>\s*</noscript>", section, re.S)
+    assert sentence is not None, "UX04-10: the heading stands with nothing under it when scripting is off"
+    assert section.index("</h2>") < section.index("<noscript>") < section.index('id="cite-list"')  # under the heading, before the list the script fills
+    words = sentence.group(1).split()
+    assert len(words) >= 10 and "CITATION.cff" in sentence.group(1)
+
+
+def test_that_sentence_adds_no_address_no_number_and_no_claim_about_the_science():
+    sentence = re.search(r"<noscript>\s*<p[^>]*>(.*?)</p>\s*</noscript>", cite_section(), re.S).group(1)
+    assert not re.search(r"https?://|www\.|\d", sentence)  # the release guard keeps addresses to the files it lists; the sentence has no figure to keep in step
