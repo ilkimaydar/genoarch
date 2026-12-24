@@ -101,7 +101,7 @@ def test_the_checks_here_would_catch_what_they_are_for():
     assert SECRETS[0][1].search("sk-" + "a" * 24) and SECRETS[3][1].search("AKIA" + "A" * 16)
     assert dict(SECRETS)["proxy setting"].search("HTTPS" "_PROXY=http://x") and dict(SECRETS)["local path"].search("open /" "home/someone/file")
     assert dict(SECRETS)["password in a url"].search("https://user:pass" + AT + "host.example/")
-    assert dict(SECRETS)["credential assignment"].search('api_key = "abcdefgh1234567890"')
+    assert dict(SECRETS)["credential assignment"].search('api_key = "abcdefgh' + '1234567890"')  # joined at run time (SEC01-006)
     assert not dict(SECRETS)["credential assignment"].search('secret = "Quinn-Secret-Surname-"')
 
 

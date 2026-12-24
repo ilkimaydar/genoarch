@@ -177,7 +177,7 @@ check("P11", "limits: bytes (text length or the file size given), atoms and resi
 
 check("P12", "every refusal code is documented, messages stay short and do not echo the input", () => {
   assert.ok(Object.keys(P.ERROR_CODES).every((c) => /^E_[A-Z0-9_]+$/.test(c)));
-  const secret = "PATIENT-SYNTHETIC-0001";
+  const secret = ["PATIENT", "SYNTHETIC", "0001"].join("-"); // joined at run time: no key-shaped literal next to the word secret (SEC01-006)
   const r = P.parseStructure(`${secret} is not a structure ${secret}`, {});
   assert.equal(r.ok, false); assert.ok(!r.error.message.includes(secret));
   const r2 = P.parseStructure(caLine(1, 1, 0).slice(0, 30) + secret.slice(0, 8).padStart(8) + caLine(1, 1, 0).slice(38), {});

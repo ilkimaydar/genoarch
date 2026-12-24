@@ -73,7 +73,7 @@ def test_benign_strings_are_not_flagged():
         'token = os.environ["GENOARCH_TOKEN_VALUE_X1"]',
         'password: "${DATABASE_PASSWORD_VALUE}"',
         "hf" + "_" + "x" * 34,
-        "postgres://user:password@localhost:5432/genoarch",
+        "postgres" + "://" + "user" + ":" + "password" + "@" + "localhost:5432/genoarch",  # joined at run time (SEC01-005)
         "https://example.org/a/b/c/d/e/f/g/h/i/j/k/l/m/n/o/p/q/r/s/t",
         "this_is_a_very_long_identifier_name_for_a_function_in_the_core_module",
         "thisIsAVeryLongCamelCaseIdentifierNameForAFunctionInTheCoreModule",
