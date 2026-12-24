@@ -53,7 +53,7 @@ REPORT_RULES: dict[str, str] = {
 
 class TextItem(StrictModel):
     id: TextId
-    text: str = Field(max_length=MODEL_MAX_TEXT_CHARS)
+    text: str = Field(max_length=MODEL_MAX_TEXT_CHARS, repr=False)  # repr=False: a request that is printed or logged by mistake must not print the note
     lang: Optional[LangTag] = None
 
 
@@ -120,7 +120,7 @@ def _plain_json(node: Any, depth: int, budget: list[int]) -> bool:
 class PrivacyRequest(StrictModel):
     case_id: CaseId
     texts: list[TextItem] = Field(default_factory=list, max_length=MAX_TEXTS)
-    fields: Optional[dict[str, Any]] = None
+    fields: Optional[dict[str, Any]] = Field(default=None, repr=False)
     dest: Dest
     gov: GovProjection
     as_of: Optional[IsoDate] = None

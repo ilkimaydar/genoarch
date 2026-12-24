@@ -1,8 +1,9 @@
 """Synthetic note generator and recall harness (SF3 task F3-13, acceptance tests AT-1 to AT-3).
 
 Every note is invented: names, places and organisations come from the shipped SYNTHETIC lists or from the generator-only held-out list (which no
-detector dictionary contains), emails use reserved example domains, phone numbers use the 555-01xx range reserved for fiction, and every text is built
-from a seeded `random.Random`, so the same seed gives the same notes byte for byte.
+detector dictionary contains), emails use reserved example domains, phone numbers end in a 01xx line number after 555 (the 555-0100 to 555-0199 block
+is the one reserved for fiction; the ten-digit forms are not themselves in a reserved block, and that no working number can be formed from them is
+UNVERIFIED), and every text is built from a seeded `random.Random`, so the same seed gives the same notes byte for byte.
 
 WHAT THE NUMBERS MEAN. The harness measures how well these detectors find identifiers that this generator wrote, in sentences this generator built, with
 vocabulary these detectors know. That is a synthetic and partly circular test: it checks that the code does what it was written to do, and it says nothing
@@ -202,17 +203,15 @@ def _standard_note(rng: random.Random, index: int) -> SyntheticNote:
     context, value = _age(rng)
     b.text(context).mark(value, "AGE", "age").text(". ")
     b.text(rng.choice(CLINICAL)).text(" ")
-    kind = index % 4
+    kind = index % 3  # every kind below occurs in a third of the notes, so each has at least 299 examples in the default set (299 of 299 shows 0.990)
     if kind == 0:
         b.text("Features overlap ").distract(rng.choice(EPONYMS), "eponym").text(". ")
+        b.text("See ").mark(_url(rng), "URL_IP", "url_ip").text(". ")
     elif kind == 1:
         b.text("A variant in ").distract(rng.choice(GENES), "gene").text(" was reported. ")
-    elif kind == 2:
-        b.distract(rng.choice(MEASUREMENTS), "measurement").text(" ")
-    else:
         b.text("Lives at ").mark(_street(rng), "PLACE", "street").text(". ")
-    if index % 3 == 0:
-        b.text("See ").mark(_url(rng), "URL_IP", "url_ip").text(". ")
+    else:
+        b.distract(rng.choice(MEASUREMENTS), "measurement").text(" ")
     b.text(rng.choice(CLINICAL))
     return b.done(f"std_{index:04d}", "standard")
 

@@ -62,11 +62,11 @@ def ids_in_order():
     [
         ("/phenopacket/id", "replace"), ("/phenopacket/subject/id", "replace"), ("/phenopacket/subject/alternateIds", "drop"),
         ("/phenopacket/subject/dateOfBirth", "drop"), ("/phenopacket/subject/timeAtLastEncounter", "generalise"), ("/phenopacket/subject/sex", "keep"),
-        ("/phenopacket/subject/karyotypicSex", "drop"), ("/phenopacket/subject/vitalStatus", "drop"), ("/phenopacket/subject/name", "drop"),
+        ("/phenopacket/subject/karyotypicSex", "drop"), ("/phenopacket/subject/vitalStatus", "drop"), ("/phenopacket/subject/<unlisted_field_1>", "drop"),
         ("/phenopacket/phenotypicFeatures", "keep"), ("/phenopacket/interpretations", "drop"), ("/phenopacket/metaData/created", "generalise"),
         ("/phenopacket/metaData/createdBy", "drop"), ("/phenopacket/metaData/submittedBy", "drop"), ("/phenopacket/metaData/externalReferences", "drop"),
-        ("/phenopacket/metaData/other", "drop"), ("/phenopacket/files", "drop"), ("/phenopacket/biosamples", "drop"), ("/phenopacket/measurements", "drop"),
-        ("/phenopacket/unknownTop", "drop"), ("/extra", "drop"),
+        ("/phenopacket/metaData/<unlisted_field_1>", "drop"), ("/phenopacket/files", "drop"), ("/phenopacket/biosamples", "drop"), ("/phenopacket/measurements", "drop"),
+        ("/phenopacket/<unlisted_field_1>", "drop"), ("/<unlisted_field_1>", "drop"),
     ],
 )
 def test_the_hpo_payload_rows_of_a_phenopacket(path, action):
@@ -213,7 +213,7 @@ def test_the_casespec_rows_and_cleaned_copy():
     table = rows(CASESPEC, "hpo+gene")
     assert table["/casespec/case_id"][0] == "replace" and table["/casespec/f1_case_ref"][0] == "drop"
     assert table["/casespec/knowledge_asof"][0] == "generalise" and table["/casespec/phenotype_terms"][0] == "keep"
-    assert table["/casespec/onset_hpo"][0] == "drop" and table["/casespec/pedigree"][0] == "drop" and table["/casespec/zzz"][0] == "drop"
+    assert table["/casespec/onset_hpo"][0] == "drop" and table["/casespec/pedigree"][0] == "drop" and table["/casespec/<unlisted_field_1>"][0] == "drop"
     cleaned = apply_fields(CASESPEC, "hpo+gene", ids_in_order())["casespec"]
     assert cleaned == {
         "case_id": "case_aaaaaaaaaaaa", "schema_version": "2.0", "created_year": 2026, "assembly": "GRCh38", "knowledge_asof": "2026",
@@ -244,7 +244,7 @@ def test_the_casespec_variants_keep_their_keys_only_when_the_payload_carries_var
 def test_a_variant_list_row_per_key_and_the_cleaned_copy():
     table = rows(CASESPEC, "hpo+gene")
     assert table["/variants/0/gene"][0] == "keep" and table["/variants/0/hgvs"][0] == "drop"
-    assert table["/variants/0/zygosity"][0] == "drop" and table["/variants/0/other"][0] == "drop"
+    assert table["/variants/0/zygosity"][0] == "drop" and table["/variants/0/<unlisted_field_1>"][0] == "drop"
     assert apply_fields(CASESPEC, "hpo+gene", ids_in_order())["variants"] == [{"gene": "KMT2D"}]
     assert apply_fields(CASESPEC, "variants", ids_in_order())["variants"] == [{"hgvs": "c.1A>G"}]
 
@@ -410,3 +410,32 @@ def test_a_casespec_variant_key_that_is_not_a_short_code_is_left_out(key):
     cleaned = apply_fields({"casespec": {"variants": [{"key": key}, {"key": "k1"}]}}, "variants", ids_in_order())
     assert cleaned["casespec"]["variants"] == [{"key": "k1"}]
     assert "variants" not in apply_fields({"casespec": {"variants": [{"key": key}]}}, "variants", ids_in_order())["casespec"]
+
+
+# --- keys that are not on the allow-list are never written into a report ---
+
+
+def test_an_unlisted_key_is_numbered_in_key_order_and_its_text_is_not_in_any_row():
+    fields = {
+        "zeta": 1, "alpha mrn 4455667": 2, "phenopacket": {"Jane Smith": 1, "id": "x", "q": 2, "subject": {"jane" + AT + "example.org": 1, "id": "y"}},
+        "variants": [{"gene": "SCN1A", "patient name": "x", "a": 1}],
+    }
+    plan = plan_fields(fields, "hpo")
+    paths = [r.path for r in plan.rows]
+    assert paths.count("/<unlisted_field_1>") == 1 and paths.count("/<unlisted_field_2>") == 1
+    assert "/phenopacket/<unlisted_field_1>" in paths and "/phenopacket/<unlisted_field_2>" in paths
+    assert "/phenopacket/subject/<unlisted_field_1>" in paths and "/variants/0/<unlisted_field_2>" in paths
+    blob = json.dumps([[r.path, r.action, r.rule] for r in plan.rows])
+    for text in ("zeta", "mrn", "Jane", "example.org", "patient name"):
+        assert text not in blob
+    assert len(paths) == len(set(paths))
+
+
+def test_the_numbering_follows_the_sorted_key_order_so_the_rows_do_not_depend_on_insertion_order():
+    forward = {"b": 1, "a": 2, "c": 3}
+    assert plan_fields(forward, "hpo").rows == plan_fields(dict(reversed(list(forward.items()))), "hpo").rows
+
+
+def test_a_key_that_is_a_path_does_not_make_a_path():
+    plan = plan_fields({"phenopacket": {"../casespec/sex": 1, "subject/id": 2}}, "hpo")
+    assert all("casespec" not in r.path and "subject/id" not in r.path for r in plan.rows)

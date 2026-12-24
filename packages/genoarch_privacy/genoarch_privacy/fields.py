@@ -57,6 +57,7 @@ PAYLOAD_NOTE = {
     "variants": "payload variants carries variant strings only (section 4.6)",
     "export": "payload export carries the scored view and gene symbols, not variant strings (section 4.6)",
 }
+VARIANT_KEYS = ("gene", "hgvs", "zygosity")
 PHENOPACKET_DROPPED = ("files", "biosamples", "measurements", "diseases", "medicalActions")
 PHENOPACKET_KEYS = ("id", "subject", "phenotypicFeatures", "interpretations", "metaData", *PHENOPACKET_DROPPED)
 SUBJECT_KEYS = ("id", "alternateIds", "dateOfBirth", "timeAtLastEncounter", "sex", "karyotypicSex", "taxonomy", "vitalStatus")
@@ -272,6 +273,13 @@ def _shaped(path: str, on: bool, shape_ok: bool, action: str, rule: str, bad_rul
     return _flagged(path, on, action, rule, payload)
 
 
+def _unlisted_rows(prefix: str, container: dict, allowed: tuple, rows: list[Row]) -> None:
+    """One row per key that is not on the allow-list. The key itself is never written into a report (a key can hold an identifier), only its place."""
+    unlisted = sorted(k for k in container if k not in allowed)
+    for number in range(1, len(unlisted) + 1):
+        rows.append(Row(f"{prefix}/<unlisted_field_{number}>", "drop", L0_RULE))
+
+
 def _variant_rows(variants: Any, payload: str, flags: dict[str, bool], rows: list[Row]) -> None:
     if not isinstance(variants, list):
         rows.append(Row("/variants", "drop", L0_RULE))
@@ -281,7 +289,7 @@ def _variant_rows(variants: Any, payload: str, flags: dict[str, bool], rows: lis
         if not isinstance(item, dict):
             rows.append(Row(base, "drop", L0_RULE))
             continue
-        for key in sorted(item):
+        for key in sorted(k for k in item if k in VARIANT_KEYS):
             path = f"{base}/{key}"
             if key == "gene":
                 ok = isinstance(item[key], str) and GENE_SYMBOL.match(item[key]) is not None
@@ -289,10 +297,9 @@ def _variant_rows(variants: Any, payload: str, flags: dict[str, bool], rows: lis
             elif key == "hgvs":
                 ok = isinstance(item[key], str) and HGVS_VALUE.match(item[key]) is not None
                 rows.append(_shaped(path, flags["variants"], ok, "keep", "variant string is the payload", "value is not shaped like a variant string", payload))
-            elif key == "zygosity":
-                rows.append(Row(path, "drop", "zygosity is not part of any payload"))
             else:
-                rows.append(Row(path, "drop", L0_RULE))
+                rows.append(Row(path, "drop", "zygosity is not part of any payload"))
+        _unlisted_rows(base, item, VARIANT_KEYS, rows)
 
 
 def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
@@ -303,12 +310,10 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
     fields = fields or {}
     pp = fields.get("phenopacket")
     cs = fields.get("casespec")
-    for key in sorted(k for k in fields if k not in ("phenopacket", "casespec", "variants")):
-        rows.append(Row(f"/{key}", "drop", L0_RULE))
+    _unlisted_rows("", fields, ("phenopacket", "casespec", "variants"), rows)
     age_released = False
     if isinstance(pp, dict):
-        for key in sorted(k for k in pp if k not in PHENOPACKET_KEYS):
-            rows.append(Row(f"/phenopacket/{key}", "drop", L0_RULE))
+        _unlisted_rows("/phenopacket", pp, PHENOPACKET_KEYS, rows)
         for key in ("id",):
             if key in pp:
                 rows.append(Row("/phenopacket/id", "replace", "random case id (F3-06)"))
@@ -340,8 +345,7 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
                     rows.append(Row("/phenopacket/subject/taxonomy", "generalise", "only the taxon id is kept"))
                 else:
                     rows.append(_flagged("/phenopacket/subject/taxonomy", flags["terms"], "keep", "species is not identifying", payload))
-            for key in sorted(k for k in subject if k not in SUBJECT_KEYS):
-                rows.append(Row(f"/phenopacket/subject/{key}", "drop", L0_RULE))
+            _unlisted_rows("/phenopacket/subject", subject, SUBJECT_KEYS, rows)
         meta = pp.get("metaData")
         if isinstance(meta, dict):
             if "created" in meta:
@@ -359,8 +363,7 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
                     rows.append(Row("/phenopacket/metaData/phenopacketSchemaVersion", "drop", PAYLOAD_NOTE[payload]))
                 elif not _is_code(meta["phenopacketSchemaVersion"]):
                     rows.append(Row("/phenopacket/metaData/phenopacketSchemaVersion", "drop", "value is not a short code"))
-            for key in sorted(k for k in meta if k not in METADATA_KEYS):
-                rows.append(Row(f"/phenopacket/metaData/{key}", "drop", L0_RULE))
+            _unlisted_rows("/phenopacket/metaData", meta, METADATA_KEYS, rows)
         if "phenotypicFeatures" in pp:
             rows.append(_flagged("/phenopacket/phenotypicFeatures", flags["terms"], "keep", "scored view (section 4.4)", payload))
         if "interpretations" in pp:
@@ -376,8 +379,7 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
     elif "phenopacket" in fields:
         rows.append(Row("/phenopacket", "drop", L0_RULE))
     if isinstance(cs, dict):
-        for key in sorted(k for k in cs if k not in CASESPEC_KEYS):
-            rows.append(Row(f"/casespec/{key}", "drop", L0_RULE))
+        _unlisted_rows("/casespec", cs, CASESPEC_KEYS, rows)
         for key in CASESPEC_CODE_KEYS:
             if key in cs and not _is_code_value(cs[key]):
                 rows.append(Row(f"/casespec/{key}", "drop", "value is not a short code"))
