@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-phenotyping"
+version = "0.1.0"
+description = "Genoarch Step 1 deterministic parts: lexical text-to-HPO proposer (1a), normalisation (1b) and specificity gate (1d); research use only"
+requires-python = ">=3.10"
+# pydantic is the repository's own floor; genoarch-schema (IMP01) and genoarch-core (numpy only) are the repository's packages, not on an index.
+dependencies = ["pydantic>=2.5", "numpy>=1.24"]
+
+[project.optional-dependencies]
+# tests and tooling only; the floors are the major versions the tests ran with (hypothesis 6.177, jsonschema 4.26)
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_phenotyping*"]
+
+[tool.setuptools.package-data]
+genoarch_phenotyping = ["data/*.json", "schemas/*.json"]
