@@ -1,0 +1,330 @@
+# SYNTHETIC test data for the S19 completeness engine (task IMP17, S19 backlog tasks 3 and 14).
+#
+# Every case built from this file is invented to exercise one rule (or one pair of rules); none describes a real person, report or note. Identifiers
+# start with SYNTH, the gene tokens are made-up (GENEA, GENEB), the HPO ids are real term ids used only as shape-valid codes, and the transcript
+# accession is not a real one. Nothing here is a clinical example.
+#
+# `base` is a case and intake that trigger no rule. `ops` change it: ["set", "case.onset_hpo", null] writes a value at a dotted path (a number in a
+# path is a list index; a missing key of a dictionary is created), ["delete", path] removes a dictionary key. A value of the form {"$ref": name} is
+# replaced by a copy of `fragments.name`.
+#
+# `checks` are the 42 self-test checks of the S19 reference (`S19_examples/s19_selftest.out.txt`: 26 rule cases, 6 schema rejections, 10 ledger, flag,
+# priority, rerun, determinism and hash checks), ported as data; `s19_label` is the line of that file each one corresponds to. One adaptation: the S19
+# reference keeps the prior-testing ledger in the intake object, the shipped models keep it in the case, so the hash check changes an intake field
+# instead of a report year.
+label: "SYNTHETIC - invented to exercise one rule each; not real patient data"
+
+base:
+  case:
+    schema_version: "2.0"
+    case_id: case_synth00001
+    created_year: 2026
+    knowledge_asof: "2026-12-23"
+    f1_case_ref: SYNTH-BASE-0001
+    phenotype_terms:
+      - {hpo_id: "HP:0001250", status: present}
+      - {hpo_id: "HP:0001263", status: present}
+      - {hpo_id: "HP:0001252", status: present}
+      - {hpo_id: "HP:0000252", status: present}
+      - {hpo_id: "HP:0001249", status: present}
+      - {hpo_id: "HP:0001627", status: excluded}
+      - {hpo_id: "HP:0000365", status: excluded}
+    onset_hpo: "HP:0003593"
+    sex: F
+    assembly: GRCh38
+    inheritance_models: [unknown]
+    variants:
+      - {key: "1-100000001-A-G", calls: {P: het}}
+    prior_tests_status: LISTED
+    prior_tests:
+      - test_id: T01
+        method: EXOME
+        analysis_scope: EXOME_OR_GENOME_WIDE
+        gene_count: NOT_APPLICABLE
+        setting: CLINICAL
+        report_year: 2024
+        result: NEGATIVE
+        genome_build: GRCh38
+        design: TRIO
+        reanalysis: NONE_SINCE_REPORT
+        data_available: [REPORT_ON_FILE, VCF, CRAM_OR_BAM, COVERAGE_TABLE]
+        coverage: PER_GENE_TABLE
+      - test_id: T02
+        method: CMA
+        analysis_scope: NOT_APPLICABLE
+        gene_count: NOT_APPLICABLE
+        setting: CLINICAL
+        report_year: 2022
+        result: NEGATIVE
+        genome_build: GRCh37
+        design: PROBAND_ONLY
+        reanalysis: NONE_SINCE_REPORT
+        data_available: [REPORT_ON_FILE]
+        coverage: NONE
+    requested_stages: [case_intake]
+  intake:
+    schema_version: "1.0"
+    f1_gate: OPEN
+    intake_year: 2026
+    phenotyping: {source: CLINICIAN_CODED, last_review_year: 2026}
+    prior_variants_status: NONE_REPORTED
+    prior_variants: []
+    family: {parents_available: BOTH, affected_relatives: NONE, parental_consanguinity: "NO", pedigree: STRUCTURED_AVAILABLE}
+    samples: {proband_dna: "YES", proband_rna_or_tissue: "NO", parent_dna: "YES", affected_relative_dna: "NO", resampling_possible: "YES"}
+    ancestry_status: DECLARED_SELF
+
+# Value pools for the seeded random generator. The HPO ids are real term ids (labels read from the local HPO release 2026-12-09 on 2026-12-23):
+# 0001250 Seizure, 0001263 Global developmental delay, 0001252 Hypotonia, 0000252 Microcephaly, 0001249 Intellectual disability, 0001627 Abnormal heart
+# morphology, 0000365 Hearing impairment, 0001251 Ataxia, 0000750 Delayed speech and language development, 0002650 Scoliosis, 0000316 Hypertelorism,
+# 0000028 Cryptorchidism. Onset ids: 0003593 Infantile, 0003577 Congenital, 0003623 Neonatal, 0011463 Childhood, 0003621 Juvenile, 0003581 Adult, 0003584 Late.
+# The gene tokens and the transcript accession are made up.
+pools:
+  phenotypes: ["HP:0001250", "HP:0001263", "HP:0001252", "HP:0000252", "HP:0001249", "HP:0001627", "HP:0000365", "HP:0001251", "HP:0000750", "HP:0002650", "HP:0000316", "HP:0000028"]
+  onsets: ["HP:0003593", "HP:0003577", "HP:0003623", "HP:0011463", "HP:0003621", "HP:0003581", "HP:0003584"]
+  genes: [GENEA, GENEB, GENEC, GENED, GENEE, GENEF]
+  transcript_prefix: "NM_999000001.1"
+
+fragments:
+  # the prior variant used by the VUS cases; it belongs to T01
+  v01: &v01
+    variant_id: V01
+    test_id: T01
+    gene: GENEA
+    hgvs_g: "chr2:g.200000001C>T"
+    hgvs_c: null
+    assembly: GRCh38
+    reported_class: UNCERTAIN_SIGNIFICANCE
+    zygosity: HET
+    origin: DE_NOVO
+    reported_gene_moi: AD
+    lab_phenotype_fit: FIT
+  v01_list: [*v01]
+  excluded_only:
+    - {hpo_id: "HP:0001627", status: excluded}
+    - {hpo_id: "HP:0000365", status: excluded}
+  two_present:
+    - {hpo_id: "HP:0001250", status: present}
+    - {hpo_id: "HP:0001263", status: present}
+    - {hpo_id: "HP:0001627", status: excluded}
+    - {hpo_id: "HP:0000365", status: excluded}
+  no_raw_data: [REPORT_ON_FILE, COVERAGE_TABLE]
+
+# One reusable operation list: T01 reported as a VUS and listed as V01 (the shipped examples call this "with a VUS").
+op_sets:
+  vus_listed:
+    - [set, case.prior_tests.0.result, VUS_ONLY]
+    - [set, intake.prior_variants_status, LISTED]
+    - [set, intake.prior_variants, {$ref: v01_list}]
+
+checks:
+  # ---- 26 rule cases -------------------------------------------------------------------------------------------------------------
+  - {id: C01, kind: rule_case, s19_label: BASE_complete, ops: [], verdict: READY, flagged: []}
+  - {id: C02, kind: rule_case, s19_label: R01_gate_closed, ops: [[set, intake.f1_gate, CLOSED]], verdict: HOLD, flagged: [[R01, null]]}
+  - {id: C03, kind: rule_case, s19_label: R01_gate_unknown, ops: [[set, intake.f1_gate, UNKNOWN]], verdict: HOLD, flagged: [[R01, null]]}
+  - id: C04
+    kind: rule_case
+    s19_label: R02_nothing_to_analyse
+    ops: [[set, case.phenotype_terms, {$ref: excluded_only}], [set, case.variants, []]]
+    verdict: HOLD
+    flagged: [[R02, null]]
+  - id: C05
+    kind: rule_case
+    s19_label: R03_variants_only
+    ops: [[set, case.phenotype_terms, {$ref: excluded_only}]]
+    verdict: READY_WITH_LIMITS
+    flagged: [[R03, null]]
+  - id: C06
+    kind: rule_case
+    s19_label: R04_two_terms
+    ops: [[set, case.phenotype_terms, {$ref: two_present}]]
+    verdict: READY_WITH_LIMITS
+    flagged: [[R04, null]]
+  - {id: C07, kind: rule_case, s19_label: R05_no_onset, ops: [[set, case.onset_hpo, null]], verdict: READY_WITH_LIMITS, flagged: [[R05, null]]}
+  - {id: C08, kind: rule_case, s19_label: R06_review_unknown, ops: [[set, intake.phenotyping.last_review_year, null]], verdict: READY, flagged: [[R06, null]]}
+  - {id: C09, kind: rule_case, s19_label: R06_review_old, ops: [[set, intake.phenotyping.last_review_year, 2024]], verdict: READY, flagged: [[R06, null]]}
+  - id: C10
+    kind: rule_case
+    s19_label: R07_tests_unknown
+    ops: [[set, case.prior_tests_status, UNKNOWN], [set, case.prior_tests, []]]
+    verdict: READY_WITH_LIMITS
+    flagged: [[R07, null]]
+  - id: C11
+    kind: rule_case
+    s19_label: R07_none_done_is_an_answer
+    ops: [[set, case.prior_tests_status, NONE_DONE], [set, case.prior_tests, []]]
+    verdict: READY
+    flagged: []
+  - {id: C12, kind: rule_case, s19_label: R08_year_unknown, ops: [[set, case.prior_tests.0.report_year, null]], verdict: READY_WITH_LIMITS, flagged: [[R08, T01]]}
+  - id: C13
+    kind: rule_case
+    s19_label: R09_build_unknown
+    ops: [[set, case.prior_tests.1.genome_build, UNKNOWN]]
+    verdict: READY_WITH_LIMITS
+    flagged: [[R09, T02]]
+  - {id: C14, kind: rule_case, s19_label: R10_coverage_unknown, ops: [[set, case.prior_tests.0.coverage, UNKNOWN]], verdict: READY_WITH_LIMITS, flagged: [[R10, T01]]}
+  - id: C15
+    kind: rule_case
+    s19_label: R11_no_raw_data
+    ops: [[set, case.prior_tests.0.data_available, {$ref: no_raw_data}]]
+    verdict: READY
+    flagged: [[R11, T01]]
+  - id: C16
+    kind: rule_case
+    s19_label: R12_variants_status_unknown
+    ops: [[set, intake.prior_variants_status, UNKNOWN]]
+    verdict: READY_WITH_LIMITS
+    flagged: [[R12, null]]
+  - {id: C17, kind: rule_case, s19_label: R12_vus_not_listed, ops: [[set, case.prior_tests.0.result, VUS_ONLY]], verdict: READY_WITH_LIMITS, flagged: [[R12, T01]]}
+  - id: C18
+    kind: rule_case
+    s19_label: R13_assembly_unknown
+    ops: [{$ops: vus_listed}, [set, intake.prior_variants.0.assembly, UNKNOWN]]
+    verdict: READY_WITH_LIMITS
+    flagged: [[R13, V01]]
+  - id: C19
+    kind: rule_case
+    s19_label: R13_origin_unknown
+    ops: [{$ops: vus_listed}, [set, intake.prior_variants.0.origin, UNKNOWN]]
+    verdict: READY
+    flagged: [[R13, V01]]
+  - {id: C20, kind: rule_case, s19_label: R14_parents_unknown, ops: [[set, intake.family.parents_available, UNKNOWN]], verdict: READY_WITH_LIMITS, flagged: [[R14, null]]}
+  - id: C21
+    kind: rule_case
+    s19_label: R15_history_unknown
+    ops: [[set, intake.family.affected_relatives, UNKNOWN]]
+    verdict: READY_WITH_LIMITS
+    flagged: [[R15, null]]
+  - {id: C22, kind: rule_case, s19_label: R16_pedigree_missing, ops: [[set, intake.family.pedigree, NONE]], verdict: READY, flagged: [[R16, null]]}
+  - {id: C23, kind: rule_case, s19_label: R17_samples_unknown, ops: [[set, intake.samples.parent_dna, UNKNOWN]], verdict: READY, flagged: [[R17, null]]}
+  - {id: C24, kind: rule_case, s19_label: R18_ancestry_undeclared, ops: [[set, intake.ancestry_status, NOT_DECLARED]], verdict: READY, flagged: [[R18, null]]}
+  - {id: C25, kind: rule_case, s19_label: R19_assembly_missing, ops: [[set, case.assembly, null]], verdict: READY_WITH_LIMITS, flagged: [[R19, null]]}
+  - {id: C26, kind: rule_case, s19_label: R20_self_reported, ops: [[set, case.prior_tests.0.data_available, []]], verdict: READY, flagged: [[R11, T01], [R20, T01]]}
+
+  # ---- 6 schema rejections: HOLD_SCHEMA, the field path is listed, the offending value never appears ---------------------------------------
+  - id: C27
+    kind: schema_rejection
+    s19_label: "schema:extra_key"
+    ops: [[set, intake.patient_name, SYNTHETIC-NOT-A-NAME]]
+    field: intake.patient_name
+    secret: SYNTHETIC-NOT-A-NAME
+  - id: C28
+    kind: schema_rejection
+    s19_label: "schema:free_text_in_coded_field"
+    ops: [[set, case.prior_tests.0.method, "SYNTH-FREE-TEXT panel at the local hospital"]]
+    field: case_spec.prior_tests.0.method
+    secret: local hospital
+  - id: C29
+    kind: schema_rejection
+    s19_label: "schema:reference_with_spaces"
+    ops: [[set, case.f1_case_ref, "SYNTH Person 01 01 1980"]]
+    field: case_spec.f1_case_ref
+    secret: Person
+  - id: C30
+    kind: schema_rejection
+    s19_label: "schema:full_date_in_year_field"
+    ops: [[set, intake.intake_year, 20260101]]
+    field: intake.intake_year
+    secret: "20260101"
+  - id: C31
+    kind: schema_rejection
+    s19_label: "schema:status_contradicts_list"
+    ops: [[set, case.prior_tests_status, NONE_DONE]]
+    field: case_spec.<model>
+    secret: NONE_DONE
+  - id: C32
+    kind: schema_rejection
+    s19_label: "schema:hgvs_with_free_text"
+    ops: [{$ops: vus_listed}, [set, intake.prior_variants.0.hgvs_g, "chr2:g.200000001C>T synthetic note"]]
+    field: intake.prior_variants.0.hgvs_g
+    secret: synthetic note
+
+  # ---- 10 ledger, flag, priority, rerun, determinism and hash checks ---------------------------------------------------------------------
+  - id: C33
+    kind: ledger
+    s19_label: "elapsed: same year -> SAME_YEAR"
+    ops: [[set, case.prior_tests.0.report_year, 2026], [set, case.prior_tests.1.report_year, 2025]]
+    expect: {T01: {elapsed_class: SAME_YEAR, years_elapsed: 0}}
+  - id: C34
+    kind: ledger
+    s19_label: "elapsed: one calendar year -> POSSIBLY_GT_1Y"
+    ops: [[set, case.prior_tests.0.report_year, 2026], [set, case.prior_tests.1.report_year, 2025]]
+    expect: {T02: {elapsed_class: POSSIBLY_GT_1Y, years_elapsed: 1}}
+  - id: C35
+    kind: ledger
+    s19_label: "elapsed: two calendar years -> GT_1Y with restart at S03"
+    ops: [[set, case.prior_tests.0.report_year, 2024]]
+    expect: {T01: {elapsed_class: GT_1Y, years_elapsed: 2, first_restart_stage: S03}}
+  - id: C36
+    kind: ledger
+    s19_label: "strong_negative: exome-wide negative is a strong negative, CMA is not"
+    ops: []
+    expect: {T01: {strong_negative: true}, T02: {strong_negative: false}}
+  - id: C37
+    kind: prior_variant
+    s19_label: "flags: pre-2015 report, single het in recessive gene and lab misfit all raised, priority HIGH"
+    ops:
+      - {$ops: vus_listed}
+      - [set, intake.prior_variants.0.reported_gene_moi, AR]
+      - [set, intake.prior_variants.0.zygosity, HET]
+      - [set, intake.prior_variants.0.lab_phenotype_fit, MISFIT]
+      - [set, case.prior_tests.0.report_year, 2014]
+    expect: {flags: [REPORTED_AT_OR_BEFORE_ACMG_2015, SINGLE_HET_IN_RECESSIVE_GENE, LAB_PHENOTYPE_MISFIT], priority: HIGH}
+  - id: C38
+    kind: prior_variant
+    s19_label: "priority: reported benign -> LOW"
+    ops: [{$ops: vus_listed}, [set, intake.prior_variants.0.reported_class, BENIGN]]
+    expect: {flags: [], priority: LOW}
+  - id: C39
+    kind: prior_variant
+    s19_label: "priority: VUS with no flags -> MEDIUM"
+    ops: [{$ops: vus_listed}]
+    expect: {flags: [], priority: MEDIUM}
+  - id: C40
+    kind: ledger
+    s19_label: "rerun: updated phenotype and reported variants both listed"
+    ops: [{$ops: vus_listed}, [set, intake.phenotyping.last_review_year, 2026], [set, case.prior_tests.0.report_year, 2025]]
+    expect: {T01: {reasons_include: [PHENOTYPE_UPDATED_SINCE_TEST, VARIANTS_REPORTED]}}
+  - {id: C41, kind: determinism, s19_label: "determinism: two runs give identical canonical JSON", ops: []}
+  - id: C42
+    kind: hash_change
+    s19_label: "hashes: changed intake changes intake_hash but not spec_hash"
+    ops: [[set, intake.family.parents_available, MOTHER_ONLY]]
+
+# Triggers for the pairwise generator: one operation list per rule, chosen so that as many pairs as possible can be set at once. Applying the
+# lists of two rules to the base case gives the pair case; the generator reports which pairs it could not compose and `incompatible` explains each.
+pairwise:
+  triggers:
+    R01: {ops: [[set, intake.f1_gate, CLOSED]], flagged: [R01, null]}
+    R02: {ops: [[set, case.phenotype_terms, {$ref: excluded_only}], [set, case.variants, []]], flagged: [R02, null]}
+    R03: {ops: [[set, case.phenotype_terms, {$ref: excluded_only}]], flagged: [R03, null]}
+    R04: {ops: [[set, case.phenotype_terms, {$ref: two_present}]], flagged: [R04, null]}
+    R05: {ops: [[set, case.onset_hpo, null]], flagged: [R05, null]}
+    R06: {ops: [[set, intake.phenotyping.last_review_year, null]], flagged: [R06, null]}
+    R07: {ops: [[set, case.prior_tests_status, UNKNOWN], [set, case.prior_tests, []]], flagged: [R07, null]}
+    R08: {ops: [[set, case.prior_tests.0.report_year, null]], flagged: [R08, T01]}
+    R09: {ops: [[set, case.prior_tests.1.genome_build, UNKNOWN]], flagged: [R09, T02]}
+    R10: {ops: [[set, case.prior_tests.0.coverage, UNKNOWN]], flagged: [R10, T01]}
+    R11: {ops: [[set, case.prior_tests.0.data_available, {$ref: no_raw_data}]], flagged: [R11, T01]}
+    R12: {ops: [[set, case.prior_tests.1.result, VUS_ONLY]], flagged: [R12, T02]}
+    R13: {ops: [{$ops: vus_listed}, [set, intake.prior_variants.0.assembly, UNKNOWN]], flagged: [R13, V01]}
+    R14: {ops: [[set, intake.family.parents_available, UNKNOWN]], flagged: [R14, null]}
+    R15: {ops: [[set, intake.family.affected_relatives, UNKNOWN]], flagged: [R15, null]}
+    R16: {ops: [[set, intake.family.pedigree, NONE]], flagged: [R16, null]}
+    R17: {ops: [[set, intake.samples.parent_dna, UNKNOWN]], flagged: [R17, null]}
+    R18: {ops: [[set, intake.ancestry_status, NOT_DECLARED]], flagged: [R18, null]}
+    R19: {ops: [[set, case.assembly, null]], flagged: [R19, null]}
+    R20: {ops: [[set, case.prior_tests.1.data_available, []]], flagged: [R20, T02]}
+  # Pairs that cannot be set at once, with the reason. The pairwise test fails if the list and what the generator finds ever differ.
+  incompatible:
+    - {pair: [R02, R03], reason: "R02 needs no variants and R03 needs variants"}
+    - {pair: [R02, R04], reason: "R02 needs no present terms and R04 needs one or two"}
+    - {pair: [R03, R04], reason: "R03 needs no present terms and R04 needs one or two"}
+    - {pair: [R02, R19], reason: "R19 applies only when the case has variants and R02 removes them"}
+    - {pair: [R07, R08], reason: "R07 needs an empty ledger (rule CS-07) so there is no test to leave without a year"}
+    - {pair: [R07, R09], reason: "R07 needs an empty ledger (rule CS-07) so there is no test to leave without a build"}
+    - {pair: [R07, R10], reason: "R07 needs an empty ledger (rule CS-07) so there is no sequencing test to leave without coverage"}
+    - {pair: [R07, R11], reason: "R07 needs an empty ledger (rule CS-07) so there is no test to leave without raw data"}
+    - {pair: [R07, R12], reason: "R07 needs an empty ledger (rule CS-07) so no test can report a variant that is not listed"}
+    - {pair: [R07, R13], reason: "R07 needs an empty ledger (rule CS-07) and a listed variant names a ledger test"}
+    - {pair: [R07, R20], reason: "R07 needs an empty ledger (rule CS-07) so there is no test without a report"}
+    - {pair: [R14, R16], reason: "R16 applies only when relatives are affected or a parent is available; R14 makes the parents unknown"}
