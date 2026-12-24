@@ -232,7 +232,7 @@ def prepare(work: Path) -> Path:
     skip = shutil.ignore_patterns("__pycache__", "*.pyc", ".hypothesis", ".pytest_cache", ".ruff_cache")
     for name in ("genoarch_qa", "tests", "tools"):
         shutil.copytree(ROOT / name, target / name, ignore=skip)
-    for name in ("conftest.py", "pyproject.toml"):
+    for name in ("conftest.py", "pyproject.toml", "README.md"):
         shutil.copy2(ROOT / name, target / name)
     os.symlink(SIBLING, work / "packages" / "genoarch_schema")
     return target
