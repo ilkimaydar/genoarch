@@ -5,13 +5,16 @@ STORE_DIR ?= data/phenopacket-store/$(STORE_TAG)/extracted/$(STORE_TAG)
 EVAL_OUT ?= dist/eval
 PORT ?= 8000
 
-.PHONY: help install data index calibrate parity static literature roadmap test lint check hooks serve docker-build docker-run clean
+.PHONY: help install install-locked data index calibrate parity static literature roadmap test lint check licence-register licence-check hooks serve docker-build docker-run clean
 
 help:             ## list the documented targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:[^#]*## /\t/'
 
 install:          ## install the package with API and dev extras
 	$(PY) -m pip install -e ".[api,dev]"
+
+install-locked:   ## install the exact hash-pinned packages that CI uses (Python 3.12 on Linux or macOS; see CONTRIBUTING.md)
+	$(PY) -m pip install --require-hashes --no-deps -r requirements-dev.lock
 
 data:             ## download pinned HPO release files and Phenopacket Store, verify sha256
 	sh scripts/fetch_data.sh --with-store
@@ -35,19 +38,29 @@ literature:       ## web/data/literature.json and docs/LITERATURE.md from a reco
 roadmap:          ## README status tables from web/data/roadmap.json (edit the data file, then run this)
 	$(PY) scripts/build_roadmap_md.py
 
-test:             ## pytest: core, API, JS parity on the mini fixture
+test:             ## pytest: core, API, JS parity on the mini fixture, then one pytest session for each package under packages/
 	$(PY) -m pytest -q
+	for pkg in packages/*/; do $(PY) -m pytest -q "$$pkg" || exit 1; done
 
 lint:             ## ruff and node --check, as in CI
-	ruff check core api scripts tests
+	ruff check core api scripts tests packages
 	node --check web/js/engine.js
 	node --check web/js/app.js
 	node --check web/js/literature.js
+	node --check web/js/intake_rules.js
+	node --check web/js/intake.js
 	node --check web/js/roadmap.js
+
+licence-register: ## regenerate docs/LICENCE_REGISTER.md from the seed registers of packages/genoarch_resources
+	PYTHONPATH=packages/genoarch_resources $(PY) -m genoarch_resources gen-docs
+
+licence-check:    ## fail when docs/LICENCE_REGISTER.md differs from what the seed registers generate (ENG-005)
+	PYTHONPATH=packages/genoarch_resources $(PY) -m genoarch_resources check
 
 check:            ## lint and test, the same gates as CI
 	$(MAKE) lint
 	$(MAKE) test
+	$(MAKE) licence-check
 
 hooks:            ## install the commit-message check as a local git hook (an existing, different hook is left alone)
 	@hook="$$(git rev-parse --git-path hooks/commit-msg)" && \
