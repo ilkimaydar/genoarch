@@ -1,0 +1,46 @@
+{
+  "adapter": "medgemma",
+  "description": "SYNTHETIC: invented for tests of the adapter contract. It is not the output of any model and carries no real data.",
+  "routes": {
+    "hpo_candidate_terms": {
+      "body": {
+        "candidates": [
+          {
+            "label": "synthetic phenotype A",
+            "span": "synthetic span A",
+            "term_id": "HP:9990001"
+          },
+          {
+            "label": "synthetic phenotype B",
+            "span": null,
+            "term_id": "HP:9990002"
+          },
+          {
+            "label": "synthetic phenotype A again",
+            "span": "synthetic span A2",
+            "term_id": "HP:9990001"
+          },
+          {
+            "label": "synthetic phenotype C",
+            "span": "synthetic span C",
+            "term_id": "HP:9990003"
+          }
+        ]
+      },
+      "status": 200
+    },
+    "literature_summary": {
+      "body": {
+        "text": "SYNTHETIC summary: two invented passages are said to agree on an invented finding."
+      },
+      "status": 200
+    },
+    "report_draft": {
+      "body": {
+        "text": "SYNTHETIC draft: an invented paragraph standing in for a drafted report section."
+      },
+      "status": 200
+    }
+  },
+  "synthetic": true
+}
