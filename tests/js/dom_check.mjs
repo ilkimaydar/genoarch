@@ -54,7 +54,7 @@ async function bootPage(spec) {
   // Sub-resource loading of the page itself (its three scripts and the stylesheet) is answered from web/ and nothing else is reachable:
   // every other request is answered with an empty 404 by this interceptor, so no socket is ever opened.
   const intercept = requestInterceptor((request) => {
-    const m = new URL(request.url).pathname.match(/\/(js\/[a-z]+\.js|css\/app\.css)$/);
+    const m = new URL(request.url).pathname.match(/\/(js\/[a-z0-9]+\.js|css\/app\.css)$/);
     if (m) {
       const type = m[1].endsWith(".js") ? "application/javascript" : "text/css";
       return new Response(readFileSync(join(WEB, m[1])), { status: 200, headers: { "Content-Type": type } });

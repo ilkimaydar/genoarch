@@ -1,0 +1,836 @@
+{
+ "base_commit": "df8f0ad",
+ "mini": {
+  "expected": {
+   "absent-implied": {
+    "diseases": [
+     "1 Epilepsy B OMIM:100002 SCN1A 98% -0.0 Rule out",
+     "2 Focal epilepsy C OMIM:100003 GENEC, GENED 1.8% 0.0 Rule out",
+     "3 CNV D DECIPHER:1 no linked gene 0.2% -0.0 Rule out",
+     "4 Marfan-like A OMIM:100001 FBN1 <0.1% 0.0 Rule out",
+     "5 Zero frequency E OMIM:100004 no linked gene <0.1% 0.0 Rule out",
+     "6 Orphan Marfan ORPHA:200001 FBN1 <0.1% 0.0 Rule out"
+    ],
+    "export_bytes": 11400,
+    "export_sha256": "fd73c06b88ea757738fb3254544a9044e4ce4550841a3c8a190d69675428531a",
+    "genes": [
+     "1SCN1A98% Epilepsy B",
+     "2GENEC0.9% Focal epilepsy C",
+     "3GENED0.9% Focal epilepsy C",
+     "4FBN1<0.1% Marfan-like A; Orphan Marfan"
+    ],
+    "hypotheses": [
+     "No gene outside the top diseases matches two or more specific phenotypes of this patient."
+    ],
+    "next": [
+     "Intellectual disabilitysupports Epilepsy B HP:0001249 0.0149% Present Absent",
+     "Focal-onset seizure HP:0007359 0.005.2% Present Absent",
+     "Disproportionate tall staturesupports CNV D HP:0001519 0.005.1% Present Absent",
+     "Arachnodactylysupports Marfan-like A HP:0001166 0.005.0% Present Absent",
+     "Ectopia lentissupports Marfan-like A HP:0001083 0.005.0% Present Absent",
+     "Ascending tubular aorta aneurysmsupports Marfan-like A HP:0004970 0.005.0% Present Absent"
+    ],
+    "status": "abstained",
+    "summary": "Open-world testNot better than random sets (p = 1.000, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin0.15 bits (5.9% of the maximum); top-1 margin 96%Without a linked gene0.2% of the disease probabilityPhenotypes1 present, 1 absent.SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 2
+   },
+   "abstains": {
+    "diseases": [
+     "1 Marfan-like A OMIM:100001 FBN1 55% 0.0 Rule out",
+     "2 Orphan Marfan ORPHA:200001 FBN1 27% 0.0 Rule out",
+     "3 Zero frequency E OMIM:100004 no linked gene 9.1% -0.0 Rule out",
+     "4 Focal epilepsy C OMIM:100003 GENEC, GENED 8.3% -0.0 Rule out",
+     "5 CNV D DECIPHER:1 no linked gene 0.4% 0.0 Rule out",
+     "6 Epilepsy B OMIM:100002 SCN1A 0.4% 0.0 Rule out"
+    ],
+    "export_bytes": 13621,
+    "export_sha256": "3f30fc64b18c0374a34b8e43b06718de001645e2c70784c81f0abf807aff1639",
+    "genes": [
+     "1FBN182% Marfan-like A; Orphan Marfan",
+     "2GENEC4.1% Focal epilepsy C",
+     "3GENED4.1% Focal epilepsy C",
+     "4SCN1A0.4% Epilepsy B"
+    ],
+    "hypotheses": [
+     "No gene outside the top diseases matches two or more specific phenotypes of this patient."
+    ],
+    "next": [
+     "Disproportionate tall staturesupports Marfan-like A HP:0001519 0.8157% Present Absent",
+     "Arachnodactylysupports Marfan-like A HP:0001166 0.3664% Present Absent",
+     "Ascending tubular aorta aneurysmsupports Marfan-like A HP:0004970 0.2030% Present Absent",
+     "Seizuresupports Epilepsy B HP:0001250 0.026.3% Present Absent",
+     "Focal-onset seizure HP:0007359 0.016.0% Present Absent",
+     "Febrile seizuresupports Epilepsy B HP:0002373 0.015.3% Present Absent",
+     "Intellectual disabilitysupports CNV D HP:0001249 0.015.3% Present Absent"
+    ],
+    "status": "abstained",
+    "summary": "Open-world testNot better than random sets (p = 1.000, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin1.65 bits (64% of the maximum); top-1 margin 29%Without a linked gene9.5% of the disease probabilityPhenotypes2 present, 0 absent. Uninformative terms (annotated to more than 36.8% of the diseases): Myopia (HP:0000545, 50.0%).SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 2
+   },
+   "duplicates-and-fold": {
+    "diseases": [
+     "1 Epilepsy B OMIM:100002 SCN1A 98% -0.0 Rule out",
+     "2 Focal epilepsy C OMIM:100003 GENEC, GENED 1.8% 0.0 Rule out",
+     "3 CNV D DECIPHER:1 no linked gene 0.2% -0.0 Rule out",
+     "4 Marfan-like A OMIM:100001 FBN1 <0.1% 0.0 Rule out",
+     "5 Zero frequency E OMIM:100004 no linked gene <0.1% 0.0 Rule out",
+     "6 Orphan Marfan ORPHA:200001 FBN1 <0.1% 0.0 Rule out"
+    ],
+    "export_bytes": 11473,
+    "export_sha256": "298d41098ff0f9695530ff8b21e85a7fec5d937cd7989181555a90329200fe36",
+    "genes": [
+     "1SCN1A98% Epilepsy B",
+     "2GENEC0.9% Focal epilepsy C",
+     "3GENED0.9% Focal epilepsy C",
+     "4FBN1<0.1% Marfan-like A; Orphan Marfan"
+    ],
+    "hypotheses": [
+     "No gene outside the top diseases matches two or more specific phenotypes of this patient."
+    ],
+    "next": [
+     "Intellectual disabilitysupports Epilepsy B HP:0001249 0.0149% Present Absent",
+     "Focal-onset seizure HP:0007359 0.005.2% Present Absent",
+     "Disproportionate tall staturesupports CNV D HP:0001519 0.005.1% Present Absent",
+     "Arachnodactylysupports Marfan-like A HP:0001166 0.005.0% Present Absent",
+     "Ectopia lentissupports Marfan-like A HP:0001083 0.005.0% Present Absent",
+     "Ascending tubular aorta aneurysmsupports Marfan-like A HP:0004970 0.005.0% Present Absent"
+    ],
+    "status": "abstained",
+    "summary": "Open-world testNot better than random sets (p = 1.000, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin0.15 bits (5.9% of the maximum); top-1 margin 96%Without a linked gene0.2% of the disease probabilityPhenotypes2 present, 0 absent.SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 2
+   },
+   "epilepsy": {
+    "diseases": [
+     "1 Epilepsy B OMIM:100002 SCN1A 93% 528224.7 Rule out",
+     "2 CNV D DECIPHER:1 no linked gene 3.7% 531866.6 Rule out",
+     "3 Focal epilepsy C OMIM:100003 GENEC, GENED 3.7% 126415.9 Rule out",
+     "4 Marfan-like A OMIM:100001 FBN1 <0.1% -536546.5 Rule out",
+     "5 Zero frequency E OMIM:100004 no linked gene <0.1% -212824.8 Rule out",
+     "6 Orphan Marfan ORPHA:200001 FBN1 <0.1% -549191.7 Rule out"
+    ],
+    "export_bytes": 13006,
+    "export_sha256": "3cae072636459c463e8be58077c9facdf1e4bc4928b6242e267fb63a63e3da8b",
+    "genes": [
+     "1SCN1A93% Epilepsy B",
+     "2GENEC1.8% Focal epilepsy C",
+     "3GENED1.8% Focal epilepsy C",
+     "4FBN1<0.1% Marfan-like A; Orphan Marfan"
+    ],
+    "hypotheses": [
+     "No gene outside the top diseases matches two or more specific phenotypes of this patient."
+    ],
+    "next": [
+     "Disproportionate tall staturesupports CNV D HP:0001519 0.046.7% Present Absent",
+     "Focal-onset seizure HP:0007359 0.005.4% Present Absent",
+     "Arachnodactylysupports Marfan-like A HP:0001166 0.005.0% Present Absent",
+     "Ectopia lentissupports Marfan-like A HP:0001083 0.005.0% Present Absent",
+     "Ascending tubular aorta aneurysmsupports Marfan-like A HP:0004970 0.005.0% Present Absent"
+    ],
+    "status": "answered",
+    "summary": "Top geneSCN1A, 93% model confidence, derived from the disease probabilitiesTop diseaseEpilepsy B (OMIM:100002), 93%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin0.46 bits (18% of the maximum); top-1 margin 89%Without a linked gene3.7% of the disease probabilityPhenotypes2 present, 0 absent.SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 2
+   },
+   "marfan": {
+    "diseases": [
+     "1 Orphan Marfan ORPHA:200001 FBN1 51% 27460.9 Rule out",
+     "2 Marfan-like A OMIM:100001 FBN1 47% 24806.6 Rule out",
+     "3 CNV D DECIPHER:1 no linked gene 0.7% 346518.2 Rule out",
+     "4 Zero frequency E OMIM:100004 no linked gene 0.3% -192503.7 Rule out",
+     "5 Focal epilepsy C OMIM:100003 GENEC, GENED 0.3% -192501.1 Rule out",
+     "6 Epilepsy B OMIM:100002 SCN1A <0.1% 0.0 Rule out"
+    ],
+    "export_bytes": 12710,
+    "export_sha256": "76376552d1c6d5f572ec5da2104a4f429896d9534bb639327ac2c91b41821d68",
+    "genes": [
+     "1FBN199% Orphan Marfan; Marfan-like A",
+     "2GENEC0.1% Focal epilepsy C",
+     "3GENED0.1% Focal epilepsy C",
+     "4SCN1A<0.1% Epilepsy B"
+    ],
+    "hypotheses": [
+     "No gene outside the top diseases matches two or more specific phenotypes of this patient."
+    ],
+    "next": [
+     "Disproportionate tall staturesupports Marfan-like A HP:0001519 0.8150% Present Absent",
+     "Ascending tubular aorta aneurysmsupports Marfan-like A HP:0004970 0.2126% Present Absent",
+     "Intellectual disabilitysupports CNV D HP:0001249 0.015.3% Present Absent"
+    ],
+    "status": "answered",
+    "summary": "Top geneFBN1, 99% model confidence, derived from the disease probabilitiesTop diseaseOrphan Marfan (ORPHA:200001), 51%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin1.11 bits (43% of the maximum); top-1 margin 4.3%Without a linked gene1.0% of the disease probabilityPhenotypes2 present, 1 absent.SettingsBlended best-match average, 6 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 3
+   }
+  },
+  "patients": [
+   {
+    "absent": [
+     "HP:0001250"
+    ],
+    "name": "marfan",
+    "present": [
+     "HP:0001166",
+     "HP:0001083"
+    ]
+   },
+   {
+    "absent": [],
+    "name": "epilepsy",
+    "present": [
+     "HP:0002373",
+     "HP:0001249"
+    ]
+   },
+   {
+    "absent": [],
+    "name": "abstains",
+    "present": [
+     "HP:0001083",
+     "HP:0000545"
+    ]
+   },
+   {
+    "absent": [
+     "HP:0001250"
+    ],
+    "name": "absent-implied",
+    "present": [
+     "HP:0002373"
+    ]
+   },
+   {
+    "absent": [],
+    "name": "duplicates-and-fold",
+    "present": [
+     "HP:0001250",
+     "HP:0002373",
+     "HP:0001250"
+    ]
+   }
+  ]
+ },
+ "note": "SYNTHETIC patients only. What the page of commit df8f0ad (the base of IMP13) shows for each list: ranked rows as text, summary, and the sha256 and size of the text 'Copy results as JSON' puts on the clipboard. Made with tests/js/a11y_check.mjs (scenario page_ranking) against an export of that commit's web/, GENOARCH_WEB_DIR set to it. 'mini' runs on the synthetic mini index, 'real' on web/data/index.json.gz with the committed calibration.",
+ "real": {
+  "expected": {
+   "example-marfan-like": {
+    "diseases": [
+     "1 Marfanoid habitus with situs inversus OMIM:609008 no linked gene 26% 6.6 Rule out",
+     "2 Marfan syndrome ORPHA:558 no linked gene 22% 5.3 Rule out",
+     "3 Contractural arachnodactyly, congenital OMIM:121050 FBN2 22% 5.8 Rule out",
+     "4 Marfan syndrome OMIM:154700 FBN1 22% 5.6 Rule out",
+     "5 Marfan lipodystrophy syndrome OMIM:616914 FBN1 4.2% 5.5 Rule out",
+     "6 Congenital contractural arachnodactyly ORPHA:115 FBN2 0.7% 5.3 Rule out",
+     "7 Homocystinuria due to cystathionine beta-synthase deficiency ORPHA:394 CBS 0.7% 4.8 Rule out",
+     "8 Homocystinuria, B6-responsive and nonresponsive types OMIM:236200 CBS 0.6% 5.5 Rule out",
+     "9 Stickler syndrome ORPHA:828 no linked gene 0.3% 4.2 Rule out",
+     "10 Cardiac-valvular Ehlers-Danlos syndrome ORPHA:230851 COL1A2 0.2% 4.2 Rule out",
+     "11 Kyphoscoliotic Ehlers-Danlos syndrome ORPHA:536545 no linked gene 0.2% 4.5 Rule out",
+     "12 Neonatal Marfan syndrome ORPHA:284979 FBN1 0.2% 4.1 Rule out",
+     "13 Loeys-Dietz syndrome 3 OMIM:613795 SMAD3 <0.1% 3.8 Rule out",
+     "14 Ectopia lentis, familial OMIM:129600 FBN1 <0.1% 5.9 Rule out",
+     "15 Boudin-Mortier syndrome OMIM:619543 NPR3 <0.1% 4.6 Rule out"
+    ],
+    "export_bytes": 60669,
+    "export_sha256": "1e55a3c40a53bdf4da86946ddb8f57b34bd4d4a6a2c5a364cbbb3b00ea1176ea",
+    "genes": [
+     "1FBN126% Marfan syndrome; Marfan lipodystrophy syndrome; 15 more",
+     "2FBN223% Contractural arachnodactyly, congenital; Congenital contractural arachnodactyly; 1 more",
+     "3CBS1.2% Homocystinuria due to cystathionine beta-synthase deficiency; Homocystinuria, B6-responsive and nonresponsive types",
+     "4COL1A20.2% Cardiac-valvular Ehlers-Danlos syndrome; Arthrochalasia Ehlers-Danlos syndrome; 7 more",
+     "5SMAD3<0.1% Loeys-Dietz syndrome 3; Loeys-Dietz syndrome; 2 more",
+     "6NPR3<0.1% Boudin-Mortier syndrome",
+     "7PTBP1<0.1% STAD syndrome",
+     "8TGFBR2<0.1% Loeys-Dietz syndrome 2; Loeys-Dietz syndrome; 5 more",
+     "9TGFBR1<0.1% Loeys-Dietz syndrome 1; Loeys-Dietz syndrome; 2 more",
+     "10COL5A1<0.1% Ehlers-danlos syndrome, type I; Classical Ehlers-Danlos syndrome; 1 more",
+     "11TGFB2<0.1% Loeys-Dietz syndrome; Loeys-Dietz syndrome 4; 2 more",
+     "12COL2A1<0.1% Stickler syndrome, type I; Kniest dysplasia; 28 more",
+     "13PLOD1<0.1% Kyphoscoliotic Ehlers-Danlos syndrome due to lysyl hydroxylase 1 deficiency; Ehlers-Danlos syndrome, kyphoscoliotic type, 1",
+     "14SMAD2<0.1% Loeys-Dietz syndrome; Familial thoracic aortic aneurysm and aortic dissection; 2 more",
+     "15FBXO11<0.1% Intellectual developmental disorder with dysmorphic facies and behavioral abnormalities"
+    ],
+    "hypotheses": [
+     "LOXKnown links: Familial thoracic aortic aneurysm and aortic dissection; Aortic aneurysm, familial thoracic 10 4 termsmean matched IC 3.61 Myopia (shares Myopia, IC 3.0, via Aortic aneurysm, familial thoracic 10)Arachnodactyly (shares Arachnodactyly, IC 4.3, via Familial thoracic aortic aneurysm and aortic dissection)Disproportionate tall stature (shares Disproportionate tall stature, IC 5.4, via Aortic aneurysm, familial thoracic 10)Aortic root aneurysm (shares Aortic root aneurysm, IC 5.3, via Aortic aneurysm, familial thoracic 10)",
+     "SMAD2Known links: Loeys-Dietz syndrome; Familial thoracic aortic aneurysm and aortic dissection; Loeys-Dietz syndrome 6 4 termsmean matched IC 3.61 Myopia (shares Myopia, IC 3.0, via Loeys-Dietz syndrome)Arachnodactyly (shares Arachnodactyly, IC 4.3, via Loeys-Dietz syndrome 6)Disproportionate tall stature (shares Disproportionate tall stature, IC 5.4, via Loeys-Dietz syndrome 6)Aortic root aneurysm (shares Aortic root aneurysm, IC 5.3, via Familial thoracic aortic aneurysm and aortic dissection)",
+     "SMAD3Known links: Loeys-Dietz syndrome 3; Loeys-Dietz syndrome; Familial thoracic aortic aneurysm and aortic dissection 4 termsmean matched IC 3.61 Myopia (shares Myopia, IC 3.0, via Loeys-Dietz syndrome)Arachnodactyly (shares Arachnodactyly, IC 4.3, via Loeys-Dietz syndrome 3)Disproportionate tall stature (shares Disproportionate tall stature, IC 5.4, via Loeys-Dietz syndrome 3)Aortic root aneurysm (shares Aortic root aneurysm, IC 5.3, via Familial thoracic aortic aneurysm and aortic dissection)",
+     "TGFB2Known links: Loeys-Dietz syndrome; Loeys-Dietz syndrome 4; Familial thoracic aortic aneurysm and aortic dissection 4 termsmean matched IC 3.61 Myopia (shares Myopia, IC 3.0, via Loeys-Dietz syndrome)Arachnodactyly (shares Arachnodactyly, IC 4.3, via Loeys-Dietz syndrome 4)Disproportionate tall stature (shares Disproportionate tall stature, IC 5.4, via Camurati-engelmann disease, type 2)Aortic root aneurysm (shares Aortic root aneurysm, IC 5.3, via Loeys-Dietz syndrome 4)",
+     "TGFBR1Known links: Loeys-Dietz syndrome 1; Loeys-Dietz syndrome; Familial thoracic aortic aneurysm and aortic dissection 4 termsmean matched IC 3.61 Myopia (shares Myopia, IC 3.0, via Loeys-Dietz syndrome)Arachnodactyly (shares Arachnodactyly, IC 4.3, via Loeys-Dietz syndrome 1)Disproportionate tall stature (shares Disproportionate tall stature, IC 5.4, via Loeys-Dietz syndrome 1)Aortic root aneurysm (shares Aortic root aneurysm, IC 5.3, via Loeys-Dietz syndrome 1)",
+     "TGFBR2Known links: Loeys-Dietz syndrome 2; Loeys-Dietz syndrome; Familial thoracic aortic aneurysm and aortic dissection 4 termsmean matched IC 3.61 Myopia (shares Myopia, IC 3.0, via Loeys-Dietz syndrome)Arachnodactyly (shares Arachnodactyly, IC 4.3, via Loeys-Dietz syndrome 2)Disproportionate tall stature (shares Disproportionate tall stature, IC 5.4, via Loeys-Dietz syndrome 2)Aortic root aneurysm (shares Aortic root aneurysm, IC 5.3, via Loeys-Dietz syndrome 2)",
+     "COL2A1Known links: Stickler syndrome, type I; Kniest dysplasia; Achondrogenesis type 2 4 termsmean matched IC 3.61 Myopia (shares Myopia, IC 3.0, via Stickler syndrome, type I)Ectopia lentis (shares Ectopia lentis, IC 5.3, via Kniest dysplasia)Arachnodactyly (shares Arachnodactyly, IC 4.3, via Stickler syndrome, type I)Disproportionate tall stature (shares Disproportionate tall stature, IC 5.4, via Stickler syndrome, type I)",
+     "B3GALT6Known links: B3GALT6-related spondylodysplastic Ehlers-Danlos syndrome; Spondyloepimetaphyseal dysplasia with joint laxity, type 1, with or without fractures; Ehlers-Danlos syndrome, spondylodysplastic type, 2 4 termsmean matched IC 3.59 Myopia (shares Myopia, IC 3.0, via Spondyloepimetaphyseal dysplasia with joint laxity, type 1, with or without fractures)Ectopia lentis (shares Ectopia lentis, IC 5.3, via Spondyloepimetaphyseal dysplasia with joint laxity, type 1, with or without fractures)Arachnodactyly (shares Arachnodactyly, IC 4.3, via B3GALT6-related spondylodysplastic Ehlers-Danlos syndrome)Aortic root aneurysm (shares Aortic root aneurysm, IC 5.3, via Ehlers-Danlos syndrome, spondylodysplastic type, 2)",
+     "PLOD1Known links: Kyphoscoliotic Ehlers-Danlos syndrome due to lysyl hydroxylase 1 deficiency; Ehlers-Danlos syndrome, kyphoscoliotic type, 1 4 termsmean matched IC 3.43 Myopia (shares Myopia, IC 3.0, via Ehlers-Danlos syndrome, kyphoscoliotic type, 1)Arachnodactyly (shares Arachnodactyly, IC 4.3, via Ehlers-Danlos syndrome, kyphoscoliotic type, 1)Disproportionate tall stature (shares Disproportionate tall stature, IC 5.4, via Ehlers-Danlos syndrome, kyphoscoliotic type, 1)Aortic root aneurysm (shares Aortic aneurysm, IC 4.4, via Kyphoscoliotic Ehlers-Danlos syndrome due to lysyl hydroxylase 1 deficiency)",
+     "HSPG2Known links: 1p36 deletion syndrome; Schwartz-Jampel syndrome; Dyssegmental dysplasia, Silverman-Handmaker type 4 termsmean matched IC 3.43 Myopia (shares Myopia, IC 3.0, via Schwartz-jampel syndrome, type 1)Ectopia lentis (shares Ectopia lentis, IC 5.3, via Schwartz-Jampel syndrome)Disproportionate tall stature (shares Tall stature, IC 4.0, via Dyssegmental dysplasia, Silverman-Handmaker type)Aortic root aneurysm (shares Thoracic aortic aneurysm, IC 4.8, via 1p36 deletion syndrome)"
+    ],
+    "next": [
+     "Congenital contracturesupports Contractural arachnodactyly, congenital HP:0002803 0.6027% Present Absent",
+     "Camptodactyly of fingersupports Contractural arachnodactyly, congenital HP:0100490 0.6027% Present Absent",
+     "Joint contracture of the handsupports Contractural arachnodactyly, congenital HP:0009473 0.6027% Present Absent",
+     "Congenital finger flexion contracturessupports Contractural arachnodactyly, congenital HP:0005879 0.5926% Present Absent",
+     "Elbow flexion contracturesupports Contractural arachnodactyly, congenital HP:0002987 0.5926% Present Absent",
+     "Elbow contracturesupports Contractural arachnodactyly, congenital HP:0034391 0.5926% Present Absent",
+     "Knee flexion contracturesupports Contractural arachnodactyly, congenital HP:0006380 0.5926% Present Absent",
+     "Increased upper to lower segment ratiosupports Contractural arachnodactyly, congenital HP:0012774 0.5926% Present Absent",
+     "Knee contracturesupports Contractural arachnodactyly, congenital HP:0034671 0.5926% Present Absent",
+     "Flexion contracturesupports Contractural arachnodactyly, congenital HP:0001371 0.5537% Present Absent"
+    ],
+    "status": "answered",
+    "summary": "Top geneFBN1, 26% model confidence, derived from the disease probabilitiesTop diseaseMarfanoid habitus with situs inversus (OMIM:609008), 26%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin2.43 bits (18% of the maximum); top-1 margin 3.4%Without a linked gene49% of the disease probabilityPhenotypes5 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 5
+   },
+   "example-nonspecific": {
+    "diseases": [
+     "1 Intellectual developmental disorder, autosomal recessive 7 OMIM:611093 TUSC3 <0.1% 2.4 Rule out",
+     "2 Intellectual developmental disorder, autosomal recessive 51 OMIM:616739 HNMT <0.1% 1.8 Rule out",
+     "3 Intellectual developmental disorder, X-linked 89 OMIM:300848 no linked gene <0.1% 2.2 Rule out",
+     "4 Intellectual developmental disorder, autosomal recessive 2 OMIM:607417 CRBN <0.1% 1.9 Rule out",
+     "5 Glycosylphosphatidylinositol biosynthesis defect 16 OMIM:617816 PIGC <0.1% 2.3 Rule out",
+     "6 Intellectual developmental disorder, X-linked 88 OMIM:300852 no linked gene <0.1% 2.3 Rule out",
+     "7 Intellectual developmental disorder, autosomal recessive 52 OMIM:616887 LMAN2L <0.1% 2.2 Rule out",
+     "8 Intellectual developmental disorder, autosomal dominant 69 OMIM:617863 LMAN2L <0.1% 1.7 Rule out",
+     "9 Intellectual developmental disorder, X-linked 41 OMIM:300849 GDI1 <0.1% 2.1 Rule out",
+     "10 Thumbs, stiff, with brachydactyly type A1 and developmental delay OMIM:188201 no linked gene <0.1% 1.9 Rule out",
+     "11 Dihydropteridine reductase deficiency ORPHA:226 QDPR <0.1% 1.7 Rule out",
+     "12 Intellectual developmental disorder, autosomal dominant 50, with behavioral abnormalities OMIM:617787 NAA15 <0.1% 1.7 Rule out",
+     "13 Chromosome 11P13 deletion syndrome, distal OMIM:616902 no linked gene <0.1% 1.8 Rule out",
+     "14 Chorea, childhood-onset, with psychomotor retardation OMIM:616939 GPR88 <0.1% 2.1 Rule out",
+     "15 Epilepsy, early-onset, 3, with or without developmental delay OMIM:620465 ATP6V0C <0.1% 2.2 Rule out"
+    ],
+    "export_bytes": 37701,
+    "export_sha256": "79e4e54cdcf42ef56c2c8ee542952f9e76511253c8d886b3332061b426e40ae7",
+    "genes": [
+     "1FGFR30.2% Severe achondroplasia-developmental delay-acanthosis nigricans syndrome; Camptodactyly, tall stature, and hearing loss syndrome; 23 more",
+     "2MECP20.2% Atypical Rett syndrome; Intellectual developmental disorder, X-linked syndromic 13; 9 more",
+     "3ARX0.2% Developmental and epileptic encephalopathy 1; Early infantile developmental and epileptic encephalopathy; 9 more",
+     "4SLC2A10.2% GLUT1 deficiency syndrome 1, infantile onset, severe; Classic glucose transporter type 1 deficiency syndrome; 9 more",
+     "5UBE3A0.2% Angelman syndrome due to maternal 15q11q13 deletion; 15q11q13 microduplication syndrome; 4 more",
+     "6PRPS10.2% Arts syndrome; Severe phosphoribosylpyrophosphate synthetase superactivity; 7 more",
+     "7NF10.2% 17q11.2 microduplication syndrome; 17q11 microdeletion syndrome; 8 more",
+     "8PLP10.2% Pelizaeus-Merzbacher disease, classic form; Pelizaeus-Merzbacher disease; 6 more",
+     "9PQBP10.2% X-linked intellectual disability, Sutherland-Haan type; Hamel cerebro-palato-cardiac syndrome; 3 more",
+     "10PTEN0.1% Macrocephaly/autism syndrome; Cowden syndrome 1; 11 more",
+     "11SATB20.1% SATB2-associated syndrome due to a pathogenic variant; 2q32q33 deletion syndrome; 2 more",
+     "12ALDH18A10.1% ALDH18A1-related De Barsy syndrome; Spastic paraplegia 9B, autosomal recessive; 7 more",
+     "13GMPPB0.1% Muscular dystrophy-dystroglycanopathy (congenital with brain and eye anomalies), type A, 14; Congenital muscular dystrophy with intellectual disability; 6 more",
+     "14RAI10.1% 17p11.2 microduplication syndrome; Potocki-Lupski syndrome; 3 more",
+     "15ACTB0.1% Dystonia, juvenile-onset; Developmental malformations-deafness-dystonia syndrome; 6 more"
+    ],
+    "hypotheses": [
+     "No gene outside the top diseases matches two or more specific phenotypes of this patient."
+    ],
+    "next": [
+     "Severe intellectual disabilitysupports Intellectual developmental disorder, autosomal recessive 7 HP:0010864 0.7040% Present Absent",
+     "Delayed speech and language developmentsupports Intellectual developmental disorder, autosomal recessive 51 HP:0000750 0.6250% Present Absent",
+     "Language impairmentsupports Intellectual developmental disorder, autosomal recessive 51 HP:0002463 0.6250% Present Absent",
+     "Motor delaysupports Glycosylphosphatidylinositol biosynthesis defect 16 HP:0001270 0.5832% Present Absent",
+     "Seizuresupports Intellectual developmental disorder, autosomal recessive 2 HP:0001250 0.5349% Present Absent",
+     "Atypical behaviorsupports Intellectual developmental disorder, autosomal recessive 2 HP:0000708 0.5240% Present Absent",
+     "Absent speechsupports Epilepsy, early-onset, 3, with or without developmental delay HP:0001344 0.4724% Present Absent",
+     "Hypotoniasupports Intellectual developmental disorder, autosomal recessive 37 HP:0001252 0.4522% Present Absent",
+     "Aggressive behaviorsupports PCDH19 clustering epilepsy HP:0000718 0.4021% Present Absent",
+     "Microcephalysupports Intellectual developmental disorder, autosomal recessive 51 HP:0000252 0.3519% Present Absent"
+    ],
+    "status": "abstained",
+    "summary": "Open-world testNot better than random sets (p = 0.980, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin12.03 bits (88% of the maximum); top-1 margin <0.1%Without a linked gene18% of the disease probabilityPhenotypes2 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 2
+   },
+   "example-seizures": {
+    "diseases": [
+     "1 Epileptic encephalopathy, early infantile, 52 OMIM:617350 SCN1B 5.3% 6.0 Rule out",
+     "2 Myoclonic epilepsy, familial infantile OMIM:605021 TBC1D24 5.0% 6.3 Rule out",
+     "3 Myoclonic epilepsy of infancy ORPHA:86909 CPLX1, SCN8A, TBC1D24 4.6% 4.5 Rule out",
+     "4 Epilepsy with myoclonic-atonic seizures ORPHA:1942 AP2M1, CHD2, NEXMIF, SCN1A, +3 3.9% 4.0 Rule out",
+     "5 Early infantile developmental and epileptic encephalopathy ORPHA:1934 ARX, CACNA1E, CASK, CDKL5, +17 3.9% 2.5 Rule out",
+     "6 Branched-chain keto acid dehydrogenase kinase deficiency OMIM:614923 BCKDK 3.7% 3.8 Rule out",
+     "7 Developmental and epileptic encephalopathy 119 OMIM:621304 RNU2-2 3.5% 1.8 Rule out",
+     "8 Multiple congenital anomalies-hypotonia-seizures syndrome 2 OMIM:300868 PIGA 3.3% 1.5 Rule out",
+     "9 DYRK1A-related intellectual disability syndrome due to 21q22.13q22.2 microdeletion ORPHA:268261 DYRK1A 3.3% 2.4 Rule out",
+     "10 Genetic epilepsy with febrile seizure plus ORPHA:36387 ADGRV1, CPA6, FGF13, GABRD, +9 2.1% 3.9 Rule out",
+     "11 Dravet syndrome ORPHA:33069 GABRA1, GABRG2, PCDH19, SCN1A, +3 2.1% 3.4 Rule out",
+     "12 Progressive myoclonic epilepsy type 3 ORPHA:263516 KCTD7 2.0% 4.2 Rule out",
+     "13 Neurodevelopmental disorder with seizures, hypotonia, and variable spasticity OMIM:621482 PGBD5 1.8% 3.5 Rule out",
+     "14 Developmental and epileptic encephalopathy 118 OMIM:621250 TMEM63B 1.7% 2.5 Rule out",
+     "15 Epileptic encephalopathy, early infantile, 32 OMIM:616366 KCNA2 1.7% 4.9 Rule out"
+    ],
+    "export_bytes": 56703,
+    "export_sha256": "d2f61126735fc8bd7a5c6757ab439d9bd4a1632634c39039cfae4772e3a640b9",
+    "genes": [
+     "1TBC1D246.6% Myoclonic epilepsy, familial infantile; Myoclonic epilepsy of infancy; 9 more",
+     "2SCN1B6.0% Epileptic encephalopathy, early infantile, 52; Early infantile developmental and epileptic encephalopathy; 8 more",
+     "3BCKDK3.7% Branched-chain keto acid dehydrogenase kinase deficiency",
+     "4RNU2-23.5% Developmental and epileptic encephalopathy 119",
+     "5DYRK1A3.4% DYRK1A-related intellectual disability syndrome due to 21q22.13q22.2 microdeletion; Intellectual developmental disorder, autosomal dominant 7; 1 more",
+     "6PIGA3.3% Multiple congenital anomalies-hypotonia-seizures syndrome 2; Epilepsy of infancy with migrating focal seizures; 4 more",
+     "7KCTD72.1% Progressive myoclonic epilepsy type 3; Epilepsy, progressive myoclonic 3, with or without intracellular inclusions",
+     "8SCN8A1.8% Myoclonic epilepsy of infancy; Self-limited infantile epilepsy; 5 more",
+     "9PGBD51.8% Neurodevelopmental disorder with seizures, hypotonia, and variable spasticity",
+     "10TMEM63B1.7% Developmental and epileptic encephalopathy 118",
+     "11KCNA21.7% Epileptic encephalopathy, early infantile, 32; Non-specific early-onset epileptic encephalopathy",
+     "12TBCD1.7% Early-onset progressive diffuse brain atrophy-microcephaly-muscle weakness-optic atrophy syndrome; Encephalopathy, progressive, early-onset, with brain atrophy and thin corpus callosum",
+     "13GTF3C31.7% Neurodevelopmental disorder with dysmorphic facies, brain anomalies, and seizures",
+     "14INPP4A1.7% Neurodevelopmental disorder with growth impairment, quadriparesis, and poor or absent speech",
+     "15MSL21.6% Karayol-Borroto-Haghshenas neurodevelopmental syndrome"
+    ],
+    "hypotheses": [
+     "CACNA1AKnown links: Familial or sporadic hemiplegic migraine; Epileptic encephalopathy, early infantile, 42; Lennox-Gastaut syndrome 2 termsmean matched IC 2.20 Generalized myoclonic seizure (shares Generalized myoclonic seizure, IC 4.5, via Lennox-Gastaut syndrome)Febrile seizure (within the age range of 3 months to 6 years) (shares Febrile seizure (within the age range of 3 months to 6 years), IC 4.3, via Familial or sporadic hemiplegic migraine)",
+     "CILK1Known links: Epilepsy, juvenile myoclonic, susceptibility to, 10; Juvenile myoclonic epilepsy; Cranioectodermal dysplasia 6 2 termsmean matched IC 2.20 Generalized myoclonic seizure (shares Generalized myoclonic seizure, IC 4.5, via Epilepsy, juvenile myoclonic, susceptibility to, 10)Febrile seizure (within the age range of 3 months to 6 years) (shares Febrile seizure (within the age range of 3 months to 6 years), IC 4.3, via Epilepsy, juvenile myoclonic, susceptibility to, 10)",
+     "CLCN2Known links: Juvenile myoclonic epilepsy; Epilepsy with grand mal seizures on awakening; Leukoencephalopathy with ataxia 2 termsmean matched IC 2.20 Generalized myoclonic seizure (shares Generalized myoclonic seizure, IC 4.5, via Epilepsy with grand mal seizures on awakening)Febrile seizure (within the age range of 3 months to 6 years) (shares Febrile seizure (within the age range of 3 months to 6 years), IC 4.3, via Juvenile myoclonic epilepsy)",
+     "EFHC1Known links: Juvenile absence epilepsy; Juvenile myoclonic epilepsy; Epilepsy, juvenile absence 2 termsmean matched IC 2.20 Generalized myoclonic seizure (shares Generalized myoclonic seizure, IC 4.5, via Epilepsy, juvenile absence)Febrile seizure (within the age range of 3 months to 6 years) (shares Febrile seizure (within the age range of 3 months to 6 years), IC 4.3, via Juvenile absence epilepsy)",
+     "GABRA1Known links: Dravet syndrome; Developmental and epileptic encephalopathy 19; Juvenile myoclonic epilepsy 2 termsmean matched IC 2.20 Generalized myoclonic seizure (shares Generalized myoclonic seizure, IC 4.5, via Dravet syndrome)Febrile seizure (within the age range of 3 months to 6 years) (shares Febrile seizure (within the age range of 3 months to 6 years), IC 4.3, via Developmental and epileptic encephalopathy 19)",
+     "GABRB3Known links: Childhood absence epilepsy; Epileptic encephalopathy, early infantile, 43; Lennox-Gastaut syndrome 2 termsmean matched IC 2.20 Generalized myoclonic seizure (shares Generalized myoclonic seizure, IC 4.5, via Lennox-Gastaut syndrome)Febrile seizure (within the age range of 3 months to 6 years) (shares Febrile seizure (within the age range of 3 months to 6 years), IC 4.3, via Childhood absence epilepsy)",
+     "GALCKnown links: Late-infantile/juvenile Krabbe disease; Infantile Krabbe disease; Krabbe disease 2 termsmean matched IC 2.20 Generalized myoclonic seizure (shares Generalized myoclonic seizure, IC 4.5, via Infantile Krabbe disease)Febrile seizure (within the age range of 3 months to 6 years) (shares Febrile seizure (within the age range of 3 months to 6 years), IC 4.3, via Late-infantile/juvenile Krabbe disease)",
+     "GAMTKnown links: Cerebral creatine deficiency syndrome 2; Guanidinoacetate methyltransferase deficiency 2 termsmean matched IC 2.20 Generalized myoclonic seizure (shares Generalized myoclonic seizure, IC 4.5, via Guanidinoacetate methyltransferase deficiency)Febrile seizure (within the age range of 3 months to 6 years) (shares Febrile seizure (within the age range of 3 months to 6 years), IC 4.3, via Cerebral creatine deficiency syndrome 2)",
+     "KCNQ2Known links: Self-limited infantile epilepsy; Self-limited neonatal epilepsy; Seizures, benign familial neonatal, 1 2 termsmean matched IC 2.20 Generalized myoclonic seizure (shares Generalized myoclonic seizure, IC 4.5, via Self-limited infantile epilepsy)Febrile seizure (within the age range of 3 months to 6 years) (shares Febrile seizure (within the age range of 3 months to 6 years), IC 4.3, via Seizures, benign familial neonatal, 1)",
+     "KCNQ3Known links: Self-limited infantile epilepsy; Juvenile myoclonic epilepsy; Self-limited neonatal epilepsy 2 termsmean matched IC 2.20 Generalized myoclonic seizure (shares Generalized myoclonic seizure, IC 4.5, via Self-limited infantile epilepsy)Febrile seizure (within the age range of 3 months to 6 years) (shares Febrile seizure (within the age range of 3 months to 6 years), IC 4.3, via Self-limited neonatal epilepsy)"
+    ],
+    "next": [
+     "Gait disturbancesupports Myoclonic epilepsy, familial infantile HP:0001288 0.7344% Present Absent",
+     "Motor delaysupports Branched-chain keto acid dehydrogenase kinase deficiency HP:0001270 0.6537% Present Absent",
+     "Hypotoniasupports Epileptic encephalopathy, early infantile, 52 HP:0001252 0.6252% Present Absent",
+     "Hypertoniasupports Epileptic encephalopathy, early infantile, 52 HP:0001276 0.6140% Present Absent",
+     "Language impairmentsupports Branched-chain keto acid dehydrogenase kinase deficiency HP:0002463 0.6045% Present Absent",
+     "Abnormal foot morphologysupports Developmental and epileptic encephalopathy 119 HP:0001760 0.6031% Present Absent",
+     "Abnormal facial shapesupports Developmental and epileptic encephalopathy 119 HP:0001999 0.6033% Present Absent",
+     "Abnormality of eye movementsupports Developmental and epileptic encephalopathy 119 HP:0000496 0.5935% Present Absent",
+     "Abnormality of the genitourinary systemsupports Developmental and epileptic encephalopathy 119 HP:0000119 0.5831% Present Absent",
+     "Delayed speech and language developmentsupports Developmental and epileptic encephalopathy 119 HP:0000750 0.5840% Present Absent"
+    ],
+    "status": "answered",
+    "summary": "Top geneTBC1D24, 6.6% model confidence, derived from the disease probabilitiesTop diseaseEpileptic encephalopathy, early infantile, 52 (OMIM:617350), 5.3%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin6.52 bits (48% of the maximum); top-1 margin 0.3%Without a linked gene4.5% of the disease probabilityPhenotypes4 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 4
+   },
+   "syn1-nf1-like": {
+    "diseases": [
+     "1 Neurofibromatosis, type III, mixed central and peripheral OMIM:162260 no linked gene 24% 8.8 Rule out",
+     "2 Neurofibromatosis, familial spinal OMIM:162210 NF1 19% 9.1 Rule out",
+     "3 Neurofibromatosis, type II OMIM:101000 NF2 11% 7.3 Rule out",
+     "4 Neurofibromatosis, type 1 OMIM:162200 NF1 8.8% 6.5 Rule out",
+     "5 Neurofibromatosis type 1 ORPHA:636 no linked gene 7.8% 6.0 Rule out",
+     "6 Chromosome 17q11.2 deletion syndrome, 1.4-mb OMIM:613675 no linked gene 7.6% 7.6 Rule out",
+     "7 Neurofibromatosis-Noonan syndrome OMIM:601321 NF1 7.4% 7.5 Rule out",
+     "8 17q11 microdeletion syndrome ORPHA:97685 NF1 7.2% 5.4 Rule out",
+     "9 Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion ORPHA:363700 NF1 6.7% 6.3 Rule out",
+     "10 Tuberous sclerosis-2 OMIM:613254 IFNG, TSC2 0.2% 5.5 Rule out",
+     "11 Mismatch repair cancer syndrome 3 OMIM:619097 MSH6 0.2% 6.6 Rule out",
+     "12 Cowden syndrome ORPHA:201 PTEN 0.2% 5.5 Rule out",
+     "13 Tuberous sclerosis complex ORPHA:805 IFNG, TSC1, TSC2 <0.1% 5.0 Rule out",
+     "14 Lymphangioleiomyomatosis ORPHA:538 TSC1, TSC2 <0.1% 5.7 Rule out",
+     "15 Full NF2-related schwannomatosis ORPHA:637 NF2 <0.1% 5.1 Rule out"
+    ],
+    "export_bytes": 51901,
+    "export_sha256": "1dc9d50790a0a59228da8a4c140549aa6bc40e46cee82d6e0345a6c19463cdea",
+    "genes": [
+     "1NF149% Neurofibromatosis, familial spinal; Neurofibromatosis, type 1; 8 more",
+     "2NF211% Neurofibromatosis, type II; Full NF2-related schwannomatosis; 3 more",
+     "3MSH60.2% Mismatch repair cancer syndrome 3; Lynch syndrome; 2 more",
+     "4PTEN0.2% Cowden syndrome; Bannayan-Riley-Ruvalcaba syndrome; 11 more",
+     "5TSC20.1% Tuberous sclerosis-2; Tuberous sclerosis complex; 3 more",
+     "6IFNG0.1% Tuberous sclerosis-2; Tuberous sclerosis complex; 3 more",
+     "7TSC1<0.1% Tuberous sclerosis complex; Lymphangioleiomyomatosis; 3 more",
+     "8AKT1<0.1% Proteus syndrome; Meningioma; 5 more",
+     "9MLH1<0.1% Mismatch repair cancer syndrome 1; Muir-Torre syndrome; 2 more",
+     "10CDKN1B<0.1% Multiple endocrine neoplasia type 4; Multiple endocrine neoplasia type 1; 1 more",
+     "11APC<0.1% Adenomatous polyposis coli; Familial adenomatous polyposis; 9 more",
+     "12MEN1<0.1% Multiple endocrine neoplasia 1; Multiple endocrine neoplasia type 1; 5 more",
+     "13SDHB<0.1% Gastrointestinal stromal tumor; Hereditary pheochromocytoma-paraganglioma; 8 more",
+     "14SDHC<0.1% Gastrointestinal stromal tumor; Hereditary pheochromocytoma-paraganglioma; 5 more",
+     "15KIT<0.1% Gastrointestinal stromal tumor; Gastrointestinal stromal tumor; 9 more"
+    ],
+    "hypotheses": [
+     "AKT1Known links: Proteus syndrome; Meningioma; Colorectal cancer 3 termsmean matched IC 5.68 Cafe-au-lait spot (shares Cafe-au-lait spot, IC 4.3, via Proteus syndrome)Neurofibroma (shares Neurofibroma, IC 6.4, via Meningioma)Lisch nodules (shares Hamartoma of the eye, IC 6.3, via Proteus syndrome)",
+     "MSH6Known links: Mismatch repair cancer syndrome 3; Lynch syndrome; Endometrial carcinoma, somatic 3 termsmean matched IC 5.52 Cafe-au-lait spot (shares Cafe-au-lait spot, IC 4.3, via Mismatch repair cancer syndrome 3)Neurofibroma (shares Fibroma, IC 5.0, via Lynch syndrome)Lisch nodules (shares Lisch nodules, IC 7.2, via Mismatch repair cancer syndrome 3)",
+     "SDHBKnown links: Gastrointestinal stromal tumor; Hereditary pheochromocytoma-paraganglioma; Gastrointestinal stromal tumor 3 termsmean matched IC 5.49 Cafe-au-lait spot (shares Irregular hyperpigmentation, IC 3.8, via Gastrointestinal stromal tumor)Neurofibroma (shares Neurofibroma, IC 6.4, via Gastrointestinal stromal tumor)Lisch nodules (shares Hamartoma of the eye, IC 6.3, via Hereditary pheochromocytoma-paraganglioma)",
+     "SDHCKnown links: Gastrointestinal stromal tumor; Hereditary pheochromocytoma-paraganglioma; Gastrointestinal stromal tumor 3 termsmean matched IC 5.49 Cafe-au-lait spot (shares Irregular hyperpigmentation, IC 3.8, via Gastrointestinal stromal tumor)Neurofibroma (shares Neurofibroma, IC 6.4, via Gastrointestinal stromal tumor)Lisch nodules (shares Hamartoma of the eye, IC 6.3, via Hereditary pheochromocytoma-paraganglioma)",
+     "PTENKnown links: Cowden syndrome; Bannayan-Riley-Ruvalcaba syndrome; Cowden syndrome 1 3 termsmean matched IC 5.24 Cafe-au-lait spot (shares Cafe-au-lait spot, IC 4.3, via Bannayan-Riley-Ruvalcaba syndrome)Neurofibroma (shares Fibroma, IC 5.0, via Cowden syndrome 1)Lisch nodules (shares Hamartoma of the eye, IC 6.3, via Cowden syndrome)",
+     "TSC1Known links: Tuberous sclerosis complex; Lymphangioleiomyomatosis; Tuberous sclerosis-1 3 termsmean matched IC 5.24 Cafe-au-lait spot (shares Cafe-au-lait spot, IC 4.3, via Tuberous sclerosis-1)Neurofibroma (shares Fibroma, IC 5.0, via Tuberous sclerosis-1)Lisch nodules (shares Hamartoma of the eye, IC 6.3, via Lymphangioleiomyomatosis)",
+     "KIF1BKnown links: Hereditary pheochromocytoma-paraganglioma; Pheochromocytoma; Neuroblastoma, susceptibility to 3 termsmean matched IC 5.17 Cafe-au-lait spot (shares Cafe-au-lait spot, IC 4.3, via Pheochromocytoma)Neurofibroma (shares Neoplasm of the peripheral nervous system, IC 4.8, via Pheochromocytoma)Lisch nodules (shares Hamartoma of the eye, IC 6.3, via Hereditary pheochromocytoma-paraganglioma)",
+     "MAXKnown links: Hereditary pheochromocytoma-paraganglioma; Pheochromocytoma; Polydactyly-macrocephaly syndrome 3 termsmean matched IC 5.17 Cafe-au-lait spot (shares Cafe-au-lait spot, IC 4.3, via Pheochromocytoma)Neurofibroma (shares Neoplasm of the peripheral nervous system, IC 4.8, via Pheochromocytoma)Lisch nodules (shares Hamartoma of the eye, IC 6.3, via Hereditary pheochromocytoma-paraganglioma)",
+     "RETKnown links: Hereditary pheochromocytoma-paraganglioma; Pheochromocytoma; Sporadic pheochromocytoma/secreting paraganglioma 3 termsmean matched IC 5.17 Cafe-au-lait spot (shares Cafe-au-lait spot, IC 4.3, via Pheochromocytoma)Neurofibroma (shares Neoplasm of the peripheral nervous system, IC 4.8, via Multiple endocrine neoplasia, type IIB)Lisch nodules (shares Hamartoma of the eye, IC 6.3, via Hereditary pheochromocytoma-paraganglioma)",
+     "TMEM127Known links: Hereditary pheochromocytoma-paraganglioma; Pheochromocytoma 3 termsmean matched IC 5.17 Cafe-au-lait spot (shares Cafe-au-lait spot, IC 4.3, via Pheochromocytoma)Neurofibroma (shares Neoplasm of the peripheral nervous system, IC 4.8, via Pheochromocytoma)Lisch nodules (shares Hamartoma of the eye, IC 6.3, via Hereditary pheochromocytoma-paraganglioma)"
+    ],
+    "next": [
+     "Multiple cafe-au-lait spotssupports Neurofibromatosis, type 1 HP:0007565 0.5832% Present Absent",
+     "Spinal neurofibromasupports Neurofibromatosis, familial spinal HP:0009735 0.5130% Present Absent",
+     "Frecklingsupports Neurofibromatosis, type 1 HP:0001480 0.4737% Present Absent",
+     "Hypertelorismsupports Chromosome 17q11.2 deletion syndrome, 1.4-mb HP:0000316 0.4325% Present Absent",
+     "Abnormality of the endocrine systemsupports Neurofibromatosis, type 1 HP:0000818 0.4321% Present Absent",
+     "Axillary frecklingsupports Neurofibromatosis, type 1 HP:0000997 0.4331% Present Absent",
+     "Cognitive impairmentsupports Neurofibromatosis type 1 HP:0100543 0.4025% Present Absent",
+     "Gliomasupports Neurofibromatosis, type 1 HP:0009733 0.3924% Present Absent",
+     "Vestibular schwannomasupports Neurofibromatosis, type III, mixed central and peripheral HP:0009588 0.3826% Present Absent",
+     "Abnormal cranial nerve morphologysupports Neurofibromatosis, type III, mixed central and peripheral HP:0001291 0.3826% Present Absent"
+    ],
+    "status": "answered",
+    "summary": "Top geneNF1, 49% model confidence, derived from the disease probabilitiesTop diseaseNeurofibromatosis, type III, mixed central and peripheral (OMIM:162260), 24%Open-world testBetter than random phenotype sets (p = 0.010, 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin3.06 bits (22% of the maximum); top-1 margin 5.1%Without a linked gene40% of the disease probabilityPhenotypes3 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 3
+   },
+   "syn2-achondroplasia-like": {
+    "diseases": [
+     "1 Achondroplasia ORPHA:15 FGFR3 49% 6.0 Rule out",
+     "2 Achondroplasia OMIM:100800 FGFR3 47% 5.8 Rule out",
+     "3 Immunoskeletal dysplasia with neurodevelopmental abnormalities OMIM:617425 EXTL3 3.6% 4.1 Rule out",
+     "4 Anauxetic dysplasia 3 OMIM:618853 RMP64 <0.1% 3.3 Rule out",
+     "5 Opsismodysplasia OMIM:258480 INPPL1 <0.1% 2.9 Rule out",
+     "6 Cousin syndrome OMIM:260660 TBX15 <0.1% 3.1 Rule out",
+     "7 SPONASTRIME dysplasia ORPHA:93357 TONSL <0.1% 2.5 Rule out",
+     "8 Robinow syndrome, autosomal dominant 1 OMIM:180700 DVL1, WNT5A <0.1% 2.8 Rule out",
+     "9 Cranioectodermal dysplasia 2 OMIM:613610 WDR35 <0.1% 2.8 Rule out",
+     "10 Peters-plus syndrome OMIM:261540 B3GLCT <0.1% 2.5 Rule out",
+     "11 Smith-Kingsmore syndrome OMIM:616638 MTOR <0.1% 3.2 Rule out",
+     "12 Pallister-Killian syndrome OMIM:601803 no linked gene <0.1% 2.0 Rule out",
+     "13 Cranioectodermal dysplasia 6 OMIM:621337 CILK1 <0.1% 2.5 Rule out",
+     "14 Rhizomelic skeletal dysplasia with or without Pelger-Huet anomaly OMIM:618019 LBR <0.1% 3.2 Rule out",
+     "15 Spondyloepimetaphyseal dysplasia, sponastrime type OMIM:271510 TONSL <0.1% 2.7 Rule out"
+    ],
+    "export_bytes": 52298,
+    "export_sha256": "9d1a57eb02c83b4b1169e3274d95e531fbada30738085d2bdb6e09f6933e87a2",
+    "genes": [
+     "1FGFR396% Achondroplasia; Achondroplasia; 23 more",
+     "2EXTL33.6% Immunoskeletal dysplasia with neurodevelopmental abnormalities; Skeletal dysplasia-T-cell immunodeficiency-developmental delay syndrome",
+     "3RMP64<0.1% Anauxetic dysplasia 3",
+     "4TONSL<0.1% SPONASTRIME dysplasia; Spondyloepimetaphyseal dysplasia, sponastrime type",
+     "5TBX15<0.1% Cousin syndrome; Pelviscapular dysplasia",
+     "6LBR<0.1% Rhizomelic skeletal dysplasia with or without Pelger-Huet anomaly; Greenberg skeletal dysplasia; 4 more",
+     "7INPPL1<0.1% Opsismodysplasia; Schneckenbecken dysplasia; 1 more",
+     "8B3GLCT<0.1% Peters-plus syndrome; Peters plus syndrome",
+     "9WDR35<0.1% Cranioectodermal dysplasia 2; Short rib-polydactyly syndrome, Verma-Naumoff type; 2 more",
+     "10MTOR<0.1% Smith-Kingsmore syndrome; Macrocephaly-intellectual disability-neurodevelopmental disorder-small thorax syndrome; 2 more",
+     "11CILK1<0.1% Cranioectodermal dysplasia 6; Endocrine-cerebroosteodysplasia; 2 more",
+     "12IFT43<0.1% Cranioectodermal dysplasia 3; Cranioectodermal dysplasia; 3 more",
+     "13DHCR24<0.1% Desmosterolosis; Desmosterolosis",
+     "14DVL1<0.1% Robinow syndrome, autosomal dominant 1; Robinow syndrome, autosomal dominant 2; 1 more",
+     "15HDAC6<0.1% Chondrodysplasia with platyspondyly, distinctive brachydactyly, hydrocephaly, and microphthalmia; X-linked dominant chondrodysplasia, Chassaing-Lacombe type"
+    ],
+    "hypotheses": [
+     "ACANKnown links: Spondyloepimetaphyseal dysplasia, aggrecan type; Spondyloepimetaphyseal dysplasia, Aggrecan type; Short stature and advanced bone age, with or without early-onset osteoarthritis and/or osteochondritis dissecans 2 termsmean matched IC 1.93 Frontal bossing (shares Frontal bossing, IC 3.1, via Short stature and advanced bone age, with or without early-onset osteoarthritis and/or osteochondritis dissecans)Rhizomelia (shares Rhizomelia, IC 4.7, via Spondyloepimetaphyseal dysplasia, Aggrecan type)",
+     "ALG9Known links: ALG9-CDG; Congenital disorder of glycosylation, type Il; Gillessen-Kaesbach-Nishimura syndrome 2 termsmean matched IC 1.93 Frontal bossing (shares Frontal bossing, IC 3.1, via Congenital disorder of glycosylation, type Il)Rhizomelia (shares Rhizomelia, IC 4.7, via ALG9-CDG)",
+     "B3GAT3Known links: Multiple joint dislocations, short stature, craniofacial dysmorphism, with or without congenital heart defects 2 termsmean matched IC 1.93 Frontal bossing (shares Frontal bossing, IC 3.1, via Multiple joint dislocations, short stature, craniofacial dysmorphism, with or without congenital heart defects)Rhizomelia (shares Rhizomelia, IC 4.7, via Multiple joint dislocations, short stature, craniofacial dysmorphism, with or without congenital heart defects)",
+     "CEP57Known links: Mosaic variegated aneuploidy syndrome 2; Mosaic variegated aneuploidy syndrome 2 termsmean matched IC 1.93 Frontal bossing (shares Frontal bossing, IC 3.1, via Mosaic variegated aneuploidy syndrome 2)Rhizomelia (shares Rhizomelia, IC 4.7, via Mosaic variegated aneuploidy syndrome 2)",
+     "CHST3Known links: Multiple joint dislocations, short stature, craniofacial dysmorphism, with or without congenital heart defects; Spondyloepiphyseal dysplasia with congenital joint dislocations; CHST3-related skeletal dysplasia 2 termsmean matched IC 1.93 Frontal bossing (shares Frontal bossing, IC 3.1, via Multiple joint dislocations, short stature, craniofacial dysmorphism, with or without congenital heart defects)Rhizomelia (shares Rhizomelia, IC 4.7, via Spondyloepiphyseal dysplasia with congenital joint dislocations)",
+     "CILK1Known links: Cranioectodermal dysplasia 6; Endocrine-cerebroosteodysplasia; Juvenile myoclonic epilepsy 2 termsmean matched IC 1.93 Frontal bossing (shares Frontal bossing, IC 3.1, via Cranioectodermal dysplasia 6)Rhizomelia (shares Rhizomelia, IC 4.7, via Cranioectodermal dysplasia 6)",
+     "COL11A1Known links: Fibrochondrogenesis 1; Autosomal dominant myopia-midfacial retrusion-sensorineural hearing loss-rhizomelic dysplasia syndrome; Fibrochondrogenesis 2 termsmean matched IC 1.93 Frontal bossing (shares Frontal bossing, IC 3.1, via Fibrochondrogenesis 1)Rhizomelia (shares Rhizomelia, IC 4.7, via Fibrochondrogenesis 1)",
+     "COL2A1Known links: Platyspondylic lethal skeletal dysplasia, Torrance type; Achondrogenesis, type II; Kniest dysplasia 2 termsmean matched IC 1.93 Frontal bossing (shares Frontal bossing, IC 3.1, via Achondrogenesis, type II)Rhizomelia (shares Rhizomelia, IC 4.7, via Platyspondylic lethal skeletal dysplasia, Torrance type)",
+     "CRTAPKnown links: Osteogenesis imperfecta, type VII; Cole-Carpenter syndrome 2 termsmean matched IC 1.93 Frontal bossing (shares Frontal bossing, IC 3.1, via Cole-Carpenter syndrome)Rhizomelia (shares Rhizomelia, IC 4.7, via Osteogenesis imperfecta, type VII)",
+     "CSPP1Known links: Joubert syndrome with Jeune asphyxiating thoracic dystrophy; Meckel syndrome; Isolated Joubert syndrome 2 termsmean matched IC 1.93 Frontal bossing (shares Frontal bossing, IC 3.1, via Joubert syndrome with Jeune asphyxiating thoracic dystrophy)Rhizomelia (shares Rhizomelia, IC 4.7, via Joubert syndrome with Jeune asphyxiating thoracic dystrophy)"
+    ],
+    "next": [
+     "Metaphyseal wideningsupports Achondroplasia HP:0003016 0.8252% Present Absent",
+     "Abnormal metaphysis morphologysupports Achondroplasia HP:0000944 0.8252% Present Absent",
+     "Platyspondylysupports Achondroplasia HP:0000926 0.8252% Present Absent",
+     "Polyhydramniossupports Achondroplasia HP:0001561 0.8252% Present Absent",
+     "Abnormal femur morphologysupports Achondroplasia HP:0002823 0.8252% Present Absent",
+     "Abnormal vertebral body morphologysupports Achondroplasia HP:0003312 0.8252% Present Absent",
+     "Radial bowingsupports Achondroplasia HP:0002986 0.8149% Present Absent",
+     "Severe platyspondylysupports Achondroplasia HP:0004565 0.8149% Present Absent",
+     "Choanal stenosissupports Achondroplasia HP:0000452 0.8149% Present Absent",
+     "Ulnar bowingsupports Achondroplasia HP:0003031 0.8149% Present Absent"
+    ],
+    "status": "answered",
+    "summary": "Top geneFGFR3, 96% model confidence, derived from the disease probabilitiesTop diseaseAchondroplasia (ORPHA:15), 49%Open-world testBetter than random phenotype sets (p = 0.040, 100 random patients; borderline: within 0.022 of the 0.05 cutoff, the sampling error at 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin1.23 bits (9.0% of the maximum); top-1 margin 2.8%Without a linked gene<0.1% of the disease probabilityPhenotypes5 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 5
+   },
+   "syn3-nonspecific-neurological": {
+    "diseases": [
+     "1 Epileptic encephalopathy, early infantile, 79 OMIM:618559 GABRA5 <0.1% 2.0 Rule out",
+     "2 Lissencephaly 3 OMIM:611603 TUBA1A <0.1% 1.8 Rule out",
+     "3 Lissencephaly 1 OMIM:607432 PAFAH1B1 <0.1% 1.7 Rule out",
+     "4 Mitochondrial complex V (ATP synthase) deficiency, nuclear type 7 OMIM:620359 ATP5PO <0.1% 2.3 Rule out",
+     "5 Lissencephaly due to TUBA1A mutation ORPHA:171680 TUBA1A <0.1% 1.5 Rule out",
+     "6 Cortical dysplasia, complex, with other brain malformations 1 OMIM:614039 TUBB3 <0.1% 2.1 Rule out",
+     "7 Intellectual developmental disorder, autosomal recessive 57 OMIM:617188 MBOAT7 <0.1% 2.0 Rule out",
+     "8 Leukodystrophy and acquired microcephaly with or without dystonia OMIM:616763 PLEKHG2 <0.1% 2.3 Rule out",
+     "9 Epilepsy, familial focal, with variable foci 4 OMIM:617935 SCN3A <0.1% 2.0 Rule out",
+     "10 Lissencephaly 2 OMIM:257320 RELN <0.1% 2.0 Rule out",
+     "11 Developmental and epileptic encephalopathy 98 OMIM:619605 ATP1A2 <0.1% 1.7 Rule out",
+     "12 Microcephaly, seizures, and developmental delay OMIM:613402 PNKP <0.1% 1.9 Rule out",
+     "13 Epileptic encephalopathy, early infantile, 54 OMIM:617391 HNRNPU <0.1% 1.9 Rule out",
+     "14 Neurodevelopmental disorder with progressive microcephaly, spasticity, and brain abnormalities OMIM:616486 MFSD2A <0.1% 1.9 Rule out",
+     "15 Developmental and epileptic encephalopathy 14 OMIM:614959 KCNT1 <0.1% 1.7 Rule out"
+    ],
+    "export_bytes": 43399,
+    "export_sha256": "23ec4cc897ef86b36431765b82369b5d73694f8a5bb98360d3aa9d383396d868",
+    "genes": [
+     "1MECP20.4% MECP2-related severe neonatal encephalopathy; Intellectual developmental disorder, X-linked syndromic, Lubs type; 9 more",
+     "2ARX0.3% Developmental and epileptic encephalopathy 1; Early infantile developmental and epileptic encephalopathy; 9 more",
+     "3UBE3A0.3% Angelman syndrome due to paternal uniparental disomy of chromosome 15; Angelman syndrome due to maternal 15q11q13 deletion; 4 more",
+     "4GMPPB0.3% Muscular dystrophy-dystroglycanopathy (congenital with brain and eye anomalies), type A, 14; GMPPB-related limb-girdle muscular dystrophy R19; 6 more",
+     "5TBC1D240.2% Developmental and epileptic encephalopathy 16; Progressive myoclonic epilepsy with dystonia; 9 more",
+     "6SLC2A10.2% Epilepsy with myoclonic-atonic seizures; GLUT1 deficiency syndrome 1, infantile onset, severe; 9 more",
+     "7GRIN10.2% Bilateral generalized polymicrogyria; Developmental and epileptic encephalopathy 101; 3 more",
+     "8ASPA0.2% Mild Canavan disease; Canavan disease; 1 more",
+     "9TUBA1A0.2% Lissencephaly 3; Lissencephaly due to TUBA1A mutation; 3 more",
+     "10TUBB30.2% Cortical dysplasia, complex, with other brain malformations 1; Tubulinopathy-associated dysgyria; 3 more",
+     "11SATB20.2% Glass syndrome; SATB2-associated syndrome due to a chromosomal rearrangement; 2 more",
+     "12CLPB0.2% 3-methylglutaconic aciduria, type VIIA, autosomal dominant; 3-Methylglutaconic aciduria with cataracts, neurologic involvement, and neutropenia; 3 more",
+     "13EPG50.2% Neurodevelopmental disorder with parkinsonism or other movement abnormalities; Vici syndrome; 1 more",
+     "14NALCN0.2% Congenital limbs-face contractures-hypotonia-developmental delay syndrome; Hypotonia, infantile, with psychomotor retardation and characteristic facies 1; 4 more",
+     "15NDE10.2% Lissencephaly 4; Microhydranencephaly; 2 more"
+    ],
+    "hypotheses": [
+     "No gene outside the top diseases matches two or more specific phenotypes of this patient."
+    ],
+    "next": [
+     "Motor delaysupports Epileptic encephalopathy, early infantile, 79 HP:0001270 0.5933% Present Absent",
+     "Delayed speech and language developmentsupports Cortical dysplasia, complex, with other brain malformations 1 HP:0000750 0.5841% Present Absent",
+     "Intellectual disabilitysupports Epileptic encephalopathy, early infantile, 79 HP:0001249 0.5558% Present Absent",
+     "EEG abnormalitysupports Epileptic encephalopathy, early infantile, 54 HP:0002353 0.5328% Present Absent",
+     "Atypical behaviorsupports Epileptic encephalopathy, early infantile, 79 HP:0000708 0.4830% Present Absent",
+     "Delayed gross motor developmentsupports Intellectual developmental disorder, autosomal recessive 57 HP:0002194 0.4824% Present Absent",
+     "Severe intellectual disabilitysupports Epileptic encephalopathy, early infantile, 79 HP:0010864 0.4724% Present Absent",
+     "Thin corpus callosumsupports Epileptic encephalopathy, early infantile, 79 HP:0033725 0.4737% Present Absent",
+     "Abnormal corpus callosum morphologysupports Epileptic encephalopathy, early infantile, 79 HP:0001273 0.4740% Present Absent",
+     "Abnormal cerebral white matter morphologysupports Epileptic encephalopathy, early infantile, 79 HP:0002500 0.4645% Present Absent"
+    ],
+    "status": "abstained",
+    "summary": "Open-world testNot better than random sets (p = 0.950, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin11.56 bits (85% of the maximum); top-1 margin <0.1%Without a linked gene12% of the disease probabilityPhenotypes4 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 4
+   },
+   "syn4-with-absent": {
+    "diseases": [
+     "1 Intellectual developmental disorder, autosomal recessive 82 OMIM:620779 NSUN6 1.3% 4.3 Rule out",
+     "2 2-aminoadipic 2-oxoadipic aciduria ORPHA:79154 DHTKD1 1.2% 4.4 Rule out",
+     "3 15q11.2 microdeletion syndrome ORPHA:261183 NIPA1, NIPA2, TUBG1 1.2% 3.8 Rule out",
+     "4 16p11.2p12.2 microduplication syndrome ORPHA:261204 no linked gene 1.1% 4.2 Rule out",
+     "5 Macrocephaly, acquired, with impaired intellectual development OMIM:618286 NFIB 1.1% 3.9 Rule out",
+     "6 15q11q13 microduplication syndrome ORPHA:238446 UBE3A 1.1% 3.9 Rule out",
+     "7 14q11.2 microduplication syndrome ORPHA:261229 CHD8, SUPT16H 1.1% 3.5 Rule out",
+     "8 Proximal 16p11.2 microduplication syndrome ORPHA:370079 no linked gene 1.1% 2.9 Rule out",
+     "9 Intellectual developmental disorder, autosomal recessive 83 OMIM:621100 KICS2 1.1% 2.8 Rule out",
+     "10 Neurodevelopmental disorder with speech delay and behavioral abnormalities OMIM:621372 UBR5 1.1% 2.4 Rule out",
+     "11 Intellectual developmental disorder with autism and macrocephaly OMIM:615032 CHD8 1.1% 2.6 Rule out",
+     "12 Proximal 16p11.2 microdeletion syndrome ORPHA:261197 SH2B1 1.1% 2.8 Rule out",
+     "13 16p13.11 microduplication syndrome ORPHA:261243 no linked gene 1.0% 3.3 Rule out",
+     "14 Non-specific early-onset epileptic encephalopathy ORPHA:442835 AARS1, ACTL6B, AP3B2, ATP1A2, +50 1.0% 3.1 Rule out",
+     "15 Developmental delay with or without intellectual impairment or behavioral abnormalities OMIM:619575 TAOK1 1.0% 3.2 Rule out"
+    ],
+    "export_bytes": 55936,
+    "export_sha256": "dfa168b17e973baca12203a163dcdbe4613a065f72a2ad795d8d90bc501ffb95",
+    "genes": [
+     "1CHD81.6% 14q11.2 microduplication syndrome; Intellectual developmental disorder with autism and macrocephaly",
+     "2NSUN61.3% Intellectual developmental disorder, autosomal recessive 82",
+     "3RAI11.3% 17p11.2 microduplication syndrome; Potocki-Lupski syndrome; 3 more",
+     "4DHTKD11.2% 2-aminoadipic 2-oxoadipic aciduria; Alpha-aminoadipic and alpha-ketoadipic aciduria; 1 more",
+     "5FMR11.2% Fragile X syndrome; Fragile X syndrome; 4 more",
+     "6SH2B11.2% Proximal 16p11.2 microdeletion syndrome; Distal 16p11.2 microdeletion syndrome; 1 more",
+     "7UBE3A1.2% 15q11q13 microduplication syndrome; Angelman syndrome due to maternal 15q11q13 deletion; 4 more",
+     "8TBX11.1% 22q11.2 duplication syndrome; 22q11.2 deletion syndrome; 5 more",
+     "9SATB21.1% 2q32q33 deletion syndrome; SATB2-associated syndrome due to a pathogenic variant; 2 more",
+     "10NFIB1.1% Macrocephaly, acquired, with impaired intellectual development",
+     "11YY11.1% Gabriele-de Vries syndrome; Gabriele-De vries syndrome; 1 more",
+     "12ADNP1.1% Helsmoortel-van der Aa syndrome; Helsmoortel-Van der Aa syndrome",
+     "13KICS21.1% Intellectual developmental disorder, autosomal recessive 83",
+     "14UBR51.1% Neurodevelopmental disorder with speech delay and behavioral abnormalities",
+     "15EHMT11.0% Kleefstra syndrome 1; Kleefstra syndrome due to 9q34 microdeletion; 1 more"
+    ],
+    "hypotheses": [
+     "-Known links: Prader-Willi syndrome; Wolf-Hirschhorn syndrome; Silver-Russell syndrome 1 2 termsmean matched IC 2.53 Autism (shares Autism, IC 4.1, via Prader-Willi syndrome)Attention deficit hyperactivity disorder (shares Attention deficit hyperactivity disorder, IC 3.5, via Prader-Willi syndrome)",
+     "AARS1Known links: Non-specific early-onset epileptic encephalopathy; Trichothiodystrophy; Leukoencephalopathy, hereditary diffuse, with spheroids 2 2 termsmean matched IC 2.53 Autism (shares Autism, IC 4.1, via Non-specific early-onset epileptic encephalopathy)Attention deficit hyperactivity disorder (shares Attention deficit hyperactivity disorder, IC 3.5, via Non-specific early-onset epileptic encephalopathy)",
+     "ACTL6BKnown links: Non-specific early-onset epileptic encephalopathy; Intellectual developmental disorder with severe speech and ambulation defects; Epileptic encephalopathy, early infantile, 76 2 termsmean matched IC 2.53 Autism (shares Autism, IC 4.1, via Non-specific early-onset epileptic encephalopathy)Attention deficit hyperactivity disorder (shares Attention deficit hyperactivity disorder, IC 3.5, via Non-specific early-onset epileptic encephalopathy)",
+     "ADNPKnown links: Helsmoortel-van der Aa syndrome; Helsmoortel-Van der Aa syndrome 2 termsmean matched IC 2.53 Autism (shares Autism, IC 4.1, via Helsmoortel-van der Aa syndrome)Attention deficit hyperactivity disorder (shares Attention deficit hyperactivity disorder, IC 3.5, via Helsmoortel-van der Aa syndrome)",
+     "AMOTL1Known links: Craniofaciocardiohepatic syndrome 2 termsmean matched IC 2.53 Autism (shares Autism, IC 4.1, via Craniofaciocardiohepatic syndrome)Attention deficit hyperactivity disorder (shares Attention deficit hyperactivity disorder, IC 3.5, via Craniofaciocardiohepatic syndrome)",
+     "ANKRD11Known links: 16q24.3 microdeletion syndrome; KBG syndrome; KBG syndrome 2 termsmean matched IC 2.53 Autism (shares Autism, IC 4.1, via 16q24.3 microdeletion syndrome)Attention deficit hyperactivity disorder (shares Attention deficit hyperactivity disorder, IC 3.5, via KBG syndrome)",
+     "AP3B2Known links: Non-specific early-onset epileptic encephalopathy; Developmental and epileptic encephalopathy 48 2 termsmean matched IC 2.53 Autism (shares Autism, IC 4.1, via Non-specific early-onset epileptic encephalopathy)Attention deficit hyperactivity disorder (shares Attention deficit hyperactivity disorder, IC 3.5, via Non-specific early-onset epileptic encephalopathy)",
+     "ARVCFKnown links: 22q11.2 deletion syndrome 2 termsmean matched IC 2.53 Autism (shares Autism, IC 4.1, via 22q11.2 deletion syndrome)Attention deficit hyperactivity disorder (shares Attention deficit hyperactivity disorder, IC 3.5, via 22q11.2 deletion syndrome)",
+     "ASCC3Known links: Intellectual developmental disorder, autosomal recessive 81 2 termsmean matched IC 2.53 Autism (shares Autism, IC 4.1, via Intellectual developmental disorder, autosomal recessive 81)Attention deficit hyperactivity disorder (shares Attention deficit hyperactivity disorder, IC 3.5, via Intellectual developmental disorder, autosomal recessive 81)",
+     "ATP1A2Known links: Non-specific early-onset epileptic encephalopathy; Developmental and epileptic encephalopathy 98; Alternating hemiplegia of childhood 2 termsmean matched IC 2.53 Autism (shares Autism, IC 4.1, via Non-specific early-onset epileptic encephalopathy)Attention deficit hyperactivity disorder (shares Attention deficit hyperactivity disorder, IC 3.5, via Developmental and epileptic encephalopathy 98)"
+    ],
+    "next": [
+     "Motor delaysupports Intellectual developmental disorder, autosomal recessive 82 HP:0001270 0.5647% Present Absent",
+     "Severe intellectual disabilitysupports Intellectual developmental disorder, autosomal recessive 83 HP:0010864 0.5428% Present Absent",
+     "Mild intellectual disabilitysupports Intellectual developmental disorder, autosomal recessive 83 HP:0001256 0.5228% Present Absent",
+     "Delayed gross motor developmentsupports Intellectual developmental disorder, autosomal recessive 83 HP:0002194 0.5127% Present Absent",
+     "Abnormal respiratory system physiologysupports Intellectual developmental disorder, autosomal dominant 77 HP:0002795 0.4924% Present Absent",
+     "Sleep disturbancesupports Intellectual developmental disorder, autosomal recessive 82 HP:0002360 0.4729% Present Absent",
+     "Abnormal facial shapesupports 15q11.2 microdeletion syndrome HP:0001999 0.4635% Present Absent",
+     "Abnormality of movementsupports Proximal 16p11.2 microduplication syndrome HP:0100022 0.4529% Present Absent",
+     "Abnormal testis morphologysupports Neurodevelopmental disorder with speech delay and behavioral abnormalities HP:0000035 0.4527% Present Absent",
+     "Hypertoniasupports Intellectual developmental disorder, autosomal dominant 77 HP:0001276 0.4422% Present Absent"
+    ],
+    "status": "answered",
+    "summary": "Top geneCHD8, 1.6% model confidence, derived from the disease probabilitiesTop diseaseIntellectual developmental disorder, autosomal recessive 82 (OMIM:620779), 1.3%Open-world testBetter than random phenotype sets (p = 0.030, 100 random patients; borderline: within 0.022 of the 0.05 cutoff, the sampling error at 100 random patients). This does not show that the top disease is correct: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin8.16 bits (60% of the maximum); top-1 margin <0.1%Without a linked gene18% of the disease probabilityPhenotypes3 present, 2 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 5
+   },
+   "syn5-forty-terms": {
+    "diseases": [
+     "1 Intellectual developmental disorder, X-linked syndromic 37 OMIM:301118 ZFX 4.1% 1.0 Rule out",
+     "2 Williams syndrome ORPHA:904 BAZ1B, BUD23, CLIP2, DNAJC30, +14 2.5% 0.2 Rule out",
+     "3 Stolerman neurodevelopmental syndrome OMIM:618505 KDM6B 2.4% 0.3 Rule out",
+     "4 22q11.2 deletion syndrome ORPHA:567 ARVCF, COMT, GP1BB, HIRA, +5 1.9% 1.2 Rule out",
+     "5 Neurodevelopmental disorder with behavioral, ear, and skeletal abnormalities OMIM:621263 FEM1B 1.7% 1.9 Rule out",
+     "6 Multiple mitochondrial dysfunctions syndrome 9B OMIM:620887 FDXR 1.6% 1.0 Rule out",
+     "7 Kabuki syndrome 1 OMIM:147920 KDM6A, KMT2D 1.5% 0.8 Rule out",
+     "8 Fanconi anemia ORPHA:84 BRCA1, BRCA2, BRIP1, ERCC4, +19 1.4% 1.5 Rule out",
+     "9 ReNU syndrome OMIM:620851 RNU4-2 1.2% 1.0 Rule out",
+     "10 ALG12-CDG ORPHA:79324 ALG12 1.2% 1.7 Rule out",
+     "11 Alstr\u00f6m syndrome ORPHA:64 ALMS1 1.1% 1.3 Rule out",
+     "12 Peroxisome biogenesis disorder 1A (Zellweger) OMIM:214100 PEX1 1.1% 1.1 Rule out",
+     "13 Neurodevelopmental disorder with hypotonia and dysmorphic facies OMIM:619503 GNB2 1.0% 0.0 Rule out",
+     "14 Williams-Beuren syndrome OMIM:194050 ELN, MLXIPL 0.9% 1.0 Rule out",
+     "15 Wiedemann-Rautenstrauch syndrome ORPHA:3455 POLR3A 0.9% 0.3 Rule out"
+    ],
+    "export_bytes": 228217,
+    "export_sha256": "af8b66153b07124b4e11b987767e7dcc9623e110af396d46dab3082da49f619e",
+    "genes": [
+     "1ZFX4.1% Intellectual developmental disorder, X-linked syndromic 37",
+     "2KDM6B2.4% Stolerman neurodevelopmental syndrome",
+     "3FEM1B1.7% Neurodevelopmental disorder with behavioral, ear, and skeletal abnormalities",
+     "4FDXR1.6% Multiple mitochondrial dysfunctions syndrome 9B; Optic atrophy-ataxia-peripheral neuropathy-global developmental delay syndrome; 1 more",
+     "5ALMS11.4% Alstr\u00f6m syndrome; Alstrom syndrome; 2 more",
+     "6RNU4-21.2% ReNU syndrome; Retinitis pigmentosa",
+     "7ALG121.2% ALG12-CDG; Congenital disorder of glycosylation, type Ig",
+     "8PEX11.1% Peroxisome biogenesis disorder 1A (Zellweger); Zellweger syndrome; 5 more",
+     "9KMT2D1.1% Kabuki syndrome 1; Kabuki syndrome; 1 more",
+     "10GNB21.0% Neurodevelopmental disorder with hypotonia and dysmorphic facies; Sick sinus syndrome 4",
+     "11POLR3A1.0% Wiedemann-Rautenstrauch syndrome; Wiedemann-Rautenstrauch syndrome; 3 more",
+     "12KDM6A0.9% Kabuki syndrome 1; Kabuki syndrome; 1 more",
+     "13MPV170.8% Mitochondrial DNA depletion syndrome 6 (hepatocerebral type); Charcot-Marie-Tooth disease, axonal, type 2EE",
+     "14CHD70.8% Charge syndrome; CHARGE syndrome; 5 more",
+     "15MED160.8% Guillouet-Gordon syndrome"
+    ],
+    "hypotheses": [
+     "LMNAKnown links: Atypical Werner syndrome; Hutchinson-Gilford progeria syndrome; Restrictive dermopathy 17 termsmean matched IC 1.74 Entropion (shares Entropion, IC 6.3, via Restrictive dermopathy)Increased circulating gonadotropin level (shares Abnormal circulating hormone concentration, IC 3.1, via Lipodystrophy, familial partial, type 2)Congenital hypothyroidism (shares Abnormality of the thyroid gland, IC 3.1, via Atypical Werner syndrome)Soft skin (shares Abnormal elasticity of skin, IC 3.7, via Hutchinson-Gilford progeria syndrome)Polyhydramnios (shares Polyhydramnios, IC 3.5, via Restrictive dermopathy)Abnormality of frontal sinus (shares Abnormality of the upper respiratory tract, IC 3.0, via Atypical Werner syndrome)Short femur (shares Abnormal femur morphology, IC 3.3, via Mandibuloacral dysplasia)Increased circulating cortisol level (shares Abnormality of the adrenal glands, IC 4.0, via Restrictive dermopathy)Pes valgus (shares Hindfoot deformity, IC 4.2, via Atypical Werner syndrome)Absence of pubertal development (shares Absence of pubertal development, IC 6.6, via Hutchinson-Gilford progeria syndrome)Chronic sinusitis (shares Abnormality of the upper respiratory tract, IC 3.0, via Atypical Werner syndrome)Ankle clonus (shares Abnormal ankle physiology, IC 4.8, via Hutchinson-Gilford progeria syndrome)Abnormal corneal epithelium morphology (shares Abnormal corneal epithelium morphology, IC 4.3, via Hutchinson-Gilford progeria syndrome)Anorectal anomaly (shares Anorectal anomaly, IC 4.6, via Restrictive dermopathy 2)Epidermal acanthosis (shares Abnormal epidermal morphology, IC 4.4, via Restrictive dermopathy)Abnormal female reproductive system physiology (shares Abnormal female reproductive system physiology, IC 3.5, via Lipodystrophy, familial partial, type 2)Abnormal Bowman capsule morphology (shares Abnormal renal corpuscle morphology, IC 4.1, via Familial partial lipodystrophy, Dunnigan type)",
+     "KRASKnown links: Noonan syndrome; Lynch syndrome; Cardiofaciocutaneous syndrome 1 17 termsmean matched IC 1.57 Facial asymmetry (shares Facial asymmetry, IC 4.0, via Oculoectodermal syndrome)Nasolacrimal duct obstruction (shares Abnormal nasolacrimal system morphology, IC 4.7, via Encephalocraniocutaneous lipomatosis)Increased circulating gonadotropin level (shares Abnormality of the anterior pituitary, IC 3.5, via Lynch syndrome)Congenital hypothyroidism (shares Abnormality of the thyroid gland, IC 3.1, via Lynch syndrome)Soft skin (shares Abnormal elasticity of skin, IC 3.7, via Noonan syndrome 3)Polyhydramnios (shares Polyhydramnios, IC 3.5, via Cardiofaciocutaneous syndrome 1)Abnormality of frontal sinus (shares Abnormality of the upper respiratory tract, IC 3.0, via Lynch syndrome)Peripheral visual field loss (shares Visual field defect, IC 3.9, via Lynch syndrome)Absence of pubertal development (shares Puberty and gonadal disorders, IC 3.0, via Schimmelpenning-Feuerstein-Mims syndrome)Generalized lymphadenopathy (shares Lymphadenopathy, IC 3.9, via Familial pancreatic carcinoma)Chronic sinusitis (shares Abnormality of the upper respiratory tract, IC 3.0, via Lynch syndrome)Increased mean platelet volume (shares Abnormality of thrombocytes, IC 3.1, via Noonan syndrome)Abnormal urine phosphate concentration (shares Abnormal urine phosphate concentration, IC 5.7, via Schimmelpenning-Feuerstein-Mims syndrome)Anorectal anomaly (shares Anorectal anomaly, IC 4.6, via Lynch syndrome)Abnormal female reproductive system physiology (shares Abnormal female reproductive system physiology, IC 3.5, via Noonan syndrome)Hypopituitarism (shares Abnormality of the anterior pituitary, IC 3.5, via Lynch syndrome)Abnormal psychotic pattern (shares Abnormal experience of reality, IC 3.1, via Lynch syndrome)",
+     "TP53Known links: Cushing disease; Li-Fraumeni syndrome; Adrenocortical carcinoma 16 termsmean matched IC 1.55 Increased circulating gonadotropin level (shares Abnormality of the anterior pituitary, IC 3.5, via Adrenocortical carcinoma)Congenital hypothyroidism (shares Abnormality of the thyroid gland, IC 3.1, via Li-Fraumeni syndrome)Soft skin (shares Abnormal elasticity of skin, IC 3.7, via Adrenocortical carcinoma)Abnormality of frontal sinus (shares Abnormality of the upper respiratory tract, IC 3.0, via Nasopharyngeal carcinoma)Short femur (shares Abnormal femur morphology, IC 3.3, via Osteosarcoma)Increased circulating cortisol level (shares Increased circulating cortisol level, IC 5.6, via Adrenocortical carcinoma)Peripheral visual field loss (shares Visual field defect, IC 3.9, via Cushing disease)Absence of pubertal development (shares Puberty and gonadal disorders, IC 3.0, via Bone marrow failure syndrome 5)Generalized lymphadenopathy (shares Lymphadenopathy, IC 3.9, via Familial pancreatic carcinoma)Neoplasm of striated muscle (shares Neoplasm of striated muscle, IC 6.2, via Li-Fraumeni syndrome)Chronic sinusitis (shares Abnormality of the upper respiratory tract, IC 3.0, via Nasopharyngeal carcinoma)Increased mean platelet volume (shares Abnormal platelet morphology, IC 3.1, via Essential thrombocythemia)Anorectal anomaly (shares Anorectal anomaly, IC 4.6, via Li-Fraumeni syndrome)Abnormal female reproductive system physiology (shares Abnormal female reproductive system physiology, IC 3.5, via Cushing disease)Hypopituitarism (shares Hypopituitarism, IC 4.1, via Adrenocortical carcinoma)Abnormal psychotic pattern (shares Abnormal psychotic pattern, IC 4.5, via Cushing disease)",
+     "FLNAKnown links: Frontometaphyseal dysplasia; Otopalatodigital syndrome, type II; Melnick-Needles syndrome 13 termsmean matched IC 1.54 Pierre-Robin sequence (shares Pierre-Robin sequence, IC 5.5, via Otopalatodigital syndrome type 2)Facial asymmetry (shares Facial asymmetry, IC 4.0, via Melnick-Needles syndrome)Otitis media (shares Otitis media, IC 3.6, via Melnick-Needles syndrome)Soft skin (shares Abnormal elasticity of skin, IC 3.7, via Cardiac valvular dysplasia, X-linked)Celiac disease (shares Abnormal small intestine morphology, IC 4.0, via Intestinal pseudoobstruction, neuronal, chronic idiopathic, X-linked)Abnormality of frontal sinus (shares Abnormality of frontal sinus, IC 6.2, via Frontometaphyseal dysplasia)Short femur (shares Abnormal femur morphology, IC 3.3, via Otopalatodigital syndrome, type II)Pes valgus (shares Pes valgus, IC 5.3, via Frontometaphyseal dysplasia)Deviation of the 2nd finger (shares Deviation of the 2nd finger, IC 6.1, via Otopalatodigital syndrome, type II)Deviation of the thumb (shares Deviation of the thumb, IC 5.0, via Otopalatodigital syndrome type 1)Chronic sinusitis (shares Abnormal paranasal sinus morphology, IC 4.1, via Frontometaphyseal dysplasia)Ankle clonus (shares Abnormal ankle physiology, IC 4.8, via Frontometaphyseal dysplasia)Increased mean platelet volume (shares Increased mean platelet volume, IC 5.9, via Intestinal pseudoobstruction, neuronal, chronic idiopathic, X-linked)",
+     "PRKAR1AKnown links: Acrodysostosis 1, with or without hormone resistance; Carney complex; Acrodysostosis 15 termsmean matched IC 1.53 Brachyturricephaly (shares Brachycephaly, IC 3.6, via Acrodysostosis 1, with or without hormone resistance)Increased circulating gonadotropin level (shares Hyperpituitarism, IC 4.4, via Carney complex, type 1)Congenital hypothyroidism (shares Congenital hypothyroidism, IC 5.9, via Acrodysostosis 1, with or without hormone resistance)Soft skin (shares Abnormal elasticity of skin, IC 3.7, via Carney complex, type 1)Abnormality of frontal sinus (shares Abnormal paranasal sinus morphology, IC 4.1, via Carney complex)Short femur (shares Abnormal femur morphology, IC 3.3, via Acrodysostosis)Increased circulating cortisol level (shares Increased circulating cortisol level, IC 5.6, via Carney complex, type 1)Absence of pubertal development (shares Puberty and gonadal disorders, IC 3.0, via Acrodysostosis 1, with or without hormone resistance)Generalized lymphadenopathy (shares Lymphadenopathy, IC 3.9, via Acute promyelocytic leukemia)Chronic sinusitis (shares Abnormal paranasal sinus morphology, IC 4.1, via Carney complex)Increased mean platelet volume (shares Abnormal platelet morphology, IC 3.1, via Acute promyelocytic leukemia)Anorectal anomaly (shares Anorectal anomaly, IC 4.6, via Carney complex)Abnormal female reproductive system physiology (shares Abnormal female reproductive system physiology, IC 3.5, via Acrodysostosis 1, with or without hormone resistance)Hypopituitarism (shares Hypopituitarism, IC 4.1, via Acrodysostosis 1, with or without hormone resistance)Abnormal psychotic pattern (shares Abnormal psychotic pattern, IC 4.5, via Pigmented nodular adrenocortical disease, primary, 1)",
+     "HLA-DRB1Known links: Sarcoidosis; Giant cell arteritis; Sarcoidosis, susceptibility to, 1 15 termsmean matched IC 1.52 Nasolacrimal duct obstruction (shares Abnormal nasolacrimal system morphology, IC 4.7, via Sarcoidosis, susceptibility to, 1)Photophobia (shares Photophobia, IC 3.8, via Sarcoidosis, susceptibility to, 1)Congenital hypothyroidism (shares Hypothyroidism, IC 3.5, via Sarcoidosis)Abnormality of frontal sinus (shares Abnormality of the upper respiratory tract, IC 3.0, via Giant cell arteritis)Increased circulating cortisol level (shares Abnormality of the adrenal glands, IC 4.0, via Sarcoidosis)Peripheral visual field loss (shares Visual field defect, IC 3.9, via Giant cell arteritis)Absence of pubertal development (shares Puberty and gonadal disorders, IC 3.0, via Narcolepsy type 1)Generalized lymphadenopathy (shares Generalized lymphadenopathy, IC 6.6, via Sarcoidosis, susceptibility to, 1)Chronic sinusitis (shares Unusual upper respiratory tract infection, IC 4.2, via Giant cell arteritis)Abnormal corneal epithelium morphology (shares Abnormal corneal epithelium morphology, IC 4.3, via Sarcoidosis)Increased mean platelet volume (shares Abnormal platelet morphology, IC 3.1, via Systemic lupus erythematosus)Abnormal urine phosphate concentration (shares Abnormal urinary electrolyte concentration, IC 4.5, via Sarcoidosis, susceptibility to, 1)Abnormal female reproductive system physiology (shares Abnormal female reproductive system physiology, IC 3.5, via Narcolepsy type 1)Abnormal Bowman capsule morphology (shares Abnormal renal corpuscle morphology, IC 4.1, via Systemic lupus erythematosus)Abnormal psychotic pattern (shares Abnormal psychotic pattern, IC 4.5, via Narcolepsy type 1)",
+     "TERTKnown links: Meningioma; Dyskeratosis congenita; Adrenocortical carcinoma 15 termsmean matched IC 1.43 Increased circulating gonadotropin level (shares Abnormal circulating gonadotropin concentration, IC 4.5, via Meningioma)Congenital hypothyroidism (shares Hypothyroidism, IC 3.5, via Meningioma)Soft skin (shares Abnormal elasticity of skin, IC 3.7, via Adrenocortical carcinoma)Abnormality of frontal sinus (shares Abnormality of the upper respiratory tract, IC 3.0, via Dyskeratosis congenita)Increased circulating cortisol level (shares Increased circulating cortisol level, IC 5.6, via Adrenocortical carcinoma)Peripheral visual field loss (shares Visual field defect, IC 3.9, via Meningioma)Absence of pubertal development (shares Puberty and gonadal disorders, IC 3.0, via Meningioma)Generalized lymphadenopathy (shares Lymphadenopathy, IC 3.9, via Pulmonary fibrosis and/or bone marrow failure, telomere-related, 1)Chronic sinusitis (shares Abnormality of the upper respiratory tract, IC 3.0, via Dyskeratosis congenita)Increased mean platelet volume (shares Abnormal platelet morphology, IC 3.1, via Dyskeratosis congenita, autosomal dominant, 1)Anorectal anomaly (shares Anorectal anomaly, IC 4.6, via Dyskeratosis congenita)Abnormal brain N-acetyl aspartate level by MRS (shares Brain imaging abnormality, IC 4.5, via Meningioma)Abnormal female reproductive system physiology (shares Abnormal female reproductive system physiology, IC 3.5, via Meningioma)Hypopituitarism (shares Hypopituitarism, IC 4.1, via Adrenocortical carcinoma)Abnormal psychotic pattern (shares Abnormal experience of reality, IC 3.1, via Adrenocortical carcinoma)",
+     "TP63Known links: EEC syndrome; Ectrodactyly, ectodermal dysplasia, and cleft lip/palate syndrome 3; Hay-Wells syndrome 14 termsmean matched IC 1.41 Otitis media (shares Otitis media, IC 3.6, via Rapp-Hodgkin syndrome)Nasolacrimal duct obstruction (shares Nasolacrimal duct obstruction, IC 5.4, via Adult syndrome)Photophobia (shares Photophobia, IC 3.8, via Ectrodactyly, ectodermal dysplasia, and cleft lip/palate syndrome 3)Entropion (shares Entropion, IC 6.3, via EEC syndrome)Increased circulating gonadotropin level (shares Increased circulating gonadotropin level, IC 4.8, via Premature ovarian failure 21)Polyhydramnios (shares Polyhydramnios, IC 3.5, via Isolated cleft lip)Abnormality of frontal sinus (shares Abnormality of the upper respiratory tract, IC 3.0, via Ectrodactyly, ectodermal dysplasia, and cleft lip/palate syndrome 3)Increased circulating cortisol level (shares Abnormal circulating hormone concentration, IC 3.1, via Premature ovarian failure 21)Absence of pubertal development (shares Puberty and gonadal disorders, IC 3.0, via Ectrodactyly, ectodermal dysplasia, and cleft lip/palate syndrome 3)Deviation of the thumb (shares Deviation of the thumb, IC 5.0, via EEC syndrome)Chronic sinusitis (shares Abnormality of the upper respiratory tract, IC 3.0, via Ectrodactyly, ectodermal dysplasia, and cleft lip/palate syndrome 3)Abnormal corneal epithelium morphology (shares Abnormal corneal epithelium morphology, IC 4.3, via EEC syndrome)Abnormal female reproductive system physiology (shares Abnormal female reproductive system physiology, IC 3.5, via Premature ovarian failure 21)Hypopituitarism (shares Hypopituitarism, IC 4.1, via Ectrodactyly, ectodermal dysplasia, and cleft lip/palate syndrome 3)",
+     "ALMS1Known links: Alstr\u00f6m syndrome; Alstrom syndrome; Leber congenital amaurosis 14 termsmean matched IC 1.40 Otitis media (shares Otitis media, IC 3.6, via Alstrom syndrome)Photophobia (shares Photophobia, IC 3.8, via Alstrom syndrome)Increased circulating gonadotropin level (shares Abnormality of the anterior pituitary, IC 3.5, via Alstrom syndrome)Congenital hypothyroidism (shares Hypothyroidism, IC 3.5, via Alstrom syndrome)Celiac disease (shares Immunologic hypersensitivity, IC 4.0, via Alstrom syndrome)Abnormality of frontal sinus (shares Abnormal paranasal sinus morphology, IC 4.1, via Alstr\u00f6m syndrome)Increased circulating cortisol level (shares Abnormal circulating hormone concentration, IC 3.1, via Alstrom syndrome)Peripheral visual field loss (shares Peripheral visual field loss, IC 5.9, via Severe early-childhood-onset retinal dystrophy)Abnormal macular pigmentation (shares Abnormal macular pigmentation, IC 5.6, via Severe early-childhood-onset retinal dystrophy)Absence of pubertal development (shares Puberty and gonadal disorders, IC 3.0, via Alstrom syndrome)Chronic sinusitis (shares Sinusitis, IC 4.3, via Alstr\u00f6m syndrome)Abnormal female reproductive system physiology (shares Abnormal female reproductive system physiology, IC 3.5, via Alstrom syndrome)Abnormal Bowman capsule morphology (shares Abnormal renal corpuscle morphology, IC 4.1, via Alstr\u00f6m syndrome)Hypopituitarism (shares Hypopituitarism, IC 4.1, via Alstrom syndrome)",
+     "CHD7Known links: Charge syndrome; CHARGE syndrome; Omenn syndrome 15 termsmean matched IC 1.40 Facial asymmetry (shares Facial asymmetry, IC 4.0, via Charge syndrome)Increased circulating gonadotropin level (shares Abnormality of the anterior pituitary, IC 3.5, via Charge syndrome)Congenital hypothyroidism (shares Hypothyroidism, IC 3.5, via Charge syndrome)Polyhydramnios (shares Polyhydramnios, IC 3.5, via Charge syndrome)Celiac disease (shares Abnormal small intestine morphology, IC 4.0, via Charge syndrome)Abnormality of frontal sinus (shares Abnormality of the upper respiratory tract, IC 3.0, via CHARGE syndrome)Short femur (shares Abnormal femur morphology, IC 3.3, via Charge syndrome)Increased circulating cortisol level (shares Abnormality of the adrenal glands, IC 4.0, via CHARGE syndrome)Absence of pubertal development (shares Absence of pubertal development, IC 6.6, via Normosmic congenital hypogonadotropic hypogonadism)Generalized lymphadenopathy (shares Lymphadenopathy, IC 3.9, via Omenn syndrome)Deviation of the thumb (shares Abnormal thumb morphology, IC 3.0, via Charge syndrome)Chronic sinusitis (shares Abnormality of the upper respiratory tract, IC 3.0, via CHARGE syndrome)Abnormal female reproductive system physiology (shares Abnormal female reproductive system physiology, IC 3.5, via Hypogonadotropic hypogonadism 7 without anosmia)Hypopituitarism (shares Hypopituitarism, IC 4.1, via Charge syndrome)Abnormal psychotic pattern (shares Abnormal experience of reality, IC 3.1, via Normosmic congenital hypogonadotropic hypogonadism)"
+    ],
+    "next": [
+     "Gait disturbancesupports Williams syndrome HP:0001288 0.6538% Present Absent",
+     "Motor delaysupports Intellectual developmental disorder, X-linked syndromic 37 HP:0001270 0.6244% Present Absent",
+     "Increased head circumferencesupports Intellectual developmental disorder, X-linked syndromic 37 HP:0040194 0.6132% Present Absent",
+     "Seizuresupports Intellectual developmental disorder, X-linked syndromic 37 HP:0001250 0.6146% Present Absent",
+     "Macrocephalysupports Intellectual developmental disorder, X-linked syndromic 37 HP:0000256 0.6131% Present Absent",
+     "Delayed speech and language developmentsupports Intellectual developmental disorder, X-linked syndromic 37 HP:0000750 0.6049% Present Absent",
+     "Nystagmussupports Intellectual developmental disorder, X-linked syndromic 37 HP:0000639 0.6039% Present Absent",
+     "Language impairmentsupports Intellectual developmental disorder, X-linked syndromic 37 HP:0002463 0.5950% Present Absent",
+     "Abnormality of the voicesupports Williams syndrome HP:0001608 0.5833% Present Absent",
+     "Feeding difficultiessupports Intellectual developmental disorder, X-linked syndromic 37 HP:0011968 0.5656% Present Absent"
+    ],
+    "status": "abstained",
+    "summary": "Open-world testNot better than random sets (p = 0.475, 100 random patients). This does not show that no disease fits: in the evaluation (case\u2019s own paper in the index) the test abstained for 24.5% of 200 test cases whose disease was in the index, and its p-value barely told those cases from cases with the causal gene\u2019s diseases removed (AUROC 0.538; 0.5 is chance) (Method).Entropy and margin9.17 bits (67% of the maximum); top-1 margin 1.7%Without a linked gene16% of the disease probabilityPhenotypes40 present, 0 absent.SettingsBlended best-match average, 12,865 diseases, T 0.174, absent weight 0.00, fitted values",
+    "terms_in_list": 40
+   }
+  },
+  "patients": [
+   {
+    "absent": [],
+    "name": "example-marfan-like",
+    "present": [
+     "HP:0001166",
+     "HP:0001083",
+     "HP:0002616",
+     "HP:0001519",
+     "HP:0000545"
+    ]
+   },
+   {
+    "absent": [],
+    "name": "example-seizures",
+    "present": [
+     "HP:0002373",
+     "HP:0002123",
+     "HP:0001251",
+     "HP:0001263"
+    ]
+   },
+   {
+    "absent": [],
+    "name": "example-nonspecific",
+    "present": [
+     "HP:0001263",
+     "HP:0001249"
+    ]
+   },
+   {
+    "absent": [],
+    "name": "syn1-nf1-like",
+    "present": [
+     "HP:0000957",
+     "HP:0001067",
+     "HP:0009737"
+    ]
+   },
+   {
+    "absent": [],
+    "name": "syn2-achondroplasia-like",
+    "present": [
+     "HP:0008905",
+     "HP:0000256",
+     "HP:0004322",
+     "HP:0004060",
+     "HP:0002007"
+    ]
+   },
+   {
+    "absent": [],
+    "name": "syn3-nonspecific-neurological",
+    "present": [
+     "HP:0000252",
+     "HP:0001263",
+     "HP:0001250",
+     "HP:0001252"
+    ]
+   },
+   {
+    "absent": [
+     "HP:0001250",
+     "HP:0000252"
+    ],
+    "name": "syn4-with-absent",
+    "present": [
+     "HP:0000717",
+     "HP:0000750",
+     "HP:0007018"
+    ]
+   },
+   {
+    "absent": [],
+    "name": "syn5-forty-terms",
+    "present": [
+     "HP:0011923",
+     "HP:0009468",
+     "HP:0007994",
+     "HP:0011877",
+     "HP:0000579",
+     "HP:0009728",
+     "HP:0025052",
+     "HP:0031264",
+     "HP:0000851",
+     "HP:0000837",
+     "HP:0000977",
+     "HP:0001561",
+     "HP:0009603",
+     "HP:0011495",
+     "HP:0002425",
+     "HP:0008081",
+     "HP:0000201",
+     "HP:0012599",
+     "HP:0003097",
+     "HP:0000388",
+     "HP:0011448",
+     "HP:0002687",
+     "HP:0008002",
+     "HP:0000324",
+     "HP:0000621",
+     "HP:0040075",
+     "HP:0007373",
+     "HP:5200430",
+     "HP:0008322",
+     "HP:0100018",
+     "HP:0008197",
+     "HP:0008940",
+     "HP:0000244",
+     "HP:0011109",
+     "HP:0002608",
+     "HP:0003118",
+     "HP:0030012",
+     "HP:0000613",
+     "HP:0012732",
+     "HP:0025092"
+    ]
+   }
+  ]
+ }
+}

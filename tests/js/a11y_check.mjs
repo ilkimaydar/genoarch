@@ -1,0 +1,280 @@
+// Accessibility and failure-state checks for web/index.html + web/js/*.js under jsdom (IMP13).
+// Usage: node tests/js/a11y_check.mjs <scenario> <spec.json>      (prints one JSON object on stdout)
+//
+// Like tests/js/dom_check.mjs, this boots the real page from web/ with a stubbed network, and nothing else is reachable. It is a separate file so that
+// the accessibility scenarios do not touch the harness the other groups share. jsdom is not a dependency of the repository (see tests/js/conftest.py);
+// the pytest wrappers skip with a message when it is absent.
+//
+// What it can and cannot say. jsdom has no layout engine and no assistive technology: no box is measured, no focus order is computed by the browser and
+// nothing is spoken. The tab order below is computed from the DOM by the rules of the HTML standard (tabindex, disabled, hidden, closed details, one tab
+// stop per radio group), which is a model of what a browser does, not a measurement of it. tools/ of the work folder holds the real-browser run
+// (Chrome for Testing, real Tab key presses) that agrees with this model on the counts the tests pin.
+//
+// Inputs are the synthetic HPO ids of the mini fixture or the SYNTHETIC lists in tests/fixtures/a11y_terms_synthetic.json; no patient data is used.
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const here = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(here, "..", "..");
+// GENOARCH_WEB_DIR points the harness at another copy of web/ (the pre-change export used to make the "before" fixtures); the default is this tree's web/.
+const WEB = process.env.GENOARCH_WEB_DIR || join(ROOT, "web");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const text = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : null);
+const sha256 = (s) => createHash("sha256").update(s).digest("hex");
+
+function jsdomModule() {
+  const prefix = process.env.GENOARCH_JSDOM_PREFIX || "/tmp/imp08_jsdom";
+  return createRequire(join(prefix, "noop.js"))("jsdom");
+}
+const response = (body, status) => new Response(body, { status: status === undefined ? 200 : status });
+
+// What data/calibration.json looks like to the page: "ok" (the committed file), "missing" (HTTP 404), "network" (fetch rejects), "not_json".
+function calibrationResponse(spec) {
+  const kind = spec.calibration || "ok";
+  if (kind === "ok") return response(readFileSync(join(WEB, "data", "calibration.json")));
+  if (kind === "missing") return response("not found", 404);
+  if (kind === "network") throw new TypeError("Failed to fetch");
+  if (kind === "not_json") return response("<!doctype html><title>x</title>", 200);
+  throw new Error("unknown calibration kind " + kind);
+}
+
+// The index as the page fetches it. Modes: "ok" (spec.indexPath), "http404", "http500", "network" (fetch rejects), "garbage" (200 with bytes that are not
+// gzip but start with the gzip magic number, so the decoder fails), "truncated" (the first part of the real file).
+function indexResponse(mode, indexPath) {
+  if (mode === "ok") return response(readFileSync(indexPath));
+  if (mode === "http404") return response("not found", 404);
+  if (mode === "http500") return response("server error", 500);
+  if (mode === "network") throw new TypeError("Failed to fetch");
+  if (mode === "garbage") return response(Buffer.from([0x1f, 0x8b, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]));
+  if (mode === "truncated") { const all = readFileSync(indexPath); return response(all.subarray(0, Math.floor(all.length / 3))); }
+  throw new Error("unknown index mode " + mode);
+}
+
+// The stylesheet as the page gets it. With spec.resolveVars the custom properties are replaced by their values, because jsdom does not resolve var() in
+// getComputedStyle; the contrast sweep needs the real colours.
+function stylesheetText() {
+  return readFileSync(join(WEB, "css", "app.css"), "utf8");
+}
+function resolveCssVars(css) {
+  const tokens = {};
+  for (const m of css.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)) tokens[m[1]] = m[2].trim();
+  const sub = (s) => s.replace(/var\(\s*(--[a-z0-9-]+)\s*(?:,[^)]*)?\)/g, (_, name) => (tokens[name] !== undefined ? tokens[name] : "var(" + name + ")"));
+  let out = css;
+  for (let i = 0; i < 4; i++) out = sub(out);
+  return out;
+}
+
+async function bootPage(spec) {
+  const { JSDOM, VirtualConsole, requestInterceptor } = jsdomModule();
+  const html = readFileSync(join(WEB, "index.html"), "utf8");
+  const errors = [], requests = [], clipboard = [], consoleLines = [];
+  const vc = new VirtualConsole();
+  vc.on("jsdomError", (e) => errors.push(String((e && e.message) || e)));
+  vc.on("error", (...a) => { const line = a.map(String).join(" "); errors.push(line); consoleLines.push("error: " + line); });
+  vc.on("warn", (...a) => consoleLines.push("warn: " + a.map(String).join(" ")));
+  const scripting = spec.scripting !== false;
+  // Only the page's own scripts and stylesheet are answered, from web/; every other request is an empty 404, so no socket is ever opened.
+  const intercept = requestInterceptor((request) => {
+    const m = new URL(request.url).pathname.match(/\/(js\/[a-z0-9]+\.js|css\/app\.css)$/);
+    if (m) {
+      if (m[1].endsWith(".js")) return new Response(readFileSync(join(WEB, m[1])), { status: 200, headers: { "Content-Type": "application/javascript" } });
+      return new Response(spec.resolveVars ? resolveCssVars(stylesheetText()) : stylesheetText(), { status: 200, headers: { "Content-Type": "text/css" } });
+    }
+    return new Response("not found", { status: 404 });
+  });
+  const mode = { index: spec.index || "ok", method: spec.method || "ok" };
+  const fakeFetch = async (url, init) => {
+    const u = String(url).replace(/^https?:\/\/[^/]+\//, "").split(/[?#]/)[0];
+    requests.push({ url: u, cache: (init && init.cache) || null });
+    if (u === "data/index.json.gz") return indexResponse(mode.index, spec.indexPath);
+    if (u === "data/calibration.json") return calibrationResponse(spec);
+    if (u === "data/method_card.json") return mode.method === "ok" ? response(readFileSync(join(WEB, "data", "method_card.json"))) : response("not found", 404);
+    if (u === "data/literature.json") return spec.literature ? response(JSON.stringify(spec.literature)) : response("not found", 404);
+    return response("not found", 404); // includes "health": there is no API server here
+  };
+  const dom = new JSDOM(html, {
+    url: "http://127.0.0.1:8765/index.html" + (spec.hash || ""), runScripts: scripting ? "dangerously" : undefined, resources: scripting ? { interceptors: [intercept] } : undefined,
+    pretendToBeVisual: true, virtualConsole: vc,
+    beforeParse(window) {
+      if (!scripting) return;
+      window.fetch = fakeFetch;
+      const copied = ["Blob", "Response", "TextEncoder", "TextDecoder", "ReadableStream"].concat(spec.noDecompression ? [] : ["DecompressionStream"]);
+      for (const k of copied) window[k] = globalThis[k];
+      window.scrollTo = () => {};
+      Object.defineProperty(window.navigator, "clipboard", { value: { writeText: async (t) => { clipboard.push(String(t)); } }, configurable: true });
+    },
+  });
+  const { window } = dom, { document } = window;
+  const page = { window, document, errors, requests, clipboard, consoleLines, mode, renders: 0 };
+  page.q = (sel) => document.querySelector(sel);
+  page.qa = (sel) => Array.from(document.querySelectorAll(sel));
+  page.waitFor = async (fn, ms = 15000, what = "condition") => {
+    const t0 = Date.now();
+    for (;;) {
+      const v = fn(); if (v) return v;
+      if (Date.now() - t0 > ms) throw new Error("timeout waiting for " + what);
+      await sleep(15);
+    }
+  };
+  page.click = (el) => { if (el.focus) el.focus(); el.click(); }; // a keyboard activation: the control has focus and the click has detail 0
+  page.paste = (txt) => {
+    const input = document.getElementById("term-search");
+    const ev = new window.Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(ev, "clipboardData", { value: { getData: () => txt } });
+    input.dispatchEvent(ev);
+    return ev.defaultPrevented;
+  };
+  page.settled = () => { const s = document.getElementById("status"); return !/^Analyzing/.test(s.textContent); };
+  page.analysis = async (action) => {
+    const before = page.renders;
+    action();
+    await page.waitFor(() => (page.renders > before || document.getElementById("status").classList.contains("error")) && page.settled(), 30000, "analysis");
+    await sleep(5);
+  };
+  const summary = document.getElementById("summary");
+  if (summary) new window.MutationObserver(() => { page.renders++; }).observe(summary, { childList: true });
+  page.booted = async () => {
+    await page.waitFor(() => /HPO/.test(document.getElementById("footer-versions").textContent) || document.getElementById("status").classList.contains("error"), 40000, "boot");
+    if (!document.getElementById("results").hidden) await page.waitFor(page.settled, 8000, "first analysis");
+    await sleep(40);
+  };
+  page.setTerms = async (ids) => { await page.analysis(() => { page.click(document.getElementById("clear-terms")); page.paste(ids.join(" ")); }); };
+  // The control that sets term k (its index in the list) to a status: a radio input since IMP13 F25, a button before it. Both carry data-k and data-status.
+  page.statusControl = (k, status) => page.q(`#term-list [data-k="${k}"][data-status="${status}"]`);
+  page.exportText = async () => {
+    const n = clipboard.length;
+    page.click(document.getElementById("copy-json"));
+    await page.waitFor(() => clipboard.length > n, 5000, "clipboard write");
+    return clipboard[clipboard.length - 1];
+  };
+  page.close = () => window.close();
+  return page;
+}
+
+// ------------------------------------------------------------------ the tab order, from the DOM
+// One entry per Tab stop in document order, by the rules of the HTML standard that matter here: elements with tabindex below 0, disabled controls, hidden
+// subtrees (the hidden attribute, inert, display none), the content of a closed details (its first summary stays a stop) and input type hidden are not
+// stops; the radios of one group (same name, same form) are a single stop, the checked one, or the first when none is checked.
+function describe(el) {
+  const id = el.id ? "#" + el.id : "", cls = el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "";
+  const label = el.getAttribute("aria-label") || (el.tagName === "INPUT" ? (el.value || el.name || "") : text(el)) || "";
+  return `${el.tagName.toLowerCase()}${id}${cls}${label ? ` "${label.slice(0, 40)}"` : ""}`;
+}
+function tabSequence(window) {
+  const d = window.document;
+  const cands = Array.from(d.querySelectorAll('a[href], area[href], button, input, select, textarea, summary, iframe, [tabindex], [contenteditable]:not([contenteditable="false"])'));
+  const notRendered = (el) => {
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+      if (n.hasAttribute("hidden") || n.hasAttribute("inert")) return true;
+      if (window.getComputedStyle(n).display === "none") return true;
+      if (n.tagName === "DETAILS" && !n.open) { // a closed details renders only its first summary
+        const sum = Array.from(n.children).find((c) => c.tagName === "SUMMARY");
+        if (!(sum && sum.contains(el))) return true;
+      }
+    }
+    return false;
+  };
+  const positive = [], stops = [];
+  const radioGroups = new Map(), groupOf = new Map();
+  for (const el of cands) {
+    const tag = el.tagName;
+    if (el.matches(":disabled") || notRendered(el)) continue;
+    if (tag === "INPUT" && el.type === "hidden") continue;
+    if (tag === "SUMMARY") { const det = el.parentElement; if (!det || det.tagName !== "DETAILS" || Array.from(det.children).find((c) => c.tagName === "SUMMARY") !== el) continue; }
+    const ti = el.getAttribute("tabindex");
+    if (ti !== null && /^\s*-?\d+\s*$/.test(ti)) { const n = parseInt(ti, 10); if (n < 0) continue; if (n > 0) positive.push(describe(el)); }
+    else if (ti !== null && !/^(A|AREA|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY|IFRAME)$/.test(tag)) continue; // an unparsable tabindex on a non-native element
+    if (tag === "INPUT" && el.type === "radio" && el.name) {
+      const key = (el.form ? "form:" + Array.from(d.forms).indexOf(el.form) : "doc") + "|" + el.name;
+      if (!radioGroups.has(key)) radioGroups.set(key, []);
+      radioGroups.get(key).push(el);
+      groupOf.set(el, key);
+    }
+    stops.push(el);
+  }
+  const chosen = new Map();
+  for (const [key, members] of radioGroups) chosen.set(key, members.find((r) => r.checked) || members[0]);
+  const seq = stops.filter((el) => !(groupOf.has(el) && chosen.get(groupOf.get(el)) !== el));
+  return { seq, positive, radioGroups: radioGroups.size };
+}
+// Tab presses from `from` to the first stop that satisfies `inside` (the stop that is `n` presses away is the nth stop after `from`).
+function pressesTo(seq, from, inside) {
+  const at = seq.indexOf(from);
+  if (at < 0) return null;
+  for (let i = at + 1; i < seq.length; i++) if (inside(seq[i])) return i - at;
+  return null;
+}
+function tabReport(page) {
+  const d = page.document, { seq, positive, radioGroups } = tabSequence(page.window), search = d.getElementById("term-search");
+  const inList = seq.filter((el) => el.closest("#term-list"));
+  const firstResult = seq.find((el, i) => i > seq.indexOf(search) && el.closest("#results"));
+  const skip = d.getElementById("skip-results");
+  return {
+    total_stops: seq.length, from_search_to_results: pressesTo(seq, search, (el) => !!el.closest("#results")), first_result_stop: firstResult ? describe(firstResult) : null,
+    stops_in_term_list: inList.length, term_rows: page.qa("#term-list li").length, radio_groups: radioGroups, positive_tabindex: positive,
+    stop_after_search: seq[seq.indexOf(search) + 1] ? describe(seq[seq.indexOf(search) + 1]) : null,
+    skip_link_presses_from_search: skip ? pressesTo(seq, search, (el) => el === skip) : null,
+    from_top_to_search: seq.indexOf(search),
+    list_stops: inList.map(describe).slice(0, 12),
+  };
+}
+
+// ------------------------------------------------------------------ scenarios
+const SCENARIOS = {};
+
+// Boot on spec.indexPath, replace the list by spec.terms[:n] for each n in spec.counts, and report the tab order each time.
+SCENARIOS.tab_stops = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const out = { counts: {} };
+  for (const n of spec.counts) {
+    await page.setTerms(spec.terms.slice(0, n));
+    out.counts[n] = tabReport(page);
+  }
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// What the page shows for each patient of spec.patients ({name, present, absent}): the ranked rows as text, the summary, and the export text (hash and size
+// plus the top of both rankings in readable form). Used to show that a change of markup or script leaves every number and every rank as it was.
+SCENARIOS.page_ranking = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, out = {};
+  for (const p of spec.patients) {
+    await page.setTerms(p.present.concat(p.absent || [])); // the paste adds every id as present; the absent ones are then marked on the page
+    if (p.absent && p.absent.length) {
+      const rows = page.qa("#term-list li");
+      await page.analysis(() => {
+        for (const id of p.absent) {
+          const k = rows.findIndex((li) => text(li.querySelector(".t-id")) === id);
+          if (k < 0) throw new Error("absent term not in the list: " + id);
+          page.click(page.statusControl(k, "absent"));
+        }
+      });
+    }
+    const rowsText = (sel) => page.qa(sel + " tr").map((r) => text(r));
+    const exp = await page.exportText();
+    out[p.name] = { genes: rowsText("#gene-list"), diseases: rowsText("#disease-list"), next: rowsText("#next-list"), hypotheses: rowsText("#hyp-list"),
+      summary: text(d.getElementById("summary")), status: d.getElementById("results").dataset.status || null,
+      export_sha256: sha256(exp), export_bytes: Buffer.byteLength(exp), terms_in_list: page.qa("#term-list li").length };
+  }
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+async function main() {
+  const [name, specPath] = process.argv.slice(2);
+  const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};
+  if (!SCENARIOS[name]) throw new Error("unknown scenario " + name);
+  const out = await SCENARIOS[name](spec);
+  // jsdom keeps timers alive, so the process ends here; it waits for the write to finish first (a pipe takes only 64 KB at once).
+  process.stdout.write(JSON.stringify(out), () => process.exit(0));
+}
+main().catch((e) => { process.stderr.write(String((e && e.stack) || e) + "\n"); process.exit(1); });
