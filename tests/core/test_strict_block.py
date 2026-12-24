@@ -114,6 +114,9 @@ def small_e0b(tmp_path: Path) -> tuple[Path, str]:
             "abstain_rate_conf_lt_0.5": (0.75, 0.7, 0.8), "selective_accuracy_conf_ge_0.5": (0.57, 0.45, 0.65)}
     lines = [HEADER] + [f"{B.CONFIGURATION}\tstrict\tall\tT_original\tblended/all\t{m}\t{e}\t{lo}\t{hi}\t100\t90\t10\tcluster bootstrap\n"
                        for m, (e, lo, hi) in rows.items()]
+    # the same metrics with the case's own paper in the index (the first column of the Method table), at higher values
+    lines += [f"{B.FULL_CONFIGURATION}\tfull\tall\tT_original\tblended/all\t{m}\t{e + 0.3:.2f}\t{lo + 0.3:.2f}\t{hi + 0.3:.2f}\t100\t90\t10\tcluster bootstrap\n"
+              for m, (e, lo, hi) in rows.items()]
     path = tmp_path / "E0b_results.tsv"
     path.write_text("".join(lines), encoding="utf-8")
     sha = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -126,6 +129,15 @@ def test_the_builder_derives_the_answered_share_and_swaps_the_interval_ends(tmp_
     assert out["default_config"]["coverage_conf_ge_0.5"] == {"estimate": 0.25, "ci95": [0.2, 0.3]}  # 1 - (0.75, 0.7-0.8)
     assert out["default_config"]["accuracy_conf_ge_0.5"] == {"estimate": 0.57, "ci95": [0.45, 0.65]}
     assert out["source"]["n_cases"] == 100 and out["source"]["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_the_builder_also_copies_the_first_column_with_its_interval_from_the_same_file(tmp_path) -> None:
+    # UX03-04: the configuration with the case's own paper in the index, same keys, same derivation (answered share = 1 - abstain, ends swapped)
+    path, evaluation = small_e0b(tmp_path)
+    block = B.build(path, evaluation)["with_own_paper"]
+    assert block["configuration"] == B.FULL_CONFIGURATION and set(block["default_config"]) == set(B.CARD_KEYS)
+    assert block["default_config"]["disease_top1"] == {"estimate": 0.55, "ci95": [0.5, 0.6]}
+    assert block["default_config"]["coverage_conf_ge_0.5"]["ci95"] == [pytest.approx(1 - 1.1), pytest.approx(1 - 1.0)]  # 1 - (1.05, 1.0-1.1)
 
 
 def test_the_builder_refuses_a_file_whose_checksum_is_not_the_recorded_one(tmp_path) -> None:

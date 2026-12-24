@@ -483,6 +483,103 @@
     ]
    }
   },
+  "with_own_paper": {
+   "label": "Same file and slice, with the case's own source paper in the index (the first column of the Method table). Intervals are 95% cluster-bootstrap percentile intervals.",
+   "configuration": "full|all|T_original|blended/all",
+   "default_config": {
+    "disease_top1": {
+     "estimate": 0.612994,
+     "ci95": [
+      0.55741,
+      0.667486
+     ]
+    },
+    "disease_top3": {
+     "estimate": 0.695361,
+     "ci95": [
+      0.637544,
+      0.750222
+     ]
+    },
+    "disease_top10": {
+     "estimate": 0.76405,
+     "ci95": [
+      0.709101,
+      0.8154
+     ]
+    },
+    "disease_mrr": {
+     "estimate": 0.666933,
+     "ci95": [
+      0.612371,
+      0.719514
+     ]
+    },
+    "gene_top1": {
+     "estimate": 0.658414,
+     "ci95": [
+      0.608947,
+      0.707342
+     ]
+    },
+    "gene_top3": {
+     "estimate": 0.737242,
+     "ci95": [
+      0.688091,
+      0.784949
+     ]
+    },
+    "gene_top10": {
+     "estimate": 0.818499,
+     "ci95": [
+      0.77534,
+      0.858773
+     ]
+    },
+    "gene_mrr": {
+     "estimate": 0.712261,
+     "ci95": [
+      0.665913,
+      0.757948
+     ]
+    },
+    "ece_15": {
+     "estimate": 0.118955,
+     "ci95": [
+      0.087116,
+      0.152242
+     ]
+    },
+    "mean_top1_confidence": {
+     "estimate": 0.500754,
+     "ci95": [
+      0.456825,
+      0.544172
+     ]
+    },
+    "auroc_conf_vs_correct": {
+     "estimate": 0.890703,
+     "ci95": [
+      0.865116,
+      0.912582
+     ]
+    },
+    "coverage_conf_ge_0.5": {
+     "estimate": 0.479483,
+     "ci95": [
+      0.428782,
+      0.530953
+     ]
+    },
+    "accuracy_conf_ge_0.5": {
+     "estimate": 0.909767,
+     "ci95": [
+      0.874559,
+      0.939818
+     ]
+    }
+   }
+  },
   "derived": {
    "coverage_conf_ge_0.5": "one minus abstain_rate_conf_lt_0.5; the two interval ends are swapped"
   }

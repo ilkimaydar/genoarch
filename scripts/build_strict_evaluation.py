@@ -27,6 +27,7 @@ EVALUATION = ROOT / "docs" / "EVALUATION.md"
 OUT = ROOT / "web" / "data" / "strict_evaluation.json"
 
 CONFIGURATION = "strict|all|T_original|blended/all"
+FULL_CONFIGURATION = "full|all|T_original|blended/all"  # the same engine configuration with the case's own paper in the index (the first column of the Method table)
 # method-card key -> E0b metric name (the same name unless listed)
 CARD_KEYS = ["disease_top1", "disease_top3", "disease_top10", "disease_mrr", "gene_top1", "gene_top3", "gene_top10", "gene_mrr",
              "ece_15", "mean_top1_confidence", "auroc_conf_vs_correct", "coverage_conf_ge_0.5", "accuracy_conf_ge_0.5"]
@@ -55,11 +56,8 @@ def read_rows(path: Path, configuration: str) -> list[dict]:
     return rows
 
 
-def build(e0b: Path, evaluation_text: str, configuration: str = CONFIGURATION) -> dict:
-    data = e0b.read_bytes()
-    digest = hashlib.sha256(data).hexdigest()
-    if digest != recorded_checksum(evaluation_text):
-        raise SystemExit(f"{e0b}: SHA-256 {digest} differs from the checksum recorded in docs/EVALUATION.md")
+def values_for(e0b: Path, configuration: str) -> tuple[dict[str, dict], dict]:
+    """The 13 card keys of one configuration, each as {estimate, ci95}; the second item is the file's disease_top1 row (case counts)."""
     by_metric = {r["metric"]: r for r in read_rows(e0b, configuration)}
     values: dict[str, dict] = {}
     for key in CARD_KEYS:
@@ -71,7 +69,17 @@ def build(e0b: Path, evaluation_text: str, configuration: str = CONFIGURATION) -
             r = by_metric[E0B_NAME.get(key, key)]
             est, lo, hi = Decimal(r["estimate"]), Decimal(r["ci95_low"]), Decimal(r["ci95_high"])
         values[key] = {"estimate": float(est), "ci95": [float(lo), float(hi)]}
-    first = by_metric["disease_top1"]
+    return values, by_metric["disease_top1"]
+
+
+def build(e0b: Path, evaluation_text: str, configuration: str = CONFIGURATION) -> dict:
+    data = e0b.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != recorded_checksum(evaluation_text):
+        raise SystemExit(f"{e0b}: SHA-256 {digest} differs from the checksum recorded in docs/EVALUATION.md")
+    values, first = values_for(e0b, configuration)
+    own_values, own_first = values_for(e0b, FULL_CONFIGURATION)
+    assert (own_first["n_cases"], own_first["n_diseases"], own_first["interval_type"]) == (first["n_cases"], first["n_diseases"], first["interval_type"])
     return {
         "format": "genoarch-strict-evaluation",
         "version": 1,
@@ -84,6 +92,11 @@ def build(e0b: Path, evaluation_text: str, configuration: str = CONFIGURATION) -
             "n_diseases": int(first["n_diseases"]), "interval": first["interval_type"], "documented_in": "docs/EVALUATION.md",
         },
         "default_config": values,
+        "with_own_paper": {
+            "label": "Same file and slice, with the case's own source paper in the index (the first column of the Method table). Intervals are 95% cluster-bootstrap percentile intervals.",
+            "configuration": FULL_CONFIGURATION,
+            "default_config": own_values,
+        },
         "derived": {k: f"one minus {v}; the two interval ends are swapped" for k, v in ONE_MINUS.items()},
     }
 

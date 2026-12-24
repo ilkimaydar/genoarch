@@ -170,7 +170,7 @@ def test_the_method_page_shows_the_gene_calibration_error_next_to_the_disease_on
     assert "Disease expected calibration error, 15 bins" in rows and "Gene expected calibration error, 15 bins" in rows
     assert labels.index("Gene expected calibration error, 15 bins") == labels.index("Disease expected calibration error, 15 bins") + 1
     assert rows["Gene expected calibration error, 15 bins"][1:] == [f"{SUMMARY['gene_ece_15']:.3f}", "not measured"]  # no strict gene figure exists
-    assert rows["Disease expected calibration error, 15 bins"][1] == f"{SUMMARY['ece_15']:.3f}"
+    assert rows["Disease expected calibration error, 15 bins"][1].startswith(f"{SUMMARY['ece_15']:.3f} (")  # UX03-04: the first column carries its interval
 
 
 def test_the_method_page_says_why_there_is_no_gene_reliability_plot(dom):
