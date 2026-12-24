@@ -192,3 +192,21 @@ Inputs: HPO ontology release 2026-09-01 and annotation release 2026-09-02, Pheno
 from the pinned downloads with `scripts/build_index.py` and obtained a byte-identical file. The point values in the
 first column of the README table come from the logged run `run_20261118T224839Z` (see
 [evaluation/README.md](evaluation/README.md)); E0b reproduces them on the unchanged index.
+
+## Reproducing the evaluation
+
+The E0 and E0b scripts, the input manifest, the per-case results and checksums are collected in a research archive with the
+planned title "Research archive: E0 leakage audit and E0b strict leave-publication-out evaluation of Genoarch Step 1" and the
+identifier DOI_TO_BE_ASSIGNED. **The archive has not yet been deposited**: the identifier does not exist and nothing can be
+fetched from it yet. When it is deposited, its `README.md` explains how to rerun both analyses from the pinned inputs, and
+this section will give the identifier.
+
+The figures it is meant to reproduce, from the E0b report (default configuration, blended, all sources, T 0.1736; 6,726 test
+cases from 537 diseases; 95% intervals by cluster bootstrap over diseases):
+
+| Index | Disease top-1 | Gene top-1 |
+| --- | --- | --- |
+| Case's own paper in the index (inflated by source-publication overlap) | 0.613 (0.557-0.667) | 0.658 (0.609-0.707) |
+| Strict leave-publication-out, case's own paper withheld | 0.232 (0.175-0.284) | 0.305 (0.244-0.360) |
+
+Status: provisional. Both analyses were run by AI agents, and no person has reproduced them. Quote the two rows together.
