@@ -13,6 +13,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { NodeWebWorker } from "./worker_host.mjs";
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
@@ -42,11 +43,36 @@ function calibrationResponse(spec) {
   throw new Error("unknown calibration kind " + kind);
 }
 
+// F31: the index as a stream in spec.chunks pieces, spec.delayMs apart, with the Content-Length header when spec.length is true.
+function progressResponse(buf, p) {
+  const n = p.chunks || 5, size = Math.ceil(buf.length / n);
+  let at = 0;
+  const stream = new ReadableStream({ async pull(controller) {
+    if (at >= buf.length) { controller.close(); return; }
+    await sleep(p.delayMs || 40);
+    controller.enqueue(new Uint8Array(buf.subarray(at, at + size))); at += size;
+  } });
+  const headers = p.length === false ? {} : { "Content-Length": String(buf.length) };
+  if (p.encoding) headers["Content-Encoding"] = p.encoding;
+  return new Response(stream, { status: 200, headers });
+}
+
+// F31: the Worker the page gets. true: web/js/worker.js in a second thread. "throws": the constructor is refused (a content security policy, a file: page).
+// "script_error": the worker script cannot be loaded. "missing": the worker thread cannot read its script. Without spec.workers, jsdom has no Worker at all.
+function workerFor(kind) {
+  if (kind === "throws") return class { constructor() { throw new Error("The operation is insecure."); } };
+  if (kind === "script_error") return class { constructor() { setTimeout(() => this.onerror && this.onerror({ message: "script error" }), 5); } postMessage() {} terminate() {} };
+  if (kind === "missing") return class extends NodeWebWorker { constructor() { super("js/no-such-worker.js"); } };
+  return NodeWebWorker;
+}
+
 async function bootPage(spec) {
   const { JSDOM, VirtualConsole, requestInterceptor } = jsdomModule();
   let html = readFileSync(join(WEB, "index.html"), "utf8");
   // F22: a host that serves the API opts in with this tag; the scenarios that stub a health reply stand in for such a host (spec.noServerTag leaves it out).
   if (spec.health && !spec.noServerTag) html = html.replace("<head>", '<head>\n<meta name="genoarch-server" content="detect">');
+  // F36: the single-file build embeds the build identifier as <script type="application/json" id="ga-build">; spec.embedBuild is its text.
+  if (spec.embedBuild !== undefined) html = html.replace('<script src="js/engine.js">', `<script type="application/json" id="ga-build">${spec.embedBuild}</script>\n<script src="js/engine.js">`);
   const errors = [], requests = [], clipboard = [];
   const vc = new VirtualConsole();
   vc.on("jsdomError", (e) => errors.push(String((e && e.message) || e)));
@@ -55,6 +81,7 @@ async function bootPage(spec) {
   // every other request is answered with an empty 404 by this interceptor, so no socket is ever opened.
   const intercept = requestInterceptor((request) => {
     const m = new URL(request.url).pathname.match(/\/(js\/[a-z0-9]+\.js|css\/app\.css)$/);
+    if (m && (spec.blockScripts || []).includes(m[1])) return new Response("not found", { status: 404 }); // F31: a script that does not load (the page must still work)
     if (m) {
       const type = m[1].endsWith(".js") ? "application/javascript" : "text/css";
       return new Response(readFileSync(join(WEB, m[1])), { status: 200, headers: { "Content-Type": type } });
@@ -74,6 +101,8 @@ async function bootPage(spec) {
       delete r.status; r.engine = spec.serverEngine || r.engine;
       return response(JSON.stringify(r));
     }
+    if (u === "data/build-info.json") return spec.buildBody === undefined ? response("not found", 404) : response(typeof spec.buildBody === "string" ? spec.buildBody : JSON.stringify(spec.buildBody)); // F36
+    if (u === "data/index.json.gz" && spec.progress) return progressResponse(readFileSync(files[u]), spec.progress);
     if (u === "data/calibration.json") return calibrationResponse(spec);
     if (u === "data/method_card.json") return response(spec.methodBody ? JSON.stringify(spec.methodBody) : readFileSync(join(WEB, "data", "method_card.json")));
     if (u === "data/literature.json") return response("not found", 404); // the Literature view is not under test
@@ -86,6 +115,17 @@ async function bootPage(spec) {
       window.fetch = fakeFetch;
       for (const k of ["DecompressionStream", "Blob", "Response", "TextEncoder", "TextDecoder"]) window[k] = globalThis[k];
       window.scrollTo = () => {};
+      // F31: jsdom has no Worker, so the page runs its analysis on the main thread (the fallback). spec.workers, or GENOARCH_DOM_WORKERS=1 in the environment,
+      // gives it a Worker that runs web/js/worker.js in a real second thread (tests/js/worker_host.mjs): the page then takes the worker path.
+      const wantWorker = spec.workers === undefined ? process.env.GENOARCH_DOM_WORKERS === "1" : spec.workers; // workers: false keeps the page on its own thread
+      if (wantWorker) window.Worker = workerFor(wantWorker);
+      // the wait before the abstention test starts by itself (milliseconds); progress.js is loaded before DOMContentLoaded, the first ranking comes much later
+      if (spec.idleMs !== undefined) window.addEventListener("DOMContentLoaded", () => { if (window.GenoarchProgress) window.GenoarchProgress.config.idleMs = spec.idleMs; });
+      if (spec.narrow !== undefined) { // F32: jsdom has no matchMedia; this one answers for a screen below 600 px (or not) and window.__setNarrow(v) changes the answer
+        const mq = { matches: !!spec.narrow, media: "", listeners: [], addEventListener(type, fn) { this.listeners.push(fn); }, removeEventListener() {} };
+        window.matchMedia = (q) => { mq.media = q; return mq; };
+        window.__setNarrow = (v) => { mq.matches = !!v; mq.listeners.forEach((fn) => fn({ matches: mq.matches })); };
+      }
       Object.defineProperty(window.navigator, "clipboard", { value: { writeText: async (t) => { clipboard.push(String(t)); } }, configurable: true });
     },
   });
@@ -110,7 +150,8 @@ async function bootPage(spec) {
     input.dispatchEvent(ev);
     return ev.defaultPrevented; // true when the page handled the paste itself and the text was not typed into the box
   };
-  page.settled = () => { const s = document.getElementById("status"); return !/^Analyzing/.test(s.textContent); };
+  // The analysis is over when the status line no longer says "Analyzing" and the result on the page is not the provisional first step of a two-step analysis (F31).
+  page.settled = () => { const s = document.getElementById("status"), r = document.getElementById("results"); return !/^Analyzing/.test(s.textContent) && r.dataset.status !== "pending"; };
   // Run an action that schedules an analysis and wait until its result is on the page (or an error status replaced it).
   page.analysis = async (action) => {
     const before = page.renders;
@@ -144,11 +185,14 @@ async function bootPage(spec) {
   // with the Marfan-like example, which they now choose through its own button. spec.empty keeps the real first-load state, and a link in the address
   // (a "?" after the route) is the list the page opens with, so no example is chosen then.
   page.booted = async () => {
-    await page.waitFor(() => /HPO/.test(document.getElementById("footer-versions").textContent) || document.getElementById("status").classList.contains("error"), 20000, "boot");
-    if (!document.getElementById("results").hidden) await page.waitFor(page.settled, 5000, "first analysis");
+    const status = document.getElementById("status"), results = document.getElementById("results");
+    await page.waitFor(() => /HPO/.test(document.getElementById("footer-versions").textContent) || status.classList.contains("error"), 20000, "boot");
+    // The first ranking follows the footer. On the main thread it was ready by the time the footer had been seen; a worker answers from another thread (F31).
+    await page.waitFor(() => !results.hidden || status.classList.contains("error") || /^Add at least one/.test(status.textContent), 20000, "first ranking");
+    if (!results.hidden) await page.waitFor(page.settled, 20000, "first analysis");
     page.firstLoad = { input_status: text(document.getElementById("input-status")), results_hidden: document.getElementById("results").hidden }; // before any example is chosen
     const example = document.querySelector('[data-example="marfan"]');
-    if (!spec.empty && example && !document.getElementById("status").classList.contains("error") && !/\?/.test(spec.hash || "")) await page.analysis(() => page.click(example));
+    if (!spec.empty && example && !status.classList.contains("error") && !/\?/.test(spec.hash || "")) await page.analysis(() => page.click(example));
     await sleep(30);
   };
   // Replace the phenotype list (two or more HPO ids: the paste handler adds them all at once) and wait for the analysis they trigger.
@@ -265,7 +309,7 @@ SCENARIOS.status_without_field = async (spec) => {
 // F03: render results whose open-world block is replaced (one boot, one entry of spec.patches after another), to check the p-value display at
 // p values the small fixture cannot produce.
 SCENARIOS.open_world_patched = async (spec) => {
-  const page = await bootPage(spec);
+  const page = await bootPage({ ...spec, workers: false }); // the patch below is made in this page: it has an effect only when the analysis runs on the page's own thread
   await page.booted();
   const proto = page.window.GenoarchEngine.Engine.prototype, original = proto.analyze;
   const out = { rows: [] };
@@ -518,7 +562,7 @@ SCENARIOS.focus_after_actions = async (spec) => {
 // F24 with F01: ruling out a disease can make the open-world test abstain, which folds the tables behind "Show candidates anyway". The next
 // row's button is then hidden and cannot take focus, so focus goes to the results heading. With the tables shown it goes to the next row.
 SCENARIOS.focus_when_folded = async (spec) => {
-  const page = await bootPage(spec);
+  const page = await bootPage({ ...spec, workers: false }); // the patch below is made in this page: it has an effect only when the analysis runs on the page's own thread
   await page.booted();
   const d = page.document, out = {};
   const proto = page.window.GenoarchEngine.Engine.prototype, original = proto.analyze;
@@ -842,9 +886,13 @@ SCENARIOS.focus_not_stolen = async (spec) => {
   return out;
 };
 
+// Scenarios that live in files of their own: each exports register(SCENARIOS, tools) with the page tools of this file.
+const SCENARIO_MODULES = ["dom_worker_scenarios.mjs"];
+
 async function main() {
   const [name, specPath] = process.argv.slice(2);
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};
+  for (const file of SCENARIO_MODULES) (await import("./" + file)).register(SCENARIOS, { bootPage, text, snapshot, sleep, active });
   if (!SCENARIOS[name]) throw new Error("unknown scenario " + name);
   const out = await SCENARIOS[name](spec);
   // jsdom keeps timers alive, so the process ends here; it waits for the write to finish first, because a pipe takes only 64 KB at once and the

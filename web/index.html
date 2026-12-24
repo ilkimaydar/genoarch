@@ -33,8 +33,10 @@
     <h1 id="analyze-title">Analyze a patient</h1>
     <p class="lede">Rank candidate genes and diseases from HPO phenotype terms. Research use only; not a medical device, not for diagnosis or treatment decisions.</p>
     <p class="data-line" id="data-line">Loading the HPO index…</p>
+    <div id="load-progress-box" class="load-progress" hidden><progress id="load-progress" max="100" aria-labelledby="load-progress-text"></progress><span id="load-progress-text" class="meta"></span></div>
     <noscript><p class="status error">This page needs JavaScript: the analysis runs in your browser.</p></noscript>
   </div>
+  <div id="jump-bar" class="jump-bar" hidden><a id="jump-results" class="jump-link" href="#results-title">Jump to results</a></div>
   <div class="workspace">
     <section class="panel" aria-labelledby="terms-title">
       <div class="panel-main">
@@ -50,9 +52,13 @@
         <div class="terms">
           <div class="terms-head"><h2 id="terms-title">Phenotypes</h2><span id="term-count" class="meta"></span></div>
           <p id="example-note" class="note example-note" hidden></p>
-          <ul id="term-list" class="term-list"></ul>
+          <button type="button" class="text-button sm fold-toggle" id="toggle-terms" aria-expanded="true" aria-controls="term-fold" hidden>Hide phenotype list</button>
+          <p id="fold-status" class="sr-only" role="status" aria-live="polite"></p>
+          <div id="term-fold" class="term-fold">
+            <ul id="term-list" class="term-list"></ul>
+            <p id="absent-note" class="note" hidden></p>
+          </div>
           <p id="list-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
-          <p id="absent-note" class="note" hidden></p>
           <div class="term-tools">
             <button type="button" class="text-button sm" id="clear-terms">Clear all phenotypes</button>
             <button type="button" class="text-button sm" id="make-link" aria-describedby="link-note">Make a link to this list</button>
@@ -97,6 +103,8 @@
             <option value="0">Off</option><option value="50">50 random patients</option>
             <option value="100">100 random patients</option><option value="200">200 random patients</option>
           </select>
+          <label class="check-line" for="null-manual"><input type="checkbox" id="null-manual" aria-describedby="null-manual-note"> Run the abstention test only when I press the button</label>
+          <p id="null-manual-note" class="note">Until the test has run, the ranking is marked provisional, no top gene or disease is named, and the result cannot be exported.</p>
           <label for="broad-input">Warn about terms annotated to more than (% of diseases)</label>
           <input id="broad-input" type="number" min="1" max="100" step="0.1" aria-describedby="broad-note">
           <p id="broad-note" class="note"></p>
@@ -122,9 +130,14 @@
         <p id="gs-example"></p>
       </section>
       <p id="load-retry" class="load-retry" hidden><button type="button" class="btn lg" id="retry-load">Retry</button></p>
+      <p id="null-status" class="sr-only" role="status" aria-live="polite"></p>
       <div id="results" hidden>
         <h2 id="results-title" tabindex="-1">Results</h2>
         <p class="meta knowledge-line" id="knowledge-line"></p>
+        <div class="provisional" id="null-pending" hidden>
+          <p id="null-pending-text"></p>
+          <button type="button" class="btn" id="run-null">Run abstention test now</button>
+        </div>
         <div class="refusal" id="refusal" hidden>
           <p id="refusal-text">These phenotypes match no disease better than random phenotype sets do, so no top gene or disease is shown.</p>
           <p id="refusal-next">Next step: add more specific phenotype terms (see Phenotypes to examine next).</p>
@@ -314,6 +327,7 @@
 <script src="js/literature.js"></script>
 <script src="js/firstuse.js"></script>
 <script src="js/a11y.js"></script>
+<script src="js/progress.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

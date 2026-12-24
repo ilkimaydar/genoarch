@@ -134,11 +134,15 @@ def test_source_page_loads_nothing_from_other_hosts():
 
 
 def test_scripts_only_fetch_relative_paths():
-    for name in ("app.js", "engine.js", "literature.js", "roadmap.js", "firstuse.js"):
+    for name in ("app.js", "engine.js", "literature.js", "roadmap.js", "firstuse.js", "a11y.js", "progress.js"):
         js = (WEB / "js" / name).read_text()
         assert script_problems(js) == [], name
     roadmap = (WEB / "js" / "roadmap.js").read_text()
     assert [m.group(2) for m in FETCH_LITERAL.finditer(roadmap)] == ["data/roadmap.json"]  # the one request of the roadmap page, same-origin
+    # F31: the worker script loads the engine that sits next to it, by a relative literal, and nothing else
+    worker = (WEB / "js" / "worker.js").read_text()
+    assert [p for p in script_problems(worker) if p != "importScripts"] == []
+    assert re.findall(r"importScripts\(([^)]*)\)", worker) == ['"engine.js"']
     app = (WEB / "js" / "app.js").read_text()
     fetched = [m.group(2) for rx in (FETCH_LITERAL, LOADJSON_LITERAL) for m in rx.finditer(app)]
     assert "data/index.json.gz" in fetched and "analyze" in fetched and len(fetched) >= 4  # the patterns still see the real calls
@@ -195,7 +199,7 @@ def test_single_file_build_embeds_the_fonts_and_loads_nothing_remote(built):
     assert remote_resources(page) == []
     assert 'href="roadmap.html"' not in text  # roadmap.html is not part of the single file, so its links go to the public site
     assert text.count(f'href="{SITE_URL}roadmap.html"') == (WEB / "index.html").read_text().count('href="roadmap.html"') >= 2
-    assert [r for r in page.resources if r[0] in ("script", "img", "iframe")] == []  # everything is inline
+    assert [r for r in page.resources if r[0] in ("script", "img", "iframe")] == []  # everything is inline (firstuse.js, a11y.js and progress.js included, see scripts/build_static.py)
     assert [r for r in page.resources if r[0] == "link" and "stylesheet" in r[2]] == []
     assert page.views == ROUTES
     refs = [ref for css in page.css for ref in css_references(css)]

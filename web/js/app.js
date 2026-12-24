@@ -4,6 +4,7 @@
   const GE = window.GenoarchEngine;
   const GL = window.GenoarchLiterature;
   const FU = window.GenoarchFirstUse; // optional (web/js/firstuse.js): first-use help, marks on rows, citation, knowledge date; every call is guarded
+  const GP = window.GenoarchProgress || null; // js/progress.js (F31, F32, F36): download progress, background analysis, small screens; the page works without it
   const ROUTES = ["analyze", "method", "literature", "about", "legal"];
   const TITLES = { analyze: "Genoarch", method: "Method | Genoarch", literature: "Literature | Genoarch", about: "About | Genoarch", legal: "Legal | Genoarch" };
   const EXAMPLES = [
@@ -21,6 +22,9 @@
   const mono = (s) => `<span class="mono">${esc(s)}</span>`;
   const state = { engine: null, calibration: {}, method: null, terms: [], excluded: [], result: null, input: null, selected: 0, broadShare: 0.5,
     useServer: false, serverHealth: null, timer: null, token: 0, betaTouched: false, showCandidates: false, pending: null };
+  // F31: backend { mode: "worker" | "main", engine, analyze() } (see openBackend), the abstention test still to run for the ranking on screen (nullJob), its
+  // idle timer, whether it is running, the choice to run it only on request (Settings), the failure of the last try; F36: the build identifier.
+  Object.assign(state, { backend: null, build: { commit: "unknown", short: "unknown" }, nullJob: null, nullTimer: null, nullBusy: false, nullManual: false, nullError: "" });
 
   // ------------------------------------------------------------------ routing
   let currentRoute = null;
@@ -48,16 +52,32 @@
   // ------------------------------------------------------------------ data
   // F34: a retry asks the network again instead of the browser's cache.
   const fetchOptions = () => (state.retrying ? { cache: "reload" } : undefined);
+  // The bytes of the index, from the copy embedded in the single-file build or downloaded (F31: with a progress bar and a line in the status region at every
+  // quarter). They are decoded by openBackend, in a worker when the browser has one. F34: the page shows one plain sentence that points to Retry; the
+  // technical detail goes to the console only (progress.js says the same sentence for a body that cannot be decoded in the worker).
+  const indexUnreadable = (e) => { console.warn("Genoarch: the index could not be decoded:", e); return new Error("The HPO index could not be read, so the file may be incomplete or damaged. Press Retry; if this message stays, the site files are incomplete."); };
   async function loadIndex() {
     const emb = document.getElementById("ga-index");
-    if (emb && emb.textContent.trim()) return GE.decodeIndexBytes(GE.base64ToBytes(emb.textContent));
+    if (emb && emb.textContent.trim()) return GE.base64ToBytes(emb.textContent);
     let res;
     try { res = await fetch("data/index.json.gz", fetchOptions()); }
     catch (e) { throw new Error("The HPO index could not be loaded. Check the network connection, then press Retry."); }
     if (!res.ok) throw new Error(`The HPO index could not be loaded (HTTP ${res.status}).`);
-    try { return await GE.decodeIndexBytes(await res.arrayBuffer()); }
-    catch (e) { console.warn("Genoarch: the index could not be decoded:", e); throw new Error("The HPO index could not be read, so the file may be incomplete or damaged. Press Retry; if this message stays, the site files are incomplete."); }
+    try { return GP ? await GP.readBody(res, { say: (t) => setStatus(t) }) : await res.arrayBuffer(); }
+    catch (e) { throw indexUnreadable(e); }
   }
+  // The engine the page works with. With js/progress.js the index is decoded and the engine built in a worker, and the page keeps a search-only copy of the index
+  // for typing and pasting; without a worker (or without that file) the full engine is built here, as before F31.
+  async function openBackend(bytes, calibration) {
+    if (GP) return GP.openBackend({ GE, bytes, calibration });
+    let doc;
+    try { doc = await GE.decodeIndexBytes(bytes); } catch (e) { throw indexUnreadable(e); }
+    const engine = new GE.Engine(doc, calibration);
+    return { mode: "main", engine, analyze: async (present, absent, opts) => engine.analyze(present, absent, opts), close() { /* nothing to stop */ } };
+  }
+  // F36: the identifier of the commit this copy of the site was built from; "unknown" when the build left no data/build-info.json (or #ga-build) behind.
+  const loadBuild = () => (GP ? GP.readBuild({ doc: document, fetch: (url, init) => fetch(url, init), local: location.protocol === "file:" || !!document.getElementById("ga-index") })
+    : Promise.resolve({ commit: "unknown", short: "unknown" }));
   async function loadJSON(id, url) {
     const emb = document.getElementById(id);
     if (emb && emb.textContent.trim()) return JSON.parse(emb.textContent);
@@ -196,7 +216,7 @@
     const o = { mode: $("#mode-select").value, universe: document.querySelector('input[name="universe"]:checked').value };
     return state.engine ? state.engine.settings(o).beta : 0;
   }
-  function schedule() { clearTimeout(state.timer); updateAbsentNote(); state.timer = setTimeout(run, 180); }
+  function schedule() { clearTimeout(state.timer); cancelNull(); updateAbsentNote(); state.timer = setTimeout(run, 180); }
 
   // F01: "answered" or "abstained". The engine sets it; a server result that predates the field (the API response model drops fields it does
   // not declare) gets it derived from the open-world test here, so the page and the export always carry it.
@@ -206,7 +226,13 @@
   }
   // F15: the provenance block of a result: read from the files the page loaded (index metadata and calibration), "unknown" where they hold nothing. A
   // result a server computed gets the block from what that server's health reply says, never from this page's own index, which may differ from the server's.
-  const provenanceFor = (res) => (state.useServer ? GE.provenanceBlock({ health: state.serverHealth, engineString: res.engine }) : GE.provenanceBlock({ engine: state.engine }));
+  // F36: tool_commit is the build of this page (data/build-info.json) for a result this page computed, and stays "unknown" when the build left none.
+  const provenanceFor = (res) => {
+    if (state.useServer) return GE.provenanceBlock({ health: state.serverHealth, engineString: res.engine });
+    const block = GE.provenanceBlock({ engine: state.engine });
+    if (state.build && state.build.commit !== "unknown") block.tool_commit = state.build.commit;
+    return block;
+  };
   // F37: the keys the page adds to the result it holds: the file format and its schema_version, and the provenance block.
   function withProvenance(res) { if (res) { res.format = GE.RESULT_FORMAT; res.schema_version = GE.SCHEMA_VERSION; res.provenance = provenanceFor(res); } return res; }
   // F18: the HPO statement and citation exactly as NOTICE gives them (also printed on the Legal page). Tests compare both with NOTICE and the
@@ -223,25 +249,32 @@
     data_notice: { index: derivedSentence(), hpo_statement: HPO_NOTICE.statement, hpo_citation: HPO_NOTICE.citation, knowledge: FU ? FU.knowledgeSentenceFor(state) : undefined },
     input: state.input }, res);
 
-  async function run() {
+  // F31: with a worker the ranking is computed first, without random patients, and shown as provisional; the abstention test follows (see armNull). `only.final`
+  // asks for the complete analysis in one step: a saved file is compared with the final ranking and status.
+  async function run(only) {
     if (!state.engine) return;
     const present = state.terms.filter((t) => t.status === "present").map(sentId), absent = state.terms.filter((t) => t.status === "absent").map(sentId);
-    if (!present.length) { state.pending = null; $("#results").hidden = true; setStatus("Add at least one present phenotype to see a ranking: type a term above, paste identifiers, or choose an example set."); return null; }
+    if (!present.length) { state.pending = null; cancelNull(); $("#results").hidden = true; setStatus("Add at least one present phenotype to see a ranking: type a term above, paste identifiers, or choose an example set."); return null; }
     const token = ++state.token, snapshot = state.terms.map((t) => Object.assign({}, t));
+    cancelNull();
     setStatus("Analyzing…");
     await new Promise((r) => setTimeout(r, 20));
     try {
-      let res;
+      let res, provisional = false;
       const opts = currentOptions();
       if (state.useServer) {
         const r = await fetch("analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ present, absent }, opts)) });
         const j = await r.json();
         if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : "The server rejected the request.");
         res = j;
-      } else res = state.engine.analyze(present, absent, opts);
+      } else if (state.backend.mode === "worker" && !(only && only.final) && Number(opts.null_samples) >= 20) { // the engine runs no test for fewer than 20 random patients
+        res = await state.backend.analyze(present, absent, Object.assign({}, opts, { null_samples: 0 })); provisional = true;
+      } else res = await state.backend.analyze(present, absent, opts);
       if (token !== state.token) return null;
       state.result = withProvenance(withStatus(res)); state.input = inputBlock(snapshot); state.selected = 0;
+      if (provisional) { state.result.status = "pending"; state.nullJob = { token, present, absent, opts }; state.nullError = ""; }
       renderResults();
+      if (provisional) armNull();
       return state.result;
     } catch (e) { if (token !== state.token) return null; /* a newer analysis owns the status line */ state.pending = null; setStatus(e.message || String(e), true); $("#results").hidden = true; return null; }
   }
@@ -257,17 +290,81 @@
   // The ranking is drawn some time after the click. Focus moves only if it was lost with the removed button; a user who has already moved on
   // to another control keeps their place.
   const focusIsLost = () => { const a = document.activeElement; return !a || a === document.body || a === document.documentElement; };
-  function applyPendingChange() {
-    const p = state.pending; state.pending = null;
+  function applyPendingChange(keepSaid) { // keepSaid: a provisional ranking moves focus now but leaves what was said for the announcement of the final one
+    const p = state.pending; state.pending = keepSaid && p ? { said: p.said, focus: null } : null;
     if (p && p.focus && focusIsLost()) focusOrHeading(p.focus);
+  }
+
+  // ------------------------------------------------------------------ F31: the abstention test after the ranking
+  // With a worker, the first result of an analysis has no random patients and carries status "pending". The page says so, names no top gene or disease and does
+  // not export it. The abstention test runs in the worker once the list has not changed for GP.config.idleMs, or when the button is pressed (only then, when the
+  // Settings box is ticked). Its result replaces the first one: the ranking, the probabilities and the tables are the same numbers (tests/js/test_worker.py);
+  // the open-world test, the z column and the status are added.
+  const WITHHELD = "withheld until the abstention test has finished";
+  const isPending = () => !!state.result && state.result.status === "pending";
+  function setNullStatus(text) { const el = $("#null-status"); if (el) el.textContent = text || ""; }
+  function cancelNull() { // an edit makes the ranking on screen stale, and with it the test that was to follow
+    clearTimeout(state.nullTimer); state.nullTimer = null;
+    if (state.nullJob || state.nullBusy) { state.nullJob = null; state.nullError = ""; setNullStatus(""); updatePending(); }
+  }
+  function armNull() {
+    if (!state.nullJob) return;
+    clearTimeout(state.nullTimer); state.nullTimer = null;
+    if (state.nullManual) setNullStatus("Provisional ranking. The abstention test runs when you press Run abstention test now.");
+    else state.nullTimer = setTimeout(runNull, GP.config.idleMs);
+    updatePending();
+  }
+  async function runNull() {
+    const job = state.nullJob;
+    if (!job || job.token !== state.token || state.nullBusy) return;
+    clearTimeout(state.nullTimer); state.nullTimer = null;
+    state.nullBusy = true; state.nullError = ""; setNullStatus("Computing abstention test…"); updatePending();
+    const pressed = document.activeElement && document.activeElement.id === "run-null"; // a keyboard or mouse user pressed the button
+    try {
+      const res = await state.backend.analyze(job.present, job.absent, job.opts);
+      if (job.token !== state.token) return; // an edit came in: the newer analysis owns the page
+      state.result = withProvenance(withStatus(res)); // state.input and state.selected stay: it is the same list
+      state.nullJob = null; setNullStatus("");
+      renderResults(true);
+      if (pressed && (focusIsLost() || document.activeElement === $("#run-null"))) $("#results-title").focus(); // the button went with the notice: focus goes to the results heading
+    } catch (e) {
+      if (job.token !== state.token) return;
+      state.nullError = e && e.message ? e.message : String(e);
+      setNullStatus("The abstention test could not be run. " + state.nullError);
+    } finally { state.nullBusy = false; updatePending(); }
+  }
+  // The notice above a provisional result, the button in it, and the three export controls while the result is provisional.
+  function updatePending() {
+    const box = $("#null-pending"), btn = $("#run-null"), text = $("#null-pending-text");
+    if (!box || !btn || !text) return;
+    box.hidden = !isPending();
+    if (isPending()) {
+      text.textContent = "Provisional ranking: the abstention test has not finished, so no top gene or disease is named and the result cannot be exported. " +
+        (state.nullBusy ? "Computing abstention test…" : state.nullError ? `The test could not be run: ${state.nullError}` : !state.nullJob ? "" :
+          state.nullManual ? "It runs when you press the button." : "It starts when you stop editing and takes a few seconds.");
+      btn.hidden = !state.nullJob;
+      if (state.nullBusy) btn.setAttribute("aria-disabled", "true"); else btn.removeAttribute("aria-disabled");
+    }
+    const note = $("#copy-note");
+    for (const sel of ["#download-json", "#download-csv", "#copy-json"]) { const b = $(sel); if (b) { if (isPending()) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); } }
+    if (!isPending() && note && /^This result is provisional/.test(note.textContent)) note.textContent = "";
+  }
+  // A provisional result is not exported: the file would say "pending" where the result of the abstention test belongs.
+  function exportBlocked() {
+    if (!isPending()) return false;
+    $("#copy-note").textContent = "This result is provisional: the abstention test has not finished. Wait for it, or press Run abstention test now, then export.";
+    return true;
   }
   function setStatus(msg, isError) { const s = $("#status"); s.textContent = msg; s.classList.toggle("error", !!isError); s.hidden = !msg; }
 
   const probCell = (p) => `<td class="prob"><span class="pv">${pct(p)}</span><span class="prob-bar" aria-hidden="true"><span style="width:${Math.max(0, Math.min(100, p * 100)).toFixed(2)}%"></span></span></td>`;
 
-  function renderResults() {
+  function renderResults(keep) { // keep: the abstention test replaces the provisional tables in place, so the keyboard position inside them is kept
     const res = state.result, u = res.uncertainty, ow = u.open_world, s = res.settings;
     const abstained = res.status === "abstained";
+    // F31: "pending" is the first result of a two-step analysis (no random patients yet): shown as provisional, with no headline. The focus helpers keep the
+    // keyboard position when the final result replaces the tables.
+    const pendingNull = res.status === "pending", restore = GP && keep ? GP.keepPlace(document) : () => false;
     const warn = res.query.warnings.concat(res.query.unresolved.map((x) => `${x.input} was not used (${x.status.replace("_", " ")}).`));
     // F11: the engine says that ancestors were folded into more specific terms; the page also names them.
     const used = new Set((res.query.present_used || []).map((x) => x.id)), folded = res.query.present_used ? res.query.present.filter((x) => !used.has(x.id)) : [];
@@ -284,17 +381,17 @@
     const borderline = GE.isBorderline(ow.p_value, ow.alpha, ow.samples);
     const owP = `p = ${mono(pval(ow.p_value))}, ${mono(ow.samples)} random patients` +
       (borderline ? `; borderline: within ${num(GE.borderlineHalfWidth(ow.alpha, ow.samples), 3)} of the ${ow.alpha} cutoff, the sampling error at ${ow.samples} random patients` : "");
-    const owText = ow.p_value == null ? "Open-world test off" : ow.abstain ?
+    const owText = pendingNull ? "Not run yet. The ranking is provisional until the abstention test has finished." : ow.p_value == null ? "Open-world test off" : ow.abstain ?
       `Not better than random sets (${owP}).${owNote("This does not show that no disease fits")}` :
       `Better than random phenotype sets (${owP}).${owNote("This does not show that the top disease is correct")}`;
     const ann = $("#result-announce"), said = state.pending && state.pending.said ? state.pending.said + " " : "";
     if (ann && abstained) ann.textContent = `${said}Result updated. No top gene or disease is shown: the phenotypes match no disease better than random phenotype sets (p = ${pval(ow.p_value)}${borderline ? ", borderline" : ""}). Add more specific phenotype terms, or choose Show candidates anyway.`;
-    else if (ann) ann.textContent = said + "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} probability derived from disease posteriors.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +
+    else if (ann && !pendingNull) ann.textContent = said + "Ranking updated." + (g ? ` Top gene ${g.symbol}, ${pct(g.posterior)} probability derived from disease posteriors.` : "") + (d ? ` Top disease ${d.name}, ${pct(d.posterior)}.` : "") +
       (ow.p_value == null ? "" : ow.abstain ? " Open-world test: abstain, not better than random phenotype sets." : ` Open-world test: better than random phenotype sets${borderline ? ", borderline" : ""}.`);
     const rows = [
-      ["Top gene", g ? `<span class="sym">${esc(g.symbol)}</span>, ${mono(pct(g.posterior))}, probability derived from disease posteriors` : "none", ""],
-      ["Top disease", d ? `${esc(d.name)} (${mono(d.id)}), ${mono(pct(d.posterior))}` : "none", ""],
-      ["Open-world test", owText, ow.abstain ? "warn" : ""],
+      ["Top gene", pendingNull ? WITHHELD : g ? `<span class="sym">${esc(g.symbol)}</span>, ${mono(pct(g.posterior))}, probability derived from disease posteriors` : "none", ""],
+      ["Top disease", pendingNull ? WITHHELD : d ? `${esc(d.name)} (${mono(d.id)}), ${mono(pct(d.posterior))}` : "none", ""],
+      ["Open-world test", owText, pendingNull || ow.abstain ? "warn" : ""],
       ["Entropy and margin", `${mono(num(u.entropy_bits, 2) + " bits")} (${mono(pct(u.entropy_norm))} of the maximum); top-1 margin ${mono(pct(u.top1_margin))}`, ""],
       ["Without a linked gene", FU ? FU.noGeneHtml(pct(u.no_known_gene_mass)) : `${mono(pct(u.no_known_gene_mass))} of the disease probability`, ""],
       ["Phenotypes", phenotypesText(), ""],
@@ -302,9 +399,9 @@
     ];
     // F01: when the test abstains, one sentence (#refusal) replaces the two headline rows and the ranked tables fold behind a button.
     $("#summary").innerHTML = (abstained ? rows.slice(2) : rows).map(([l, v, cls]) => `<div${cls ? ` class="${cls}"` : ""}><dt>${l}</dt><dd>${v}</dd></div>`).join("");
-    $("#results").dataset.status = abstained ? "abstained" : "answered";
+    $("#results").dataset.status = abstained ? "abstained" : pendingNull ? "pending" : "answered";
     $("#refusal").hidden = !abstained;
-    if (!abstained) state.showCandidates = false; // the choice is kept only while the status stays "abstained"
+    if (!abstained && !pendingNull) state.showCandidates = false; // the choice is kept only while the status stays "abstained" (a provisional result in between leaves it alone)
     applyFold();
     $("#gene-list").innerHTML = res.genes.slice(0, 15).map((x) => `<tr>
       <td class="rk">${x.rank}</td><td class="name"><span class="sym">${esc(x.symbol)}</span></td>${probCell(x.posterior)}
@@ -331,7 +428,9 @@
       `<tr><td colspan="3" class="empty-row">No gene outside the top diseases matches two or more specific phenotypes of this patient.</td></tr>`;
     renderEvidence(); renderProvenance(res); syncScrollSoon();
     if (FU) FU.afterResults({ state });
-    applyPendingChange();
+    applyPendingChange(pendingNull);
+    updatePending();
+    restore();
   }
   // F15: the provenance block as it is in the export, in plain words: it is on the page so that a screenshot or a printout carries it too.
   function renderProvenance(res) {
@@ -495,8 +594,11 @@
     $("#null-select").addEventListener("change", schedule);
     $("#engine-select").addEventListener("change", (e) => { state.useServer = e.target.value === "server"; schedule(); });
     $("#reset-settings").addEventListener("click", () => { applyDefaults(); renderTerms(); schedule(); });
+    $("#run-null").addEventListener("click", runNull);
+    $("#null-manual").addEventListener("change", (e) => { state.nullManual = e.target.checked; if (state.nullJob && !state.nullBusy) armNull(); });
     $("#copy-json").addEventListener("click", async () => {
       const note = $("#copy-note");
+      if (exportBlocked()) return;
       try { await navigator.clipboard.writeText(JSON.stringify(exportDocument(state.result), null, 1)); note.textContent = "Copied the results to the clipboard."; }
       catch (err) { note.textContent = "The browser blocked clipboard access. Use the API or the Python package to export results."; }
     });
@@ -548,6 +650,7 @@
     const note = $("#copy-note");
     const download = (ext) => {
       if (!state.result) { note.textContent = "There is no result to download yet. Add a present phenotype first."; return; }
+      if (exportBlocked()) return;
       const doc = exportDocument(state.result), name = GE.downloadName(doc, ext);
       const text = ext === "csv" ? (FU ? FU.csvWithKnowledge(GE.resultToCsv(doc), state) : GE.resultToCsv(doc)) : JSON.stringify(doc, null, 1);
       try {
@@ -585,7 +688,7 @@
     const extra = applySavedSettings(r.settings);
     renderTerms(); renderExcluded();
     clearTimeout(state.timer);
-    const res = await run();
+    const res = await run({ final: true }); // the saved status is compared with the final one, so no provisional first step
     const cmp = res ? GE.compareRankings(r.saved, res) : null;
     say(r.message + (extra.length ? ` ${extra.join(" ")}` : "") + (cmp && cmp.checked ? ` ${cmp.message}` : ""));
   }
@@ -867,21 +970,24 @@
     }
     setupSearch(); setupControls();
     if (GL) setupLiterature();
+    if (GP) GP.setupSmallScreen({ win: window }); // F32: the Jump to results bar and the foldable phenotype list on small screens
     const A11Y = window.GenoarchA11y;
     const start = async () => {
     const support = A11Y ? A11Y.detectSupport(window) : null; // F34: say what the browser lacks before trying to load anything
     if (support && !support.ok) { const m = A11Y.unsupportedMessage(support); setStatus(m, true); $("#data-line").textContent = m; A11Y.showFailure(document, { kind: "unsupported" }); return; }
     try {
-      const [doc, cal, mc] = await Promise.all([loadIndex(), loadCalibration(), loadJSON("ga-method", "data/method_card.json")]);
-      state.calibration = cal; state.method = mc;
-      state.engine = new GE.Engine(doc, state.calibration);
+      const [bytes, cal, mc, build] = await Promise.all([loadIndex(), loadCalibration(), loadJSON("ga-method", "data/method_card.json"), loadBuild()]);
+      state.calibration = cal; state.method = mc; state.build = build;
+      setStatus("Preparing the analysis engine…");
+      state.backend = await openBackend(bytes, state.calibration); // F31: the engine is built in a worker when the browser has one
+      state.engine = state.backend.engine;
       const meta = state.engine.kb.meta, counts = meta.counts || {}, ann = (meta.annotation_header || {}).version;
       const fo = state.calibration.fitted_on || {}, strict = state.calibration.variant === STRICT_VARIANT;
       $("#data-line").innerHTML = `HPO release ${mono(meta.ontology_version)}, annotations ${mono(ann)}: ${nf(counts.terms)} phenotype terms, ${nf(counts.diseases)} diseases and ${nf(counts.genes)} genes.` +
         (strict ? ` Confidence temperature refit with the case’s own paper removed from the index (strict variant; <a href="#method">evaluation and limits</a>).` :
           fo.n_cases ? ` Confidence temperature fitted on ${nf(fo.n_cases)} Phenopacket Store cases (<a href="#method">evaluation and limits</a>).` : "");
       $("#confidence-note").innerHTML = confidenceNote(strict);
-      $("#footer-versions").textContent = `Genoarch engine ${GE.ENGINE_VERSION}, HPO ${meta.ontology_version}, annotations ${ann}`;
+      $("#footer-versions").textContent = `Genoarch engine ${GE.ENGINE_VERSION}, HPO ${meta.ontology_version}, annotations ${ann}, build ${state.build.short}`;
       applyDefaults();
       const [hashRoute, payload] = splitHash(); // F13: a permalink in the address opens its own list; any other address opens an empty list (F05: examples are buttons)
       if (hashRoute === "analyze" && payload !== null) openPermalink(payload, true);
