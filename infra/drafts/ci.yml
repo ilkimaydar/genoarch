@@ -43,13 +43,22 @@ jobs:
         run: python -m pip install --require-hashes --no-deps -r requirements-dev.lock
       - name: Lint
         run: |
-          ruff check core api scripts tests
+          ruff check core api scripts tests packages
           node --check web/js/engine.js
           node --check web/js/app.js
           node --check web/js/literature.js
+          node --check web/js/intake_rules.js
+          node --check web/js/intake.js
           node --check web/js/roadmap.js
       - name: Tests (core, API, JS parity on the mini fixture, real-index smoke test, guard tests)
         run: python -m pytest -q
+      - name: Tests (one pytest session for each package under packages/)
+        run: |
+          for pkg in packages/*/; do
+            python -m pytest -q "$pkg" || exit 1
+          done
+      - name: Licence register document is current (ENG-005)
+        run: PYTHONPATH=packages/genoarch_resources python -m genoarch_resources check
       - name: Static build is current (committed method card and data unchanged by the build)
         run: |
           python scripts/build_static.py
