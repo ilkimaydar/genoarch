@@ -9,7 +9,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const STATUSES = ["Built", "Specified", "Planned"];
+  const STATUSES = ["Built", "Preview built", "Specified", "Planned"];
   const str = (v) => (v == null ? "" : String(v));
   const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
 
@@ -35,7 +35,7 @@
     return out;
   }
 
-  /** The one-line count, in the form "N items: B built, S specified, P planned." */
+  /** The one-line count, in the form "N items: B built, V preview built, S specified, P planned." */
   function summaryText(rows) {
     const c = countBy(rows, "status");
     return plural(rows.length, "item", "items") + ": " + STATUSES.map((s) => (c[s] || 0) + " " + s.toLowerCase()).join(", ") + ".";

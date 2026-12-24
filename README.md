@@ -19,15 +19,15 @@ The status table below says which is which, item by item.
 
 <!-- roadmap:start (generated from web/data/roadmap.json by scripts/build_roadmap_md.py; edit the data file, not this block) -->
 
-Status as of 2026-12-23. 39 items: 1 built, 31 specified, 7 planned.
+Status as of 2026-12-23. 39 items: 1 built, 3 preview built, 28 specified, 7 planned.
 
-Only part of Step 1 exists today. Everything else on this page is a written specification or a plan, with no code to run. Release targets are planning labels, not dates or promises.
+Only part of Step 1 exists today in the released site. Three more items have a preview built and tested on a local branch of the repository, which is not deployed; everything else on this page is a written specification or a plan, with no code to run. Release targets are planning labels, not dates or promises.
 
 ### Foundations (F1 to F6)
 
 | ID | Name | Status | Release target | Specification | Note |
 | --- | --- | --- | --- | --- | --- |
-| F1 | Case intake, consent and use limits | Specified | Gate for R1 | SF1 (16 tasks) |  |
+| F1 | Case intake, consent and use limits | Preview built (intake page) | Gate for R1 | SF1 (16 tasks) | A case intake page is built and tested on a local branch with synthetic data; it is not deployed, and no analysis step reads its saved file yet. The rest of the specification is not built. |
 | F2 | Data governance and access control | Specified | Gate for R1 | SF2 (18 tasks) | The spec also covers layer L7. |
 | F3 | De-identification and privacy risk | Specified | Gate for R1 | SF3 (15 tasks) |  |
 | F4 | Standards and interoperability | Specified | Gate for R1 | SF4 (19 tasks) | The spec also covers layer L9 (8 of its 19 tasks). |
@@ -47,7 +47,7 @@ Only part of Step 1 exists today. Everything else on this page is a written spec
 | 7 | Multi-omics corroboration | Phase A: diagnosis | Specified | R2 | S07 (17 tasks) |  |
 | 8 | Unsolved-case routing | Phase A: diagnosis | Specified | R1 | S08 (14 tasks) |  |
 | 9 | Target assessment | Phase B: drug-discovery planning | Specified | R1 | S09 (14 tasks) |  |
-| 10 | Structure and binding site | Phase B: drug-discovery planning | Specified | R2 | S10 (16 tasks) |  |
+| 10 | Structure and binding site | Phase B: drug-discovery planning | Preview built (structure viewer) | R2 | S10 (16 tasks) | A structure viewer page is built and tested on a local branch with fixture data; it is not deployed. The rest of the specification is not built. |
 | 11 | Compound and repurposing retrieval | Phase B: drug-discovery planning | Specified | R1 | S11 (15 tasks) |  |
 | 12 | Virtual screening and affinity estimation | Phase B: drug-discovery planning | Specified | R2 | S12 (11 tasks) |  |
 | 13 | Perturbation and simulation screens | Phase B: drug-discovery planning | Specified | R2 | S13 (16 tasks) |  |
@@ -56,7 +56,7 @@ Only part of Step 1 exists today. Everything else on this page is a written spec
 | 16 | Pedigree construction and segregation analysis | Phase A: diagnosis | Specified | R1 | S16 (17 tasks) |  |
 | 17 | Research findings report | Phase A: diagnosis | Specified | R1 | S17 (15 tasks) |  |
 | 18 | Genetic-medicine feasibility screen | Phase B: drug-discovery planning | Specified | R2 | S18 (14 tasks) |  |
-| 19 | Case intake and completeness triage | Phase A: diagnosis | Specified | R2 | S19 (17 tasks) | The 17 tasks include one optional task. |
+| 19 | Case intake and completeness triage | Phase A: diagnosis | Preview built (intake page triage) | R2 | S19 (17 tasks) | The 17 tasks include one optional task. The completeness triage on the intake page is built and tested on a local branch and is not deployed; the rest of the specification is not built. |
 | 20 | Structural variant and copy-number analysis | Phase A: diagnosis | Specified | R2 | S20 (16 tasks) |  |
 | 21 | Indication and unmet-need landscape | Phase B: drug-discovery planning | Specified | R2 | S21 (14 tasks) |  |
 | 22 | Small-population trial-design options | Phase B: drug-discovery planning | Specified | Later | S22 (15 tasks) |  |
@@ -80,6 +80,7 @@ Only part of Step 1 exists today. Everything else on this page is a written spec
 ### What the labels mean
 
 * **Built**: Working code is in this repository and runs in the released web app. Only the ranking part of Step 1 is built.
+* **Preview built**: Part of this item is built and tested on a local branch of the repository, with synthetic or recorded public data. It is not deployed to the public site and is not part of a release; the written specification still covers the whole item.
 * **Specified**: A written specification exists in the project's planning files; the specifications are drafts. There is no code to run.
 * **Planned**: On the roadmap with no specification of its own yet. There is no code to run.
 * **Gate for R1**: Must be complete before release milestone R1 can be declared.

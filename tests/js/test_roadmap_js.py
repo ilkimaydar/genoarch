@@ -27,14 +27,14 @@ def test_wording_matches_the_python_side_that_writes_the_readme(node, tmp_path):
     assert out["statusText"] == [R.status_text(r) for r in doc["rows"]]
     assert out["specText"] == [R.spec_text(r) for r in doc["rows"]]
     assert out["summary"] == R.summary_text(doc["rows"])
-    assert out["summaryOfNone"] == "0 items: 0 built, 0 specified, 0 planned."
+    assert out["summaryOfNone"] == "0 items: 0 built, 0 preview built, 0 specified, 0 planned."
     assert out["statusText"][doc["rows"].index(next(r for r in doc["rows"] if r["id"] == "1"))] == "Built (ranking only)"
 
 
 def test_filters_keep_the_input_order_and_combine(node, tmp_path):
     doc = R.load(DATA)
     rows = doc["rows"]
-    filters = [{}, {"phase": "A"}, {"phase": "B"}, {"phase": "foundation"}, {"phase": "layer"}, {"status": "Built"}, {"status": "Specified"},
+    filters = [{}, {"phase": "A"}, {"phase": "B"}, {"phase": "foundation"}, {"phase": "layer"}, {"status": "Built"}, {"status": "Preview built"}, {"status": "Specified"},
                {"status": "Planned"}, {"phase": "A", "status": "Specified"}, {"phase": "layer", "status": "Planned"}, {"phase": "zzz"},
                {"phase": "", "status": ""}, {"phase": "foundation", "status": "Planned"}]
     out = run_node(node, tmp_path, doc, filters=filters)

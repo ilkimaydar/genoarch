@@ -30,7 +30,7 @@ START = "<!-- roadmap:start (generated from web/data/roadmap.json by scripts/bui
 END = "<!-- roadmap:end -->"
 BLOCK = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
 
-STATUSES = ["Built", "Specified", "Planned"]
+STATUSES = ["Built", "Preview built", "Specified", "Planned"]
 GROUPS = [("Foundation", "Foundations (F1 to F6)"), ("Step", "Steps (1 to 22)"), ("Layer", "Layers (L1 to L11)")]
 
 
@@ -60,7 +60,7 @@ def counts(rows: list[dict]) -> dict[str, int]:
 
 
 def summary_text(rows: list[dict]) -> str:
-    """The one-line count, in the form "N items: B built, S specified, P planned." (mirrors summaryText in roadmap.js)."""
+    """The one-line count, in the form "N items: B built, V preview built, S specified, P planned." (mirrors summaryText in roadmap.js)."""
     c = counts(rows)
     return f"{plural(len(rows), 'item', 'items')}: " + ", ".join(f"{c[s]} {s.lower()}" for s in STATUSES) + "."
 

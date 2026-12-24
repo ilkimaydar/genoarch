@@ -26,7 +26,7 @@ BUILT_IDS = {"1"}
 
 EXPECTED_IDS = [f"F{i}" for i in range(1, 7)] + [str(i) for i in range(1, 23)] + [f"L{i}" for i in range(1, 12)]
 KIND_OF = {"F": "Foundation", "L": "Layer"}
-STATUSES = ["Built", "Specified", "Planned"]
+STATUSES = ["Built", "Preview built", "Specified", "Planned"]
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]")
 
 
@@ -72,7 +72,7 @@ def test_data_file_is_well_formed():
         for field in ("name", "note", "spec", "spec_file", "status_detail"):
             text = r.get(field, "")
             assert "|" not in text and "\n" not in text, (r["id"], field)  # the README cell rule
-        if r["status"] == "Specified":
+        if r["status"] in ("Specified", "Preview built"):
             assert r["spec"] and r["spec_file"].startswith(r["spec"] + " - "), r["id"]
             assert isinstance(r["tasks"], int) and r["tasks"] >= 1, r["id"]
         if r["status"] == "Planned":
@@ -102,7 +102,8 @@ def test_status_counts_are_derived_not_typed():
     counts = R.counts(rows)
     assert sum(counts.values()) == len(rows) == len(EXPECTED_IDS)
     assert counts["Built"] == len(BUILT_IDS)
-    assert R.summary_text(rows) == f"{len(rows)} items: {counts['Built']} built, {counts['Specified']} specified, {counts['Planned']} planned."
+    assert R.summary_text(rows) == (f"{len(rows)} items: {counts['Built']} built, {counts['Preview built']} preview built, "
+                                    f"{counts['Specified']} specified, {counts['Planned']} planned.")
 
 
 def test_readme_status_block_is_generated_from_the_data():
@@ -145,7 +146,7 @@ def test_specification_names_and_task_counts_are_stated_for_every_specified_item
     cells = {c[0]: c for c in readme_rows()}
     for item_id, r in rows.items():
         spec_cell = cells[item_id][5 if item_id.isdigit() else 4]
-        if r["status"] in ("Built", "Specified"):
+        if r["status"] in ("Built", "Preview built", "Specified"):
             assert spec_cell == f"{r['spec']} ({r['tasks']} tasks)", item_id
         elif r["spec"]:
             assert spec_cell == f"inside {r['spec']}", item_id  # written inside another item's spec
