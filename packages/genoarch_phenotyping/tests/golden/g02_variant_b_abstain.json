@@ -1,0 +1,387 @@
+{
+ "_label": "SYNTHETIC. Produced by genoarch_phenotyping against web/data/index.json.gz (ontology 2026-09-01). The 1d numbers come from the synthetic calibration and ranking of tests/phen_synthetic.py, not from a calibration run. A port must reproduce `output` from `input`.",
+ "calibration_file": "synthetic_calibration.json",
+ "case": "g02_variant_b_abstain",
+ "input": {
+  "accepted": [],
+  "alpha": 0.1,
+  "calibrated": true,
+  "k_max": 10,
+  "ranking": {
+   "diseases": [
+    {
+     "genes": [
+      "GENE_D"
+     ],
+     "id": "SYNTH:D1",
+     "posterior": 0.05
+    },
+    {
+     "genes": [
+      "GENE_E"
+     ],
+     "id": "SYNTH:D2",
+     "posterior": 0.048642
+    },
+    {
+     "genes": [
+      "GENE_F"
+     ],
+     "id": "SYNTH:D3",
+     "posterior": 0.047283
+    },
+    {
+     "genes": [
+      "GENE_G"
+     ],
+     "id": "SYNTH:D4",
+     "posterior": 0.045925
+    },
+    {
+     "genes": [
+      "GENE_H"
+     ],
+     "id": "SYNTH:D5",
+     "posterior": 0.044567
+    },
+    {
+     "genes": [
+      "GENE_I"
+     ],
+     "id": "SYNTH:D6",
+     "posterior": 0.043208
+    },
+    {
+     "genes": [
+      "GENE_J"
+     ],
+     "id": "SYNTH:D7",
+     "posterior": 0.04185
+    },
+    {
+     "genes": [
+      "GENE_K"
+     ],
+     "id": "SYNTH:D8",
+     "posterior": 0.040492
+    },
+    {
+     "genes": [
+      "GENE_L"
+     ],
+     "id": "SYNTH:D9",
+     "posterior": 0.039133
+    },
+    {
+     "genes": [
+      "GENE_M"
+     ],
+     "id": "SYNTH:D10",
+     "posterior": 0.037775
+    },
+    {
+     "genes": [
+      "GENE_N"
+     ],
+     "id": "SYNTH:D11",
+     "posterior": 0.036417
+    },
+    {
+     "genes": [
+      "GENE_O"
+     ],
+     "id": "SYNTH:D12",
+     "posterior": 0.035058
+    },
+    {
+     "genes": [
+      "GENE_P"
+     ],
+     "id": "SYNTH:D13",
+     "posterior": 0.0337
+    },
+    {
+     "genes": [
+      "GENE_Q"
+     ],
+     "id": "SYNTH:D14",
+     "posterior": 0.032342
+    },
+    {
+     "genes": [
+      "GENE_R"
+     ],
+     "id": "SYNTH:D15",
+     "posterior": 0.030983
+    },
+    {
+     "genes": [
+      "GENE_S"
+     ],
+     "id": "SYNTH:D16",
+     "posterior": 0.029625
+    },
+    {
+     "genes": [
+      "GENE_T"
+     ],
+     "id": "SYNTH:D17",
+     "posterior": 0.028267
+    },
+    {
+     "genes": [
+      "GENE_U"
+     ],
+     "id": "SYNTH:D18",
+     "posterior": 0.026908
+    },
+    {
+     "genes": [
+      "GENE_V"
+     ],
+     "id": "SYNTH:D19",
+     "posterior": 0.02555
+    },
+    {
+     "genes": [
+      "GENE_W"
+     ],
+     "id": "SYNTH:D20",
+     "posterior": 0.024192
+    },
+    {
+     "genes": [
+      "GENE_D"
+     ],
+     "id": "SYNTH:D21",
+     "posterior": 0.022833
+    },
+    {
+     "genes": [
+      "GENE_E"
+     ],
+     "id": "SYNTH:D22",
+     "posterior": 0.021475
+    },
+    {
+     "genes": [
+      "GENE_F"
+     ],
+     "id": "SYNTH:D23",
+     "posterior": 0.020117
+    },
+    {
+     "genes": [
+      "GENE_G"
+     ],
+     "id": "SYNTH:D24",
+     "posterior": 0.018758
+    },
+    {
+     "genes": [
+      "GENE_H"
+     ],
+     "id": "SYNTH:D25",
+     "posterior": 0.0174
+    },
+    {
+     "genes": [
+      "GENE_I"
+     ],
+     "id": "SYNTH:D26",
+     "posterior": 0.016042
+    },
+    {
+     "genes": [
+      "GENE_J"
+     ],
+     "id": "SYNTH:D27",
+     "posterior": 0.014683
+    },
+    {
+     "genes": [
+      "GENE_K"
+     ],
+     "id": "SYNTH:D28",
+     "posterior": 0.013325
+    },
+    {
+     "genes": [
+      "GENE_L"
+     ],
+     "id": "SYNTH:D29",
+     "posterior": 0.011967
+    },
+    {
+     "genes": [
+      "GENE_M"
+     ],
+     "id": "SYNTH:D30",
+     "posterior": 0.010608
+    },
+    {
+     "genes": [
+      "GENE_N"
+     ],
+     "id": "SYNTH:D31",
+     "posterior": 0.00925
+    },
+    {
+     "genes": [
+      "GENE_O"
+     ],
+     "id": "SYNTH:D32",
+     "posterior": 0.007892
+    },
+    {
+     "genes": [
+      "GENE_P"
+     ],
+     "id": "SYNTH:D33",
+     "posterior": 0.006533
+    },
+    {
+     "genes": [
+      "GENE_Q"
+     ],
+     "id": "SYNTH:D34",
+     "posterior": 0.005175
+    },
+    {
+     "genes": [
+      "GENE_R"
+     ],
+     "id": "SYNTH:D35",
+     "posterior": 0.003817
+    },
+    {
+     "genes": [
+      "GENE_S"
+     ],
+     "id": "SYNTH:D36",
+     "posterior": 0.002458
+    },
+    {
+     "genes": [
+      "GENE_T"
+     ],
+     "id": "SYNTH:D37",
+     "posterior": 0.0011
+    },
+    {
+     "genes": [
+      "GENE_D"
+     ],
+     "id": "SYNTH:D38",
+     "posterior": 0.0009
+    },
+    {
+     "genes": [
+      "GENE_E"
+     ],
+     "id": "SYNTH:D39",
+     "posterior": 0.0007
+    },
+    {
+     "genes": [
+      "GENE_F"
+     ],
+     "id": "SYNTH:D40",
+     "posterior": 0.0005
+    },
+    {
+     "genes": [
+      "GENE_G"
+     ],
+     "id": "SYNTH:D41",
+     "posterior": 0.0003
+    },
+    {
+     "genes": [
+      "GENE_H"
+     ],
+     "id": "SYNTH:D42",
+     "posterior": 0.0001
+    }
+   ],
+   "n_universe": 500,
+   "name": "variant_b",
+   "next_phenotypes": [
+    {
+     "gain": 0.42,
+     "id": "HP:0001250",
+     "label": "Seizure"
+    },
+    {
+     "gain": 0.37,
+     "id": "HP:0000252",
+     "label": "Microcephaly"
+    },
+    {
+     "gain": 0.33,
+     "id": "HP:0001252",
+     "label": "Hypotonia"
+    }
+   ],
+   "open_world_abstain": false
+  },
+  "text": null,
+  "typed": [
+   {
+    "id": "HP:0001263"
+   }
+  ]
+ },
+ "lexicon_sha256": "1537a22751e5d4f1cdc9948b0d18bd9e52b215f09e4d61c35a975e19c8466e1f",
+ "output": {
+  "s1b": {
+   "absent": [],
+   "flags": [
+    {
+     "code": "over_general",
+     "id": "HP:0001263"
+    }
+   ],
+   "folded": [],
+   "passthrough": {
+    "inheritance": [],
+    "modifier": [],
+    "onset": []
+   },
+   "present": [
+    "HP:0001263"
+   ],
+   "unresolved": []
+  },
+  "s1d": {
+   "conformal_set": {
+    "alpha": 0.1,
+    "size": 37,
+    "stratum": "terms|n1-3|low"
+   },
+   "message": "These phenotypes do not separate the candidate diseases at your error budget (37 diseases remain plausible). Examining Seizure, Microcephaly or Hypotonia would narrow them most.",
+   "next_evidence": [
+    {
+     "gain": 0.42,
+     "id": "HP:0001250",
+     "type": "phenotype"
+    },
+    {
+     "gain": 0.37,
+     "id": "HP:0000252",
+     "type": "phenotype"
+    },
+    {
+     "gain": 0.33,
+     "id": "HP:0001252",
+     "type": "phenotype"
+    }
+   ],
+   "reason_code": "SET_TOO_LARGE",
+   "score": null,
+   "threshold": null,
+   "verdict": "abstain"
+  }
+ },
+ "output_sha256": "41420d41676adf52423df12e8110df81b44e7c4392fee98b7be9186691cdfb27"
+}

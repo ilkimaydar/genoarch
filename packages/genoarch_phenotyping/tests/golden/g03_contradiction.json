@@ -1,0 +1,233 @@
+{
+ "_label": "SYNTHETIC. Produced by genoarch_phenotyping against web/data/index.json.gz (ontology 2026-09-01). The 1d numbers come from the synthetic calibration and ranking of tests/phen_synthetic.py, not from a calibration run. A port must reproduce `output` from `input`.",
+ "calibration_file": "synthetic_calibration.json",
+ "case": "g03_contradiction",
+ "input": {
+  "accepted": [
+   "HP:0001250"
+  ],
+  "alpha": 0.1,
+  "calibrated": true,
+  "k_max": 10,
+  "ranking": {
+   "diseases": [
+    {
+     "genes": [
+      "GENE_A"
+     ],
+     "id": "SYNTH:D1",
+     "posterior": 0.41
+    },
+    {
+     "genes": [
+      "GENE_B"
+     ],
+     "id": "SYNTH:D2",
+     "posterior": 0.22
+    },
+    {
+     "genes": [
+      "GENE_B",
+      "GENE_C"
+     ],
+     "id": "SYNTH:D3",
+     "posterior": 0.12
+    },
+    {
+     "genes": [
+      "GENE_A"
+     ],
+     "id": "SYNTH:D4",
+     "posterior": 0.08
+    },
+    {
+     "genes": [
+      "GENE_D"
+     ],
+     "id": "SYNTH:D5",
+     "posterior": 0.05
+    },
+    {
+     "genes": [
+      "GENE_E"
+     ],
+     "id": "SYNTH:D6",
+     "posterior": 0.0468
+    },
+    {
+     "genes": [
+      "GENE_F"
+     ],
+     "id": "SYNTH:D7",
+     "posterior": 0.0436
+    },
+    {
+     "genes": [
+      "GENE_G"
+     ],
+     "id": "SYNTH:D8",
+     "posterior": 0.0404
+    },
+    {
+     "genes": [
+      "GENE_H"
+     ],
+     "id": "SYNTH:D9",
+     "posterior": 0.0372
+    },
+    {
+     "genes": [
+      "GENE_I"
+     ],
+     "id": "SYNTH:D10",
+     "posterior": 0.034
+    },
+    {
+     "genes": [
+      "GENE_J"
+     ],
+     "id": "SYNTH:D11",
+     "posterior": 0.0308
+    },
+    {
+     "genes": [
+      "GENE_K"
+     ],
+     "id": "SYNTH:D12",
+     "posterior": 0.0276
+    },
+    {
+     "genes": [
+      "GENE_L"
+     ],
+     "id": "SYNTH:D13",
+     "posterior": 0.0244
+    },
+    {
+     "genes": [
+      "GENE_M"
+     ],
+     "id": "SYNTH:D14",
+     "posterior": 0.0212
+    },
+    {
+     "genes": [
+      "GENE_N"
+     ],
+     "id": "SYNTH:D15",
+     "posterior": 0.018
+    },
+    {
+     "genes": [
+      "GENE_O"
+     ],
+     "id": "SYNTH:D16",
+     "posterior": 0.0148
+    },
+    {
+     "genes": [
+      "GENE_P"
+     ],
+     "id": "SYNTH:D17",
+     "posterior": 0.0116
+    },
+    {
+     "genes": [
+      "GENE_Q"
+     ],
+     "id": "SYNTH:D18",
+     "posterior": 0.0084
+    },
+    {
+     "genes": [
+      "GENE_R"
+     ],
+     "id": "SYNTH:D19",
+     "posterior": 0.0052
+    },
+    {
+     "genes": [
+      "GENE_S"
+     ],
+     "id": "SYNTH:D20",
+     "posterior": 0.002
+    }
+   ],
+   "n_universe": 60,
+   "name": "worked_example",
+   "next_phenotypes": [
+    {
+     "gain": 0.31,
+     "id": "HP:0001999",
+     "label": "Abnormal facial shape"
+    },
+    {
+     "gain": 0.24,
+     "id": "HP:0011097",
+     "label": "Epileptic spasm"
+    }
+   ],
+   "open_world_abstain": false
+  },
+  "text": "No seizures were observed.",
+  "typed": [
+   {
+    "id": "HP:0001250"
+   },
+   {
+    "id": "HP:0000252"
+   }
+  ]
+ },
+ "lexicon_sha256": "1537a22751e5d4f1cdc9948b0d18bd9e52b215f09e4d61c35a975e19c8466e1f",
+ "output": {
+  "s1a": {
+   "terms": [
+    {
+     "assertion": "excluded",
+     "conf": 0.76,
+     "extractors": [
+      "lexical"
+     ],
+     "id": "HP:0001250",
+     "label": "Seizure",
+     "needs_review": true,
+     "review_reasons": [
+      "negation"
+     ],
+     "spans": [
+      [
+       3,
+       11
+      ]
+     ]
+    }
+   ]
+  },
+  "s1b": {
+   "absent": [],
+   "abstain": {
+    "code": "CONTRADICTORY_FINDINGS",
+    "message": "The findings contradict each other: Seizure (HP:0001250) is recorded as both present and excluded. Resolve the conflict to continue."
+   },
+   "flags": [],
+   "folded": [],
+   "passthrough": {
+    "inheritance": [],
+    "modifier": [],
+    "onset": []
+   },
+   "present": [],
+   "unresolved": []
+  },
+  "s1d": {
+   "message": "The findings contradict each other: Seizure (HP:0001250) is recorded as both present and excluded. Resolve the conflict to continue.",
+   "next_evidence": [],
+   "reason_code": "UPSTREAM_ABSTAINED",
+   "score": null,
+   "threshold": null,
+   "verdict": "abstain"
+  }
+ },
+ "output_sha256": "0500e6e270c43b66994e0f7b8fddb408d423248ab642a08f7031027de6bb3339"
+}

@@ -6,6 +6,7 @@ nothing about real clinical text. When ranking accuracy is mentioned anywhere, s
 """
 from ._version import LEXICAL_RULES_VERSION, __version__
 from .aspects import AspectTable, load_aspects
+from .bridge import abstentions, digest, to_abstention
 from .chains import ReplacedBy, load_replaced_by
 from .conformal import GateCalibration
 from .lexicon import Lexicon
@@ -15,7 +16,8 @@ from .proposer import LexicalProposer
 from .verdict import Gate, NextPhenotype, RankedDisease, Ranking, ic_mass_ic6, ranking_from_analysis
 
 __all__ = [
-    "Abstain", "AspectTable", "Finding", "Gate", "GateCalibration", "LEXICAL_RULES_VERSION", "LexicalProposer", "Lexicon", "NextPhenotype",
+    "LEXICAL_RULES_VERSION", "Abstain", "AspectTable", "Finding", "Gate", "GateCalibration", "LexicalProposer", "Lexicon", "NextPhenotype",
     "Normaliser", "RankedDisease", "Ranking", "ReplacedBy", "S1aResult", "S1aTerm", "S1bResult", "S1dResult", "Step1Result", "__version__",
-    "findings_from_phenotype_terms", "findings_from_s1a", "ic_mass_ic6", "load_aspects", "load_replaced_by", "ranking_from_analysis",
+    "abstentions", "digest", "findings_from_phenotype_terms", "findings_from_s1a", "ic_mass_ic6", "load_aspects", "load_replaced_by",
+    "ranking_from_analysis", "to_abstention",
 ]

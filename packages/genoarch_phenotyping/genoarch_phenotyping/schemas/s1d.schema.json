@@ -1,0 +1,249 @@
+{
+  "$defs": {
+    "ConformalSet": {
+      "additionalProperties": false,
+      "description": "The conformal set. `diseases` and `genes` are listed only when the verdict is proceed (the worked example's abstain shows size only).",
+      "properties": {
+        "alpha": {
+          "exclusiveMaximum": 1.0,
+          "exclusiveMinimum": 0.0,
+          "title": "Alpha",
+          "type": "number"
+        },
+        "diseases": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+                "type": "string"
+              },
+              "maxItems": 100000,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Diseases"
+        },
+        "genes": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 100000,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Genes"
+        },
+        "size": {
+          "minimum": 0,
+          "title": "Size",
+          "type": "integer"
+        },
+        "stratum": {
+          "pattern": "^[A-Za-z0-9*+_.|-]{1,64}$",
+          "title": "Stratum",
+          "type": "string"
+        }
+      },
+      "required": [
+        "size",
+        "alpha",
+        "stratum"
+      ],
+      "title": "ConformalSet",
+      "type": "object"
+    },
+    "NextEvidence": {
+      "additionalProperties": false,
+      "description": "A suggestion for what to add: a phenotype to examine (`id`, `gain` in bits) or, for 1a, more clinical text.",
+      "properties": {
+        "gain": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gain"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^HP:[0-9]{7}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "type": {
+          "enum": [
+            "phenotype",
+            "text"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "NextEvidence",
+      "type": "object"
+    },
+    "SelectionRecord": {
+      "additionalProperties": false,
+      "description": "What the gate used for a proceed verdict: the stratum after merging, its calibration size, the quantile and the error budget spent.",
+      "properties": {
+        "alpha_spent": {
+          "exclusiveMaximum": 1.0,
+          "minimum": 0.0,
+          "title": "Alpha Spent",
+          "type": "number"
+        },
+        "n_cal": {
+          "minimum": 0,
+          "title": "N Cal",
+          "type": "integer"
+        },
+        "q_hat": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Q Hat",
+          "type": "number"
+        },
+        "stratum": {
+          "pattern": "^[A-Za-z0-9*+_.|-]{1,64}$",
+          "title": "Stratum",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stratum",
+        "n_cal",
+        "q_hat",
+        "alpha_spent"
+      ],
+      "title": "SelectionRecord",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`s1d`: proceed or abstain, with the numbers and words behind it.",
+  "properties": {
+    "conformal_set": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConformalSet"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "message": {
+      "maxLength": 1000,
+      "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+      "title": "Message",
+      "type": "string"
+    },
+    "next_evidence": {
+      "items": {
+        "$ref": "#/$defs/NextEvidence"
+      },
+      "maxItems": 10,
+      "title": "Next Evidence",
+      "type": "array"
+    },
+    "reason_code": {
+      "enum": [
+        "SET_WITHIN_KMAX",
+        "SET_TOO_LARGE",
+        "SET_EMPTY",
+        "SCORE_AT_OR_ABOVE_TAU",
+        "SCORE_BELOW_TAU",
+        "UPSTREAM_ABSTAINED",
+        "GATE_NOT_CALIBRATED"
+      ],
+      "title": "Reason Code",
+      "type": "string"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Score"
+    },
+    "selection_record": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SelectionRecord"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "threshold": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Threshold"
+    },
+    "verdict": {
+      "enum": [
+        "proceed",
+        "abstain"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "verdict",
+    "score",
+    "threshold",
+    "reason_code",
+    "message",
+    "next_evidence"
+  ],
+  "title": "S1dResult",
+  "type": "object",
+  "x-genoarch-rules": {
+    "S1-02": "s1d: a proceed verdict carries a proceed reason code, and an abstain verdict carries an abstain reason code.",
+    "S1-03": "s1d: an abstain verdict carries a message."
+  }
+}
