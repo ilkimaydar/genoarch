@@ -1,7 +1,7 @@
 # INT01 integration report: R1 integration branch
 
 Written 2026-12-23 by the integration agent (INT01). Research use only. Everything here is local: nothing was pushed, tagged, released,
-uploaded or emailed, no workflow was run, and no changelog entry or version claim was added. Every fixture is SYNTHETIC or a recorded public
+uploaded or emailed, no workflow was run, and no version claim was added (the only changelog entries are the two that the FIX03 patch carries, under the existing unreleased heading). Every fixture is SYNTHETIC or a recorded public
 response; no real patient data was used.
 
 ## 1. In short
