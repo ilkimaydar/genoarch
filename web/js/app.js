@@ -317,7 +317,8 @@
       ["Uncertainty", md.uncertainty], ["Open-world test", md.open_world], ["Next phenotypes", md.next_phenotypes], ["Gene hypotheses", md.hypotheses]];
     const fitted = Object.entries(pm.fitted || {}).flatMap(([mode, us]) => Object.entries(us).map(([u, p]) =>
       `<tr><td>${esc(mode)}</td><td>${esc(u)}</td><td class="num">${num(p.T, 4)}</td><td class="num">${num(p.beta, 2)}</td><td class="num">${num(p.w, 2)}</td></tr>`)).join("");
-    const metric = (label, v, fmt) => `<tr><td>${label}</td><td class="num">${v == null ? "n/a" : fmt(v)}</td></tr>`;
+    // Third column: figures with the case's own source paper withheld (internal re-evaluation of 2026-12-23, see docs/MODEL_CARD.md).
+    const metric = (label, v, fmt, withheld) => `<tr><td>${label}</td><td class="num">${v == null ? "n/a" : fmt(v)}</td><td class="num">${withheld || "not measured"}</td></tr>`;
     const f3 = (v) => Number(v).toFixed(3);
     const ow = ev.open_world || {}, sim = (ev.next_phenotype_simulation || {});
     const rel = (ev.reliability_10 || []).filter((b) => b.n > 0);
@@ -334,12 +335,14 @@
       <p class="meta">Constants: ${Object.entries(pm.constants || {}).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(", ")}.</p>
       <h2>Evaluation</h2>
       <p>Held-out test slice of Phenopacket Store with no disease shared with the calibration slice: ${nf(ev.n_cases || 0)} cases, ${nf(ev.n_diseases || 0)} diseases. Default configuration. These are solved phenopacket cases used as a retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so the figures below describe solved, published cases. Log: <code>${esc(ev.log || "")}</code>.</p>
-      <div class="table-scroll"><table class="metrics narrow"><tbody>
-        ${metric("Gene top-1 accuracy", dc.gene_top1, f3)}${metric("Gene top-3 accuracy", dc.gene_top3, f3)}${metric("Gene top-10 accuracy", dc.gene_top10, f3)}${metric("Gene mean reciprocal rank", dc.gene_mrr, f3)}
-        ${metric("Disease top-1 accuracy", dc.disease_top1, f3)}${metric("Disease top-10 accuracy", dc.disease_top10, f3)}${metric("Disease mean reciprocal rank", dc.disease_mrr, f3)}
-        ${metric("Negative log-likelihood of the true disease", dc.nll, f3)}${metric("Expected calibration error, 15 bins", dc.ece_15, f3)}${metric("Expected calibration error before temperature scaling", dc.ece_15_T1, f3)}
-        ${metric("AUROC of confidence for a correct top-1", dc.auroc_conf_vs_correct, f3)}${metric("Share of cases with confidence at least 0.5", dc["coverage_conf_ge_0.5"], f3)}${metric("Top-1 accuracy within that share", dc["accuracy_conf_ge_0.5"], f3)}
+      <p><strong>Correction (December 2026).</strong> The accuracy figures first published here were inflated. For 5,346 of the 6,726 test cases (79.5%), the paper that reports the case is also cited by the annotations of the case’s own disease. The last column repeats the test with that paper withheld; use it when quoting accuracy. Brackets are 95% intervals. The withheld figures come from an internal re-evaluation that has not been peer reviewed, and they can still be optimistic, because some annotations name no source paper.</p>
+      <div class="table-scroll"><table class="metrics"><thead><tr><th>Metric</th><th class="num">Paper in index (inflated)</th><th class="num">Paper withheld</th></tr></thead><tbody>
+        ${metric("Gene top-1 accuracy", dc.gene_top1, f3, "0.305 (0.244-0.360)")}${metric("Gene top-3 accuracy", dc.gene_top3, f3, "0.392 (0.326-0.453)")}${metric("Gene top-10 accuracy", dc.gene_top10, f3, "0.489 (0.424-0.549)")}${metric("Gene mean reciprocal rank", dc.gene_mrr, f3, "0.367 (0.307-0.423)")}
+        ${metric("Disease top-1 accuracy", dc.disease_top1, f3, "0.232 (0.175-0.284)")}${metric("Disease top-10 accuracy", dc.disease_top10, f3, "0.393 (0.324-0.453)")}${metric("Disease mean reciprocal rank", dc.disease_mrr, f3, "0.289 (0.228-0.344)")}
+        ${metric("Negative log-likelihood of the true disease", dc.nll, f3)}${metric("Expected calibration error, 15 bins", dc.ece_15, f3, "0.090 (0.065-0.126)")}${metric("Expected calibration error before temperature scaling", dc.ece_15_T1, f3)}
+        ${metric("AUROC of confidence for a correct top-1", dc.auroc_conf_vs_correct, f3, "0.824 (0.783-0.859)")}${metric("Share of cases with confidence at least 0.5", dc["coverage_conf_ge_0.5"], f3, "0.249 (0.206-0.294)")}${metric("Top-1 accuracy within that share", dc["accuracy_conf_ge_0.5"], f3, "0.570 (0.454-0.656)")}
       </tbody></table></div>
+      <p>With the case’s own paper withheld, the displayed confidence is too high: the mean top-1 disease confidence is 0.318 against an accuracy of 0.232. Everything below in this section was measured with the case’s own paper in the index.</p>
       ${relSVG}
       <h3>All configurations</h3>
       <div class="table-scroll"><table class="metrics"><thead><tr><th>Mode and sources</th><th class="num">Gene top-1</th><th class="num">Gene top-10</th><th class="num">Disease top-1</th><th class="num">Disease top-10</th><th class="num">ECE</th></tr></thead><tbody>${allCfg}</tbody></table></div>
