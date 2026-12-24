@@ -2,7 +2,7 @@
  "name": "Genoarch phenotype-driven disease and gene ranking",
  "engine_version": "0.1.0",
  "research_use_only": "Research use only. Genoarch is not a medical device and must not be used for diagnosis, treatment or any clinical decision.",
- "intended_use": "Research prioritisation of candidate diseases and genes for undiagnosed cases from a set of HPO phenotype terms, with calibrated uncertainty, suggested next phenotypes to examine and gene-association hypotheses.",
+ "intended_use": "Research prioritisation of candidate diseases and genes for undiagnosed cases from a set of HPO phenotype terms, with a model confidence, suggested next phenotypes to examine and gene-association hypotheses.",
  "not_intended_for": [
   "clinical diagnosis or treatment decisions",
   "screening of individuals",
@@ -21,7 +21,7 @@
   "absent_terms": "Penalty beta * sum_e IC(e) f_D(e) / |P| where f_D(e) is the highest annotated frequency of e or a descendant in D (unknown frequency = 0.5). beta is fitted on the calibration slice.",
   "posterior": "softmax(score / T) over the selected disease universe; T fitted by minimum negative log-likelihood of the true disease on the calibration slice (temperature scaling).",
   "gene_posterior": "P(g) = sum over linked diseases D of P(D) / k(D), k(D) = number of genes linked to D. Mass on diseases without a linked gene is reported as no_known_gene_mass.",
-  "uncertainty": "Top-1 posterior (calibrated confidence), top-1 margin, Shannon entropy (bits and normalised).",
+  "uncertainty": "Top-1 posterior (model confidence from the temperature-scaled softmax; over-confident when the case's own paper is withheld from the evidence, see Evaluation), top-1 margin, Shannon entropy (bits and normalised).",
   "open_world": "Permutation null: each present term is replaced by a random directly-annotated term from the same IC decile (R null patients, seeded). Per-disease scores are standardised by the null mean and variance plus a pooled variance floor (leave-one-out for null patients); statistic = maximum standardised score; abstain when p > alpha.",
   "next_phenotypes": "Expected information gain (bits) about the disease among the top-K posterior diseases for each curated annotation term not yet answered, under a Bernoulli model P(term | D) = annotated frequency clamped to [eps, q_max], eps for diseases without the term.",
   "hypotheses": "Genes not linked to any of the top diseases whose known phenotype profile (union of their diseases' annotations) matches at least hyp_min_terms patient terms with IC >= hyp_min_ic. Listed with the matching terms as evidence and labelled as hypotheses.",
@@ -351,11 +351,12 @@
   "Phenotype-only: no variant, segregation or inheritance input; ranks reflect HPO annotation similarity only.",
   "Knowledge is limited to diseases and gene links annotated in the HPO release; incomplete or biased annotations propagate to the ranking.",
   "The evaluation uses solved phenopacket cases (Phenopacket Store 0.1.27) as a retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so the reported metrics describe solved, published cases and performance on undiagnosed cohorts is expected to be lower.",
-  "Calibration was fitted on one disease-disjoint slice of Phenopacket Store; confidence values may be miscalibrated for other populations or phenotyping styles.",
+  "The reported accuracy was measured with the case's own source paper in the index (inflated by source-publication overlap): for 5,346 of the 6,726 test cases (79.5%) that paper is cited by the annotation rows of the case's own disease. With the paper withheld (strict leave-publication-out), disease top-1 is 0.232 (95% CI 0.175-0.284) and gene top-1 is 0.305 (0.244-0.360) instead of 0.613 and 0.658. What was not tested is listed in docs/EVALUATION.md.",
+  "The confidence temperature was fitted on one disease-disjoint slice of Phenopacket Store with the case's own paper in the index; with that paper withheld the confidence values are over-confident (mean top-1 confidence 0.318 against disease top-1 accuracy 0.232), and they may be miscalibrated for other populations or phenotyping styles.",
   "The open-world test detects phenotype sets not better matched than random sets of similar specificity; it is not a reliable detector of novel diseases when similar known diseases exist.",
   "Gene hypotheses are generated from phenotype overlap only and are not evidence of causality.",
   "OMIM and Orphanet entries for the same condition are not merged in the 'all' universe."
  ],
- "license": "Code: MIT (see LICENSE). Data: HPO release files (hpo.jax.org) used unchanged; see docs/DATA_CARD.md.",
+ "license": "Code: MIT (see LICENSE); the MIT licence covers the source code only. Data: the index in web/data/ is derived from HPO release files (hpo.jax.org; release versions under Data above), not a copy of them; the processing steps are in docs/DATA_CARD.md and the third-party terms in NOTICE.",
  "ai_use_disclosure": "Genoarch code, documentation and evaluation scripts were written with assistance from an AI model (Anthropic Claude) under the direction of the project owner; all reported numbers come from logged runs."
 }
