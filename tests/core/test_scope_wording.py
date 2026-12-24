@@ -78,3 +78,25 @@ def test_007_the_readme_names_the_table_and_says_once_that_it_is_a_hypothesis():
     assert text.count(HYPOTHESIS) == 1
     assert f"the terms that would most change the ranking (a {HYPOTHESIS})" in text
     assert f"| {TABLE_NAME} |" in raw
+
+
+# ---- SCOPE02-010: the README scope sentence (and the roadmap data that carries the same sentence)
+def _scope_sentence_ok(name: str, text: str) -> None:
+    parts = sentences(text)
+    at = [i for i, s in enumerate(parts) if WILL_EXTEND in s]
+    assert len(at) == 1, f"{name}: the extension sentence appears {len(at)} times"
+    assert REFUSAL in " ".join(parts[at[0] : at[0] + 2]), f"{name}: the refusal is not in the same sentence or the next"
+    assert "drug-discovery planning" not in parts[at[0]], f"{name}: the old name for the extension is back"
+
+
+def test_010_the_readme_extends_to_existing_compounds_and_refuses_design():
+    _scope_sentence_ok("README.md", README.read_text(encoding="utf-8"))
+
+
+def test_010_the_roadmap_data_says_the_same():
+    _scope_sentence_ok("web/data/roadmap.json", json.loads(ROADMAP.read_text(encoding="utf-8"))["scope"])
+
+
+def test_010_the_old_extension_wording_is_gone_from_the_readme_and_the_roadmap_data():
+    rx = re.compile(r"extend (?:through|into) computational drug-discovery planning", re.I)
+    assert not rx.search(flat(README.read_text(encoding="utf-8"))) and not rx.search(flat(ROADMAP.read_text(encoding="utf-8")))

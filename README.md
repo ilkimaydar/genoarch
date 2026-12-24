@@ -4,8 +4,8 @@
 
 Genoarch is a research-use-only platform that walks a case from a clinical description to a provenance-stamped research dossier.
 When finished it is meant to cover the whole computational workflow for undiagnosed and rare disease on the diagnosis side, and to
-extend through computational drug-discovery planning: retrieving, triaging and planning from public data. It does not discover
-drugs, and it gives no clinical advice.
+extend to existing-compound and repurposing hypotheses from public data: retrieving, triaging and planning. It designs no
+compounds, discovers no drugs and gives no clinical advice.
 
 **Only part of the first step exists today.** Step 1 ranks candidate diseases and genes from a patient's Human Phenotype Ontology
 (HPO) terms, in your browser, with a model confidence, an abstain flag, next-phenotype suggestions and gene hypotheses. Everything
