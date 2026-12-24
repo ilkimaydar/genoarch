@@ -5,8 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Genoarch is research software and is not a medical device. Do not paste patient data, names, dates of birth or
-        any identifier of a real person. Use HPO term ids (HP:0000000 form) or a synthetic example only.
+        Genoarch is for research use only. It is not a medical device and gives no clinical advice, so this tracker cannot
+        answer clinical questions. Do not paste patient data, names, dates of birth or any identifier of a real person.
+        Use HPO term ids (HP:0000000 form) or a synthetic example only. For a security problem, read SECURITY.md first.
   - type: dropdown
     id: surface
     attributes:

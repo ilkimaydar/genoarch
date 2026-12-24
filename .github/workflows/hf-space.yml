@@ -7,8 +7,8 @@ name: Hugging Face Space (not used, no longer publishes the static build)
 # the explanation instead of a silent no-op. Delete it when the real promotion job for the new Space exists (an owner decision).
 # Rebuilding or reconfiguring the Space needs the owner's action on Hugging Face (docs/ARCHITECTURE-HF.md, section 6).
 # If a publishing job for the compute layer is added later, keep the protections the public main set on 2026-12-23: actions pinned by
-# commit sha, persist-credentials: false, minimal permissions, and exact versions for pip installs (the old job pinned numpy==2.5.5 and
-# huggingface_hub==2.8.0).
+# commit sha, persist-credentials: false, minimal permissions, and exact package versions (the old job pinned numpy 2.5.5 and the Hub
+# client 2.8.0).
 on:
   workflow_dispatch:
 permissions: {}

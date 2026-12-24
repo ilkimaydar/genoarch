@@ -43,8 +43,8 @@ Estimate: 20 to 40 minutes to a scripted batch, mostly id conversion and result 
 | Where does patient input go | Website and single file: analysis runs in the page. The code requests `data/index.json.gz`, optional method files, and posts to `analyze` only when the optional server engine is selected (`web/js/app.js`). No browser storage calls exist in `web/js`. API deployment: terms reach the server for the request; the Legal view says the application does not store them; a host's own access logs are outside the application |
 | Third-party requests | None in the page: no external `src` or stylesheet URL; typefaces are in `web/fonts` |
 | Licences and sources | NOTICE lists six components with terms as read on 2026-11-29. Terms of OMIM, the second disease source and DECIPHER are marked not verified there |
-| Support | Issue tracker of the repository (no SECURITY or SUPPORT file) |
-| Versions and change notice | Engine 0.1.0 in the footer with the HPO releases; the repository has no tag, release or change log |
+| Support | Issue tracker of the repository; `SECURITY.md` (private reporting through the repository's Security tab; whether the owner has switched it on is not verified here) and `CONTRIBUTING.md`; no SUPPORT file (updated 2026-12-23) |
+| Versions and change notice | Engine 0.1.0 in the footer with the HPO releases; `CHANGELOG.md` and `docs/RELEASING.md` exist; the repository has no tag or release yet (updated 2026-12-23) |
 | Accessibility statement | None |
 | Evidence base | Solved Phenopacket Store cases as a proxy for undiagnosed cases (Model card). The reported accuracy was measured with the case's own paper in the index (inflated by source-publication overlap); figures with it withheld and what was not tested are in `docs/EVALUATION.md`. Expect lower accuracy on undiagnosed cohorts |
 
