@@ -162,7 +162,8 @@ def test_an_invalid_request_gives_a_report_without_the_bad_value(syn_ctx, bad):
         assert "canary191" not in text, where
 
 
-# The error that pydantic raises names an unknown key in its location (`loc`); `assess` replaces such a key in its report (the test above). Every value is hidden.
+# The error that pydantic raises names an unknown key in its location (`loc`); `assess` replaces such a key in its report (the test above).
+# Every value is hidden.
 VALUE_ERRORS = [b for i, b in enumerate(bad_requests()) if i != 2]
 
 

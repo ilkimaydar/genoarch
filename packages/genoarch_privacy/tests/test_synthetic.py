@@ -89,7 +89,8 @@ def test_the_truth_spans_of_a_pattern_kind_have_the_shape_of_that_kind(kind):
 
 def test_every_kind_the_notes_carry_is_one_the_report_knows():
     kinds = {t.kind for n in NOTES for t in n.truth}
-    assert kinds == {*PATTERN_KINDS, *DICTIONARY_KINDS, *HELDOUT_KINDS, "date_spelled", "email_spelled", "id_spaced", "name_lowercase_family", "name_zero_width", "phone_spelled"}
+    hard = {"date_spelled", "email_spelled", "id_spaced", "name_lowercase_family", "name_zero_width", "phone_spelled"}
+    assert kinds == {*PATTERN_KINDS, *DICTIONARY_KINDS, *HELDOUT_KINDS, *hard}
     assert {d.kind for n in NOTES for d in n.distractors} == {"eponym", "gene", "measurement"}
 
 

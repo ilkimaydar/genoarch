@@ -65,7 +65,8 @@ def ids_in_order():
         ("/phenopacket/subject/karyotypicSex", "drop"), ("/phenopacket/subject/vitalStatus", "drop"), ("/phenopacket/subject/<unlisted_field_1>", "drop"),
         ("/phenopacket/phenotypicFeatures", "keep"), ("/phenopacket/interpretations", "drop"), ("/phenopacket/metaData/created", "generalise"),
         ("/phenopacket/metaData/createdBy", "drop"), ("/phenopacket/metaData/submittedBy", "drop"), ("/phenopacket/metaData/externalReferences", "drop"),
-        ("/phenopacket/metaData/<unlisted_field_1>", "drop"), ("/phenopacket/files", "drop"), ("/phenopacket/biosamples", "drop"), ("/phenopacket/measurements", "drop"),
+        ("/phenopacket/metaData/<unlisted_field_1>", "drop"), ("/phenopacket/files", "drop"), ("/phenopacket/biosamples", "drop"),
+        ("/phenopacket/measurements", "drop"),
         ("/phenopacket/<unlisted_field_1>", "drop"), ("/<unlisted_field_1>", "drop"),
     ],
 )
