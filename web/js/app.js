@@ -19,7 +19,7 @@
   const hpoLink = (id) => `https://hpo.jax.org/browse/term/${encodeURIComponent(id)}`;
   const mono = (s) => `<span class="mono">${esc(s)}</span>`;
   const state = { engine: null, calibration: {}, method: null, terms: [], excluded: [], result: null, input: null, selected: 0, broadShare: 0.5,
-    useServer: false, timer: null, token: 0, betaTouched: false, showCandidates: false, pending: null };
+    useServer: false, serverHealth: null, timer: null, token: 0, betaTouched: false, showCandidates: false, pending: null };
 
   // ------------------------------------------------------------------ routing
   let currentRoute = null;
@@ -202,6 +202,10 @@
     if (res && !res.status && res.uncertainty && res.uncertainty.open_world) res.status = res.uncertainty.open_world.abstain ? "abstained" : "answered";
     return res;
   }
+  // F15: the provenance block of a result: read from the files the page loaded (index metadata and calibration), "unknown" where they hold nothing. A
+  // result a server computed gets the block from what that server's health reply says, never from this page's own index, which may differ from the server's.
+  const provenanceFor = (res) => (state.useServer ? GE.provenanceBlock({ health: state.serverHealth, engineString: res.engine }) : GE.provenanceBlock({ engine: state.engine }));
+  function withProvenance(res) { if (res) res.provenance = provenanceFor(res); return res; }
   // F18: the HPO statement and citation exactly as NOTICE gives them (also printed on the Legal page). Tests compare both with NOTICE and the
   // releases in the statement with the index metadata, so a new HPO release cannot leave an old statement behind.
   const HPO_NOTICE = {
@@ -211,8 +215,8 @@
   // F17: the sentence on the Legal page and in the export. The version is the one in the metadata of the index that produced the result.
   const derivedSentence = () => `The index is derived from HPO release ${state.engine.kb.meta.ontology_version}; see Data card.`;
   // What "Copy results as JSON" puts on the clipboard: the result as computed, with engine and status first, then the data notice (derived index, HPO statement and citation).
-  const exportDocument = (res) => Object.assign({ engine: res.engine, status: res.status, data_notice: { index: derivedSentence(), hpo_statement: HPO_NOTICE.statement, hpo_citation: HPO_NOTICE.citation },
-    input: state.input }, res);
+  const exportDocument = (res) => Object.assign({ engine: res.engine, status: res.status, provenance: res.provenance,
+    data_notice: { index: derivedSentence(), hpo_statement: HPO_NOTICE.statement, hpo_citation: HPO_NOTICE.citation }, input: state.input }, res);
 
   async function run() {
     if (!state.engine) return;
@@ -231,7 +235,7 @@
         res = j;
       } else res = state.engine.analyze(present, absent, opts);
       if (token !== state.token) return;
-      state.result = withStatus(res); state.input = inputBlock(snapshot); state.selected = 0;
+      state.result = withProvenance(withStatus(res)); state.input = inputBlock(snapshot); state.selected = 0;
       renderResults();
     } catch (e) { if (token !== state.token) return; /* a newer analysis owns the status line */ state.pending = null; setStatus(e.message || String(e), true); $("#results").hidden = true; }
   }
@@ -319,8 +323,26 @@
       <td>${mono(h.n_evidence)} terms<span class="sub-line">mean matched IC ${num(h.score, 2)}</span></td>
       <td><ul class="evlist">${h.evidence.map((e) => `<li><b>${esc(e.term.name)}</b> <span class="sub">(shares ${esc(e.mica.name)}, IC ${num(e.ic, 1)}, via ${esc(e.via_disease.name)})</span></li>`).join("")}</ul></td></tr>`).join("") ||
       `<tr><td colspan="3" class="empty-row">No gene outside the top diseases matches two or more specific phenotypes of this patient.</td></tr>`;
-    renderEvidence(); syncScrollSoon();
+    renderEvidence(); renderProvenance(res); syncScrollSoon();
     applyPendingChange();
+  }
+  // F15: the provenance block as it is in the export, in plain words: it is on the page so that a screenshot or a printout carries it too.
+  function renderProvenance(res) {
+    const p = res.provenance, list = $("#prov-list"); if (!p || !list) return;
+    const cal = p.calibration, c = p.index_counts, count = (v) => (typeof v === "number" ? nf(v) : esc(v));
+    const files = Array.isArray(p.input_files) ? `<ul>${p.input_files.map((f) => `<li>${mono(f.name)}, sha256 <code>${esc(f.sha256)}</code></li>`).join("")}</ul>` : esc(p.input_files);
+    const rows = [
+      ["Status", esc(res.status)],
+      ["Engine", `${mono(p.engine)}, computed by the ${esc(p.computed_by)}`],
+      ["HPO ontology release", mono(p.hpo_ontology_release)],
+      ["HPO annotation release", mono(p.hpo_annotation_release)],
+      ["Index build date", mono(p.index_build_date)],
+      ["Index contents", `${count(c.terms)} terms, ${count(c.diseases)} diseases, ${count(c.genes)} genes, ${count(c.annotations)} annotations`],
+      ["Source file hashes", files],
+      ["Calibration", `created ${mono(cal.created_utc)}; fitted on ${esc(cal.fitted_on)}, ${count(cal.fitted_on_cases)} cases; variant ${esc(cal.variant)}`],
+    ];
+    list.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+    $("#prov-ruo").textContent = res.research_use_only || "";
   }
   // F09: the query as it was asked: how many phenotypes, and which identifiers were replaced by their current ones.
   function phenotypesText() {
@@ -546,7 +568,7 @@
     try {
       const r = await fetch("health", { headers: { Accept: "application/json" } });
       const j = r.ok ? await r.json() : null;
-      if (j && j.status === "ok") $("#engine-switch").hidden = false;
+      if (j && j.status === "ok") { state.serverHealth = j; $("#engine-switch").hidden = false; }
     } catch (e) { /* static hosting: no API */ }
   }
 

@@ -1013,6 +1013,45 @@
     return planPhenopacket(engine, doc, current, ctx);
   }
 
+  // =====================================================================================================================================
+  // F15: the provenance block of a result. Every value is read, when the block is made, from the files the page loaded: the metadata of the index
+  // (data/index.json.gz, key "meta") and the calibration file (data/calibration.json). A value those files do not hold is the literal string "unknown",
+  // never a guess and never a value taken from somewhere else (not the date of a file, not the commit history, not the clock).
+  // =====================================================================================================================================
+  const UNKNOWN = "unknown";
+  const known = (v) => (v === undefined || v === null || (typeof v === "string" && v.trim() === "") ? UNKNOWN : v);
+  // What a server says about its index (GET health), written in the shape of the index metadata so that one reader serves both.
+  function serverMeta(health) {
+    if (!isObject(health)) return {};
+    return { ontology_version: health.ontology_version, annotation_header: { version: health.annotation_version }, counts: health.counts };
+  }
+  // src is { engine } for a result this page computed (the engine holds the loaded index and calibration), or { health, engineString } for a result a
+  // server computed: the page cannot see the server's files, so only what the server's health reply and its result state is filled in, the rest is "unknown".
+  function provenanceBlock(src) {
+    const local = !!(src && src.engine), meta = local ? src.engine.kb.meta || {} : serverMeta(src && src.health), cal = local && isObject(src.engine.calibration) ? src.engine.calibration : {};
+    const header = isObject(meta.annotation_header) ? meta.annotation_header : {}, counts = isObject(meta.counts) ? meta.counts : {}, fitted = isObject(cal.fitted_on) ? cal.fitted_on : {};
+    const engineString = local ? "genoarch-engine " + src.engine.version : known(src && src.engineString);
+    const serverVersion = /^genoarch-engine (\S+)$/.exec(String(engineString));
+    return {
+      tool: "genoarch",
+      tool_version: local ? ENGINE_VERSION : serverVersion ? serverVersion[1] : UNKNOWN,
+      // The page is a static file with no build stamp (UX01 F36 would add one), so no commit is known at run time.
+      tool_commit: UNKNOWN,
+      engine: engineString,
+      computed_by: local ? "browser" : "server",
+      hpo_ontology_release: known(meta.ontology_version),
+      hpo_annotation_release: known(header.version),
+      // The index metadata written by scripts/build_index.py holds release identifiers, the input files with their hashes and the counts. It holds no
+      // build date. tests/js/test_provenance.py fails if a date field ever appears in it, so that this line is revisited and the value is read from it.
+      index_build_date: UNKNOWN,
+      index_counts: { terms: known(counts.terms), diseases: known(counts.diseases), genes: known(counts.genes), annotations: known(counts.annotations) },
+      input_files: isObject(meta.inputs) ? Object.entries(meta.inputs).map(([name, f]) => ({ name, sha256: known(isObject(f) ? f.sha256 : undefined),
+        bytes: known(isObject(f) ? f.bytes : undefined), url: known(isObject(f) ? f.url : undefined) })) : UNKNOWN,
+      calibration: { created_utc: known(cal.created_utc), version: known(cal.version), variant: known(cal.variant), engine_version: known(cal.engine),
+        fitted_on: known(fitted.dataset), fitted_on_cases: known(fitted.n_cases) },
+    };
+  }
+
   return { Engine, QueryError, ENGINE_VERSION, MODES, UNIVERSES, DEFAULTS, RESEARCH_USE_ONLY, fnv1a32, mulberry32, normalizeHpoId,
-    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste, readQuery, describeSearch, broadThreshold, broadInfo, broadWarning, permalinkPayload, readPermalink, PERMALINK_MAX };
+    decodeIndexBytes, base64ToBytes, validateCalibration, pValueSamplingError, borderlineHalfWidth, isBorderline, planPaste, readQuery, describeSearch, broadThreshold, broadInfo, broadWarning, permalinkPayload, readPermalink, PERMALINK_MAX, provenanceBlock, UNKNOWN };
 });

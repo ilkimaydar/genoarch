@@ -41,6 +41,34 @@ Logs: [evaluation/stats.json](evaluation/stats.json) (from `scripts/index_stats.
 [evaluation/index_build_report.json](evaluation/index_build_report.json) (from `scripts/build_index.py --report`) for the
 values above (see [evaluation/README.md](evaluation/README.md)); index file sha256 `9ff8cc6bf2fa9d8bd64a65e56aecf49e15ca48e7d3eb10f1e20bd88c53aade02`.
 
+## Result object and provenance
+
+The page builds one result object per analysis: what `Engine.analyze` returns (the Python engine returns the same keys) and, added by the page and never
+by the engine, `provenance` and `input` (what was entered, including each identifier as typed and as resolved). The export puts them first.
+
+### Provenance block
+
+Every value is read when the block is made, from the files the page loaded: the metadata of the index (`meta` in `data/index.json.gz`, written by
+`scripts/build_index.py`) and `data/calibration.json`. A value those files do not hold is the literal string `unknown`. Nothing is estimated, no clock is
+read, and the same data and settings give the same block. The block is shown on the page under "Provenance of this result", so a screenshot or a printout
+carries it, and it is in the export under `provenance`.
+
+| Key | Holds | Read from |
+| --- | --- | --- |
+| `tool`, `tool_version` | `genoarch` and the engine version | `ENGINE_VERSION` in `web/js/engine.js` |
+| `tool_commit` | `unknown` | the static page has no build stamp (UX01 F36 would add one) |
+| `engine` | the engine string, `genoarch-engine 0.1.0` | the engine in use |
+| `computed_by` | `browser`, or `server` when the optional API computed the result | the page's mode |
+| `hpo_ontology_release`, `hpo_annotation_release` | `2026-09-01`, `2026-09-02` for this build | `meta.ontology_version`, `meta.annotation_header.version` |
+| `index_build_date` | `unknown`: the index metadata holds no build date | none; a test fails if a date field ever appears in `meta` |
+| `index_counts` | terms, diseases, genes, annotations | `meta.counts` |
+| `input_files` | one `{name, sha256, bytes, url}` per HPO file the index was built from, or `unknown` | `meta.inputs` |
+| `calibration` | `created_utc`, `version`, `variant`, `engine_version`, `fitted_on`, `fitted_on_cases` | the calibration file (`variant` is named only by the optional strict file) |
+
+The hash of the index file itself is not in its metadata, so it is not in the block; it is given under Processing into the index above. For a result the optional
+API computed, the page cannot read the server's files: the release identifiers and counts come from the server's `GET /health` reply, the engine string from
+the server's result, and everything else is `unknown`. The page's own index is never described as the server's.
+
 ## Evaluation data
 
 Phenopacket Store 0.1.27: 10,377 phenopackets. Present terms are features without `excluded`; absent terms are

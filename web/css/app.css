@@ -168,6 +168,14 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
 .summary .warn { color: var(--warn); background: var(--warn-tint); }
 .summary .warn dt { color: var(--warn); }
 .results section + section { margin-top: 32px; }
+.facts { margin: 0; background: var(--bg); border: 1px solid var(--rule); }
+.facts > div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 12px; padding: 8px 12px; border-bottom: 1px solid var(--rule); }
+.facts > div:last-child { border-bottom: 0; }
+.facts dt { padding-top: 2px; font-size: 0.8125rem; color: var(--ink-2); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.facts ul { margin: 0; padding: 0; list-style: none; }
+.facts li + li { margin-top: 4px; }
+#provenance .ruo-strong { margin-bottom: 8px; }
 .results h2 { margin-bottom: 8px; }
 .note { margin: -4px 0 10px; max-width: 60rem; font-size: 0.8125rem; color: var(--ink-2); }
 .term-help, .input-status { margin: 6px 0 0; }
@@ -325,7 +333,7 @@ dl.defs dt { padding-right: 16px; font-weight: 600; }
   .brand { min-height: 40px; }
   .nav { flex: 1 0 100%; flex-wrap: wrap; gap: 0 16px; border-top: 1px solid var(--rule); }
   .nav a { min-height: 40px; }
-  .summary > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .summary > div, .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   dl.defs { grid-template-columns: minmax(0, 1fr); }
   dl.defs dt { padding-bottom: 0; border-bottom: 0; }
   .footer .links { margin-left: 0; }

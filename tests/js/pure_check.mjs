@@ -74,6 +74,14 @@ SCENARIOS.permalink = (spec) => {
   return out;
 };
 
+// F15: the provenance block for the loaded engine, for a server's health reply (spec.health, spec.engineString) and for a server that said nothing.
+SCENARIOS.provenance = (spec) => {
+  const { GE, engine, index, calibration } = load(spec);
+  return { block: GE.provenanceBlock({ engine }), again: GE.provenanceBlock({ engine }), meta: index.meta || {}, calibration, engine_version: GE.ENGINE_VERSION,
+    server: GE.provenanceBlock({ health: spec.health, engineString: spec.engineString }), server_silent: GE.provenanceBlock({ engineString: spec.engineString }),
+    nothing: GE.provenanceBlock({}), unknown: GE.UNKNOWN };
+};
+
 SCENARIOS.broad_terms = (spec) => {
   const { GE, engine } = load(spec), out = { threshold: GE.broadThreshold(engine), eig_min_ic: engine.settings({}).eig_min_ic, terms: {} };
   for (const id of spec.ids || []) out.terms[id] = GE.broadInfo(engine, id, spec.threshold);

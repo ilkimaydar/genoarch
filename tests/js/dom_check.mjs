@@ -14,6 +14,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(here, "..", "..");
 const WEB = join(ROOT, "web");
@@ -59,9 +60,18 @@ async function bootPage(spec) {
     return new Response("not found", { status: 404 });
   });
   const files = { "data/index.json.gz": spec.indexPath };
-  const fakeFetch = async (url) => {
+  let serverEngine = null; // an engine of this process standing in for the API server, made on first use
+  const fakeFetch = async (url, init) => {
     const u = String(url).replace(/^https?:\/\/[^/]+\//, "").split(/[?#]/)[0];
     requests.push(u);
+    if (u === "health" && spec.health) return response(JSON.stringify(spec.health));
+    if (u === "analyze" && spec.health) { // what the API returns: the engine result without the fields its response model does not declare (status)
+      const GE = require(join(WEB, "js", "engine.js"));
+      if (!serverEngine) serverEngine = new GE.Engine(await GE.decodeIndexBytes(readFileSync(spec.indexPath)), JSON.parse(readFileSync(join(WEB, "data", "calibration.json"), "utf8")));
+      const body = JSON.parse(init.body), r = serverEngine.analyze(body.present, body.absent, body);
+      delete r.status; r.engine = spec.serverEngine || r.engine;
+      return response(JSON.stringify(r));
+    }
     if (u === "data/calibration.json") return calibrationResponse(spec);
     if (u === "data/method_card.json") return response(spec.methodBody ? JSON.stringify(spec.methodBody) : readFileSync(join(WEB, "data", "method_card.json")));
     if (u === "data/literature.json") return response("not found", 404); // the Literature view is not under test
@@ -536,6 +546,26 @@ SCENARIOS.permalink_flow = async (spec) => {
     out.steps.push(report(step.name));
   }
   out.requests = page.requests; out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F15: the provenance block of a result, on the page and in the export, for a result computed in the browser and (spec.health set) for one a stand-in
+// server computed. spec.health is the server's health reply and spec.serverEngine the engine string its results carry.
+SCENARIOS.provenance_flow = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, byId = (id) => d.getElementById(id), out = {};
+  const view = async () => ({ export: await page.exportJson(), rows: Object.fromEntries(page.qa("#prov-list > div").map((r) => [text(r.querySelector("dt")), text(r.querySelector("dd"))])),
+    ruo: text(byId("prov-ruo")), heading: text(byId("prov-title")), section_in_results: !!byId("results").querySelector("#provenance") });
+  out.browser = await view();
+  if (spec.health) {
+    await page.waitFor(() => !byId("engine-switch").hidden, 5000, "the engine switch");
+    const sel = byId("engine-select");
+    await page.analysis(() => { sel.value = "server"; sel.dispatchEvent(new page.window.Event("change", { bubbles: true })); });
+    out.server = await view();
+  }
+  out.page_errors = page.errors;
   page.close();
   return out;
 };
