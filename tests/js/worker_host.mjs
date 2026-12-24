@@ -35,12 +35,24 @@ export class NodeWebWorker {
     this.onmessage = null; this.onerror = null;
     this._thread = new Worker(fileURLToPath(import.meta.url), { workerData: { genoarchWorkerHost: true, script } });
     this._thread.unref(); // an idle worker must not keep the test process alive
-    this._thread.on("message", (data) => { if (typeof this.onmessage === "function") this.onmessage({ data }); });
+    this._slow = new Set();
+    this._thread.on("message", (data) => {
+      const deliver = () => { if (typeof this.onmessage === "function") this.onmessage({ data }); };
+      // holdMs (a subclass sets it): the answer to an analysis with random patients is delivered late, so that "the test is running" lasts long enough to be seen
+      if (this.constructor.holdMs && data && data.type === "result" && this._slow.has(data.id)) setTimeout(deliver, this.constructor.holdMs); else deliver();
+    });
     this._thread.on("error", (e) => { if (typeof this.onerror === "function") this.onerror({ message: String((e && e.message) || e) }); });
   }
-  postMessage(m) { this._thread.postMessage(m); }
+  postMessage(m) {
+    if (m && m.type === "analyze" && m.opts && Number(m.opts.null_samples) >= 20) this._slow.add(m.id);
+    this._thread.postMessage(m);
+  }
   terminate() { return this._thread.terminate(); }
 }
+
+// A worker whose abstention test takes at least 600 ms to come back, as it does on the full index in a browser: for the flows that need the test to be seen running.
+export class SlowWorker extends NodeWebWorker {}
+SlowWorker.holdMs = 600;
 
 // A worker that never answers (for the time-out path) and one that can be driven by hand (for the queue tests).
 export class SilentWorker {

@@ -99,7 +99,7 @@ export function register(SCENARIOS, T) {
 
   // An edit while the abstention test is running: the old test's result is dropped, the page ends on the final result of the new list.
   SCENARIOS.edit_flow = async (spec) => {
-    const page = await bootPage(Object.assign({ workers: true, idleMs: 5 }, spec));
+    const page = await bootPage(Object.assign({ workers: "slow", idleMs: 5 }, spec)); // a test that takes a while, so that the edit can come while it runs
     await page.booted();
     const out = { renders: [] };
     new page.window.MutationObserver(() => { out.renders.push(id(page, "results").dataset.status || null); }).observe(id(page, "results"), { attributes: true, attributeFilter: ["data-status"] });

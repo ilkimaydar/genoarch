@@ -13,7 +13,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { NodeWebWorker } from "./worker_host.mjs";
+import { NodeWebWorker, SlowWorker } from "./worker_host.mjs";
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
@@ -58,8 +58,9 @@ function progressResponse(buf, p) {
 }
 
 // F31: the Worker the page gets. true: web/js/worker.js in a second thread. "throws": the constructor is refused (a content security policy, a file: page).
-// "script_error": the worker script cannot be loaded. "missing": the worker thread cannot read its script. Without spec.workers, jsdom has no Worker at all.
+// "slow": as true, but the answer to an analysis with random patients comes back 600 ms late. "script_error": the worker script cannot be loaded. "missing": the worker thread cannot read its script. Without spec.workers, jsdom has no Worker at all.
 function workerFor(kind) {
+  if (kind === "slow") return SlowWorker;
   if (kind === "throws") return class { constructor() { throw new Error("The operation is insecure."); } };
   if (kind === "script_error") return class { constructor() { setTimeout(() => this.onerror && this.onerror({ message: "script error" }), 5); } postMessage() {} terminate() {} };
   if (kind === "missing") return class extends NodeWebWorker { constructor() { super("js/no-such-worker.js"); } };
