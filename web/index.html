@@ -142,7 +142,7 @@
         </div>
         <div class="refusal" id="refusal" hidden>
           <p id="refusal-text">These phenotypes match no disease better than random phenotype sets do, so no top gene or disease is shown.</p>
-          <p id="refusal-next">Next step: add more specific phenotype terms (see Phenotypes to examine next).</p>
+          <p id="refusal-next">Next step: add more specific phenotype terms (see Terms that would most change the ranking).</p>
           <button type="button" class="btn" id="show-candidates" aria-expanded="false" aria-controls="candidates evidence-section">Show candidates anyway</button>
         </div>
         <dl class="summary" id="summary" aria-label="Summary of the analysis"></dl>
@@ -180,9 +180,9 @@
         </div>
 
         <section aria-labelledby="next-title">
-          <h2 id="next-title">Phenotypes to examine next</h2>
-          <p class="note">Ranked by expected information gain over the current disease ranking. Recording the answer updates the analysis.</p>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Phenotypes to examine next table">
+          <h2 id="next-title">Terms that would most change the ranking</h2>
+          <p class="note">Ranked by expected information gain over the current disease ranking. This is a research hypothesis, not an examination order. Recording the answer updates the analysis.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Terms that would most change the ranking table">
             <table class="grid next" aria-labelledby="next-title">
               <thead><tr><th scope="col">Phenotype</th><th scope="col">Identifier</th><th scope="col" class="num">Expected gain, bits</th><th scope="col" class="num">Probability present</th><th scope="col">Record</th></tr></thead>
               <tbody id="next-list"></tbody>
@@ -277,7 +277,7 @@
 <section class="view prose-view" data-view="about" aria-labelledby="about-title" hidden>
   <h1 id="about-title">About Genoarch</h1>
   <div class="prose">
-    <p>Genoarch is a research tool for undiagnosed disease work. It turns a patient’s phenotype description, written in Human Phenotype Ontology terms, into ranked candidate diseases and genes, gives a model confidence for that ranking, and suggests what to examine next.</p>
+    <p>Genoarch is a research tool for undiagnosed disease work. It turns a patient’s phenotype description, written in Human Phenotype Ontology terms, into ranked candidate diseases and genes, gives a model confidence for that ranking, and lists the terms that would most change the ranking.</p>
     <p>The analysis engine is open source under the MIT license. The same engine runs in Python behind the API and in JavaScript in this page, and both give the same ranking for the same input.</p>
     <h2>Scope</h2>
     <p>Genoarch is being built as a research-use-only platform that walks a case from a clinical description to a provenance-stamped research dossier. When finished it is meant to cover the computational workflow for undiagnosed disease and to extend into computational drug-discovery planning from public data. It does not discover drugs and gives no clinical advice. Only part of the first step, ranking from phenotype terms, exists today. The <a href="roadmap.html">Roadmap</a> shows what is built, what has a written specification and what is only planned.</p>

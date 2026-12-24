@@ -103,7 +103,7 @@ def rank(req: AnalyzeRequest) -> dict:
 
 @app.post("/next-phenotypes", response_model=NextResponse, tags=["analysis"])
 def next_phenotypes(req: NextRequest) -> dict:
-    """Phenotypes to examine next, ranked by expected information gain over the current posterior."""
+    """Terms that would most change the ranking, by expected information gain over the current posterior (a research hypothesis, not an examination order)."""
     return _run(req, ("next",), n_next=req.n)
 
 

@@ -44,7 +44,7 @@ def method_card(engine: Engine, strict: dict | None = None) -> dict:
         "engine_version": ENGINE_VERSION,
         "research_use_only": RESEARCH_USE_ONLY,
         "intended_use": "Research prioritisation of candidate diseases and genes for undiagnosed cases from a set of HPO phenotype terms, "
-                        "with a model confidence, suggested next phenotypes to examine and gene-association hypotheses.",
+                        "with a model confidence, the terms that would most change the ranking and gene-association hypotheses.",
         "not_intended_for": ["clinical diagnosis or treatment decisions", "screening of individuals", "use as a medical device",
                              "variant interpretation (no genotype input in this version)"],
         "inputs": "HPO term identifiers marked present or absent (Phenotypic abnormality subtree, HP:0000118). "

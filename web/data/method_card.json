@@ -2,7 +2,7 @@
  "name": "Genoarch phenotype-driven disease and gene ranking",
  "engine_version": "0.1.0",
  "research_use_only": "Research use only. Genoarch is not a medical device and must not be used for diagnosis, treatment or any clinical decision.",
- "intended_use": "Research prioritisation of candidate diseases and genes for undiagnosed cases from a set of HPO phenotype terms, with a model confidence, suggested next phenotypes to examine and gene-association hypotheses.",
+ "intended_use": "Research prioritisation of candidate diseases and genes for undiagnosed cases from a set of HPO phenotype terms, with a model confidence, the terms that would most change the ranking and gene-association hypotheses.",
  "not_intended_for": [
   "clinical diagnosis or treatment decisions",
   "screening of individuals",

@@ -107,7 +107,7 @@ and then the keys of the engine result in the engine's order. The Python engine 
 | `genes` | the ranked genes with probability |
 | `uncertainty` | entropy, margin, the share of probability on diseases with no linked gene, and the open-world test |
 | `evidence` | the match evidence of the top diseases |
-| `next_phenotypes` | phenotypes to examine next, with expected information gain |
+| `next_phenotypes` | the terms that would most change the ranking, with expected information gain (a research hypothesis, not an examination order) |
 | `hypotheses` | gene hypotheses |
 
 ### Files the page makes and reads

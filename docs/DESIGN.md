@@ -43,7 +43,7 @@ SIL Open Font License 1.1 (`web/fonts/OFL.txt`). `dist/genoarch.html` embeds the
 - Page width at most 1360px; side padding 24px, 16px at 560px and below.
 - Analyze: input panel 320px on the left, results to its right, 32px gap. At 1100px and below the panel stacks above
   the results (two columns inside it from 721px); the summary list becomes one column at 860px and below.
-- Results order: summary list, Genes, Diseases, Phenotypes to examine next, Gene hypotheses, Evidence, copy as JSON.
+- Results order: summary list, Genes, Diseases, Terms that would most change the ranking, Gene hypotheses, Evidence, copy as JSON.
 - Tables scroll inside their own container so the page itself does not scroll sideways (checked at 390, 768, 1024
   and 1440px). The Evidence table is height-bounded with a sticky header.
 - Routes, in nav order: Analyze (default), Method, Literature, About, Legal. Unknown hashes open Analyze. The hash holds the route
