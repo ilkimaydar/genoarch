@@ -30,6 +30,20 @@ def test_health(client):
     assert body["status"] == "ok" and body["counts"]["diseases"] == 6 and body["default_universe"] == "all"
 
 
+def test_settings_and_health_carry_fitted_values_and_the_deprecated_calibrated_key_with_the_same_value(client):
+    # SCOPE02-009: the field is fitted_values; the old name stays for one documented release (docs/DATA_CARD.md, "Deprecated key")
+    health = client.get("/health").json()
+    assert isinstance(health["fitted_values"], bool) and health["calibrated"] is health["fitted_values"]
+    settings = client.post("/rank", json={"present": ["HP:0001166"], "null_samples": 0}).json()["settings"]
+    assert isinstance(settings["fitted_values"], bool) and settings["calibrated"] is settings["fitted_values"]
+    overridden = client.post("/rank", json={"present": ["HP:0001166"], "null_samples": 0, "T": 2.0}).json()["settings"]
+    assert overridden["fitted_values"] is False and overridden["calibrated"] is False
+    schema = client.get("/openapi.json").json()["components"]["schemas"]
+    for name in ("Settings", "Health"):
+        props = schema[name]["properties"]
+        assert "fitted_values" in props and props["calibrated"].get("deprecated") is True and "Deprecated" in props["calibrated"]["description"]
+
+
 def test_search(client):
     r = client.get("/hpo/search", params={"q": "arachno"})
     assert r.status_code == 200 and r.json()["results"][0]["id"] == "HP:0001166"

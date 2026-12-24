@@ -36,6 +36,10 @@ def test_every_place_that_writes_the_flag_writes_both_keys() -> None:
     assert "s.fitted_values = " in js and "s.calibrated = s.fitted_values;" in js and "fitted_values: s.fitted_values, calibrated: s.calibrated" in js
     py = (ROOT / "core" / "genoarch_core" / "engine.py").read_text(encoding="utf-8")
     assert 's["fitted_values"] = ' in py and 's["calibrated"] = s["fitted_values"]' in py and '"fitted_values", "calibrated")' in py
+    models = (ROOT / "api" / "genoarch_api" / "models.py").read_text(encoding="utf-8")
+    assert models.count("fitted_values: bool") == 2 and models.count("calibrated: bool = Field(description=\"Deprecated") == 2  # Settings and Health
+    main = (ROOT / "api" / "genoarch_api" / "main.py").read_text(encoding="utf-8")
+    assert '"fitted_values": s["fitted_values"], "calibrated": s["calibrated"]' in main
 
 
 def test_the_page_reads_the_new_key_and_still_reads_a_result_made_before_the_rename() -> None:

@@ -85,7 +85,7 @@ def health() -> dict:
     return {"status": "ok", "engine": f"genoarch-engine {eng.version}", "ontology_version": meta.get("ontology_version"),
             "annotation_version": (meta.get("annotation_header") or {}).get("version"),
             "counts": meta.get("counts") or {"terms": eng.kb.n_terms, "diseases": eng.kb.n_diseases, "genes": eng.kb.n_genes},
-            "default_mode": s["mode"], "default_universe": s["universe"], "calibrated": s["calibrated"],
+            "default_mode": s["mode"], "default_universe": s["universe"], "fitted_values": s["fitted_values"], "calibrated": s["calibrated"],
             "research_use_only": RESEARCH_USE_ONLY}
 
 
