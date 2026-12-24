@@ -10,8 +10,9 @@ IMP12 changed the wording of the summary, added a "possible duplicate" note to s
 not know of any of that. Before replacing it, INT03 ran both pages on the same thirteen lists: the old page reproduced the old fixture for all thirteen, the
 two pages differed only by those three additions, and the rank, percentage and likelihood-ratio text of every row was identical (the engine file, index,
 calibration and method card are byte-identical between df8f0ad and the merged tree, and tests/js/test_ranking_unchanged.py passes). The fixture keeps, in
-"previous_fixture", the hash of the file it replaced and one digest per list of the number tokens of the old rows; test_the_numbers_are_those_of_the_fixture_it_replaced
-recomputes the digests from the new rows, so the claim stays checkable after the old file is gone from the working tree.
+"previous_fixture", the hash of the file it replaced and one digest per list of the number tokens of the old rows;
+test_the_numbers_are_those_of_the_fixture_it_replaced recomputes the digests from the new rows, so the claim stays checkable after the old file is gone
+from the working tree.
 
 The fixture is made by tests/js/a11y_check.mjs (scenario page_ranking) on this tree's web/. Needs jsdom (except the first two tests).
 The engine itself is covered by tests/js/test_ranking_unchanged.py (IMP10), which this file does not repeat.
@@ -43,12 +44,16 @@ def test_the_fixture_is_synthetic_and_covers_both_indexes():
 
 
 TOKEN = re.compile(r"<?-?\d+(?:\.\d+)?%?")
-DUPLICATE_NOTE = re.compile(r"possible duplicate Same name as [A-Z]+:\d+, listed separately in the index\.")  # IMP12: added to a disease row, no number of the row
-NO_GENE_SENTENCE = re.compile(r" sits on diseases that have no gene linked in this index\. That share goes to no gene, so the genes’ probabilities together fall short of 100% by the same amount\. Rows of these diseases are marked “no linked gene” in the Diseases table\.")  # IMP12: added to the summary
+# IMP12 added this note to a disease row (it holds no number of the row) and this sentence to the summary:
+DUPLICATE_NOTE = re.compile(r"possible duplicate Same name as [A-Z]+:\d+, listed separately in the index\.")
+NO_GENE_SENTENCE = re.compile(
+    r" sits on diseases that have no gene linked in this index\. That share goes to no gene, so the genes’ probabilities together fall short of 100% by the "
+    r"same amount\. Rows of these diseases are marked “no linked gene” in the Diseases table\."
+)
 
 
 def number_digest(block: dict) -> str:
-    """sha256 of every number token (ranks, percentages, scores, likelihood ratios, identifiers) of the four tables and the summary, with the two IMP12 additions left out."""
+    """sha256 of every number token (ranks, percentages, scores, ratios, identifiers) of the four tables and the summary, without the IMP12 additions."""
     tokens: list[str] = []
     for field in ("genes", "diseases", "next", "hypotheses"):
         for row in block[field]:

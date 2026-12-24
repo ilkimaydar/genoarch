@@ -49,8 +49,8 @@ def test_retry_asks_the_network_again_and_turns_the_inputs_back_on(a11y):
     assert out["failed"]["search_disabled"] and out["recovered"]["disabled"] == 0
     assert out["recovered"]["retry_hidden"] is True and not out["recovered"]["status_error"]
     assert out["requests"] == [None, "reload"]  # the first load used the default cache, the retry bypassed it
-    # IMP12 (F05): the page starts with an empty list, so after a successful Retry the list is empty and no ranking is drawn by itself; the examples are on again
-    # and choosing one gives a ranking (the earlier page showed the first example by itself, which is what this line used to expect).
+    # IMP12 (F05): the page starts with an empty list, so after a successful Retry the list is empty and no ranking is drawn by itself; the examples are on
+    # again and choosing one gives a ranking (the earlier page showed the first example by itself, which is what this line used to expect).
     assert out["terms"] == 0 and out["recovered"]["results_hidden"] is True
     assert out["example_enabled"] is True
     assert out["after_example"]["terms"] > 0 and out["after_example"]["results_hidden"] is False and out["after_example"]["status_error"] is False
