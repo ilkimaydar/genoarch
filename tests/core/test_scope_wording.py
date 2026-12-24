@@ -100,3 +100,12 @@ def test_010_the_roadmap_data_says_the_same():
 def test_010_the_old_extension_wording_is_gone_from_the_readme_and_the_roadmap_data():
     rx = re.compile(r"extend (?:through|into) computational drug-discovery planning", re.I)
     assert not rx.search(flat(README.read_text(encoding="utf-8"))) and not rx.search(flat(ROADMAP.read_text(encoding="utf-8")))
+
+
+# ---- SCOPE02-011: the About page
+def test_011_the_about_page_extends_to_existing_compounds_and_refuses_design():
+    _scope_sentence_ok("web/index.html", INDEX.read_text(encoding="utf-8"))
+
+
+def test_011_the_old_extension_wording_is_gone_from_every_shipped_file():
+    assert hits(r"extend (?:through|into) computational drug-discovery planning") == []
