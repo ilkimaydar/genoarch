@@ -2,7 +2,7 @@
 
 The interface is a tool page, not a product page: the analysis workspace is the home route and nothing sits between
 the visitor and it. This file records the rules that `web/css/app.css`, `web/index.html` and `web/js/app.js` follow,
-so that later changes stay consistent.
+so that later changes stay consistent. The case intake page (`web/intake.html`, `web/css/intake.css`) builds on the same tokens and rules.
 
 ## Principles
 
