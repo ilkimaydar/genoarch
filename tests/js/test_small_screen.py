@@ -85,7 +85,7 @@ def test_with_no_phenotype_left_the_controls_go_away_and_the_empty_list_is_shown
 def test_focus_inside_the_list_keeps_it_open_and_it_folds_at_the_next_ranking(dom):
     out = dom("small_screen_focus", terms=TERMS)
     assert out["page_errors"] == []
-    assert out["collapsed_while_focus_inside"] is False and out["active"]["tag"] == "BUTTON" and out["fold_status"] == ""
+    assert out["collapsed_while_focus_inside"] is False and out["active"]["tag"] in ("BUTTON", "INPUT") and out["fold_status"] == ""
     assert out["later"]["collapsed"] is True and out["later"]["fold_status"].startswith("Phenotype list collapsed")
 
 

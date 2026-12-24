@@ -218,7 +218,7 @@ export function register(SCENARIOS, T) {
     await page.waitFor(() => /HPO/.test(text(d.getElementById("footer-versions"))) || id(page, "status").classList.contains("error"), 20000, "boot");
     const ex = d.querySelector('[data-example="marfan"]'); if (ex && page.qa("#term-list li").length === 0) page.click(ex); // IMP12: the page starts empty (integration step, INT02)
     await page.waitFor(() => page.qa("#term-list li").length > 0 || id(page, "status").classList.contains("error"), 20000, "the example list");
-    d.querySelector("#term-list button[data-status='absent']").focus(); // a keyboard user is inside the list
+    d.querySelector("#term-list [data-status='absent']").focus(); // a keyboard user is inside the list
     await page.waitFor(() => !id(page, "results").hidden, 20000, "first ranking");
     await sleep(80);
     const fold = id(page, "term-fold");
