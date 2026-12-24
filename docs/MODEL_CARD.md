@@ -15,7 +15,8 @@ clinical decision. Not a medical device.
 ## Parameters
 
 Fitted on the calibration slice (3,619 Phenopacket Store cases from a disease-disjoint split), per mode and
-disease universe:
+disease universe. In that slice 2,368 of 3,619 cases (65.4%) have their own source paper cited by the annotation rows
+of their disease, so the fits saw evidence that includes the case's own paper (see [EVALUATION.md](EVALUATION.md)):
 
 | Mode | Universe | w | beta | T |
 | --- | --- | --- | --- | --- |
@@ -31,6 +32,10 @@ Selection: w and beta by disease mean reciprocal rank on a grid (w in {0.02, 0.0
 universe by gene mean reciprocal rank on the calibration slice. Fixed constants: alpha 0.05, 100 null patients,
 eps 0.05, q_max 0.99, information gain over the top 50 diseases, hypotheses outside the top 10 diseases with at
 least 2 matches of IC >= 3.
+
+With each case's own paper withheld from the evidence, a refit of T by the same procedure on the calibration slice
+gives 0.2478 for the default configuration (fitted: 0.1736), and the best blend weight moves from 0.05 to 0.2 with a
+change of +0.001 in calibration MRR, which the experiment judged immaterial ([EVALUATION.md](EVALUATION.md)).
 
 ## Evaluation (test slice: 6,726 cases, 537 diseases)
 
@@ -64,21 +69,36 @@ Case's own paper in the index (inflated):
 | symmetric / all | 0.475 | 0.768 | 0.393 | 0.698 | 0.157 | 3.844 |
 | symmetric / omim | 0.466 | 0.758 | 0.404 | 0.713 | 0.136 | 3.620 |
 
+Case's own paper withheld (strict leave-publication-out), 95% cluster-bootstrap intervals over the 537 test diseases;
+the NLL was not computed for this variant:
+
+| Configuration | Gene top-1 | Gene top-10 | Disease top-1 | Disease top-10 | ECE |
+| --- | --- | --- | --- | --- | --- |
+| blended / all (default) | 0.305 (0.244-0.360) | 0.489 (0.424-0.549) | 0.232 (0.175-0.284) | 0.393 (0.324-0.453) | 0.090 (0.065-0.126) |
+| blended / omim | 0.285 (0.224-0.338) | 0.456 (0.388-0.517) | 0.258 (0.199-0.311) | 0.413 (0.346-0.475) | 0.092 (0.065-0.130) |
+| asymmetric / all | 0.298 (0.237-0.354) | 0.485 (0.419-0.544) | 0.229 (0.169-0.282) | 0.395 (0.320-0.467) | 0.086 (0.062-0.123) |
+| asymmetric / omim | 0.276 (0.216-0.335) | 0.443 (0.376-0.504) | 0.246 (0.186-0.300) | 0.410 (0.335-0.480) | 0.087 (0.063-0.125) |
+| symmetric / all | 0.192 (0.152-0.229) | 0.453 (0.390-0.513) | 0.118 (0.087-0.148) | 0.344 (0.281-0.403) | 0.144 (0.121-0.171) |
+| symmetric / omim | 0.173 (0.134-0.210) | 0.423 (0.359-0.484) | 0.128 (0.096-0.159) | 0.363 (0.299-0.423) | 0.165 (0.140-0.193) |
+
 Default configuration, further metrics with the case's own paper in the index: gene top-3 0.737, disease top-3 0.695, gene MRR 0.712, disease MRR
 0.667, ECE before temperature scaling 0.609, Brier score of the top-1 0.152, AUROC of top-1 confidence for a
 correct top-1 0.891; 47.9% of cases have confidence of at least 0.5 and 91.0% of those are correct. The
 reliability diagram shows under-confidence between 0.1 and 0.5 (for example, bin 0.1-0.2: mean confidence
 0.146, accuracy 0.363).
 
-Open-world test (200 test cases, 100 null patients each): abstain rate 0.245 when the true disease is in the
+Open-world test (200 test cases, 100 null patients each), case's own paper in the index: abstain rate 0.245 when the true disease is in the
 index, 0.285 after removing every disease linked to the causal gene, and 0.960 for random phenotype sets of the
 same size and specificity. AUROC of the p-value for "gene removed" vs "in index": 0.538. The test is calibrated
-under the null but is a weak detector of missing diseases when similar diseases exist.
+under the null but is a weak detector of missing diseases when similar diseases exist. With the case's own paper
+withheld the abstain rate on the same 200 cases is 0.300 (Wilson 95% interval 0.241-0.367; 0.279 for the 43 whose
+disease left the index). The test asks whether a phenotype set resembles any disease more than random sets do, not
+whether the right disease is present, so it does not register the loss of accuracy.
 
 Next-phenotype simulation (192 cases, start from half of the present terms, one question): the top suggestion
 could be answered from the full record in 54 cases and improved the true disease's rank in 44.4% of them (mean
 log2 rank gain 0.207); a random candidate could be answered in 15 cases and improved the rank in 6.7% of them
-(mean gain -0.026).
+(mean gain -0.026). This simulation ran with the case's own paper in the index and was not repeated without it.
 
 Logs of run `run_20261118T224839Z`: summary.json is committed as [evaluation/summary.json](evaluation/summary.json);
 test_cases.jsonl, open_world_cases.jsonl, next_phenotype_sim.jsonl and run.log are not in the repository (see
@@ -97,6 +117,10 @@ test_cases.jsonl, open_world_cases.jsonl, next_phenotype_sim.jsonl and run.log a
 * The evaluation uses solved phenopacket cases (Phenopacket Store 0.1.27) as a retrospective proxy for undiagnosed
   cases; no open cohort of truly undiagnosed patients is available to us, so the reported metrics describe solved,
   published cases. Performance on undiagnosed cohorts is expected to be lower.
+* The reported metrics were measured with the case's own source paper in the index (inflated by source-publication
+  overlap). With that paper withheld, disease top-1 is 0.232 and gene top-1 is 0.305 instead of 0.613 and 0.658, and the
+  fitted temperature leaves the posteriors over-confident. The strict figures can still be optimistic for cases not yet
+  published; what was not tested is listed in [EVALUATION.md](EVALUATION.md).
 * Duplicate OMIM and Orphanet entries split probability in the "all" universe.
 * Ties in the asymmetric score are broken by disease position; the blended mode reduces such ties.
 * Gene hypotheses reflect phenotype overlap only.
