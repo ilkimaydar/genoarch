@@ -53,8 +53,8 @@ RULE_PRIORITY: Tuple[str, ...] = (
     RuleCode.BLOCKED_AS_BACKEND.value,
     RuleCode.HAND_OFF_ONLY.value,
     RuleCode.NC_ORG_ONLY.value,
+    RuleCode.HAI_DEF_FLOW_DOWN.value,  # before the general scope guard: the specific reason (medical-device framing) is reported first
     RuleCode.NO_CLINICAL.value,
-    RuleCode.HAI_DEF_FLOW_DOWN.value,
     RuleCode.NO_ML_TRAINING_ON_OUTPUT.value,
     RuleCode.NO_CACHE_OUTPUT.value,
     RuleCode.NO_DOCKING_FEED.value,

@@ -3,11 +3,13 @@
 Nothing here makes a live model call, creates an account or a key, accepts terms or runs inference. The pieces:
 
 * `registry` - the capability registry (`data/models.json`, one evidence-cited entry per model or service) and its validating loader;
-* `gate` - `can_call(model_id, operator_profile, end_user_context)` answers allow, conditional, needs_human or deny with a reason code and typed `resolves_with`;
+* `gate` - `can_call(model_id, operator_profile, end_user_context)` answers allow, conditional, needs_human or deny, with a reason code
+  and typed `resolves_with`;
 * `credentials` - key sources that never store, log or serialise a key;
 * `transport` - the guarded transport (refuses unless GENOARCH_ALLOW_NETWORK=1 and has no network code) and a replay transport for SYNTHETIC fixtures;
 * `envelope` - typed request and response envelopes with model revision, licence class, retrieval date and a provenance stamp;
-* `adapters` - the `ModelAdapter` contract and thin offline adapters for CellGemma, AlphaGenome, MedGemma, AlphaMissense lookups and the AlphaFold Server hand-off;
+* `adapters` - the `ModelAdapter` contract and thin offline adapters for CellGemma, AlphaGenome, MedGemma, AlphaMissense lookups and
+  the AlphaFold Server hand-off;
 * `estimator` - cost and quota bands from the sourced HF01 and A6 tables;
 * `matrix` - the byte-stable model matrix with the corrections to the owner's original matrix.
 """
