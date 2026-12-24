@@ -212,7 +212,8 @@ cases. Expect lower accuracy on undiagnosed cohorts.
 * Absent phenotypes are accepted and used for suggestions, but their ranking weight was fitted to 0 on the
   calibration slice (penalising them lowered accuracy there); users can override it.
 * The open-world test rarely detects a missing disease when similar diseases exist (abstain 0.285 after removing
-  all diseases of the causal gene vs 0.245 with them).
+  all diseases of the causal gene vs 0.245 with them, both with the case's own paper in the index; with the paper
+  withheld the rate is 0.300, and the gene-removed rate was not repeated).
 * OMIM and Orphanet entries for the same condition are not merged.
 
 ## Research use only and data handling

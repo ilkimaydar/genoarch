@@ -38,6 +38,10 @@ bottom of this file.
   coding-tool session links and ids, co-author or generated-by lines that name an AI coding tool, e-mail addresses, library-proxy
   hosts and tokens, and reports the line and the kind of problem without printing the text. Commits that are already public are
   not rewritten.
+- Repository protection already on the public main (2026-12-23): `.github/dependabot.yml` (weekly updates of the GitHub Actions
+  with a seven-day cooldown), `.github/workflows/shield.yml` (a reusable scan workflow, pinned by commit, run on push, pull
+  request, weekly and by hand), read-only default permissions with separate build and deploy jobs in `pages.yml`, and
+  `persist-credentials: false` in the checkouts of `ci.yml` and `pages.yml`.
 
 ### Changed
 
