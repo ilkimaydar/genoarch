@@ -9,8 +9,9 @@ drugs, and it gives no clinical advice.
 
 **Only part of the first step exists today.** Step 1 ranks candidate diseases and genes from a patient's Human Phenotype Ontology
 (HPO) terms, in your browser, with a model confidence, an abstain flag, next-phenotype suggestions and gene hypotheses. Everything
-else in this README is a written specification or a plan, and there is no code to run for it. The status table below says which is
-which, item by item.
+else in this README is a written specification or a plan. The repository also holds tested library code for some of those items
+(listed under "How the code is organized today"); the website and the API do not use it, and it has not been run on real cases.
+The status table below says which is which, item by item.
 
 **Research use only. Genoarch is not a medical device and must not be used for diagnosis, treatment or any clinical decision.**
 
@@ -256,6 +257,26 @@ Phenopacket Store ──> scripts/calibrate_evaluate.py ─┼─> web/data/cali
                           │                                         │
                  api/genoarch_api (FastAPI)                 web/ (static app, works with no backend)
 ```
+
+Tested library code, not used by the website or the API. The folders under `packages/` and the page `web/intake.html` hold code with
+tests, written against the specification notes. None of it is connected to the Step 1 page, the engine or the API, none of it has been
+run on real cases (fixtures are SYNTHETIC or recorded public responses), and none of it changes a status in the table above. Each
+package runs its own tests in its own pytest session (`make test`). The integration report is
+[docs/impl/INT01/INTEGRATION_REPORT.md](docs/impl/INT01/INTEGRATION_REPORT.md).
+
+| Folder | What the code does |
+| --- | --- |
+| `packages/genoarch_schema` | typed case, completeness-triage, stage-result and abstention records as pydantic models, JSON Schema files, canonical JSON and hashing, a Phenopacket converter for the Step 1 subset |
+| `packages/genoarch_phenotyping` | Step 1, deterministic parts: a lexical text-to-HPO proposer, id normalisation, and a specificity gate that proceeds or abstains |
+| `packages/genoarch_dag` | stage registry, planner and in-process runner with the stage state machine, and replay of a run record |
+| `packages/genoarch_prov` | append-only hash-chained provenance log and a run-crate exporter with its validator |
+| `packages/genoarch_resources` | resource register read from the licence registers, licence classes (unknown fails closed), version pins and a verifying cache; generates `docs/LICENCE_REGISTER.md` |
+| `packages/genoarch_connectors` | adapters for public research APIs behind an injected transport; tests replay stored fixtures, and live access refuses to send unless an environment variable allows it |
+| `packages/genoarch_dossier` | research findings dossier in canonical JSON, Markdown and HTML, with checks for personal data, wording and numbers |
+| `web/intake.html` | browser case intake page that computes a completeness triage and writes a case file; not linked from the navigation, and its file is not yet accepted by `genoarch_schema` as it is |
+
+The guard tests in `tests/guards/` (secrets, workflows, lock files, identifiers, no network) and the drafts in `infra/drafts/` (inert until
+the owner activates them) are listed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Deployment, including Cloudflare in front of genoarch.ai:
 [docs/DEPLOY.md](docs/DEPLOY.md). Data: [docs/DATA_CARD.md](docs/DATA_CARD.md). Model and evaluation:
