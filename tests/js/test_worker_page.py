@@ -105,7 +105,16 @@ def test_the_show_candidates_choice_survives_the_provisional_step_of_the_next_an
 def test_the_abstention_test_starts_by_itself_after_the_idle_time_and_says_so_in_a_live_region(dom):
     out = dom("idle_flow")
     assert out["page_errors"] == [] and out["idle_ms"] == 150
-    assert out["statuses"][0] == "pending" and out["statuses"][-1] in FINAL_STATUSES
+    # IMP12 (F05): the page starts empty, and its first run of the empty list writes `hidden` on the results block that is already hidden. A MutationObserver
+    # counts that write as a change and the scenario reads the block at that moment, so the log may begin with one "hidden". A probe run by INT03 that also logged
+    # the attribute name and old value saw exactly that: one `hidden` record about 200 ms after boot, old value already hidden, no data-status; then `hidden` and
+    # `data-status` set together at the first ranking, which read pending; then answered after the idle time.
+    # That is the empty page, not a result: the first state of a SHOWN result must be pending, no shown state may come before it, and the log must end final.
+    statuses = out["statuses"]
+    shown = [s for s in statuses if s != "hidden"]
+    assert shown and shown[0] == "pending" and statuses[-1] in FINAL_STATUSES
+    assert statuses[: len(statuses) - len(shown)] == ["hidden"] * (len(statuses) - len(shown))  # "hidden" only ever comes first, as the empty start
+    assert len(statuses) - len(shown) <= 1  # consecutive equal states are logged once, so the empty start is one entry at most
     log = out["null_status_log"]
     assert "Computing abstention test…" in log and log[-1] == ""  # said when the test starts, emptied when the result is in
     assert out["final"]["data_status"] in FINAL_STATUSES and out["final"]["export_disabled"] == [None, None, None]
