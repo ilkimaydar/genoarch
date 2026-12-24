@@ -177,7 +177,8 @@ is available to us.
   the case's own source paper is cited by the annotation rows of the case's own disease in the index. The split by disease
   does not remove these rows, so accuracy measured against the full index is inflated. These are lower bounds, because
   46,985 OMIM rows cite no PMID and 115,745 Orphanet rows cite only ORPHA ids. Figures with the case's own paper withheld
-  and the list of what was not tested: [EVALUATION.md](EVALUATION.md).
+  and the list of what was not tested: [EVALUATION.md](EVALUATION.md); see also the Evaluation section of the
+  [Model card](MODEL_CARD.md).
 * Excluded findings in case reports are often pertinent negatives for the true disease; this is why the fitted
   absent-term weight is 0.
 

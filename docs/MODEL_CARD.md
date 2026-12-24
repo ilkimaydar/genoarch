@@ -43,11 +43,15 @@ confidence values, when `data/calibration.json` is missing or invalid; it never 
 
 ## Evaluation (test slice: 6,726 cases, 537 diseases)
 
-**The accuracy, calibration and abstention figures in this section were measured with the case's own paper in the index
-(inflated by source-publication overlap).** For 5,346 of the 6,726 test cases (79.5%) the case's own source paper is
-cited by the annotation rows of the case's own disease, and the disease-disjoint split does not remove those rows from the
-index. Figures with that paper withheld (strict leave-publication-out) follow the first table and the paragraph after it.
-Method, intervals, the date-restricted variant and what was not tested: [EVALUATION.md](EVALUATION.md).
+**Correction (December 2026): the accuracy, calibration and abstention figures in the first table and in the paragraphs after
+it were measured with the case's own paper in the index (inflated by source-publication overlap).** For 5,346 of the 6,726
+test cases (79.5%) the case's own source paper is cited by the annotation rows of the case's own disease, and the
+disease-disjoint split does not remove those rows from the index. With that paper withheld (strict leave-publication-out),
+the default configuration gives disease top-1 0.232 and gene top-1 0.305, against 0.613 and 0.658 in the first table; use the
+withheld figures when quoting accuracy. They come from an internal re-evaluation (23 December 2026) that has not been peer
+reviewed, and they can still be optimistic, because some annotations name no source paper. The full withheld table follows the
+first table and the paragraph after it. Method, intervals, the date-restricted variant and what was not tested:
+[EVALUATION.md](EVALUATION.md).
 
 Case's own paper in the index (reported; inflated by source-publication overlap):
 

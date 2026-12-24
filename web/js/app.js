@@ -759,7 +759,7 @@
   const LPO = {
     gene_top1: "0.305 (0.244-0.360)", gene_top3: "0.392 (0.326-0.453)", gene_top10: "0.489 (0.424-0.549)", gene_mrr: "0.367 (0.307-0.423)",
     disease_top1: "0.232 (0.175-0.284)", disease_top10: "0.393 (0.324-0.453)", disease_mrr: "0.289 (0.228-0.344)",
-    ece_15: "0.090 (0.065-0.126)", auroc: "0.824 (0.783-0.859)", coverage: "0.249", accuracy_answered: "0.570 (0.454-0.656)",
+    ece_15: "0.090 (0.065-0.126)", auroc: "0.824 (0.783-0.859)", coverage: "0.249 (0.206-0.294)", accuracy_answered: "0.570 (0.454-0.656)",
   };
   // The one sentence beside the confidence values (F33). Its figures come from LPO above, so they have a single source in this file.
   const STRICT_VARIANT = "strict-leave-publication-out"; // the optional data/calibration_strict.json carries this marker in its "variant" field
@@ -780,6 +780,7 @@
       ["Uncertainty", md.uncertainty], ["Open-world test", md.open_world], ["Next phenotypes", md.next_phenotypes], ["Gene hypotheses", md.hypotheses]];
     const fitted = Object.entries(pm.fitted || {}).flatMap(([mode, us]) => Object.entries(us).map(([u, p]) =>
       `<tr><td>${esc(mode)}</td><td>${esc(u)}</td><td class="num">${num(p.T, 4)}</td><td class="num">${num(p.beta, 2)}</td><td class="num">${num(p.w, 2)}</td></tr>`)).join("");
+    // Third column: figures with the case's own source paper withheld (internal re-evaluation of 2026-12-23, see docs/EVALUATION.md).
     const metric = (label, v, fmt, strict) => `<tr><td>${label}</td><td class="num">${v == null ? "n/a" : fmt(v)}</td><td class="num">${strict || "not measured"}</td></tr>`;
     const f3 = (v) => Number(v).toFixed(3);
     const ow = ev.open_world || {}, sim = (ev.next_phenotype_simulation || {});
@@ -796,7 +797,7 @@
       <div class="table-scroll"><table class="metrics"><thead><tr><th>Mode</th><th>Sources</th><th class="num">T</th><th class="num">Absent weight</th><th class="num">w</th></tr></thead><tbody>${fitted}</tbody></table></div>
       <p class="meta">Constants: ${Object.entries(pm.constants || {}).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(", ")}.</p>
       <h2>Evaluation</h2>
-      <p class="ruo-strong">The first column below was measured with the case’s own paper in the index (inflated by source-publication overlap): for 5,346 of the 6,726 test cases (79.5%) that paper is cited by the annotation rows of the case’s own disease. The second column withholds it (strict leave-publication-out). Neither column is a measurement on undiagnosed patients.</p>
+      <p class="ruo-strong">The first column below was measured with the case’s own paper in the index (inflated by source-publication overlap): for 5,346 of the 6,726 test cases (79.5%) that paper is cited by the annotation rows of the case’s own disease. The second column withholds it (strict leave-publication-out); use it when quoting accuracy. Neither column is a measurement on undiagnosed patients.</p>
       <p>Test slice of Phenopacket Store with no disease shared with the calibration slice: ${nf(ev.n_cases || 0)} cases, ${nf(ev.n_diseases || 0)} diseases. The split is by disease, not by paper or date, so the index still holds the annotations of every test disease. Default configuration. These are solved phenopacket cases used as a retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so the figures below describe solved, published cases. Log: <code>${esc(ev.log || "")}</code>.</p>
       <div class="table-scroll"><table class="metrics"><thead><tr><th>Metric</th><th class="num">Case’s own paper in the index</th><th class="num">Case’s own paper withheld</th></tr></thead><tbody>
         ${metric("Gene top-1 accuracy", dc.gene_top1, f3, LPO.gene_top1)}${metric("Gene top-3 accuracy", dc.gene_top3, f3, LPO.gene_top3)}${metric("Gene top-10 accuracy", dc.gene_top10, f3, LPO.gene_top10)}${metric("Gene mean reciprocal rank", dc.gene_mrr, f3, LPO.gene_mrr)}
@@ -804,7 +805,7 @@
         ${metric("Negative log-likelihood of the true disease", dc.nll, f3)}${metric("Disease expected calibration error, 15 bins", dc.ece_15, f3, LPO.ece_15)}${metric("Expected calibration error before temperature scaling", dc.ece_15_T1, f3)}
         ${metric("AUROC of confidence for a correct top-1", dc.auroc_conf_vs_correct, f3, LPO.auroc)}${metric("Share of cases with confidence at least 0.5", dc["coverage_conf_ge_0.5"], f3, LPO.coverage)}${metric("Top-1 accuracy within that share", dc["accuracy_conf_ge_0.5"], f3, LPO.accuracy_answered)}
       </tbody></table></div>
-      <p>Strict leave-publication-out removes the case’s paper (its PMID) from the annotation rows of the case’s disease, drops rows that cite no other PMID, removes a disease left with no annotation from the index (its cases count as misses) and re-pools the rest by the repository’s rule. Second-column intervals are 95% cluster-bootstrap intervals over the 537 test diseases. For papers published in 2020 or later, strict disease top-1 is 0.14 (0.08-0.21) and gene top-1 is 0.18 (0.12-0.25). At the reported temperature (T 0.1736) the strict confidence values are over-confident: mean top-1 confidence 0.318 against disease top-1 accuracy 0.232 (a refit under the same removal gives T 0.2478). The second column comes from an internal analysis (E0b) that has not been peer reviewed. Method, all tables and sources: <a href="https://github.com/ilkimaydar/genoarch/blob/main/docs/EVALUATION.md">docs/EVALUATION.md</a>.</p>
+      <p>Strict leave-publication-out removes the case’s paper (its PMID) from the annotation rows of the case’s disease, drops rows that cite no other PMID, removes a disease left with no annotation from the index (its cases count as misses) and re-pools the rest by the repository’s rule. Second-column intervals are 95% cluster-bootstrap intervals over the 537 test diseases. For papers published in 2020 or later, strict disease top-1 is 0.14 (0.08-0.21) and gene top-1 is 0.18 (0.12-0.25). At the reported temperature (T 0.1736) the strict confidence values are over-confident: mean top-1 confidence 0.318 against disease top-1 accuracy 0.232 (a refit under the same removal gives T 0.2478). The second column comes from an internal re-evaluation (experiment E0b, 23 December 2026) that has not been peer reviewed. Method, all tables and sources: <a href="https://github.com/ilkimaydar/genoarch/blob/main/docs/EVALUATION.md">docs/EVALUATION.md</a>.</p>
       <h3>What was not tested</h3>
       <p>The strict figures can still be optimistic for cases that are not yet published.</p>
       <ul>
@@ -838,7 +839,7 @@
     const x = (v) => L + v * pw, y = (v) => T + (1 - v) * ph;
     const ticks = [0, 0.25, 0.5, 0.75, 1];
     const grid = ticks.map((t) => `<line class="gl" x1="${x(0)}" y1="${y(t)}" x2="${x(1)}" y2="${y(t)}"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text><text x="${x(t)}" y="${H - B + 16}" text-anchor="middle">${t}</text>`).join("");
-    const pts = bins.map((b) => [x(b.mean_conf), y(b.accuracy), b.n]);
+    const pts = bins.map((b) => [x(b.mean_conf), y(b.accuracy), Number(b.n)]);
     return `<figure class="reliability"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reliability diagram of top-1 disease confidence on the test slice, with the case’s own paper in the index">
       ${grid}<line class="axis" x1="${x(0)}" y1="${y(0)}" x2="${x(0)}" y2="${y(1)}"/><line class="axis" x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(0)}"/>
       <line class="diag" x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}"/>

@@ -12,11 +12,13 @@ Fixes go to the latest commit on `main`, which is the website, and to the newest
 
 Please do not open a public issue for a security problem, and do not post exploit details in public.
 
-Private reporting route: **[PLACEHOLDER: GitHub private vulnerability reporting for this repository. The repository owner has to
-enable it in the repository settings before this route exists.]** This file deliberately contains no e-mail address.
+Private reporting route: open the Security tab of this repository and choose "Report a vulnerability". Do not open a public
+issue for it. This route is the one the public `main` branch already names; it exists only while GitHub private vulnerability
+reporting is switched on in the repository settings. **[PLACEHOLDER: the owner confirms that private vulnerability reporting is
+on; whether it is on was not verified when this text was merged.]** This file deliberately contains no e-mail address.
 
-Until the route is enabled, open a public issue titled "Security contact request" that contains no technical details, and the
-owner will arrange a private channel.
+If the "Report a vulnerability" button is not shown, open a public issue titled "Security contact request" that contains no
+technical details, and the owner will arrange a private channel.
 
 A useful report names the affected file or page, the steps to reproduce with synthetic data only, the version or commit, and the
 impact you expect. Never send real patient data.

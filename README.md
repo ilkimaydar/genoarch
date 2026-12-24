@@ -162,12 +162,13 @@ These figures describe Step 1 only. No other step has been built, run or evaluat
 
 ### Evaluation (test slice)
 
-**The headline figures were measured with the case's own paper in the index (inflated by source-publication overlap).**
+**Correction (December 2026): the headline figures were measured with the case's own paper in the index (inflated by source-publication overlap).**
 For 5,346 of the 6,726 test cases (79.5%) the case's own source paper is cited by the annotation rows of the case's own
 disease, and the disease-disjoint split does not remove those rows from the index. With that paper withheld from the
 evidence (strict leave-publication-out), disease top-1 is 0.232 (95% CI 0.175-0.284) and gene top-1 is 0.305
 (0.244-0.360); for papers published in 2020 or later they are 0.14 (0.08-0.21) and 0.18 (0.12-0.25). Method, all tables and
-what was not tested: [docs/EVALUATION.md](docs/EVALUATION.md).
+what was not tested: [docs/EVALUATION.md](docs/EVALUATION.md). Use the right-hand column of the table below when quoting
+accuracy.
 
 Disease-disjoint split of Phenopacket Store 0.1.27: calibration slice 3,619 cases; test slice 6,726 cases from
 537 diseases. Default configuration (blended mode, OMIM + Orphanet + DECIPHER). Intervals are 95% cluster-bootstrap
@@ -194,7 +195,7 @@ register the loss; in the second column, 43 of the 200 cases have their disease 
 The point values of the first column come from the logged run `run_20261118T224839Z`; its summary is committed as
 [docs/evaluation/summary.json](docs/evaluation/summary.json) and [docs/evaluation/README.md](docs/evaluation/README.md)
 lists which logs are and are not in the repository. All intervals and the second column come from experiment E0b, an
-internal analysis that has not been peer reviewed and whose scripts and per-case results are not in this repository
+internal re-evaluation (23 December 2026) that has not been peer reviewed and whose scripts and per-case results are not in this repository
 ([docs/EVALUATION.md](docs/EVALUATION.md) lists its sources). The strict figures can still be optimistic for cases not yet
 published. The evaluation uses solved phenopacket cases
 (Phenopacket Store 0.1.27) as a retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is
