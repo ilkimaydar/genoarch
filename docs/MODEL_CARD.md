@@ -53,16 +53,18 @@ reviewed, and they can still be optimistic, because some annotations name no sou
 first table and the paragraph after it. Method, intervals, the date-restricted variant and what was not tested:
 [EVALUATION.md](EVALUATION.md).
 
-Case's own paper in the index (reported; inflated by source-publication overlap):
+Case's own paper in the index (reported; inflated by source-publication overlap). The NLL column reads "not measured in E0b" for every
+configuration: the E0b results file holds no negative log-likelihood, so no value is printed; the logged run's values stay in
+`web/data/calibration.json` and `docs/evaluation/summary.json` and are not shown as results:
 
 | Configuration | Gene top-1 | Gene top-10 | Disease top-1 | Disease top-10 | ECE | NLL |
 | --- | --- | --- | --- | --- | --- | --- |
 | blended / all (default) | 0.658 | 0.818 | 0.613 | 0.764 | 0.119 | not measured in E0b |
-| blended / omim | 0.649 | 0.812 | 0.629 | 0.780 | 0.105 | 2.502 |
-| asymmetric / all | 0.638 | 0.809 | 0.601 | 0.763 | 0.121 | 2.813 |
-| asymmetric / omim | 0.638 | 0.799 | 0.609 | 0.772 | 0.107 | 2.549 |
-| symmetric / all | 0.475 | 0.768 | 0.393 | 0.698 | 0.157 | 3.844 |
-| symmetric / omim | 0.466 | 0.758 | 0.404 | 0.713 | 0.136 | 3.620 |
+| blended / omim | 0.649 | 0.812 | 0.629 | 0.780 | 0.105 | not measured in E0b |
+| asymmetric / all | 0.638 | 0.809 | 0.601 | 0.763 | 0.121 | not measured in E0b |
+| asymmetric / omim | 0.638 | 0.799 | 0.609 | 0.772 | 0.107 | not measured in E0b |
+| symmetric / all | 0.475 | 0.768 | 0.393 | 0.698 | 0.157 | not measured in E0b |
+| symmetric / omim | 0.466 | 0.758 | 0.404 | 0.713 | 0.136 | not measured in E0b |
 
 Case's own paper withheld (strict leave-publication-out), 95% cluster-bootstrap intervals over the 537 test diseases; the
 NLL was not computed for this variant:
