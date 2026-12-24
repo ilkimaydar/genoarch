@@ -50,6 +50,13 @@ lint:             ## ruff and node --check, as in CI
 	node --check web/js/intake_rules.js
 	node --check web/js/intake.js
 	node --check web/js/roadmap.js
+	node --check web/js/firstuse.js
+	node --check web/js/a11y.js
+	node --check web/js/progress.js
+	node --check web/js/worker.js
+	node --check web/js/structview.js
+	node --check web/js/structview_parse.js
+	$(PY) packages/genoarch_gov/scripts/check_gov_calls.py core api
 
 licence-register: ## regenerate docs/LICENCE_REGISTER.md from the seed registers of packages/genoarch_resources
 	PYTHONPATH=packages/genoarch_resources $(PY) -m genoarch_resources gen-docs
