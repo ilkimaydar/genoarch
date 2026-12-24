@@ -76,7 +76,8 @@ the union of the propagated annotations of each gene's diseases.
 Every reduction that feeds a ranking runs in the same order in both languages (sequential sums, the same
 max scans, the same tie-breaks by position). Sorting keys for posteriors and information gain are quantised
 (1e-12, 1e-9) to make near-ties deterministic across `exp` implementations. The PRNG for the null model is
-32-bit FNV-1a + mulberry32 in both languages, seeded from the canonical query string. `scripts/parity_check.py`
+32-bit FNV-1a + mulberry32 in both languages, seeded from a text that holds the similarity mode, the disease sources, the
+weights and the present terms only (absent terms are not part of it; see docs/MODEL_CARD.md). `scripts/parity_check.py`
 runs both engines and compares full outputs; `tests/js/test_js_parity.py` repeats the check on the mini fixture
 in CI.
 
