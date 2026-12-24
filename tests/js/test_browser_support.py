@@ -56,6 +56,14 @@ def test_each_missing_feature_is_found_alone(node):
     assert out == {i: [i] for i in IDS}
 
 
+def test_a_window_without_a_readablestream_global_is_judged_by_the_stream_a_blob_gives(node):
+    # jsdom has no ReadableStream global, but the page pipes new Blob([...]).stream(), which Node's Blob provides
+    body = ("const w = full(); delete w.ReadableStream; w.Blob.prototype.stream = () => ({ pipeThrough() {} }); const a = A.detectSupport(w).ok;"
+            " w.Blob.prototype.stream = () => ({}); const b = A.detectSupport(w).missing.map((m) => m.id); return [a, b];")
+    ok, missing = node_json(node, body)
+    assert ok is True and missing == ["ReadableStream.prototype.pipeThrough"]
+
+
 def test_the_detection_tests_features_and_does_not_read_the_user_agent(node):
     # a window that claims to be a new Chrome but has no DecompressionStream is unsupported
     ok = node_json(node, "const w = full(); w.navigator.userAgent = 'Chrome/999'; delete w.DecompressionStream; return A.detectSupport(w).ok;")

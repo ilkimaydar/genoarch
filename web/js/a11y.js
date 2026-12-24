@@ -83,7 +83,9 @@
     { id: "DecompressionStream", why: "reads the gzip-compressed HPO index", test: (w) => has(w, "DecompressionStream"), since: { chrome: "80", edge: "80", firefox: "113", safari: "16.4" } },
     { id: "Blob.prototype.stream", why: "feeds the compressed index to the decompressor", test: (w) => !!(w.Blob && w.Blob.prototype && typeof w.Blob.prototype.stream === "function"),
       since: { chrome: "76", edge: "79", firefox: "69", safari: "14.1" } },
-    { id: "ReadableStream.prototype.pipeThrough", why: "connects the index stream to the decompressor", test: (w) => !!(w.ReadableStream && w.ReadableStream.prototype && typeof w.ReadableStream.prototype.pipeThrough === "function"),
+    // A window that exposes ReadableStream is judged by its prototype. One that does not (jsdom) is judged by the stream a Blob gives, the object that engine.js pipes.
+    { id: "ReadableStream.prototype.pipeThrough", why: "connects the index stream to the decompressor",
+      test: (w) => (w.ReadableStream ? typeof (w.ReadableStream.prototype || {}).pipeThrough === "function" : typeof new w.Blob([]).stream().pipeThrough === "function"),
       since: { chrome: "59", edge: "79", firefox: "102", safari: "10.1" } },
     { id: "Response", why: "collects the decompressed index", test: (w) => has(w, "Response"), since: { chrome: "42", edge: "14", firefox: "39", safari: "10.1" } },
     { id: "TextDecoder", why: "reads the index text", test: (w) => has(w, "TextDecoder"), since: { chrome: "38", edge: "79", firefox: "19", safari: "10.1" } },
