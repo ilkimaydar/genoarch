@@ -57,6 +57,9 @@ bottom of this file.
 ### Fixed
 
 - The pull request template pointed at a `CONTRIBUTING.md` that did not exist; the file now exists.
+- `docs/LITERATURE.md` wrote the parentheses inside two DOIs (records LIB-492 and LIB-199, four links) in web-address form, so real
+  DOIs looked mistyped. The generator now writes the address as it is, a TSV that spells the parentheses in that form is read with
+  plain ones, and the validator and a test reject the encoded form in any stored DOI. No other character of any DOI changed.
 
 ### Known limitations
 
