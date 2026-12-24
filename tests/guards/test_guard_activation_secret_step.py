@@ -3,6 +3,7 @@
 A probe on a document: the step must name the secret, describe the place in the GitHub settings in words, say that deleting does not revoke the token, say that the
 wording of the buttons is UNVERIFIED, and hold no token-shaped string.
 """
+# ruff: noqa: E501  (long literal strings and docstring lines; one statement per line reads better here, as in tests/core/test_modelhub_static.py)
 from __future__ import annotations
 
 import re

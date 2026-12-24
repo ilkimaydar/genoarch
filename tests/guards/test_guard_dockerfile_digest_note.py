@@ -2,6 +2,7 @@
 
 A probe on a document line. No digest is written anywhere, because no registry could be read: the note must name the command and say UNVERIFIED, and must not hold a 64-digit hex string.
 """
+# ruff: noqa: E501  (long literal strings and docstring lines; one statement per line reads better here, as in tests/core/test_modelhub_static.py)
 from __future__ import annotations
 
 import re

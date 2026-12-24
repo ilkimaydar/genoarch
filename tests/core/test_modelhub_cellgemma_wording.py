@@ -3,6 +3,7 @@
 The adapter takes a ChEMBL identifier or a gene symbol and nothing else (packages/genoarch_models/README.md; adapters/cellgemma.py). The page's
 known-gaps list used to say that the adapter admits a dose, a concentration and clinical-treatment wording. These tests read files only.
 """
+# ruff: noqa: E501  (long literal strings and docstring lines; one statement per line reads better here, as in tests/core/test_modelhub_static.py)
 from __future__ import annotations
 
 import json

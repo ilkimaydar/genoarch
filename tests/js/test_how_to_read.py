@@ -137,7 +137,8 @@ def test_a_missing_value_is_written_as_unknown_and_never_as_a_stand_in(check):
     # values that are not finite numbers (a string, NaN, null, Infinity, an empty string, "n/a") are unknown as well
     bad = " ".join(out["bad_values"])
     assert "unknown" in bad and not re.search(r"NaN|Infinity|null|undefined|n/a|\bx\b", bad)
-    assert out["bad_values"][0].count("unknown") == 3 and out["bad_values"][1].count("unknown") == 6  # the gene calibration error is no longer one of the figures
+    # the gene calibration error is no longer one of the figures of the first sentence
+    assert out["bad_values"][0].count("unknown") == 3 and out["bad_values"][1].count("unknown") == 6
     assert out["n_from_evaluation"].startswith("A percentage is a model confidence, not a diagnosis: over 6,726 solved test case")
 
 
@@ -149,7 +150,8 @@ def test_a_page_whose_method_card_lacks_a_figure_says_unknown_in_that_place_only
     out = dom("how_to_read_flow", methodBody=card)
     assert out["page_errors"] == []
     first, second = out["items"][0], out["items"][1]
-    assert f"{SUMMARY['ece_15']:.3f} for the top disease with the case’s own paper in the index" in first and "for the top gene it was not measured in E0b" in first
+    assert f"{SUMMARY['ece_15']:.3f} for the top disease with the case’s own paper in the index" in first
+    assert "for the top gene it was not measured in E0b" in first
     assert "unknown for the top gene" not in first
     assert second.startswith(f"The top disease was right in unknown of those cases and the top gene in {SUMMARY['gene_top1']:.3f}, but in only")
 
@@ -172,7 +174,8 @@ def test_the_method_page_shows_the_gene_calibration_error_next_to_the_disease_on
     labels = [r[0] for r in out["metric_rows"]]
     assert "Disease expected calibration error, 15 bins" in rows and "Gene expected calibration error, 15 bins" in rows
     assert labels.index("Gene expected calibration error, 15 bins") == labels.index("Disease expected calibration error, 15 bins") + 1
-    assert rows["Gene expected calibration error, 15 bins"][1:] == ["not measured in E0b", "not measured"]  # FIX04 item 3: E0b has no gene calibration error, so no number is printed
+    # FIX04 item 3: E0b has no gene calibration error, so no number is printed
+    assert rows["Gene expected calibration error, 15 bins"][1:] == ["not measured in E0b", "not measured"]
     assert rows["Disease expected calibration error, 15 bins"][1].startswith(f"{SUMMARY['ece_15']:.3f} (")  # UX03-04: the first column carries its interval
 
 

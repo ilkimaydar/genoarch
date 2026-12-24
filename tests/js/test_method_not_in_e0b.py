@@ -5,6 +5,7 @@ The evaluation table of the Method page has a first column (the case's own paper
 the expected calibration error before temperature scaling. Their cells read "not measured in E0b". The stored values stay in web/data/method_card.json,
 web/data/calibration.json and docs/evaluation/summary.json (the logged run); only what a reader is shown changed.
 """
+# ruff: noqa: E501  (long literal strings and docstring lines; one statement per line reads better here, as in tests/core/test_modelhub_static.py)
 from __future__ import annotations
 
 import json

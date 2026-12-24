@@ -5,6 +5,7 @@ Chrome or Chromium comes from GENOARCH_CHROME, else from the PATH. Without GENOA
 from a loopback port out of web/ and a request to any other origin fails the test. All details elements are opened first, so the tables inside them are measured.
 The older test that only reads the 40rem rule from the CSS stays in tests/js/modelhub_dom_check.mjs; this one measures.
 """
+# ruff: noqa: E501  (long literal strings and docstring lines; one statement per line reads better here, as in tests/core/test_modelhub_static.py)
 from __future__ import annotations
 
 import functools

@@ -4,6 +4,7 @@ At 320 px five of 18 tables had a column under 45 px (Gate state, Status, Engine
 `overflow-wrap: anywhere` let the automatic table layout shrink a column below its longest word. These tests read web/css/modelhub.css; the measuring test in a
 real browser is tests/browser/test_models_table_columns.py (opt-in). The older DOM test that reads the 40rem minimum width of the table stays.
 """
+# ruff: noqa: E501  (long literal strings and docstring lines; one statement per line reads better here, as in tests/core/test_modelhub_static.py)
 from __future__ import annotations
 
 import re
