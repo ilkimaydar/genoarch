@@ -20,9 +20,11 @@ Three targets share one build. The static build needs no server; the Docker imag
   per load, all to the page's own origin. Since then the page also loads `js/progress.js`, `js/a11y.js`, `js/firstuse.js`, `js/worker.js` (when the
   browser starts a worker) and `data/build-info.json`; those were not counted again.
 * Build identifier: the footer shows the first 7 characters of the commit the site was built from, read from `data/build-info.json`
-  (`{"format": "genoarch-build", "commit": "<hex>"}`) or from an embedded `ga-build` element, and `unknown` when neither exists. The file is
-  not in the repository: the deploy workflow has to write it (proposed in `docs/impl/IMP19/PATCH_NOTES.md`). On a host without it the
-  request is a 404 in the console and the footer says `unknown`; nothing else changes.
+  (`{"format": "genoarch-build", "commit": "<hex>"}`) or from an embedded `ga-build` element, and `unknown` when neither exists. The repository
+  ships a placeholder, `web/data/build-info.json`, whose commit is `unknown`: a committed file cannot name its own commit, and with it a first load
+  draws no 404 (UX04-08; before, every first load logged one HTTP 404 and one console error). The deploy workflow has to write the real identifier over
+  the placeholder (proposed in `docs/impl/IMP19/PATCH_NOTES.md`); until it does, the footer says `unknown` and nothing else changes. The static build copies
+  the placeholder with the rest of `web/`, so `dist/site` gains one file, `data/build-info.json`, and nothing else in the build output changes.
 * Analysis thread: the page runs the index build and the analysis in `js/worker.js` (a Web Worker of the same origin) and falls back to
   the page's own thread when no worker can start. The single-file build does not contain `js/worker.js`, so it runs on the page's own thread
   as before. `scripts/build_static.py` inlines `js/progress.js`, `js/a11y.js` and `js/firstuse.js` into the single file.
