@@ -58,7 +58,9 @@ is available to us.
   cases.
 * The HPO annotations of a disease often cite the same paper that reports the test case: 5,346 of 6,726 test cases
   (79.5%) and 2,368 of 3,619 calibration cases (65.4%). This inflates accuracy unless that paper is withheld; see the
-  Evaluation section of the [Model card](MODEL_CARD.md).
+  Evaluation section of the [Model card](MODEL_CARD.md). These counts are lower bounds, because 46,985 OMIM rows cite no
+  PMID and 115,745 Orphanet rows cite only ORPHA ids. Method, figures with the paper withheld and what was not tested:
+  [EVALUATION.md](EVALUATION.md).
 * Excluded findings in case reports are often pertinent negatives for the true disease; this is why the fitted
   absent-term weight is 0.
 
