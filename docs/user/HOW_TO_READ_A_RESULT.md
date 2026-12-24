@@ -30,7 +30,7 @@ The strict run is experiment E0b, an internal re-evaluation of 23 December 2026 
 - **Probability.** The Probability column holds the reported probability. For a disease it is the softmax of the score divided by a temperature T over all diseases in the chosen sources. The default T is 0.1736. For a gene it is the sum of the probabilities of its linked diseases, each shared equally across that disease's genes.
 - **Model confidence.** This is the page's name for the top-1 probability. It is a number the model reports. It is not a measured chance that the row is right.
 - **Calibration.** T was fitted on a separate slice of 3,619 solved cases, with each case's own paper in the index. With the paper withheld the confidence runs too high: the mean top-1 confidence is 0.318 against a strict disease top-1 accuracy of 0.232. The headline run shows the reverse, 0.501 against 0.613. A refit of T under strict removal gives 0.2478. The site still uses 0.1736.
-- **The word "calibrated".** The page does not call its confidence calibrated. The word appears in two places, and neither is a claim of reliability. One is an exported field named `calibrated`, which makes no claim that the confidence was shown to be right. The field is true when T, the absent weight and the blend weight are the fitted defaults, and the Settings row shows it as "fitted values". The other is the roadmap name of planned layer L1, which is not built and states a goal.
+- **The word "calibrated".** The page does not call its confidence calibrated. The word appears in two places, and neither is a claim of reliability. One is an exported field. It used to be named `calibrated`, a name that made no claim that the confidence was shown to be right, and it is now named `fitted_values`. It is true when T, the absent weight and the blend weight are the fitted defaults. For one release the file also carries the old key, with the same value and marked deprecated, so that older readers keep working. The Settings row shows the value as "fitted values". The other place is the roadmap name of planned layer L1, which is not built and states a goal.
 - **Expected calibration error.** This is the average gap between confidence and accuracy over 15 bins: 0.119 (0.087 to 0.152) for the headline run and 0.090 (0.065 to 0.126) for the strict run. The lower strict value is not better calibration. The same run shows confidence above accuracy.
 
 ## What the page prints, in order
@@ -48,7 +48,7 @@ The strict run is experiment E0b, an internal re-evaluation of 23 December 2026 
 | --- | --- |
 | Top gene | The first gene and its probability, which is derived from disease probabilities. |
 | Top disease | The first disease, its identifier and its probability. |
-| Open-world test | The result of the abstention test: "Better than random phenotype sets" or "Not better than random sets", with p and the number of random patients. A p within the sampling error of the 0.05 cutoff is marked borderline. |
+| Open-world test | The result of the abstention test: "Better than random phenotype sets" or "Not better than random sets", with p and the number of random patients. A p within the sampling error of the 0.05 cutoff is marked borderline. One sentence under it gives the abstain rate on the 200 evaluation cases, 0.245 with the case's own paper in the index and 0.300 with it withheld, and says what the test does not show. |
 | Entropy and margin | Entropy in bits and as a share of the maximum, and the top-1 margin, the gap between the first and second disease. Low entropy with a large margin means one disease stands out. |
 | Without a linked gene | The share of disease probability on diseases that have no gene in the index. That share goes to no gene. |
 | Phenotypes | How many terms are Present and Absent, which identifiers were replaced, and which terms are too broad to inform. |
@@ -65,14 +65,14 @@ One line below it says that the confidence was fitted with the case's own paper 
 | --- | --- | --- |
 | Genes | Rank; Gene; Probability; Linked diseases | Up to 15 rows. Shows the first two linked diseases and a count of the rest. |
 | Diseases | Rank; Disease; Identifier; Genes; Probability; z; Action (a Rule out button) | Select a row to fill the Evidence table. "No linked gene" and "possible duplicate" mark rows that need care. |
-| Terms that would most change the ranking (its page heading is being reworded) | Phenotype; Identifier; Expected gain, bits; Probability present; Record (Present and Absent buttons) | A research hypothesis about which answers would separate the top diseases. It is not an examination order. |
+| Terms that would most change the ranking | Phenotype; Identifier; Expected gain, bits; Probability present; Record (Present and Absent buttons) | A research hypothesis about which answers would separate the top diseases. It is not an examination order. |
 | Gene hypotheses | Gene; Matching terms; Evidence | Genes outside the top ten diseases that share at least two specific terms with your list. Leads, not associations. |
 | Evidence | Patient phenotype; Closest disease annotation; Shared ancestor; IC (nats); Frequency in disease | Shows why the selected disease matches. Absent terms that the disease lists appear in their own section. |
 
 ### Provenance and export
 
 The block called Provenance of this result lists Status, Engine, HPO ontology release, HPO annotation release, Index build date, Index contents, Source file hashes and Calibration (when the fit was made, on which data, how many cases and which variant). The word "unknown" means the loaded files record no value. Nothing is estimated.
-Download JSON, Download CSV and Copy results as JSON make the same block part of the file, with the research-use-only sentence. The page marks a result computed from a built-in example in its text but, as of the UX03 review, not in the exported file.
+Download JSON, Download CSV and Copy results as JSON make the same block part of the file, with the research-use-only sentence. The page marks a result computed from a built-in example in its text. The exported JSON file holds that mark as `input.source`, and the CSV file holds one line that starts with `# input_source:`, for as long as the phenotype list is exactly the example set.
 "Cite this" at the foot of the page gives the software and data citations.
 
 ## Abstention: when the tool answers "no answer"

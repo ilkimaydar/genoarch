@@ -1,6 +1,6 @@
 # Data and licences, in plain words
 
-This page is a plain-language reading of two project files: the licence register in this repository ([docs/LICENCE_REGISTER.md](../LICENCE_REGISTER.md)) and the project's dataset register, version 5 (it lives in the project's planning folder, outside this repository).
+This page is a plain-language reading of two project files: the licence register in this repository ([docs/LICENCE_REGISTER.md](../LICENCE_REGISTER.md)) and the project's dataset register, version 6 (it lives in the project's planning folder, outside this repository).
 It is not legal advice and it is not in force. It states no licence that the registers do not state. UNVERIFIED means a register says the provider's own terms were not read. Genoarch is for research use only. Words that are new to you are explained in [GLOSSARY.md](GLOSSARY.md).
 
 ## What the site's index is made from
@@ -10,11 +10,11 @@ The Analyze page loads one derived file, `web/data/index.json.gz`. It is built f
 | Source | What Genoarch takes from it | What the registers say | Status |
 | --- | --- | --- | --- |
 | HPO ontology (terms, labels, synonyms, links) | The phenotype terms and their parents | Custom HPO terms, not a Creative Commons licence: cite and acknowledge, show the version, do not alter content or logical relations. Commercial use is UNKNOWN. | Verified open as recorded on 2026-12-23 |
-| HPO disease annotations (phenotype.hpoa) | Links from diseases to terms, with frequencies | HPO terms apply, and rows derived from OMIM need OMIM's permission. The two registers class it differently (UNKNOWN and RESTRICTED_DUA) and agree it waits for an owner decision. | Restricted, owner action open |
+| HPO disease annotations (phenotype.hpoa) | Links from diseases to terms, with frequencies | HPO terms apply, and rows derived from OMIM need OMIM's permission. The two registers class it differently (UNKNOWN, and RESTRICTED_DUA in row DSM-0033 of the dataset register) and agree it waits for an owner decision. | Restricted, owner action open |
 | OMIM | Disease identifiers, names and annotations as the HPO file distributes them | Terms page not read. | UNVERIFIED, owner action open |
 | Orphanet | Disease identifiers, names, annotations and gene links as the HPO file distributes them | Orphadata products are recorded as CC BY 4.0, and other products as conditional access. Which terms govern the rows in the HPO file is not stated. | Mixed, UNVERIFIED for these rows |
 | DECIPHER | 47 disease entries as the HPO file distributes them | Terms of use with extra privacy restrictions, and bulk access by agreement. | Restricted, owner action open |
-| Phenopacket Store 0.1.27 | Nothing is bundled. Only fitted numbers and results computed from it | The code repository is BSD-3-Clause. The repository's own register lists it UNVERIFIED, because no licence for the case data was read. The newer dataset register lists it as verified open under BSD-3-Clause. | The two registers differ |
+| Phenopacket Store 0.1.27 | Nothing is bundled. Only fitted numbers and results computed from it | The code repository is BSD-3-Clause. The repository's own register lists it UNVERIFIED, because no licence for the case data was read. The newer dataset register (row DSM-0001, checked 2026-12-23) lists it as verified open under BSD-3-Clause and says no separate licence is stated for the case data. | The two registers differ |
 
 Three facts matter for users.
 
@@ -35,7 +35,7 @@ The register groups sources into classes. The letters are the platform's own lab
 | U, unresolved (UNKNOWN) | Treated as closed until someone reads the terms. The register is built to fail closed. | 26 |
 
 The register has 129 rows in total: 54 are verified open, 29 are UNVERIFIED candidates, and 46 are restricted and wait for the owner. The platform's own agents list controlled-access data for the owner. They never request it, never use it and never bundle it.
-The project's dataset register, version 5, holds 742 rows: 162 verified open, 457 candidates, 90 restricted and waiting for the owner, 23 rejected and 10 superseded. For cost it records 287 rows as free, 15 as free for academic users, 9 as free with registration, and 431 as unknown. It records no row as paid.
+The project's dataset register, version 6, holds 742 rows: 171 verified open, 444 candidates, 94 restricted and waiting for the owner, 23 rejected and 10 superseded. For cost it records 289 rows as free, 15 as free for academic users, 11 as free with registration, and 427 as unknown. It records no row as paid.
 
 ## Sources named for later steps
 

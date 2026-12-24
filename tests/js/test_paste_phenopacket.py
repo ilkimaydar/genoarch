@@ -247,3 +247,17 @@ def test_the_page_pastes_a_phenopacket_reports_it_and_keeps_excluded_features_ab
     assert "4 phenotypes were already in the list" in again["status_line"]
     # ordinary text is not taken over by the page
     assert plain["prevented"] is False
+
+
+def test_the_subject_fields_of_a_pasted_phenopacket_reach_neither_the_export_nor_the_lines_the_page_prints(dom):
+    """DOC01 F15 (INT08): the privacy draft says the page reads only the term and the excluded flag of each feature. Marker strings put in the subject and
+    metadata fields of a SYNTHETIC Phenopacket must not appear in the exported result or in anything the paste step reports. The rest of the page's memory
+    is not searched here."""
+    marks = ["SYNTH-NAME-QZX", "1999-01-02T00:00:00Z", "SYNTH-RECORD-QZX", "SYNTH-NOTE-QZX"]
+    doc = phenopacket([feature(ARACHNODACTYLY), feature(SEIZURE, excluded=True)], id=marks[2], subject={"id": marks[0], "dateOfBirth": marks[1], "sex": "FEMALE"},
+                      metaData={"phenopacketSchemaVersion": "2.0", "createdBy": marks[3], "resources": []})
+    out = dom("paste_flow", export=True, steps=[{"name": "phenopacket", "text": json.dumps(doc), "clear": True, "analysis": True}])
+    assert out["page_errors"] == []
+    assert [(t["id"], t["status"]) for t in out["steps"][0]["terms"]] == [(ARACHNODACTYLY, "present"), (SEIZURE, "absent")]  # the paste worked
+    everything = json.dumps(out["export"]) + json.dumps(out["steps"])
+    assert [m for m in marks if m in everything] == []

@@ -11,7 +11,7 @@ The accuracy figures in this guide are provisional runs by AI agents. Read [HOW_
 
 ## Which version this guide describes
 
-This guide describes the integrated Step 1 page on the branch `integration-r6-2026-12-24` (tip f96e39f4549666aac73d627a49150685d11ed944).
+This guide describes the integrated Step 1 page on the branch `integration-r8-2026-12-24`, which is built on the r7 tip 3b121a0b45d64292a19bf0a8b9e03589155e63c0 (`integration-r7-2026-12-24`). A guide cannot hold the hash of the commit that contains it, so the r8 tip is named in the integration report and not here.
 The state of record read on 2026-12-24 says the public Analyze page was older: it still used the old wording for its confidence and showed no strict figures.
 If the page you see differs from this guide, trust the page's own Method view for its numbers and use [LIMITATIONS.md](LIMITATIONS.md) for what they mean.
 
