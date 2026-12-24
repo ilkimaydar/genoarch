@@ -346,6 +346,14 @@
     return { answered: g.answered, stopped_at: g.stopped_at, reason: g.reason, detail_code: g.detail_code };
   }
 
+  // SCOPE02-001: an S10 probability is printed as a reported probability. The word "calibrated" appears only when the loaded S10 file names
+  // a calibration id (confidence.calibration_id); with none, the word is "uncalibrated". No S10 calibration evidence exists yet, so the
+  // default is "uncalibrated". The only calibration id an S10 file carries is the one on its structure confidence block.
+  function calibrationWord(vm) {
+    const m = vm && vm.meta, c = m && m.structure && m.structure.confidence;
+    return c && typeof c.calibration_id === "string" && c.calibration_id.trim() !== "" ? "calibrated" : "uncalibrated";
+  }
+
   function provenanceRows(vm) {
     const rows = [], m = vm.meta, s = m && m.structure, pv = m && m.provenance;
     rows.push(["What this is", vm.kind.label]);
@@ -358,7 +366,7 @@
       if (s.uniprot_range) rows.push(["UniProt range of the entry", `${s.uniprot_range[0]} to ${s.uniprot_range[1]}`]);
       if (s.observed_fraction !== null) rows.push(["Observed fraction (S10)", f2(s.observed_fraction)]);
       const c = s.confidence;
-      if (c.p !== null) rows.push(["S10 calibrated chance that the local backbone is right", `${f2(c.p)}${c.p_lower !== null ? ` (conservative bound ${f2(c.p_lower)})` : ""}${c.tau !== null ? `, threshold tau ${f2(c.tau)}` : ""}`]);
+      if (c.p !== null) rows.push([`S10 reported probability that the local backbone is right (${calibrationWord(vm)})`, `${f2(c.p)}${c.p_lower !== null ? ` (conservative bound ${f2(c.p_lower)})` : ""}${c.tau !== null ? `, threshold tau ${f2(c.tau)}` : ""}`]);
       if (c.calibration_id) rows.push(["Calibration id", c.calibration_id]);
     }
     if (vm.structure) {
@@ -451,7 +459,7 @@
       else out.push(`Selected residue: ${vm.selected.num} (${AA_NAME[vm.selected.aa] || vm.selected.aa}), chain ${vm.selected.chain}${vm.selected.b !== null ? `, ${vm.confidenceMeaning === "plddt" ? "pLDDT" : "value"} ${f1(vm.selected.b)}${vm.selected.band >= 0 ? `, ${BANDS[vm.selected.band].name.toLowerCase()} band` : ""}` : ""}.`);
     }
     if (vm.sites.length) {
-      for (const s of vm.sites) out.push(`Candidate site S${s.rank} (a prediction; ${s.basisText}${s.p_site !== null ? `; calibrated probability ${f2(s.p_site)}${s.p_site_lower !== null ? `, lower bound ${f2(s.p_site_lower)}` : ""}` : ""}) has ${plural(s.residues.length, "residue")}: ${s.residues.slice(0, 12).join(", ")}${s.residues.length > 12 ? ", and more" : ""}${s.dashed ? "; shown dashed, candidate only, not passed on" : ""}.`);
+      for (const s of vm.sites) out.push(`Candidate site S${s.rank} (a prediction; ${s.basisText}${s.p_site !== null ? `; reported probability ${f2(s.p_site)} (${calibrationWord(vm)})${s.p_site_lower !== null ? `, lower bound ${f2(s.p_site_lower)}` : ""}` : ""}) has ${plural(s.residues.length, "residue")}: ${s.residues.slice(0, 12).join(", ")}${s.residues.length > 12 ? ", and more" : ""}${s.dashed ? "; shown dashed, candidate only, not passed on" : ""}.`);
     } else if (vm.state === "structure_stop" || vm.state === "site_stop" || vm.state === "stopped") out.push("No sites are shown: the analysis stopped, which is not a finding of no site.");
     else if (vm.meta) out.push(TEXT.notResolved);
     if (vm.ligands.length) out.push(`${plural(vm.ligands.length, "hetero group")} in the file ${vm.ligands.length === 1 ? "is" : "are"} listed in a table and not drawn.`);
@@ -875,7 +883,7 @@
     function renderSites(vm) {
       const box = $("sv-sites"); clear(box);
       if (vm.sites.length) {
-        box.appendChild(table("Candidate ligand-binding sites (predicted), in the order S10 ranked them", ["Site", "Basis", "Calibrated probability (lower bound)", "Residues in the S10 list", "Found in this file"],
+        box.appendChild(table("Candidate ligand-binding sites (predicted), in the order S10 ranked them", ["Site", "Basis", `Reported probability, ${calibrationWord(vm)} (lower bound)`, "Residues in the S10 list", "Found in this file"],
           vm.sites.map((s) => [`S${s.rank}`, s.basisText, s.p_site === null ? "not applicable" : `${f2(s.p_site)}${s.p_site_lower !== null ? ` (${f2(s.p_site_lower)})` : ""}`, s.residues.join(", "), `${s.indices.length} of ${s.residues.length}${s.dashed ? "; candidate only, not passed on" : ""}`])));
         box.appendChild(el("p", { class: "meta", text: TEXT.siteNote }));
       } else box.appendChild(el("p", { text: vm.meta ? TEXT.notResolved : "No S10 result is loaded, so no sites are shown." }));

@@ -384,7 +384,7 @@ check("R05", "renderer: dragging rotates (touch: sideways only), a click picks t
 check("T01", "answered experimental result: description gives counts, chains, breaks, the variant residue, sites as predictions and the camera; B-factors are not called confidence", () => {
   const vm = vmOf("p0syn1_trace.synthetic.pdb", "s10_answered.synthetic.json"), t = V.describeView(vm, { yaw: 30, pitch: 20, zoom: 1 });
   for (const part of ["Experimental structure", "1 chain: A with 299 residues from 20 to 340", "299 residues with a C-alpha atom", "2 breaks", "12 residues without coordinates", "10 residues without coordinates",
-    "not a confidence", "Variant position: residue 212 (Arg), chain A", "position only; no effect is implied", "Candidate site S1 (a prediction;", "calibrated probability 0.41, lower bound 0.30", "Candidate site S2",
+    "not a confidence", "Variant position: residue 212 (Arg), chain A", "position only; no effect is implied", "Candidate site S1 (a prediction;", "reported probability 0.41 (uncalibrated), lower bound 0.30", "Candidate site S2",
     "turned 30 degrees about the vertical axis and 20 degrees about the horizontal axis, at 100 percent zoom"]) assert.ok(t.includes(part), `missing: ${part}`);
   assert.ok(!t.includes("pLDDT"), "no pLDDT for an experimental file"); assert.equal(vm.state, "answered"); assert.equal(vm.banner, null);
   assert.equal(vm.variants[0].highlight, true); assert.deepEqual(vm.sites.map((s) => [s.rank, s.indices.length, s.missing]), [[1, 6, 0], [2, 3, 2]]); // site S2 names residues 99 and 100, which lie in the file's numbering gap
@@ -580,6 +580,26 @@ check("A02", "page source: language, landmarks, headings, labels, skip links, li
   assert.ok(!/(href|src)="https?:/.test(html), "no absolute address in a resource or link");
   assert.ok(/prefers-reduced-motion:\s*reduce/.test(read("web/css/structview.css")));
   const btns = [...html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)]; assert.ok(btns.length >= 10 && btns.every((b) => b[1].replace(/<[^>]+>/g, "").trim().length > 2));
+});
+
+check("T15", "SCOPE02-001: an S10 probability is a reported probability; 'calibrated' is printed only when the loaded file carries a calibration id, otherwise 'uncalibrated'", () => {
+  const s = parseOk(fx("p0syn1_trace.synthetic.pdb")).structure;
+  const mk = (id) => { const m = metaOf("s10_answered.synthetic.json"), c = m.structure.confidence; Object.assign(c, { p: 0.62, p_lower: 0.5, tau: 0.7 }); if (id === "absent") delete c.calibration_id; else c.calibration_id = id; return V.buildViewModel({ structure: s, meta: m, choice: {} }); };
+  const labelOf = (vm) => { const row = vm.provenanceRows.find(([k]) => /^S10 reported probability/.test(k)); assert.ok(row, "the S10 probability row is present"); return row[0]; };
+  const defaultCard = mk("absent"), emptyId = mk(""), blankId = mk("   "), withId = mk("SYN-CAL-TEST-1");
+  for (const vm of [defaultCard, emptyId, blankId]) {   // no calibration id: the default, and nothing prints the word "calibrated" as a claim
+    const text = V.describeView(vm, V.DEFAULT_CAMERA);
+    assert.equal(labelOf(vm), "S10 reported probability that the local backbone is right (uncalibrated)");
+    assert.ok(text.includes("reported probability 0.41 (uncalibrated), lower bound 0.30"), "the site text says reported probability, uncalibrated");
+    assert.ok(!/(^|[^n])calibrated/i.test(text.replace(/uncalibrated/gi, "")), "no bare 'calibrated' in the description");
+    assert.ok(!vm.provenanceRows.some(([k]) => /(^|[^n])calibrated/i.test(k.replace(/uncalibrated/gi, ""))), "no bare 'calibrated' in a provenance label");
+  }
+  assert.equal(labelOf(withId), "S10 reported probability that the local backbone is right (calibrated)");   // a calibration id in the file is the only way to print the word
+  assert.ok(V.describeView(withId, V.DEFAULT_CAMERA).includes("reported probability 0.41 (calibrated), lower bound 0.30"));
+  assert.ok(withId.provenanceRows.some(([k, v]) => k === "Calibration id" && v === "SYN-CAL-TEST-1"), "the id is shown beside the number");
+  assert.ok(!defaultCard.provenanceRows.some(([k]) => k === "Calibration id"), "no id is invented");
+  const src = read("web/js/structview.js");   // no fixed string states a calibration the file does not carry
+  assert.ok(!/["'`][^"'`\n]*\b[Cc]alibrated (?:chance|probability)/.test(src), "no fixed 'calibrated chance' or 'calibrated probability' label remains");
 });
 
 // ----------------------------------------------------------------------------------------------------------------------------------------------
