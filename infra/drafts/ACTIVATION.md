@@ -24,6 +24,7 @@ checks every draft on each test run (valid YAML, permissions, timeouts and a run
 5. After `pages.yml` is active, edit `docs/RELEASING.md` (it says the Pages workflow does not wait for CI), the matching line under
    "Known limitations" in `CHANGELOG.md`, and the test that pins those words. The edits are in `docs/impl/IMP09/PATCH_NOTES.md`.
 6. Copy the `Dockerfile` draft after writing the base image digest (below).
+7. Delete the repository secret `HF_TOKEN` once the owner has decided to (below, "The repository secret `HF_TOKEN`").
 
 ## Markers
 
@@ -68,3 +69,21 @@ Shield scan or a real-browser test. Nothing in this repository changes that unti
    `tests/browser/test_step1_browser.py` fails on purpose and check that `build` and `deploy` do not start (if the `github-pages` environment
    limits deployments to `main`, the deploy job is refused there anyway).
 5. Record in `CHANGELOG.md` which of the two is now true: the Pages workflow waits for CI and a real-browser test, or the ruleset enforces the checks.
+
+## The repository secret `HF_TOKEN` (owner step; decision 2 of `docs/ARCHITECTURE-HF.md` section 8)
+
+No workflow in this repository or in `infra/drafts/` reads the secret `HF_TOKEN` any more (the Hugging Face Space is converted by hand, and
+`tests/core/test_release_hygiene.py` fails if a Pages or release workflow names it). A secret that nothing reads is a standing risk, so the plan is to delete it
+unless the owner wants to keep it for a future promotion job. Only the owner can do this; no agent has the secret or may touch it.
+
+1. Decide: delete, or keep for a promotion job (`docs/ARCHITECTURE-HF.md` section 8, decision 2). If you keep it, write the reason and the job's name in `CHANGELOG.md`.
+2. To delete it, in a browser signed in to GitHub as the repository owner: open the repository's page, click the **Settings** tab, and in the left sidebar,
+   under the heading **Security**, open **Secrets and variables** and then **Actions**. On that page, under **Repository secrets**, find the row named `HF_TOKEN`, click
+   the trash-can (delete) button at the end of that row, and confirm in the dialog that opens. If the secret is also listed under **Environment secrets** of the
+   `github-pages` or another environment (Settings, **Environments**, the environment's name), delete that copy there too.
+3. Deleting the secret on GitHub does not revoke the token. On the Hugging Face side, the owner may revoke or replace the access token that the secret held (the
+   account's token settings; look for the token by the name it was given when it was created). Do this only if no other tool of yours uses it.
+4. Check the result: the `HF_TOKEN` row no longer appears under **Repository secrets**, and the next workflow run does not fail on a missing secret (none reads it).
+
+UNVERIFIED: the names and the order of the buttons above are written from memory of GitHub's and Hugging Face's settings pages. They were not tested against the live
+pages, because this workspace cannot open them, so compare each name with what the page shows.

@@ -286,7 +286,12 @@ def test_drafts_hold_no_public_address_or_address_like_secret():
         text = path.read_text(encoding="utf-8")
         for address in PUBLIC_ADDRESSES:
             assert address not in text, f"{label(path)} names a public address; take it from the deploy step's output"
-        assert "hf_" not in text and "HF_TOKEN" not in text
+        assert "hf_" not in text
+        if path.name == "ACTIVATION.md":
+            # FIX04 item 4: the owner's guide names the secret so that it can say how to delete it; it may not use it as an expression
+            assert "secrets.HF_TOKEN" not in text and "${{" not in text
+        else:
+            assert "HF_TOKEN" not in text
 
 
 def test_dependabot_covers_actions_python_and_docker(yaml):
