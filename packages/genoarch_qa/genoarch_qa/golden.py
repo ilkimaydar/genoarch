@@ -65,31 +65,38 @@ def _canon(value: Any) -> Optional[str]:
         return None
 
 
+def values_match(kind: str, expected: Any, abs_tol: Optional[float], actual: Any) -> tuple[bool, str]:
+    """Apply one comparison kind (`exact`, `abs_tol`, `rank_set`) to an expected and an actual value. Returns (ok, reason); the reason is empty when ok."""
+    if kind == "exact":
+        left, right = _canon(actual), _canon(expected)
+        ok = left is not None and left == right
+        return ok, "" if ok else "value differs"
+    if kind == "abs_tol":
+        if not _is_number(actual) or not math.isfinite(actual):
+            return False, "actual is not a finite number"
+        if not _is_number(expected) or abs_tol is None:
+            return False, "the rule needs a number and an abs_tol"
+        try:
+            ok = abs(actual - expected) <= abs_tol
+        except OverflowError:
+            return False, "numbers too large to compare"
+        return bool(ok), "" if ok else "outside the tolerance"
+    if kind == "rank_set":
+        if not isinstance(actual, list) or not isinstance(expected, list):
+            return False, "actual is not a list"
+        items, wanted = [_canon(item) for item in actual], [_canon(item) for item in expected]
+        ok = None not in items and len(set(items)) == len(items) and set(items) == set(wanted)
+        return ok, "" if ok else "the set of items differs"
+    return False, "unknown rule"
+
+
 def check_field(rule: FieldRule, actual: Any) -> FieldResult:
     """Apply one field rule to the actual output."""
     found, value = get_path(actual, rule.path)
     if not found:
         return FieldResult(rule.path, rule.rule, False, "path absent in the actual output")
-    if rule.rule == "exact":
-        left, right = _canon(value), _canon(rule.value)
-        ok = left is not None and left == right
-        return FieldResult(rule.path, rule.rule, ok, "" if ok else "value differs")
-    if rule.rule == "abs_tol":
-        if not _is_number(value) or not math.isfinite(value):
-            return FieldResult(rule.path, rule.rule, False, "actual is not a finite number")
-        assert rule.abs_tol is not None and _is_number(rule.value)  # GC-04
-        try:
-            ok = abs(value - rule.value) <= rule.abs_tol
-        except OverflowError:
-            return FieldResult(rule.path, rule.rule, False, "numbers too large to compare")
-        return FieldResult(rule.path, rule.rule, bool(ok), "" if ok else "outside the tolerance")
-    # rank_set
-    if not isinstance(value, list):
-        return FieldResult(rule.path, rule.rule, False, "actual is not a list")
-    items = [_canon(item) for item in value]
-    wanted = [_canon(item) for item in rule.value]  # type: ignore[union-attr]  # GC-04: a list
-    ok = None not in items and len(set(items)) == len(items) and set(items) == set(wanted)
-    return FieldResult(rule.path, rule.rule, ok, "" if ok else "the set of items differs")
+    ok, reason = values_match(rule.rule, rule.value, rule.abs_tol, value)
+    return FieldResult(rule.path, rule.rule, ok, reason)
 
 
 def compare_case(case: GoldenCase, actual: Any) -> CaseResult:
@@ -182,4 +189,4 @@ def apply_update(case: GoldenCase, new_hash: Optional[str], new_fields: Optional
 
 
 __all__ = ["CaseResult", "FieldResult", "apply_update", "check_field", "compare_case", "compare_manifest", "golden_diff", "golden_measurement", "rules",
-           "update_refusals"]
+           "update_refusals", "values_match"]
