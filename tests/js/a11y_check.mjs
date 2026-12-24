@@ -405,6 +405,24 @@ SCENARIOS.contrast_sweep = async (spec) => {
   return out;
 };
 
+// F29: the size the stylesheet declares for the controls of a term row. jsdom has no layout engine, so no box is measured here: these are the declared
+// (computed-style) minimum and fixed sizes of the real elements on the page, resolved through the cascade. The measured boxes are from a real browser.
+SCENARIOS.target_sizes = async (spec) => {
+  const page = await bootPage(spec);
+  await page.booted();
+  const w = page.window, d = page.document;
+  await page.setTerms(spec.terms);
+  const sizes = (el) => { const c = w.getComputedStyle(el); return { min_width: c.minWidth, min_height: c.minHeight, width: c.width, height: c.height, box_sizing: c.boxSizing }; };
+  const first = d.querySelector("#term-list li");
+  const rect = first.querySelector(".remove").getBoundingClientRect();
+  const out = { remove: sizes(first.querySelector(".remove")), option: sizes(first.querySelector(".seg-opt")), input: sizes(first.querySelector(".seg-opt input")),
+    rows: page.qa("#term-list li").length, removes: page.qa("#term-list .remove").length, options: page.qa("#term-list .seg-opt").length,
+    layout_available: rect.width > 0 || rect.height > 0 };
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
 async function main() {
   const [name, specPath] = process.argv.slice(2);
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};
