@@ -64,3 +64,35 @@ def dom_runner(node, jsdom_prefix, mini_index, tmp_path_factory):
 def dom(dom_runner):
     """dom(scenario, **spec) -> dict: one DOM scenario against the page booted on the synthetic mini index."""
     return dom_runner
+
+
+@pytest.fixture(scope="session")
+def pure_runner(node, mini_index, tmp_path_factory):
+    """run(scenario, real=False, **spec) -> dict: one scenario of tests/js/pure_check.mjs (the page helpers of engine.js under Node, no DOM).
+
+    The default index is the synthetic mini fixture; real=True uses the committed web/data index and calibration. Identical runs are done once."""
+    cache: dict[str, dict] = {}
+    workdir = tmp_path_factory.mktemp("pure")
+
+    def run(scenario: str, real: bool = False, **spec) -> dict:
+        if real:
+            spec.setdefault("indexPath", str(ROOT / "web" / "data" / "index.json.gz"))
+            spec.setdefault("calibrationPath", str(ROOT / "web" / "data" / "calibration.json"))
+        else:
+            spec.setdefault("indexPath", str(mini_index))
+            spec.setdefault("calibrationPath", str(mini_index.parent / "calibration.json"))
+        key = scenario + json.dumps(spec, sort_keys=True, default=str)
+        if key not in cache:
+            spec_file = workdir / f"{len(cache)}_{scenario}.json"
+            spec_file.write_text(json.dumps(spec))
+            proc = subprocess.run([node, str(ROOT / "tests" / "js" / "pure_check.mjs"), scenario, str(spec_file)], capture_output=True, text=True, timeout=180)
+            assert proc.returncode == 0, proc.stderr[-3000:]
+            cache[key] = json.loads(proc.stdout)
+        return copy.deepcopy(cache[key])
+    return run
+
+
+@pytest.fixture()
+def pure(pure_runner):
+    """pure(scenario, real=False, **spec) -> dict: see pure_runner."""
+    return pure_runner

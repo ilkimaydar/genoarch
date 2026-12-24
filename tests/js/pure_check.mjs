@@ -1,0 +1,50 @@
+// Checks of the pure helpers in web/js/engine.js under Node: no DOM, no network, no clock.
+// Usage: node tests/js/pure_check.mjs <scenario> <spec.json>      (prints one JSON object on stdout)
+//
+// Every scenario loads the engine module (spec.enginePath, default web/js/engine.js) and an index (spec.indexPath) with a calibration
+// (spec.calibrationPath or spec.calibration). Nothing is read except those files, and the inputs are the synthetic HPO ids of the mini fixture
+// (tests/fixtures/mini) or ids written in the spec itself. The pytest wrappers are tests/js/test_*.py.
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(here, "..", "..");
+const require = createRequire(import.meta.url);
+
+function load(spec) {
+  const GE = require(spec.enginePath || join(ROOT, "web", "js", "engine.js"));
+  let raw = readFileSync(spec.indexPath);
+  if (raw[0] === 0x1f && raw[1] === 0x8b) raw = gunzipSync(raw);
+  const index = JSON.parse(raw.toString("utf8"));
+  const calibration = spec.calibration || (spec.calibrationPath ? JSON.parse(readFileSync(spec.calibrationPath, "utf8")) : {});
+  return { GE, index, calibration, engine: new GE.Engine(index, calibration) };
+}
+
+const sha256 = (text) => createHash("sha256").update(text).digest("hex");
+const SCENARIOS = {};
+
+// The engine-owned result of every patient, as JSON text: its hash must not move when the page helpers are added around the engine.
+// The summary keeps the top of both rankings with the full-precision numbers so that a failure says what moved.
+SCENARIOS.ranking_snapshot = (spec) => {
+  const { engine } = load(spec), out = {};
+  for (const p of spec.patients) {
+    const res = engine.analyze(p.present, p.absent, p.options || {});
+    const text = JSON.stringify(res);
+    out[p.name] = { sha256: sha256(text), bytes: Buffer.byteLength(text), keys: Object.keys(res),
+      diseases: res.diseases.slice(0, 5).map((d) => [d.id, d.score, d.posterior]), genes: res.genes.slice(0, 5).map((g) => [g.symbol, g.posterior]),
+      open_world: [res.uncertainty.open_world.p_value, res.uncertainty.open_world.z_max], status: res.status };
+  }
+  return out;
+};
+
+async function main() {
+  const [name, specPath] = process.argv.slice(2);
+  const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};
+  if (!SCENARIOS[name]) throw new Error("unknown scenario " + name);
+  process.stdout.write(JSON.stringify(await SCENARIOS[name](spec)));
+}
+main().catch((e) => { process.stderr.write(String((e && e.stack) || e) + "\n"); process.exit(1); });
