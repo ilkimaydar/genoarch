@@ -10,6 +10,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { NodeWebWorker, SilentWorker } from "./worker_host.mjs";
+import { engineText } from "./golden_compat.mjs";
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
@@ -48,7 +49,7 @@ const canonHash = (v) => sha256(canon(v).join(","));
 
 // The same summary as the ranking_snapshot scenario of pure_check.mjs, so that one comparison serves the goldens (tests/fixtures/ranking_before_imp10*.json).
 function snap(res) {
-  const text = JSON.stringify(res);
+  const text = engineText(res); // without settings.fitted_values (SCOPE02-008); see golden_compat.mjs
   return { sha256: sha256(text), bytes: Buffer.byteLength(text), keys: Object.keys(res),
     diseases: res.diseases.slice(0, 5).map((d) => [d.id, d.score, d.posterior]), genes: res.genes.slice(0, 5).map((g) => [g.symbol, g.posterior]),
     open_world: [res.uncertainty.open_world.p_value, res.uncertainty.open_world.z_max], status: res.status };

@@ -10,6 +10,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
+import { engineText } from "./golden_compat.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(here, "..", "..");
@@ -33,7 +34,7 @@ SCENARIOS.ranking_snapshot = (spec) => {
   const { engine } = load(spec), out = {};
   for (const p of spec.patients) {
     const res = engine.analyze(p.present, p.absent, p.options || {});
-    const text = JSON.stringify(res);
+    const text = engineText(res); // without settings.fitted_values (SCOPE02-008); see golden_compat.mjs
     out[p.name] = { sha256: sha256(text), bytes: Buffer.byteLength(text), keys: Object.keys(res),
       diseases: res.diseases.slice(0, 5).map((d) => [d.id, d.score, d.posterior]), genes: res.genes.slice(0, 5).map((g) => [g.symbol, g.posterior]),
       open_world: [res.uncertainty.open_world.p_value, res.uncertainty.open_world.z_max], status: res.status };

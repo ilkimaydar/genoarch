@@ -12,6 +12,7 @@
 //
 // Inputs are the synthetic HPO ids of the mini fixture or the SYNTHETIC lists in tests/fixtures/a11y_terms_synthetic.json; no patient data is used.
 import { createHash } from "node:crypto";
+import { exportTextWithoutFittedValues } from "./golden_compat.mjs";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
@@ -264,7 +265,7 @@ SCENARIOS.page_ranking = async (spec) => {
       });
     }
     const rowsText = (sel) => page.qa(sel + " tr").map((r) => text(r));
-    const exp = await page.exportText();
+    const exp = exportTextWithoutFittedValues(await page.exportText()); // without settings.fitted_values (SCOPE02-008); see golden_compat.mjs
     out[p.name] = { genes: rowsText("#gene-list"), diseases: rowsText("#disease-list"), next: rowsText("#next-list"), hypotheses: rowsText("#hyp-list"),
       summary: text(d.getElementById("summary")), status: d.getElementById("results").dataset.status || null,
       export_sha256: sha256(exp), export_bytes: Buffer.byteLength(exp), terms_in_list: page.qa("#term-list li").length };
