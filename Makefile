@@ -5,7 +5,7 @@ STORE_DIR ?= data/phenopacket-store/$(STORE_TAG)/extracted/$(STORE_TAG)
 EVAL_OUT ?= dist/eval
 PORT ?= 8000
 
-.PHONY: help install data index calibrate parity static literature roadmap test lint check serve docker-build docker-run clean
+.PHONY: help install data index calibrate parity static literature roadmap test lint check hooks serve docker-build docker-run clean
 
 help:             ## list the documented targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:[^#]*## /\t/'
@@ -48,6 +48,13 @@ lint:             ## ruff and node --check, as in CI
 check:            ## lint and test, the same gates as CI
 	$(MAKE) lint
 	$(MAKE) test
+
+hooks:            ## install the commit-message check as a local git hook (an existing, different hook is left alone)
+	@hook="$$(git rev-parse --git-path hooks/commit-msg)" && \
+	if [ -e "$$hook" ] && ! cmp -s scripts/hooks/commit-msg "$$hook"; then \
+		echo "hooks: $$hook exists and differs from scripts/hooks/commit-msg; left as it is" >&2; exit 1; \
+	fi && \
+	mkdir -p "$$(dirname "$$hook")" && cp scripts/hooks/commit-msg "$$hook" && chmod +x "$$hook" && echo "hooks: installed $$hook"
 
 serve:            ## API + web app on http://127.0.0.1:$(PORT)
 	PYTHONPATH=core:api uvicorn genoarch_api.main:app --reload --port $(PORT)

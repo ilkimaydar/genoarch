@@ -34,6 +34,10 @@ bottom of this file.
   request templates that repeat the research-use-only reminder.
 - `docs/ARCHITECTURE-HF.md`, which states what the Hugging Face Space is for: the compute, model and data layer later, not a
   second copy of the website.
+- A commit-message check, `scripts/check_commit_message.py`, a sample `commit-msg` hook and `make hooks` to install it. It rejects
+  coding-tool session links and ids, co-author or generated-by lines that name an AI coding tool, e-mail addresses, library-proxy
+  hosts and tokens, and reports the line and the kind of problem without printing the text. Commits that are already public are
+  not rewritten.
 
 ### Changed
 

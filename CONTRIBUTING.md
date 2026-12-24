@@ -103,5 +103,15 @@ with the fingerprint that the failing test prints. Never allow a real credential
 * If a model wrote a substantial part of a change, say so in the pull request, as the README does.
 * Contributions are accepted under the repository's MIT licence ([LICENSE](LICENSE)).
 
-Releases follow [docs/RELEASING.md](docs/RELEASING.md). Reports of security problems follow [SECURITY.md](SECURITY.md), not a
-public issue.
+Releases follow [docs/RELEASING.md](docs/RELEASING.md).
+
+## Commit messages
+
+A commit message must not hold a link to a coding-tool session or a session id, a co-author or generated-by line that names an AI
+coding tool, an e-mail address, a library-proxy host name or a token. A model's part in a change is stated in the pull request (see
+the rules above), not in a trailer. Commits that are already public are not rewritten; the check is for new ones. `make hooks`
+installs it as a local `commit-msg` hook (a different existing hook is left alone, and `git commit --no-verify` skips the check for one
+commit). The hook runs `scripts/check_commit_message.py`, which names the line and the kind of each problem and does not print the
+text. To check a commit that exists: `git log -1 --format=%B <commit> | python scripts/check_commit_message.py -`.
+
+Reports of security problems follow [SECURITY.md](SECURITY.md), not a public issue.

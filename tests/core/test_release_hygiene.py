@@ -24,6 +24,7 @@ WRITTEN_FILES = [
     "web/roadmap.html", "web/js/roadmap.js", "web/data/roadmap.json", "web/sitemap.xml",
     "scripts/build_roadmap_md.py", "tests/core/test_roadmap.py", "tests/core/test_release_hygiene.py", "tests/js/roadmap_check.mjs",
     "tests/js/test_roadmap_js.py",
+    "scripts/check_commit_message.py", "scripts/hooks/commit-msg", "tests/core/test_commit_message_check.py",
 ]
 # Text files that may mention the public address or the brand domain, and the one document that lists them (docs/RELEASING.md).
 SCAN_SUFFIXES = {".md", ".py", ".js", ".mjs", ".html", ".xml", ".toml", ".yml", ".yaml", ".cff", ".json", ".txt", ".sh", ".cfg", ""}
