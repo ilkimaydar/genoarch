@@ -168,3 +168,12 @@ def test_a_result_computed_by_a_server_carries_the_servers_provenance_not_the_pa
     assert prov["input_files"] == ABSENT and prov["calibration"]["created_utc"] == ABSENT
     assert srv["status"] in ("answered", "abstained")  # derived by the page: the stand-in server's result had no status field
     assert out["server"]["rows"]["HPO ontology release"] == "SYNTHETIC-SERVER-1"
+
+
+def test_the_note_under_the_provenance_block_keeps_its_space():
+    """Found in a real browser: the general .note rule has a top margin of -4px, which pulled the note up against the border of the provenance block."""
+    css = (ROOT / "web" / "css" / "app.css").read_text()
+    html = (ROOT / "web" / "index.html").read_text()
+    assert re.search(r'<dl class="facts" id="prov-list"></dl>\s*<p class="note">', html)
+    rule = re.search(r"\n([^\n{]*\.facts \+ \.note[^\n{]*)\{\s*margin:\s*8px 0 0", css)
+    assert rule and css.index(rule.group(1)) > css.index("\n.note {")

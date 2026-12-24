@@ -177,7 +177,7 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
 #provenance .ruo-strong { margin-bottom: 8px; }
 .results h2 { margin-bottom: 8px; }
 .note { margin: -4px 0 10px; max-width: 60rem; font-size: 0.8125rem; color: var(--ink-2); }
-.note.link-note, .note.export-note { margin: 8px 0 0; } /* after .note, which would otherwise pull them up under the control above */
+.note.link-note, .note.export-note, .facts + .note { margin: 8px 0 0; } /* after .note, which would otherwise pull them up under the box or control above */
 .term-help, .input-status { margin: 6px 0 0; }
 .input-status:empty { margin: 0; }
 #confidence-note { margin: -20px 0 28px; }
