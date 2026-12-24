@@ -444,11 +444,18 @@ SCENARIOS.failure_state = async (spec) => {
   if (spec.recover) {
     page.mode.index = "ok"; if (spec.calibration) spec.calibration = "ok";
     byId("retry-load").focus();
-    await page.analysis(() => byId("retry-load").click());
+    byId("retry-load").click();
+    // IMP12 (F05): the page starts with an empty list, so a successful Retry draws no ranking and page.analysis would wait for one that never comes. A user sees
+    // the load end when the Retry button is gone, the inputs are on and the status is not an error; wait for that, then check what the page offers.
+    await page.waitFor(() => byId("load-retry").hidden && !byId("term-search").disabled && !byId("status").classList.contains("error") && /HPO/.test(text(byId("footer-versions"))), 20000, "the retry to finish");
     await sleep(60);
     out.recovered = view();
     out.requests = page.requests.filter((r) => r.url === "data/index.json.gz").map((r) => r.cache);
     out.terms = page.qa("#term-list li").length;
+    // the recovered page works end to end: choosing an example (the first-use buttons are on again) gives a ranking
+    const example = d.querySelector('[data-example="marfan"]');
+    out.example_enabled = !!example && !example.disabled;
+    if (out.example_enabled) { await page.analysis(() => page.click(example)); out.after_example = { terms: page.qa("#term-list li").length, results_hidden: byId("results").hidden, status_error: byId("status").classList.contains("error") }; }
   }
   out.console = page.consoleLines.filter((l) => /^warn/.test(l)).length;
   out.page_errors = page.errors;
