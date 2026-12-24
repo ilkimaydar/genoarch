@@ -1,0 +1,95 @@
+{
+  "_label": "SYNTHETIC - not real patient data",
+  "case_spec": {
+    "schema_version": "1.0",
+    "present_phenotypes": [
+      "HP:0001250",
+      "HP:0001263",
+      "HP:0001252",
+      "HP:0000252",
+      "HP:0001249"
+    ],
+    "absent_phenotypes": [
+      "HP:0001627",
+      "HP:0000365"
+    ],
+    "variants": [],
+    "assembly": null,
+    "inheritance": "unknown",
+    "sex": "M",
+    "onset_hpo": "HP:0003593"
+  },
+  "case_intake": {
+    "schema_version": "1.0",
+    "f1_case_ref": "SYNTH-INCOMPLETE-0002",
+    "f1_gate": "OPEN",
+    "intake_year": 2026,
+    "phenotyping": {
+      "source": "CLINICIAN_CODED",
+      "last_review_year": 2024
+    },
+    "prior_tests_status": "LISTED",
+    "prior_tests": [
+      {
+        "test_id": "T01",
+        "method": "TARGETED_PANEL",
+        "analysis_scope": "GENE_PANEL",
+        "gene_count": "100_TO_999",
+        "setting": "CLINICAL",
+        "report_year": 2014,
+        "result": "VUS_ONLY",
+        "genome_build": "GRCh37",
+        "design": "PROBAND_ONLY",
+        "reanalysis": "NONE_SINCE_REPORT",
+        "data_available": [
+          "REPORT_ON_FILE"
+        ],
+        "coverage": "REPORT_STATEMENT"
+      },
+      {
+        "test_id": "T02",
+        "method": "EXOME",
+        "analysis_scope": "EXOME_OR_GENOME_WIDE",
+        "gene_count": "NOT_APPLICABLE",
+        "setting": "CLINICAL",
+        "report_year": 2019,
+        "result": "NEGATIVE",
+        "genome_build": "UNKNOWN",
+        "design": "PROBAND_ONLY",
+        "reanalysis": "NONE_SINCE_REPORT",
+        "data_available": [],
+        "coverage": "UNKNOWN"
+      }
+    ],
+    "prior_variants_status": "LISTED",
+    "prior_variants": [
+      {
+        "variant_id": "V01",
+        "test_id": "T01",
+        "gene": "AMT",
+        "hgvs_g": null,
+        "hgvs_c": "NM_000481.4:c.1234A>T",
+        "assembly": "UNKNOWN",
+        "reported_class": "UNCERTAIN_SIGNIFICANCE",
+        "zygosity": "HET",
+        "origin": "UNKNOWN",
+        "reported_gene_moi": "AR",
+        "lab_phenotype_fit": "PARTIAL_FIT"
+      }
+    ],
+    "family": {
+      "parents_available": "UNKNOWN",
+      "affected_relatives": "NONE",
+      "parental_consanguinity": "UNKNOWN",
+      "pedigree": "NONE"
+    },
+    "samples": {
+      "proband_dna": "YES",
+      "proband_rna_or_tissue": "UNKNOWN",
+      "parent_dna": "UNKNOWN",
+      "affected_relative_dna": "UNKNOWN",
+      "resampling_possible": "UNKNOWN"
+    },
+    "ancestry_status": "NOT_DECLARED"
+  }
+}

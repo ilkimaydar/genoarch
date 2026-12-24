@@ -7,11 +7,12 @@ bridge are added in their own modules. Nothing here reads the network, the clock
 Phenopacket Store sample.
 """
 from ._version import __version__
+from .bridge import BridgeResult, convert, convert_text, triage_file
 from .engine import RuleEngine, triage, triage_raw
 from .expr import ExprError, evaluate, parse
 from .table import RuleTable, TableError, compile_table, default_table, load_table
 
 __all__ = [
-    "ExprError", "RuleEngine", "RuleTable", "TableError", "__version__", "compile_table", "default_table", "evaluate", "load_table", "parse", "triage",
-    "triage_raw",
+    "BridgeResult", "ExprError", "RuleEngine", "RuleTable", "TableError", "__version__", "compile_table", "convert", "convert_text", "default_table",
+    "evaluate", "load_table", "parse", "triage", "triage_file", "triage_raw",
 ]
