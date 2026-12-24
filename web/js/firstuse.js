@@ -195,14 +195,25 @@
   const pctText = (p) => (p == null || !Number.isFinite(p) ? UNKNOWN : p < 0.001 ? "<0.1%" : p < 0.1 ? (p * 100).toFixed(1) + "%" : Math.round(p * 100) + "%");
   const REPO_URL = "https://github.com/ilkimaydar/genoarch";
   // What the example set gives on the page's own index (open-world test off: it does not change the top gene or the top disease).
-  function workedExample(state, ex) {
+  // UX03-02: when the analysis runs in the background worker, state.engine is the light engine that holds the search tables only and its analyze() throws,
+  // so the example goes through state.backend.analyze, which the worker and the main-thread page both have. It returns a promise.
+  async function workedExample(state, ex) {
     if (!state || !state.engine || !ex) return null;
     const ids = ex.present.filter((id) => state.engine.resolve(id)[0] !== null);
     if (!ids.length) return null;
-    const r = state.engine.analyze(ids, [], { null_samples: 0, top_k: 5 });
+    const be = state.backend;
+    const r = be && typeof be.analyze === "function" ? await be.analyze(ids, [], { null_samples: 0, top_k: 5 }) : state.engine.analyze(ids, [], { null_samples: 0, top_k: 5 });
     const g = r.genes[0], d = r.diseases[0];
     return { label: ex.label, n: ids.length, gene: g ? g.symbol : null, gene_p: g ? g.posterior : null, disease: d ? d.name : null, disease_id: d ? d.id : null,
       disease_p: d ? d.posterior : null, no_gene: r.uncertainty.no_known_gene_mass };
+  }
+  // The worker takes one request at a time and a newer request replaces one that is waiting (the older one is rejected with .superseded), so a request
+  // that lost its slot is asked again a little later instead of being reported as a failure.
+  async function computeExample(state, ex) {
+    for (let attempt = 0; ; attempt++) {
+      try { return await workedExample(state, ex); }
+      catch (e) { if (!(e && e.superseded) || attempt >= 6) throw e; await new Promise((resolve) => setTimeout(resolve, 400)); }
+    }
   }
   const workedExampleText = (w) => (w ? `Choose the example set “${w.label}” (${w.n} HPO terms chosen for this page, not a patient). On this index the top gene is ${w.gene} at ${pctText(w.gene_p)}, ` +
     `the top disease is ${w.disease} (${w.disease_id}) at ${pctText(w.disease_p)}, and ${pctText(w.no_gene)} of the disease probability sits on diseases with no linked gene.` :
@@ -213,8 +224,9 @@
     if (!box.dataset.ready) {
       const ex = ((ctx && ctx.examples) || [])[0], line = byId("gs-example");
       if (line && ex) {
-        let text; try { text = workedExampleText(workedExample(ctx.state, ex)); } catch (e) { text = "The worked example could not be computed here."; }
-        line.innerHTML = `${esc(text)} <button type="button" class="text-button sm" data-example="${esc(ex.key)}">Choose “${esc(ex.label)}”</button>`;
+        const paint = (text) => { line.innerHTML = `${esc(text)} <button type="button" class="text-button sm" data-example="${esc(ex.key)}">Choose “${esc(ex.label)}”</button>`; };
+        paint("The worked example is being computed on this index.");
+        computeExample(ctx.state, ex).then((w) => paint(workedExampleText(w)), () => paint("The worked example could not be computed here."));
       }
       if (typeof MutationObserver === "function") new MutationObserver(sync).observe(results, { attributes: true, attributeFilter: ["hidden"] });
       box.dataset.ready = "1";
