@@ -95,7 +95,7 @@ APP = read_rules("app.css")
 # ------------------------------------------------------------------ the tokens and the ratios documented next to them
 def test_the_documented_ratios_are_the_measured_ones():
     documented = {("ink", "bg"): 17.99, ("ink-2", "bg"): 8.04, ("ink-2", "surface"): 7.49, ("ink-2", "accent-tint"): 6.88,
-                  ("ink-3", "bg"): 4.86, ("ink-3", "surface"): 4.53, ("ink-3", "accent-tint"): 4.16,
+                  ("ink-3", "bg"): 5.81, ("ink-3", "surface"): 5.41, ("ink-3", "accent-tint"): 4.97,  # --ink-3 darkened by IMP13 (F28)
                   ("accent", "bg"): 8.66, ("accent", "accent-tint"): 7.42, ("warn", "warn-tint"): 6.09}
     note = APP_CSS[APP_CSS.index(":root"):APP_CSS.index("--bg:")]  # the comment above the tokens
     assert set(TOKENS) >= {"bg", "surface", "ink", "ink-2", "ink-3", "rule", "rule-strong", "accent", "accent-tint", "warn", "warn-tint"}
@@ -125,7 +125,7 @@ def test_text_colours_in_the_intake_stylesheet_are_readable_on_every_surface():
         if "color" not in decl:
             continue
         (token,) = var_names(decl["color"]) or [None]
-        assert token is not None and token != "ink-3", (selectors[0], decl["color"])  # ink-3 is 4.16:1 on the tinted panels: borders only
+        assert token is not None and token != "ink-3", (selectors[0], decl["color"])  # ink-3 is 4.97:1 on the tinted panels (IMP13 F28); borders only here
         used.add(token)
         background = (var_names(decl.get("background", "")) or var_names(decl.get("background-color", "")) or [None])[0]
         if token == "bg":  # light text only on the two dark fills
@@ -214,7 +214,9 @@ def test_the_focus_ring_is_the_accent_colour_and_is_never_removed():
             assert decl.get(prop, "x") not in ("none", "0"), (selectors[0], prop)  # no rule takes the ring away
     for _, selectors, decl in APP:  # in the shared sheet only the programmatic focus target of the page body has none
         if decl.get("outline") in ("none", "0"):
-            assert selectors == ["main:focus"], selectors
+            # IMP13: programmatic focus targets (results block, the literature skip target) and a mouse-focused radio label; the keyboard ring stays
+            allowed = (["main:focus", ".results:focus"], ["#lit-after:focus"], [".seg-opt input:focus:not(:focus-visible) + span"])
+            assert selectors in allowed, selectors
 
 
 # ------------------------------------------------------------------ target size, reflow and motion
@@ -251,7 +253,7 @@ def test_motion_is_off_for_everyone_and_the_shared_override_stays():
     assert "smooth" not in script  # scrollIntoView is called with behavior "auto"
 
 
-@pytest.mark.parametrize("a,b", [("ink-3", "accent-tint"), ("rule", "bg"), ("rule-strong", "bg")])
+@pytest.mark.parametrize("a,b", [("rule", "bg"), ("rule-strong", "bg")])
 def test_the_pairs_the_stylesheet_avoids_really_are_below_the_text_limit_or_the_line_limit(a, b):
-    # ink-3 text on the tinted panels (4.16) and the two rule colours (1.37 and 1.88) as control borders are what the other tests keep out
+    # the two rule colours (1.37 and 1.88) as control borders are what the other tests keep out (IMP13 F28 lifted ink-3 above 4.5)
     assert ratio(a, b) < (4.5 if a == "ink-3" else 3.0)

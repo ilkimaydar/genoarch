@@ -269,7 +269,7 @@ def test_the_worker_and_the_progress_script_ask_for_nothing_but_relative_files()
 def test_the_page_loads_the_new_script_before_app_js_and_works_without_it():
     html = (ROOT / "web" / "index.html").read_text()
     tags = re.findall(r'<script src="(js/[a-z]+\.js)"></script>', html)
-    assert tags == ["js/engine.js", "js/literature.js", "js/progress.js", "js/app.js"]
+    assert tags == ["js/engine.js", "js/literature.js", "js/firstuse.js", "js/a11y.js", "js/progress.js", "js/app.js"]  # integration order: IMP12, IMP13, IMP19
     app = (WEB_JS / "app.js").read_text()
     assert "window.GenoarchProgress || null" in app  # every use of it is guarded: the DOM test with the script blocked runs the page on the main thread
 

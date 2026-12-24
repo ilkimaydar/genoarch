@@ -256,7 +256,8 @@ def test_chrome_matches_the_analysis_page(doc, index_doc):
     def footer_links(d, f):
         return [(a.attrs["href"], a.text) for a in d.nodes if a.tag == "a" and f in list(a.ancestors())]
 
-    assert footer_links(doc, footer_mine) == footer_links(index_doc, footer_theirs) and len(footer_links(doc, footer_mine)) == 3
+    assert footer_links(doc, footer_mine) == footer_links(index_doc, footer_theirs)
+    assert len(footer_links(doc, footer_mine)) == 4  # IMP13 added the accessibility statement
 
 
 def test_research_use_only_notice_is_the_a9_text_with_the_product_name(doc):

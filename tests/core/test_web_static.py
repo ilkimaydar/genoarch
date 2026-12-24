@@ -97,7 +97,10 @@ def css_references(css: str) -> list[str]:
 
 def script_problems(js: str) -> list[str]:
     """Network access other than same-origin fetches of relative paths."""
-    problems = [api for api in ("XMLHttpRequest", "WebSocket", "EventSource", "sendBeacon", "importScripts") if api in js]
+    problems = [api for api in ("XMLHttpRequest", "WebSocket", "EventSource", "sendBeacon") if api in js]
+    # importScripts is allowed only as a call with one relative file name (the worker script of F31 loads the engine that sits next to it)
+    if len(re.findall(r"importScripts\s*\(", js)) != len(re.findall(r"""importScripts\(\s*["'][A-Za-z0-9_.-]+\.js["']\s*\)""", js)):
+        problems.append("importScripts")
     problems += [m.group(0) for m in re.finditer(r"""createElement\(\s*["'](?:script|link|img|iframe)["']""", js)]
     problems += [m.group(0) for m in re.finditer(r"""\bimport\(\s*["'`]""", js)]
     for rx in (FETCH_LITERAL, LOADJSON_LITERAL):
@@ -199,7 +202,7 @@ def test_single_file_build_embeds_the_fonts_and_loads_nothing_remote(built):
     assert remote_resources(page) == []
     assert 'href="roadmap.html"' not in text  # roadmap.html is not part of the single file, so its links go to the public site
     assert text.count(f'href="{SITE_URL}roadmap.html"') == (WEB / "index.html").read_text().count('href="roadmap.html"') >= 2
-    assert [r for r in page.resources if r[0] in ("script", "img", "iframe")] == []  # everything is inline (firstuse.js, a11y.js and progress.js included, see scripts/build_static.py)
+    assert [r for r in page.resources if r[0] in ("script", "img", "iframe")] == []  # everything is inline (see scripts/build_static.py)
     assert [r for r in page.resources if r[0] == "link" and "stylesheet" in r[2]] == []
     assert page.views == ROUTES
     refs = [ref for css in page.css for ref in css_references(css)]

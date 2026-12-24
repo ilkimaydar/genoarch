@@ -94,5 +94,5 @@ def test_every_section_of_the_page_has_a_name():
 def test_a11y_js_is_loaded_before_app_js_and_makes_no_network_request():
     html = (WEB / "index.html").read_text()
     scripts = re.findall(r'<script src="(js/[a-z0-9]+\.js)"></script>', html)
-    assert scripts == ["js/engine.js", "js/literature.js", "js/a11y.js", "js/app.js"]
+    assert scripts == ["js/engine.js", "js/literature.js", "js/firstuse.js", "js/a11y.js", "js/progress.js", "js/app.js"]  # order: IMP12, 13, 19
     assert script_problems((WEB / "js" / "a11y.js").read_text()) == []

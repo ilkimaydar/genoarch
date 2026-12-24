@@ -107,7 +107,8 @@ def test_citation_cff_carries_the_same_facts_and_the_owner_placeholders():
     cff = (ROOT / "CITATION.cff").read_text()
     version = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M).group(1)
     assert re.search(r"^cff-version: 1\.2\.0$", cff, re.M) and re.search(r"^type: software$", cff, re.M)
-    assert re.search(rf'^version: "?{re.escape(version)}"?$', cff, re.M) and "license: MIT" in cff and 'repository-code: "https://github.com/ilkimaydar/genoarch"' in cff
+    assert re.search(rf'^version: "?{re.escape(version)}"?$', cff, re.M) and "license: MIT" in cff
+    assert 'repository-code: "https://github.com/ilkimaydar/genoarch"' in cff
     assert "# ARCHIVE_DOI_TO_BE_ADDED" in cff and "# RELEASE_TAG_TO_BE_ADDED" in cff
     assert not re.search(r"^(doi|date-released|commit):", cff, re.M)  # nothing is invented for the software itself: it has no DOI, date or tag yet
     assert 'doi: "10.1093/nar/gkad1005"' in cff and 'title: "The Human Phenotype Ontology in 2024: phenotypes around the world"' in cff
