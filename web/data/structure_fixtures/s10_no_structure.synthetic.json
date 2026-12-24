@@ -1,0 +1,52 @@
+{
+ "synthetic": true,
+ "note": "SYNTHETIC fixture shaped like an S10 result (no_structure). The gate message is null on purpose: S10 has not yet defined its text.",
+ "input": {
+  "case_id": "SYN-S10-0003",
+  "knowledge_asof": "2026-06-30",
+  "alpha": 0.1,
+  "target": {
+   "uniprot": "P0SYN3",
+   "taxid": 9606
+  },
+  "residues": [
+   {
+    "position": 150,
+    "ref_aa": "Q",
+    "alt_aa": "R"
+   }
+  ]
+ },
+ "output": {
+  "structure": null,
+  "sites": [],
+  "gate": {
+   "answered": false,
+   "stopped_at": "structure",
+   "reason": "no_evidence_found",
+   "detail_code": "no_structure",
+   "message": null,
+   "next_evidence": [
+    {
+     "kind": "experimental_structure",
+     "detail": "any structure covering residue 150 of P0SYN3"
+    }
+   ]
+  },
+  "provenance": {
+   "knowledge_asof": "2026-06-30",
+   "asof_exact": true,
+   "pdb_snapshot": "2026-06-24",
+   "sifts_snapshot": "2026-06-24",
+   "afdb_version": null,
+   "afdb_model_created": null,
+   "uniprot_seq_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "predictor": null,
+   "predictor_rev": null,
+   "predictor_training_cutoff": null,
+   "use_restrictions": [],
+   "licence_class": "not_applicable",
+   "contamination_flags": []
+  }
+ }
+}

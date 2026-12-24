@@ -1,0 +1,91 @@
+{
+ "synthetic": true,
+ "note": "SYNTHETIC fixture shaped like an S10 result (stopped at the structure gate). Accession P0SYN2 and every number are invented. Not real data.",
+ "input": {
+  "case_id": "SYN-S10-0002",
+  "knowledge_asof": "2026-06-30",
+  "alpha": 0.1,
+  "target": {
+   "uniprot": "P0SYN2",
+   "taxid": 9606
+  },
+  "residues": [
+   {
+    "position": 88,
+    "ref_aa": "G",
+    "alt_aa": "D"
+   }
+  ]
+ },
+ "output": {
+  "structure": {
+   "source": "afdb",
+   "entry_id": "AF-P0SYN2-F1@v6",
+   "tier": "M",
+   "method": "AlphaFold Monomer v2.0 pipeline",
+   "resolution_A": null,
+   "released": "2025-08-01",
+   "uniprot_range": [
+    1,
+    410
+   ],
+   "observed_fraction": null,
+   "confidence": {
+    "estimand": "p_local_lddt_ge_tau",
+    "tau": 0.7,
+    "p": 0.12,
+    "p_lower": 0.04,
+    "calibration_id": "SYN-CAL-PLDDT-0",
+    "flags": [
+     "low_plddt_band",
+     "disordered_region"
+    ]
+   },
+   "residues": [
+    {
+     "position": 88,
+     "ref_aa": "G",
+     "model_aa": "G",
+     "ref_matches": true,
+     "observed": null,
+     "plddt": 38.5,
+     "in_site_ranks": []
+    }
+   ],
+   "rejected": []
+  },
+  "sites": [],
+  "gate": {
+   "answered": false,
+   "stopped_at": "structure",
+   "reason": "below_threshold",
+   "detail_code": "low_structural_confidence",
+   "message": "Structure-based analysis stopped for SYNG2 p.Gly88Asp. The best available model (AlphaFold DB AF-P0SYN2-F1, version 6) is not reliable enough at residue 88 to support a pocket or contact call: the calibrated chance that the local backbone is correct is 0.12 (conservative bound 0.04), and your error budget needs at least 0.90. No binding-site ranking, docking or screening step was run. This does not mean the region has no binding site. What would resolve it: an experimental structure that covers residues 60 to 120; an ensemble or molecular-dynamics study of this region; functional evidence on the site itself. Research use only; not clinical advice.",
+   "next_evidence": [
+    {
+     "kind": "experimental_structure",
+     "detail": "structure covering residues 60-120 of P0SYN2 (any method)"
+    },
+    {
+     "kind": "functional_site_evidence",
+     "detail": "mutagenesis or binding data placing residue 88 in a functional site"
+    }
+   ]
+  },
+  "provenance": {
+   "knowledge_asof": "2026-06-30",
+   "asof_exact": true,
+   "pdb_snapshot": "2026-06-24",
+   "sifts_snapshot": "2026-06-24",
+   "afdb_version": 6,
+   "afdb_model_created": "2025-08-01",
+   "uniprot_seq_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "predictor": null,
+   "predictor_rev": null,
+   "predictor_training_cutoff": "2018-04-30",
+   "use_restrictions": [],
+   "licence_class": "B",
+   "contamination_flags": []
+  }
+ }
+}

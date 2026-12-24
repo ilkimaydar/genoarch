@@ -1,0 +1,37 @@
+REMARK   0 SYNTHETIC FIXTURE for the Genoarch structure viewer. Invented geometry, not a protein, not real data.
+TITLE     SYNTHETIC TWO-STRAND SHEET, CHAINS A AND B, WITH WATERS AND ONE HETERO GROUP, FOR VIEWER TESTS
+ATOM      1  CA  ALA A   1       0.000   0.000   0.800  1.00 18.00           C
+ATOM      2  CA  GLU A   2       3.300   0.000  -0.800  1.00 18.50           C
+ATOM      3  CA  LEU A   3       6.600   0.000   0.800  1.00 19.00           C
+ATOM      4  CA  LYS A   4       9.900   0.000  -0.800  1.00 19.50           C
+ATOM      5  CA  ALA A   5      13.200   0.000   0.800  1.00 20.00           C
+ATOM      6  CA  SER A   6      16.500   0.000  -0.800  1.00 20.50           C
+ATOM      7  CA  LEU A   7      19.800   0.000   0.800  1.00 21.00           C
+ATOM      8  CA  ALA A   8      23.100   0.000  -0.800  1.00 21.50           C
+ATOM      9  CA  GLU A   9      26.400   0.000   0.800  1.00 22.00           C
+ATOM     10  CA  LEU A  10      29.700   0.000  -0.800  1.00 22.50           C
+ATOM     11  CA  LYS A  11      33.000   0.000   0.800  1.00 23.00           C
+ATOM     12  CA  ALA A  12      36.300   0.000  -0.800  1.00 23.50           C
+TER      13      ALA A  12
+ATOM     14  CA  LYS B   1      36.300   4.800  -0.800  1.00 18.00           C
+ATOM     15  CA  ALA B   2      33.000   4.800   0.800  1.00 18.50           C
+ATOM     16  CA  SER B   3      29.700   4.800  -0.800  1.00 19.00           C
+ATOM     17  CA  LEU B   4      26.400   4.800   0.800  1.00 19.50           C
+ATOM     18  CA  ALA B   5      23.100   4.800  -0.800  1.00 20.00           C
+ATOM     19  CA  GLU B   6      19.800   4.800   0.800  1.00 20.50           C
+ATOM     20  CA  LEU B   7      16.500   4.800  -0.800  1.00 21.00           C
+ATOM     21  CA  LYS B   8      13.200   4.800   0.800  1.00 21.50           C
+ATOM     22  CA  ALA B   9       9.900   4.800  -0.800  1.00 22.00           C
+ATOM     23  CA  SER B  10       6.600   4.800   0.800  1.00 22.50           C
+ATOM     24  CA  LEU B  11       3.300   4.800  -0.800  1.00 23.00           C
+ATOM     25  CA  ALA B  12       0.000   4.800   0.800  1.00 23.50           C
+TER      26      ALA B  12
+HETATM   27  O   HOH A 101       5.000   2.400   3.000  1.00 30.00           O
+HETATM   28  O   HOH A 102       9.000   2.400  -3.000  1.00 30.00           O
+HETATM   29  O   HOH A 103      14.000   2.400   3.200  1.00 30.00           O
+HETATM   30  C1  SYL A 201      12.000   2.400   1.000  1.00 25.00           C
+HETATM   31  C2  SYL A 201      13.300   2.400   1.600  1.00 25.00           C
+HETATM   32  O1  SYL A 201      14.400   2.900   0.900  1.00 25.00           O
+HETATM   33  N1  SYL A 201      12.200   1.200   0.200  1.00 25.00           N
+HETATM   34  C3  SYL A 201      11.000   3.200   1.800  1.00 25.00           C
+END
