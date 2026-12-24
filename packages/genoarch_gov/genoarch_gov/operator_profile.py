@@ -76,6 +76,8 @@ class OperatorProfile(_Strict):
 
 
 class SignedOperatorProfile(_Strict):
+    """An operator profile with its SHA-256 hash and an HMAC-SHA-256 signature made under a key the caller holds (`sign_operator_profile`)."""
+
     profile: OperatorProfile
     profile_hash: Sha256Hex
     signature: Signature

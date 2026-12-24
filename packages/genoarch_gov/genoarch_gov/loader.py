@@ -20,7 +20,7 @@ from genoarch_schema.canonical import sha256_hex
 from genoarch_schema.governance import GovCode, GovernanceRecord
 from pydantic import ValidationError
 
-_SAFE_PATH_PART = re.compile(r"^[A-Za-z0-9_\[\]-]{1,40}$")
+_SAFE_PATH_PART = re.compile(r"^[A-Za-z0-9_\[\]-]{1,40}\Z")
 
 
 class RecordRejected(ValueError):

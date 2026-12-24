@@ -82,8 +82,8 @@ def stem_for(code: GovCode) -> str:
 
 
 def sentence(reason: str) -> str:
-    """A reason as one sentence: first letter capitalised, one closing full stop."""
-    text = reason.strip()
+    """A reason as one sentence for a person: underscores read as spaces, first letter capitalised, one closing full stop."""
+    text = reason.strip().replace("_", " ")
     if not text:
         return ""
     text = text[0].upper() + text[1:]
@@ -108,7 +108,7 @@ _PREFIX_PHRASES: tuple[tuple[str, str], ...] = (
     ("limits_tighten_to_", "limits tighten to class "),
     ("widened:", "widened: "),
 )
-_SAFE_TAG = re.compile(r"^[A-Za-z0-9_:=,.-]{1,120}$")
+_SAFE_TAG = re.compile(r"^[A-Za-z0-9_:=,.-]{1,120}\Z")
 
 
 def describe_condition(tag: str) -> str:

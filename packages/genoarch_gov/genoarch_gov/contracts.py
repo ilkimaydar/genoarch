@@ -155,7 +155,7 @@ class ContextError(ValueError):
         self.problem = problem
 
 
-_SAFE_FIELD = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
+_SAFE_FIELD = re.compile(r"^[a-z][a-z0-9_]{0,39}\Z")
 _STR_FIELDS = ("level", "processor", "where", "kind", "purpose", "licence_class", "to_class", "user_id", "project_id", "institution_id", "processing_region")
 _BOOL_FIELDS = ("noncommercial_only", "human_accepted_terms", "fresh_attestation")
 _INT_FIELDS = ("ttl_days", "tier_cap_days", "sharing_level")
@@ -234,7 +234,7 @@ class ProfileError(ValueError):
     """The deployment profile is outside its closed vocabulary."""
 
 
-_NAME = re.compile(r"^[a-z][a-z0-9_]{1,31}$")
+_NAME = re.compile(r"^[a-z][a-z0-9_]{1,31}\Z")
 
 
 @dataclass(frozen=True)
