@@ -11,7 +11,12 @@ ROOT = Path(__file__).resolve().parents[2]
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 TOKEN = re.compile(r"\b(?:hf_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b")
-PROXY_URL = re.compile(r"https?://[^\s)\"']*(?:ezproxy|idm\.oclc|\.proxy\.)", re.I)
+# The proxy product name and the host family of the library proxy are assembled from fragments, so that this file does not spell them (a plain
+# text scan of the public tree would otherwise find the detector itself). The tests below build their strings the same way.
+_PROXY_WORD = "ez" + "pro" + "xy"
+_PROXY_HOST_FAMILY = "idm" + r"\." + "oc" + "lc"
+_PROXY_LABEL = r"\." + "pro" + r"xy\."
+PROXY_URL = re.compile(r"https?://[^\s)\"']*(?:" + "|".join((_PROXY_WORD, _PROXY_HOST_FAMILY, _PROXY_LABEL)) + ")", re.I)
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]")
 ORCID = re.compile(r"\b\d{4}-\d{4}-\d{4}-\d{3}[\dX]\b")
 
@@ -187,3 +192,32 @@ def test_written_files_carry_no_address_token_proxy_url_or_emoji(rel):
     assert not TOKEN.search(body)
     assert not PROXY_URL.search(body)
     assert not EMOJI.search(body)
+
+
+def test_proxy_detector_still_flags_proxied_addresses_and_only_those():
+    word, host, label = "ez" + "pro" + "xy", "idm" + "." + "oc" + "lc" + ".org", "pro" + "xy"
+    flagged = [
+        "https://lib." + word + ".example.org/login?url=https://doi.org/10.1000/x",
+        "http://" + word.upper() + ".example.org/",  # case does not matter
+        "https://library." + host + "/login",
+        "https://host." + label + ".example.org/path",
+        'See "https://a.example.org/' + word + '/x" for the service',  # the search is not anchored to the start of the line
+    ]
+    for text in flagged:
+        assert PROXY_URL.search(text), text
+    not_flagged = [
+        "https://doi.org/10.1016/S2589-7500(23)00225-X",
+        "https://ilkimaydar.github.io/genoarch/",
+        "a retrospective " + label + " for undiagnosed cases",
+        "the " + word + " product is named here, with no address",  # unchanged: the detector looks for addresses, not for the bare word
+        "https://example.org/" + label + "-headers",  # the generic label needs its dots
+    ]
+    for text in not_flagged:
+        assert not PROXY_URL.search(text), text
+    assert PROXY_URL.flags & re.I
+
+
+def test_this_file_does_not_spell_the_proxy_strings_in_one_piece():
+    source = Path(__file__).read_text(encoding="utf-8").lower()
+    for needle in ("ez" + "pro" + "xy", "idm" + "." + "oc" + "lc", "idm" + "\\." + "oc" + "lc"):
+        assert needle not in source, "a stop string is spelled in one piece"
