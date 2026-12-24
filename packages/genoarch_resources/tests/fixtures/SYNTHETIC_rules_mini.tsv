@@ -1,0 +1,4 @@
+rule_id	source_row	intended_use	severity	code	anchor	message
+SYN-R01	L02A-90	REDISTRIBUTE	OWNER_DECISION	SHARE_ALIKE_DUTY	offered under the same terms	SYNTHETIC rule: adapted versions carry the same terms, so a person decides before material derived from this set is passed on.
+SYN-R02	L02A-91	ANY	NOTE	ATTRIBUTION_REQUIRED	credit the provider	SYNTHETIC rule: credit the provider wherever this set is used.
+SYN-R03	L02A-99	COMMERCIAL_SERVICE|PATIENT_DATA	BLOCK	NOT_IN_THESE_FILES	no such row here	SYNTHETIC rule whose source row is absent from the files, so it is inactive.
