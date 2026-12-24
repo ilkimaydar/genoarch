@@ -63,10 +63,14 @@ def request(
     return out
 
 
-def phenopacket_fields(terms: tuple = TERMS_A, *, genes: tuple = (), extra: Optional[dict] = None) -> dict[str, Any]:
+def phenopacket_fields(terms: tuple = TERMS_A, *, genes: tuple = (), extra: Optional[dict] = None, sex: Optional[str] = "FEMALE") -> dict[str, Any]:
+    """A small Phenopacket v2 `fields` mapping. `sex=None` leaves the sex out, which matters: a stated sex only matches corpus records that record one."""
+    subject: dict[str, Any] = {"id": "SYN-SUBJ-0001", "timeAtLastEncounter": {"age": {"iso8601duration": "P7Y"}}}
+    if sex is not None:
+        subject["sex"] = sex
     pp: dict[str, Any] = {
         "id": "PP-SYNTH-0001",
-        "subject": {"id": "SYN-SUBJ-0001", "sex": "FEMALE", "timeAtLastEncounter": {"age": {"iso8601duration": "P7Y"}}},
+        "subject": subject,
         "phenotypicFeatures": [{"type": {"id": t, "label": "x"}} for t in terms],
         "metaData": {"created": "2026-03-14T10:00:00Z", "phenopacketSchemaVersion": "2.0"},
     }
