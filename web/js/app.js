@@ -363,7 +363,7 @@
     const x = (v) => L + v * pw, y = (v) => T + (1 - v) * ph;
     const ticks = [0, 0.25, 0.5, 0.75, 1];
     const grid = ticks.map((t) => `<line class="gl" x1="${x(0)}" y1="${y(t)}" x2="${x(1)}" y2="${y(t)}"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text><text x="${x(t)}" y="${H - B + 16}" text-anchor="middle">${t}</text>`).join("");
-    const pts = bins.map((b) => [x(b.mean_conf), y(b.accuracy), b.n]);
+    const pts = bins.map((b) => [x(b.mean_conf), y(b.accuracy), Number(b.n)]);
     return `<figure class="reliability"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reliability diagram of top-1 disease confidence on the test slice">
       ${grid}<line class="axis" x1="${x(0)}" y1="${y(0)}" x2="${x(0)}" y2="${y(1)}"/><line class="axis" x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(0)}"/>
       <line class="diag" x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}"/>
