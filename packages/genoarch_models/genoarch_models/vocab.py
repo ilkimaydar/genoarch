@@ -8,7 +8,7 @@ actions are this module's proposals and are listed as such in `PROPOSED_REASON_C
 All enumerations are string-valued and `str(member)` is the value on every Python version (`enum.StrEnum` needs 3.11).
 """
 from enum import Enum
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 
 class _StrEnum(str, Enum):
@@ -239,6 +239,7 @@ class ReasonCode(_StrEnum):
     OWNER_DECISION_REQUIRED = "owner_decision_required"
     PAID_TIER_REQUIRED = "paid_tier_required"
     UNKNOWN_MODEL = "unknown_model"
+    MODEL_UNAVAILABLE = "model_unavailable"
 
 
 SL06_REASON_CODES = frozenset(
@@ -281,3 +282,13 @@ ABSTENTION_STATUSES: Tuple[ResponseStatus, ...] = (
 
 # Branch names and floating labels a model revision must never be (the plan files require a pinned revision, never `main`).
 FORBIDDEN_REVISIONS = frozenset({"main", "master", "latest", "head", "trunk", "dev", "develop", "nightly", "stable"})
+
+
+def revision_problem(value: str) -> Optional[str]:
+    """Why `value` cannot be a model revision, or `None` when it can. A branch name or a floating label is never a revision."""
+    lowered = value.strip().lower()
+    if not lowered:
+        return "the revision is empty"
+    if lowered in FORBIDDEN_REVISIONS or lowered.endswith("/main") or lowered.startswith("refs/heads/"):
+        return "a model revision must not be a branch name or a floating label"
+    return None
