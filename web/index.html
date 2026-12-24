@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Genoarch</title>
-<meta name="description" content="Genoarch ranks candidate diseases and genes for undiagnosed cases from HPO phenotype terms, with calibrated confidence, an abstain signal, next-phenotype suggestions and gene hypotheses. Research use only.">
+<meta name="description" content="Genoarch ranks candidate diseases and genes for undiagnosed cases from HPO phenotype terms, with a model confidence, an abstain signal, next-phenotype suggestions and gene hypotheses. Research use only.">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 28V15a9 9 0 0 1 18 0v13' fill='none' stroke='%2314171a' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/app.css">
@@ -195,7 +195,7 @@
 <section class="view prose-view" data-view="about" aria-labelledby="about-title" hidden>
   <h1 id="about-title">About Genoarch</h1>
   <div class="prose">
-    <p>Genoarch is a research tool for undiagnosed disease work. It turns a patient’s phenotype description, written in Human Phenotype Ontology terms, into ranked candidate diseases and genes, states how confident that ranking is, and suggests what to examine next.</p>
+    <p>Genoarch is a research tool for undiagnosed disease work. It turns a patient’s phenotype description, written in Human Phenotype Ontology terms, into ranked candidate diseases and genes, gives a model confidence for that ranking, and suggests what to examine next.</p>
     <p>The analysis engine is open source under the MIT license. The same engine runs in Python behind the API and in JavaScript in this page, and both give the same ranking for the same input.</p>
     <h2>Contact</h2>
     <p>Genoarch will live at genoarch.ai (domain not yet registered). Until then, use the issue tracker of the source repository.</p>
@@ -211,7 +211,7 @@
   <div class="prose">
     <h2>Research use only</h2>
     <p class="ruo-strong">Genoarch is not a medical device. It is not intended for diagnosis, treatment, screening or any clinical decision, and its output must not be used to make or confirm a diagnosis.</p>
-    <p>Rankings reflect similarity between phenotype terms and published annotations. They can be wrong, incomplete or biased by gaps in the annotation data. Gene hypotheses are leads for research, not evidence of causality. The reported accuracy and calibration come from solved phenopacket cases (Phenopacket Store 0.1.27) used as a retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so these figures describe solved, published cases.</p>
+    <p>Rankings reflect similarity between phenotype terms and published annotations. They can be wrong, incomplete or biased by gaps in the annotation data. Gene hypotheses are leads for research, not evidence of causality. The reported accuracy and calibration come from solved phenopacket cases (Phenopacket Store 0.1.27) used as a retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so these figures describe solved, published cases and are not a measurement on undiagnosed patients. They were measured with the case’s own paper in the index (inflated by source-publication overlap): for 79.5% of the test cases that paper is cited by the annotation rows of the case’s own disease. With that paper withheld, disease top-1 falls from 0.613 to 0.232 and gene top-1 from 0.658 to 0.305, and the fitted temperature then leaves the confidence values over-confident (mean top-1 confidence 0.318 against disease top-1 accuracy 0.232; see the Method page).</p>
     <h2>No warranty</h2>
     <p>The software is provided under the MIT license, “as is”, without warranty of any kind.</p>
     <h2>Privacy</h2>
