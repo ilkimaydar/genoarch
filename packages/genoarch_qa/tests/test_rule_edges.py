@@ -4,7 +4,8 @@ from __future__ import annotations
 import pytest
 from genoarch_qa import engine, golden, rules, wording
 from genoarch_qa.engine import MeasurementError
-from genoarch_qa.models import GoldenCase
+from genoarch_qa.models import GoldenCase, LeakageRecord
+from pydantic import ValidationError
 
 from . import _helpers as h
 from .test_rules_engine import PINS, ZERO, crit, meas
@@ -144,3 +145,16 @@ def test_the_hpo_version_and_the_date_must_appear_on_one_line():
     joined = headings + notice + "\nHPO release B (synthetic) dated 2026-01-01\n"
     assert [f.code for f in wording.lint_release_notes(split, notice, "release B (synthetic)", "2026-01-01")] == ["HPO_MISSING"]
     assert wording.lint_release_notes(joined, notice, "release B (synthetic)", "2026-01-01") == []
+
+
+# ---- the overlap-share difference of a leakage record is compared to float precision, not to a loose tolerance -----------------------------------
+@pytest.mark.parametrize(("given", "accepted"), [(0.2, True), (0.2 + 1e-12, True), (0.2000001, False), (0.1999, False), (0.2005, False)])
+def test_lk02_the_stored_difference_must_equal_the_shares_difference_to_float_precision(given, accepted):
+    doc = h.deep(h.record())
+    doc["shift_check"]["overlap_share_difference"] = given
+    if accepted:
+        LeakageRecord.model_validate(doc)
+    else:
+        with pytest.raises(ValidationError) as caught:
+            LeakageRecord.model_validate(doc)
+        assert caught.value.errors()[0]["type"] == "LK-02"
