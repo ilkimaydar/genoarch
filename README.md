@@ -139,7 +139,7 @@ available as a single-file build (`make static`, then open `dist/genoarch.html`)
   no longer publishes to it: `.github/workflows/hf-space.yml` is manual only and stops with an explanation. Hugging Face is to
   become the compute, model and data layer ([docs/ARCHITECTURE-HF.md](docs/ARCHITECTURE-HF.md)). Rebuilding the Space needs the
   owner's action on Hugging Face.
-* **Offline:** `dist/genoarch.html` from `make static` runs from a file with no network.
+* **Offline:** `dist/genoarch.html` from `make static` runs from a file with no network (checked in Chrome 159 only, with every network request refused: `tests/browser/test_offline_single_file.py`).
 
 ## What Step 1 does
 
