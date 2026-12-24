@@ -11,7 +11,7 @@
 #  * a real-browser gate (UX03-10): before the site is built for the deploy, tests/browser/test_step1_browser.py loads the Step 1 page in Chrome and
 #    checks the first load, an example, the abstention state, Retry and the skip link. The jsdom suite has no Web Worker and missed a failure that
 #    every first visit in Chrome showed (UX03-02). The gate installs Playwright for Python, version 1.63.0, the version that ran in the integration
-#    session; the install carries no hashes yet (no lock file for it exists), which the owner settles before activation (see ACTIVATION.md).
+#    session; this draft installs it by version alone. pages.activated.yml installs the same version from infra/requirements-browser.lock (hashes).
 # The commit-pinned actions and the dist/site artifact path are unchanged. The Pages address comes from the deploy step's output,
 # not from this file.
 name: Deploy static build to GitHub Pages
@@ -49,7 +49,7 @@ jobs:
           cache-dependency-path: requirements-dev.lock
       - name: Install the test lock (hash-pinned)
         run: python -m pip install --require-hashes --no-deps -r requirements-dev.lock
-      - name: Install Playwright for Python (exact version, no hashes yet)
+      - name: Install Playwright for Python (exact version; the activated variant uses the hash lock)
         run: python -m pip install "playwright==1.63.0"
       - name: Use the Chrome of the runner, or fetch Chromium for Playwright
         run: |

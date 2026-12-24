@@ -7,7 +7,8 @@ checks every draft on each test run (valid YAML, permissions, timeouts and a run
 | Draft | Becomes | Needs before it works |
 | --- | --- | --- |
 | `ci.yml` | replaces `.github/workflows/ci.yml` | `requirements-dev.lock`; the scope and release branch merged (it checks `web/js/roadmap.js`) |
-| `pages.yml` | replaces `.github/workflows/pages.yml` | `ci.yml` draft active first (it is called by this file); `requirements.lock`; Pages source set to GitHub Actions; the `browser` job (UX03-10) installs Playwright 1.63.0 without hashes: add it to a lock file or accept that first |
+| `pages.yml` | replaces `.github/workflows/pages.yml` | `ci.yml` draft active first (it is called by this file); `requirements.lock`; Pages source set to GitHub Actions; the `browser` job (UX03-10) installs Playwright 1.63.0 by version alone: copy `pages.activated.yml` instead, which installs it from `infra/requirements-browser.lock` (section 'Pages gate') |
+| `pages.activated.yml` | replaces `.github/workflows/pages.yml` (use it instead of `pages.yml`) | the same as `pages.yml`, plus `infra/requirements-browser.lock`; delete `pages.yml` and this file in the pull request that activates it |
 | `security.yml` | new `.github/workflows/security.yml` | `infra/requirements-ci-tools.lock`; `tests/guards/secret_scan.py`; dependency graph on |
 | `release.yml` | new `.github/workflows/release.yml` | `ci.yml` draft active; `CHANGELOG.md` with a dated section for the tag (from the release hygiene branch) |
 | `rollback.yml` | new `.github/workflows/rollback.yml` | the `github-pages` environment; at least one release tag |
@@ -44,3 +45,26 @@ checks every draft on each test run (valid YAML, permissions, timeouts and a run
 * Delete a draft in the same pull request that activates it, so that two copies never drift apart. The guard test then checks the
   active file with the same strict rules (while a draft of `ci.yml` or `pages.yml` still exists, the older active file of that
   name gets only the light rules).
+
+## Pages gate (UX03-10, SEC01-002): the owner steps
+
+Today the active `.github/workflows/pages.yml` equals the one on public `main`: a push deploys after `build` alone, without waiting for CI, the
+Shield scan or a real-browser test. Nothing in this repository changes that until the owner acts. Neither workflow has run on GitHub here.
+
+1. Read `infra/requirements-browser.lock` (four wheels: Playwright 1.63.0, greenlet, pyee, typing-extensions; hashes computed from the downloaded
+   files; scope CPython 3.12, Linux x86_64) and `infra/drafts/pages.activated.yml`. Refresh the lock with the command in its header when the
+   Playwright version or the runner changes. The browser binary is not pinned: the job uses the runner's Chrome when present.
+2. In a branch, make the `ci.yml` draft active first (table above), then replace the Pages workflow:
+   `cp infra/drafts/pages.activated.yml .github/workflows/pages.yml`, delete `infra/drafts/pages.yml` and `infra/drafts/pages.activated.yml`
+   in the same commit, and open a pull request that you approve (workflow files are review tier 0).
+3. Confirm that the `main` ruleset requires the CI and Shield checks before the first push to `main` (UNVERIFIED here: the settings are not
+   readable from this workspace). In GitHub: Settings, Rules, Rulesets, the ruleset that targets `main`, "Require status checks to pass": the list
+   must name the CI job (job id `test` in `ci.yml`, which sets no job name) and the Shield job (`Shield`, in `shield.yml`). Copy the exact strings from the
+   checks list of a recent pull request. With the GitHub CLI, `gh api repos/OWNER/REPO/rules/branches/main` lists the rules in force for the
+   branch (the command is from memory of GitHub's REST documentation and was not run here). If a required check is missing, add it, or accept
+   that a push can deploy without it.
+4. After the merge, watch the first run of `Deploy static build to GitHub Pages`: the jobs must run in the order `ci`, `browser`, `build`, `deploy`,
+   and `deploy` must show as skipped when `browser` fails. To test the gate once without deploying, run the workflow from a scratch branch whose
+   `tests/browser/test_step1_browser.py` fails on purpose and check that `build` and `deploy` do not start (if the `github-pages` environment
+   limits deployments to `main`, the deploy job is refused there anyway).
+5. Record in `CHANGELOG.md` which of the two is now true: the Pages workflow waits for CI and a real-browser test, or the ruleset enforces the checks.
