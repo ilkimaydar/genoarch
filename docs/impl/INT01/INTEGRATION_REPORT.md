@@ -54,7 +54,7 @@ Integration commits made by INT01 (shared files and checks):
 | ca43d39, 3e53382 | `docs/ADOPTION.md` (the browser storage sentence) and `docs/DESIGN.md` (one sentence on the intake page) |
 | 6b2bc16 | `README.md`: the packages and the intake page described as tested code not used by the website or the API |
 | 9e7ac32 | `docs/impl/INT01/CONFLICTS.md` |
-| (this commit) | `docs/impl/INT01/INTEGRATION_REPORT.md` |
+| e5773b1 and the report-only commits after it | this file, `docs/impl/INT01/INTEGRATION_REPORT.md` |
 
 ## 3. Test totals
 
@@ -131,7 +131,7 @@ All of these are tests in `tests/integration_r1/` (44 tests) unless stated.
 
    `python tests/guards/secret_scan.py --tree` reports `0 finding(s) in the tree; 2 allowed` (the two allowed are fixture file names in the connectors manifest, each with a written reason). The identifier-shaped test inputs are built so that this report does not need to quote them.
 8. **No real patient data.** No pattern scan can prove absence, so this is what was checked: 126 example, fixture and golden files carry a SYNTHETIC or RECORDED marker in their name or text; 30 do not (generated golden outputs of marked inputs, the two licence register tables of the resource package, and one schema file; I did not open each of these). The connectors hold 10 SYNTHETIC fixtures and 11 RECORDED fixtures (single recordings of public bibliographic and variant-database responses; the adapters redact researcher identifiers). The dossier and the schema package both have tests that refuse identifier-shaped values in case fields. I found no case-level data.
-9. **Commits.** The commit-message check (`scripts/check_commit_message.py`, FIX03) was run by hand over every commit message of the branch (the clone's hooks path is switched off): 0 problems in all 55 messages (the 54 commits made before this report, and this report's own commit message, checked before it was committed). Author and committer fields: none holds a real address.
+9. **Commits.** The commit-message check (`scripts/check_commit_message.py`, FIX03) was run by hand over every commit message of the branch (the clone's hooks path is switched off): 0 problems in every message checked: the first 54 commits in a loop, and each later commit message (the commits that add and amend this report) before it was committed. Author and committer fields: none holds a real address.
 
 ## 8. Interface gaps and follow-ups found
 
