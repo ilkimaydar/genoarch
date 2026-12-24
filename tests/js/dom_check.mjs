@@ -721,7 +721,7 @@ SCENARIOS.first_use_flow = async (spec) => {
   const view = () => ({ terms: page.qa("#term-list .t-name").map((x) => text(x)), results_hidden: byId("results").hidden, status: text(byId("status")), input_status: text(byId("input-status")),
     example_note: text(byId("example-note")), example_note_hidden: byId("example-note").hidden, renders: page.renders, summary_text: text(byId("summary")) });
   out.boot = view();
-  out.buttons = page.qa("[data-example]").map((b) => ({ key: b.dataset.example, label: text(b), tag: b.tagName, type: b.getAttribute("type") }));
+  out.buttons = page.qa("#example-buttons [data-example]").map((b) => ({ key: b.dataset.example, label: text(b), tag: b.tagName, type: b.getAttribute("type") }));
   out.requests_at_boot = page.requests.slice();
   const marfan = d.querySelector('[data-example="marfan"]');
   await page.analysis(() => page.click(marfan));
@@ -777,6 +777,30 @@ SCENARIOS.server_detect_flow = async (spec) => {
   out.requests = page.requests.slice();
   out.switch_hidden = d.getElementById("engine-switch").hidden;
   out.tag = d.querySelector('meta[name="genoarch-server"]') ? d.querySelector('meta[name="genoarch-server"]').getAttribute("content") : null;
+  out.page_errors = page.errors;
+  page.close();
+  return out;
+};
+
+// F06: the empty state, the Getting started panel, the worked example and the Cite this box, at first load, with a result, and after Clear all phenotypes.
+SCENARIOS.getting_started_flow = async (spec) => {
+  spec = Object.assign({ empty: true }, spec);
+  const page = await bootPage(spec);
+  await page.booted();
+  const d = page.document, byId = (id) => d.getElementById(id), out = {};
+  const view = () => ({ status: text(byId("status")), status_hidden: byId("status").hidden, panel_hidden: byId("getting-started").hidden, results_hidden: byId("results").hidden,
+    steps: page.qa("#getting-started .gs-steps li").map((x) => text(x)), example: text(byId("gs-example")),
+    example_button: page.qa("#gs-example [data-example]").map((b) => ({ key: b.dataset.example, tag: b.tagName, type: b.getAttribute("type"), text: text(b) })),
+    empty_messages: page.qa("body *").filter((e) => e.children.length === 0 && /Add at least one present phenotype/.test(e.textContent) && !e.closest("[hidden]")).map((e) => e.id || e.tagName) });
+  out.boot = view();
+  out.term_empty_exists = !!byId("term-empty");
+  out.cite = { heading: text(byId("cite-title")), items: page.qa("#cite-list li").map((x) => text(x)), section_id: byId("cite-this").id, inside_analyze: !!byId("cite-this").closest('[data-view="analyze"]') };
+  const w = page.window;
+  await page.analysis(() => page.click(d.querySelector("#gs-example [data-example]")));
+  out.after_example = view();
+  page.click(byId("clear-terms"));
+  await sleep(450);
+  out.after_clear = view();
   out.page_errors = page.errors;
   page.close();
   return out;

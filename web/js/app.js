@@ -166,7 +166,6 @@
       <button type="button" class="remove" data-remove="${k}" aria-label="Remove ${esc(t.name)}">×</button></li>`; }).join("");
     const np = presentIds().length, na = absentIds().length;
     $("#term-count").textContent = state.terms.length ? `${np} present, ${na} absent` : "";
-    $("#term-empty").hidden = np > 0;
     $("#permalink-box").hidden = true; // a link made for an earlier list must not stay on screen as if it were this one
     updateAbsentNote();
   }
@@ -224,7 +223,7 @@
   async function run() {
     if (!state.engine) return;
     const present = state.terms.filter((t) => t.status === "present").map(sentId), absent = state.terms.filter((t) => t.status === "absent").map(sentId);
-    if (!present.length) { state.pending = null; $("#results").hidden = true; setStatus("Add at least one present phenotype to see a ranking."); return null; }
+    if (!present.length) { state.pending = null; $("#results").hidden = true; setStatus("Add at least one present phenotype to see a ranking: type a term above, paste identifiers, or choose an example set."); return null; }
     const token = ++state.token, snapshot = state.terms.map((t) => Object.assign({}, t));
     setStatus("Analyzing…");
     await new Promise((r) => setTimeout(r, 20));

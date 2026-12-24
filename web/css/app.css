@@ -382,3 +382,12 @@ dl.defs dt { padding-right: 16px; font-weight: 600; }
   thead { display: table-header-group; }
   h1, h2, h3 { break-after: avoid; }
 }
+
+/* F06: Getting started (while no result is shown) and Cite this. Text is ink or ink-2 on the page background. */
+.getting-started { margin: 0 0 20px; max-width: 60rem; }
+.getting-started h3 { margin: 12px 0 4px; }
+.gs-steps { margin: 8px 0 0; padding-left: 1.25rem; }
+.gs-steps li { margin: 0 0 4px; }
+.cite-box { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); max-width: 60rem; }
+.cite-list { margin: 8px 0 0; padding-left: 1.25rem; font-size: 0.8125rem; color: var(--ink-2); }
+.cite-list li { margin: 0 0 6px; overflow-wrap: anywhere; }

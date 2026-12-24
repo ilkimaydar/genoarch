@@ -50,7 +50,6 @@
           <p id="example-note" class="note example-note" hidden></p>
           <ul id="term-list" class="term-list" aria-live="polite"></ul>
           <p id="absent-note" class="note" hidden></p>
-          <p id="term-empty" class="empty" hidden>Add at least one present phenotype to start the analysis.</p>
           <div class="term-tools">
             <button type="button" class="text-button sm" id="clear-terms">Clear all phenotypes</button>
             <button type="button" class="text-button sm" id="make-link" aria-describedby="link-note">Make a link to this list</button>
@@ -109,6 +108,16 @@
 
     <div class="results" aria-label="Results">
       <p id="status" class="status" role="status">Loading the HPO index…</p>
+      <section class="getting-started" id="getting-started" aria-labelledby="gs-title" hidden>
+        <h2 id="gs-title">Getting started</h2>
+        <ol class="gs-steps">
+          <li><strong>Add phenotypes.</strong> Type a term name or an HPO identifier in the box on the left, paste a list, or choose an example set.</li>
+          <li><strong>Read the ranking.</strong> Genes and diseases appear here with their probabilities; select a disease to see the evidence for its match.</li>
+          <li><strong>Check and cite.</strong> Read “How to read this” with the result, the Method page for the limits, and “Cite this” at the foot of the page.</li>
+        </ol>
+        <h3>Worked example</h3>
+        <p id="gs-example"></p>
+      </section>
       <div id="results" hidden>
         <h2 id="results-title" tabindex="-1">Results</h2>
         <div class="refusal" id="refusal" hidden>
@@ -190,6 +199,10 @@
       </div>
     </div>
   </div>
+  <section class="cite-box" id="cite-this" aria-labelledby="cite-title" tabindex="-1">
+    <h2 id="cite-title">Cite this</h2>
+    <ul id="cite-list" class="cite-list"></ul>
+  </section>
 </section>
 
 <!-- METHOD -->

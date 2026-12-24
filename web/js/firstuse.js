@@ -180,10 +180,63 @@
     return !!tag && String(tag.getAttribute("content") || "").trim().toLowerCase() === "detect" && loc.protocol !== "file:" && !doc.getElementById("ga-index");
   }
 
+  // =====================================================================================================================================
+  // F06: "Getting started" (shown while no result is on the page, with a worked example whose output the page computes from its own index) and "Cite this".
+  // The tool version is the engine's own constant (the index metadata holds no tool version); the HPO releases are read from the index metadata.
+  // =====================================================================================================================================
+  const pctText = (p) => (p == null || !Number.isFinite(p) ? UNKNOWN : p < 0.001 ? "<0.1%" : p < 0.1 ? (p * 100).toFixed(1) + "%" : Math.round(p * 100) + "%");
+  const REPO_URL = "https://github.com/ilkimaydar/genoarch";
+  // What the example set gives on the page's own index (open-world test off: it does not change the top gene or the top disease).
+  function workedExample(state, ex) {
+    if (!state || !state.engine || !ex) return null;
+    const ids = ex.present.filter((id) => state.engine.resolve(id)[0] !== null);
+    if (!ids.length) return null;
+    const r = state.engine.analyze(ids, [], { null_samples: 0, top_k: 5 });
+    const g = r.genes[0], d = r.diseases[0];
+    return { label: ex.label, n: ids.length, gene: g ? g.symbol : null, gene_p: g ? g.posterior : null, disease: d ? d.name : null, disease_id: d ? d.id : null,
+      disease_p: d ? d.posterior : null, no_gene: r.uncertainty.no_known_gene_mass };
+  }
+  const workedExampleText = (w) => (w ? `Choose the example set “${w.label}” (${w.n} HPO terms chosen for this page, not a patient). On this index the top gene is ${w.gene} at ${pctText(w.gene_p)}, ` +
+    `the top disease is ${w.disease} (${w.disease_id}) at ${pctText(w.disease_p)}, and ${pctText(w.no_gene)} of the disease probability sits on diseases with no linked gene.` :
+    "The example set is not available in this index.");
+  function renderGettingStarted() {
+    const box = byId("getting-started"), results = byId("results"); if (!box || !results) return;
+    const sync = () => { box.hidden = !results.hidden; };
+    if (!box.dataset.ready) {
+      const ex = ((ctx && ctx.examples) || [])[0], line = byId("gs-example");
+      if (line && ex) {
+        let text; try { text = workedExampleText(workedExample(ctx.state, ex)); } catch (e) { text = "The worked example could not be computed here."; }
+        line.innerHTML = `${esc(text)} <button type="button" class="text-button sm" data-example="${esc(ex.key)}">Choose “${esc(ex.label)}”</button>`;
+      }
+      if (typeof MutationObserver === "function") new MutationObserver(sync).observe(results, { attributes: true, attributeFilter: ["hidden"] });
+      box.dataset.ready = "1";
+    }
+    sync();
+  }
+  // The tool and the data, each with the facts the page holds. "No archived release yet" is said in words; no identifier is made up.
+  function citeLines(c) {
+    const meta = (c && c.meta) || {}, ann = (meta.annotation_header || {}).version;
+    return [
+      `Software: Genoarch ${c && c.version ? c.version : UNKNOWN}, research use only, source code and issue tracker at ${REPO_URL} (MIT licence). No archived release with a DOI exists yet, so cite the version and this address; CITATION.cff in the repository holds the same facts.`,
+      `Data: the index in this page is derived from the Human Phenotype Ontology, ontology release ${meta.ontology_version || UNKNOWN}, annotation release ${ann || UNKNOWN} (read from the index).`,
+      `Human Phenotype Ontology paper: ${(c && c.citation) || UNKNOWN}`,
+    ];
+  }
+  function renderCite(c) {
+    const ul = byId("cite-list"); if (!ul) return;
+    const lines = citeLines(c);
+    ul.innerHTML = lines.map((t) => `<li>${esc(t)}</li>`).join("");
+  }
+
   // app.js calls start once, when the index is loaded and before the first (empty) analysis. c: { state, examples, strict, notice }.
   function start(c) {
     ctx = c;
     started = true;
+    try {
+      const st = c && c.state, eng = st && st.engine;
+      renderCite({ version: eng ? eng.version : null, meta: eng ? eng.kb.meta : null, citation: c && c.notice ? c.notice.citation : null });
+      renderGettingStarted();
+    } catch (e) { /* the help is an aid: a failure here must not stop the page */ }
   }
 
   // app.js calls afterResults at the end of renderResults, after the tables are in the page.
@@ -196,5 +249,5 @@
   }
 
   return { UNKNOWN, nameKey, nameGroups, diseaseFlags, idList, noGeneHtml, flagLegend, exampleMessage, exampleNoteText, exampleLoaded, decorateDiseases,
-    howToSentences, afterMethod, serverDetectionOn, start, afterResults };
+    howToSentences, afterMethod, serverDetectionOn, workedExample, workedExampleText, citeLines, start, afterResults };
 });
