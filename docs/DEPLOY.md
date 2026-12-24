@@ -76,6 +76,8 @@ docker run --rm -p 8000:7860 genoarch:0.1.0     # http://127.0.0.1:8000, docs at
 
 Environment: `PORT` (default 7860), `GENOARCH_INDEX`, `GENOARCH_CALIBRATION`, `GENOARCH_WEB_DIR`.
 
+Owner step, one line (SEC02-002, CLOSE11B N3; UNVERIFIED, not run here because no registry can be reached from this workspace): on a machine with Docker and registry access run `docker buildx imagetools inspect python:3.12-slim`, copy the top-level `Digest: sha256:...` it prints into the first `FROM` line of the root `Dockerfile` as `FROM python:3.12-slim@sha256:<that digest>` (keep the tag in a comment), and do the same in `infra/drafts/Dockerfile`; no digest is recorded in this repository, because none was read.
+
 ## Cloudflare in front of genoarch.ai
 
 Prerequisite: register `genoarch.ai` and add it to a Cloudflare account (free plan is enough), then change the
