@@ -3,7 +3,7 @@
 Run it with:   GENOARCH_BROWSER_TESTS=1 python -m pytest tests/browser/test_step1_browser.py -q
 Chrome or Chromium is taken from GENOARCH_CHROME, else from the PATH, else from Playwright's own download. Without GENOARCH_BROWSER_TESTS=1, or
 without Playwright or a browser, every test here is skipped, so the default run (and CI) never needs a browser. The Pages workflow draft
-(infra/drafts/pages-browser-gate.yml) installs both and runs this file before a deploy.
+(the `browser` job of infra/drafts/pages.yml) installs both and runs this file before a deploy.
 
 Why it exists (UX03-02, UX03-10): the jsdom suite has no Web Worker, so the page runs its analysis on its own thread there, while a real browser
 starts the worker and then holds only a search-tables-only engine on the page thread. The Getting started panel asked that engine for the worked

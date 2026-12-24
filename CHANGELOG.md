@@ -9,6 +9,20 @@ nothing about what the platform might later do: only part of Step 1 is built (se
 
 ## [Unreleased]
 
+### Fixed
+
+- The Getting started worked example read "could not be computed" on every first visit in a browser that runs the analysis in a
+  background worker; it is now computed through the page's backend. A test that runs the page in Chrome (opt-in,
+  `tests/browser/test_step1_browser.py`) and a Node test of the worker-shaped state cover it.
+- When one data file failed to load, the index download, still running, replaced the failure sentence in the status line with
+  its progress sentence.
+- Method page: the dated correction notice, why the overlap inflates, that the files behind the strict column are not in this
+  repository, and the strict share answered with its interval (0.249, 0.206 to 0.294). The note beside the confidence values and
+  the "How to read this" text no longer say calibrated: they say the confidence runs too high without the case's own paper.
+- The Legal view says that the terms of the OMIM, Orphanet and DECIPHER sources are not verified for this site; the generated
+  Hugging Face Space card no longer carries a licence line over data files.
+- The case intake page says that no analysis step reads its saved file yet.
+
 ## [0.1.0] - unreleased
 
 Proposed first release. No tag or GitHub release exists yet; the project owner chooses the date and creates the tag (see
