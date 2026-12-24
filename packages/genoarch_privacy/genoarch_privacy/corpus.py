@@ -126,6 +126,7 @@ def _record_digest(records: Iterable[CorpusRecord]) -> list[list[Any]]:
 
 
 def make_corpus(corpus_id: str, corpus_date: str, source: str, records: list[CorpusRecord], ontology: Union[SliceOntology, IndexOntology]) -> CorpusIndex:
+    """An index over the records, with the content hash that the report carries. `as_of` of a request is checked against `corpus_date`."""
     if len(records) > MAX_RECORDS:
         raise ValueError(f"a corpus holds at most {MAX_RECORDS} records")
     digest = sha256_of({"format": CORPUS_FORMAT, "id": corpus_id, "date": corpus_date, "ontology": ontology.source, "records": _record_digest(records)})
@@ -169,10 +170,12 @@ def corpus_to_dict(index: CorpusIndex) -> dict[str, Any]:
 
 
 def load_corpus(path: Union[str, Path]) -> CorpusIndex:
+    """Read a corpus written by `dump_corpus`."""
     return corpus_from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
 def dump_corpus(index: CorpusIndex, path: Union[str, Path]) -> None:
+    """Write a corpus that has an ontology slice to a JSON file at a path the caller names (sorted keys, so the same corpus gives the same bytes)."""
     Path(path).write_text(json.dumps(corpus_to_dict(index), sort_keys=True, separators=(",", ":")), encoding="utf-8", newline="\n")
 
 

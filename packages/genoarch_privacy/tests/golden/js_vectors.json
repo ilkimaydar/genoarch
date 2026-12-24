@@ -1,0 +1,2877 @@
+{
+ "keyed_hashes": {
+  "note": "scoped_hmac(object, key, purpose) = 'hmac-sha256:' + hex HMAC-SHA-256 of the canonical JSON of {purpose, value}. The key is a throwaway test key.",
+  "throwaway_test_key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "values": [
+   {
+    "object": {},
+    "params_hash": "hmac-sha256:3fced5f65f5267f1f2d19a9e76ab832c97d67e3cea916fc4280b58c8d2ff8595",
+    "spec_hash": "hmac-sha256:1c2d49057677402efcca0548798c136f00bcec9234219c1aa74d34edc31f3b5b"
+   },
+   {
+    "object": {
+     "a": 1
+    },
+    "params_hash": "hmac-sha256:d89668a5555306fc06aa1f79aa8c7aa7ee04239af81a4eb615c5a99f3f66f0d8",
+    "spec_hash": "hmac-sha256:0479d900a789ded390f1dfe73a6e690d80c9952afcdbf8d9c392794c74858fa7"
+   },
+   {
+    "object": {
+     "a": "x",
+     "b": [
+      1,
+      2,
+      {
+       "c": null
+      }
+     ]
+    },
+    "params_hash": "hmac-sha256:53d069eeb800f766554f50c85c54f6fdcfca51e7666d27f4cb04ae7d5bf4f1d6",
+    "spec_hash": "hmac-sha256:67ef3b05fc1875f5a1c281d6cda3d93fe658f29f8c97dff9e1dd705dee5ac5ed"
+   },
+   {
+    "object": {
+     "f": 0.5,
+     "n": "\u00e9\ud83d\ude00",
+     "t": true
+    },
+    "params_hash": "hmac-sha256:40dd50e048b9f294c96705c8620e0f58d4cd5a9e760cc701df2b9b7a9029dfc7",
+    "spec_hash": "hmac-sha256:ee13d937271360e03f3f00e61facccfbc4d1a58b4a39cf47eb80c7c88cd6895d"
+   },
+   {
+    "object": {
+     "deep": {
+      "y": [
+       [],
+       {}
+      ],
+      "z": 1
+     }
+    },
+    "params_hash": "hmac-sha256:2487c8407b0e28f50ceec89fda4f6c421847b0883c2f23edf0eaf866d77c1b98",
+    "spec_hash": "hmac-sha256:fd5dc0300fbe26ea1fabe86c55e88d5407362bc9f5b25fa2ddec504c5d1d8f96"
+   }
+  ]
+ },
+ "label_table": "synthetic",
+ "options": {
+  "date_policy": "day_offset",
+  "day0": null
+ },
+ "scores": {
+  "note": "risk_score(k_hat) = round(1/k_hat, 4) with Python's round (half to even on the exact binary value), and 1.0 for 0. k = 32 gives 0.0312.",
+  "required_k": {
+   "0.02": 50,
+   "0.05": 20,
+   "0.1": 10
+  },
+  "values": {
+   "0": 1.0,
+   "1": 1.0,
+   "10": 0.1,
+   "100": 0.01,
+   "1000": 0.001,
+   "101": 0.0099,
+   "102": 0.0098,
+   "103": 0.0097,
+   "104": 0.0096,
+   "105": 0.0095,
+   "106": 0.0094,
+   "107": 0.0093,
+   "108": 0.0093,
+   "109": 0.0092,
+   "11": 0.0909,
+   "110": 0.0091,
+   "111": 0.009,
+   "112": 0.0089,
+   "113": 0.0088,
+   "114": 0.0088,
+   "115": 0.0087,
+   "116": 0.0086,
+   "117": 0.0085,
+   "118": 0.0085,
+   "119": 0.0084,
+   "12": 0.0833,
+   "120": 0.0083,
+   "121": 0.0083,
+   "122": 0.0082,
+   "123": 0.0081,
+   "124": 0.0081,
+   "125": 0.008,
+   "126": 0.0079,
+   "127": 0.0079,
+   "128": 0.0078,
+   "129": 0.0078,
+   "13": 0.0769,
+   "130": 0.0077,
+   "14": 0.0714,
+   "15": 0.0667,
+   "16": 0.0625,
+   "17": 0.0588,
+   "18": 0.0556,
+   "19": 0.0526,
+   "2": 0.5,
+   "20": 0.05,
+   "200": 0.005,
+   "21": 0.0476,
+   "22": 0.0455,
+   "23": 0.0435,
+   "24": 0.0417,
+   "25": 0.04,
+   "26": 0.0385,
+   "27": 0.037,
+   "28": 0.0357,
+   "29": 0.0345,
+   "3": 0.3333,
+   "30": 0.0333,
+   "31": 0.0323,
+   "32": 0.0312,
+   "33": 0.0303,
+   "34": 0.0294,
+   "35": 0.0286,
+   "36": 0.0278,
+   "37": 0.027,
+   "38": 0.0263,
+   "39": 0.0256,
+   "4": 0.25,
+   "40": 0.025,
+   "4096": 0.0002,
+   "41": 0.0244,
+   "412": 0.0024,
+   "42": 0.0238,
+   "43": 0.0233,
+   "44": 0.0227,
+   "45": 0.0222,
+   "46": 0.0217,
+   "47": 0.0213,
+   "48": 0.0208,
+   "49": 0.0204,
+   "5": 0.2,
+   "50": 0.02,
+   "51": 0.0196,
+   "52": 0.0192,
+   "53": 0.0189,
+   "54": 0.0185,
+   "55": 0.0182,
+   "56": 0.0179,
+   "57": 0.0175,
+   "58": 0.0172,
+   "59": 0.0169,
+   "6": 0.1667,
+   "60": 0.0167,
+   "61": 0.0164,
+   "62": 0.0161,
+   "63": 0.0159,
+   "64": 0.0156,
+   "65": 0.0154,
+   "66": 0.0152,
+   "67": 0.0149,
+   "68": 0.0147,
+   "69": 0.0145,
+   "7": 0.1429,
+   "70": 0.0143,
+   "71": 0.0141,
+   "72": 0.0139,
+   "73": 0.0137,
+   "74": 0.0135,
+   "75": 0.0133,
+   "76": 0.0132,
+   "77": 0.013,
+   "78": 0.0128,
+   "79": 0.0127,
+   "8": 0.125,
+   "80": 0.0125,
+   "81": 0.0123,
+   "82": 0.0122,
+   "83": 0.012,
+   "84": 0.0119,
+   "85": 0.0118,
+   "86": 0.0116,
+   "87": 0.0115,
+   "88": 0.0114,
+   "89": 0.0112,
+   "9": 0.1111,
+   "90": 0.0111,
+   "91": 0.011,
+   "92": 0.0109,
+   "93": 0.0108,
+   "94": 0.0106,
+   "95": 0.0105,
+   "96": 0.0104,
+   "97": 0.0103,
+   "98": 0.0102,
+   "99": 0.0101
+  }
+ },
+ "vectors": [
+  {
+   "gate": null,
+   "id": "email",
+   "redacted": "write to [CONTACT_1] now the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 33,
+     "end16": 33,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-EMAIL",
+     "start": 9,
+     "start16": 9
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 72,
+     "end16": 72,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 66,
+     "start16": 66
+    }
+   ],
+   "text": "write to pat.testcase{AT}example.org now the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "email_upper",
+   "redacted": "[UNRESOLVED_1] [CONTACT_1]. the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 4,
+     "end16": 4,
+     "replacement": "[UNRESOLVED_1]",
+     "rule": "U-UNKNOWN",
+     "start": 0,
+     "start16": 0
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 29,
+     "end16": 29,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-EMAIL",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 65,
+     "end16": 65,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 59,
+     "start16": 59
+    }
+   ],
+   "text": "Mail PAT.TESTCASE{AT}EXAMPLE.ORG. the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "phone_us",
+   "redacted": "call [CONTACT_1] or [CONTACT_2] or [CONTACT_3] or [CONTACT_4] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 19,
+     "end16": 19,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-US",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 35,
+     "end16": 35,
+     "replacement": "[CONTACT_2]",
+     "rule": "R-PHONE-US",
+     "start": 23,
+     "start16": 23
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 54,
+     "end16": 54,
+     "replacement": "[CONTACT_3]",
+     "rule": "R-PHONE-US",
+     "start": 39,
+     "start16": 39
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 70,
+     "end16": 70,
+     "replacement": "[CONTACT_4]",
+     "rule": "R-PHONE-US",
+     "start": 58,
+     "start16": 58
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 105,
+     "end16": 105,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 99,
+     "start16": 99
+    }
+   ],
+   "text": "call (555) 010-0199 or 555-010-0198 or +1 555 010 0197 or 555.010.0196 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "phone_7",
+   "redacted": "phone [CONTACT_1] tonight the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 14,
+     "end16": 14,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-7",
+     "start": 6,
+     "start16": 6
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 57,
+     "end16": 57,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 51,
+     "start16": 51
+    }
+   ],
+   "text": "phone 555-0100 tonight the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "phone_label",
+   "redacted": "tel: [CONTACT_1] and mobile [CONTACT_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 12,
+     "end16": 12,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-LABEL",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 32,
+     "end16": 32,
+     "replacement": "[CONTACT_2]",
+     "rule": "R-PHONE-LABEL",
+     "start": 24,
+     "start16": 24
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 67,
+     "end16": 67,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 61,
+     "start16": 61
+    }
+   ],
+   "text": "tel: 5550100 and mobile 555 0101 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "phone_intl",
+   "redacted": "ring [CONTACT_1] now the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 21,
+     "end16": 21,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-INTL",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 60,
+     "end16": 60,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 54,
+     "start16": 54
+    }
+   ],
+   "text": "ring +44 20 7946 0958 now the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "phone_unit",
+   "redacted": "dose 300-1000 mg and 12-0100 units the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 69,
+     "end16": 69,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 63,
+     "start16": 63
+    }
+   ],
+   "text": "dose 300-1000 mg and 12-0100 units the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "url_scheme",
+   "redacted": "see [URL_IP_1] for details the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "URL_IP",
+     "detector": "rule",
+     "end": 42,
+     "end16": 42,
+     "replacement": "[URL_IP_1]",
+     "rule": "R-URL-SCHEME",
+     "start": 4,
+     "start16": 4
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 89,
+     "end16": 89,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 83,
+     "start16": 83
+    }
+   ],
+   "text": "see https://portal.example.org/case/12?x=1 for details the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "url_www",
+   "redacted": "see [URL_IP_1] and [URL_IP_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "URL_IP",
+     "detector": "rule",
+     "end": 24,
+     "end16": 24,
+     "replacement": "[URL_IP_1]",
+     "rule": "R-URL-WWW",
+     "start": 4,
+     "start16": 4
+    },
+    {
+     "action": "replace",
+     "cls": "URL_IP",
+     "detector": "rule",
+     "end": 44,
+     "end16": 44,
+     "replacement": "[URL_IP_2]",
+     "rule": "R-URL-WWW",
+     "start": 29,
+     "start16": 29
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 79,
+     "end16": 79,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 73,
+     "start16": 73
+    }
+   ],
+   "text": "see www.example.org/page and WWW.EXAMPLE.COM the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "url_bare",
+   "redacted": "see [URL_IP_1] and [URL_IP_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "URL_IP",
+     "detector": "rule",
+     "end": 27,
+     "end16": 27,
+     "replacement": "[URL_IP_1]",
+     "rule": "R-URL-BARE",
+     "start": 4,
+     "start16": 4
+    },
+    {
+     "action": "replace",
+     "cls": "URL_IP",
+     "detector": "rule",
+     "end": 50,
+     "end16": 50,
+     "replacement": "[URL_IP_2]",
+     "rule": "R-URL-BARE",
+     "start": 32,
+     "start16": 32
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 85,
+     "end16": 85,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 79,
+     "start16": 79
+    }
+   ],
+   "text": "see portal.example.org/case and clinic.example.net the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "ipv4",
+   "redacted": "host [URL_IP_1] and [URL_IP_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "URL_IP",
+     "detector": "rule",
+     "end": 15,
+     "end16": 15,
+     "replacement": "[URL_IP_1]",
+     "rule": "R-IPV4",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "replace",
+     "cls": "URL_IP",
+     "detector": "rule",
+     "end": 32,
+     "end16": 32,
+     "replacement": "[URL_IP_2]",
+     "rule": "R-IPV4",
+     "start": 20,
+     "start16": 20
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 67,
+     "end16": 67,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 61,
+     "start16": 61
+    }
+   ],
+   "text": "host 192.0.2.15 and 198.51.100.7 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "ipv6",
+   "redacted": "host [URL_IP_1] and [URL_IP_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "URL_IP",
+     "detector": "rule",
+     "end": 16,
+     "end16": 16,
+     "replacement": "[URL_IP_1]",
+     "rule": "R-IPV6",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "replace",
+     "cls": "URL_IP",
+     "detector": "rule",
+     "end": 60,
+     "end16": 60,
+     "replacement": "[URL_IP_2]",
+     "rule": "R-IPV6",
+     "start": 21,
+     "start16": 21
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 95,
+     "end16": 95,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 89,
+     "start16": 89
+    }
+   ],
+   "text": "host 2001:db8::1 and 2001:0db8:0000:0000:0000:0000:0000:0002 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "id_mrn",
+   "redacted": "[ID_1] and [ID_2] and [ID_3] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "ID",
+     "detector": "rule",
+     "end": 12,
+     "end16": 12,
+     "replacement": "[ID_1]",
+     "rule": "R-ID-LABEL",
+     "start": 0,
+     "start16": 0
+    },
+    {
+     "action": "replace",
+     "cls": "ID",
+     "detector": "rule",
+     "end": 30,
+     "end16": 30,
+     "replacement": "[ID_2]",
+     "rule": "R-ID-LABEL",
+     "start": 17,
+     "start16": 17
+    },
+    {
+     "action": "replace",
+     "cls": "ID",
+     "detector": "rule",
+     "end": 53,
+     "end16": 53,
+     "replacement": "[ID_3]",
+     "rule": "R-ID-LABEL",
+     "start": 35,
+     "start16": 35
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 88,
+     "end16": 88,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 82,
+     "start16": 82
+    }
+   ],
+   "text": "MRN 12345678 and MRN: SYN-0042 and patient id: SYN-77 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "id_ssn",
+   "redacted": "[ID_1] on file and number [ID_2] here the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "ID",
+     "detector": "rule",
+     "end": 15,
+     "end16": 15,
+     "replacement": "[ID_1]",
+     "rule": "R-ID-LABEL",
+     "start": 0,
+     "start16": 0
+    },
+    {
+     "action": "replace",
+     "cls": "ID",
+     "detector": "rule",
+     "end": 46,
+     "end16": 46,
+     "replacement": "[ID_2]",
+     "rule": "R-ID-SSN",
+     "start": 35,
+     "start16": 35
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 86,
+     "end16": 86,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 80,
+     "start16": 80
+    }
+   ],
+   "text": "SSN 000-12-3456 on file and number 000-12-3457 here the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "id_long",
+   "redacted": "number [ID_1] on the form the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "ID",
+     "detector": "rule",
+     "end": 19,
+     "end16": 19,
+     "replacement": "[ID_1]",
+     "rule": "R-ID-LONG",
+     "start": 7,
+     "start16": 7
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 66,
+     "end16": 66,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 60,
+     "start16": 60
+    }
+   ],
+   "text": "number 123456789012 on the form the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "id_account",
+   "redacted": "[ID_1] and [ID_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "ID",
+     "detector": "rule",
+     "end": 22,
+     "end16": 22,
+     "replacement": "[ID_1]",
+     "rule": "R-ID-LABEL",
+     "start": 0,
+     "start16": 0
+    },
+    {
+     "action": "replace",
+     "cls": "ID",
+     "detector": "rule",
+     "end": 43,
+     "end16": 43,
+     "replacement": "[ID_2]",
+     "rule": "R-ID-LABEL",
+     "start": 27,
+     "start16": 27
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 78,
+     "end16": 78,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 72,
+     "start16": 72
+    }
+   ],
+   "text": "account number SYN9988 and record no. SYN-5 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "postal_label",
+   "redacted": "[UNRESOLVED_1] [PLACE_1] and postal code: [PLACE_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 3,
+     "end16": 3,
+     "replacement": "[UNRESOLVED_1]",
+     "rule": "U-UNKNOWN",
+     "start": 0,
+     "start16": 0
+    },
+    {
+     "action": "replace",
+     "cls": "PLACE",
+     "detector": "rule",
+     "end": 9,
+     "end16": 9,
+     "replacement": "[PLACE_1]",
+     "rule": "R-POSTAL-LABEL",
+     "start": 4,
+     "start16": 4
+    },
+    {
+     "action": "replace",
+     "cls": "PLACE",
+     "detector": "rule",
+     "end": 34,
+     "end16": 34,
+     "replacement": "[PLACE_2]",
+     "rule": "R-POSTAL-LABEL",
+     "start": 27,
+     "start16": 27
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 69,
+     "end16": 69,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 63,
+     "start16": 63
+    }
+   ],
+   "text": "ZIP 12345 and postal code: AB1 2CD the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "postal_state",
+   "redacted": "lives in [PLACE_1], OH [PLACE_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "PLACE",
+     "detector": "dict",
+     "end": 21,
+     "end16": 21,
+     "replacement": "[PLACE_1]",
+     "rule": "D-PLACE",
+     "start": 9,
+     "start16": 9
+    },
+    {
+     "action": "replace",
+     "cls": "PLACE",
+     "detector": "rule",
+     "end": 31,
+     "end16": 31,
+     "replacement": "[PLACE_2]",
+     "rule": "R-POSTAL-STATE",
+     "start": 26,
+     "start16": 26
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 66,
+     "end16": 66,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 60,
+     "start16": 60
+    }
+   ],
+   "text": "lives in Exampleville, OH 43004 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "postal_uk",
+   "redacted": "post [PLACE_1] today the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "PLACE",
+     "detector": "rule",
+     "end": 12,
+     "end16": 12,
+     "replacement": "[PLACE_1]",
+     "rule": "R-POSTAL-UK",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 53,
+     "end16": 53,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 47,
+     "start16": 47
+    }
+   ],
+   "text": "post AB1 2CD today the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "postal_ca",
+   "redacted": "post [PLACE_1] today the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "PLACE",
+     "detector": "rule",
+     "end": 12,
+     "end16": 12,
+     "replacement": "[PLACE_1]",
+     "rule": "R-POSTAL-CA",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 53,
+     "end16": 53,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 47,
+     "start16": 47
+    }
+   ],
+   "text": "post A1A 1A1 today the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "street",
+   "redacted": "lives at [PLACE_1] and [PLACE_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "PLACE",
+     "detector": "rule",
+     "end": 28,
+     "end16": 28,
+     "replacement": "[PLACE_1]",
+     "rule": "R-ADDR-STREET",
+     "start": 9,
+     "start16": 9
+    },
+    {
+     "action": "replace",
+     "cls": "PLACE",
+     "detector": "rule",
+     "end": 52,
+     "end16": 52,
+     "replacement": "[PLACE_2]",
+     "rule": "R-ADDR-STREET",
+     "start": 33,
+     "start16": 33
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 87,
+     "end16": 87,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 81,
+     "start16": 81
+    }
+   ],
+   "text": "lives at 12 Mockfield Street and 400 Testburg Avenue the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "pobox",
+   "redacted": "send to [PLACE_1] please the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "PLACE",
+     "detector": "rule",
+     "end": 18,
+     "end16": 18,
+     "replacement": "[PLACE_1]",
+     "rule": "R-ADDR-POBOX",
+     "start": 8,
+     "start16": 8
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 60,
+     "end16": 60,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 54,
+     "start16": 54
+    }
+   ],
+   "text": "send to PO Box 123 please the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "org_suffix",
+   "redacted": "seen at [ORG_1] and [ORG_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "ORG",
+     "detector": "rule",
+     "end": 24,
+     "end16": 24,
+     "replacement": "[ORG_1]",
+     "rule": "R-ORG-SUFFIX",
+     "start": 8,
+     "start16": 8
+    },
+    {
+     "action": "replace",
+     "cls": "ORG",
+     "detector": "rule",
+     "end": 54,
+     "end16": 54,
+     "replacement": "[ORG_2]",
+     "rule": "R-ORG-SUFFIX",
+     "start": 29,
+     "start16": 29
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 89,
+     "end16": 89,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 83,
+     "start16": 83
+    }
+   ],
+   "text": "seen at Mockfield Clinic and Testburg General Hospital the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "org_of",
+   "redacted": "from the [ORG_1] team the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "ORG",
+     "detector": "rule",
+     "end": 31,
+     "end16": 31,
+     "replacement": "[ORG_1]",
+     "rule": "R-ORG-OF",
+     "start": 9,
+     "start16": 9
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 71,
+     "end16": 71,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 65,
+     "start16": 65
+    }
+   ],
+   "text": "from the University of Testburg team the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "date_iso",
+   "redacted": "seen [DATE_1: day 0] and again [DATE_2: day 6] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "offset",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 15,
+     "end16": 15,
+     "replacement": "[DATE_1: day 0]",
+     "rule": "T-DATE-ISO",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "offset",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 46,
+     "end16": 46,
+     "replacement": "[DATE_2: day 6]",
+     "rule": "T-DATE-ISO",
+     "start": 26,
+     "start16": 26
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 81,
+     "end16": 81,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 75,
+     "start16": 75
+    }
+   ],
+   "text": "seen 2026-03-14 and again 2026-03-20T10:00:00Z the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "date_mdy",
+   "redacted": "seen [DATE_1: day 0] and [DATE_2: day 6] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "offset",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 15,
+     "end16": 15,
+     "replacement": "[DATE_1: day 0]",
+     "rule": "T-DATE-DMY4",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "offset",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 29,
+     "end16": 29,
+     "replacement": "[DATE_2: day 6]",
+     "rule": "T-DATE-DMY4",
+     "start": 20,
+     "start16": 20
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 64,
+     "end16": 64,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 58,
+     "start16": 58
+    }
+   ],
+   "text": "seen 03/14/2026 and 3/20/2026 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "date_dmy",
+   "redacted": "seen [DATE_1: day 0] and [DATE_2: day 6] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "offset",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 15,
+     "end16": 15,
+     "replacement": "[DATE_1: day 0]",
+     "rule": "T-DATE-DMY4",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "offset",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 30,
+     "end16": 30,
+     "replacement": "[DATE_2: day 6]",
+     "rule": "T-DATE-DMY4",
+     "start": 20,
+     "start16": 20
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 65,
+     "end16": 65,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 59,
+     "start16": 59
+    }
+   ],
+   "text": "seen 14/03/2026 and 20.03.2026 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "date_ambiguous",
+   "redacted": "seen [DATE_1: 2026] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 15,
+     "end16": 15,
+     "replacement": "[DATE_1: 2026]",
+     "rule": "T-DATE-DMY4",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 50,
+     "end16": 50,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 44,
+     "start16": 44
+    }
+   ],
+   "text": "seen 03/04/2026 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "date_two_digit_year",
+   "redacted": "seen [DATE_1: day 0] and [DATE_2: day -9862] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "offset",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 13,
+     "end16": 13,
+     "replacement": "[DATE_1: day 0]",
+     "rule": "T-DATE-DMY2",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "offset",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 26,
+     "end16": 26,
+     "replacement": "[DATE_2: day -9862]",
+     "rule": "T-DATE-DMY2",
+     "start": 18,
+     "start16": 18
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 61,
+     "end16": 61,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 55,
+     "start16": 55
+    }
+   ],
+   "text": "seen 14/03/26 and 14/03/99 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "date_month_names",
+   "redacted": "seen [DATE_1: day 0] and [DATE_1: day 0] and [DATE_2: no year] and [DATE_2: no year] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "offset",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 19,
+     "end16": 19,
+     "replacement": "[DATE_1: day 0]",
+     "rule": "T-DATE-MDY",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "offset",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 37,
+     "end16": 37,
+     "replacement": "[DATE_1: day 0]",
+     "rule": "T-DATE-DMONY",
+     "start": 24,
+     "start16": 24
+    },
+    {
+     "action": "replace",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 48,
+     "end16": 48,
+     "replacement": "[DATE_2: no year]",
+     "rule": "T-DATE-MD",
+     "start": 42,
+     "start16": 42
+    },
+    {
+     "action": "replace",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 59,
+     "end16": 59,
+     "replacement": "[DATE_2: no year]",
+     "rule": "T-DATE-DMON",
+     "start": 53,
+     "start16": 53
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 94,
+     "end16": 94,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 88,
+     "start16": 88
+    }
+   ],
+   "text": "seen March 14, 2026 and 14 March 2026 and Mar 14 and 14 Mar the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "date_month_year",
+   "redacted": "since [DATE_1: 2026] and in 2019 the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 16,
+     "end16": 16,
+     "replacement": "[DATE_1: 2026]",
+     "rule": "T-DATE-MONY",
+     "start": 6,
+     "start16": 6
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 63,
+     "end16": 63,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 57,
+     "start16": 57
+    }
+   ],
+   "text": "since March 2026 and in 2019 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "date_invalid",
+   "redacted": "seen [UNRESOLVED_1] and [UNRESOLVED_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 15,
+     "end16": 15,
+     "replacement": "[UNRESOLVED_1]",
+     "rule": "T-DATE-DMY4-invalid",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 30,
+     "end16": 30,
+     "replacement": "[UNRESOLVED_2]",
+     "rule": "T-DATE-ISO-invalid",
+     "start": 20,
+     "start16": 20
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 65,
+     "end16": 65,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 59,
+     "start16": 59
+    }
+   ],
+   "text": "seen 31/02/2026 and 2026-13-45 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "age_forms",
+   "redacted": "aged 5-9 y and age: 5-9 y and 5-9 y and 10-14 y and 10-14 y and 10-14 y and 0-4 y and 0-4 y and 0-4 y the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 6,
+     "end16": 6,
+     "replacement": "5-9 y",
+     "rule": "T-AGE-BARE",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 17,
+     "end16": 17,
+     "replacement": "5-9 y",
+     "rule": "T-AGE-BARE",
+     "start": 16,
+     "start16": 16
+    },
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 25,
+     "end16": 25,
+     "replacement": "5-9 y",
+     "rule": "T-AGE-Y",
+     "start": 22,
+     "start16": 22
+    },
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 35,
+     "end16": 35,
+     "replacement": "10-14 y",
+     "rule": "T-AGE-Y",
+     "start": 30,
+     "start16": 30
+    },
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 52,
+     "end16": 52,
+     "replacement": "10-14 y",
+     "rule": "T-AGE-YEARS-OLD",
+     "start": 40,
+     "start16": 40
+    },
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 68,
+     "end16": 68,
+     "replacement": "10-14 y",
+     "rule": "T-AGE-YEARS-OLD",
+     "start": 57,
+     "start16": 57
+    },
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 86,
+     "end16": 86,
+     "replacement": "0-4 y",
+     "rule": "T-AGE-MONTHS-OLD",
+     "start": 73,
+     "start16": 73
+    },
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 102,
+     "end16": 102,
+     "replacement": "0-4 y",
+     "rule": "T-AGE-DAYS-OLD",
+     "start": 91,
+     "start16": 91
+    },
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 117,
+     "end16": 117,
+     "replacement": "0-4 y",
+     "rule": "T-AGE-DAYS-OLD",
+     "start": 107,
+     "start16": 107
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 152,
+     "end16": 152,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 146,
+     "start16": 146
+    }
+   ],
+   "text": "aged 7 and age: 8 and 9 y and 10 yo and 11 years old and 12-year-old and 18 months old and 3 weeks old and 5 days old the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "age_context",
+   "redacted": "at 0-4 y, aged 0-4 y, onset at age 0-4 y the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 17,
+     "end16": 17,
+     "replacement": "0-4 y",
+     "rule": "T-AGE-YEARS-OLD",
+     "start": 3,
+     "start16": 3
+    },
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 33,
+     "end16": 33,
+     "replacement": "0-4 y",
+     "rule": "T-AGE-CONTEXT",
+     "start": 24,
+     "start16": 24
+    },
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 49,
+     "end16": 49,
+     "replacement": "0-4 y",
+     "rule": "T-AGE-BARE",
+     "start": 48,
+     "start16": 48
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 84,
+     "end16": 84,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 78,
+     "start16": 78
+    }
+   ],
+   "text": "at 3 years of age, aged 12 months, onset at age 2 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "age_top",
+   "redacted": "a 90+ y woman and 90+ y and 5-9 y the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "band",
+     "cls": "AGE",
+     "detector": "rule",
+     "end": 6,
+     "end16": 6,
+     "replacement": "90+ y",
+     "rule": "T-AGE-Y",
+     "start": 2,
+     "start16": 2
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 67,
+     "end16": 67,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 61,
+     "start16": 61
+    }
+   ],
+   "text": "a 91 y woman and 90+ y and 5-9 y the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "age_not",
+   "redacted": "dose 7 mg and 7 kg and 7 cm and IQ 65 and 7% the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 79,
+     "end16": 79,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 73,
+     "start16": 73
+    }
+   ],
+   "text": "dose 7 mg and 7 kg and 7 cm and IQ 65 and 7% the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "name_dict",
+   "redacted": "[NAME_1] and [NAME_2] were there the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 12,
+     "end16": 12,
+     "replacement": "[NAME_1]",
+     "rule": "D-NAME",
+     "start": 0,
+     "start16": 0
+    },
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 29,
+     "end16": 29,
+     "replacement": "[NAME_2]",
+     "rule": "D-NAME",
+     "start": 17,
+     "start16": 17
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 75,
+     "end16": 75,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 69,
+     "start16": 69
+    }
+   ],
+   "text": "Pat Testcase and Quinn Sample were there the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "name_title",
+   "redacted": "Dr [NAME_1] and Mrs. [NAME_2] spoke the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 14,
+     "end16": 14,
+     "replacement": "[NAME_1]",
+     "rule": "N-TITLE",
+     "start": 3,
+     "start16": 3
+    },
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 31,
+     "end16": 31,
+     "replacement": "[NAME_2]",
+     "rule": "N-TITLE",
+     "start": 24,
+     "start16": 24
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 72,
+     "end16": 72,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 66,
+     "start16": 66
+    }
+   ],
+   "text": "Dr Canaryfield and Mrs. Oakmont spoke the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "name_label",
+   "redacted": "Patient: [NAME_1]. [UNRESOLVED_1]: [NAME_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 25,
+     "end16": 25,
+     "replacement": "[NAME_1]",
+     "rule": "N-LABEL",
+     "start": 9,
+     "start16": 9
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 31,
+     "end16": 31,
+     "replacement": "[UNRESOLVED_1]",
+     "rule": "U-UNKNOWN",
+     "start": 27,
+     "start16": 27
+    },
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 48,
+     "end16": 48,
+     "replacement": "[NAME_2]",
+     "rule": "N-LABEL",
+     "start": 33,
+     "start16": 33
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 83,
+     "end16": 83,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 77,
+     "start16": 77
+    }
+   ],
+   "text": "Patient: Zed Quillfeather. Name: Orinth Wexcombe the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "name_weak",
+   "redacted": "his mother [NAME_1] came the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 10,
+     "end16": 10,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 4,
+     "start16": 4
+    },
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 17,
+     "end16": 17,
+     "replacement": "[NAME_1]",
+     "rule": "N-WEAK",
+     "start": 11,
+     "start16": 11
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 57,
+     "end16": 57,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 51,
+     "start16": 51
+    }
+   ],
+   "text": "his mother Vexley came the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "name_family_words",
+   "redacted": "mother, father, sister and uncle came the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 6,
+     "end16": 6,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 0,
+     "start16": 0
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 14,
+     "end16": 14,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 8,
+     "start16": 8
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 22,
+     "end16": 22,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 16,
+     "start16": 16
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 32,
+     "end16": 32,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 27,
+     "start16": 27
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 72,
+     "end16": 72,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 66,
+     "start16": 66
+    }
+   ],
+   "text": "mother, father, sister and uncle came the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "place_org_dict",
+   "redacted": "at [ORG_1] in [PLACE_1] and [PLACE_2] and [ORG_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "ORG",
+     "detector": "rule",
+     "end": 19,
+     "end16": 19,
+     "replacement": "[ORG_1]",
+     "rule": "R-ORG-SUFFIX",
+     "start": 3,
+     "start16": 3
+    },
+    {
+     "action": "replace",
+     "cls": "PLACE",
+     "detector": "dict",
+     "end": 35,
+     "end16": 35,
+     "replacement": "[PLACE_1]",
+     "rule": "D-PLACE",
+     "start": 23,
+     "start16": 23
+    },
+    {
+     "action": "replace",
+     "cls": "PLACE",
+     "detector": "dict",
+     "end": 48,
+     "end16": 48,
+     "replacement": "[PLACE_2]",
+     "rule": "D-PLACE",
+     "start": 40,
+     "start16": 40
+    },
+    {
+     "action": "replace",
+     "cls": "ORG",
+     "detector": "dict",
+     "end": 77,
+     "end16": 77,
+     "replacement": "[ORG_2]",
+     "rule": "D-ORG",
+     "start": 53,
+     "start16": 53
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 112,
+     "end16": 112,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 106,
+     "start16": 106
+    }
+   ],
+   "text": "at Mockfield Clinic in Exampleville and Testburg and Dummyton Family Practice the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "eponym",
+   "redacted": "features overlap Cornelia de Lange syndrome and Horner syndrome the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "keep",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 34,
+     "end16": 34,
+     "replacement": null,
+     "rule": "G-EPONYM",
+     "start": 17,
+     "start16": 17
+    },
+    {
+     "action": "keep",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 54,
+     "end16": 54,
+     "replacement": null,
+     "rule": "G-EPONYM",
+     "start": 48,
+     "start16": 48
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 98,
+     "end16": 98,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 92,
+     "start16": 92
+    }
+   ],
+   "text": "features overlap Cornelia de Lange syndrome and Horner syndrome the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "eponym_surname",
+   "redacted": "Dr. [NAME_1] said the child was seen the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 9,
+     "end16": 9,
+     "replacement": "[NAME_1]",
+     "rule": "N-TITLE",
+     "start": 4,
+     "start16": 4
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 68,
+     "end16": 68,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 62,
+     "start16": 62
+    }
+   ],
+   "text": "Dr. Lange said the child was seen the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "gene",
+   "redacted": "a variant in SCN1A and KMT2D and scn1a the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "keep",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 18,
+     "end16": 18,
+     "replacement": null,
+     "rule": "G-GENE",
+     "start": 13,
+     "start16": 13
+    },
+    {
+     "action": "keep",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 28,
+     "end16": 28,
+     "replacement": null,
+     "rule": "G-GENE",
+     "start": 23,
+     "start16": 23
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 73,
+     "end16": 73,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 67,
+     "start16": 67
+    }
+   ],
+   "text": "a variant in SCN1A and KMT2D and scn1a the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "unresolved_word",
+   "redacted": "seen by [UNRESOLVED_1] today the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 31,
+     "end16": 31,
+     "replacement": "[UNRESOLVED_1]",
+     "rule": "U-UNKNOWN",
+     "start": 8,
+     "start16": 8
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 72,
+     "end16": 72,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 66,
+     "start16": 66
+    }
+   ],
+   "text": "seen by Xylophonist Brandlewick today the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "unresolved_digits",
+   "redacted": "form [UNRESOLVED_1] and [UNRESOLVED_2] and [UNRESOLVED_3] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 13,
+     "end16": 13,
+     "replacement": "[UNRESOLVED_1]",
+     "rule": "U-DIGITS",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 24,
+     "end16": 24,
+     "replacement": "[UNRESOLVED_2]",
+     "rule": "U-DIGITS",
+     "start": 18,
+     "start16": 18
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 36,
+     "end16": 36,
+     "replacement": "[UNRESOLVED_3]",
+     "rule": "U-DIGITS",
+     "start": 29,
+     "start16": 29
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 71,
+     "end16": 71,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 65,
+     "start16": 65
+    }
+   ],
+   "text": "form 12345678 and 123456 and 1234567 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "accession",
+   "redacted": "see OMIM 607208 and PMID 12345678 and HP:0001250 the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 83,
+     "end16": 83,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 77,
+     "start16": 77
+    }
+   ],
+   "text": "see OMIM 607208 and PMID 12345678 and HP:0001250 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "placeholders",
+   "redacted": "[NAME_1] met [DATE_2: day 3] near [ID_1] and [UNRESOLVED_4] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 94,
+     "end16": 94,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 88,
+     "start16": 88
+    }
+   ],
+   "text": "[NAME_1] met [DATE_2: day 3] near [ID_1] and [UNRESOLVED_4] the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "fake_placeholder",
+   "redacted": "seen [[UNRESOLVED_1]_1: [UNRESOLVED_2]] and [DATE_2: no year] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 10,
+     "end16": 10,
+     "replacement": "[UNRESOLVED_1]",
+     "rule": "U-UNKNOWN",
+     "start": 6,
+     "start16": 6
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 24,
+     "end16": 24,
+     "replacement": "[UNRESOLVED_2]",
+     "rule": "U-UNKNOWN",
+     "start": 14,
+     "start16": 14
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 82,
+     "end16": 82,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 76,
+     "start16": 76
+    }
+   ],
+   "text": "seen [NAME_1: Jane Smith] and [DATE_2: no year] the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "url_with_placeholder",
+   "redacted": "see [URL_IP_1][NAME_1][URL_IP_2] now the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "URL_IP",
+     "detector": "rule",
+     "end": 30,
+     "end16": 30,
+     "replacement": "[URL_IP_1]",
+     "rule": "R-URL-SCHEME",
+     "start": 4,
+     "start16": 4
+    },
+    {
+     "action": "replace",
+     "cls": "URL_IP",
+     "detector": "rule",
+     "end": 49,
+     "end16": 49,
+     "replacement": "[URL_IP_2]",
+     "rule": "R-URL-SCHEME",
+     "start": 38,
+     "start16": 38
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 88,
+     "end16": 88,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 82,
+     "start16": 82
+    }
+   ],
+   "text": "see http://clinic.example.org/[NAME_1]/chart.html now the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "astral_before",
+   "redacted": "\ud83d\ude00\ud83e\uddec [CONTACT_1] and [CONTACT_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 27,
+     "end16": 29,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-EMAIL",
+     "start": 3,
+     "start16": 5
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 40,
+     "end16": 42,
+     "replacement": "[CONTACT_2]",
+     "rule": "R-PHONE-7",
+     "start": 32,
+     "start16": 34
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 75,
+     "end16": 77,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 69,
+     "start16": 71
+    }
+   ],
+   "text": "\ud83d\ude00\ud83e\uddec pat.testcase{AT}example.org and 555-0100 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "astral_between",
+   "redacted": "[NAME_1] \ud83d\ude00 saw [DATE_1: day 0] \ud83e\uddec at [ORG_1] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 12,
+     "end16": 12,
+     "replacement": "[NAME_1]",
+     "rule": "D-NAME",
+     "start": 0,
+     "start16": 0
+    },
+    {
+     "action": "offset",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 29,
+     "end16": 30,
+     "replacement": "[DATE_1: day 0]",
+     "rule": "T-DATE-ISO",
+     "start": 19,
+     "start16": 20
+    },
+    {
+     "action": "replace",
+     "cls": "ORG",
+     "detector": "rule",
+     "end": 51,
+     "end16": 53,
+     "replacement": "[ORG_1]",
+     "rule": "R-ORG-SUFFIX",
+     "start": 35,
+     "start16": 37
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 86,
+     "end16": 88,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 80,
+     "start16": 82
+    }
+   ],
+   "text": "Pat Testcase \ud83d\ude00 saw 2026-03-14 \ud83e\uddec at Mockfield Clinic the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "combining",
+   "redacted": "e\u0301 [NAME_1] [CONTACT_1] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 15,
+     "end16": 15,
+     "replacement": "[NAME_1]",
+     "rule": "D-NAME",
+     "start": 3,
+     "start16": 3
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 24,
+     "end16": 24,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-7",
+     "start": 16,
+     "start16": 16
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 59,
+     "end16": 59,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 53,
+     "start16": 53
+    }
+   ],
+   "text": "e\u0301 Pat Testcase 555-0100 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "nbsp_and_fullwidth",
+   "redacted": "call\u00a0[CONTACT_1] and [CONTACT_2] and [ID_1] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 13,
+     "end16": 13,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-7",
+     "start": 5,
+     "start16": 5
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 26,
+     "end16": 26,
+     "replacement": "[CONTACT_2]",
+     "rule": "R-PHONE-7",
+     "start": 18,
+     "start16": 18
+    },
+    {
+     "action": "replace",
+     "cls": "ID",
+     "detector": "rule",
+     "end": 43,
+     "end16": 43,
+     "replacement": "[ID_1]",
+     "rule": "R-ID-LABEL",
+     "start": 31,
+     "start16": 31
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 78,
+     "end16": 78,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 72,
+     "start16": 72
+    }
+   ],
+   "text": "call\u00a0555\u20130100 and \uff15\uff15\uff15-\uff10\uff11\uff10\uff10 and MRN\u00a012345678 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "dashes",
+   "redacted": "phone [CONTACT_1] and [CONTACT_1] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 14,
+     "end16": 14,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-7",
+     "start": 6,
+     "start16": 6
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 27,
+     "end16": 27,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-7",
+     "start": 19,
+     "start16": 19
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 62,
+     "end16": 62,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 56,
+     "start16": 56
+    }
+   ],
+   "text": "phone 555\u20110100 and 555\u22120100 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "newlines",
+   "redacted": "line one\n[ID_1]\r\nline two [CONTACT_1]\n\nlast [CONTACT_2] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "ID",
+     "detector": "rule",
+     "end": 21,
+     "end16": 21,
+     "replacement": "[ID_1]",
+     "rule": "R-ID-LABEL",
+     "start": 9,
+     "start16": 9
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 56,
+     "end16": 56,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-EMAIL",
+     "start": 32,
+     "start16": 32
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 71,
+     "end16": 71,
+     "replacement": "[CONTACT_2]",
+     "rule": "R-PHONE-7",
+     "start": 63,
+     "start16": 63
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 106,
+     "end16": 106,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 100,
+     "start16": 100
+    }
+   ],
+   "text": "line one\nMRN 12345678\r\nline two pat.testcase{AT}example.org\n\nlast 555-0100 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "tabs",
+   "redacted": "a\tb\t[DATE_1: day 0]\t[CONTACT_1] the child was seen with the mother and the notes say that",
+   "spans": [
+    {
+     "action": "offset",
+     "cls": "DATE",
+     "detector": "rule",
+     "end": 14,
+     "end16": 14,
+     "replacement": "[DATE_1: day 0]",
+     "rule": "T-DATE-ISO",
+     "start": 4,
+     "start16": 4
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 23,
+     "end16": 23,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-7",
+     "start": 15,
+     "start16": 15
+    },
+    {
+     "action": "keep",
+     "cls": "FAMILY",
+     "detector": "dict",
+     "end": 58,
+     "end16": 58,
+     "replacement": null,
+     "rule": "F-FAMILY",
+     "start": 52,
+     "start16": 52
+    }
+   ],
+   "text": "a\tb\t2026-03-14\t555-0100 the child was seen with the mother and the notes say that"
+  },
+  {
+   "gate": null,
+   "id": "empty",
+   "redacted": "",
+   "spans": [],
+   "text": ""
+  },
+  {
+   "gate": null,
+   "id": "short",
+   "redacted": "ok",
+   "spans": [],
+   "text": "ok"
+  },
+  {
+   "gate": null,
+   "id": "only_identifier",
+   "redacted": "[CONTACT_1]",
+   "spans": [
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 8,
+     "end16": 8,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-7",
+     "start": 0,
+     "start16": 0
+    }
+   ],
+   "text": "555-0100"
+  },
+  {
+   "gate": "language_ratio",
+   "id": "not_english",
+   "redacted": "[UNRESOLVED_1] Patient wurde gestern von Dr. [NAME_1] untersucht und die [UNRESOLVED_2] hat angerufen unter [CONTACT_1] heute wegen der [UNRESOLVED_3] der genetischen [UNRESOLVED_4] der [UNRESOLVED_5]. [UNRESOLVED_1] Patient wurde gestern von Dr. [NAME_1] untersucht und die [UNRESOLVED_2] hat angerufen unter [CONTACT_1] heute wegen der [UNRESOLVED_3] der genetischen [UNRESOLVED_4] der [UNRESOLVED_5]. [UNRESOLVED_1] Patient wurde gestern von Dr. [NAME_1] untersucht und die [UNRESOLVED_2] hat angerufen unter [CONTACT_1] heute wegen der [UNRESOLVED_3] der genetischen [UNRESOLVED_4] der [UNRESOLVED_5]. ",
+   "spans": [
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 3,
+     "end16": 3,
+     "replacement": "[UNRESOLVED_1]",
+     "rule": "U-UNKNOWN",
+     "start": 0,
+     "start16": 0
+    },
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 40,
+     "end16": 40,
+     "replacement": "[NAME_1]",
+     "rule": "N-TITLE",
+     "start": 34,
+     "start16": 34
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 66,
+     "end16": 66,
+     "replacement": "[UNRESOLVED_2]",
+     "rule": "U-UNKNOWN",
+     "start": 60,
+     "start16": 60
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 95,
+     "end16": 95,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-7",
+     "start": 87,
+     "start16": 87
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 122,
+     "end16": 122,
+     "replacement": "[UNRESOLVED_3]",
+     "rule": "U-UNKNOWN",
+     "start": 112,
+     "start16": 112
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 151,
+     "end16": 151,
+     "replacement": "[UNRESOLVED_4]",
+     "rule": "U-UNKNOWN",
+     "start": 139,
+     "start16": 139
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 163,
+     "end16": 163,
+     "replacement": "[UNRESOLVED_5]",
+     "rule": "U-UNKNOWN",
+     "start": 156,
+     "start16": 156
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 168,
+     "end16": 168,
+     "replacement": "[UNRESOLVED_1]",
+     "rule": "U-UNKNOWN",
+     "start": 165,
+     "start16": 165
+    },
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 205,
+     "end16": 205,
+     "replacement": "[NAME_1]",
+     "rule": "N-TITLE",
+     "start": 199,
+     "start16": 199
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 231,
+     "end16": 231,
+     "replacement": "[UNRESOLVED_2]",
+     "rule": "U-UNKNOWN",
+     "start": 225,
+     "start16": 225
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 260,
+     "end16": 260,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-7",
+     "start": 252,
+     "start16": 252
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 287,
+     "end16": 287,
+     "replacement": "[UNRESOLVED_3]",
+     "rule": "U-UNKNOWN",
+     "start": 277,
+     "start16": 277
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 316,
+     "end16": 316,
+     "replacement": "[UNRESOLVED_4]",
+     "rule": "U-UNKNOWN",
+     "start": 304,
+     "start16": 304
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 328,
+     "end16": 328,
+     "replacement": "[UNRESOLVED_5]",
+     "rule": "U-UNKNOWN",
+     "start": 321,
+     "start16": 321
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 333,
+     "end16": 333,
+     "replacement": "[UNRESOLVED_1]",
+     "rule": "U-UNKNOWN",
+     "start": 330,
+     "start16": 330
+    },
+    {
+     "action": "replace",
+     "cls": "NAME",
+     "detector": "dict",
+     "end": 370,
+     "end16": 370,
+     "replacement": "[NAME_1]",
+     "rule": "N-TITLE",
+     "start": 364,
+     "start16": 364
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 396,
+     "end16": 396,
+     "replacement": "[UNRESOLVED_2]",
+     "rule": "U-UNKNOWN",
+     "start": 390,
+     "start16": 390
+    },
+    {
+     "action": "replace",
+     "cls": "CONTACT",
+     "detector": "rule",
+     "end": 425,
+     "end16": 425,
+     "replacement": "[CONTACT_1]",
+     "rule": "R-PHONE-7",
+     "start": 417,
+     "start16": 417
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 452,
+     "end16": 452,
+     "replacement": "[UNRESOLVED_3]",
+     "rule": "U-UNKNOWN",
+     "start": 442,
+     "start16": 442
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 481,
+     "end16": 481,
+     "replacement": "[UNRESOLVED_4]",
+     "rule": "U-UNKNOWN",
+     "start": 469,
+     "start16": 469
+    },
+    {
+     "action": "review",
+     "cls": "UNRESOLVED",
+     "detector": "rule",
+     "end": 493,
+     "end16": 493,
+     "replacement": "[UNRESOLVED_5]",
+     "rule": "U-UNKNOWN",
+     "start": 486,
+     "start16": 486
+    }
+   ],
+   "text": "Der Patient wurde gestern von Dr. Muster untersucht und die Mutter hat angerufen unter 555-0100 heute wegen der Ergebnisse der genetischen Untersuchung der Familie. Der Patient wurde gestern von Dr. Muster untersucht und die Mutter hat angerufen unter 555-0100 heute wegen der Ergebnisse der genetischen Untersuchung der Familie. Der Patient wurde gestern von Dr. Muster untersucht und die Mutter hat angerufen unter 555-0100 heute wegen der Ergebnisse der genetischen Untersuchung der Familie. "
+  },
+  {
+   "gate": "script",
+   "id": "other_script",
+   "redacted": "\u60a3\u8005\u306f\u6628\u65e5\u75c5\u9662\u3067\u8a3a\u5bdf\u3092\u53d7\u3051\u307e\u3057\u305f\u3002\u60a3\u8005\u306f\u6628\u65e5\u75c5\u9662\u3067\u8a3a\u5bdf\u3092\u53d7\u3051\u307e\u3057\u305f\u3002\u60a3\u8005\u306f\u6628\u65e5\u75c5\u9662\u3067\u8a3a\u5bdf\u3092\u53d7\u3051\u307e\u3057\u305f\u3002\u60a3\u8005\u306f\u6628\u65e5\u75c5\u9662\u3067\u8a3a\u5bdf\u3092\u53d7\u3051\u307e\u3057\u305f\u3002\u60a3\u8005\u306f\u6628\u65e5\u75c5\u9662\u3067\u8a3a\u5bdf\u3092\u53d7\u3051\u307e\u3057\u305f\u3002\u60a3\u8005\u306f\u6628\u65e5\u75c5\u9662\u3067\u8a3a\u5bdf\u3092\u53d7\u3051\u307e\u3057\u305f\u3002",
+   "spans": [],
+   "text": "\u60a3\u8005\u306f\u6628\u65e5\u75c5\u9662\u3067\u8a3a\u5bdf\u3092\u53d7\u3051\u307e\u3057\u305f\u3002\u60a3\u8005\u306f\u6628\u65e5\u75c5\u9662\u3067\u8a3a\u5bdf\u3092\u53d7\u3051\u307e\u3057\u305f\u3002\u60a3\u8005\u306f\u6628\u65e5\u75c5\u9662\u3067\u8a3a\u5bdf\u3092\u53d7\u3051\u307e\u3057\u305f\u3002\u60a3\u8005\u306f\u6628\u65e5\u75c5\u9662\u3067\u8a3a\u5bdf\u3092\u53d7\u3051\u307e\u3057\u305f\u3002\u60a3\u8005\u306f\u6628\u65e5\u75c5\u9662\u3067\u8a3a\u5bdf\u3092\u53d7\u3051\u307e\u3057\u305f\u3002\u60a3\u8005\u306f\u6628\u65e5\u75c5\u9662\u3067\u8a3a\u5bdf\u3092\u53d7\u3051\u307e\u3057\u305f\u3002"
+  }
+ ],
+ "what_this_is": "Parity vectors for a port of the genoarch_privacy detectors. Texts hold {AT} where the at sign goes. Offsets are in Unicode code points (start, end) and in UTF-16 code units (start16, end16). The label table is the synthetic one; options are the defaults (day offsets from the first full date). Content is SYNTHETIC."
+}
