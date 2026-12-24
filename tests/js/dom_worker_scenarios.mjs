@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // DOM scenarios of the background analysis (F31), the download progress (F31), the build identifier (F36) and the small-screen helpers (F32).
 // Registered by dom_check.mjs (SCENARIO_MODULES); the page tools come from there. Inputs are the HPO ids of the synthetic mini fixture (SYNTHETIC).
 // The pytest wrappers are tests/js/test_worker_page.py and tests/js/test_small_screen.py.
@@ -188,6 +189,21 @@ export function register(SCENARIOS, T) {
     await page.waitFor(() => id(page, "results").hidden, 5000, "the results to go away with the last phenotype"); await sleep(30);
     out.steps.after_clear = look2();
     out.page_errors = page.errors; page.close();
+    return out;
+  };
+
+  // F35: axe-core (a development dependency, spec.axePath) run on the booted page with a ranking on screen. jsdom has no layout, so the rules that need one
+  // (colour contrast, target size) are not run here; they are what a real browser adds.
+  SCENARIOS.axe_scan = async (spec) => {
+    const page = await bootPage(spec);
+    await page.booted();
+    const w = page.window;
+    w.eval(readFileSync(spec.axePath, "utf8"));
+    const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
+    const res = await w.axe.run(w.document, { runOnly: { type: "tag", values: tags }, rules: { "color-contrast": { enabled: false }, "target-size": { enabled: false } } });
+    const brief = (list) => list.map((v) => ({ id: v.id, impact: v.impact || null, nodes: v.nodes.length, targets: v.nodes.slice(0, 4).map((n) => n.target.join(" ")), help: v.help }));
+    const out = { version: w.axe.version, violations: brief(res.violations), incomplete: brief(res.incomplete), passes: res.passes.length, page_errors: page.errors };
+    page.close();
     return out;
   };
 
