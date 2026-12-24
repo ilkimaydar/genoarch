@@ -360,12 +360,25 @@ SCENARIOS.typed_flow = async (spec) => {
   out.attrs = { describedby: box.getAttribute("aria-describedby"), help: text(d.getElementById(box.getAttribute("aria-describedby") || "none")), role: box.getAttribute("role"),
     expanded: box.getAttribute("aria-expanded"), status_role: line.getAttribute("role") };
   const press = (k) => { const ev = new page.window.KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }); box.dispatchEvent(ev); return ev.defaultPrevented; };
+  // The search runs after a pause in typing and its sentence after another pause; on the real index the first search also builds its tables. Wait until
+  // the line, the suggestions and the phenotype list have not changed for a while (at least `quiet` ms after the action, at most 10 s).
+  const view = () => [text(line), d.getElementById("term-results").innerHTML.length, d.getElementById("term-list").innerHTML.length, box.value].join("|");
+  const settle = async (quiet) => {
+    const t0 = Date.now(); let last = view(), changed = t0;
+    for (;;) {
+      await sleep(40);
+      const now = Date.now(), cur = view();
+      if (cur !== last) { last = cur; changed = now; }
+      if (now - changed >= quiet && now - t0 >= quiet) return;
+      if (now - t0 > 10000) return;
+    }
+  };
   for (const step of spec.steps) {
     let prevented = null;
     if (step.clear) { page.click(d.getElementById("clear-terms")); await sleep(300); box.value = ""; }
-    if (step.type !== undefined) { box.focus(); box.value = step.type; box.dispatchEvent(new page.window.Event("input", { bubbles: true })); await sleep(step.wait || 650); }
-    if (step.key) { prevented = press(step.key); await sleep(step.wait || 650); }
-    if (step.blur) { box.blur(); await sleep(step.wait || 300); }
+    if (step.type !== undefined) { box.focus(); box.value = step.type; box.dispatchEvent(new page.window.Event("input", { bubbles: true })); await settle(step.wait || 600); }
+    if (step.key) { prevented = press(step.key); await settle(step.wait || 400); }
+    if (step.blur) { box.blur(); await settle(step.wait || 300); }
     const options = page.qa("#term-results li");
     const act = box.getAttribute("aria-activedescendant");
     out.steps.push({ name: step.name, prevented, status_line: text(line), options: options.map((li) => text(li)), list_hidden: d.getElementById("term-results").hidden,

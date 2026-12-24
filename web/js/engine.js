@@ -857,9 +857,12 @@
       return info;
     }
     if (/^\d+$/.test(q)) { info.kind = "number"; info.text = q; return info; }
-    info.text = q; info.words = (q.match(/[A-Za-z0-9]+/g) || []).length; info.negated = hasNegation(q);
+    info.text = q; info.words = (q.match(/[A-Za-z0-9]+/g) || []).length; info.negated = info.words > 1 && hasNegation(q); // "no" alone is a word being typed
+    if (info.negated) info.bare = q.split(/\s+/).filter((w) => !NEGATION.has(w.toLowerCase().replace(/[^a-z]/g, ""))).join(" "); // "no seizures" -> "seizures"
     return info;
   }
+
+  const negationHint = (info) => `This looks like a negated finding, which Genoarch does not read. To record that it is absent, ${info.bare ? `search for “${clip(info.bare, 40)}”, ` : "search for the finding, "}choose the term, then press Absent.`;
 
   function describeSearch(engine, raw, limit) {
     limit = limit || 12;
@@ -876,11 +879,20 @@
     } else if (info.kind === "id") message = `1 suggestion: ${info.name} (${info.id}). Press Enter to add it.`;
     else if (info.kind === "name" && !hits.length) {
       message = `No HPO term matches “${shown}”. Try fewer or different words or a synonym, or an HPO identifier such as HP:0001166. The box takes phenotype terms, not gene or disease names.` +
-        (info.negated ? " Negated findings are not read: add the finding itself and press Absent." : "");
-    } else if (info.kind === "name") {
-      message = `${plural(hits.length, "suggestion")}${hits.length >= limit ? " shown; type more to narrow them" : ""}. Use the Up and Down arrow keys to move through them and Enter to add one.`;
+        (info.negated ? ` ${negationHint(info)}` : "");
     }
-    return { info, hits, message, active: hits.length ? 0 : -1 };
+    // F12: the first suggestion is pre-selected (so that Enter adds it) only when it is safe to say that it is what was meant: an identifier, one word
+    // that is not a negation, or a query that is exactly the name or a synonym of the first suggestion. For "no seizures" or "ectopia le" the user
+    // chooses with the arrow keys; Enter on its own adds nothing. The search itself is unchanged: "no seizures" still lists terms such as Nocturnal seizures.
+    const q = info.text.toLowerCase().replace(/\s+/g, " "), first = hits[0];
+    const exact = !!first && (first.name.toLowerCase() === q || (!!first.synonym && first.synonym.toLowerCase() === q));
+    const active = first && (exact || info.kind === "id" || (info.words <= 1 && !info.negated && first.n_diseases > 0)) ? 0 : -1; // not a term no disease is annotated to
+    if (info.kind === "name" && hits.length) {
+      message = `${plural(hits.length, "suggestion")}${hits.length >= limit ? " shown; type more to narrow them" : ""}. ` +
+        (active === 0 ? "The first is selected: press Enter to add it, or use the Up and Down arrow keys to choose another."
+          : "None is selected: use the Down arrow key to choose one, then press Enter.") + (info.negated && !exact ? ` ${negationHint(info)}` : "");
+    }
+    return { info, hits, message, active };
   }
 
   // What a paste would do. `current` is a Map of the listed terms (canonical id to "present" or "absent"). Returns { intercept: false } when the

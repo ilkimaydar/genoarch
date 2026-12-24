@@ -66,7 +66,7 @@ def test_no_typed_input_is_met_with_silence(pure):
 
 def test_the_message_counts_suggestions_and_says_when_there_may_be_more(pure):
     (few,) = typed(pure, ["Seizure"])
-    assert few["message"].startswith("3 suggestions. Use the Up and Down arrow keys") and "Enter to add one" in few["message"]
+    assert few["message"].startswith("3 suggestions. The first is selected: press Enter to add it, or use the Up and Down arrow keys to choose another.")
     (capped,) = typed(pure, ["a"], limit=3)
     assert capped["message"].startswith("3 suggestions shown; type more to narrow them.")
     (one,) = typed(pure, ["Ectopia"])

@@ -311,7 +311,7 @@
     const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; input.removeAttribute("aria-activedescendant"); };
     const paint = () => {
       list.innerHTML = items.map((h, k) => `<li id="opt-${k}" role="option" aria-selected="${k === active}" data-k="${k}"><span class="s-name">${esc(h.name)}</span>
-        <span class="s-meta">${esc(h.id)}${h.synonym ? `, matched “${esc(h.synonym)}”` : ""}, ${nf(h.n_diseases)} diseases</span></li>`).join("");
+        <span class="s-meta">${esc(h.id)}${h.synonym ? `, matched “${esc(h.synonym)}”` : ""}, ${h.n_diseases === 0 ? "no disease annotated to it" : h.n_diseases === 1 ? "1 disease" : `${nf(h.n_diseases)} diseases`}</span></li>`).join("");
       if (active >= 0) input.setAttribute("aria-activedescendant", `opt-${active}`);
     };
     // F08: the line under the box always says what the box did with the input. The count of suggestions waits for a pause in typing so that a screen
