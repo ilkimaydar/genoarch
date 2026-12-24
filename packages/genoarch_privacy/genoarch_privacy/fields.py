@@ -19,6 +19,7 @@ from .temporal import band_text
 
 L0_RULE = "L0 allow-list (section 4.3)"
 ROW_RULE = "section 4.1, Phenopacket v2 row"
+NOT_A_SEX_CODE = "value is not a sex code"
 HPO_ID = re.compile(r"^HP:[0-9]{7}$")
 DURATION = re.compile(r"^P(?:([0-9]+)Y)?(?:([0-9]+)M)?(?:([0-9]+)W)?(?:([0-9]+)D)?$")
 HGVS_TEXT = re.compile(
@@ -27,6 +28,17 @@ HGVS_TEXT = re.compile(
 )
 SAFE_CODE = re.compile(r"^[A-Za-z0-9_.:+-]{1,48}$")  # a short code: no space, so no sentence and no free-text name fits in it
 MAX_CODE_LIST = 24
+# Values that pass into a payload by shape. A value of the right shape is not looked up anywhere (a single word placed in a gene field passes), but a
+# sentence, a name with a space or a long string cannot get through them.
+SEX_CODES = frozenset({"F", "M", "unknown", "FEMALE", "MALE", "OTHER_SEX", "UNKNOWN_SEX"})
+TAXON_ID = re.compile(r"^NCBITaxon:[0-9]{1,9}$")
+GENE_SYMBOL = re.compile(r"^[A-Za-z][A-Za-z0-9-]{0,24}$")
+_HGVS_TAIL = r"[A-Za-z0-9_*+>=<?.()\[\]^~|/-]{1,100}"
+HGVS_VALUE = re.compile(
+    r"^(?:(?:NM|NC|NP|NG|NR|XM|XR)_[0-9]+(?:\.[0-9]+)?:[cgmnpr]\." + _HGVS_TAIL + r"|(?:ENST|ENSP|ENSG)[0-9]{6,}(?:\.[0-9]+)?:[cgmnpr]\." + _HGVS_TAIL
+    + r"|[cgmnpr]\.[0-9_*+-]+(?:[ACGT]+>[ACGT]+|del|dup|ins|delins)[A-Za-z0-9]*)$",
+)
+YEAR_PREFIX = re.compile(r"^[0-9]{4}")
 RESOURCE_KEYS = ("id", "name", "url", "namespacePrefix", "iriPrefix", "version")
 RESOURCE_NAME = re.compile(r"^[A-Za-z0-9 ().,_-]{1,120}$")
 RESOURCE_URL = re.compile(r"^https?://[A-Za-z0-9._~:/?#=&%+-]{1,190}$")
@@ -99,6 +111,21 @@ def _is_code_value(value: Any) -> bool:
     if isinstance(value, list):
         return len(value) <= MAX_CODE_LIST and all(_is_code(v) for v in value)
     return _is_code(value)
+
+
+def _sex_ok(value: Any) -> bool:
+    return isinstance(value, str) and value in SEX_CODES
+
+
+def _taxonomy_id(value: Any) -> Optional[str]:
+    ident = value.get("id") if isinstance(value, dict) else None
+    return ident if isinstance(ident, str) and TAXON_ID.match(ident) else None
+
+
+def _valid_symbols(symbols: list[str]) -> tuple[list[str], int]:
+    """The symbols that have the shape of a gene symbol, and how many did not."""
+    good = [x for x in symbols if GENE_SYMBOL.match(x)]
+    return good, len(symbols) - len(good)
 
 
 def _clean_resources(value: Any) -> list[dict[str, str]]:
@@ -238,6 +265,13 @@ def _flagged(path: str, on: bool, action: str, rule: str, payload: str) -> Row:
     return Row(path, action if on else "drop", rule if on else PAYLOAD_NOTE[payload])
 
 
+def _shaped(path: str, on: bool, shape_ok: bool, action: str, rule: str, bad_rule: str, payload: str) -> Row:
+    """Like `_flagged`, and a value that does not have the shape the field allows is dropped, with the reason."""
+    if on and not shape_ok:
+        return Row(path, "drop", bad_rule)
+    return _flagged(path, on, action, rule, payload)
+
+
 def _variant_rows(variants: Any, payload: str, flags: dict[str, bool], rows: list[Row]) -> None:
     if not isinstance(variants, list):
         rows.append(Row("/variants", "drop", L0_RULE))
@@ -250,9 +284,11 @@ def _variant_rows(variants: Any, payload: str, flags: dict[str, bool], rows: lis
         for key in sorted(item):
             path = f"{base}/{key}"
             if key == "gene":
-                rows.append(_flagged(path, flags["gene"], "keep", "gene symbol is part of the view", payload))
+                ok = isinstance(item[key], str) and GENE_SYMBOL.match(item[key]) is not None
+                rows.append(_shaped(path, flags["gene"], ok, "keep", "gene symbol is part of the view", "value is not shaped like a gene symbol", payload))
             elif key == "hgvs":
-                rows.append(_flagged(path, flags["variants"], "keep", "variant string is the payload", payload))
+                ok = isinstance(item[key], str) and HGVS_VALUE.match(item[key]) is not None
+                rows.append(_shaped(path, flags["variants"], ok, "keep", "variant string is the payload", "value is not shaped like a variant string", payload))
             elif key == "zygosity":
                 rows.append(Row(path, "drop", "zygosity is not part of any payload"))
             else:
@@ -291,12 +327,19 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
                 else:
                     rows.append(Row("/phenopacket/subject/timeAtLastEncounter", "drop", "age not released by this payload or not readable as a duration"))
             if "sex" in subject:
-                rows.append(_flagged("/phenopacket/subject/sex", flags["sex"], "keep", "sex is part of the scored view", payload))
+                ok = _sex_ok(subject["sex"])
+                rows.append(_shaped("/phenopacket/subject/sex", flags["sex"], ok, "keep", "sex is part of the scored view", NOT_A_SEX_CODE, payload))
             for key in ("karyotypicSex", "vitalStatus"):
                 if key in subject:
                     rows.append(Row(f"/phenopacket/subject/{key}", "drop", "not part of the scored view"))
             if "taxonomy" in subject:
-                rows.append(_flagged("/phenopacket/subject/taxonomy", flags["terms"], "keep", "species is not identifying", payload))
+                taxon = _taxonomy_id(subject["taxonomy"])
+                if flags["terms"] and taxon is None:
+                    rows.append(Row("/phenopacket/subject/taxonomy", "drop", "value is not a taxon id"))
+                elif flags["terms"] and subject["taxonomy"] != {"id": taxon}:
+                    rows.append(Row("/phenopacket/subject/taxonomy", "generalise", "only the taxon id is kept"))
+                else:
+                    rows.append(_flagged("/phenopacket/subject/taxonomy", flags["terms"], "keep", "species is not identifying", payload))
             for key in sorted(k for k in subject if k not in SUBJECT_KEYS):
                 rows.append(Row(f"/phenopacket/subject/{key}", "drop", L0_RULE))
         meta = pp.get("metaData")
@@ -343,14 +386,17 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
         if "f1_case_ref" in cs:
             rows.append(Row("/casespec/f1_case_ref", "drop", "a pointer back to the governance record"))
         if "knowledge_asof" in cs:
-            rows.append(Row("/casespec/knowledge_asof", "generalise", "year only (D-SF3-4 option b)"))
+            if isinstance(cs["knowledge_asof"], str) and YEAR_PREFIX.match(cs["knowledge_asof"]):
+                rows.append(Row("/casespec/knowledge_asof", "generalise", "year only (D-SF3-4 option b)"))
+            else:
+                rows.append(Row("/casespec/knowledge_asof", "drop", "value is not a date"))
         if "phenotype_terms" in cs:
             rows.append(_flagged("/casespec/phenotype_terms", flags["terms"], "keep", "scored view; excluded terms dropped", payload))
         for key in ("onset_hpo", "modifier_hpo"):
             if key in cs:
                 rows.append(Row(f"/casespec/{key}", "drop", "onset and modifiers are not part of the scored view (the corpus index holds none)"))
         if "sex" in cs:
-            rows.append(_flagged("/casespec/sex", flags["sex"], "keep", "sex is part of the scored view", payload))
+            rows.append(_shaped("/casespec/sex", flags["sex"], _sex_ok(cs["sex"]), "keep", "sex is part of the scored view", NOT_A_SEX_CODE, payload))
         if "variants" in cs:
             rows.append(_flagged("/casespec/variants", flags["variants"], "generalise", "variant keys only, calls dropped (section 4.6)", payload))
         for key in ("pedigree", "prior_tests"):
@@ -362,11 +408,14 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
         _variant_rows(fields["variants"], payload, flags, rows)
     terms = _terms_of(pp, cs) if flags["terms"] else []
     genes: list[str] = []
+    bad_symbols = 0
     if flags["gene"]:
+        found: list[str] = []
         if isinstance(fields.get("variants"), list):
-            genes += [v["gene"] for v in fields["variants"] if isinstance(v, dict) and isinstance(v.get("gene"), str) and v["gene"]]
+            found += [v["gene"] for v in fields["variants"] if isinstance(v, dict) and isinstance(v.get("gene"), str) and v["gene"]]
         if isinstance(pp, dict):
-            _walk_symbols(pp.get("interpretations"), genes)
+            _walk_symbols(pp.get("interpretations"), found)
+        genes, bad_symbols = _valid_symbols(found)
     sex = None
     if flags["sex"]:
         sex = _sex_letter(cs.get("sex")) if isinstance(cs, dict) else None
@@ -385,6 +434,9 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
         if invalid:
             noun, verb = ("features", "were") if invalid != 1 else ("feature", "was")
             notices.append(f"{invalid} phenotypic {noun} without a valid HPO id {verb} left out of the payload")
+    if bad_symbols:
+        noun, verb = ("symbols", "were") if bad_symbols != 1 else ("symbol", "was")
+        notices.append(f"{bad_symbols} gene {noun} not shaped like a gene symbol {verb} left out of the payload")
     if age_released:
         notices.append("an age range is released with the view but the corpus index holds no age, so the score does not cover it")
     view = FieldView(terms=tuple(terms), genes=tuple(sorted(set(genes))), sex=sex, variant_strings=variant_strings, age_released=age_released)
@@ -405,17 +457,18 @@ def _clean_phenopacket(pp: dict[str, Any], payload: str, new_id: Callable[[], st
             band = _age_range(subject["timeAtLastEncounter"])
             if band is not None:
                 s["timeAtLastEncounter"] = {"ageRange": {"start": {"iso8601duration": f"P{band[0]}Y"}, "end": {"iso8601duration": f"P{band[1]}Y"}}}
-        if flags["sex"] and "sex" in subject:
+        if flags["sex"] and _sex_ok(subject.get("sex")):
             s["sex"] = subject["sex"]
-        if flags["terms"] and "taxonomy" in subject:
-            s["taxonomy"] = subject["taxonomy"]
+        taxon = _taxonomy_id(subject.get("taxonomy"))
+        if flags["terms"] and taxon is not None:
+            s["taxonomy"] = {"id": taxon}
         out["subject"] = s
     if flags["terms"] and isinstance(pp.get("phenotypicFeatures"), list):
         out["phenotypicFeatures"] = [{"type": {"id": ident}} for ident in _valid_feature_ids(pp)[0]]
     if flags["gene"] and "interpretations" in pp:
         symbols: list[str] = []
         _walk_symbols(pp["interpretations"], symbols)
-        out["interpretations"] = [{"gene": {"symbol": s}} for s in sorted(set(symbols))]
+        out["interpretations"] = [{"gene": {"symbol": s}} for s in sorted(set(_valid_symbols(symbols)[0]))]
     meta = pp.get("metaData")
     if flags["terms"] and isinstance(meta, dict):
         m: dict[str, Any] = {}
@@ -444,17 +497,17 @@ def apply_fields(fields: Optional[dict[str, Any]], payload: str, new_id: Callabl
         for key in CASESPEC_CODE_KEYS:
             if key in cs and _is_code_value(cs[key]):
                 c[key] = cs[key]
-        if "knowledge_asof" in cs and isinstance(cs["knowledge_asof"], str):
+        if isinstance(cs.get("knowledge_asof"), str) and YEAR_PREFIX.match(cs["knowledge_asof"]):
             c["knowledge_asof"] = cs["knowledge_asof"][:4]
         if flags["terms"] and isinstance(cs.get("phenotype_terms"), list):
             c["phenotype_terms"] = [
                 {"hpo_id": t["hpo_id"], "status": "present"} for t in cs["phenotype_terms"]
                 if isinstance(t, dict) and t.get("status") == "present" and isinstance(t.get("hpo_id"), str) and HPO_ID.match(t["hpo_id"])
             ]
-        if flags["sex"] and "sex" in cs:
+        if flags["sex"] and _sex_ok(cs.get("sex")):
             c["sex"] = cs["sex"]
         if flags["variants"] and isinstance(cs.get("variants"), list):
-            c["variants"] = [{"key": v["key"]} for v in cs["variants"] if isinstance(v, dict) and "key" in v]
+            c["variants"] = [{"key": v["key"]} for v in cs["variants"] if isinstance(v, dict) and isinstance(v.get("key"), str) and SAFE_CODE.match(v["key"])]
         out["casespec"] = c
     if isinstance(fields.get("variants"), list):
         kept = []
@@ -462,9 +515,9 @@ def apply_fields(fields: Optional[dict[str, Any]], payload: str, new_id: Callabl
             if not isinstance(item, dict):
                 continue
             entry = {}
-            if flags["gene"] and "gene" in item:
+            if flags["gene"] and isinstance(item.get("gene"), str) and GENE_SYMBOL.match(item["gene"]):
                 entry["gene"] = item["gene"]
-            if flags["variants"] and "hgvs" in item:
+            if flags["variants"] and isinstance(item.get("hgvs"), str) and HGVS_VALUE.match(item["hgvs"]):
                 entry["hgvs"] = item["hgvs"]
             kept.append(entry)
         out["variants"] = kept

@@ -324,3 +324,88 @@ def test_planning_and_applying_do_not_change_the_input():
     plan_fields(FIELDS, "hpo+gene")
     apply_fields(FIELDS, "hpo+gene", ids_in_order())
     assert json.dumps(FIELDS, sort_keys=True) == before
+
+
+# --- values that pass into a payload by shape only ---
+
+
+@pytest.mark.parametrize("value", ["Jane Smith", "female patient", "x" * 40, 5, None, ["F"], {"a": 1}, "f", "Female"])
+def test_a_sex_value_that_is_not_a_code_is_left_out_with_a_row(value):
+    fields = {"phenopacket": {"subject": {"sex": value}}, "casespec": {"sex": value}}
+    cleaned = apply_fields(fields, "hpo", ids_in_order())
+    assert "sex" not in cleaned["phenopacket"]["subject"] and "sex" not in cleaned["casespec"]
+    table = rows(fields, "hpo")
+    assert table["/phenopacket/subject/sex"] == ("drop", "value is not a sex code")
+    assert table["/casespec/sex"] == ("drop", "value is not a sex code")
+
+
+@pytest.mark.parametrize("value", ["F", "M", "unknown", "FEMALE", "MALE", "OTHER_SEX", "UNKNOWN_SEX"])
+def test_a_sex_code_passes(value):
+    fields = {"phenopacket": {"subject": {"sex": value}}, "casespec": {"sex": value}}
+    cleaned = apply_fields(fields, "hpo", ids_in_order())
+    assert cleaned["phenopacket"]["subject"]["sex"] == value and cleaned["casespec"]["sex"] == value
+    assert rows(fields, "hpo")["/casespec/sex"][0] == "keep"
+
+
+def test_the_taxonomy_keeps_its_taxon_id_and_nothing_else():
+    fields = {"phenopacket": {"subject": {"taxonomy": {"id": "NCBITaxon:9606", "label": "Pat Testcase lives in Exampleville"}}}}
+    assert apply_fields(fields, "hpo", ids_in_order())["phenopacket"]["subject"]["taxonomy"] == {"id": "NCBITaxon:9606"}
+    assert rows(fields, "hpo")["/phenopacket/subject/taxonomy"] == ("generalise", "only the taxon id is kept")
+
+
+@pytest.mark.parametrize("value", [{"label": "Homo sapiens"}, {"id": "Pat Testcase"}, "NCBITaxon:9606", {"id": "NCBITaxon:abc"}, 7])
+def test_a_taxonomy_without_a_taxon_id_is_left_out(value):
+    fields = {"phenopacket": {"subject": {"taxonomy": value}}}
+    assert "taxonomy" not in apply_fields(fields, "hpo", ids_in_order())["phenopacket"]["subject"]
+    assert rows(fields, "hpo")["/phenopacket/subject/taxonomy"] == ("drop", "value is not a taxon id")
+
+
+@pytest.mark.parametrize("value", ["Pat Testcase", 2026, "", None, "26-03"])
+def test_a_knowledge_date_that_is_not_a_date_is_left_out(value):
+    fields = {"casespec": {"knowledge_asof": value}}
+    assert "knowledge_asof" not in apply_fields(fields, "hpo", ids_in_order())["casespec"]
+    assert rows(fields, "hpo")["/casespec/knowledge_asof"] == ("drop", "value is not a date")
+
+
+def test_a_knowledge_date_is_cut_to_its_year():
+    fields = {"casespec": {"knowledge_asof": "2026-03-01"}}
+    assert apply_fields(fields, "hpo", ids_in_order())["casespec"]["knowledge_asof"] == "2026"
+
+
+@pytest.mark.parametrize("symbol", ["Pat Testcase", "Smith and Jones", "", "9ABC", "A" * 30, "SCN1A, KMT2D", 5, None])
+def test_a_gene_symbol_that_is_not_shaped_like_one_is_left_out(symbol):
+    fields = {"variants": [{"gene": symbol}], "phenopacket": {"interpretations": [{"diagnosis": {"genomicInterpretations": [{"gene": {"symbol": symbol}}]}}]}}
+    cleaned = apply_fields(fields, "hpo+gene", ids_in_order())
+    assert cleaned["variants"] == [{}] and cleaned["phenopacket"]["interpretations"] == []
+    plan = plan_fields(fields, "hpo+gene")
+    assert plan.view.genes == ()
+    assert rows(fields, "hpo+gene")["/variants/0/gene"] == ("drop", "value is not shaped like a gene symbol")
+
+
+def test_gene_symbols_of_the_usual_shapes_pass_and_the_left_out_ones_are_counted_in_a_notice():
+    fields = {"variants": [{"gene": "SCN1A"}, {"gene": "C9orf72"}, {"gene": "HLA-A"}, {"gene": "Pat Testcase"}, {"gene": "MT-ND1"}]}
+    plan = plan_fields(fields, "hpo+gene")
+    assert plan.view.genes == ("C9orf72", "HLA-A", "MT-ND1", "SCN1A")
+    assert plan.notices == ("1 gene symbol not shaped like a gene symbol was left out of the payload",)
+    two = plan_fields({"variants": [{"gene": "a b"}, {"gene": "c d"}]}, "hpo+gene")
+    assert two.notices == ("2 gene symbols not shaped like a gene symbol were left out of the payload",)
+
+
+@pytest.mark.parametrize("value", ["Pat Testcase", "c.1A>G and Pat Testcase", "NM_000001.1:c.Pat Testcase", "see chart", "", 5, None])
+def test_a_variant_string_that_is_not_shaped_like_one_is_left_out(value):
+    fields = {"variants": [{"gene": "KMT2D", "hgvs": value}]}
+    assert apply_fields(fields, "variants", ids_in_order())["variants"] == [{}]
+    assert rows(fields, "variants")["/variants/0/hgvs"] == ("drop", "value is not shaped like a variant string")
+
+
+@pytest.mark.parametrize(
+    "value", ["c.1A>G", "NM_000001.3:c.100del", "NC_000001.11:g.123456A>T", "ENST00000123456.1:c.5G>A", "c.1_2insAT", "NP_000001.1:p.(Arg41Ter)"],
+)
+def test_a_variant_string_of_the_usual_shapes_passes(value):
+    assert apply_fields({"variants": [{"hgvs": value}]}, "variants", ids_in_order())["variants"] == [{"hgvs": value}]
+
+
+@pytest.mark.parametrize("key", ["Pat Testcase", "", 5, None, "x" * 60])
+def test_a_casespec_variant_key_that_is_not_a_short_code_is_left_out(key):
+    cleaned = apply_fields({"casespec": {"variants": [{"key": key}, {"key": "k1"}]}}, "variants", ids_in_order())
+    assert cleaned["casespec"]["variants"] == [{"key": "k1"}]
