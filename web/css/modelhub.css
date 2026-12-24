@@ -63,6 +63,7 @@
 
 .mh-table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.875rem; }
 .mh-scroll { overflow-x: auto; }
+.mh-table { min-width: 40rem; } /* a narrow screen scrolls the table; with overflow-wrap: anywhere the columns were 28 px wide, one letter per line (UX04) */
 .mh-table caption { text-align: left; padding: 4px 0; color: var(--mh-ink-2); }
 .mh-table th, .mh-table td { padding: 6px 8px; border-bottom: 1px solid var(--mh-rule); text-align: left; vertical-align: top; color: var(--mh-ink); overflow-wrap: anywhere; }
 .mh-table thead th { background: var(--mh-surface); }

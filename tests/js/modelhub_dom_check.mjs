@@ -140,6 +140,12 @@ test("every table sits in a keyboard-reachable region named after its caption, a
   assert.ok(!/\.mh-table\s*\{[^}]*display:\s*block/.test(css), "a table turned into a block loses its table role in some browsers");
 });
 
+test("tables keep a readable minimum width, so that a narrow screen scrolls the table instead of breaking its words into single letters (UX04, 320 px)", () => {
+  const css = fs.readFileSync(path.join(root, "web", "css", "modelhub.css"), "utf8");
+  const m = css.match(/\.mh-table\s*\{[^}]*min-width:\s*([0-9.]+)rem/);
+  assert.ok(m && Number(m[1]) >= 36, "a .mh-table rule with a min-width of at least 36rem");
+});
+
 test("the page makes no network call, no console output and no storage write while it loads and is used", () => {
   const p = boot();
   p.type(p.$("#mh-units"), "5");
