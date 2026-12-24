@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Structure viewer - Genoarch</title>
+<meta name="description" content="Reads a PDB or mmCIF coordinate file in your browser and shows its C-alpha trace with confidence, a marked variant position and candidate sites from an S10 result. Nothing leaves your browser. Research use only.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 28V15a9 9 0 0 1 18 0v13' fill='none' stroke='%2314171a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/structview.css">
+</head>
+<body class="sv-page">
+<a class="skip" href="#main">Skip to content</a>
+<a class="skip sv-skip2" href="#sv-view-h">Skip to the structure view</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">Genoarch</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#analyze">Analyze</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#literature">Literature</a>
+      <a href="structure.html" aria-current="page">Structure viewer</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#legal">Legal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="page-head">
+    <h1>Structure viewer</h1>
+    <p class="lede">This viewer reads a structure. It does not dock, screen, rank compounds or design anything. A view is a hypothesis about geometry, not evidence of binding, mechanism or diagnosis. Research use only; not clinical advice.</p>
+    <noscript><p class="status error">This page needs JavaScript: the file is read and drawn in your browser.</p></noscript>
+  </div>
+
+  <section class="sv-note" aria-labelledby="sv-privacy-h">
+    <h2 id="sv-privacy-h">Privacy</h2>
+    <p>Nothing leaves your browser. The file you choose is read on this page, this page makes no network request, and nothing is stored. File names are not shown. Do not put a patient name or identifier in a file; this page does not ask for one.</p>
+  </section>
+
+  <section class="sv-load" aria-labelledby="sv-load-h">
+    <h2 id="sv-load-h">Load a structure</h2>
+    <div class="sv-load-grid">
+      <fieldset class="sv-fieldset">
+        <legend>Coordinates (PDB or mmCIF)</legend>
+        <label for="sv-file">Choose a coordinate file</label>
+        <input id="sv-file" type="file" accept=".pdb,.ent,.cif,.mmcif,.txt,text/plain">
+        <label for="sv-paste">Or paste coordinate text</label>
+        <textarea id="sv-paste" rows="4" spellcheck="false" autocomplete="off" aria-describedby="sv-limits"></textarea>
+        <p><button type="button" class="sv-btn" id="sv-paste-go">Show pasted coordinates</button></p>
+        <p id="sv-limits" class="meta">Files up to 10 MB and 300,000 atoms. Only C-alpha atoms of polymer residues are drawn; hetero groups are listed and not drawn.</p>
+      </fieldset>
+      <fieldset class="sv-fieldset">
+        <legend>What the file is</legend>
+        <label for="sv-kind">Origin of the file</label>
+        <select id="sv-kind" aria-describedby="sv-kind-help">
+          <option value="auto" selected>Not stated (unknown)</option>
+          <option value="experimental">Experimental structure</option>
+          <option value="predicted">Predicted model</option>
+          <option value="user_supplied">User-supplied prediction</option>
+        </select>
+        <p id="sv-kind-help" class="meta">An S10 result that states the source overrides this. Without either, the file's own method field is used where it names a method; otherwise the origin stays unknown and the confidence column is not read as pLDDT.</p>
+        <details class="sv-details" id="sv-s10-details">
+          <summary>S10 result (optional)</summary>
+          <label for="sv-s10-file">Choose an S10 result file (JSON)</label>
+          <input id="sv-s10-file" type="file" accept=".json,application/json">
+          <label for="sv-s10-paste">Or paste the JSON</label>
+          <textarea id="sv-s10-paste" rows="4" spellcheck="false" autocomplete="off"></textarea>
+          <p><button type="button" class="sv-btn" id="sv-s10-go">Read the S10 result</button></p>
+          <p class="meta">The result gives the origin label, the variant position, candidate sites, the as-of date and any stop. Case identifiers in it are not read or shown.</p>
+        </details>
+      </fieldset>
+    </div>
+    <h3 class="sv-h3" id="sv-examples-h">Synthetic examples (invented geometry, not proteins)</h3>
+    <ul id="sv-examples" class="sv-examples" aria-labelledby="sv-examples-h"></ul>
+    <p><button type="button" class="sv-btn sv-btn-quiet" id="sv-clear">Clear everything</button></p>
+  </section>
+
+  <p id="sv-status" class="status sv-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p id="sv-error" class="status error sv-error" role="alert"></p>
+  <p id="sv-warnings" class="meta sv-warnings"></p>
+
+  <section id="sv-banner" class="sv-banner" aria-labelledby="sv-banner-title" hidden></section>
+
+  <div class="sv-grid">
+    <div class="sv-col">
+      <section class="sv-card" aria-labelledby="sv-view-h">
+        <h2 id="sv-view-h" tabindex="-1">Structure view</h2>
+        <p id="sv-kindline" class="sv-kind" data-kind="none"></p>
+        <p id="sv-nograph" class="sv-nograph" hidden></p>
+        <div id="sv-stage-wrap" class="sv-stage-wrap" hidden>
+          <div id="sv-stage" class="sv-stage" tabindex="0" role="group" aria-label="Structure view. Keyboard: arrow keys rotate, plus and minus zoom, 0 resets." aria-describedby="sv-desc">
+            <canvas id="sv-canvas" class="sv-canvas" width="480" height="340" role="img" aria-label="Drawing of the C-alpha trace" aria-describedby="sv-desc"></canvas>
+          </div>
+        </div>
+        <div id="sv-controls" class="sv-controls" role="group" aria-label="View controls" hidden>
+          <button type="button" class="sv-btn" data-act="yaw-">Rotate left</button>
+          <button type="button" class="sv-btn" data-act="yaw+">Rotate right</button>
+          <button type="button" class="sv-btn" data-act="pitch-">Rotate up</button>
+          <button type="button" class="sv-btn" data-act="pitch+">Rotate down</button>
+          <button type="button" class="sv-btn" data-act="zoom+">Zoom in</button>
+          <button type="button" class="sv-btn" data-act="zoom-">Zoom out</button>
+          <button type="button" class="sv-btn" data-act="reset">Reset view</button>
+        </div>
+        <p id="sv-cam" class="meta" hidden></p>
+        <fieldset id="sv-options" class="sv-fieldset sv-options" hidden>
+          <legend>Display</legend>
+          <div role="radiogroup" aria-labelledby="sv-colour-h">
+            <p id="sv-colour-h" class="sv-label">Colour by</p>
+            <div class="sv-opt"><input type="radio" name="sv-colour" id="sv-colour-confidence" value="confidence"><label for="sv-colour-confidence">Confidence band (pLDDT, predicted models only)</label></div>
+            <div class="sv-opt"><input type="radio" name="sv-colour" id="sv-colour-chain" value="chain"><label for="sv-colour-chain">Chain</label></div>
+            <div class="sv-opt"><input type="radio" name="sv-colour" id="sv-colour-uniform" value="uniform" checked><label for="sv-colour-uniform">One colour</label></div>
+          </div>
+          <p id="sv-colour-note" class="meta"></p>
+          <label for="sv-palette">Palette</label>
+          <select id="sv-palette">
+            <option value="standard" selected>Standard (AlphaFold DB band colours)</option>
+            <option value="contrast">High contrast (dark background)</option>
+            <option value="grey">Lightness only (grey ramp)</option>
+          </select>
+          <div class="sv-opt"><input type="checkbox" id="sv-showvar" checked><label for="sv-showvar">Mark the variant position (position only; no effect is shown)</label></div>
+          <div id="sv-sitetoggles"></div>
+        </fieldset>
+        <form id="sv-resform" class="sv-resform" aria-label="Residue lookup" novalidate>
+          <label for="sv-resnum">Residue number <span id="sv-resrange" class="meta"></span></label>
+          <div class="sv-row"><input id="sv-resnum" type="number" inputmode="numeric" step="1" autocomplete="off"><button type="submit" class="sv-btn" id="sv-resbtn">Show residue</button></div>
+          <p id="sv-resout" class="meta"></p>
+        </form>
+        <div id="sv-legend" class="sv-legend"></div>
+        <template id="sv-swatch-template"><svg width="44" height="14" viewBox="0 0 44 14" aria-hidden="true" focusable="false"><rect x="0" y="0" width="44" height="14" fill="none"></rect><line x1="3" y1="7" x2="41" y2="7"></line><line x1="3" y1="7" x2="41" y2="7"></line></svg></template>
+        <details id="sv-runs-details" class="sv-details" hidden>
+          <summary>Confidence and chains along the sequence, as tables</summary>
+          <div id="sv-runs"></div>
+        </details>
+      </section>
+
+      <section class="sv-card" aria-labelledby="sv-desc-h">
+        <h2 id="sv-desc-h">Text description of this view</h2>
+        <p id="sv-desc" class="sv-desc" aria-live="polite" aria-atomic="true">Nothing is loaded.</p>
+      </section>
+    </div>
+
+    <div class="sv-col">
+      <section class="sv-card" aria-labelledby="sv-prov-h">
+        <h2 id="sv-prov-h">What this is, and as of when</h2>
+        <dl id="sv-prov" class="sv-dl"></dl>
+        <ul id="sv-flags" class="sv-flags" aria-label="Flags" hidden></ul>
+      </section>
+
+      <section class="sv-card" aria-labelledby="sv-interest-h">
+        <h2 id="sv-interest-h">Highlighted residues</h2>
+        <div id="sv-interest"></div>
+      </section>
+
+      <section class="sv-card" aria-labelledby="sv-sites-h">
+        <h2 id="sv-sites-h">Candidate ligand-binding sites (predicted)</h2>
+        <div id="sv-sites"></div>
+      </section>
+
+      <section class="sv-card" aria-labelledby="sv-lig-h">
+        <h2 id="sv-lig-h">Hetero groups in the file</h2>
+        <details id="sv-ligands-details" class="sv-details" hidden>
+          <summary>List of hetero groups (not drawn)</summary>
+          <div id="sv-ligands"></div>
+        </details>
+      </section>
+
+      <section class="sv-card" aria-labelledby="sv-all-h">
+        <h2 id="sv-all-h">Residue table</h2>
+        <details id="sv-allres-details" class="sv-details" hidden>
+          <summary>All residues with a C-alpha atom</summary>
+          <div id="sv-allres"></div>
+        </details>
+      </section>
+
+      <section class="sv-card" aria-labelledby="sv-never-h">
+        <h2 id="sv-never-h">What this view does not show</h2>
+        <ul class="sv-list">
+          <li>A view is a hypothesis about geometry, not evidence of binding, mechanism or diagnosis.</li>
+          <li>The marker shows where the variant falls. No mutant structure is drawn or compared: predicted models barely change under heavy mutation.</li>
+          <li>A site is a prediction about geometry with a recall limit. A missing site is not a finding that there is no site.</li>
+          <li>A ligand position in a file is a predicted pose from the file. Co-folding models often reproduce training poses; similarity to training data and physical validity were not assessed, so the pose carries no ranking meaning and no score.</li>
+          <li>No docking, affinity or compound ranking is part of this viewer, and this page links to no such output.</li>
+          <li>Colour is never the only cue: each confidence band also has its own line pattern and letter code, and every fact is in a table.</li>
+        </ul>
+      </section>
+
+      <section class="sv-card" aria-labelledby="sv-keys-h">
+        <h2 id="sv-keys-h">Keyboard</h2>
+        <p class="meta" id="sv-keyintro"></p>
+        <table class="sv-keys"><caption>Keys for the structure view</caption><thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead><tbody id="sv-keymap"></tbody></table>
+        <p class="meta">Pointer: drag to rotate; click a residue to select it. The mouse wheel zooms only while the view has focus, so the page still scrolls. Moves are instant; nothing rotates or animates by itself.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="inner">
+    <p class="ruo-footer">Research use only. Not a medical device. Not for diagnosis.</p>
+    <p class="meta mono">Structure viewer 0.1.0 (IMP20): synthetic examples only; no network request.</p>
+    <p class="meta links"><a href="index.html">Genoarch analysis page</a></p>
+  </div>
+</footer>
+<script src="js/structview_parse.js"></script>
+<script src="data/structure_fixtures/fixtures.js"></script>
+<script src="js/structview.js"></script>
+</body>
+</html>
