@@ -38,7 +38,9 @@ def gov(**overrides: Any) -> dict[str, Any]:
     base: dict[str, Any] = {
         "governance_id": "gov_synth00201", "record_version": 1, "governance_hash": GOV_HASH, "data_class": "C2", "deid_method": "limited_data_set",
         "deployment_kind": "institution_hosted", "egress_ceiling": "E3", "processors_allowed": [], "generative_model_use": "none",
-        "contains": {"genotype_data": False, "phenotype_terms": True, "free_text": True, "dates": True, "images": False, "family_members": True, "includes_minors": True},
+        "contains": {
+            "genotype_data": False, "phenotype_terms": True, "free_text": True, "dates": True, "images": False, "family_members": True, "includes_minors": True,
+        },
         "reid_tau": 0.05,
     }
     for key, value in overrides.items():
@@ -49,10 +51,13 @@ def gov(**overrides: Any) -> dict[str, Any]:
     return base
 
 
-def request(text: Optional[str] = None, *, step: str = "E3", payload: str = "text", fields: Optional[dict] = None, texts: Optional[list] = None, **gov_overrides: Any) -> dict[str, Any]:
+def request(
+    text: Optional[str] = None, *, step: str = "E3", payload: str = "text", fields: Optional[dict] = None, texts: Optional[list] = None, **gov_overrides: Any,
+) -> dict[str, Any]:
     """A valid request mapping. `text` becomes one text with id note_1; `texts` replaces the list."""
     items = texts if texts is not None else ([{"id": "note_1", "lang": "en", "text": text}] if text is not None else [])
-    out: dict[str, Any] = {"case_id": "case_synth00201", "texts": items, "dest": {"step": step, "service": "platform_worker", "payload": payload}, "gov": gov(**gov_overrides)}
+    dest = {"step": step, "service": "platform_worker", "payload": payload}
+    out: dict[str, Any] = {"case_id": "case_synth00201", "texts": items, "dest": dest, "gov": gov(**gov_overrides)}
     if fields is not None:
         out["fields"] = fields
     return out
@@ -88,3 +93,18 @@ def small_corpus(records: list[tuple], *, corpus_id: str = "TEST-CORPUS", date: 
             closed |= ontology.closure_of(term) or set()
         recs.append(CorpusRecord(f"R{i + 1:06d}", frozenset(closed), frozenset(own), frozenset(genes), sex))
     return make_corpus(corpus_id, date, "toy", recs, ontology)
+
+
+def detections(ctx, text: str) -> list[tuple[str, str, str, str]]:
+    """`(surface, class, action, rule)` of every resolved detection in one text."""
+    from genoarch_privacy.detect import detect_text
+
+    return [(text[h.start:h.end], h.cls, h.action, h.rule) for h in detect_text(text, ctx.detect)]
+
+
+def redacted_at_e0(ctx, text: str, **kwargs) -> str:
+    """The redacted text of one note assessed at step E0, where no abstention applies."""
+    from genoarch_privacy.assess import assess
+
+    report = assess(request(text, step="E0", **kwargs), context=ctx)
+    return report.redacted[0].text

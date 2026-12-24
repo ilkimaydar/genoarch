@@ -1,8 +1,7 @@
 """PrivacyRequest: one negative test for each constraint, and the positive cases next to them."""
 import pytest
-from pydantic import ValidationError
-
 from genoarch_privacy.models import REQUEST_RULES, PrivacyRequest
+from pydantic import ValidationError
 
 from ._helpers import AT, deep, request
 
@@ -137,8 +136,13 @@ def test_pr_01_the_destination_may_not_pass_the_ceiling(step, ceiling, accepted)
             PrivacyRequest.model_validate(doc)
 
 
-@pytest.mark.parametrize(("name", "rule"), [("duplicate_text_ids", "PR-02"), ("as_of_not_a_date", "PR-03"), ("fields_too_deep", "PR-04"), ("fields_nan", "PR-04"),
-                                            ("case_id_digits_look_like_an_id", "PR-05"), ("processors_repeated", "PR-06")])
+@pytest.mark.parametrize(
+    ("name", "rule"),
+    [
+        ("duplicate_text_ids", "PR-02"), ("as_of_not_a_date", "PR-03"), ("fields_too_deep", "PR-04"), ("fields_nan", "PR-04"),
+        ("case_id_digits_look_like_an_id", "PR-05"), ("processors_repeated", "PR-06"),
+    ],
+)
 def test_cross_field_rules_name_their_id(name, rule):
     with pytest.raises(ValidationError, match=rule):
         PrivacyRequest.model_validate(BAD[name](deep(base())))
@@ -175,7 +179,8 @@ def test_a_nested_fields_object_within_the_limits_is_accepted():
 
 def test_validation_errors_never_repeat_the_input():
     secret = "Quinn-Secret-Surname-" + AT
-    for doc in (mutate("case_id", secret)(base()), mutate("texts.0.id", secret)(base()), mutate("dest.service", secret)(base()), mutate("gov.data_class", secret)(base())):
+    paths = ("case_id", "texts.0.id", "dest.service", "gov.data_class")
+    for doc in (mutate(path, secret)(base()) for path in paths):
         with pytest.raises(ValidationError) as caught:
             PrivacyRequest.model_validate(doc)
         assert "Surname" not in str(caught.value)

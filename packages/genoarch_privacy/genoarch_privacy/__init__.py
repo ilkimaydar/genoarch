@@ -20,14 +20,14 @@ from .corpus import (
 )
 from .fields import apply_fields, plan_fields
 from .keys import derive_account_key, log_view, new_case_id, scoped_hmac
-from .labels import LabelTable, build_label_table, default_label_table, load_index_label_table, synthetic_label_table
+from .labels import EMPTY_TABLE, LabelTable, build_label_table, default_label_table, load_index_label_table, synthetic_label_table
 from .models import PrivacyReport, PrivacyRequest
 from .synthetic import generate_notes, recall_report
 
 __all__ = [
-    "AssessContext", "CorpusIndex", "CorpusRecord", "DATE_POLICY", "HASH_SCOPE", "IndexOntology", "LabelTable", "MAX_LADDER_LEVEL", "PrivacyReport",
-    "PrivacyRequest", "SliceOntology", "TAU_CHOICES", "TAU_DEFAULT", "__version__", "apply_fields", "assess", "build_corpus_from_store", "build_label_table",
-    "default_context", "default_label_table", "derive_account_key", "dump_corpus", "generate_notes", "load_corpus", "load_fixture_corpus",
-    "load_index_label_table", "log_view", "make_context", "make_corpus", "new_case_id", "plan_fields", "recall_report", "scoped_hmac", "synthetic_label_table",
-    "with_options",
+    "AssessContext", "CorpusIndex", "CorpusRecord", "DATE_POLICY", "EMPTY_TABLE", "HASH_SCOPE", "IndexOntology", "LabelTable", "MAX_LADDER_LEVEL",
+    "PrivacyReport", "PrivacyRequest", "SliceOntology", "TAU_CHOICES", "TAU_DEFAULT", "__version__", "apply_fields", "assess", "build_corpus_from_store",
+    "build_label_table", "default_context", "default_label_table", "derive_account_key", "dump_corpus", "generate_notes", "load_corpus",
+    "load_fixture_corpus", "load_index_label_table", "log_view", "make_context", "make_corpus", "new_case_id", "plan_fields", "recall_report",
+    "scoped_hmac", "synthetic_label_table", "with_options",
 ]

@@ -31,7 +31,8 @@ GENERIC = frozenset(
     "reflex triad phenomenon atrophy palsy cyst myopathy neuropathy fistula ring line pupil hernia tumor tumour".split()
 )
 MIN_HEAD_LETTERS = 4
-EXTRACTOR_VERSION = "labels/1"
+MIN_LOWER_LABELS_FOR_HEAD_WORDS = 3  # a surname that is a head word is ordinary only when it appears lower-case in at least this many labels
+EXTRACTOR_VERSION = "labels/2"
 
 
 @dataclass(frozen=True)
@@ -90,12 +91,17 @@ def build_label_table(labels: Iterable[str], genes: Iterable[str], source: dict,
     label_list = list(labels)
     ordinary: set[str] = set()
     acronyms: set[str] = set()
+    lower_in_labels: dict[str, int] = {}  # number of labels in which a base form appears with a lower-case first letter
     for label in label_list:
+        seen: set[str] = set()
         for tok in tokens(label):
             if tok.surface[0].islower():
                 ordinary.add(base_form(tok.surface))
+                seen.add(base_form(tok.surface))
             elif is_all_caps(tok.surface) and 2 <= len(tok.surface) <= 8:
                 acronyms.add(tok.surface.upper())
+        for word in seen:
+            lower_in_labels[word] = lower_in_labels.get(word, 0) + 1
     frozen_ordinary = frozenset(ordinary)
     heads: set[tuple[str, ...]] = set()
     for label in label_list:
@@ -109,8 +115,11 @@ def build_label_table(labels: Iterable[str], genes: Iterable[str], source: dict,
         toks = tokens(label)
         if toks and is_capitalised(toks[0].surface) and not is_all_caps(toks[0].surface):
             initial_only.add(base_form(toks[0].surface))
-    head_first_words = {run[0] for run in heads if len(run) == 1}
-    vocabulary = frozenset(ordinary | {w for w in initial_only if w not in head_first_words})
+    # A word of an eponymous head is a name, not an ordinary word, unless labels use it in lower case often: one irregularly cased label
+    # ("Brachmann-De lange-like ...") must not turn a surname into vocabulary, or the bare surname would go unflagged.
+    head_words = {part for run in heads for part in run}
+    ordinary_words = {w for w in ordinary if w not in head_words or lower_in_labels.get(w, 0) >= MIN_LOWER_LABELS_FOR_HEAD_WORDS}
+    vocabulary = frozenset(ordinary_words | {w for w in initial_only if w not in head_words})
     gene_set = frozenset(g for g in genes if isinstance(g, str) and len(g) >= 2 and g != "-")
     max_len = max((len(h) for h in heads), default=0)
     sha = sha256_of(

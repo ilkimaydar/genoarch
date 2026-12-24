@@ -1,9 +1,8 @@
 """PrivacyReport: the contract shape and each cross-field rule RP-01 to RP-10, with a violating report for each."""
 import pytest
-from pydantic import ValidationError
-
 from genoarch_privacy import assess
 from genoarch_privacy.models import REPORT_RULES, PrivacyReport
+from pydantic import ValidationError
 
 from ._helpers import TERMS_A, load_example, phenopacket_fields, request
 
@@ -144,7 +143,8 @@ def test_rp_10_uncovered_needs_k_hat_zero(good):
     "changes",
     [
         {"effective_class": "C4"}, {"verdict": "maybe"}, {"label": "de_identified"}, {"label": "safe"}, {"risk__tau": 0.03}, {"risk__corpus_id": "has space"},
-        {"risk__k_hat": -1}, {"risk__score": 1.5}, {"spans": [{"text_id": "note_1", "start": 0, "end": 5, "cls": "FOO", "detector": "rule", "action": "replace"}]},
+        {"risk__k_hat": -1}, {"risk__score": 1.5},
+        {"spans": [{"text_id": "note_1", "start": 0, "end": 5, "cls": "FOO", "detector": "rule", "action": "replace"}]},
         {"spans": [{"text_id": "note_1", "start": 0, "end": 5, "cls": "NAME", "detector": "llm", "action": "replace"}]},
         {"spans": [{"text_id": "note_1", "start": 0, "end": 5, "cls": "NAME", "detector": "rule", "action": "delete"}]},
         {"field_actions": [{"path": "/a", "action": "erase", "rule": "x"}]}, {"extra": 1},

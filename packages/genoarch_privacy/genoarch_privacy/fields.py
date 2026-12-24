@@ -25,6 +25,12 @@ HGVS_TEXT = re.compile(
     r"(?<![A-Za-z0-9_])(?:(?:NM|NC|NP|NG|NR|XM|XR)_[0-9]+(?:\.[0-9]+)?:[cgmnpr]\.[^\s,;)]+|(?:ENST|ENSP|ENSG)[0-9]{6,}(?:\.[0-9]+)?:[cgmnpr]\.[^\s,;)]+"
     r"|[cgmnpr]\.[0-9_*+-]+(?:[ACGT]+>[ACGT]+|del|dup|ins|delins)[A-Za-z0-9]*)",
 )
+SAFE_CODE = re.compile(r"^[A-Za-z0-9_.:+-]{1,48}$")  # a short code: no space, so no sentence and no free-text name fits in it
+MAX_CODE_LIST = 24
+RESOURCE_KEYS = ("id", "name", "url", "namespacePrefix", "iriPrefix", "version")
+RESOURCE_NAME = re.compile(r"^[A-Za-z0-9 ().,_-]{1,120}$")
+RESOURCE_URL = re.compile(r"^https?://[A-Za-z0-9._~:/?#=&%+-]{1,190}$")
+CASESPEC_CODE_KEYS = ("schema_version", "created_year", "assembly", "inheritance_models", "prior_tests_status", "requested_stages", "engine_mode", "universe")
 PAYLOAD_FLAGS: dict[str, dict[str, bool]] = {
     "text": {"terms": False, "gene": False, "variants": False, "sex": False, "age": False},
     "hpo": {"terms": True, "gene": False, "variants": False, "sex": True, "age": True},
@@ -79,6 +85,59 @@ class FieldPlan:
     identifier_fields: int
     genomic: bool
     notices: tuple[str, ...] = field(default_factory=tuple)
+
+
+def _is_code(value: Any) -> bool:
+    """A number, a boolean, nothing, or a short code string."""
+    if value is None or isinstance(value, (bool, int, float)):
+        return True
+    return isinstance(value, str) and SAFE_CODE.match(value) is not None
+
+
+def _is_code_value(value: Any) -> bool:
+    """A code, or a short list of codes: the shape of every structural CaseSpec field that is passed on as written."""
+    if isinstance(value, list):
+        return len(value) <= MAX_CODE_LIST and all(_is_code(v) for v in value)
+    return _is_code(value)
+
+
+def _clean_resources(value: Any) -> list[dict[str, str]]:
+    """Ontology resource entries (`id`, `name`, `url`, `namespacePrefix`, `iriPrefix`, `version`) whose values have the shape of such a descriptor."""
+    out: list[dict[str, str]] = []
+    if not isinstance(value, list):
+        return out
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        entry: dict[str, str] = {}
+        for key in RESOURCE_KEYS:
+            text = item.get(key)
+            if not isinstance(text, str):
+                continue
+            ok = RESOURCE_NAME.match(text) if key == "name" else RESOURCE_URL.match(text) if key in ("url", "iriPrefix") else SAFE_CODE.match(text)
+            if ok:
+                entry[key] = text
+        if entry:
+            out.append(entry)
+    return out
+
+
+def _valid_feature_ids(phenopacket: Any) -> tuple[list[str], int]:
+    """HPO ids of the non-excluded features, and the number of non-excluded features whose id is not an HPO id."""
+    ids: list[str] = []
+    invalid = 0
+    features = phenopacket.get("phenotypicFeatures") if isinstance(phenopacket, dict) else None
+    if isinstance(features, list):
+        for feature in features:
+            if not isinstance(feature, dict) or feature.get("excluded"):
+                continue
+            node = feature.get("type")
+            ident = node.get("id") if isinstance(node, dict) else None
+            if isinstance(ident, str) and HPO_ID.match(ident):
+                ids.append(ident)
+            else:
+                invalid += 1
+    return ids, invalid
 
 
 def _present(container: Any, *keys: str) -> bool:
@@ -256,6 +315,16 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
             for key in ("createdBy", "submittedBy", "externalReferences", "updates"):
                 if key in meta:
                     rows.append(Row(f"/phenopacket/metaData/{key}", "drop", ROW_RULE))
+            if "resources" in meta:
+                if not flags["terms"]:
+                    rows.append(Row("/phenopacket/metaData/resources", "drop", PAYLOAD_NOTE[payload]))
+                elif _clean_resources(meta["resources"]) != meta["resources"]:
+                    rows.append(Row("/phenopacket/metaData/resources", "generalise", "only entries and values shaped like an ontology descriptor are kept"))
+            if "phenopacketSchemaVersion" in meta:
+                if not flags["terms"]:
+                    rows.append(Row("/phenopacket/metaData/phenopacketSchemaVersion", "drop", PAYLOAD_NOTE[payload]))
+                elif not _is_code(meta["phenopacketSchemaVersion"]):
+                    rows.append(Row("/phenopacket/metaData/phenopacketSchemaVersion", "drop", "value is not a short code"))
             for key in sorted(k for k in meta if k not in METADATA_KEYS):
                 rows.append(Row(f"/phenopacket/metaData/{key}", "drop", L0_RULE))
         for key in PHENOPACKET_DROPPED:
@@ -266,6 +335,9 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
     if isinstance(cs, dict):
         for key in sorted(k for k in cs if k not in CASESPEC_KEYS):
             rows.append(Row(f"/casespec/{key}", "drop", L0_RULE))
+        for key in CASESPEC_CODE_KEYS:
+            if key in cs and not _is_code_value(cs[key]):
+                rows.append(Row(f"/casespec/{key}", "drop", "value is not a short code"))
         if "case_id" in cs:
             rows.append(Row("/casespec/case_id", "replace", "random case id (F3-06)"))
         if "f1_case_ref" in cs:
@@ -308,6 +380,11 @@ def plan_fields(fields: Optional[dict[str, Any]], payload: str) -> FieldPlan:
     if isinstance(cs, dict) and isinstance(cs.get("variants"), list):
         variant_strings += len(cs["variants"])
     identifier_fields = sum(1 for path in IDENTIFIER_PATHS if _present(fields, *path))
+    if flags["terms"] and isinstance(pp, dict):
+        invalid = _valid_feature_ids(pp)[1]
+        if invalid:
+            noun, verb = ("features", "were") if invalid != 1 else ("feature", "was")
+            notices.append(f"{invalid} phenotypic {noun} without a valid HPO id {verb} left out of the payload")
     if age_released:
         notices.append("an age range is released with the view but the corpus index holds no age, so the score does not cover it")
     view = FieldView(terms=tuple(terms), genes=tuple(sorted(set(genes))), sex=sex, variant_strings=variant_strings, age_released=age_released)
@@ -334,10 +411,7 @@ def _clean_phenopacket(pp: dict[str, Any], payload: str, new_id: Callable[[], st
             s["taxonomy"] = subject["taxonomy"]
         out["subject"] = s
     if flags["terms"] and isinstance(pp.get("phenotypicFeatures"), list):
-        out["phenotypicFeatures"] = [
-            {"type": {"id": f["type"]["id"]}} for f in pp["phenotypicFeatures"]
-            if isinstance(f, dict) and not f.get("excluded") and isinstance(f.get("type"), dict) and isinstance(f["type"].get("id"), str)
-        ]
+        out["phenotypicFeatures"] = [{"type": {"id": ident}} for ident in _valid_feature_ids(pp)[0]]
     if flags["gene"] and "interpretations" in pp:
         symbols: list[str] = []
         _walk_symbols(pp["interpretations"], symbols)
@@ -347,9 +421,10 @@ def _clean_phenopacket(pp: dict[str, Any], payload: str, new_id: Callable[[], st
         m: dict[str, Any] = {}
         if isinstance(meta.get("created"), str) and re.match(r"^[0-9]{4}", meta["created"]):
             m["created"] = meta["created"][:4]
-        for key in ("resources", "phenopacketSchemaVersion"):
-            if key in meta:
-                m[key] = meta[key]
+        if "resources" in meta:
+            m["resources"] = _clean_resources(meta["resources"])
+        if "phenopacketSchemaVersion" in meta and _is_code(meta["phenopacketSchemaVersion"]):
+            m["phenopacketSchemaVersion"] = meta["phenopacketSchemaVersion"]
         out["metaData"] = m
     return out
 
@@ -366,13 +441,16 @@ def apply_fields(fields: Optional[dict[str, Any]], payload: str, new_id: Callabl
         c: dict[str, Any] = {}
         if "case_id" in cs:
             c["case_id"] = new_id()
-        for key in ("schema_version", "created_year", "assembly", "inheritance_models", "prior_tests_status", "requested_stages", "engine_mode", "universe"):
-            if key in cs:
+        for key in CASESPEC_CODE_KEYS:
+            if key in cs and _is_code_value(cs[key]):
                 c[key] = cs[key]
         if "knowledge_asof" in cs and isinstance(cs["knowledge_asof"], str):
             c["knowledge_asof"] = cs["knowledge_asof"][:4]
         if flags["terms"] and isinstance(cs.get("phenotype_terms"), list):
-            c["phenotype_terms"] = [t for t in cs["phenotype_terms"] if isinstance(t, dict) and t.get("status") == "present"]
+            c["phenotype_terms"] = [
+                {"hpo_id": t["hpo_id"], "status": "present"} for t in cs["phenotype_terms"]
+                if isinstance(t, dict) and t.get("status") == "present" and isinstance(t.get("hpo_id"), str) and HPO_ID.match(t["hpo_id"])
+            ]
         if flags["sex"] and "sex" in cs:
             c["sex"] = cs["sex"]
         if flags["variants"] and isinstance(cs.get("variants"), list):

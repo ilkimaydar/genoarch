@@ -88,7 +88,7 @@ AGE_RULES: tuple[TemporalRule, ...] = (
         flags="i", group=1, note="at 3 years, aged 12 months: the span is the number and unit",
     ),
     TemporalRule(
-        "T-AGE-BARE", "bare", _B + r"aged?[ ]*:?[ ]*(?:of[ ]+)?([0-9]{1,3})(?![0-9]|\.[0-9]|-[0-9]|[ ]?(?:" + _AGE_UNITS + r"))",
+        "T-AGE-BARE", "bare", _B + r"aged?[ ]*:?[ ]*(?:of[ ]+)?([0-9]{1,3})(?![0-9]|\.[0-9]|-[0-9]|\+|[ ]?(?:" + _AGE_UNITS + r"))",
         flags="i", group=1, note="age 7, aged: 7 (years assumed); the span is the number",
     ),
 )

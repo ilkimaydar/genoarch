@@ -1,6 +1,5 @@
 """Session fixtures: the detectors over the repository's own label table are built once (a few seconds); most tests use the small synthetic table."""
 import pytest
-
 from genoarch_privacy import default_context, load_fixture_corpus, make_context, synthetic_label_table
 
 

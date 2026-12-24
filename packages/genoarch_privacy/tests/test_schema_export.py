@@ -3,7 +3,6 @@ import json
 
 import jsonschema
 import pytest
-
 from genoarch_privacy import assess
 from genoarch_privacy.export import DEFAULT_DIR, SCHEMA_MODELS, check_json_schemas, export_json_schemas, json_schema, main, schema_text
 from genoarch_privacy.models import REPORT_RULES, REQUEST_RULES, PrivacyReport, PrivacyRequest
