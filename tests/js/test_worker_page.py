@@ -54,7 +54,8 @@ def test_the_button_runs_the_test_and_the_final_result_replaces_the_provisional_
     f = out["final"]
     assert f["data_status"] == "answered" and f["result_status"] == "answered"  # the Marfan-like example does not abstain (see test_refusal_state.py)
     assert f["null_status"] == "" and f["banner_hidden"] is True and f["export_disabled"] == [None, None, None] and f["copy_note"] in (None, "")
-    assert f["top_gene_row"] != WITHHELD and f["top_disease_row"] != WITHHELD and "model confidence" in f["top_gene_row"]
+    # IMP12 wording on the merged page (IMP19 wrote "model confidence").
+    assert f["top_gene_row"] != WITHHELD and f["top_disease_row"] != WITHHELD and "probability derived from disease posteriors" in f["top_gene_row"]
     assert f["open_world_row"].startswith("Better than random phenotype sets") and "Ranking updated." in (f["announce"] or "")
     assert f["z_cells"] and all(c != "" for c in f["z_cells"])
     # the keyboard user who pressed the button (which has gone with the notice) is put on the results heading, not left on the document

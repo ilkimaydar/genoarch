@@ -13,7 +13,8 @@ export function register(SCENARIOS, T) {
     await page.waitFor(() => /HPO/.test(text(d.getElementById("footer-versions"))) || d.getElementById("status").classList.contains("error"), 20000, "boot");
     // IMP12 (F05): the page starts with an empty list; choose the first example, as the page did by itself before (integration step, INT02).
     const first = d.querySelector('[data-example="marfan"]');
-    if (d.getElementById("results").hidden && first && !d.getElementById("status").classList.contains("error")) page.click(first);
+    const hasLink = /present=/.test(String(d.defaultView && d.defaultView.location ? d.defaultView.location.hash : "")); // a deep link starts its own analysis
+    if (!hasLink && d.getElementById("results").hidden && first && !d.getElementById("status").classList.contains("error")) page.click(first);
     await page.waitFor(() => !d.getElementById("results").hidden || d.getElementById("status").classList.contains("error"), 20000, "first ranking");
     await sleep(20);
   }
@@ -214,6 +215,8 @@ export function register(SCENARIOS, T) {
   SCENARIOS.small_screen_focus = async (spec) => {
     const page = await bootPage(Object.assign({ narrow: true }, spec));
     const d = page.document;
+    await page.waitFor(() => /HPO/.test(text(d.getElementById("footer-versions"))) || id(page, "status").classList.contains("error"), 20000, "boot");
+    const ex = d.querySelector('[data-example="marfan"]'); if (ex && page.qa("#term-list li").length === 0) page.click(ex); // IMP12: the page starts empty (integration step, INT02)
     await page.waitFor(() => page.qa("#term-list li").length > 0 || id(page, "status").classList.contains("error"), 20000, "the example list");
     d.querySelector("#term-list button[data-status='absent']").focus(); // a keyboard user is inside the list
     await page.waitFor(() => !id(page, "results").hidden, 20000, "first ranking");
