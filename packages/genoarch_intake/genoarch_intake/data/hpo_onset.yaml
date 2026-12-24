@@ -1,0 +1,210 @@
+# HPO onset classes with the age window of each (task IMP17, S19 backlog task 6: age to onset class).
+#
+# Source of every row: the term definition of the 22 descendants of Onset (HP:0003674) in the local `hp.json` of the HPO releases 2026-06-23 and
+# 2026-12-09, read on 2026-12-23 (the definitions are identical in the two files). The release 2026-09-01 named in the project notes was not on the
+# machine, so nothing here is verified against that exact file: UNVERIFIED for it. Ids and labels also match the onset classes of the intake page
+# (IMP06 `ONSET_CLASSES`). The `note` fields restate the windows in new words; they are not quotations.
+#
+# `basis: definition` means the age limits, and whether each limit is inclusive, are stated in the definition. `basis: pick` means the definition
+# gives the window in words only ("between 5 and 15 years", "within the first 28 days") and the inclusive or exclusive reading of a limit is a choice
+# made here: UNVERIFIED, a clinician or ontology owner should confirm it (owner decision D-S19-6 covers thresholds of this kind).
+#
+# Units are a pick too: a year is 365.25 days, a month is one twelfth of a year, a week is 7 days. Gestational windows are counted in days of
+# gestational age (weeks times 7 plus days) and apply only to a gestational age, never to an age after birth.
+format: genoarch-onset-class-table/1
+profile: hpo-onset-classes
+root: HP:0003674
+root_label: Onset
+sources:
+  - "HPO hp.json release 2026-06-23, definitions of the descendants of HP:0003674 (read 2026-12-23, local copy)"
+  - "HPO hp.json release 2026-12-09, same terms and definitions (read 2026-12-23, local copy)"
+  - "S19 - Case intake and completeness triage, section 7 (Phenopacket Store onset forms) and backlog task 6"
+unverified:
+  - "release 2026-09-01 of the HPO was not read"
+  - "every row with basis pick: the inclusive or exclusive reading of a limit"
+  - "year length 365.25 days and month length one twelfth of a year"
+  - "congenital onset read as the single age 0; neonatal onset as ages from 0 up to 28 days, where age 0 goes to congenital onset (the narrower class)"
+  - "ages between 15 and 16 years belong to no named child of pediatric onset; they are reported as pediatric onset with a flag"
+  - "gestational ages of 10 weeks 1 day to 10 weeks 6 days belong to no trimester class; they are reported as fetal onset with a flag"
+units:
+  day: 1
+  week: 7
+  month: "36525/1200"
+  year: "36525/100"
+classes:
+  - id: HP:0003577
+    label: Congenital onset
+    parents: [HP:0003674]
+    domain: postnatal
+    lower: {value: 0, unit: day, inclusive: true}
+    upper: {value: 0, unit: day, inclusive: true}
+    basis: pick
+    note: "Present at birth: read as the single age 0."
+  - id: HP:0003623
+    label: Neonatal onset
+    parents: [HP:0003674]
+    domain: postnatal
+    lower: {value: 0, unit: day, inclusive: true}
+    upper: {value: 28, unit: day, inclusive: false}
+    basis: pick
+    note: "Within the first 28 days of life; day 28 itself goes to infantile onset."
+  - id: HP:0410280
+    label: Pediatric onset
+    parents: [HP:0003674]
+    domain: postnatal
+    lower: {value: 28, unit: day, inclusive: true}
+    upper: {value: 16, unit: year, inclusive: false}
+    basis: pick
+    note: "Before 16 years, leaving out neonatal and congenital onset, so it starts where neonatal onset ends."
+  - id: HP:0003593
+    label: Infantile onset
+    parents: [HP:0410280]
+    domain: postnatal
+    lower: {value: 28, unit: day, inclusive: true}
+    upper: {value: 1, unit: year, inclusive: false}
+    basis: pick
+    note: "From 28 days up to one year of life."
+  - id: HP:0011463
+    label: Childhood onset
+    parents: [HP:0410280]
+    domain: postnatal
+    lower: {value: 1, unit: year, inclusive: true}
+    upper: {value: 5, unit: year, inclusive: false}
+    basis: pick
+    note: "From 1 year up to 5 years."
+  - id: HP:0003621
+    label: Juvenile onset
+    parents: [HP:0410280]
+    domain: postnatal
+    lower: {value: 5, unit: year, inclusive: true}
+    upper: {value: 15, unit: year, inclusive: true}
+    basis: pick
+    note: "From 5 years to 15 years; the definition does not say whether 15 is included, and an age above 15 and below 16 years has no named child class."
+  - id: HP:0003581
+    label: Adult onset
+    parents: [HP:0003674]
+    domain: postnatal
+    lower: {value: 16, unit: year, inclusive: true}
+    upper: null
+    basis: definition
+    note: "Age 16 years or later."
+  - id: HP:0011462
+    label: Young adult onset
+    parents: [HP:0003581]
+    domain: postnatal
+    lower: {value: 16, unit: year, inclusive: true}
+    upper: {value: 40, unit: year, inclusive: false}
+    basis: pick
+    note: "Between 16 and 40 years; its three children stop at under 40, so 40 is read as middle age."
+  - id: HP:0025708
+    label: Early young adult onset
+    parents: [HP:0011462]
+    domain: postnatal
+    lower: {value: 16, unit: year, inclusive: true}
+    upper: {value: 19, unit: year, inclusive: false}
+    basis: definition
+    note: "At least 16 and under 19 years."
+  - id: HP:0025709
+    label: Intermediate young adult onset
+    parents: [HP:0011462]
+    domain: postnatal
+    lower: {value: 19, unit: year, inclusive: true}
+    upper: {value: 25, unit: year, inclusive: false}
+    basis: definition
+    note: "At least 19 and under 25 years."
+  - id: HP:0025710
+    label: Late young adult onset
+    parents: [HP:0011462]
+    domain: postnatal
+    lower: {value: 25, unit: year, inclusive: true}
+    upper: {value: 40, unit: year, inclusive: false}
+    basis: definition
+    note: "At least 25 and under 40 years."
+  - id: HP:0003596
+    label: Middle age onset
+    parents: [HP:0003581]
+    domain: postnatal
+    lower: {value: 40, unit: year, inclusive: true}
+    upper: {value: 60, unit: year, inclusive: true}
+    basis: pick
+    note: "From 40 to 60 years; 60 is read as included because late onset starts after 60."
+  - id: HP:0003584
+    label: Late onset
+    parents: [HP:0003581]
+    domain: postnatal
+    lower: {value: 60, unit: year, inclusive: false}
+    upper: null
+    basis: definition
+    note: "After the age of 60 years."
+  - id: HP:0030674
+    label: Antenatal onset
+    parents: [HP:0003674]
+    domain: gestational
+    lower: {value: 0, unit: day, inclusive: true}
+    upper: null
+    basis: pick
+    note: "Any time before birth, so any gestational age."
+  - id: HP:0011460
+    label: Embryonal onset
+    parents: [HP:0030674]
+    domain: gestational
+    lower: {value: 0, unit: day, inclusive: true}
+    upper: {value: 10, unit: week, inclusive: true}
+    basis: pick
+    note: "Up to 8 weeks after fertilisation, which the definition equates with 10 weeks of gestation."
+  - id: HP:0011461
+    label: Fetal onset
+    parents: [HP:0030674]
+    domain: gestational
+    lower: {value: 10, unit: week, inclusive: false}
+    upper: null
+    basis: pick
+    note: "Before birth and after the embryonal period (after 10 weeks of gestation)."
+  - id: HP:0034199
+    label: Late first trimester onset
+    parents: [HP:0011461]
+    domain: gestational
+    lower: {value: 11, unit: week, inclusive: true}
+    upper: {value: 97, unit: day, inclusive: true}
+    basis: definition
+    note: "11 weeks 0 days to 13 weeks 6 days of gestation, both included (97 days)."
+  - id: HP:0034198
+    label: Second trimester onset
+    parents: [HP:0011461]
+    domain: gestational
+    lower: {value: 14, unit: week, inclusive: true}
+    upper: {value: 195, unit: day, inclusive: true}
+    basis: definition
+    note: "14 weeks 0 days to 27 weeks 6 days of gestation, both included (195 days)."
+  - id: HP:0034197
+    label: Third trimester onset
+    parents: [HP:0011461]
+    domain: gestational
+    lower: {value: 28, unit: week, inclusive: true}
+    upper: null
+    basis: definition
+    note: "28 weeks 0 days of gestation and later."
+  - id: HP:4000040
+    label: Puerpural onset
+    parents: [HP:0003674]
+    domain: event
+    lower: null
+    upper: null
+    basis: definition
+    note: "During childbirth or the period right after it: an event, not an age window."
+  - id: HP:6000314
+    label: Perimenopausal onset
+    parents: [HP:0003674]
+    domain: event
+    lower: null
+    upper: null
+    basis: definition
+    note: "Shortly before the menopause: an event, not an age window."
+  - id: HP:6000315
+    label: Postmenopausal onset
+    parents: [HP:0003674]
+    domain: event
+    lower: null
+    upper: null
+    basis: definition
+    note: "After the menopause: an event, not an age window."

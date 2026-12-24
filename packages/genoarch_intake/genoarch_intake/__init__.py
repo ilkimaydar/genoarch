@@ -10,9 +10,11 @@ from ._version import __version__
 from .bridge import BridgeResult, convert, convert_text, triage_file
 from .engine import RuleEngine, triage, triage_raw
 from .expr import ExprError, evaluate, parse
+from .onset import OnsetResolution, classify_age, classify_gestational_age, not_yet_expected, resolve_onset
 from .table import RuleTable, TableError, compile_table, default_table, load_table
 
 __all__ = [
-    "BridgeResult", "ExprError", "RuleEngine", "RuleTable", "TableError", "__version__", "compile_table", "convert", "convert_text", "default_table",
-    "evaluate", "load_table", "parse", "triage", "triage_file", "triage_raw",
+    "BridgeResult", "ExprError", "OnsetResolution", "RuleEngine", "RuleTable", "TableError", "__version__", "classify_age", "classify_gestational_age",
+    "compile_table", "convert", "convert_text", "default_table", "evaluate", "load_table", "not_yet_expected", "parse", "resolve_onset", "triage",
+    "triage_file", "triage_raw",
 ]
