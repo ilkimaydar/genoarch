@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-models"
+version = "0.1.0"
+description = "Genoarch model and service adapter layer: capability registry, licence and operator gate, key-handling interfaces, offline adapter contracts (research use only; never a live call)"
+requires-python = ">=3.10"
+# pydantic: the repository's own floor, tested with 2.14.4 only. genoarch-schema is the sibling package in this repository (canonical JSON and hashing);
+# install it first (pip install -e packages/genoarch_schema) or put both package directories on sys.path as conftest.py does.
+dependencies = ["pydantic>=2.5", "genoarch-schema"]
+
+[project.optional-dependencies]
+# tests and tooling only; floors are the major versions the tests ran with (hypothesis 6.177)
+test = ["pytest>=8", "hypothesis>=6"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_models*"]
+
+[tool.setuptools.package-data]
+genoarch_models = ["data/*.json", "fixtures/*.json"]
