@@ -48,6 +48,27 @@ SCENARIOS.paste_plans = (spec) => {
   return out;
 };
 
+// F11: term names or synonyms that more than one term carries (exact match), found by scanning the index.
+SCENARIOS.ambiguous_labels = (spec) => {
+  const { engine } = load(spec), kb = engine.kb, found = [], seen = new Set();
+  for (let i = 0; i < kb.names.length && found.length < (spec.limit || 3); i++) {
+    for (const label of [kb.names[i]].concat(kb.synonyms[i])) {
+      const key = label.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const hits = engine.exactTerms(label);
+      if (hits.length > 1) { found.push({ label, ids: hits.map((h) => kb.termIds[h.i]), names: hits.map((h) => kb.names[h.i]) }); break; }
+    }
+  }
+  return found;
+};
+
+// F11: every term id and label of the index that the fuzz test may use, so the test can check that nothing outside it was added.
+SCENARIOS.term_ids = (spec) => {
+  const { engine } = load(spec);
+  return { ids: engine.kb.termIds.slice(), names: engine.kb.names.slice(), alt: Array.from(engine.kb.altMap.keys()) };
+};
+
 async function main() {
   const [name, specPath] = process.argv.slice(2);
   const spec = specPath ? JSON.parse(readFileSync(specPath, "utf8")) : {};

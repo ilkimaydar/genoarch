@@ -566,6 +566,22 @@
       return out.slice(0, limit).map(([tier, , , i, syn]) => Object.assign(this.termLabel(i), { synonym: syn, ic: kb.ic[i], n_diseases: kb.cnt[i],
         match: tier < 0 ? "id" : (syn ? "synonym" : "name") }));
     }
+
+    // F11: the terms whose name is exactly `label` (ignoring case and extra spaces) or, when no name matches, whose synonym is. Used to read a pasted
+    // list with one term name per line. Several terms can share a synonym; the caller decides what to do then.
+    exactTerms(label) {
+      const kb = this.kb, norm = (x) => String(x).trim().replace(/\s+/g, " ").toLowerCase(), q = norm(label == null ? "" : label);
+      if (!q) return [];
+      if (!this._exact) {
+        const byName = new Map(), bySyn = new Map();
+        const put = (m, key, i) => { key = norm(key); const a = m.get(key); if (!a) m.set(key, [i]); else if (a[a.length - 1] !== i) a.push(i); };
+        kb.names.forEach((nm, i) => { put(byName, nm, i); for (const syn of kb.synonyms[i]) put(bySyn, syn, i); });
+        this._exact = { byName, bySyn };
+      }
+      const named = this._exact.byName.get(q);
+      if (named) return named.map((i) => ({ i, via: "name" }));
+      return (this._exact.bySyn.get(q) || []).map((i) => ({ i, via: "synonym" }));
+    }
   }
 
   async function decodeIndexBytes(bytes) {
@@ -659,7 +675,7 @@
   // A list paste never changes the status of a term already listed. A Phenopacket states each feature as present or excluded, so it does.
   function finishPlan(plan, entries, current, intro) {
     for (const e of entries.values()) {
-      const had = current.get(e.id), term = { id: e.id, name: e.name, status: e.status, input_id: e.input_id };
+      const had = current.get(e.id), term = { id: e.id, name: e.name, status: e.status, input_id: e.input_id || null, matched: e.matched || null };
       if (had === undefined) plan.add.push(Object.assign(term, { existing: false }));
       else if (had === e.status) plan.already.push(e.id);
       else if (plan.kind === "phenopacket") { plan.add.push(Object.assign(term, { existing: true })); plan.changed.push({ id: e.id, name: e.name, from: had, to: e.status }); }
@@ -667,13 +683,14 @@
     }
     const fresh = plan.add.filter((a) => !a.existing), nAbsent = fresh.filter((a) => a.status === "absent").length;
     const total = current.size + fresh.length, parts = [];
+    const show = (a) => `${a.name} (${a.id}${a.input_id ? `, replaces ${a.input_id}` : ""}${a.matched ? `, from the synonym “${clip(a.matched, 40)}”` : ""})`;
     if (intro) parts.push(intro);
     if (fresh.length) {
       parts.push(`Added ${plural(fresh.length, "phenotype")}${plan.kind === "phenopacket" ? ` (${fresh.length - nAbsent} present, ${nAbsent} absent)` : ""}: ` +
-        `${withMore(fresh.map((a) => `${a.name} (${a.id})`), 6)}.`);
+        `${withMore(fresh.map(show), 6)}.`);
     } else parts.push("No phenotype was added.");
     if (plan.changed.length) parts.push(`Changed ${plural(plan.changed.length, "phenotype")} already in the list: ${withMore(plan.changed.map((c) => `${c.name} (${c.id}) from ${cap(c.from)} to ${cap(c.to)}`), 6)}.`);
-    if (plan.kept.length) parts.push(`Left as they are: ${withMore(plan.kept.map((k) => `${k.name} (${k.id}) stays ${cap(k.status)}`), 6)}.`);
+    if (plan.kept.length) parts.push(`Already in the list with another status and left as they are: ${withMore(plan.kept.map((k) => `${k.name} (${k.id}) stays ${cap(k.status)}`), 6)}.`);
     if (plan.already.length) parts.push(`${plural(plan.already.length, "phenotype")} ${plan.already.length === 1 ? "was" : "were"} already in the list.`);
     if (plan.counts.repeated) parts.push(`${plural(plan.counts.repeated, "repeated entry", "repeated entries")} counted once.`);
     if (plan.skipped.length) parts.push(`Skipped ${plural(plan.skipped.length, "entry", "entries")}: ${withMore(plan.skipped.map((s) => `${s.token} (${s.reason})`), 12)}.`);
@@ -720,6 +737,101 @@
     return finishPlan(plan, entries, current, `Read a Phenopacket with ${plural(plan.counts.entries, "phenotypic feature")}.`);
   }
 
+  // F11: a pasted list. Every entry is read, added or skipped with a reason, and the plan says which: nothing is dropped without a word.
+  // What is an entry: on a line that holds HPO identifiers, each identifier; on a line without one, the whole line read as a term name or synonym
+  // (exact match only; a line with a comma is tried whole first, then part by part). One free-text phrase with no identifier is not a list: it is
+  // left to the search box. Negation is not read: a line that says "no ..." or "absent" is skipped, never added as present.
+  const NEGATION = new Set(["no", "not", "non", "without", "absent", "absence", "never", "none", "denies", "denied", "deny", "negative", "lack", "lacks",
+    "lacking", "free", "excluded", "ruled", "nil"]);
+  const hasNegation = (s) => (String(s).toLowerCase().match(/[a-z]+/g) || []).some((w) => NEGATION.has(w));
+  const NEGATION_REASON = "it says the finding is absent, and Genoarch does not read negation in text; add the finding itself and press Absent";
+
+  // One line cut into tokens, each with a kind: hp (a valid-looking HPO identifier, also a bare 7-digit number), bad_hp (starts like one, is not one),
+  // other_id (another identifier such as OMIM:154700), number (digits of another length), ignore (the words HP or HPO alone), word.
+  function scanLine(line) {
+    const s = String(line)
+      .replace(/https?:\/\/[^\s,;|"'`<>()[\]{}]+/gi, (u) => { const m = /\bHPO?[:_]\d+/i.exec(u); return m ? ` ${m[0]} ` : ` ${u} `; }) // an address becomes the id in it
+      .replace(/\b([A-Za-z][A-Za-z0-9]*)\s*([:_])\s+(?=\d)/g, "$1$2"); // "HP: 0001166" is one token
+    return s.split(/[\s,;|"'`()[\]{}<>]+/).map((x) => x.replace(/[.:!?]+$/, "")).filter(Boolean).map((text) => {
+      let m;
+      if ((m = /^HPO?[:_]?(\d+)$/i.exec(text))) return m[1].length <= 7 ? { text, kind: "hp", id: "HP:" + m[1].padStart(7, "0") } : { text, kind: "bad_hp" };
+      if (/^\d{7}$/.test(text)) return { text, kind: "hp", id: "HP:" + text };
+      if (/^\d+$/.test(text)) return { text, kind: "number" };
+      if (/^HPO?$/i.test(text)) return { text, kind: "ignore" };
+      if (/^HPO?[:_]/i.test(text)) return { text, kind: "bad_hp" };
+      if ((m = /^([A-Za-z][A-Za-z0-9]*)[:_]\d+$/.exec(text))) return { text, kind: "other_id", prefix: m[1] };
+      return { text, kind: "word" };
+    });
+  }
+
+  function planList(engine, t, current) {
+    const lines = t.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+    if (!lines.length) return { intercept: false };
+    const single = lines.length === 1, plan = newPlan("list"), entries = new Map(), seenSkips = new Set();
+    const skip = (token, reason) => {
+      plan.counts.entries++;
+      const key = String(token).toLowerCase() + "\u0000" + reason;
+      if (seenSkips.has(key)) { plan.counts.repeated++; return; }
+      seenSkips.add(key);
+      plan.skipped.push({ token: clip(token, 40), reason });
+    };
+    const take = (i, token, input_id, matched) => {
+      plan.counts.entries++;
+      const id = engine.kb.termIds[i];
+      if (entries.has(id)) { plan.counts.repeated++; return; }
+      entries.set(id, { id, name: engine.kb.names[i], status: "present", input_id: input_id || null, matched: matched || null });
+    };
+    const labelEntry = (label) => {
+      const hits = engine.exactTerms(label);
+      if (hits.length === 1) take(hits[0].i, label, null, hits[0].via === "synonym" ? label : null);
+      else if (hits.length > 1) skip(label, `it matches ${hits.length} terms (${withMore(hits.slice(0, 3).map((h) => engine.kb.names[h.i]), 3)}); type it in the box to choose one`);
+      else if (hasNegation(label)) skip(label, NEGATION_REASON);
+      else skip(label, "no term has exactly this name or synonym");
+    };
+    for (const line of lines) {
+      const toks = scanLine(line);
+      // A number of another length is reported as an identifier written without its prefix ("1166") only on a line that has no words; beside words
+      // ("5 episodes", "noted at age 3") it is part of the text.
+      const hasWord = toks.some((x) => x.kind === "word");
+      for (const x of toks) if (x.kind === "number" && hasWord) x.kind = "word";
+      const words = toks.filter((x) => x.kind === "word"), idish = toks.filter((x) => x.kind !== "word" && x.kind !== "ignore");
+      if (idish.length) {
+        const negated = hasNegation(words.map((x) => x.text).join(" "));
+        for (const x of idish) {
+          if (x.kind === "bad_hp") skip(x.text, "not a valid HPO identifier");
+          else if (x.kind === "number") skip(x.text, "a number without the HP: prefix; HPO identifiers look like HP:0001166");
+          else if (x.kind === "other_id") skip(x.text, `not an HPO identifier (${x.prefix} names another kind of record)`);
+          else if (negated) skip(x.text, NEGATION_REASON);
+          else {
+            const [i, st] = engine.resolve(x.id);
+            if (i === null) skip(x.text, skipReason(engine, x.id, st)); else take(i, x.text, st === "alt" ? x.id : null, null);
+          }
+        }
+        // Words beside identifiers: the label of a single identifier is not an entry; any other text is reported, not dropped.
+        const only = idish.length === 1 && idish[0].kind === "hp" ? engine.resolve(idish[0].id)[0] : null;
+        const label = words.map((x) => x.text).join(" ").toLowerCase();
+        const isLabel = only !== null && label && (engine.kb.names[only].toLowerCase() === label || engine.kb.synonyms[only].some((y) => y.toLowerCase() === label));
+        if (words.length && !negated && !isLabel && (single || idish.length >= 2)) {
+          const runs = []; let run = [];
+          for (const x of toks) { if (x.kind === "word") run.push(x.text); else if (x.kind !== "ignore" && run.length) { runs.push(run.join(" ")); run = []; } }
+          if (run.length) runs.push(run.join(" "));
+          for (const r of runs) skip(r, "text that is not an HPO identifier");
+        }
+        continue;
+      }
+      const label = line.replace(/^\s*(?:[-*•–·]|\(?\d+[.)])\s+/, "").replace(/[.;:,\s]+$/, "").replace(/[ \u00a0]+/g, " "); // tabs stay: they cut a line into names
+      if (!/[A-Za-z0-9]/.test(label)) continue; // a line of bullets or dashes is not an entry
+      const parts = engine.exactTerms(label).length || !/[,;|\t]/.test(label) ? [label] : label.split(/\s*[,;|\t]\s*/).filter(Boolean);
+      // One line with no identifier is typed into the box, where the search shows what matches. It is a list only when it is cut at commas, semicolons
+      // or tabs into at least two exact term names.
+      if (single && !(parts.length > 1 && parts.filter((x) => engine.exactTerms(x).length).length > 1)) return { intercept: false };
+      for (const part of parts) labelEntry(part);
+    }
+    if (!plan.counts.entries) return { intercept: false };
+    if (plan.skipped.some((x) => x.reason.startsWith("no term has exactly"))) plan.notes.push("Type a name in the search box to see the terms it matches.");
+    return finishPlan(plan, entries, current, plan.counts.entries > 1 ? `Read ${plural(plan.counts.entries, "entry", "entries")}.` : "");
+  }
+
   // What a paste would do. `current` is a Map of the listed terms (canonical id to "present" or "absent"). Returns { intercept: false } when the
   // paste should go into the search box as usual. JSON that cannot be read is reported and never loaded: a Phenopacket whose text is damaged must not
   // fall through to a plain id scan, which would add its excluded features as present.
@@ -731,7 +843,7 @@
       if (/"(?:phenotypicFeatures|excluded)"\s*:/.test(t)) {
         return refusePlan("The pasted text contains Phenopacket fields (phenotypicFeatures or excluded) but is not a JSON object, so it was not read. Paste the whole Phenopacket, from its first { to its last }. Nothing was added.");
       }
-      return { intercept: false };
+      return planList(engine, t, current);
     }
     let doc;
     try { doc = JSON.parse(t); } catch (e) {

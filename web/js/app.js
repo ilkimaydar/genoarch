@@ -224,6 +224,9 @@
     const res = state.result, u = res.uncertainty, ow = u.open_world, s = res.settings;
     const abstained = res.status === "abstained";
     const warn = res.query.warnings.concat(res.query.unresolved.map((x) => `${x.input} was not used (${x.status.replace("_", " ")}).`));
+    // F11: the engine says that ancestors were folded into more specific terms; the page also names them.
+    const used = new Set((res.query.present_used || []).map((x) => x.id)), folded = res.query.present_used ? res.query.present.filter((x) => !used.has(x.id)) : [];
+    if (folded.length) warn.push(`Folded: ${folded.map((x) => `${x.name} (${x.id})`).join("; ")}.`);
     setStatus(warn.join(" "));
     $("#results").hidden = false;
     const g = res.genes[0], d = res.diseases[0];
@@ -320,19 +323,12 @@
       paint(); list.hidden = false; input.setAttribute("aria-expanded", "true");
     };
     input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(refresh, 90); });
-    input.addEventListener("paste", (e) => { // a pasted Phenopacket, or a list of HPO ids (comma, space or line separated), adds every term at once
+    input.addEventListener("paste", (e) => { // a pasted Phenopacket, or a list of ids or term names, adds every term at once and says what it did (F10, F11)
       const text = (e.clipboardData && e.clipboardData.getData("text")) || "";
       if (!state.engine) return;
       const plan = GE.planPaste(state.engine, text, new Map(state.terms.map((t) => [t.id, t.status])));
-      if (plan.intercept) { e.preventDefault(); applyPlan(plan); return; } // F10: Phenopacket JSON, or JSON that cannot be read, is never typed into the box
-      const ids = text.match(/\bHP[:_]\d{1,7}\b/gi) || [];
-      if (ids.length < 2) return; // a single term or free text pastes as usual
-      e.preventDefault();
-      for (const id of new Set(ids.map((x) => GE.normalizeHpoId(x)))) {
-        const [i] = state.engine.resolve(id); // unknown ids and non-phenotype terms are skipped
-        if (i !== null && !state.terms.some((t) => t.id === state.engine.kb.termIds[i])) addTermQuiet(id, "present");
-      }
-      renderTerms(); schedule();
+      if (!plan.intercept) return; // one phrase without an identifier is typed into the box as usual
+      e.preventDefault(); applyPlan(plan);
     });
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && timer !== null) { clearTimeout(timer); refresh(); } // a pasted id followed at once by Enter must not be dropped by the debounce

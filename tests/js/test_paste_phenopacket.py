@@ -200,10 +200,15 @@ def test_a_code_fence_and_a_byte_order_mark_around_the_json_are_read(pure):
         assert status_of(plan) == {SEIZURE: "absent"}, name
 
 
-@pytest.mark.parametrize("text", ["", "   ", "arachnodactyly", "HP:0001166", "HP:0001166, HP:0001083", "HP:0001166\nHP:0001083", "no seizures",
-                                  "[HP:0001166, HP:0001083]", '["HP:0001166"]'])
-def test_text_that_is_not_json_is_left_to_the_ordinary_paste(pure, text):
+@pytest.mark.parametrize("text", ["", "   ", "arachnodactyly", "no seizures"])
+def test_free_text_that_is_not_json_is_left_to_the_ordinary_paste(pure, text):
     assert plan_of(pure, text) == {"intercept": False}
+
+
+@pytest.mark.parametrize("text", ["HP:0001166", "HP:0001166, HP:0001083", "HP:0001166\nHP:0001083", "[HP:0001166, HP:0001083]", '["HP:0001166"]'])
+def test_a_list_of_identifiers_is_not_mistaken_for_a_phenopacket(pure, text):
+    plan = plan_of(pure, text)
+    assert plan["intercept"] is True and plan["kind"] == "list" and all(a["status"] == "present" for a in plan["add"])
 
 
 # ---------------------------------------------------------------- the page
