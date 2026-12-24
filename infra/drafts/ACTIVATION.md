@@ -73,7 +73,7 @@ Shield scan or a real-browser test. Nothing in this repository changes that unti
 ## The repository secret `HF_TOKEN` (owner step; decision 2 of `docs/ARCHITECTURE-HF.md` section 8)
 
 No workflow in this repository or in `infra/drafts/` reads the secret `HF_TOKEN` any more (the Hugging Face Space is converted by hand, and
-`tests/core/test_release_hygiene.py` fails if a Pages or release workflow names it). A secret that nothing reads is a standing risk, so the plan is to delete it
+`tests/core/test_release_hygiene.py` fails if any workflow file in `.github/workflows/` or `infra/drafts/`, the Pages and release workflows included, names it). A secret that nothing reads is a standing risk, so the plan is to delete it
 unless the owner wants to keep it for a future promotion job. Only the owner can do this; no agent has the secret or may touch it.
 
 1. Decide: delete, or keep for a promotion job (`docs/ARCHITECTURE-HF.md` section 8, decision 2). If you keep it, write the reason and the job's name in `CHANGELOG.md`.

@@ -221,3 +221,43 @@ def test_this_file_does_not_spell_the_proxy_strings_in_one_piece():
     source = Path(__file__).read_text(encoding="utf-8").lower()
     for needle in ("ez" + "pro" + "xy", "idm" + "." + "oc" + "lc", "idm" + "\\." + "oc" + "lc"):
         assert needle not in source, "a stop string is spelled in one piece"
+
+
+# FIX05 item 3 (CLOSE17 N17-04): infra/drafts/ACTIVATION.md names this file as the check that no Pages or release workflow reads the secret HF_TOKEN.
+# test_hf_workflow_cannot_publish_the_static_build reads only hf-space.yml for that name; the check below reads every workflow file in use or drafted.
+WORKFLOW_FOLDERS = [ROOT / ".github" / "workflows", ROOT / "infra" / "drafts"]
+
+
+def workflow_files_naming(name: str, folders: list[Path]) -> list[str]:
+    return [f"{p.parent.name}/{p.name}" for folder in folders for p in sorted(folder.glob("*.yml")) if name in p.read_text(encoding="utf-8")]
+
+
+def test_no_workflow_file_in_use_or_drafted_names_the_secret_hf_token():
+    read = [p for folder in WORKFLOW_FOLDERS for p in folder.glob("*.yml")]
+    assert len(read) >= 4, read  # not vacuous: the four workflows in use at least (the drafts leave infra/drafts when they are activated)
+    assert {"pages.yml", "hf-space.yml"} <= {p.name for p in read}
+    assert workflow_files_naming("HF_TOKEN", WORKFLOW_FOLDERS) == []
+
+
+def test_the_secret_check_flags_a_planted_line_in_a_temporary_copy(tmp_path):
+    copy = tmp_path / "workflows"
+    copy.mkdir()
+    for source in (ROOT / ".github" / "workflows").glob("*.yml"):
+        (copy / source.name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+    assert workflow_files_naming("HF_TOKEN", [copy]) == []
+    for victim in ("pages.yml", "ci.yml"):  # the Pages workflow and the one that runs on every push
+        planted = copy / victim
+        original = planted.read_text(encoding="utf-8")
+        planted.write_text(original + "      HF_TOKEN: ${{ secrets.HF_TOKEN }}\n", encoding="utf-8")
+        assert workflow_files_naming("HF_TOKEN", [copy]) == [f"workflows/{victim}"], victim
+        planted.write_text(original, encoding="utf-8")
+    assert workflow_files_naming("HF_TOKEN", [copy]) == []
+
+
+def test_the_activation_guide_says_which_workflow_files_this_test_reads():
+    guide_path = ROOT / "infra" / "drafts" / "ACTIVATION.md"
+    if not guide_path.is_file():
+        pytest.skip("ACTIVATION.md is not in infra/drafts/ (activated and removed)")
+    guide = re.sub(r"\s+", " ", guide_path.read_text(encoding="utf-8"))
+    sentence = guide.split("tests/core/test_release_hygiene.py", 1)[1].split(")", 1)[0]
+    assert ".github/workflows/" in sentence and "infra/drafts/" in sentence, sentence
