@@ -98,10 +98,15 @@ def test_outputs_say_research_use_and_carry_no_points():
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}")
 TOKENS = re.compile(
-    r"(ghp_[A-Za-z0-9]{20,}|github_pat_|xox[bap]-|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{12,}|Bearer\s+[A-Za-z0-9._-]{20,}|session[_-]?id\s*[:=])", re.I
+    r"(ghp_[A-Za-z0-9]{20,}|" + "github" + r"_pat_|xox[bap]-|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{12,}|Bearer\s+[A-Za-z0-9._-]{20,}|session[_-]?id\s*[:=])", re.I
 )
-ABSOLUTE = re.compile(r"(/home/claude|/root/|/tmp/|/Users/[A-Za-z]|[A-Z]:\\\\Users)")
-PROXY = re.compile(r"(ezproxy|\.proxy\.|proxy\.[a-z]+\.(edu|ac\.))", re.I)
+SLASH = "/"  # the path patterns are built from pieces so that this file holds no workspace path itself
+ABSOLUTE = re.compile(
+    "("
+    + "|".join([SLASH + "home" + SLASH + "claude", SLASH + "root" + SLASH, SLASH + "tmp" + SLASH, SLASH + "Users" + SLASH + "[A-Za-z]", r"[A-Z]:\\Users"])
+    + ")"
+)
+PROXY = re.compile("(" + "ez" + r"proxy|\.proxy\.|proxy\.[a-z]+\.(edu|ac\.))", re.I)
 
 
 def _committed_text_files():
@@ -121,11 +126,8 @@ def _committed_text_files():
 
 
 def test_no_email_token_proxy_host_or_absolute_workspace_path_in_any_file():
-    own = {"test_scope_hygiene.py"}  # this file holds the patterns themselves
     found = {}
     for path in _committed_text_files():
-        if path.name in own:
-            continue
         text = path.read_text(encoding="utf-8")
         for label, pattern in (("email", EMAIL), ("token", TOKENS), ("absolute path", ABSOLUTE), ("proxy", PROXY)):
             match = pattern.search(text)
