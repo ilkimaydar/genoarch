@@ -1,7 +1,7 @@
 # genoarch_evidence
 
 Step 4 of the platform (S04, variant assessment) as a **research triage** library: evidence-item models, the computational-evidence combiners and their
-calibrated thresholds, a rule engine that combines items into a research triage tier or an abstention with a reason, and the person-entered items that the code
+threshold bands (BG25 Table 1, encoded from the specification's reference file and not re-read in the paper; the package calibrates nothing itself and issues no firm tier until a calibration set exists), a rule engine that combines items into a research triage tier or an abstention with a reason, and the person-entered items that the code
 refuses to assert by itself. Status: draft, version 0.1.0, built by IMP25 (created 2026-12-25).
 
 **Research use only.** This is a research triage of computed and person-entered evidence for a variant. It is not a clinical classification, is not validated for
@@ -19,7 +19,7 @@ belong to other builds; this package only leaves places for them (see "Extension
 | --- | --- | --- |
 | evidence items | `models` | one item = criterion code, direction, strength, points, source, as-of date, who asserted it (software rule or a named person reference) |
 | points and tiers | `points` | the points scale 1/2/4/8, the published tier bands, the Bayesian posterior and the five-setting prior sensitivity |
-| calibrated bands | `tables`, `combiners` | PP3/BP4 bands per predictor (BG25 Table 1), the concordance rule, the splice thresholds, the caps |
+| threshold bands | `tables`, `combiners` | PP3/BP4 bands per predictor (BG25 Table 1, encoded from the specification's reference file and not re-read in the paper; not calibrated by this package), the concordance rule, the splice thresholds, the caps |
 | licence gate | `licences` | predictor register with licence classes, run modes, version dates and the as-of rule; fails closed |
 | automated criteria | `criteria` | PM2, BA1, BS1, PM4, BP3, PP3, BP4 and PVS1 (conditions only) |
 | person-entered items | `entered`, `codes` | PS2, PM6, PM3, PP1, BS4, PS3, BS3, PS4, BS2 (and PM1, see notes); each one needs a citation; nothing is inferred |
