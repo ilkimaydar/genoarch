@@ -100,20 +100,30 @@ def registry_digest() -> str:
     return digest(joined)
 
 
-def placeholders(key: str) -> List[str]:
-    """The placeholder names of a template, in order of first appearance."""
+def placeholders_in(table: Dict[str, str], key: str, /) -> List[str]:
+    """The placeholder names of the template `key` of `table`, in order of first appearance (a registry that keeps its own table passes it in)."""
     names: List[str] = []
-    for _text, field, _spec, _conv in string.Formatter().parse(TEMPLATES[key]):
+    for _text, field, _spec, _conv in string.Formatter().parse(table[key]):
         if field and field not in names:
             names.append(field)
     return names
 
 
-def render(key: str, **values: object) -> str:
-    """Fill a registered template. Every placeholder must be given and no extra value may be passed, so a typo cannot pass silently."""
-    if key not in TEMPLATES:
+def render_from(table: Dict[str, str], key: str, /, **values: object) -> str:
+    """Fill the template `key` of `table`. Every placeholder must be given and no extra value may be passed, so a typo cannot pass silently."""
+    if key not in table:
         raise KeyError(f"unregistered template {key}")
-    wanted = placeholders(key)
+    wanted = placeholders_in(table, key)
     if sorted(values) != sorted(wanted):
         raise ValueError(f"template {key} needs exactly {wanted}")
-    return TEMPLATES[key].format(**values)
+    return table[key].format(**values)
+
+
+def placeholders(key: str) -> List[str]:
+    """The placeholder names of a template, in order of first appearance."""
+    return placeholders_in(TEMPLATES, key)
+
+
+def render(key: str, **values: object) -> str:
+    """Fill a registered template. Every placeholder must be given and no extra value may be passed, so a typo cannot pass silently."""
+    return render_from(TEMPLATES, key, **values)

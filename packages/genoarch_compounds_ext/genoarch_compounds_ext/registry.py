@@ -133,22 +133,13 @@ def registry_digest() -> str:
 
 
 def placeholders(key: str) -> List[str]:
-    """The placeholder names of a template, in order of first appearance."""
-    names: List[str] = []
-    for _text, field, _spec, _conv in string.Formatter().parse(TEMPLATES[key]):
-        if field and field not in names:
-            names.append(field)
-    return names
+    """The placeholder names of a template, in order of first appearance (the rule of `genoarch_compounds.templates`, imported, over this table)."""
+    return base_templates.placeholders_in(TEMPLATES, key)
 
 
 def render(key: str, **values: object) -> str:
-    """Fill a registered template. Every placeholder must be given and no extra value may be passed, so a typo cannot pass silently."""
-    if key not in TEMPLATES:
-        raise KeyError(f"unregistered template {key}")
-    wanted = placeholders(key)
-    if sorted(values) != sorted(wanted):
-        raise ValueError(f"template {key} needs exactly {wanted}")
-    return TEMPLATES[key].format(**values)
+    """Fill a registered template under the strict rule of `genoarch_compounds.templates` (imported): every placeholder given, no extra value."""
+    return base_templates.render_from(TEMPLATES, key, **values)
 
 
 def gap_message(source: str, reason: str) -> str:
