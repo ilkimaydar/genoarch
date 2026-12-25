@@ -1,0 +1,484 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "output": {
+    "case_id": "SYNTH-001",
+    "notice": "Research use only. This verdict only gates further computation; it does not name a disease, and a disease that is not in the index cannot be excluded.",
+    "provenance": {
+      "ontology_release": "v2026-09-01",
+      "annotation_release": "2026-09-02",
+      "index_sha256": "9ff8cc6bf2fa9d8bd64a65e56aecf49e15ca48e7d3eb10f1e20bd88c53aade02",
+      "engine": "0.1.0",
+      "calibration_run_id": "SYNTHETIC-NOT-A-CALIBRATION-RUN",
+      "models": {
+        "lexical_matcher": "lexical-rules-1"
+      },
+      "as_of_date": "2026-12-23",
+      "releases_behind": 1
+    },
+    "run": {
+      "path": "lexical",
+      "extractor_revisions": {
+        "lexical_matcher": {
+          "revision": "lexical-rules-1"
+        }
+      },
+      "flags": [],
+      "as_of_check": "checked",
+      "marginalisation": {
+        "rule": "share of usable draws whose top-1 disease is the top-1 disease of the averaged posteriors",
+        "n_draws_requested": 50,
+        "n_draws_used": 50,
+        "n_empty_draws": 0,
+        "n_uncertain_terms": 5,
+        "seed": 13964449815558439977
+      },
+      "input_digest": "7ce14ce8e8393e0b4a66501f9857a26dc01153a225e30b44623a69f9830f367c"
+    },
+    "s1a": {
+      "terms": [
+        {
+          "id": "HP:0001290",
+          "label": "Generalized hypotonia",
+          "assertion": "present",
+          "conf": 0.91,
+          "spans": [
+            [
+              17,
+              38
+            ]
+          ],
+          "extractors": [
+            "lexical"
+          ],
+          "needs_review": false,
+          "review_reasons": []
+        },
+        {
+          "id": "HP:0001263",
+          "label": "Global developmental delay",
+          "assertion": "present",
+          "conf": 0.94,
+          "spans": [
+            [
+              43,
+              69
+            ]
+          ],
+          "extractors": [
+            "lexical"
+          ],
+          "needs_review": false,
+          "review_reasons": []
+        },
+        {
+          "id": "HP:0001250",
+          "label": "Seizure",
+          "assertion": "present",
+          "conf": 0.84,
+          "spans": [
+            [
+              84,
+              91
+            ]
+          ],
+          "extractors": [
+            "lexical"
+          ],
+          "needs_review": false,
+          "review_reasons": []
+        },
+        {
+          "id": "HP:0000252",
+          "label": "Microcephaly",
+          "assertion": "present",
+          "conf": 0.85,
+          "spans": [
+            [
+              109,
+              121
+            ]
+          ],
+          "extractors": [
+            "lexical"
+          ],
+          "needs_review": false,
+          "review_reasons": []
+        },
+        {
+          "id": "HP:0000365",
+          "label": "Hearing impairment",
+          "assertion": "excluded",
+          "conf": 0.87,
+          "spans": [
+            [
+              126,
+              144
+            ]
+          ],
+          "extractors": [
+            "lexical"
+          ],
+          "needs_review": true,
+          "review_reasons": [
+            "negation"
+          ]
+        }
+      ]
+    },
+    "s1b": {
+      "present": [
+        "HP:0000252",
+        "HP:0001250",
+        "HP:0001263",
+        "HP:0001290"
+      ],
+      "absent": [
+        "HP:0000365"
+      ],
+      "passthrough": {
+        "inheritance": [],
+        "onset": [
+          "HP:0003623"
+        ],
+        "modifier": []
+      },
+      "folded": [],
+      "flags": [
+        {
+          "id": "HP:0000252",
+          "code": "over_general"
+        },
+        {
+          "id": "HP:0001250",
+          "code": "over_general"
+        },
+        {
+          "id": "HP:0001263",
+          "code": "over_general"
+        }
+      ],
+      "unresolved": []
+    },
+    "s1c": {
+      "diseases": [
+        {
+          "id": "OMIM:618559",
+          "name": "Epileptic encephalopathy, early infantile, 79",
+          "posterior": 0.002161
+        },
+        {
+          "id": "OMIM:611603",
+          "name": "Lissencephaly 3",
+          "posterior": 0.002127
+        },
+        {
+          "id": "OMIM:617188",
+          "name": "Intellectual developmental disorder, autosomal recessive 57",
+          "posterior": 0.002125
+        },
+        {
+          "id": "OMIM:616763",
+          "name": "Leukodystrophy and acquired microcephaly with or without dystonia",
+          "posterior": 0.002118
+        },
+        {
+          "id": "OMIM:617391",
+          "name": "Epileptic encephalopathy, early infantile, 54",
+          "posterior": 0.002084
+        },
+        {
+          "id": "OMIM:614959",
+          "name": "Developmental and epileptic encephalopathy 14",
+          "posterior": 0.002051
+        },
+        {
+          "id": "OMIM:608097",
+          "name": "Periventricular heterotopia with microcephaly, autosomal recessive",
+          "posterior": 0.002046
+        },
+        {
+          "id": "OMIM:615553",
+          "name": "Arthrogryposis, impaired intellectual development, and seizures",
+          "posterior": 0.002031
+        },
+        {
+          "id": "OMIM:618557",
+          "name": "Epileptic encephalopathy, early infantile, 78",
+          "posterior": 0.002005
+        },
+        {
+          "id": "OMIM:618687",
+          "name": "Intellectual developmental disorder with short stature and behavioral abnormalities",
+          "posterior": 0.002004
+        },
+        {
+          "id": "OMIM:619091",
+          "name": "Neurodevelopmental disorder with microcephaly, impaired language, and gait abnormalities, autosomal recessive",
+          "posterior": 0.001997
+        },
+        {
+          "id": "OMIM:619125",
+          "name": "Kaya-Barakat-Masson syndrome",
+          "posterior": 0.001989
+        },
+        {
+          "id": "OMIM:617105",
+          "name": "Epileptic encephalopathy, early infantile, 41",
+          "posterior": 0.001974
+        },
+        {
+          "id": "OMIM:617493",
+          "name": "Neurodevelopmental disorder with involuntary movements",
+          "posterior": 0.001964
+        },
+        {
+          "id": "ORPHA:46",
+          "name": "Adenylosuccinate lyase deficiency",
+          "posterior": 0.001961
+        },
+        {
+          "id": "OMIM:617938",
+          "name": "Developmental and epileptic encephalopathy 62",
+          "posterior": 0.001959
+        },
+        {
+          "id": "OMIM:618910",
+          "name": "Epileptic encephalopathy, early infantile, 86",
+          "posterior": 0.001957
+        },
+        {
+          "id": "OMIM:617768",
+          "name": "Kleefstra syndrome 2",
+          "posterior": 0.001949
+        },
+        {
+          "id": "OMIM:617276",
+          "name": "Developmental and epileptic encephalopathy 48",
+          "posterior": 0.001947
+        },
+        {
+          "id": "OMIM:618492",
+          "name": "Neurodevelopmental disorder with microcephaly and structural brain anomalies",
+          "posterior": 0.001944
+        }
+      ],
+      "genes": [
+        {
+          "symbol": "NARS1",
+          "posterior": 0.003854
+        },
+        {
+          "symbol": "ADSL",
+          "posterior": 0.003807
+        },
+        {
+          "symbol": "NSDHL",
+          "posterior": 0.003705
+        },
+        {
+          "symbol": "OTUD6B",
+          "posterior": 0.003561
+        },
+        {
+          "symbol": "SSR4",
+          "posterior": 0.003557
+        },
+        {
+          "symbol": "DPM2",
+          "posterior": 0.00355
+        },
+        {
+          "symbol": "TAF1",
+          "posterior": 0.003539
+        },
+        {
+          "symbol": "MGAT2",
+          "posterior": 0.003415
+        },
+        {
+          "symbol": "TBCE",
+          "posterior": 0.003342
+        },
+        {
+          "symbol": "DNM1",
+          "posterior": 0.003249
+        },
+        {
+          "symbol": "PPP2R5D",
+          "posterior": 0.002788
+        },
+        {
+          "symbol": "UBE3A",
+          "posterior": 0.002756
+        },
+        {
+          "symbol": "POLG",
+          "posterior": 0.00269
+        },
+        {
+          "symbol": "OPHN1",
+          "posterior": 0.002628
+        },
+        {
+          "symbol": "ARX",
+          "posterior": 0.002619
+        },
+        {
+          "symbol": "TUBA1A",
+          "posterior": 0.002552
+        },
+        {
+          "symbol": "ZC4H2",
+          "posterior": 0.002501
+        },
+        {
+          "symbol": "TBC1D24",
+          "posterior": 0.002461
+        },
+        {
+          "symbol": "AUTS2",
+          "posterior": 0.002426
+        },
+        {
+          "symbol": "HNRNPU",
+          "posterior": 0.00236
+        }
+      ],
+      "uncertainty": {
+        "top1_posterior": 0.002161,
+        "top1_margin": 3.5e-05,
+        "entropy_bits": 10.863812,
+        "no_known_gene_mass": 0.1155
+      },
+      "open_world": {
+        "z": 3.344468,
+        "p": 0.584158,
+        "abstain": true
+      },
+      "rank_stability": 0.58,
+      "next_phenotypes": [
+        {
+          "id": "HP:0001270",
+          "label": "Motor delay",
+          "gain": 0.631444
+        },
+        {
+          "id": "HP:0001249",
+          "label": "Intellectual disability",
+          "gain": 0.538335
+        },
+        {
+          "id": "HP:0002194",
+          "label": "Delayed gross motor development",
+          "gain": 0.515097
+        },
+        {
+          "id": "HP:0000750",
+          "label": "Delayed speech and language development",
+          "gain": 0.491667
+        },
+        {
+          "id": "HP:0002463",
+          "label": "Language impairment",
+          "gain": 0.491667
+        },
+        {
+          "id": "HP:0000708",
+          "label": "Atypical behavior",
+          "gain": 0.479349
+        },
+        {
+          "id": "HP:0007359",
+          "label": "Focal-onset seizure",
+          "gain": 0.460295
+        },
+        {
+          "id": "HP:0002353",
+          "label": "EEG abnormality",
+          "gain": 0.433529
+        },
+        {
+          "id": "HP:0031936",
+          "label": "Delayed ability to walk",
+          "gain": 0.405993
+        },
+        {
+          "id": "HP:0001276",
+          "label": "Hypertonia",
+          "gain": 0.404143
+        }
+      ],
+      "hypotheses": []
+    },
+    "s1d": {
+      "verdict": "abstain",
+      "score": null,
+      "threshold": null,
+      "reason_code": "SET_EMPTY",
+      "message": "No disease in the index reaches the confidence needed at your error budget. Examining Motor delay, Intellectual disability or Delayed gross motor development would narrow them most.",
+      "conformal_set": {
+        "size": 0,
+        "alpha": 0.1,
+        "stratum": "text|n4-6|mid"
+      },
+      "next_evidence": [
+        {
+          "type": "phenotype",
+          "id": "HP:0001270",
+          "gain": 0.6314435788587246
+        },
+        {
+          "type": "phenotype",
+          "id": "HP:0001249",
+          "gain": 0.5383351013864771
+        },
+        {
+          "type": "phenotype",
+          "id": "HP:0002194",
+          "gain": 0.5150965857253054
+        }
+      ]
+    }
+  },
+  "export": {
+    "l1_row": {
+      "stage": "S01",
+      "alpha_spent": 0.0,
+      "guarantee": "none",
+      "stratum": "none",
+      "n_cal": 0
+    },
+    "l4_items": [
+      {
+        "kind": "extra_hpo_terms",
+        "source": "S01",
+        "target_ranks": [
+          1,
+          2
+        ],
+        "detail": "Whether HP:0001270 (Motor delay) is present in the person.",
+        "gain": 0.6314435788587246
+      },
+      {
+        "kind": "extra_hpo_terms",
+        "source": "S01",
+        "target_ranks": [
+          1,
+          2
+        ],
+        "detail": "Whether HP:0001249 (Intellectual disability) is present in the person.",
+        "gain": 0.5383351013864771
+      },
+      {
+        "kind": "extra_hpo_terms",
+        "source": "S01",
+        "target_ranks": [
+          1,
+          2
+        ],
+        "detail": "Whether HP:0002194 (Delayed gross motor development) is present in the person.",
+        "gain": 0.5150965857253054
+      }
+    ]
+  }
+}
