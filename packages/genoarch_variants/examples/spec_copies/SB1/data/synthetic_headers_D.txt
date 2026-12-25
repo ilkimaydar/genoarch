@@ -1,0 +1,7 @@
+##fileformat=VCFv4.4
+##INFO=<ID=SYNTHETIC,Number=0,Type=Flag,Description="SYNTHETIC test header, invented">
+##source=SynCallerA v4
+##contig=<ID=chrSYN1,length=999999>
+##contig=<ID=chrSYN2,length=800000>
+##weird=free text with CANARY_FREE_TEXT
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	S1
