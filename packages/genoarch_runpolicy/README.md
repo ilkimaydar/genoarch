@@ -87,6 +87,9 @@ fetches publisher files (needs the network; LICENCE OD-018, OWNER SX2-D5). The R
 * `genoarch_runpolicy/audit.py` is an **integration shim** for SF2's audit registry (28 actions read from `sf2_governance.draft.sql`, the SX1 additions, the two new
   `run.start` keys `policy` and `spec`, and `local.export`). Replace it when the real audit module exists.
 * The import re-check takes `assess` (F3) and `verify_seal` (F6c, IMP33) as injected functions: **integration shims**. Without them an import is not accepted.
+  `verify_seal` must return the bool `True` to pass; a report object or any other value reads as a failed check. The export carries a hash summary of the
+  run record (`run_id`, `status`, `record_hash`, stage hashes), not the sealed record that `genoarch_replay.verify_record` reads, so an adapter between the
+  two is the orchestrator's to design (INT09 CF-15; UNVERIFIED how the summary is to be checked).
 * `run_record_summary` reads the sealed-record shape of the SX2 example (`seal.record_hash`, `stage_runs[*].stage_hash`), not a production F6c record.
 * `genoarch_schema.RunRecord` has no `policy` or `settings_tried` field: `record_addendum` returns them as a block, and `docs/impl/IMP32/PATCH_NOTES.md` proposes the change.
 

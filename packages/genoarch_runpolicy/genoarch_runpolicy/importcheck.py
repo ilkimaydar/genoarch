@@ -6,6 +6,8 @@ INTEGRATION SHIMS. Two of the three checks belong to other steps and are injecte
   * `assess` is the F3 privacy check (the package `genoarch_privacy` has `assess`, but it takes a full privacy request with a governance block that only the
     importing service can build). It is called as `assess(export)` and returns a list of finding codes; an empty list is a pass.
   * `verify_seal` is the F6c record verifier (IMP33's step, not in this package). It is called as `verify_seal(run_record)` and returns True or False.
+    Only the value True is a pass: any other return (a report object, None, a number, a string) reads `failed`, so a verifier that returns a report and
+    is passed in without an adapter fails closed and never passes by being truthy (INT09-008). The adapter from a report to a bool is the orchestrator's.
 The profile check is built here: `check_export` without canaries (the importing side does not hold the local case).
 
 An export is `accepted` only when the profile check passes, `assess` ran and passed, and the seal was checked and verified. A check that was not supplied
@@ -49,6 +51,6 @@ def recheck_import(export: Mapping[str, Any], *, assess: Optional[Assess] = None
     if verify_seal is None or not isinstance(record, Mapping):
         seal_status = "not_checked"
     else:
-        seal_status = "passed" if verify_seal(record) else "failed"
+        seal_status = "passed" if verify_seal(record) is True else "failed"
     accepted = profile_status == "passed" and assess_status == "passed" and seal_status == "passed"
     return ImportReport(accepted, ORIGIN_LOCAL, profile_status, assess_status, seal_status, findings, assess_codes)
