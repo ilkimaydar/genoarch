@@ -14,7 +14,7 @@ import hashlib
 import json
 import re
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
@@ -206,13 +206,19 @@ def share_consent(store: AttestationStore, attestation_id: str, *, scope: str, o
     return store.get(attestation_id) if store.is_live(attestation_id, scope=scope, on=on) else None
 
 
+def _utc(text: str) -> datetime:
+    """A stored timestamp as a UTC-aware time. A stamp with no zone is read as UTC, the convention of `genoarch_routing.gov_export_decision` (VER22-035)."""
+    when = datetime.fromisoformat(text)
+    return when.replace(tzinfo=timezone.utc) if when.tzinfo is None else when.astimezone(timezone.utc)
+
+
 def audit_flags(rows: Sequence[Mapping[str, Any]], *, per_account_limit: int = 3, window_hours: int = 24) -> List[str]:
     """Accounts that wrote `per_account_limit` or more `repository_deposit` attestations within `window_hours` hours
-    (SB7 section 8 review flag, "my pick": 3 in 24 h)."""
+    (SB7 section 8 review flag, "my pick": 3 in 24 h). Times with and without a zone may be mixed: all are compared in UTC."""
     by_account: Dict[str, List[datetime]] = {}
     for row in rows:
         if row.get("kind") == "attestation" and row.get("scope") == "repository_deposit":
-            by_account.setdefault(row["attested_by"], []).append(datetime.fromisoformat(row["attested_at"]))
+            by_account.setdefault(row["attested_by"], []).append(_utc(row["attested_at"]))
     flagged = []
     for account, times in sorted(by_account.items()):
         times.sort()
