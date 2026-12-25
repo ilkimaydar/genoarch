@@ -415,12 +415,24 @@
   // What the pedigree suggests for the four presence flags of the intake form (S19 section 2, FamilySummary). The mapping is this page's own (UNVERIFIED: S19 names the
   // flags and their values but gives no derivation). Availability of parents for testing is not a property of a pedigree, so that flag is never suggested.
 
+  // The proband's blood relatives: its ancestors, its descendants and every person who shares an ancestor with it. A married-in partner is none of these (VER24-IMP77-007).
+  function bloodRelatives(fam, probandId) {
+    const by = byId(fam.persons);
+    const mine = ancestors(by, probandId);
+    return fam.persons.filter(function (p) {
+      if (p.id === probandId) return false;
+      if (mine.has(p.id)) return true;
+      const theirs = ancestors(by, p.id);
+      return theirs.has(probandId) || intersects(theirs, mine);
+    });
+  }
+
   function intakeSuggestion(fam, checks) {
     const n = fam.persons.length;
     const hasError = checks.some(function (c) { return c.severity === "error" && c.code !== "E_PROBAND_MISSING"; });
     const out = { pedigree: n === 0 ? "NONE" : hasError ? "DRAWN_ONLY" : "STRUCTURED_AVAILABLE", parents_available: null, affected_relatives: null, parental_consanguinity: "UNKNOWN" };
     if (fam.proband && fam.persons.some(function (p) { return p.id === fam.proband; })) {
-      const others = fam.persons.filter(function (p) { return p.id !== fam.proband; });
+      const others = bloodRelatives(fam, fam.proband);
       const affected = others.filter(function (p) { return p.status === "A"; }).length;
       const unknown = others.filter(function (p) { return p.status === "?"; }).length;
       out.affected_relatives = affected >= 2 ? "TWO_OR_MORE" : affected === 1 ? "ONE" : (unknown > 0 || others.length === 0 ? "UNKNOWN" : "NONE");

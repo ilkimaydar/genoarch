@@ -358,6 +358,40 @@ test("the intake suggestion counts affected relatives other than the proband and
   assert.equal(P.intakeSuggestion(noProband, P.validate(noProband)).affected_relatives, null);
 });
 
+// VER24-IMP77-007: the flag is about relatives. A married-in partner (someone who is neither an ancestor, a descendant nor a person who shares an ancestor with the
+// proband) is not one, so that person is not counted as affected and not counted as unknown either.
+test("the affected-relatives suggestion counts blood relatives of the proband only: a married-in partner is not counted, affected or unknown", () => {
+  const suggest = (f) => P.intakeSuggestion(f, P.validate(f)).affected_relatives;
+  // the reviewer's row: the proband and an affected partner who is not linked to any relative of the proband
+  assert.equal(suggest(family([person("S1", null, null, "F", "A"), person("S2", null, null, "M", "A")], "S1")), "UNKNOWN");
+  // the proband, an affected married-in partner and their unaffected child: the child is the only relative, and is unaffected
+  const withChild = () => family([person("S1", null, null, "F", "A"), person("S2", null, null, "M", "A"), person("S3", "S2", "S1", "M", "N")], "S1");
+  assert.equal(suggest(withChild()), "NONE");
+  const unknownPartner = withChild(); unknownPartner.persons[1].status = "?";
+  assert.equal(suggest(unknownPartner), "NONE");
+  // one affected sibling and an affected married-in partner: one affected relative, not two
+  const sibling = family([
+    person("S4", null, null, "M", "N"), person("S5", null, null, "F", "N"), person("S1", "S4", "S5", "F", "A"), person("S6", "S4", "S5", "M", "A"),
+    person("S2", null, null, "M", "A"), person("S3", "S2", "S1", "M", "N")], "S1");
+  assert.equal(suggest(sibling), "ONE");
+  // the partner of a relative is not a relative either (an uncle by marriage), while a first cousin, the other parent of the proband's child, is
+  const kin = (id, status) => { const f = cousins(); f.proband = "S5"; f.persons.forEach((x) => { x.status = x.id === id ? status : "N"; }); return f; };
+  assert.equal(suggest(kin("S9", "A")), "NONE");
+  assert.equal(suggest(kin("S6", "A")), "ONE");
+});
+
+test("the affected-relatives suggestion still counts an affected parent, half sibling, child and first cousin, and the demo family is unchanged", () => {
+  const suggest = (f) => P.intakeSuggestion(f, P.validate(f)).affected_relatives;
+  const half = family([person("S1", null, null, "M", "N"), person("S2", null, null, "F", "N"), person("S9", null, null, "F", "N"), person("S3", "S1", "S2", "M", "N"),
+    person("S4", "S1", "S9", "F", "A")], "S3");
+  assert.equal(suggest(half), "ONE");
+  const child = family([person("S1", null, null, "F", "N"), person("S2", null, null, "M", "N"), person("S3", "S2", "S1", "M", "A")], "S1");
+  assert.equal(suggest(child), "ONE");
+  const parent = trio(); parent.persons[1].status = "A";
+  assert.equal(suggest(parent), "ONE");
+  assert.equal(suggest(demo()), "TWO_OR_MORE");
+});
+
 test("the intake suggestion reads the pedigree flag from the structure and the consanguinity flag from the declared answer first, then the pedigree", () => {
   assert.equal(P.intakeSuggestion(P.newFamily(), P.validate(P.newFamily())).pedigree, "NONE");
   const bad = trio(); bad.persons[0].sex = "F";
