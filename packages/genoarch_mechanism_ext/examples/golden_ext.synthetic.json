@@ -1,0 +1,820 @@
+{
+  "case_id": "SYN-EXT-01",
+  "default_assumed": [
+    {
+      "decision_id": "OD-001",
+      "label": "DEFAULT_ASSUMED",
+      "option": "A",
+      "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+    },
+    {
+      "decision_id": "OD-002",
+      "label": "DEFAULT_ASSUMED",
+      "option": "A",
+      "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+    },
+    {
+      "decision_id": "OD-003",
+      "label": "DEFAULT_ASSUMED",
+      "option": "A",
+      "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+    },
+    {
+      "decision_id": "OD-004",
+      "label": "DEFAULT_ASSUMED",
+      "option": "A",
+      "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+    },
+    {
+      "decision_id": "OD-005",
+      "label": "DEFAULT_ASSUMED",
+      "option": "A",
+      "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+    },
+    {
+      "decision_id": "OD-006",
+      "label": "DEFAULT_ASSUMED",
+      "option": "A",
+      "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+    },
+    {
+      "decision_id": "OD-011",
+      "label": "DEFAULT_ASSUMED",
+      "option": "A",
+      "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+    },
+    {
+      "decision_id": "OD-017",
+      "label": "DEFAULT_ASSUMED",
+      "option": "A",
+      "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+    },
+    {
+      "decision_id": "OD-028",
+      "label": "DEFAULT_ASSUMED",
+      "option": "A",
+      "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+    },
+    {
+      "decision_id": "OD-031",
+      "label": "DEFAULT_ASSUMED",
+      "option": "A",
+      "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+    },
+    {
+      "decision_id": "OD-054",
+      "label": "DEFAULT_ASSUMED",
+      "option": "A",
+      "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+    },
+    {
+      "decision_id": "OD-055",
+      "label": "DEFAULT_ASSUMED",
+      "option": "A",
+      "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+    }
+  ],
+  "knowledge_asof": "2026-12-23",
+  "label_vocabulary": "DEFAULT_ASSUMED",
+  "research_use_only": "Research use only. Not a clinical report and not medical advice. This output supports research triage and nothing else.",
+  "s06": {
+    "abstentions": [
+      {
+        "code": "TISSUE_NOT_COVERED",
+        "detail": "No tissue of the affected set is measured by a resource that counts absence for this stage, so no expression evidence can be given.",
+        "kind": "abstention",
+        "reason": "input_out_of_domain",
+        "truncated": false,
+        "wording_status": "UNREVIEWED_DRAFT"
+      },
+      {
+        "code": "LICENCE_GATE",
+        "detail": "A module was withheld by the licence gate for this operator profile. Its row says which module and which licence rule applied.",
+        "kind": "denial",
+        "reason": "licence_forbids",
+        "truncated": false,
+        "wording_status": "UNREVIEWED_DRAFT"
+      }
+    ],
+    "affected": {
+      "coverage": [
+        {
+          "absence_counts": false,
+          "resource": "GTEx",
+          "share": 1.0,
+          "stage_domain": "postnatal_adult"
+        },
+        {
+          "absence_counts": false,
+          "resource": "HPA",
+          "share": 0.6667,
+          "stage_domain": "postnatal_adult"
+        }
+      ],
+      "default_assumed": [
+        {
+          "decision_id": "OD-055",
+          "label": "DEFAULT_ASSUMED",
+          "option": "A",
+          "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+        }
+      ],
+      "review_status": "UNREVIEWED_DRAFT",
+      "stage": "neonatal_onset",
+      "term_sources": {
+        "HP:9990001": "organ_table",
+        "HP:9990002": "organ_table",
+        "HP:9990003": "inherited:HP:9990002"
+      },
+      "tissue_not_covered": null,
+      "tissues": [
+        "SYNTH:ORGAN_A",
+        "SYNTH:ORGAN_B"
+      ],
+      "unmeasured_tissues": [],
+      "unreviewed_terms": [
+        "HP:9990001",
+        "HP:9990002",
+        "HP:9990003"
+      ]
+    },
+    "cellguide": {
+      "cell_types": [
+        "SYNTH:CELL_A",
+        "SYNTH:CELL_B"
+      ],
+      "membership": {
+        "best_score": 0.91,
+        "cell_types": 2,
+        "fraction": 0.5,
+        "gene": "GENE_A",
+        "marker_in": 1
+      },
+      "snapshot": "SYNTH-SNAP-1",
+      "snapshot_block": null
+    },
+    "gtex": {
+      "mapping": {
+        "outcome": "ok",
+        "reason": "GENCODE v26",
+        "versioned": "ENSG_SYNTH_A.1"
+      },
+      "rows_closed_after_scope": true,
+      "storable": {
+        "default_assumed": [
+          {
+            "decision_id": "OD-002",
+            "label": "DEFAULT_ASSUMED",
+            "option": "A",
+            "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+          },
+          {
+            "decision_id": "OD-031",
+            "label": "DEFAULT_ASSUMED",
+            "option": "A",
+            "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+          }
+        ],
+        "descriptor": {
+          "id": "ENSG_SYNTH_A.1",
+          "pin": "gtex_v8",
+          "sha256": "5c6b196d9539a7cfa3626ff69020e84e96024633960d660650a5fbd92c67ac81"
+        },
+        "values_stored": false
+      },
+      "tau": 0.9639
+    },
+    "registry": {
+      "attribution": {
+        "missing": [
+          "HPA"
+        ],
+        "rendered": {
+          "STRING": "SYNTHETIC placeholder attribution text for STRING"
+        }
+      },
+      "gtex_pin": {
+        "module": "gtex",
+        "pin_kind": "recorded_by_human",
+        "release_date": "2020-01-01",
+        "snapshot_gap_days": 2548,
+        "version": "gtex_v8"
+      },
+      "gtex_pin_block": null,
+      "modules": {
+        "alliance": {
+          "blocked": {
+            "commercial": null,
+            "non_commercial_org": null
+          },
+          "class": "B",
+          "class_source": "spec_section_3",
+          "spec_status": "SPEC_READ_WITH_GAPS"
+        },
+        "alphagenome": {
+          "blocked": {
+            "commercial": "non-commercial organisations only; operator_profile=commercial",
+            "non_commercial_org": null
+          },
+          "class": "D",
+          "class_source": "spec_section_3",
+          "spec_status": "SPEC_READ"
+        },
+        "borzoi": {
+          "blocked": {
+            "commercial": null,
+            "non_commercial_org": null
+          },
+          "class": "B",
+          "class_source": "spec_section_3",
+          "spec_status": "SPEC_READ"
+        },
+        "gtex": {
+          "blocked": {
+            "commercial": null,
+            "non_commercial_org": null
+          },
+          "class": "D",
+          "class_source": "DEFAULT_ASSUMED:OD-031",
+          "spec_status": "UNVERIFIED"
+        },
+        "hpa": {
+          "blocked": {
+            "commercial": null,
+            "non_commercial_org": null
+          },
+          "class": "C",
+          "class_source": "spec_section_3",
+          "spec_status": "DISPUTED"
+        },
+        "pangolin": {
+          "blocked": {
+            "commercial": "weights licence UNVERIFIED (fails closed); operator_profile=commercial",
+            "non_commercial_org": null
+          },
+          "class": "D",
+          "class_source": "DEFAULT_ASSUMED:OD-031",
+          "spec_status": "UNVERIFIED"
+        },
+        "spliceai": {
+          "blocked": {
+            "commercial": "weights CC BY-NC 4.0; operator_profile=commercial",
+            "non_commercial_org": null
+          },
+          "class": "D",
+          "class_source": "spec_section_3",
+          "spec_status": "SPEC_READ"
+        },
+        "splicevault": {
+          "blocked": {
+            "commercial": "licence UNVERIFIED (fails closed); operator_profile=commercial",
+            "non_commercial_org": null
+          },
+          "class": "D",
+          "class_source": "DEFAULT_ASSUMED:OD-031",
+          "spec_status": "UNVERIFIED"
+        },
+        "string": {
+          "blocked": {
+            "commercial": null,
+            "non_commercial_org": null
+          },
+          "class": "B",
+          "class_source": "spec_section_3",
+          "spec_status": "SPEC_READ"
+        },
+        "ucsc": {
+          "blocked": {
+            "commercial": null,
+            "non_commercial_org": null
+          },
+          "class": "B",
+          "class_source": "spec_section_3",
+          "spec_status": "SPEC_READ"
+        }
+      },
+      "taint": {
+        "excluded": [],
+        "included": [
+          "hpa"
+        ],
+        "labels": [
+          {
+            "decision_id": "OD-017",
+            "label": "DEFAULT_ASSUMED",
+            "option": "A",
+            "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+          }
+        ],
+        "licence_taint": "CC-BY-SA-3.0",
+        "panel": "share_alike_panel",
+        "watermark": "licence_taint: CC-BY-SA-3.0"
+      }
+    },
+    "splicing": [
+      {
+        "blocks": [],
+        "effective_profile": "non_commercial_org",
+        "eligible": true,
+        "family_llr": 1.5,
+        "gene": "GENE_A",
+        "items": [
+          {
+            "class_source": "spec_section_3",
+            "detail": {
+              "bin": "V3",
+              "mane": "consistent"
+            },
+            "licence_class": "D",
+            "llr": 1.5,
+            "module": "spliceai",
+            "persisted": false,
+            "reason": "bin V3 of 150 calibration pairs",
+            "score": 0.71,
+            "status": "counted"
+          },
+          {
+            "class_source": "DEFAULT_ASSUMED:OD-031",
+            "detail": {
+              "mane": "annotation_mismatch"
+            },
+            "licence_class": "D",
+            "llr": null,
+            "module": "pangolin",
+            "persisted": false,
+            "reason": "annotation_mismatch: the score was made against another transcript than MANE Select; a rerun is a separate model task",
+            "score": 0.66,
+            "status": "unusable"
+          },
+          {
+            "class_source": "DEFAULT_ASSUMED:OD-031",
+            "detail": {
+              "n_events": 2,
+              "top_event": "exon_skipping",
+              "top_fraction": 0.6
+            },
+            "licence_class": "D",
+            "llr": null,
+            "module": "splicevault",
+            "persisted": false,
+            "reason": "no score-to-LLR source is named for this lookup (section 4.5)",
+            "score": null,
+            "status": "shown_not_counted"
+          }
+        ],
+        "key": "5-500000501-A-G",
+        "labels": [
+          {
+            "decision_id": "OD-001",
+            "label": "DEFAULT_ASSUMED",
+            "option": "A",
+            "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+          },
+          {
+            "decision_id": "OD-031",
+            "label": "DEFAULT_ASSUMED",
+            "option": "A",
+            "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+          },
+          {
+            "decision_id": "OD-002",
+            "label": "DEFAULT_ASSUMED",
+            "option": "A",
+            "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+          }
+        ],
+        "mane": {
+          "mane_distance": 1,
+          "reason": "the score was made against another transcript than MANE Select; a rerun is a separate model task",
+          "status": "annotation_mismatch"
+        },
+        "why": "eligible"
+      },
+      {
+        "blocks": [],
+        "effective_profile": "non_commercial_org",
+        "eligible": false,
+        "family_llr": null,
+        "gene": "GENE_A",
+        "items": [],
+        "key": "5-500001250-C-T",
+        "labels": [
+          {
+            "decision_id": "OD-001",
+            "label": "DEFAULT_ASSUMED",
+            "option": "A",
+            "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+          },
+          {
+            "decision_id": "OD-031",
+            "label": "DEFAULT_ASSUMED",
+            "option": "A",
+            "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+          },
+          {
+            "decision_id": "OD-002",
+            "label": "DEFAULT_ASSUMED",
+            "option": "A",
+            "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+          }
+        ],
+        "mane": null,
+        "why": "coding variant; no regulatory or splice module applies"
+      }
+    ]
+  },
+  "s07": {
+    "engine": {
+      "abstentions": [],
+      "candidates": [
+        {
+          "gene": "GENE_A",
+          "id": "c1",
+          "label": "corroborated",
+          "lanes": [
+            {
+              "code": null,
+              "label": "corroborated",
+              "lane": "expression",
+              "lr": 4.3,
+              "outcome": "hit"
+            },
+            {
+              "code": null,
+              "label": "corroborated",
+              "lane": "protein",
+              "lr": 4.3,
+              "outcome": "hit"
+            },
+            {
+              "code": null,
+              "label": "corroborated",
+              "lane": "metabolite",
+              "lr": 4.3,
+              "outcome": "hit"
+            }
+          ],
+          "lr": 18.7,
+          "mechanism": "splice",
+          "posterior": 0.9492,
+          "prior": 0.5,
+          "rank": [
+            1,
+            1
+          ]
+        },
+        {
+          "gene": "GENE_B",
+          "id": "c2",
+          "label": "uninformative",
+          "lanes": [
+            {
+              "code": null,
+              "label": "uninformative",
+              "lane": "protein",
+              "lr": 1.0,
+              "outcome": "no_hit"
+            }
+          ],
+          "lr": 1.0,
+          "mechanism": "LoF_other",
+          "posterior": 0.0305,
+          "prior": 0.3,
+          "rank": [
+            2,
+            2
+          ]
+        },
+        {
+          "gene": "GENE_C",
+          "id": "c3",
+          "label": "uninformative",
+          "lanes": [
+            {
+              "code": null,
+              "label": "uninformative",
+              "lane": "all",
+              "lr": 1.0,
+              "outcome": "not_testable"
+            }
+          ],
+          "lr": 1.0,
+          "mechanism": "GoF_DN",
+          "posterior": 0.0102,
+          "prior": 0.1,
+          "rank": [
+            3,
+            3
+          ]
+        }
+      ],
+      "k_tests": 4,
+      "output_hash": "c685b2125a60c2d3b7fd6128fab1147e43fcf584d43c0b6ce42e0842dce55895",
+      "verdict": "complete"
+    },
+    "metabolite": {
+      "built": true,
+      "calls": [
+        {
+          "candidate_id": "c1",
+          "features": [
+            "FEAT_1",
+            "FEAT_2"
+          ],
+          "p": 3.6291695436854346e-05,
+          "stouffer_z": 3.9677,
+          "z_signed": [
+            3.5,
+            2.1111
+          ]
+        }
+      ],
+      "default_assumed": [
+        {
+          "decision_id": "OD-031",
+          "label": "DEFAULT_ASSUMED",
+          "option": "A",
+          "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+        }
+      ],
+      "pathways": {
+        "PATHWAY_1": 3.9677
+      },
+      "skipped": [
+        [
+          "c1:FEAT_3",
+          "reference has fewer than 30 samples"
+        ],
+        [
+          "c2",
+          "not_testable: no expected feature was usable"
+        ],
+        [
+          "c3",
+          "not_testable: no expected feature was usable"
+        ]
+      ]
+    },
+    "prep": {
+      "manifest": {
+        "candidate_list_digest": "c5ae87467a17dc42bed0c8fffc4035e05e0042f27a2cbe1de67be06ac793b24d",
+        "container_image": "NOT BUILT (needs the distribution decision OD-054 and a network build)",
+        "default_assumed": [
+          {
+            "decision_id": "OD-054",
+            "label": "DEFAULT_ASSUMED",
+            "option": "A",
+            "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+          },
+          {
+            "decision_id": "OD-028",
+            "label": "DEFAULT_ASSUMED",
+            "option": "A",
+            "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+          },
+          {
+            "decision_id": "OD-005",
+            "label": "DEFAULT_ASSUMED",
+            "option": "A",
+            "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+          }
+        ],
+        "k_tests": 4,
+        "lanes": [
+          {
+            "lane": "expression",
+            "pipeline": {
+              "params_sha256": "33cef0137e6d86ebbcb952eb4fca5ac244d64fa5429596fb233cdf378a0152cd",
+              "tool": "outrider-class (synthetic)",
+              "version": "SYNTHETIC"
+            },
+            "rows": 1
+          },
+          {
+            "lane": "protein",
+            "pipeline": {
+              "params_sha256": "SYNTHETIC",
+              "tool": "protein-outlier-class (synthetic)",
+              "version": "SYNTHETIC"
+            },
+            "rows": 2
+          },
+          {
+            "lane": "metabolite",
+            "pipeline": {
+              "params_sha256": "SYNTHETIC",
+              "tool": "metabolite-z-class (synthetic)",
+              "version": "SYNTHETIC"
+            },
+            "rows": 1
+          }
+        ],
+        "lanes_dropped_by_decision": [],
+        "mode": "results",
+        "research_use_only": "Research use only. Not a clinical report and not medical advice. This output supports research triage and nothing else.",
+        "stripped_paths": [
+          "$.lab_note",
+          "$.lanes[0].rows[0].sample_label",
+          "$.synthetic_notice"
+        ],
+        "synthetic_notice": "SYNTHETIC, not a real person",
+        "tool": "s07-prep"
+      },
+      "preregistration_problems": []
+    },
+    "privacy": {
+      "counsel_questions": [
+        {
+          "id": "Q1",
+          "question": "Do HPO terms together with variant ids count as protected health information?",
+          "source": "OD-004 option A (counsel to say)",
+          "status": "UNVERIFIED: no counsel review has been done"
+        },
+        {
+          "id": "Q2",
+          "question": "Can candidate-level rows (p-values, effect sizes, alternative-allele counts at candidate sites) re-identify a person?",
+          "source": "S07 section 12, re-identification; task 16",
+          "status": "UNVERIFIED: no counsel review has been done"
+        },
+        {
+          "id": "Q3",
+          "question": "Which third-party calls and downloads carry data out, and which need a data-flow review before the first release?",
+          "source": "OD-006 option A",
+          "status": "UNVERIFIED: no counsel review has been done"
+        },
+        {
+          "id": "Q4",
+          "question": "Does a 30-day purge keep the operator outside the human-subjects rules, and what would a hosted watch need?",
+          "source": "OD-003 options A and B; OD-011",
+          "status": "UNVERIFIED: no counsel review has been done"
+        },
+        {
+          "id": "Q5",
+          "question": "Is a model fitted on controlled-access data a derivative of it? None is shipped meanwhile.",
+          "source": "S07 section 3, point 4 (UNVERIFIED there)",
+          "status": "UNVERIFIED: no counsel review has been done"
+        },
+        {
+          "id": "Q6",
+          "question": "Which package goes to counsel and the research office, and who runs the platform until they answer?",
+          "source": "OD-011 option A (run owner-only)",
+          "status": "UNVERIFIED: no counsel review has been done"
+        }
+      ],
+      "default_assumed": [
+        {
+          "decision_id": "OD-003",
+          "label": "DEFAULT_ASSUMED",
+          "option": "A",
+          "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+        },
+        {
+          "decision_id": "OD-004",
+          "label": "DEFAULT_ASSUMED",
+          "option": "A",
+          "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+        },
+        {
+          "decision_id": "OD-005",
+          "label": "DEFAULT_ASSUMED",
+          "option": "A",
+          "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+        },
+        {
+          "decision_id": "OD-006",
+          "label": "DEFAULT_ASSUMED",
+          "option": "A",
+          "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+        },
+        {
+          "decision_id": "OD-011",
+          "label": "DEFAULT_ASSUMED",
+          "option": "A",
+          "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+        }
+      ],
+      "findings": [],
+      "legal_review": "UNVERIFIED: no counsel review has been done",
+      "owner_only": true,
+      "research_use_only": "Research use only. Not a clinical report and not medical advice. This output supports research triage and nothing else.",
+      "retention": [
+        {
+          "delete_when": "job_end",
+          "kind": "class_d_content",
+          "max_days": 0,
+          "stored": []
+        },
+        {
+          "delete_when": "purge_window",
+          "kind": "class_d_descriptor",
+          "max_days": 30,
+          "stored": [
+            "id",
+            "label",
+            "url",
+            "sha256",
+            "pin"
+          ]
+        },
+        {
+          "delete_when": "job_end",
+          "kind": "bundle_rows",
+          "max_days": 0,
+          "stored": []
+        },
+        {
+          "delete_when": "purge_window",
+          "kind": "s07_output",
+          "max_days": 30,
+          "stored": [
+            "output",
+            "manifest"
+          ]
+        },
+        {
+          "delete_when": "purge_window",
+          "kind": "provenance_event",
+          "max_days": 30,
+          "stored": [
+            "id",
+            "hash",
+            "pin"
+          ]
+        }
+      ],
+      "scan_ok": true
+    },
+    "protein": {
+      "default_assumed": [
+        {
+          "decision_id": "OD-028",
+          "label": "DEFAULT_ASSUMED",
+          "option": "A",
+          "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+        },
+        {
+          "decision_id": "OD-031",
+          "label": "DEFAULT_ASSUMED",
+          "option": "A",
+          "register_status": "open; no owner answer recorded in the register exports read (DEC01)"
+        }
+      ],
+      "denial": null,
+      "dropped": [
+        [
+          "c3",
+          "not_testable: too many missing values (cut-off UNVERIFIED)"
+        ]
+      ],
+      "reason": null,
+      "rows": 2,
+      "status": "built",
+      "used": [
+        "c1",
+        "c2"
+      ]
+    },
+    "reference_checks": [
+      {
+        "decision": {
+          "allowed": true,
+          "attribution_required": true,
+          "denial": null,
+          "effective_class": "B",
+          "stored": [
+            "id",
+            "label",
+            "url",
+            "sha256",
+            "pin",
+            "content"
+          ],
+          "taint": null
+        },
+        "outcome": "accepted",
+        "registry_class": "B",
+        "resource": "zenodo_4646823"
+      },
+      {
+        "code": "CLASS_CLAIM_TOO_OPEN",
+        "outcome": "refused",
+        "registry_class": "D",
+        "resource": "gtex_summaries"
+      },
+      {
+        "code": "RESOURCE_EXCLUDED",
+        "outcome": "refused",
+        "registry_class": "D",
+        "resource": "hmdb"
+      },
+      {
+        "code": "NO_DATABLE_PIN",
+        "outcome": "refused",
+        "registry_class": "D",
+        "resource": "pride"
+      }
+    ],
+    "registry_size": 14
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}
