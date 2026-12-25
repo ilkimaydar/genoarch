@@ -211,6 +211,19 @@ def test_a_page_longer_than_the_word_bound_is_blocked():
     assert output["view"]["words"] > 600 and output["view"]["release_blocked"] is True and output["refusal_events"][0]["rule_id"] == "S17F-GRADE"
 
 
+def test_the_word_bound_is_exactly_600_words():
+    # VER15 boundary test: a page of exactly 600 words is released, one of 601 words is blocked (vocab.MAX_PAGE_WORDS).
+    def page(headline_words):
+        inp = many_groups(8)
+        plain = inp.cards[0].plain.model_copy(update={"headline": " ".join(["word"] * headline_words)})
+        cards = [inp.cards[0].model_copy(update={"plain": plain})] + list(inp.cards[1:])
+        return render_limits_view(inp.model_copy(update={"cards": cards}))
+
+    at_bound, over = page(31), page(32)
+    assert at_bound["view"]["words"] == 600 and at_bound["view"]["release_blocked"] is False and at_bound["refusal_events"] == []
+    assert over["view"]["words"] == 601 and over["view"]["release_blocked"] is True and over["refusal_events"][0]["rule_id"] == "S17F-GRADE"
+
+
 def test_flesch_kincaid_grade_of_empty_and_simple_text():
     assert flesch_kincaid_grade("") == 0.0 and flesch_kincaid_grade("12345 ...") == 0.0
     assert flesch_kincaid_grade("The cat sat on the mat. The dog ran.") < 3.0
