@@ -124,6 +124,7 @@ None. Every upstream package this work needs exists on the base branch, so no lo
 * No c. to g. HGVS conversion and no browser port.
 * No reading of any source licence or standard text from the web; the crosswalk and the MME field names come from the spec files and a fixture.
 * Level 2 and MME material is only prepared, and only with a live attestation of the right scope.
+* The RO-Crate export refuses a run record whose `engine.name`, `engine.version` or `hash_scheme` is not a plain token (`E_RC_RECORD_FIELD`, no value echoed), but it does not check the free-text `label` of the record, which the crate builder puts into the crate description: what a label may say, or whether the crate should carry it, is a design choice left open (VER19-016).
 
 ## UNVERIFIED
 
