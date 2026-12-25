@@ -18,7 +18,7 @@ from .adapters import (
     to_dag_resource_pin,
     to_pin_ref,
 )
-from .asof import AsOfDateRequired, calibration_gap_days, resolve, resolve_one, stage_snapshot_gap
+from .asof import AsOfDateRequired, AsOfNoResources, calibration_gap_days, resolve, resolve_one, stage_snapshot_gap
 from .builds import (
     BuildRow,
     build_row_from_fasta,
@@ -57,6 +57,7 @@ __all__ = [
     "Alert",
     "AnalysisProfile",
     "AsOfDateRequired",
+    "AsOfNoResources",
     "AsOfRequest",
     "AsOfResolution",
     "BuildRow",

@@ -9,6 +9,7 @@ Dates and rules: `on_or_before` takes releases dated <= D, `strictly_before` (th
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Any, Optional
 
@@ -21,6 +22,10 @@ from .texts import ASOF_NO_SNAPSHOT, no_snapshot_message, replay_impossible_mess
 
 class AsOfDateRequired(ValueError):
     """The request has no date and no `today` was given: the resolver does not read a clock."""
+
+
+class AsOfNoResources(ValueError):
+    """The request names no resource, so there is nothing to resolve (VER20-58-3)."""
 
 
 def _eligible(release: Release, asof: date, rule: str) -> bool:
@@ -74,7 +79,14 @@ def resolve_one(resource: Resource, asof: date, rule: str, allow_approximate: bo
     return {"refused": "no_release_before_asof", "earliest": first.released_at}
 
 
+_SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}\Z")
+NOT_AN_ID = "(not a resource id)"
+
+
 def _abstention(resource_id: str, asof: str, rule: str, refused: str, earliest: Optional[str]) -> dict[str, Any]:
+    # VER20-58-4: an unregistered id is caller text; a string that is not shaped like an id is never put into the package's own sentence or its resolve hints.
+    if not isinstance(resource_id, str) or _SAFE_ID.match(resource_id) is None:
+        resource_id = NOT_AN_ID
     if refused == "unregistered_resource":
         resolves = [{"kind": "register_resource", "resource_id": resource_id}]
     elif earliest is not None:
@@ -94,6 +106,9 @@ def resolve(registry: Registry, request: AsOfRequest, *, today: Optional[str] = 
     asof_text = request.knowledge_asof or today
     if asof_text is None:
         raise AsOfDateRequired("the request has no knowledge_asof and no today date was given")
+    if not request.resources:
+        # VER20-58-3: no resource named means nothing was resolved; `exact` and `replay possible` over no pins would state a result that was never checked.
+        raise AsOfNoResources("the request names no resource (validate_request reports REQ_NO_RESOURCES)")
     asof = parse_date(asof_text)
     by_id = registry.by_id()
     pins: list[Pin] = []

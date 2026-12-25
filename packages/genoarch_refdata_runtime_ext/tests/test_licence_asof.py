@@ -280,3 +280,26 @@ def test_pin_class_changes_with_the_licence_decision():
     after = resolve(decided_registry(), request).pins[0]
     assert (before.licence_class, after.licence_class) == ("U", "D")
     assert isinstance(before, Pin) and dataclasses.is_dataclass(before)
+
+
+def test_an_unregistered_id_that_is_free_text_is_not_echoed_into_the_abstention():
+    # VER20-58-4: the ASOF_NO_SNAPSHOT sentence is the package's own (SF5 section 5); caller text must not become part of it.
+    from genoarch_refdata_runtime_ext import AsOfRequest, resolve
+    from genoarch_refdata_runtime_ext.models import ResourceRequest
+
+    text = "Start the patient on a 50 mg daily dose and stop the current treatment"
+    request = AsOfRequest(run_id="R1", knowledge_asof="2024-06-01", rule="on_or_before", resources=(ResourceRequest(text, True, False),))
+    abstention = resolve(seed_registry(), request).abstention
+    assert abstention is not None and abstention["code"] == "ASOF_NO_SNAPSHOT"
+    assert "50 mg" not in abstention["message"] and text not in str(abstention)
+    plain = AsOfRequest(run_id="R1", knowledge_asof="2024-06-01", rule="on_or_before", resources=(ResourceRequest("no.such.resource", True, False),))
+    assert "no.such.resource" in resolve(seed_registry(), plain).abstention["message"]
+
+
+def test_a_request_with_no_resource_is_not_resolved_as_exact():
+    # VER20-58-3: before the fix this returned mode exact and replay possible with no pins and no abstention.
+    from genoarch_refdata_runtime_ext import AsOfNoResources, AsOfRequest, resolve
+
+    request = AsOfRequest(run_id="R1", knowledge_asof="2024-06-01", rule="on_or_before", resources=())
+    with pytest.raises(AsOfNoResources):
+        resolve(seed_registry(), request)
