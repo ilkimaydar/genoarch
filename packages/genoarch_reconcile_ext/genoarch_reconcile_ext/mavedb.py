@@ -17,11 +17,13 @@ The module sets no attestation: a row made from a snapshot still needs a person'
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Mapping, Sequence
 from datetime import date
 from typing import Any, Literal, Optional
 
 from genoarch_resources import ON_OR_BEFORE, NoSnapshotError, Resource, select_release
+from pydantic import model_validator
 
 from ._base import SYNTHETIC_NOTICE, Id, Short, Strict
 from .defaults import DEFAULT_SETTINGS, ExtSettings, assumed, assumed_all
@@ -53,6 +55,14 @@ class Calibration(Strict):
     n_b_normal: int = 0
     oddspath_supplied: Optional[float] = None
     refitted: Literal[False] = False
+
+    @model_validator(mode="after")
+    def _thresholds_are_ordered(self) -> "Calibration":
+        """Both thresholds are finite and the abnormal one lies below the normal one; otherwise a score could belong to both classes (review VER21)."""
+        low, high = self.abnormal_at_or_below, self.normal_at_or_above
+        if not (math.isfinite(low) and math.isfinite(high) and low < high):
+            raise ValueError("the abnormal threshold must be a finite number below the normal threshold, which is a finite number too")
+        return self
 
 
 class ScoreSet(Strict):
