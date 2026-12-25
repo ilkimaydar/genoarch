@@ -127,6 +127,14 @@ class AncestryResult:
     def __post_init__(self) -> None:
         if self.source not in SOURCES:
             raise AncestryError("source must be one of: " + ", ".join(SOURCES))
+        _weights(self.weights, "weights")  # VER20-26: a result built by hand is held to the rules of a declaration (group token, number from 0 to 1)
+        if not isinstance(self.coverage, Mapping):
+            raise AncestryError("coverage must be an object")
+        for group, klass in self.coverage.items():  # VER20-26: a class outside the three names would be echoed in the gate reason, so it is refused here
+            if not isinstance(group, str) or not _GROUP.match(group):
+                raise AncestryError("a group id in coverage is not a lower-case token")
+            if not isinstance(klass, str) or klass not in COVERAGE_CLASSES:
+                raise AncestryError("a coverage class must be one of: " + ", ".join(COVERAGE_CLASSES))
 
     def to_s03(self) -> Dict[str, Any]:
         """The `ancestry` input of S03 section 2 (the shape that `genoarch_annotate.S03Input.from_dict` reads)."""

@@ -111,6 +111,7 @@ caller sends the accession form. Accepting a symbol from an injected table would
 - The E2 door checks the shape of each string, not its meaning. The digits and hyphens of the position part of an HGVS string cannot be told from a date shape, so
   `NM_000001.1:c.1980-01-01` still passes (IMP83-N01; `test_a_date_shape_in_the_position_part_of_an_hgvs_string_is_refused` is a strict expected failure that records it). A position
   grammar would close it and is larger than a steward fix.
+- `AncestryResult` is held to the rules of a declaration (a lower-case group id, a weight from 0 to 1, a coverage class of `direct`, `proxy` or `none`), so no typed text reaches the gate reason (VER20-26). Two asks of that finding are not built: the weights of a declaration are not checked to sum to 1 (S03 gives no sum rule), and a result with no coverage entry for a required group still passes the gate unchanged, as the docstring of `representation_gate` says, because every run with declared weights has none. Lowering that case would change the outcome of every run with declared weights, so it needs a decision first (no register row names it).
 - Importing `genoarch_connectors` loads `http.client`, `ssl` and `urllib.request` (its live transport module). This package adds no network module and never sends a request unless a caller injects a transport.
 
 Detail, spec conflicts and proposed edits to shared files: `docs/impl/IMP61/PATCH_NOTES.md` and `docs/impl/IMP61/DETAILS.md`.
