@@ -327,3 +327,90 @@ the parameters turns the class A and class C cases red (the class D case has no 
 One observation, not a finding: `entry_id` is a plain SHA-256 of the resource, the version and the parameters. The cache holds reference parameters (gene symbols, release names), and its key
 rules refuse variants and case fields, but IMP56's note for A10, F2 and F6 (item 1) says a plain hash of case-derived values can be matched against a dictionary. Whether a gene symbol
 queried for a case counts as case-derived is a question for the F6 and A10 owners (UNVERIFIED); nothing here changes it.
+
+## 4. VER19-005, the pin of the g2 information-content cap (held back: register row OWN05-031)
+
+The pool lists VER19-005 as open to fix: `IC_CAP_BITS = 4.0` in `genoarch_privacy_ext.ladder` is pinned by no test, so a change of the value or of the inclusive comparison leaves the suite
+green. Register row OWN05-031 names this finding in its default column and puts the cap (an UNVERIFIED pick of IMP56) on the owner's list, with the option to replace it by an owner value.
+Under the brief's rule for register rows the finding is therefore the owner's, and this wave did not add the pin to the package. The pin was written and checked before that reading was
+applied; it is kept here as a new file for `packages/genoarch_privacy_ext/tests/`, to apply once the owner has answered.
+
+What was observed while it was a commit of this branch (since taken out): with `IC_CAP_BITS = 3.0` the old privacy suite stayed green (148 passed, 1 skipped) and four of the five new
+tests failed; with `<` in place of `<=` in the comparison against the cap two failed; with the source restored all five passed.
+
+If the owner keeps 4.0 the file applies as it is. If the owner picks another value, the tests that name the default (the first, the third and the fifth) change with it; the second and
+the fourth pass the cap explicitly and stay valid for any default.
+
+```diff
+diff --git a/packages/genoarch_privacy_ext/tests/test_g2_cap_pin.py b/packages/genoarch_privacy_ext/tests/test_g2_cap_pin.py
+new file mode 100644
+index 0000000..9a9f281
+--- /dev/null
++++ b/packages/genoarch_privacy_ext/tests/test_g2_cap_pin.py
+@@ -0,0 +1,65 @@
++"""VER19-005: the information-content cap of ladder level g2 is pinned by value and by boundary.
++
++`IC_CAP_BITS = 4.0` is an UNVERIFIED pick (SF3 section 5 names g2 and gives no number). It decides what g2 releases, so the pick is pinned here: a change of the
++constant, or of the inclusive comparison against it, must turn a test red. The pick itself is not changed and keeps its UNVERIFIED label (README).
++"""
++
++import math
++
++from genoarch_privacy.fields import FieldView
++from genoarch_privacy_ext.ladder import IC_CAP_BITS, information_content, ladder_views, propose_generalisation
++
++from ._helpers import toy_corpus
++
++L1, L2, L5 = "HP:1000001", "HP:1000002", "HP:1000005"
++ROOT = "HP:0000001"
++TAU = 0.05  # need = 20 records
++
++
++def corpus_ic():
++    """64 records: L1 in 6 (3.415 bits), L2 in 4 (exactly 4.0 bits), L5 in 54 (0.248 bits); every record holds the root (0 bits)."""
++    return toy_corpus([({L1}, set(), None)] * 6 + [({L2}, set(), None)] * 4 + [({L5}, set(), None)] * 54)
++
++
++def g2_terms(terms, **kwargs):
++    views = ladder_views(corpus_ic(), FieldView(terms=terms), TAU, **kwargs)
++    assert views[2].level == "g2"
++    return views[2].terms
++
++
++def test_the_constant_is_four_bits_and_the_test_corpus_has_the_information_contents_it_needs():
++    assert IC_CAP_BITS == 4.0
++    ic = information_content(corpus_ic())
++    assert 3.0 < ic[L1] < 4.0 and math.isclose(ic[L1], math.log2(64 / 6), abs_tol=1e-5)
++    assert ic[L2] == 4.0 and ic[ROOT] == 0.0 and ic[L5] < 1.0
++
++
++def test_a_term_between_three_and_four_bits_is_replaced_at_cap_three_and_kept_at_four_and_five():
++    assert g2_terms((L1,), ic_cap_bits=3.0) == (ROOT,)
++    assert g2_terms((L1,), ic_cap_bits=4.0) == (L1,)
++    assert g2_terms((L1,), ic_cap_bits=5.0) == (L1,)
++
++
++def test_the_default_cap_is_the_four_bit_cap_and_not_a_tighter_or_looser_one():
++    assert g2_terms((L1,)) == g2_terms((L1,), ic_cap_bits=4.0) == (L1,)
++    assert g2_terms((L1, L2)) == (L1, L2)  # both within four bits
++    assert g2_terms((L1, L2), ic_cap_bits=3.5) == (ROOT, L1)  # only the term above 3.5 bits is replaced
++    assert g2_terms((L1, L2), ic_cap_bits=3.0) == (ROOT,)
++
++
++def test_a_term_exactly_at_the_cap_is_kept_and_one_just_above_it_is_replaced():
++    assert information_content(corpus_ic())[L2] == 4.0
++    assert g2_terms((L2,)) == (L2,)
++    assert g2_terms((L2,), ic_cap_bits=3.999) == (ROOT,)
++    assert g2_terms((L2,), ic_cap_bits=4.0) == (L2,)
++
++
++def test_the_proposal_reaches_g3_at_the_default_cap_and_g2_at_three_bits():
++    default = propose_generalisation(corpus_ic(), FieldView(terms=(L1,)), TAU)
++    assert (default.status, default.level, default.k_before, default.k_after) == ("proposed", "g3", 6, 64)
++    assert dict(default.levels)["g2"] == 6  # at the default cap g2 still holds the term, so it does not clear the limit of 20
++    tight = propose_generalisation(corpus_ic(), FieldView(terms=(L1,)), TAU, ic_cap_bits=3.0)
++    assert (tight.status, tight.level, tight.k_after) == ("proposed", "g2", 64)
++    assert [(o.kind, o.source, o.targets) for o in tight.ops] == [("replace_term", L1, (ROOT,))]
++    loose = propose_generalisation(corpus_ic(), FieldView(terms=(L1,)), TAU, ic_cap_bits=5.0)
++    assert (loose.level, dict(loose.levels)["g2"]) == ("g3", 6)
+```
