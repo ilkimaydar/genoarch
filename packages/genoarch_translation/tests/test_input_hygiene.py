@@ -41,3 +41,27 @@ def test_a_block_case_refuses_the_same_case_ids(case_id):
 def test_an_identifier_shaped_case_id_is_accepted(doc, case_id):
     doc["case_id"] = case_id
     assert assemble_from_dict(doc).header.case_id == case_id
+
+
+def test_a_refusal_for_an_unknown_top_level_key_does_not_repeat_the_key_name(doc):
+    # VER14-F28: the refusal message and pointer carried the name of the unknown key, and key names come from the input.
+    doc["ZQXCANARY_extra"] = 1
+    with pytest.raises(DossierRefused) as err:
+        assemble_from_dict(doc)
+    refused = err.value
+    assert refused.code == "S15-REFUSE-INPUT" and refused.pointer == "/<unknown key>" and "(extra_forbidden)" in refused.message
+    assert all("ZQXCANARY" not in text for r in refused.refusals for text in (r.message, r.pointer)) and "ZQXCANARY" not in str(refused)
+
+
+def test_an_unknown_key_below_the_top_level_keeps_its_parent_path_and_loses_its_name(doc):
+    doc["case_summary"]["ZQXCANARY_extra"] = 1
+    with pytest.raises(DossierRefused) as err:
+        assemble_from_dict(doc)
+    assert err.value.pointer == "/case_summary/<unknown key>" and "ZQXCANARY" not in err.value.message
+
+
+def test_a_refusal_for_a_known_field_still_names_the_field(doc):
+    doc["profile"] = "not_a_profile"
+    with pytest.raises(DossierRefused) as err:
+        assemble_from_dict(doc)
+    assert err.value.pointer == "/profile" and "not_a_profile" not in err.value.message

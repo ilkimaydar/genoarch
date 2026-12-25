@@ -290,7 +290,9 @@ def assemble_from_dict(document: Mapping[str, Any], assembler_version: str = ASS
         inp = DossierInput.model_validate(document)
     except ValidationError as err:
         first = err.errors()[0]
-        pointer = "/" + "/".join(str(p) for p in first["loc"])
+        last = len(first["loc"]) - 1
+        # the name of an unknown key comes from the input, so a refusal for it never repeats the name (VER14-F28)
+        pointer = "/" + "/".join("<unknown key>" if first["type"] == "extra_forbidden" and i == last else str(p) for i, p in enumerate(first["loc"]))
         raise DossierRefused(
             [
                 Refusal(
