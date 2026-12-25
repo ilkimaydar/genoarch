@@ -17,13 +17,30 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Callable, Dict, List, Mapping, Optional, Protocol, Sequence, Tuple
 
-from genoarch_connectors.egress import require_search_text
+from genoarch_connectors.egress import looks_like_variant_string, require_search_text
 from genoarch_connectors.errors import EgressRefusedError
 
 from .events import Emitter
 
 LEVEL = "E2"  # variant strings only (SF3 section 4.6)
 _PERSONAL = re.compile(r"HP:\d|\b(male|female|age|years?)\b", re.I)
+# VER20-61-1: an E2 string is one whole variant string of a known form, never free text that contains one. The connectors' guard is a literature-query guard
+# (it looks for a variant string anywhere in the text), so text beside or glued to a variant used to pass.
+_AA3 = "Ala|Arg|Asn|Asp|Cys|Gln|Glu|Gly|His|Ile|Leu|Lys|Met|Phe|Pro|Ser|Thr|Trp|Tyr|Val|Sec|Pyl|Ter|Xaa"
+_HGVS_BODY = (
+    r"(?:[0-9_+\-*>=?;,\[\]^()]|delins|del|ins|dup|inv|fs|ext|con|(?:" + _AA3 + r")|[ACGTUN]{1,200}"
+    r"|(?<![A-Za-z])[ACDEFGHIKLMNPQRSTVWYX](?![A-Za-z]))+"
+)
+_ACCESSION = r"(?:[A-Z]{2,6}_[0-9]{6,9}\.[0-9]{1,3}|ENS[GTP][0-9]{11}(?:\.[0-9]{1,3})?|LRG_[0-9]+(?:[tp][0-9]+)?)"
+_HGVS = re.compile(_ACCESSION + r"(?:\([A-Za-z0-9_-]{1,20}\))?:[cgmnpr]\." + _HGVS_BODY + r"\Z")
+_RSID = re.compile(r"rs[0-9]{3,12}\Z")
+_COORDINATES = re.compile(
+    r"(?:chr)?(?:[0-9]{1,2}|X|Y|MT|M)[-:][0-9]{3,10}[-:][ACGT]{1,100}[-:>][ACGT]{1,100}\Z", re.I
+)
+
+
+def _is_whole_variant(text: str) -> bool:
+    return len(text) <= 200 and (_RSID.match(text) or _COORDINATES.match(text) or _HGVS.match(text)) is not None
 
 
 class EgressRefused(Exception):
@@ -75,6 +92,8 @@ def strings_only(payload: Mapping[str, Any]) -> List[str]:
         raise EgressRefused("E2_STRINGS_ONLY", "variants must be a non-empty list of strings")
     for text in variants:
         if _PERSONAL.search(text):
+            raise EgressRefused("E2_NON_VARIANT_CONTENT", "non-variant content")
+        if not _is_whole_variant(text) or not looks_like_variant_string(text):
             raise EgressRefused("E2_NON_VARIANT_CONTENT", "non-variant content")
         try:
             require_search_text(text, allow_variant=True)

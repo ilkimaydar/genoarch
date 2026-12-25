@@ -53,6 +53,47 @@ def test_a_string_with_a_phenotype_id_a_personal_word_or_free_text_is_refused(te
     assert caught.value.code == "E2_NON_VARIANT_CONTENT"
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "NM_000001.1:c.100A>G (patient Jane Roe)",
+        "NM_000001.1:c.100A>G start 50 mg daily",
+        "1-12345-A-G 1980-01-01",
+        "NM_000001.1:c.100A>G\u200b patient",
+        "MARKER take 5 mg daily",
+        "NM_000001.1:c.100A>G(JaneRoe)",
+        "NM_000001.1:c.100A>G;JaneRoe",
+        "NM_000001.1:c.100A>G(ALICE)",
+        "NM_000001.1:c.100A>GJaneRoe",
+        "rs123456,JaneRoe",
+        "1-12345-A-G-JaneRoe",
+    ],
+)
+def test_free_text_that_merely_contains_a_variant_string_is_refused(text):
+    # VER20-61-1: the connectors' guard looks for a variant string anywhere in the text; the E2 door needs the whole string to be one.
+    with pytest.raises(EgressRefused) as caught:
+        strings_only({"variants": [text]})
+    assert caught.value.code == "E2_NON_VARIANT_CONTENT"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "NM_000001.1:c.100A>G",
+        "chr1:12345:A:G",
+        "1-12345-A-G",
+        "rs123456",
+        "NP_000001.1:p.(Arg100Ter)",
+        "NM_000001.1:c.100+1G>A",
+        "NM_000001.1(SYN_GENE_A):c.100_101delinsAT",
+        "NP_000001.1:p.R100*",
+        "NM_000001.1:c.-5A>G",
+    ],
+)
+def test_a_plain_variant_string_still_passes(text):
+    assert strings_only({"variants": [text]}) == [text]
+
+
 def test_the_refusal_message_holds_no_string_that_was_offered():
     with pytest.raises(EgressRefused) as caught:
         strings_only({"variants": ["HP:0001250 mother"]})
