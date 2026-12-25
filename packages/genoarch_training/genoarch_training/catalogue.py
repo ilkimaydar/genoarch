@@ -264,6 +264,17 @@ class ReliabilityBin:
     n: int
     accuracy: float
 
+    def __post_init__(self) -> None:
+        """Refuse a bin that is not a range inside 0..1 with at least one test case and a share in 0..1 (V17-IMP49-003); the text repeats no value."""
+        try:
+            ok = (
+                isinstance(self.n, int) and not isinstance(self.n, bool) and self.n >= 1 and 0.0 <= self.lo < self.hi <= 1.0 and 0.0 <= self.accuracy <= 1.0
+            )
+        except TypeError:
+            ok = False
+        if not ok:
+            raise CatalogueError("a reliability bin must be a range inside 0..1 with n of at least 1 and an accuracy in 0..1")
+
     @property
     def k(self) -> int:
         """The count of right answers, `round(accuracy * n)`."""
@@ -279,11 +290,11 @@ def load_reliability(path: Path, key: str = "reliability_10") -> list[Reliabilit
     for row in rows:
         try:
             lo, hi = row["bin"]
-            item = ReliabilityBin(float(lo), float(hi), int(row["n"]), float(row["accuracy"]))
+            item = ReliabilityBin(float(lo), float(hi), int(row["n"]), float(row["accuracy"]))  # the range, count and share are checked by the bin itself
+        except CatalogueError:
+            raise
         except (KeyError, TypeError, ValueError) as exc:
             raise CatalogueError("a reliability bin needs bin, n and accuracy") from exc
-        if not (0.0 <= item.lo < item.hi <= 1.0) or item.n < 1 or not (0.0 <= item.accuracy <= 1.0):
-            raise CatalogueError("a reliability bin must be a range inside 0..1 with n of at least 1 and an accuracy in 0..1")
         bins.append(item)
     return bins
 
@@ -291,7 +302,8 @@ def load_reliability(path: Path, key: str = "reliability_10") -> list[Reliabilit
 def natural_frequency_sentence(row: ReliabilityBin, template: Optional[str] = None) -> str:
     """The sentence of the confidence template for one bin: counts, not a bare percentage (natural frequencies; SL11 section 4.3). Generated, never typed."""
     template = template or "Of {n} past test cases where the tool showed {lo} to {hi} confidence, the top-ranked disease was the right one in {k}."
-    return template.format(n=f"{row.n:,}", lo=f"{row.lo:.0%}", hi=f"{row.hi:.0%}", k=f"{row.k:,}")
+    text = template.format(n=f"{row.n:,}", lo=f"{row.lo:.0%}", hi=f"{row.hi:.0%}", k=f"{row.k:,}")
+    return text.replace("past test cases", "past test case", 1) if row.n == 1 else text  # one case reads in the singular (V17-IMP49-003)
 
 
 def confidence_text(cat: Catalogue, confidence: float, bins: Sequence[ReliabilityBin]) -> tuple[str, str]:
