@@ -72,7 +72,7 @@ def outbound_findings(payload: Mapping[str, Any]) -> List[Tuple[str, str]]:
                 bad.append((key, "variant_string_in_value"))
             elif SEQUENCE_RE.search(item):
                 bad.append((key, "sequence_in_value"))
-            elif not SHAPES[key].match(item):
+            elif not SHAPES[key].fullmatch(item):
                 bad.append((key, "value_shape"))
     return bad
 

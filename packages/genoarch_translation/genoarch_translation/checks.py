@@ -229,7 +229,7 @@ def _at(doc: Any, parts: Sequence[str]) -> Any:
 def check_sources_and_dates(doc: Mapping[str, Any]) -> List[str]:
     """Findings (strings ``pointer: reason``) for the SB12 requirement that every block names its source and date.
 
-    * the block's as-of date equals the dossier's, and every pin it names is in the dossier snapshot;
+    * the block's as-of date and profile equal the dossier's, and every pin it names is in the dossier snapshot;
     * a SUCCEEDED block that holds rows names at least one pin, and each row's ``pin_id`` is one of the block's pins;
     * a regulatory or programme row carries ``read_on``, ``recorded_at``, a non-empty URL list and the table version;
     * an outbound query names its destination and carries a payload digest.
@@ -243,6 +243,8 @@ def check_sources_and_dates(doc: Mapping[str, Any]) -> List[str]:
             continue
         if block["knowledge_asof"] != asof:
             findings.append(f"/{key}/knowledge_asof: differs from the dossier as-of date")
+        if block["profile"] != doc["header"]["profile"]:
+            findings.append(f"/{key}/profile: differs from the dossier profile")
         for pin in block["pins"]:
             if pin not in snapshot_pins:
                 findings.append(f"/{key}/pins: pin {pin} is not in the dossier snapshot")

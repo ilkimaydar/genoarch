@@ -2617,8 +2617,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "n_primary": {
       "value": 1,
@@ -2626,8 +2625,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "nct_ids": [
       "SYNTH-NCT00000003"
@@ -2648,8 +2646,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "n_primary": {
       "value": 0,
@@ -2657,8 +2654,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "nct_ids": [
       "SYNTH-NCT00000002"
@@ -2679,8 +2675,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "n_primary": {
       "value": 2,
@@ -2688,8 +2683,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "nct_ids": [
       "SYNTH-NCT00000001",
@@ -2711,8 +2705,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "n_primary": {
       "value": 0,
@@ -2720,8 +2713,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "nct_ids": [
       "SYNTH-NCT00000001"
@@ -2742,8 +2734,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "n_primary": {
       "value": 0,
@@ -2751,8 +2742,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "nct_ids": [
       "SYNTH-NCT00000001",
@@ -2774,8 +2764,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "n_primary": {
       "value": 0,
@@ -2783,8 +2772,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "nct_ids": [
       "SYNTH-NCT00000002"
@@ -2805,8 +2793,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "n_primary": {
       "value": 1,
@@ -2814,8 +2801,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "nct_ids": [
       "SYNTH-NCT00000004"
@@ -2829,8 +2815,7 @@
     "prov": [
      "pin:90"
     ],
-    "label": "derived",
-    "ledger_ref": null
+    "label": "derived"
    },
    "n_trials_with_outcomes": {
     "value": 4,
@@ -2838,8 +2823,7 @@
     "prov": [
      "pin:90"
     ],
-    "label": "derived",
-    "ledger_ref": null
+    "label": "derived"
    },
    "n_trials_without_outcomes": {
     "value": 1,
@@ -2847,8 +2831,7 @@
     "prov": [
      "pin:90"
     ],
-    "label": "derived",
-    "ledger_ref": null
+    "label": "derived"
    },
    "excluded_by_asof": {
     "value": 0,
@@ -2856,8 +2839,7 @@
     "prov": [
      "pin:90"
     ],
-    "label": "derived",
-    "ledger_ref": null
+    "label": "derived"
    },
    "as_of_exactness": "current",
    "links": [
@@ -2959,8 +2941,7 @@
       "prov": [
        "pin:90"
       ],
-      "label": "reported_by_source",
-      "ledger_ref": null
+      "label": "reported_by_source"
      },
      "access": {
       "mode": "unknown",
@@ -3072,8 +3053,7 @@
     "prov": [
      "pin:90"
     ],
-    "label": "derived",
-    "ledger_ref": null
+    "label": "derived"
    },
    "excluded_by_asof": {
     "value": 0,
@@ -3081,8 +3061,7 @@
     "prov": [
      "pin:90"
     ],
-    "label": "derived",
-    "ledger_ref": null
+    "label": "derived"
    },
    "as_of_exactness": "current",
    "checklist": null
@@ -3136,8 +3115,7 @@
      "prov": [
       "pin:77"
      ],
-     "label": "reported_by_source",
-     "ledger_ref": null
+     "label": "reported_by_source"
     },
     "high": {
      "value": 3.0,
@@ -3145,8 +3123,7 @@
      "prov": [
       "pin:77"
      ],
-     "label": "reported_by_source",
-     "ledger_ref": null
+     "label": "reported_by_source"
     }
    },
    "population_pin": null,
@@ -3174,8 +3151,7 @@
         "prov": [
          "reg:US-ORPHAN-DESIGNATION"
         ],
-        "label": "reported_by_source",
-        "ledger_ref": null
+        "label": "reported_by_source"
        },
        "threshold_relation": "less_than",
        "compared_with": null,
@@ -3223,8 +3199,7 @@
       "prov": [
        "reg:US-ORPHAN-DESIGNATION"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "stale": false
     },
@@ -3267,8 +3242,7 @@
       "prov": [
        "reg:US-RPD-DESIGNATION-VOUCHER"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "stale": false
     },
@@ -3295,8 +3269,7 @@
         "prov": [
          "reg:US-RDEP"
         ],
-        "label": "reported_by_source",
-        "ledger_ref": null
+        "label": "reported_by_source"
        },
        "threshold_relation": "less_than",
        "compared_with": null,
@@ -3355,8 +3328,7 @@
       "prov": [
        "reg:US-RDEP"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "stale": false
     },
@@ -3401,8 +3373,7 @@
       "prov": [
        "reg:US-INDIVIDUALIZED-ASO-DRAFT"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "stale": false
     },
@@ -3429,8 +3400,7 @@
         "prov": [
          "reg:EU-ORPHAN-DESIGNATION"
         ],
-        "label": "derived",
-        "ledger_ref": null
+        "label": "derived"
        },
        "threshold_relation": "at_most",
        "compared_with": {
@@ -3439,8 +3409,7 @@
         "prov": [
          "pin:77"
         ],
-        "label": "reported_by_source",
-        "ledger_ref": null
+        "label": "reported_by_source"
        },
        "status": "met",
        "reason": null
@@ -3485,8 +3454,7 @@
       "prov": [
        "reg:EU-ORPHAN-DESIGNATION"
       ],
-      "label": "derived",
-      "ledger_ref": null
+      "label": "derived"
      },
      "stale": false
     }
@@ -3528,8 +3496,7 @@
     "prov": [
      "ledger:S15"
     ],
-    "label": "derived",
-    "ledger_ref": null
+    "label": "derived"
    },
    "as_of_exactness": "current",
    "rights": [
@@ -3683,8 +3650,7 @@
     "prov": [
      "pin:95"
     ],
-    "label": "derived",
-    "ledger_ref": null
+    "label": "derived"
    },
    "n_dropped_unrelated": {
     "value": 1,
@@ -3692,8 +3658,7 @@
     "prov": [
      "pin:95"
     ],
-    "label": "derived",
-    "ledger_ref": null
+    "label": "derived"
    }
   },
   {
@@ -3757,8 +3722,7 @@
       "prov": [
        "pin:94"
       ],
-      "label": "reported_by_source",
-      "ledger_ref": null
+      "label": "reported_by_source"
      },
      "limits": []
     },
@@ -3782,8 +3746,7 @@
       "prov": [
        "pin:94"
       ],
-      "label": "reported_by_source",
-      "ledger_ref": null
+      "label": "reported_by_source"
      },
      "limits": [
       "many_to_many_orthology"
