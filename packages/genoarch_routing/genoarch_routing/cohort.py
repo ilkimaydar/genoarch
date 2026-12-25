@@ -75,7 +75,8 @@ def bh_adjust(p_values: Sequence[float], m: Optional[int] = None) -> List[float]
     p = np.asarray(p_values, dtype=float)
     order = np.argsort(p, kind="stable")
     ranked = p[order] * total / np.arange(1, n + 1, dtype=float)
-    adjusted_sorted = np.minimum(1.0, np.minimum.accumulate(ranked[::-1])[::-1])
+    # The step-up value is never below the raw p-value in exact arithmetic; the maximum keeps that true when the product rounds down by one unit.
+    adjusted_sorted = np.minimum(1.0, np.maximum(np.minimum.accumulate(ranked[::-1])[::-1], p[order]))
     out = np.empty(n, dtype=float)
     out[order] = adjusted_sorted
     return [float(x) for x in out]

@@ -57,8 +57,7 @@ TEMPLATES: Dict[str, Dict[str, str]] = {
     "consent_missing_export": {
         "reason": "consent_missing",
         "detail": (
-            "Export blocked: level-2 content needs a live consent attestation, and none is on record. "
-            "Add one, or export HPO terms and gene symbols only."
+            "Export blocked: level-2 content needs a live consent attestation, and none is on record. " "Add one, or export HPO terms and gene symbols only."
         ),
         "next_action": "Record a consent attestation in an interactive session, or switch the export scope to level 1.",
         "resolves_with": "new_attestation",

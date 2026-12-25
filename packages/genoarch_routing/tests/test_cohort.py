@@ -232,3 +232,9 @@ def test_under_the_null_the_familywise_error_rate_stays_below_alpha():
         if any(a < 0.05 for a in adjusted):
             flagged += 1
     assert flagged / 300 <= 0.08
+
+
+def test_bh_adjusted_values_never_fall_below_the_raw_ones_even_when_the_product_rounds_down():
+    # Found by the property test: 0.8108725321607347 * 5 / 5 comes out one unit below the raw value in floating point.
+    raw = [0.5, 0.5, 0.5, 0.5, 0.8108725321607347]
+    assert bh_adjust(raw, 5) == [0.625, 0.625, 0.625, 0.625, 0.8108725321607347]

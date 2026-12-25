@@ -15,6 +15,7 @@ Specifications: `plan/stages/S08 - Unsolved-case routing.md` and `plan/stages/SB
 | Dossier (`build_dossier`) | Informal evidence inventory in seven categories, no points, no tiers, OMIM never consulted, "novel at date D" from as-of pins. | S08 4.5 |
 | Watch and dated pins (`watch`) | As-of pin selection (undatable resources refused), pin diff, dirty-stage planner, local watch match, look budget `alpha_case / horizon_looks`, alert policy ("watch paused", never silence). | S08 4.3, 4.6, 6, 7 |
 | Release-delta attribution (`attribute_release_delta`) | Exhaustive minimal sufficient sets for at most 8 changed pins (at most 255 replays), greedy reduction above that, necessary pins, chronological flip, code-only replay, integrity check, unattributable list. | S08 4.4 |
+| Look-correlation evaluation (`ar1_false_alert_rate`) | Seeded synthetic AR(1) null: how often a no-signal case alerts at least once in 36 looks, checked against the figures recorded in the spec (independent looks 0.5175 at 0.02; Bonferroni 0.0494 down to 0.0057). A toy null, not replay data. | S08 5, 8; backlog 13 (synthetic part) |
 | 8d deposit draft (`build_deposit_package`) | Draft table from active human sign-offs, byte-for-byte class strings, held-back list, loss manifest, person-only checklist, `submitted: false`; refuses without a live `repository_deposit` attestation. | SB7 4 8d, checks D1 to D7 |
 | 8e cohort test (`run_cohort`) | Poisson upper tail for de novo counts, Bonferroni or BH over the declared gene count, neutral-variant ratio check, `cohort_too_small` abstention, `<5` suppression in the summary export. numpy only. | SB7 4 8e, E1 to E7 |
 | 8f yield (`Ledger`, `run_yield`) | Append-only local ledger, counts, the two bounds, stalled-stage tally, counts-only CSV. "Not reported" is never counted as unsolved. | SB7 4 8f, F1 to F7 |
@@ -26,10 +27,11 @@ Specifications: `plan/stages/S08 - Unsolved-case routing.md` and `plan/stages/SB
 `examples/walkthrough.synthetic.json` is one invented case (its first line says `SYNTHETIC, not a real person`). From the package folder:
 
 ```bash
-python -m genoarch_routing.walkthrough examples/walkthrough.synthetic.json
+PYTHONPATH=.:../genoarch_schema:../genoarch_interop:../genoarch_gov:../genoarch_prov \
+  python -m genoarch_routing.walkthrough examples/walkthrough.synthetic.json
 ```
 
-(The sibling packages `genoarch_schema`, `genoarch_interop`, `genoarch_gov` and `genoarch_prov` must be importable; the tests add them through `conftest.py`.)
+(The sibling packages `genoarch_schema`, `genoarch_interop`, `genoarch_gov` and `genoarch_prov` must be importable; the `PYTHONPATH` above does that without installing anything, and the tests add the same folders through `conftest.py`. Needs pydantic and numpy.)
 The output below is `examples/walkthrough.golden.txt`; a test fails if this block and the file differ.
 
 <!-- walkthrough:begin -->
@@ -109,6 +111,7 @@ copied SB7 fixtures in `tests/fixtures/sb7`.
 | `build_dossier`, `is_retired` | functions | Informal evidence inventory |
 | `pins_as_of`, `asof_output`, `diff_pins`, `dirty_stages`, `match_watch`, `LookBudget`, `per_look_alpha`, `alert_decision`, `transition_of` | functions, class | Dated knowledge, watch, look budget, alert policy |
 | `attribute_release_delta`, `minimal_sufficient_sets`, `greedy_minimal_set` | functions | Release-delta attribution |
+| `ar1_false_alert_rate`, `normal_isf`, `independent_looks_false_alert` | functions | Look-correlation evaluation and its analytic reference |
 | `build_deposit_package`, `package_state`, `check_hgvsg`, `refuses_genotype_files`, `render_table`, `scan_canaries` | functions | 8d |
 | `run_cohort`, `poisson_sf`, `bonferroni_adjust`, `bh_adjust`, `suppress` | functions | 8e |
 | `Ledger`, `run_yield`, `tally` | class, functions | 8f |

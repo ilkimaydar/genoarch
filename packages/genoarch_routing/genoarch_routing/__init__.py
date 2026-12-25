@@ -34,6 +34,7 @@ from .deposit import (
     scan_canaries,
 )
 from .dossier import build_dossier, is_retired
+from .evaluation import ar1_false_alert_rate, normal_isf
 from .exports import (
     build_genematcher_submission,
     build_mme_patient,
@@ -56,7 +57,18 @@ from .triggers import (
     run_triggers,
     weekly_digest,
 )
-from .watch import LookBudget, alert_decision, asof_output, diff_pins, dirty_stages, match_watch, per_look_alpha, pins_as_of, transition_of
+from .watch import (
+    LookBudget,
+    alert_decision,
+    asof_output,
+    diff_pins,
+    dirty_stages,
+    independent_looks_false_alert,
+    match_watch,
+    per_look_alpha,
+    pins_as_of,
+    transition_of,
+)
 from .yield_tracking import Ledger, run_yield, tally
 
 __version__ = "0.1.0"
@@ -78,6 +90,7 @@ __all__ = [
     "S08Input",
     "S08Output",
     "alert_decision",
+    "ar1_false_alert_rate",
     "asof_output",
     "attestation_is_live",
     "attribute_release_delta",
@@ -101,6 +114,7 @@ __all__ = [
     "gov_export_decision",
     "greedy_minimal_set",
     "hash_of",
+    "independent_looks_false_alert",
     "ingest",
     "is_retired",
     "log_refusal",
@@ -109,6 +123,7 @@ __all__ = [
     "match_watch",
     "minimal_sufficient_sets",
     "neutral_ratio_ok",
+    "normal_isf",
     "package_state",
     "parse_day",
     "per_look_alpha",
