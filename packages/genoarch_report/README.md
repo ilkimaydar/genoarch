@@ -117,6 +117,11 @@ The eight section titles are fixed (`SECTION_ORDER`); no heading called a result
 (S17 section 5), and two of this package's own, `TEMPLATE` (the template set named is not the released one) and `HASH` (the content hash does not match, or a stored
 report is not what its input produces). The names `TEMPLATE` and `HASH` are my picks. A refusal names the field and never repeats the value.
 
+Three input rules were added in the R14 hardening wave (IMP93): a gate that says answered while its own confidence is below its own threshold is refused as
+`INPUT` (S05 section 5); a key of the closed forbidden list anywhere inside an S04 to S08 payload is refused as `FORBIDDEN`, one refusal per stage and word, because
+the payload views drop keys they do not use; and when the gate was withheld for `calibration_void` the top posterior is labelled `uncalibrated` even where the stage's
+risk ledger still names a guarantee.
+
 ## Worked example
 
 The files in `examples/` are all synthetic (invented genes `GENE_A` to `GENE_C`, placeholder coordinates, invented numbers and reviewers; the input says so in `_label`).
