@@ -1,0 +1,651 @@
+{
+  "admission": {
+    "origin": "alphafold_server"
+  },
+  "asof": {
+    "as_of": "2024-06-30",
+    "evidence_date_filter_only": false,
+    "sources": {
+      "clingen": {
+        "history": "listed",
+        "releases": [
+          {
+            "label": "SYN-20240115",
+            "released": "2024-01-15"
+          },
+          {
+            "label": "SYN-20240901",
+            "released": "2024-09-01"
+          }
+        ]
+      },
+      "gtex": {
+        "history": "unverified"
+      },
+      "open_targets": {
+        "history": "listed",
+        "releases": [
+          {
+            "label": "SYN-23.12",
+            "released": "2023-12-15"
+          },
+          {
+            "label": "SYN-24.03",
+            "released": "2024-03-20"
+          },
+          {
+            "label": "SYN-24.09",
+            "released": "2024-09-18"
+          }
+        ]
+      },
+      "pharos": {
+        "history": "none"
+      }
+    }
+  },
+  "description": "Worked example for genoarch_target_ext. Every name, date, release label, structure id and number below is invented. Research triage only.",
+  "label_cutoff": "2024-12-31",
+  "labels": {
+    "records": [
+      {
+        "disease": "SYNTH:DIS_1",
+        "family": "FAM_A",
+        "gene": "GENE_A",
+        "mechanism": "LoF",
+        "snapshot": "2023-05-01",
+        "source": "g2p"
+      },
+      {
+        "disease": "SYNTH:DIS_2",
+        "family": "FAM_A",
+        "gene": "GENE_B",
+        "hi_score": 3,
+        "mechanism": "GoF",
+        "snapshot": "2023-05-01",
+        "source": "clingen"
+      },
+      {
+        "disease": "SYNTH:DIS_3",
+        "family": "FAM_B",
+        "gene": "GENE_C",
+        "mechanism": "DN",
+        "snapshot": "2023-05-01",
+        "source": "g2p"
+      },
+      {
+        "disease": "SYNTH:DIS_1",
+        "family": "FAM_C",
+        "gene": "GENE_D",
+        "mechanism": "LoF",
+        "snapshot": "2024-02-01",
+        "source": "badonyi_marsh"
+      },
+      {
+        "disease": "SYNTH:DIS_2",
+        "family": "FAM_C",
+        "gene": "GENE_E",
+        "mechanism": "LoF",
+        "snapshot": "2024-02-01",
+        "source": "g2p"
+      },
+      {
+        "disease": "SYNTH:DIS_3",
+        "family": "FAM_D",
+        "gene": "GENE_F",
+        "hi_score": 30,
+        "mechanism": "GoF",
+        "snapshot": "2025-08-01",
+        "source": "clingen"
+      },
+      {
+        "disease": "SYNTH:DIS_1",
+        "family": "FAM_E",
+        "gene": "GENE_G",
+        "mechanism": "DN",
+        "snapshot": "2025-08-01",
+        "source": "g2p"
+      },
+      {
+        "disease": "SYNTH:DIS_2",
+        "family": null,
+        "gene": "GENE_H",
+        "mechanism": "LoF",
+        "snapshot": "2025-08-01",
+        "source": "g2p"
+      }
+    ],
+    "synthetic_notice": "SYNTHETIC, not a real person"
+  },
+  "n_folds": 3,
+  "retrieval": {
+    "accession": "P0SYN1",
+    "asof": "2026-06-30",
+    "clock": "2026-12-25T08:00:00Z",
+    "exclusion_list": {
+      "ligand_codes": [
+        "ADD-SYN"
+      ],
+      "review_state": "unreviewed",
+      "synthetic": true
+    },
+    "ligand_contacts": [
+      {
+        "contact_residues": [
+          12,
+          13,
+          14
+        ],
+        "entry_id": "0SYN:A",
+        "ligand_id": "LIG-SYN",
+        "released": "2019-05-01"
+      },
+      {
+        "contact_residues": [
+          25,
+          26
+        ],
+        "entry_id": "0SYM:A",
+        "ligand_id": "ADD-SYN",
+        "released": "2021-03-10"
+      },
+      {
+        "contact_residues": [
+          12,
+          13
+        ],
+        "entry_id": "0SYZ:A",
+        "ligand_id": "LIG-SYN",
+        "released": "2027-01-10"
+      }
+    ],
+    "pdb_snapshot": "2026-06-24"
+  },
+  "s09_bundle": {
+    "_label": "SYNTHETIC, not a real person. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Research use only; not a treatment recommendation.",
+    "input": {
+      "alpha": 0.1,
+      "case_id": "SYNTH-IMP39-001",
+      "params": {
+        "oligo_mode": "class",
+        "pharos": false,
+        "share_alike_panel": false,
+        "vector_capacity_nt": 4700
+      },
+      "targets": [
+        {
+          "affected_tissues": [
+            "UBERON:9999991",
+            "UBERON:9999992"
+          ],
+          "cds_length_nt": 5400,
+          "disease": {
+            "id": "SYNTH:DIS_3"
+          },
+          "gene": {
+            "ensembl": "SYNTH:GENE_C",
+            "symbol": "GENE_C"
+          },
+          "moi": "AR",
+          "upstream": {
+            "s06_expression": [
+              {
+                "covered": true,
+                "median_tpm": 12.0,
+                "source": "illustrative",
+                "uberon": "UBERON:9999991"
+              },
+              {
+                "covered": true,
+                "median_tpm": 3.0,
+                "source": "illustrative",
+                "uberon": "UBERON:9999992"
+              }
+            ]
+          },
+          "variants": [
+            {
+              "consequence": "stop_gained",
+              "id": "SYN-V3",
+              "nmd": "predicted",
+              "splice_evidence": false,
+              "zygosity": "hom"
+            },
+            {
+              "consequence": "splice_donor_variant",
+              "id": "SYN-V4",
+              "nmd": "unknown",
+              "splice_evidence": true,
+              "zygosity": "hom"
+            }
+          ]
+        },
+        {
+          "affected_tissues": [
+            "UBERON:9999991"
+          ],
+          "cds_length_nt": 3100,
+          "disease": {
+            "id": "SYNTH:DIS_4"
+          },
+          "gene": {
+            "ensembl": "SYNTH:GENE_D",
+            "symbol": "GENE_D"
+          },
+          "moi": "AD",
+          "upstream": {
+            "s06_expression": [
+              {
+                "covered": true,
+                "median_tpm": 8.0,
+                "source": "illustrative",
+                "uberon": "UBERON:9999991"
+              }
+            ]
+          },
+          "variants": [
+            {
+              "consequence": "frameshift_variant",
+              "id": "SYN-V5",
+              "nmd": "predicted",
+              "splice_evidence": false,
+              "zygosity": "het"
+            }
+          ]
+        },
+        {
+          "affected_tissues": [
+            "UBERON:9999991"
+          ],
+          "cds_length_nt": 2400,
+          "disease": {
+            "id": "SYNTH:DIS_1",
+            "label": "synthetic dominant syndrome 1"
+          },
+          "gene": {
+            "ensembl": "SYNTH:GENE_A",
+            "symbol": "GENE_A"
+          },
+          "moi": "AD",
+          "variants": [
+            {
+              "consequence": "missense_variant",
+              "hgvsp": "p.Gly100Arg",
+              "id": "SYN-V1",
+              "nmd": "not_applicable",
+              "splice_evidence": false,
+              "zygosity": "het"
+            }
+          ]
+        },
+        {
+          "affected_tissues": [
+            "UBERON:9999991"
+          ],
+          "cds_length_nt": 1800,
+          "disease": {
+            "id": "SYNTH:DIS_2",
+            "label": "synthetic syndrome 2"
+          },
+          "gene": {
+            "ensembl": "SYNTH:GENE_B",
+            "symbol": "GENE_B"
+          },
+          "moi": "unknown",
+          "variants": [
+            {
+              "consequence": "missense_variant",
+              "hgvsp": "p.Ala42Val",
+              "id": "SYN-V2",
+              "nmd": "not_applicable",
+              "splice_evidence": false,
+              "zygosity": "het"
+            }
+          ]
+        }
+      ]
+    },
+    "open_targets": {
+      "SYNTH:GENE_A": {
+        "evidence_rows": [],
+        "is_essential": false,
+        "lof_oe_upper": 0.8,
+        "released": "2026-09-17",
+        "retrieved_utc": "2026-12-25T00:00:00Z",
+        "safety_liabilities": [],
+        "status": "ok",
+        "tractability": {
+          "antibody": false,
+          "protac": false,
+          "small_molecule": false
+        },
+        "version": "26.09"
+      },
+      "SYNTH:GENE_B": {
+        "evidence_rows": [],
+        "is_essential": false,
+        "lof_oe_upper": 0.8,
+        "released": "2026-09-17",
+        "retrieved_utc": "2026-12-25T00:00:00Z",
+        "safety_liabilities": [],
+        "status": "ok",
+        "tractability": {
+          "antibody": false,
+          "protac": false,
+          "small_molecule": false
+        },
+        "version": "26.09"
+      },
+      "SYNTH:GENE_C": {
+        "evidence_rows": [
+          {
+            "asserted": [
+              "LoF"
+            ],
+            "datasource": "gene2phenotype"
+          }
+        ],
+        "is_essential": false,
+        "lof_oe_upper": 0.74,
+        "released": "2026-09-17",
+        "retrieved_utc": "2026-12-25T00:00:00Z",
+        "safety_liabilities": [],
+        "status": "ok",
+        "tractability": {
+          "antibody": false,
+          "protac": false,
+          "small_molecule": false
+        },
+        "version": "26.09"
+      },
+      "SYNTH:GENE_D": {
+        "evidence_rows": [],
+        "is_essential": false,
+        "lof_oe_upper": 0.31,
+        "released": "2026-09-17",
+        "retrieved_utc": "2026-12-25T00:00:00Z",
+        "safety_liabilities": [],
+        "status": "ok",
+        "tractability": {
+          "antibody": false,
+          "protac": false,
+          "small_molecule": false
+        },
+        "version": "26.09"
+      }
+    },
+    "run_id": "SYNTH-RUN-0100",
+    "run_utc": "2026-12-25T00:00:00Z",
+    "substeps": {
+      "criteria_newer_version_known": false,
+      "criteria_table": {
+        "_label": "SYNTHETIC. Invented placeholder criteria; not the N=1 Collaborative text. Real criteria are transcribed by a person from the published guidelines.",
+        "approaches": {
+          "exon_skipping": [
+            {
+              "id": "SYN-ES1",
+              "kind": "exclusion",
+              "ref": "SYN-DOC-1 item 4",
+              "test": "exon_count_gt_1",
+              "text": "The gene has more than one exon."
+            },
+            {
+              "id": "SYN-ES2",
+              "kind": "required",
+              "ref": "SYN-DOC-1 item 5",
+              "test": "frame_preserved_if_skipped",
+              "text": "Skipping the exon keeps the reading frame."
+            },
+            {
+              "id": "SYN-ES3",
+              "kind": "assessor_only",
+              "ref": "SYN-DOC-1 item 6",
+              "test": null,
+              "text": "An assessor confirms that the protein tolerates losing the exon."
+            }
+          ],
+          "rna_knockdown": [
+            {
+              "id": "SYN-KD1",
+              "kind": "required",
+              "ref": "SYN-DOC-1 item 7",
+              "test": "mechanism_has_gof_or_dn",
+              "text": "The mechanism set contains a gain-of-function or dominant-negative class."
+            },
+            {
+              "id": "SYN-KD2",
+              "kind": "exclusion",
+              "ref": "SYN-DOC-1 item 8",
+              "test": "hi_not_sufficient",
+              "text": "Losing one copy of the gene is not curated as causing disease."
+            }
+          ],
+          "splice_correction": [
+            {
+              "id": "SYN-SC1",
+              "kind": "required",
+              "ref": "SYN-DOC-1 item 1",
+              "test": "consequence_in_splice_class",
+              "text": "The variant class changes a splice site or its surroundings."
+            },
+            {
+              "id": "SYN-SC2",
+              "kind": "required",
+              "ref": "SYN-DOC-1 item 2",
+              "test": "splice_evidence_true",
+              "text": "A splicing change is supported by expression or assay evidence."
+            },
+            {
+              "id": "SYN-SC3",
+              "kind": "assessor_only",
+              "ref": "SYN-DOC-1 item 3",
+              "test": null,
+              "text": "An assessor confirms the effect on the transcript from the evidence file."
+            }
+          ]
+        },
+        "source": {
+          "dated": "2026-06-01",
+          "name": "SYNTHETIC placeholder criteria",
+          "second_check": true,
+          "transcribed_by_role": "reviewer",
+          "version": "SYN-1"
+        }
+      },
+      "enabled": [
+        "9a",
+        "9b",
+        "9c",
+        "9d"
+      ],
+      "mane_pin": {
+        "released": "2026-12-01",
+        "version": "SYNTH-MANE-PIN"
+      },
+      "mave_registry": {
+        "SYNTH:GENE_C": [],
+        "SYNTH:GENE_D": [
+          {
+            "id": "SYN-MAVE-1",
+            "licence": "UNREAD",
+            "reviewed": false,
+            "semantics_recorded": false
+          },
+          {
+            "id": "SYN-MAVE-2",
+            "licence": "CC0",
+            "reviewed": true,
+            "semantics_recorded": false
+          }
+        ]
+      },
+      "reach_rules": {
+        "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only. Tissue ids 99999xx are not real UBERON ids.",
+        "reviewer_ref": null,
+        "rows": [
+          {
+            "family": "oligonucleotide",
+            "id": "R-OLIGO-A",
+            "note": "Seeded from a published description by tissue; unreviewed.",
+            "reach_class": "local_compartment",
+            "source_ref": "CH25-intro",
+            "strength": "assumed",
+            "tissues": [
+              "UBERON:9999991"
+            ]
+          },
+          {
+            "family": "oligonucleotide",
+            "id": "R-OLIGO-B",
+            "note": "Seeded from a published description by tissue; unreviewed.",
+            "reach_class": "receptor_mediated",
+            "source_ref": "CH25-intro",
+            "strength": "assumed",
+            "tissues": [
+              "UBERON:9999992"
+            ]
+          },
+          {
+            "family": "replacement",
+            "id": "R-REPL-A",
+            "note": "Seeded from a published review; unreviewed.",
+            "reach_class": "vector_tropism",
+            "source_ref": "WA19-aav9",
+            "strength": "assumed",
+            "tissues": [
+              "UBERON:9999991"
+            ]
+          }
+        ],
+        "signed_on": null,
+        "state": "draft",
+        "version": "SYN-0.1"
+      },
+      "run_ref": "SYNTH-RUN-0100",
+      "s4c": {
+        "genes": [
+          {
+            "dosage": {
+              "date_last_evaluated": "2026-11-02",
+              "hi": 30,
+              "ts": null
+            },
+            "hgnc": "SYNTH:GENE_C",
+            "pairs": [
+              {
+                "asof": "exact",
+                "assertions": [
+                  {
+                    "evaluated": "2023-03-01",
+                    "submitted": "2023-03-01",
+                    "submitter": "SYN-GCEP-1",
+                    "term": "Strong"
+                  }
+                ],
+                "disease_mondo": "SYNTH:DIS_3",
+                "headline": "Strong",
+                "moi": "AR",
+                "state": "OK"
+              }
+            ]
+          },
+          {
+            "dosage": {
+              "date_last_evaluated": "2025-09-15",
+              "hi": 3,
+              "ts": 3
+            },
+            "hgnc": "SYNTH:GENE_D",
+            "pairs": [
+              {
+                "asof": "exact",
+                "assertions": [
+                  {
+                    "evaluated": "2024-02-14",
+                    "submitted": "2024-02-14",
+                    "submitter": "SYN-GCEP-3",
+                    "term": "Definitive"
+                  }
+                ],
+                "disease_mondo": "SYNTH:DIS_4",
+                "headline": "Definitive",
+                "moi": "AD",
+                "state": "OK"
+              }
+            ]
+          },
+          {
+            "dosage": {
+              "date_last_evaluated": "2024-01-10",
+              "hi": 2,
+              "ts": 0
+            },
+            "hgnc": "SYNTH:GENE_A",
+            "pairs": [
+              {
+                "asof": "exact",
+                "assertions": [
+                  {
+                    "evaluated": "2023-03-01",
+                    "submitted": "2023-03-01",
+                    "submitter": "SYN-GCEP-2",
+                    "term": "Strong"
+                  },
+                  {
+                    "evaluated": "2024-05-20",
+                    "submitted": "2024-05-20",
+                    "submitter": "SYN-PANEL-B",
+                    "term": "Limited"
+                  }
+                ],
+                "disease_mondo": "SYNTH:DIS_1",
+                "headline": "Limited",
+                "moi": "AD",
+                "state": "CONFLICT"
+              }
+            ]
+          }
+        ],
+        "open_targets_rows": {
+          "SYNTH:GENE_C|SYNTH:DIS_3": {
+            "tier": "Strong"
+          },
+          "SYNTH:GENE_D|SYNTH:DIS_4": {
+            "tier": "Moderate"
+          }
+        },
+        "resources": {
+          "dosage": {
+            "pin": "SYNTH-DOSAGE-2026-12-20"
+          },
+          "gencc": {
+            "last_modified": "2026-12-18",
+            "mode": "archived_pin",
+            "pin": "SYNTH-GENCC-2026-12-18"
+          }
+        }
+      }
+    },
+    "tier3": {
+      "SYNTH:GENE_B": {
+        "model_id": "SYNTH-LEARNED-0",
+        "n_cal": {
+          "DN": 48,
+          "GoF": 61,
+          "LoF": 212
+        },
+        "p_hat": {
+          "DN": 0.05,
+          "GoF": 0.4,
+          "LoF": 0.55
+        },
+        "q_hat": {
+          "DN": 0.81,
+          "GoF": 0.78,
+          "LoF": 0.62
+        }
+      }
+    }
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}
