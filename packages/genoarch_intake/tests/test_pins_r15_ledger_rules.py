@@ -53,3 +53,24 @@ def test_the_rule_of_every_item_is_the_current_one():
 @pytest.mark.parametrize("rule,keys", [("R13", ["variant_detail", "variant_assembly"]), ("R15", ["relatives", "consanguinity"]), ("R17", SAMPLE_KEYS)])
 def test_a_rule_that_covers_several_items_keeps_all_of_them_in_item_order(rule, keys):
     assert list(ledger.RULE_KEYS[rule]) == keys
+
+
+# ---- PIN15-intake-021 (STATUS_ANSWER), second member: the answer class that each status word of the prior tests and the prior variants maps to ----
+def answer_of(led, key):
+    (found,) = [e for e in led.answers if e.key == key and e.subject is None]
+    return found.answer
+
+
+@pytest.mark.parametrize("status,expected", [("LISTED", "ANSWERED"), ("NONE_DONE", "NONE_DONE"), ("UNKNOWN", "UNKNOWN")])
+def test_the_prior_tests_answer_follows_the_status_word(status, expected):
+    """STATUS_ANSWER maps the status word to the answer class (a test is listed, none was done, or not known). The first flip of this row (NONE_REPORTED)
+    was caught by an old test; the LISTED entry was not, so this pins the three words of the prior tests. The mapping is the package's own."""
+    ops = [["set", "case.prior_tests_status", status]] + ([] if status == "LISTED" else [["set", "case.prior_tests", []]])
+    case, intake, result = triaged(*ops)
+    assert answer_of(build_ledger(case, intake, result), "prior_tests") == expected
+
+
+@pytest.mark.parametrize("status,expected", [("NONE_REPORTED", "NONE_DONE"), ("UNKNOWN", "UNKNOWN")])
+def test_the_prior_variants_answer_follows_the_status_word(status, expected):
+    case, intake, result = triaged(["set", "intake.prior_variants_status", status], ["set", "intake.prior_variants", []])
+    assert answer_of(build_ledger(case, intake, result), "prior_variants") == expected
