@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "analysis_scope": "EXOME_OR_GENOME_WIDE",
+   "coverage": "PER_GENE_TABLE",
+   "genome_build": "GRCh38",
+   "method": "EXOME",
+   "report_year": 2019,
+   "test_id": "T01"
+  },
+  {
+   "analysis_scope": "GENE_PANEL",
+   "coverage": "REGION_FILE",
+   "genome_build": "GRCh38",
+   "method": "TARGETED_PANEL",
+   "report_year": 2021,
+   "test_id": "T02"
+  },
+  {
+   "analysis_scope": "EXOME_OR_GENOME_WIDE",
+   "coverage": "REPORT_STATEMENT",
+   "genome_build": "GRCh37",
+   "method": "EXOME",
+   "report_year": 2016,
+   "test_id": "T03"
+  }
+ ],
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}

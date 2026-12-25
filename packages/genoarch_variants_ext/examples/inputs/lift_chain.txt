@@ -1,0 +1,7 @@
+SYNTHETIC, not a real person
+chain 1000 chrSYN1 200 + 0 120 chrSYN1 300 + 50 170 1
+40 5 0
+75
+
+chain 900 chrSYN2 100 + 0 50 chrSYN2 100 - 0 50 2
+50

@@ -1,0 +1,421 @@
+{
+ "$id": "sb1-coverage-report/1.0",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "abstentions": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "enum": [
+       "PIPELINE_UNDECLARED",
+       "COVERAGE_UNKNOWN",
+       "COVERAGE_BUILD_UNSUPPORTED",
+       "GENE_NOT_RESOLVED",
+       "EXON_TABLE_UNAVAILABLE",
+       "GVCF_NO_REFERENCE_BLOCKS",
+       "UPSTREAM_ABSTAINED"
+      ]
+     },
+     "message": {
+      "maxLength": 420,
+      "pattern": "Nothing was sent off your device\\.$",
+      "type": "string"
+     },
+     "resolves_with": {
+      "items": {
+       "additionalProperties": false,
+       "properties": {
+        "action": {
+         "maxLength": 160,
+         "type": "string"
+        },
+        "quantity": {
+         "minimum": 0,
+         "type": [
+          "integer",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "action",
+        "quantity"
+       ],
+       "type": "object"
+      },
+      "maxItems": 4,
+      "type": "array"
+     }
+    },
+    "required": [
+     "code",
+     "message",
+     "resolves_with"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "assembly": {
+   "enum": [
+    "GRCh37",
+    "GRCh38",
+    "T2T_CHM13",
+    "UNKNOWN"
+   ]
+  },
+  "exon_table_pin": {
+   "additionalProperties": false,
+   "properties": {
+    "release": {
+     "pattern": "^[A-Za-z0-9._-]{1,32}$",
+     "type": "string"
+    },
+    "resource": {
+     "pattern": "^[A-Z][A-Z0-9_-]{1,40}$",
+     "type": "string"
+    },
+    "sha256": {
+     "pattern": "^([0-9a-f]{64})?$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "resource",
+    "release",
+    "sha256"
+   ],
+   "type": "object"
+  },
+  "lenses": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "assurance": {
+      "enum": [
+       "measured_here",
+       "attested",
+       "design_only",
+       "none"
+      ]
+     },
+     "callable_fraction": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "exons": {
+      "items": {
+       "additionalProperties": false,
+       "properties": {
+        "callable_fraction": {
+         "maximum": 1,
+         "minimum": 0,
+         "type": "number"
+        },
+        "rank": {
+         "maximum": 400,
+         "minimum": 1,
+         "type": "integer"
+        },
+        "state": {
+         "enum": [
+          "FULL",
+          "PARTIAL",
+          "NONE",
+          "UNKNOWN"
+         ]
+        },
+        "unknown_fraction": {
+         "maximum": 1,
+         "minimum": 0,
+         "type": "number"
+        }
+       },
+       "required": [
+        "rank",
+        "state",
+        "callable_fraction",
+        "unknown_fraction"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "flags": {
+      "items": {
+       "enum": [
+        "MEAN_ONLY_INSUFFICIENT",
+        "DEPTH_NOT_MIN",
+        "LEN_END_DISAGREE",
+        "NO_REFERENCE_BLOCKS",
+        "SOURCES_DISAGREE",
+        "LAB_THRESHOLD_BELOW_RULE",
+        "LAB_THRESHOLD_UNSTATED",
+        "DESIGN_GAP_EXONS",
+        "DESIGN_IGNORED_FOR_GENOME",
+        "ATTESTED_ONLY",
+        "REGION_COORD_MISMATCH",
+        "THRESHOLD_DEPTH_NOT_PRESENT",
+        "CONTIG_NOT_OBSERVED",
+        "NONCODING_EXONS_SKIPPED",
+        "UNLOCALISED_PARTIAL_REGIONS",
+        "PARALOG_RISK",
+        "DARK_REGION"
+       ]
+      },
+      "type": "array",
+      "uniqueItems": true
+     },
+     "gene": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,24}$",
+      "type": "string"
+     },
+     "source_kinds": {
+      "items": {
+       "enum": [
+        "TARGET_DESIGN_BED",
+        "REGION_THRESHOLDS",
+        "REGION_MEAN",
+        "PER_BASE",
+        "PER_GENE_TABLE",
+        "REPORT_STATEMENT",
+        "GVCF_BLOCKS"
+       ]
+      },
+      "type": "array"
+     },
+     "state": {
+      "enum": [
+       "assessed_adequately",
+       "assessed_with_gaps",
+       "not_assessed",
+       "coverage_unknown"
+      ]
+     },
+     "test_id": {
+      "pattern": "^(RUN|T\\d{2})$",
+      "type": "string"
+     },
+     "transcript": {
+      "pattern": "^[A-Za-z0-9_]+\\.\\d{1,3}$",
+      "type": "string"
+     },
+     "unknown_fraction": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "test_id",
+     "gene",
+     "transcript",
+     "state",
+     "assurance",
+     "callable_fraction",
+     "unknown_fraction",
+     "exons",
+     "flags",
+     "source_kinds"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "limitations": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "gene": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,24}$",
+      "type": "string"
+     },
+     "payload": {
+      "additionalProperties": false,
+      "properties": {
+       "assurance": {
+        "enum": [
+         "measured_here",
+         "attested",
+         "design_only",
+         "none"
+        ]
+       },
+       "d_neg": {
+        "type": "integer"
+       },
+       "gap_exon_ranks": {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array"
+       },
+       "n_exons": {
+        "minimum": 0,
+        "type": "integer"
+       },
+       "q_neg": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "n_exons",
+       "gap_exon_ranks",
+       "d_neg",
+       "q_neg",
+       "assurance"
+      ],
+      "type": "object"
+     },
+     "template": {
+      "pattern": "^LIM_[A-Z_]+$",
+      "type": "string"
+     },
+     "test_id": {
+      "pattern": "^(RUN|T\\d{2})$",
+      "type": "string"
+     },
+     "text": {
+      "maxLength": 300,
+      "type": "string"
+     }
+    },
+    "required": [
+     "gene",
+     "test_id",
+     "template",
+     "payload",
+     "text"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "next_evidence": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "gene": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,24}$",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "coverage_gap_fill",
+       "prior_test_coverage_request"
+      ]
+     },
+     "test_id": {
+      "pattern": "^(RUN|T\\d{2})$",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "gene",
+     "test_id"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "params": {
+   "additionalProperties": false,
+   "properties": {
+    "d_neg": {
+     "maximum": 1000,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "flank_bp": {
+     "maximum": 20,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "min_fraction": {
+     "maximum": 1,
+     "minimum": 0.5,
+     "type": "number"
+    },
+    "q_neg": {
+     "maximum": 99,
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "d_neg",
+    "q_neg",
+    "flank_bp",
+    "min_fraction"
+   ],
+   "type": "object"
+  },
+  "risk_ledger": {
+   "additionalProperties": false,
+   "properties": {
+    "alpha_spent": {
+     "const": 0
+    },
+    "guarantee": {
+     "const": "none"
+    },
+    "n_cal": {
+     "type": "null"
+    },
+    "stage": {
+     "pattern": "^SB1-2[abc]$",
+     "type": "string"
+    },
+    "stratum": {
+     "type": "null"
+    }
+   },
+   "required": [
+    "stage",
+    "alpha_spent",
+    "guarantee",
+    "stratum",
+    "n_cal"
+   ],
+   "type": "object"
+  },
+  "schema": {
+   "const": "sb1-coverage-report/1.0"
+  },
+  "synthetic": {
+   "type": "boolean"
+  },
+  "verdict": {
+   "enum": [
+    "complete",
+    "partial",
+    "abstained"
+   ]
+  }
+ },
+ "required": [
+  "schema",
+  "synthetic",
+  "assembly",
+  "exon_table_pin",
+  "params",
+  "verdict",
+  "lenses",
+  "limitations",
+  "abstentions",
+  "next_evidence",
+  "risk_ledger"
+ ],
+ "title": "SB1 2c coverage report, shareable part (SYNTHETIC examples)",
+ "type": "object"
+}
