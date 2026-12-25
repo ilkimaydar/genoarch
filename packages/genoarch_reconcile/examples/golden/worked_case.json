@@ -1,0 +1,250 @@
+{
+  "abstention": {
+    "code": "below_threshold",
+    "detail": "Top hypothesis probability is below the calibrated answer threshold.",
+    "reason": "below_threshold",
+    "resolves_with": [
+      {
+        "action": "parental_genotypes",
+        "provider": null,
+        "quantity": null
+      },
+      {
+        "action": "extra_hpo_terms",
+        "provider": null,
+        "quantity": null
+      },
+      {
+        "action": "ancestry_matched_frequencies",
+        "provider": null,
+        "quantity": null
+      }
+    ],
+    "statistic": {
+      "confidence": 0.732,
+      "margin": 0.6012,
+      "threshold": 0.9
+    }
+  },
+  "context": {
+    "candidate_count": 3,
+    "n_unresolved_ancestry": 1,
+    "open_world_p": 0.01,
+    "step1_entropy_bits": 1.3992,
+    "step1_margin": 0.14
+  },
+  "features": [
+    {
+      "clinvar_stars_max": 2,
+      "disease_id": "SYNTH:0101",
+      "flags": [
+        "SECOND_ALLELE_NOT_SEEN"
+      ],
+      "freq_states": [
+        "RARE_RESOLVED"
+      ],
+      "gencc_tier": null,
+      "gene_symbol": "SYNTHG101",
+      "model_group": null,
+      "moi": [
+        "AR"
+      ],
+      "n_variants": 1,
+      "p_best_basis": "p_bayes",
+      "p_best_variant": 0.9,
+      "p_second_variant": null,
+      "source_ids": [
+        "SYNTH:0101"
+      ],
+      "step1_posterior": 0.3,
+      "step1_rank": 1,
+      "tiers": [
+        "LP"
+      ],
+      "variants": [
+        "7-100000100-C-T"
+      ]
+    },
+    {
+      "clinvar_stars_max": null,
+      "disease_id": "SYNTH:0102",
+      "flags": [],
+      "freq_states": [
+        "UNRESOLVED_ANCESTRY"
+      ],
+      "gencc_tier": null,
+      "gene_symbol": "SYNTHG102",
+      "model_group": null,
+      "moi": [
+        "AD"
+      ],
+      "n_variants": 1,
+      "p_best_basis": "p_bayes",
+      "p_best_variant": 0.35,
+      "p_second_variant": null,
+      "source_ids": [
+        "SYNTH:0102"
+      ],
+      "step1_posterior": 0.16,
+      "step1_rank": 2,
+      "tiers": [
+        "VUS"
+      ],
+      "variants": [
+        "2-200000200-G-A"
+      ]
+    },
+    {
+      "clinvar_stars_max": null,
+      "disease_id": "SYNTH:0103",
+      "flags": [],
+      "freq_states": [],
+      "gencc_tier": null,
+      "gene_symbol": null,
+      "model_group": null,
+      "moi": [],
+      "n_variants": 0,
+      "p_best_basis": null,
+      "p_best_variant": null,
+      "p_second_variant": null,
+      "source_ids": [
+        "SYNTH:0103"
+      ],
+      "step1_posterior": 0.08,
+      "step1_rank": 3,
+      "tiers": [],
+      "variants": []
+    }
+  ],
+  "flags": [
+    "NEXT_EVIDENCE_KIND_NOT_IN_S05:second_allele_search"
+  ],
+  "message": "No single diagnosis can be named at your error budget. The leading hypothesis, SYNTHG101 (Synthetic recessive disease A), has a model-estimated probability of 0.732, below the 0.900 needed to answer at a 0.10 error budget. The ranked list below is for hypothesis generation only. This is a research-use-only result, not a diagnosis or clinical advice. Evidence that could separate the candidates: parental genotypes, extra HPO terms, ancestry-matched frequencies.",
+  "output": {
+    "carry_forward": [
+      1,
+      2
+    ],
+    "gate": {
+      "answered": false,
+      "calibration_id": "SYNTH-CAL-0001",
+      "confidence": 0.732,
+      "margin": 0.6012,
+      "target_risk": 0.1,
+      "threshold": 0.9,
+      "withheld_because": "below_threshold"
+    },
+    "graph_edges": [
+      {
+        "date": "2026-12-23",
+        "from": "7-100000100-C-T",
+        "source": "S03",
+        "to": "SYNTHG101",
+        "type": "variant_in_gene"
+      },
+      {
+        "date": "2026-12-23",
+        "from": "SYNTHG101",
+        "source": "S05",
+        "to": "SYNTH:0101",
+        "type": "hypothesis_support"
+      }
+    ],
+    "hypotheses": [
+      {
+        "disease_id": "SYNTH:0101",
+        "evidence_ids": [
+          "prov_event:1042",
+          "prov_event:2043"
+        ],
+        "gene_symbol": "SYNTHG101",
+        "log_lr_genotype": 2.1972,
+        "log_lr_phenotype": 1.6094,
+        "posterior": 0.732,
+        "rank": 1,
+        "source_ids": [
+          "SYNTH:0101"
+        ],
+        "variants": [
+          "7-100000100-C-T"
+        ]
+      },
+      {
+        "disease_id": "SYNTH:0102",
+        "evidence_ids": [
+          "prov_event:1042",
+          "prov_event:2044"
+        ],
+        "gene_symbol": "SYNTHG102",
+        "log_lr_genotype": -0.619,
+        "log_lr_phenotype": 0.9808,
+        "posterior": 0.1308,
+        "rank": 2,
+        "source_ids": [
+          "SYNTH:0102"
+        ],
+        "variants": [
+          "2-200000200-G-A"
+        ]
+      },
+      {
+        "disease_id": "SYNTH:0103",
+        "evidence_ids": [
+          "prov_event:1042"
+        ],
+        "gene_symbol": null,
+        "log_lr_genotype": -2.9957,
+        "log_lr_phenotype": 0.2877,
+        "posterior": 0.0282,
+        "rank": 3,
+        "source_ids": [
+          "SYNTH:0103"
+        ],
+        "variants": []
+      }
+    ],
+    "knowledge_asof": "2026-12-23",
+    "mode": "phenotype_and_genotype",
+    "model_version": "reconcile 0.1.0 (no trained weights)",
+    "next_evidence": [
+      {
+        "detail": "Parental genotypes would show whether the rank-2 variant is de novo (S04 resolving test).",
+        "gain": 0.18,
+        "kind": "parental_genotypes",
+        "source": "S04",
+        "target_ranks": [
+          2
+        ]
+      },
+      {
+        "detail": "S01 next-phenotype terms, filtered to those that separate the top two diseases.",
+        "gain": null,
+        "kind": "extra_hpo_terms",
+        "source": "S01",
+        "target_ranks": [
+          1,
+          2
+        ]
+      },
+      {
+        "detail": "Variants with unresolved ancestry sit in candidate genes: same-ancestry control frequencies would resolve them.",
+        "gain": null,
+        "kind": "ancestry_matched_frequencies",
+        "source": "S03",
+        "target_ranks": [
+          2
+        ]
+      }
+    ],
+    "nota_mass": 0.1091,
+    "research_use_only": true,
+    "risk_ledger": {
+      "alpha_spent": 0.0,
+      "guarantee": "marginal",
+      "n_cal": 500,
+      "stage": "S05",
+      "stratum": "SYNTH-stratum"
+    },
+    "temperature": 2.0
+  }
+}

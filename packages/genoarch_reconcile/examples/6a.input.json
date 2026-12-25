@@ -1,0 +1,117 @@
+{
+  "_label": "SYNTHETIC EXAMPLE for the SB5 spec. Invented numbers, placeholder coordinates, placeholder identifiers (prefix SYNTH / SYNTHG). Not a real case and not a calibrated result.",
+  "case_id": "SYNTH-CASE-0001",
+  "knowledge_asof": "2026-12-23",
+  "hosted_copy": false,
+  "all_results_entered": true,
+  "assays": [
+    {
+      "assay_id": "SYNTH-A1",
+      "citation": "SYNTH in-house results, 2026-11 (unpublished)",
+      "origin": "in_house",
+      "licence": "user_supplied",
+      "result_date": "2026-11-20",
+      "gene": "SYNTHG2",
+      "variant": "1-2000300-T-C",
+      "assay_variant": "p.Arg123Cys",
+      "assay_class": "SYNTH electrophysiology-type assay",
+      "result": "abnormal",
+      "controls": {
+        "plate_negative": true,
+        "plate_positive": true,
+        "replicates": true,
+        "n_p_abnormal": 11,
+        "n_p_normal": 1,
+        "n_b_abnormal": 1,
+        "n_b_normal": 17,
+        "n_indeterminate": 0,
+        "dynamic_range_attested": false
+      },
+      "mapping": {
+        "status": "exact",
+        "basis": "same transcript NM_SYNTH0002.1 and protein change"
+      },
+      "attest": {
+        "human_confirmed": true,
+        "mechanism_match": true,
+        "assay_class_applicable": true,
+        "controls_independent": true
+      },
+      "route": "oddspath",
+      "oddspath_supplied": 16.5,
+      "p1_prior": null
+    },
+    {
+      "assay_id": "SYNTH-A2",
+      "citation": "SYNTH score set urn:mavedb:SYNTH",
+      "origin": "mavedb",
+      "licence": "CC0",
+      "result_date": "2025-05-01",
+      "gene": "SYNTHG2",
+      "variant": "1-2000300-T-C",
+      "assay_variant": "p.Arg123Cys",
+      "assay_class": "SYNTH saturation-scale assay",
+      "result": "normal",
+      "controls": {
+        "plate_negative": true,
+        "plate_positive": true,
+        "replicates": true,
+        "n_p_abnormal": 5,
+        "n_p_normal": 0,
+        "n_b_abnormal": 0,
+        "n_b_normal": 6,
+        "n_indeterminate": 0,
+        "dynamic_range_attested": false
+      },
+      "mapping": {
+        "status": "none",
+        "basis": "score set is keyed to another transcript and amino-acid reference"
+      },
+      "attest": {
+        "human_confirmed": true,
+        "mechanism_match": true,
+        "assay_class_applicable": true,
+        "controls_independent": true
+      },
+      "route": "control_count",
+      "oddspath_supplied": null,
+      "p1_prior": null
+    },
+    {
+      "assay_id": "SYNTH-A3",
+      "citation": "SYNTH in-house results, 2026-12 (unpublished)",
+      "origin": "in_house",
+      "licence": "user_supplied",
+      "result_date": "2026-12-01",
+      "gene": "SYNTHG2",
+      "variant": "1-2000300-T-C",
+      "assay_variant": "p.Arg123Cys",
+      "assay_class": "SYNTH reporter-type assay",
+      "result": "normal",
+      "controls": {
+        "plate_negative": true,
+        "plate_positive": true,
+        "replicates": false,
+        "n_p_abnormal": 11,
+        "n_p_normal": 1,
+        "n_b_abnormal": 1,
+        "n_b_normal": 17,
+        "n_indeterminate": 0,
+        "dynamic_range_attested": false
+      },
+      "mapping": {
+        "status": "exact",
+        "basis": "same transcript and protein change"
+      },
+      "attest": {
+        "human_confirmed": true,
+        "mechanism_match": true,
+        "assay_class_applicable": true,
+        "controls_independent": true
+      },
+      "route": "control_count",
+      "oddspath_supplied": null,
+      "p1_prior": null
+    }
+  ]
+}

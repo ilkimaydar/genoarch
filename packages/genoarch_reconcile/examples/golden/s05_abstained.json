@@ -1,0 +1,203 @@
+{
+  "abstention": {
+    "code": "below_threshold",
+    "detail": "Top hypothesis probability is below the calibrated answer threshold.",
+    "reason": "below_threshold",
+    "resolves_with": [
+      {
+        "action": "parental_genotypes",
+        "provider": null,
+        "quantity": null
+      },
+      {
+        "action": "extra_hpo_terms",
+        "provider": null,
+        "quantity": null
+      }
+    ],
+    "statistic": {
+      "confidence": 0.5134,
+      "margin": 0.2795,
+      "threshold": 0.78
+    }
+  },
+  "context": {
+    "candidate_count": 2,
+    "n_unresolved_ancestry": 0,
+    "open_world_p": 0.01,
+    "step1_entropy_bits": 0.7355,
+    "step1_margin": 0.34
+  },
+  "features": [
+    {
+      "clinvar_stars_max": null,
+      "disease_id": "MONDO:0007947",
+      "flags": [],
+      "freq_states": [
+        "RARE_RESOLVED"
+      ],
+      "gencc_tier": null,
+      "gene_symbol": "FBN1",
+      "model_group": "ad_inherited",
+      "moi": [
+        "AD"
+      ],
+      "n_variants": 1,
+      "p_best_basis": "p_bayes",
+      "p_best_variant": 0.35,
+      "p_second_variant": null,
+      "source_ids": [
+        "OMIM:154700",
+        "ORPHA:558"
+      ],
+      "step1_posterior": 0.46,
+      "step1_rank": 1,
+      "tiers": [
+        "VUS"
+      ],
+      "variants": [
+        "15-1000200-G-A"
+      ]
+    },
+    {
+      "clinvar_stars_max": null,
+      "disease_id": "SYNTH:0002",
+      "flags": [
+        "SECOND_ALLELE_NOT_SEEN"
+      ],
+      "freq_states": [
+        "RARE_RESOLVED"
+      ],
+      "gencc_tier": null,
+      "gene_symbol": "SYNTHG2",
+      "model_group": null,
+      "moi": [
+        "AR"
+      ],
+      "n_variants": 1,
+      "p_best_basis": "p_bayes",
+      "p_best_variant": 0.3,
+      "p_second_variant": null,
+      "source_ids": [
+        "SYNTH:0002"
+      ],
+      "step1_posterior": 0.12,
+      "step1_rank": 2,
+      "tiers": [
+        "VUS"
+      ],
+      "variants": [
+        "1-2000300-T-C"
+      ]
+    }
+  ],
+  "flags": [
+    "NEXT_EVIDENCE_KIND_NOT_IN_S05:functional_assay",
+    "NEXT_EVIDENCE_KIND_NOT_IN_S05:second_allele_search"
+  ],
+  "message": "No single diagnosis can be named at your error budget. The leading hypothesis, FBN1 (Marfan syndrome), has a model-estimated probability of 0.513, below the 0.780 needed to answer at a 0.10 error budget. The ranked list below is for hypothesis generation only. This is a research-use-only result, not a diagnosis or clinical advice. Evidence that could separate the candidates: parental genotypes, extra HPO terms.",
+  "output": {
+    "carry_forward": [
+      1,
+      2
+    ],
+    "gate": {
+      "answered": false,
+      "calibration_id": "SYNTH-CAL-0001",
+      "confidence": 0.5134,
+      "margin": 0.2795,
+      "target_risk": 0.1,
+      "threshold": 0.78,
+      "withheld_because": "below_threshold"
+    },
+    "graph_edges": [
+      {
+        "date": "2026-12-23",
+        "from": "15-1000200-G-A",
+        "source": "S03",
+        "to": "FBN1",
+        "type": "variant_in_gene"
+      },
+      {
+        "date": "2026-12-23",
+        "from": "FBN1",
+        "source": "S05",
+        "to": "MONDO:0007947",
+        "type": "hypothesis_support"
+      }
+    ],
+    "hypotheses": [
+      {
+        "disease_id": "MONDO:0007947",
+        "evidence_ids": [
+          "prov_event:1042",
+          "prov_event:1043"
+        ],
+        "gene_symbol": "FBN1",
+        "log_lr_genotype": -0.619,
+        "log_lr_phenotype": 2.0369,
+        "posterior": 0.5134,
+        "rank": 1,
+        "source_ids": [
+          "OMIM:154700",
+          "ORPHA:558"
+        ],
+        "variants": [
+          "15-1000200-G-A"
+        ]
+      },
+      {
+        "disease_id": "SYNTH:0002",
+        "evidence_ids": [
+          "prov_event:1042",
+          "prov_event:1044"
+        ],
+        "gene_symbol": "SYNTHG2",
+        "log_lr_genotype": -0.8473,
+        "log_lr_phenotype": 0.6931,
+        "posterior": 0.2339,
+        "rank": 2,
+        "source_ids": [
+          "SYNTH:0002"
+        ],
+        "variants": [
+          "1-2000300-T-C"
+        ]
+      }
+    ],
+    "knowledge_asof": "2026-12-23",
+    "mode": "phenotype_and_genotype",
+    "model_version": "reconcile 0.1.0 (no trained weights)",
+    "next_evidence": [
+      {
+        "detail": "Parental genotypes would show whether the rank-1 variant is de novo (S04 resolving test).",
+        "gain": 0.22,
+        "kind": "parental_genotypes",
+        "source": "S04",
+        "target_ranks": [
+          1
+        ]
+      },
+      {
+        "detail": "S01 next-phenotype terms, filtered to those that separate the top two diseases.",
+        "gain": null,
+        "kind": "extra_hpo_terms",
+        "source": "S01",
+        "target_ranks": [
+          1,
+          2
+        ]
+      }
+    ],
+    "nota_mass": 0.2527,
+    "research_use_only": true,
+    "risk_ledger": {
+      "alpha_spent": 0.0,
+      "guarantee": "marginal",
+      "n_cal": 500,
+      "stage": "S05",
+      "stratum": "SYNTH-stratum"
+    },
+    "temperature": 2.0
+  }
+}

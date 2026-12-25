@@ -1,0 +1,72 @@
+{
+  "_label": "SYNTHETIC EXAMPLE for the S05 spec. Invented numbers, placeholder coordinates, placeholder identifiers (prefix SYNTH / SYNTHG). Not a real case and not a calibrated result.",
+  "case_id": "SYNTH-answered",
+  "knowledge_asof": "2026-12-23",
+  "alpha": 0.1,
+  "phenotype": {
+    "ontology_release": "2026-09-01",
+    "annotation_release": "2026-09-02",
+    "calibration_run_id": "SYNTH-RUN-0001",
+    "diseases": [
+      {
+        "id": "OMIM:154700",
+        "name": "Marfan syndrome",
+        "posterior": 0.28
+      },
+      {
+        "id": "ORPHA:558",
+        "name": "Marfan syndrome",
+        "posterior": 0.18
+      },
+      {
+        "id": "SYNTH:0002",
+        "name": "Synthetic disease B",
+        "posterior": 0.12
+      }
+    ],
+    "no_known_gene_mass": 0.05,
+    "open_world_p": 0.01,
+    "verdict": "proceed"
+  },
+  "variants": [
+    {
+      "id": "15-1000100-C-T",
+      "gene": "FBN1",
+      "tier": "LP",
+      "p_bayes": 0.93,
+      "p_calibrated": null,
+      "freq_state": "RARE_RESOLVED",
+      "clinvar_stars": null,
+      "vus_resolution": []
+    },
+    {
+      "id": "1-2000300-T-C",
+      "gene": "SYNTHG2",
+      "tier": "LB",
+      "p_bayes": 0.04,
+      "p_calibrated": null,
+      "freq_state": "RARE_RESOLVED",
+      "clinvar_stars": null,
+      "vus_resolution": []
+    }
+  ],
+  "models": {
+    "ad_inherited": [
+      {
+        "gene": "FBN1",
+        "variants": [
+          "15-1000100-C-T"
+        ],
+        "phase": null
+      }
+    ]
+  },
+  "gene_moi": {
+    "FBN1": [
+      "AD"
+    ],
+    "SYNTHG2": [
+      "AR"
+    ]
+  }
+}

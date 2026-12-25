@@ -1,0 +1,65 @@
+{
+  "_label": "SYNTHETIC EXAMPLE for the SB5 spec. Invented numbers, placeholder coordinates, placeholder identifiers (prefix SYNTH / SYNTHG). Not a real case and not a calibrated result.",
+  "assessments": [
+    {
+      "assay_id": "SYNTH-A1",
+      "abstained": false,
+      "code": null,
+      "message": null,
+      "direction": "PS3",
+      "strength": "Moderate",
+      "route": "oddspath",
+      "oddspath": {
+        "plain": 16.5,
+        "conservative": 8.25,
+        "band_plain": "PS3 Moderate",
+        "band_conservative": "PS3 Moderate"
+      },
+      "concordance": 0.9333,
+      "flags": []
+    },
+    {
+      "assay_id": "SYNTH-A2",
+      "abstained": true,
+      "code": "VARIANT_NOT_MAPPABLE",
+      "message": "The patient variant could not be mapped to the assay's coordinate frame (score set is keyed to another transcript and amino-acid reference), so the result was not attached to it.",
+      "direction": null,
+      "strength": "none",
+      "route": null,
+      "oddspath": null,
+      "concordance": null,
+      "flags": []
+    },
+    {
+      "assay_id": "SYNTH-A3",
+      "abstained": true,
+      "code": "NO_VALIDATED_CONTROLS",
+      "message": "This assay result cannot be turned into an evidence strength: it lacks replicates. Without validated controls it is shown as context only. Evidence that could resolve it: variant controls classified independently of this assay, with replicates.",
+      "direction": null,
+      "strength": "none",
+      "route": null,
+      "oddspath": null,
+      "concordance": null,
+      "flags": []
+    }
+  ],
+  "stacked": {
+    "direction": "PS3",
+    "strength": "Moderate",
+    "assay_ids": [
+      "SYNTH-A1"
+    ],
+    "flags": []
+  },
+  "drafts": [
+    {
+      "variant": "1-2000300-T-C",
+      "code": "PS3",
+      "strength": "Moderate",
+      "citation": "SYNTH in-house results, 2026-11 (unpublished)",
+      "confirmed": false,
+      "label": "user-supplied, not recomputed"
+    }
+  ],
+  "research_use_only": true
+}
