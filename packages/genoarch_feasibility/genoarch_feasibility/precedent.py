@@ -32,7 +32,7 @@ SourceStatus = Literal["ok", "error", "off", "not_run"]
 class _R(BaseModel):
     """Record models: immutable, unknown fields refused."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(hide_input_in_errors=True, frozen=True, extra="forbid")
 
 
 class PubmedRecord(_R):

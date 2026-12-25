@@ -78,9 +78,9 @@ class RequestRejected(ValueError):
 
 
 class _M(BaseModel):
-    """Base for every S18 model: immutable, unknown fields refused."""
+    """Base for every S18 model: immutable, unknown fields refused, and a validation error never repeats the value that failed (VER16-12)."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(hide_input_in_errors=True, frozen=True, extra="forbid")
 
 
 def reject_message(error: ValidationError) -> str:
