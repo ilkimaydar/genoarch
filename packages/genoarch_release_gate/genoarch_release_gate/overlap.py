@@ -18,9 +18,11 @@ DEFAULT_ASSUMED (`constants.GateSettings`). Research use only; every case here i
 from __future__ import annotations
 
 import math
+import re
 from bisect import bisect_left
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from datetime import date
 from typing import Literal, Optional
 
 from genoarch_qa import LeakageRecord
@@ -142,6 +144,20 @@ def deletion_units(cases: Sequence[CaseRow], flags: Mapping[str, Optional[bool]]
     return sorted({(c.disease_id, c.source_id) for c in cases if c.slice == "evaluation" and flags[c.case_id] is True and c.source_id is not None})
 
 
+_ISO_DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}\Z")
+
+
+def _day(value: object) -> str:
+    """A calendar date `YYYY-MM-DD`, or a ValueError that does not repeat the value (VER20-59-2: `min` over strings put "" and a bare year first)."""
+    if not isinstance(value, str) or _ISO_DAY.match(value) is None:
+        raise ValueError("a reference date is a calendar date YYYY-MM-DD")
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        raise ValueError("a reference date is a calendar date YYYY-MM-DD") from None
+    return value
+
+
 def reference_date(dates: Mapping[str, str], settings: GateSettings = DEFAULT_SETTINGS) -> str:
     """The reference date of a case under D-SL10-2. `earliest`: the earliest of the dates given (the four PubMed field names are UNVERIFIED, so the
     caller names them); `print_date` and `first_release` read the keys of those names. A missing date raises ValueError, so a case is never given a
@@ -150,10 +166,10 @@ def reference_date(dates: Mapping[str, str], settings: GateSettings = DEFAULT_SE
     if rule == "earliest":
         if not dates:
             raise ValueError("no date was given")
-        return min(dates.values())
+        return min(_day(v) for v in dates.values())
     if rule not in dates:
         raise ValueError(f"the rule {rule} needs a date named {rule}")
-    return dates[rule]
+    return _day(dates[rule])
 
 
 def declared_from(

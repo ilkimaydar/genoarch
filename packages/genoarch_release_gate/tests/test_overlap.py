@@ -180,6 +180,16 @@ def test_reference_date_rules_and_their_refusals():
         reference_date({"a": "2020-01-01"}, GateSettings(reference_date_rule="print_date"))
 
 
+@pytest.mark.parametrize("bad", ["", "2019", "2019-3-4", "2019-13-01", "2019-02-30", "March 2019", "take 5 mg daily", None, 20190304])
+def test_reference_date_refuses_a_value_that_is_not_a_calendar_day(bad):
+    # VER20-59-2: min() over the raw strings returned "" or a bare year ahead of a real date.
+    with pytest.raises(ValueError) as caught:
+        reference_date({"pubmed_a": bad, "pubmed_b": "2020-01-01"})
+    assert "take 5 mg" not in str(caught.value)
+    with pytest.raises(ValueError):
+        reference_date({"print_date": bad}, GateSettings(reference_date_rule="print_date"))
+
+
 DEFAULT_SETTINGS_FOR_TEST = GateSettings()
 
 
