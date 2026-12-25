@@ -89,8 +89,20 @@ def check_criteria_file(criteria: ProgrammeCriteria, table: RegulatoryTable) -> 
     return sorted(set(out))
 
 
+PROFILES = ("internal", "partner_share")  # the two redaction profiles of S15; there is no public profile
+
+
+class UnknownProfile(ValueError):
+    """The profile is not one of the two the package knows. The message is a closed code and never holds the value."""
+
+
 def apply_d7(block: S15dOutput, profile: str, settings: DefaultSettings = DEFAULT_SETTINGS) -> Tuple[Optional[S15dOutput], D7Result]:
-    """Apply SB12-D7 to a built 15d block for a profile. Default: internal shows unsigned rows under a banner, partner-share refuses them."""
+    """Apply SB12-D7 to a built 15d block for a profile. Default: internal shows unsigned rows under a banner, partner-share refuses them.
+
+    A profile that is not ``internal`` or ``partner_share`` (a different case, a hyphen, ``public``, an empty word, None) is refused with ``UnknownProfile``: it
+    must never keep the unsigned rows without the banner."""
+    if not isinstance(profile, str) or profile not in PROFILES:
+        raise UnknownProfile("unknown_profile")
     unsigned = sum(1 for r in block.programmes if not r.signed_off)
     option = settings.d7_unsigned_rows
     refused = False

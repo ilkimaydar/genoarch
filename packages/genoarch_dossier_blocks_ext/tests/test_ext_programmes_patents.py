@@ -73,6 +73,22 @@ def test_each_d7_option_changes_the_outcome(block15d, option, internal_kept, ban
     assert (internal_block is None) == (not internal_kept)
 
 
+@pytest.mark.parametrize("profile", ["Partner_Share", "partner-share", "public", "", " internal", None, 3])
+def test_an_unknown_profile_is_refused_with_a_closed_code_and_never_keeps_unsigned_rows_without_a_banner(block15d, profile):
+    # VER23 IMP72: before this fix these profiles returned the block with banner False and refused False (None raised a pydantic message with the value).
+    with pytest.raises(programmes_ext.UnknownProfile) as caught:
+        programmes_ext.apply_d7(block15d, profile)
+    assert str(caught.value) == "unknown_profile"
+
+
+def test_the_two_known_profiles_are_decided_as_before(block15d):
+    assert programmes_ext.PROFILES == ("internal", "partner_share")
+    kept, result = programmes_ext.apply_d7(block15d, "internal")
+    assert kept is block15d and result.banner and not result.refused
+    kept, result = programmes_ext.apply_d7(block15d, "partner_share")
+    assert kept is None and result.refused and not result.banner
+
+
 def test_the_sibling_builder_itself_refuses_unsigned_rows_for_a_partner(case, table, criteria, data):
     with pytest.raises(UnsignedRowsRefused):
         build_s15d(data.block_case(profile="partner_share"), table, criteria)
