@@ -209,3 +209,21 @@ def test_blocks_are_deterministic(block_case, snapshot):
 
 def test_block_case_has_no_phenotype_or_variant_field():
     assert not {"phenotype", "variants", "age", "free_text"} & set(BlockCase.model_fields)
+
+
+# VER14-F06: the 90-day staleness rule of the dated regulatory table (S15 section 4.7) had no test that could fail; the boundary is written out here.
+@pytest.mark.parametrize("days_old,stale", [(0, False), (89, False), (90, False), (91, True), (400, True)])
+def test_15d_a_programme_row_is_stale_only_after_ninety_days(block_case, criteria, days_old, stale):
+    from datetime import timedelta
+
+    from genoarch_translation.inputs import RegulatoryTable
+
+    data = copy.deepcopy(load_example("regulatory_pathways.dated.json"))
+    for row in data["rows"]:
+        row["read_on"] = (block_case.run_date - timedelta(days=days_old)).isoformat()
+        row["verified"] = True
+    block = build_s15d(block_case, RegulatoryTable.model_validate(data), criteria)
+    assert {p.stale for p in block.programmes} == {stale}
+    assert {p.age_days.value for p in block.programmes} == {days_old}
+    flagged = {a.code for a in block.abstentions}
+    assert ("S15D-PROGRAMME_STATUS_UNVERIFIED" in flagged) is stale
