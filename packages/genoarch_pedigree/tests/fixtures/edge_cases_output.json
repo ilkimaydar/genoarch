@@ -1,0 +1,550 @@
+{
+ "too_small": {
+  "schema": "udp.s16.out/1",
+  "stage": "S16",
+  "verdict": "abstained",
+  "abstentions": [
+   {
+    "code": "TOO_FEW_INFORMATIVE_MEIOSES",
+    "reason": "below_threshold",
+    "message": "This family is too small to say whether the variant travels with the condition: even if every tested relative fitted perfectly, the evidence would stay below Supporting. No segregation points were assigned. Testing the relatives listed, or adding affected relatives, is the quickest way to change this.",
+    "resolves_with": [
+     {
+      "action": "genotype_relative",
+      "id": "P1",
+      "needs": "phenotype_and_genotype",
+      "quantity": "expected_log10_bf_gain",
+      "value": 0.217
+     },
+     {
+      "action": "genotype_relative",
+      "id": "P2",
+      "needs": "phenotype_and_genotype",
+      "quantity": "expected_log10_bf_gain",
+      "value": 0.217
+     }
+    ]
+   }
+  ],
+  "research_use_only": true,
+  "synthetic": true,
+  "family_id": "SYN-E1",
+  "knowledge_asof": "2026-12-23",
+  "segregation": null,
+  "resources": [
+   {
+    "name": "phenopacket-schema",
+    "version": "2.0.0",
+    "released": "2021-10-21",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "clingen-svi-pp1-bs4-pp4 (Biesecker 2024, doi:10.1016/j.ajhg.2023.11.009)",
+    "version": "AJHG 111:24-38",
+    "released": "2023-12-15",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s04-points-arithmetic",
+    "version": "prior 0.10, odds 350 at 8 points",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s16-default-penetrance-table",
+    "version": "0.1.0 (illustrative, my pick)",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   }
+  ],
+  "pedigree": {
+   "n_persons": 4,
+   "n_affected": 2,
+   "n_typed": 2,
+   "has_loop": false,
+   "consanguineous": false,
+   "checks": []
+  },
+  "risk_ledger": {
+   "stage": "S16",
+   "guarantee": "none",
+   "stratum": "AD|4p",
+   "analytic_bound": "P_null(BF>=c)<=1/c under the neutral transmission model",
+   "n_cal": 0,
+   "alpha_spent": 0.0
+  },
+  "origin": {
+   "proband_origin": "undetermined",
+   "note": "parents untyped"
+  },
+  "segregation_attainable": {
+   "bf_observed": 1.977925197283296,
+   "bf_max": 1.977925197283296,
+   "bf_min": 0.02197694663648106
+  }
+ },
+ "invalid_pedigree": {
+  "schema": "udp.s16.out/1",
+  "stage": "S16",
+  "verdict": "abstained",
+  "abstentions": [
+   {
+    "code": "PEDIGREE_INVALID",
+    "reason": "input_out_of_domain",
+    "message": "The pedigree cannot be used as entered (E_MOTHER_CODED_MALE C1,P2). Segregation was not computed; correct the listed rows.",
+    "resolves_with": []
+   }
+  ],
+  "research_use_only": true,
+  "synthetic": true,
+  "family_id": "SYN-E2",
+  "knowledge_asof": "2026-12-23",
+  "segregation": null,
+  "resources": [
+   {
+    "name": "phenopacket-schema",
+    "version": "2.0.0",
+    "released": "2021-10-21",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "clingen-svi-pp1-bs4-pp4 (Biesecker 2024, doi:10.1016/j.ajhg.2023.11.009)",
+    "version": "AJHG 111:24-38",
+    "released": "2023-12-15",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s04-points-arithmetic",
+    "version": "prior 0.10, odds 350 at 8 points",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s16-default-penetrance-table",
+    "version": "0.1.0 (illustrative, my pick)",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   }
+  ],
+  "pedigree": {
+   "n_persons": 3,
+   "n_affected": 1,
+   "n_typed": 1,
+   "has_loop": false,
+   "consanguineous": false,
+   "checks": [
+    {
+     "code": "E_MOTHER_CODED_MALE",
+     "severity": "error",
+     "ids": [
+      "C1",
+      "P2"
+     ],
+     "message": "P2 is a mother but coded male"
+    }
+   ]
+  },
+  "risk_ledger": {
+   "stage": "S16",
+   "guarantee": "none",
+   "stratum": "AD|3p",
+   "analytic_bound": "P_null(BF>=c)<=1/c under the neutral transmission model",
+   "n_cal": 0,
+   "alpha_spent": 0.0
+  }
+ },
+ "phenotype_flip": {
+  "schema": "udp.s16.out/1",
+  "stage": "S16",
+  "verdict": "abstained",
+  "abstentions": [
+   {
+    "code": "PHENOTYPE_UNCERTAIN",
+    "reason": "below_threshold",
+    "message": "The segregation result changes direction when the penetrance or the affected and unaffected calls are varied within plausible ranges, so no segregation points were assigned. Confirm the phenotype of the relatives listed, or supply an age-specific penetrance.",
+    "resolves_with": [
+     {
+      "action": "confirm_phenotype_or_supply_penetrance",
+      "ids": [
+       "C1",
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ]
+     }
+    ]
+   }
+  ],
+  "research_use_only": true,
+  "synthetic": true,
+  "family_id": "SYN-E3",
+  "knowledge_asof": "2026-12-23",
+  "segregation": null,
+  "resources": [
+   {
+    "name": "phenopacket-schema",
+    "version": "2.0.0",
+    "released": "2021-10-21",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "clingen-svi-pp1-bs4-pp4 (Biesecker 2024, doi:10.1016/j.ajhg.2023.11.009)",
+    "version": "AJHG 111:24-38",
+    "released": "2023-12-15",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s04-points-arithmetic",
+    "version": "prior 0.10, odds 350 at 8 points",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s16-default-penetrance-table",
+    "version": "0.1.0 (illustrative, my pick)",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   }
+  ],
+  "pedigree": {
+   "n_persons": 8,
+   "n_affected": 5,
+   "n_typed": 6,
+   "has_loop": false,
+   "consanguineous": false,
+   "checks": []
+  },
+  "risk_ledger": {
+   "stage": "S16",
+   "guarantee": "none",
+   "stratum": "AD|8p",
+   "analytic_bound": "P_null(BF>=c)<=1/c under the neutral transmission model",
+   "n_cal": 0,
+   "alpha_spent": 0.0
+  },
+  "origin": {
+   "proband_origin": "undetermined",
+   "note": "parents untyped"
+  },
+  "segregation_attainable": {
+   "bf_nominal": 2.808082929559613,
+   "grid_bf_min": 0.27356196236409114,
+   "grid_bf_max": 10.598050531107473
+  }
+ },
+ "mendelian_error": {
+  "schema": "udp.s16.out/1",
+  "stage": "S16",
+  "verdict": "abstained",
+  "abstentions": [
+   {
+    "code": "PEDIGREE_INCONSISTENT",
+    "reason": "input_out_of_domain",
+    "message": "The genotypes do not match the pedigree (Mendelian error at C1); de novo and segregation calls are withheld.",
+    "resolves_with": [
+     {
+      "action": "run_sample_swap_check",
+      "quantity": "kinship from S02"
+     }
+    ]
+   }
+  ],
+  "research_use_only": true,
+  "synthetic": true,
+  "family_id": "SYN-E4",
+  "knowledge_asof": "2026-12-23",
+  "segregation": null,
+  "resources": [
+   {
+    "name": "phenopacket-schema",
+    "version": "2.0.0",
+    "released": "2021-10-21",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "clingen-svi-pp1-bs4-pp4 (Biesecker 2024, doi:10.1016/j.ajhg.2023.11.009)",
+    "version": "AJHG 111:24-38",
+    "released": "2023-12-15",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s04-points-arithmetic",
+    "version": "prior 0.10, odds 350 at 8 points",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s16-default-penetrance-table",
+    "version": "0.1.0 (illustrative, my pick)",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   }
+  ],
+  "pedigree": {
+   "n_persons": 3,
+   "n_affected": 1,
+   "n_typed": 3,
+   "has_loop": false,
+   "consanguineous": false,
+   "checks": [
+    {
+     "code": "E_MENDELIAN_ERROR",
+     "severity": "error",
+     "ids": [
+      "C1"
+     ],
+     "message": "genotype of C1 is incompatible with the typed parent(s)"
+    }
+   ]
+  },
+  "risk_ledger": {
+   "stage": "S16",
+   "guarantee": "none",
+   "stratum": "AD|3p",
+   "analytic_bound": "P_null(BF>=c)<=1/c under the neutral transmission model",
+   "n_cal": 0,
+   "alpha_spent": 0.0
+  }
+ },
+ "de_novo_trio": {
+  "schema": "udp.s16.out/1",
+  "stage": "S16",
+  "verdict": "partial",
+  "abstentions": [],
+  "research_use_only": true,
+  "synthetic": true,
+  "family_id": "SYN-E5",
+  "knowledge_asof": "2026-12-23",
+  "segregation": {
+   "status": "NOT_APPLICABLE",
+   "why": "de novo candidate: origin evidence belongs to PS2/PM6, not PP1",
+   "ps2_pm6_inputs": {
+    "parents_typed_non_carrier": true,
+    "parentage_confirmed": null,
+    "mosaicism_caveat": true
+   }
+  },
+  "resources": [
+   {
+    "name": "phenopacket-schema",
+    "version": "2.0.0",
+    "released": "2021-10-21",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "clingen-svi-pp1-bs4-pp4 (Biesecker 2024, doi:10.1016/j.ajhg.2023.11.009)",
+    "version": "AJHG 111:24-38",
+    "released": "2023-12-15",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s04-points-arithmetic",
+    "version": "prior 0.10, odds 350 at 8 points",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s16-default-penetrance-table",
+    "version": "0.1.0 (illustrative, my pick)",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   }
+  ],
+  "pedigree": {
+   "n_persons": 3,
+   "n_affected": 1,
+   "n_typed": 3,
+   "has_loop": false,
+   "consanguineous": false,
+   "checks": [
+    {
+     "code": "W_DE_NOVO_CANDIDATE",
+     "severity": "warn",
+     "ids": [
+      "C1"
+     ],
+     "message": "C1 carries the allele but both parents are typed non-carriers; requires confirmed parentage"
+    }
+   ]
+  },
+  "risk_ledger": {
+   "stage": "S16",
+   "guarantee": "none",
+   "stratum": "AD|3p",
+   "analytic_bound": "P_null(BF>=c)<=1/c under the neutral transmission model",
+   "n_cal": 0,
+   "alpha_spent": 0.0
+  },
+  "origin": {
+   "proband_origin": "de_novo_candidate",
+   "note": "both parents typed non-carriers; needs confirmed parentage and a mosaicism caveat"
+  }
+ },
+ "mito_unsupported": {
+  "schema": "udp.s16.out/1",
+  "stage": "S16",
+  "verdict": "abstained",
+  "abstentions": [
+   {
+    "code": "MODEL_UNSUPPORTED",
+    "reason": "input_out_of_domain",
+    "message": "This inheritance pattern (inheritance=MT) is not covered by the segregation model, so no segregation points were assigned.",
+    "resolves_with": []
+   }
+  ],
+  "research_use_only": true,
+  "synthetic": true,
+  "family_id": "SYN-E6",
+  "knowledge_asof": "2026-12-23",
+  "segregation": null,
+  "resources": [
+   {
+    "name": "phenopacket-schema",
+    "version": "2.0.0",
+    "released": "2021-10-21",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "clingen-svi-pp1-bs4-pp4 (Biesecker 2024, doi:10.1016/j.ajhg.2023.11.009)",
+    "version": "AJHG 111:24-38",
+    "released": "2023-12-15",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s04-points-arithmetic",
+    "version": "prior 0.10, odds 350 at 8 points",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s16-default-penetrance-table",
+    "version": "0.1.0 (illustrative, my pick)",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   }
+  ],
+  "pedigree": {
+   "n_persons": 3,
+   "n_affected": 1,
+   "n_typed": 1,
+   "has_loop": false,
+   "consanguineous": false,
+   "checks": []
+  },
+  "risk_ledger": {
+   "stage": "S16",
+   "guarantee": "none",
+   "stratum": "MT|3p",
+   "analytic_bound": "P_null(BF>=c)<=1/c under the neutral transmission model",
+   "n_cal": 0,
+   "alpha_spent": 0.0
+  }
+ },
+ "nonsegregating_affected": {
+  "schema": "udp.s16.out/1",
+  "stage": "S16",
+  "verdict": "complete",
+  "abstentions": [],
+  "research_use_only": true,
+  "synthetic": true,
+  "family_id": "SYN-E7",
+  "knowledge_asof": "2026-12-23",
+  "segregation": {
+   "status": "OK",
+   "model": {
+    "mode": "AD",
+    "q": 0.0001,
+    "mu": 1e-08,
+    "pen": {
+     "adult": [
+      0.01,
+      0.9,
+      0.9
+     ]
+    }
+   },
+   "bayes_factor": 0.02197694663648106,
+   "log10_bf": -1.6580326463548005,
+   "conservative_bf": 0.1819646763598658,
+   "points": -2.3,
+   "criterion": "BS4",
+   "strength_tavtigian": "Moderate",
+   "strength_jarvik2016_single_family": "None",
+   "sensitivity": {
+    "n": 36,
+    "bf_min": 0.002015167885981346,
+    "bf_max": 0.1819646763598658
+   },
+   "attainable": {
+    "bf_max": 1.977925197283296,
+    "bf_min": 0.02197694663648106
+   },
+   "ruleset": "clingen-2024",
+   "pp4_coupled": true,
+   "points_cap": 5.0,
+   "human_confirmation_required": true,
+   "next_best_tests": [
+    {
+     "id": "P1",
+     "needs": "phenotype_and_genotype",
+     "expected_log10_bf_gain": 0.21652081357907882,
+     "p_reach_supporting": 0.0
+    },
+    {
+     "id": "P2",
+     "needs": "phenotype_and_genotype",
+     "expected_log10_bf_gain": 0.21652081357907837,
+     "p_reach_supporting": 0.0
+    }
+   ]
+  },
+  "resources": [
+   {
+    "name": "phenopacket-schema",
+    "version": "2.0.0",
+    "released": "2021-10-21",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "clingen-svi-pp1-bs4-pp4 (Biesecker 2024, doi:10.1016/j.ajhg.2023.11.009)",
+    "version": "AJHG 111:24-38",
+    "released": "2023-12-15",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s04-points-arithmetic",
+    "version": "prior 0.10, odds 350 at 8 points",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   },
+   {
+    "name": "s16-default-penetrance-table",
+    "version": "0.1.0 (illustrative, my pick)",
+    "released": "2026-12-23",
+    "retrieved_utc": "2026-12-23T00:00:00Z"
+   }
+  ],
+  "pedigree": {
+   "n_persons": 4,
+   "n_affected": 2,
+   "n_typed": 2,
+   "has_loop": false,
+   "consanguineous": false,
+   "checks": []
+  },
+  "risk_ledger": {
+   "stage": "S16",
+   "guarantee": "none",
+   "stratum": "AD|4p",
+   "analytic_bound": "P_null(BF>=c)<=1/c under the neutral transmission model",
+   "n_cal": 0,
+   "alpha_spent": 0.0
+  },
+  "origin": {
+   "proband_origin": "undetermined",
+   "note": "parents untyped"
+  }
+ }
+}

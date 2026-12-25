@@ -1,0 +1,105 @@
+{
+ "schema": "udp.s16.out/1",
+ "stage": "S16",
+ "verdict": "complete",
+ "abstentions": [],
+ "research_use_only": true,
+ "synthetic": true,
+ "family_id": "SYN-F1",
+ "knowledge_asof": "2026-12-23",
+ "segregation": {
+  "status": "OK",
+  "model": {
+   "mode": "AD",
+   "q": 0.0001,
+   "mu": 1e-08,
+   "pen": {
+    "adult": [
+     0.01,
+     0.9,
+     0.9
+    ]
+   }
+  },
+  "bayes_factor": 25.8286634820937,
+  "log10_bf": 1.4121019339561642,
+  "conservative_bf": 11.159158073165369,
+  "points": 3.2,
+  "criterion": "PP1",
+  "strength_tavtigian": "Moderate",
+  "strength_jarvik2016_single_family": "Supporting",
+  "sensitivity": {
+   "n": 36,
+   "bf_min": 11.159158073165369,
+   "bf_max": 31.39870469389153
+  },
+  "attainable": {
+   "bf_max": 25.8286634820937,
+   "bf_min": 3.6528202481755137e-08
+  },
+  "ruleset": "clingen-2024",
+  "pp4_coupled": true,
+  "points_cap": 5.0,
+  "human_confirmation_required": true,
+  "next_best_tests": [
+   {
+    "id": "S9",
+    "needs": "genotype",
+    "expected_log10_bf_gain": 0.1679054499368553,
+    "p_reach_supporting": 0.9999999999999999
+   },
+   {
+    "id": "S1",
+    "needs": "phenotype_and_genotype",
+    "expected_log10_bf_gain": 0.0014108647670423302,
+    "p_reach_supporting": 0.999994082327107
+   }
+  ]
+ },
+ "resources": [
+  {
+   "name": "phenopacket-schema",
+   "version": "2.0.0",
+   "released": "2021-10-21",
+   "retrieved_utc": "2026-12-23T00:00:00Z"
+  },
+  {
+   "name": "clingen-svi-pp1-bs4-pp4 (Biesecker 2024, doi:10.1016/j.ajhg.2023.11.009)",
+   "version": "AJHG 111:24-38",
+   "released": "2023-12-15",
+   "retrieved_utc": "2026-12-23T00:00:00Z"
+  },
+  {
+   "name": "s04-points-arithmetic",
+   "version": "prior 0.10, odds 350 at 8 points",
+   "released": "2026-12-23",
+   "retrieved_utc": "2026-12-23T00:00:00Z"
+  },
+  {
+   "name": "s16-default-penetrance-table",
+   "version": "0.1.0 (illustrative, my pick)",
+   "released": "2026-12-23",
+   "retrieved_utc": "2026-12-23T00:00:00Z"
+  }
+ ],
+ "pedigree": {
+  "n_persons": 9,
+  "n_affected": 4,
+  "n_typed": 7,
+  "has_loop": false,
+  "consanguineous": false,
+  "checks": []
+ },
+ "risk_ledger": {
+  "stage": "S16",
+  "guarantee": "none",
+  "stratum": "AD|9p",
+  "analytic_bound": "P_null(BF>=c)<=1/c under the neutral transmission model",
+  "n_cal": 0,
+  "alpha_spent": 0.0
+ },
+ "origin": {
+  "proband_origin": "inherited_maternal",
+  "note": "father typed non-carrier"
+ }
+}

@@ -1,0 +1,248 @@
+{
+ "couples": [
+  {
+   "children": [
+    "S3",
+    "S4",
+    "S9"
+   ],
+   "consanguineous": false,
+   "father": "S1",
+   "id": "C1",
+   "mother": "S2"
+  },
+  {
+   "children": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "consanguineous": false,
+   "father": "S5",
+   "id": "C2",
+   "mother": "S3"
+  }
+ ],
+ "edges": [
+  {
+   "couple": "C1",
+   "from": "S1",
+   "kind": "partner",
+   "to": "S2"
+  },
+  {
+   "from": "C1",
+   "kind": "child",
+   "to": "S3"
+  },
+  {
+   "from": "C1",
+   "kind": "child",
+   "to": "S4"
+  },
+  {
+   "from": "C1",
+   "kind": "child",
+   "to": "S9"
+  },
+  {
+   "couple": "C2",
+   "from": "S5",
+   "kind": "partner",
+   "to": "S3"
+  },
+  {
+   "from": "C2",
+   "kind": "child",
+   "to": "S6"
+  },
+  {
+   "from": "C2",
+   "kind": "child",
+   "to": "S7"
+  },
+  {
+   "from": "C2",
+   "kind": "child",
+   "to": "S8"
+  }
+ ],
+ "family_id": "SYN-F1",
+ "nodes": [
+  {
+   "affected": "unknown",
+   "generation": 0,
+   "id": "S1",
+   "order": 0,
+   "proband": false,
+   "sex": "M",
+   "symbol": "square",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "affected": "affected",
+   "generation": 0,
+   "genotype": "het",
+   "id": "S2",
+   "order": 1,
+   "proband": false,
+   "sex": "F",
+   "symbol": "circle",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "affected": "affected",
+   "generation": 1,
+   "genotype": "het",
+   "id": "S3",
+   "order": 1,
+   "proband": false,
+   "sex": "F",
+   "symbol": "circle",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "affected": "unaffected",
+   "generation": 1,
+   "genotype": "ref",
+   "id": "S4",
+   "order": 2,
+   "proband": false,
+   "sex": "M",
+   "symbol": "square",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "affected": "unaffected",
+   "generation": 1,
+   "id": "S9",
+   "order": 3,
+   "proband": false,
+   "sex": "F",
+   "symbol": "circle",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "affected": "unaffected",
+   "generation": 1,
+   "genotype": "ref",
+   "id": "S5",
+   "order": 0,
+   "proband": false,
+   "sex": "M",
+   "symbol": "square",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "affected": "affected",
+   "generation": 2,
+   "genotype": "het",
+   "id": "S6",
+   "order": 0,
+   "proband": true,
+   "sex": "F",
+   "symbol": "circle",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "affected": "affected",
+   "generation": 2,
+   "genotype": "het",
+   "id": "S7",
+   "order": 1,
+   "proband": false,
+   "sex": "M",
+   "symbol": "square",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "affected": "unaffected",
+   "generation": 2,
+   "genotype": "ref",
+   "id": "S8",
+   "order": 2,
+   "proband": false,
+   "sex": "F",
+   "symbol": "circle",
+   "x": 2,
+   "y": 2
+  }
+ ],
+ "research_use_only": true,
+ "schema": "udp.s16.draw/1",
+ "state": "rows",
+ "synthetic": true,
+ "table": [
+  {
+   "affected": "unknown",
+   "father": null,
+   "id": "S1",
+   "mother": null,
+   "sex": "M"
+  },
+  {
+   "affected": "affected",
+   "father": null,
+   "id": "S2",
+   "mother": null,
+   "sex": "F"
+  },
+  {
+   "affected": "affected",
+   "father": "S1",
+   "id": "S3",
+   "mother": "S2",
+   "sex": "F"
+  },
+  {
+   "affected": "unaffected",
+   "father": "S1",
+   "id": "S4",
+   "mother": "S2",
+   "sex": "M"
+  },
+  {
+   "affected": "unaffected",
+   "father": "S1",
+   "id": "S9",
+   "mother": "S2",
+   "sex": "F"
+  },
+  {
+   "affected": "unaffected",
+   "father": null,
+   "id": "S5",
+   "mother": null,
+   "sex": "M"
+  },
+  {
+   "affected": "affected",
+   "father": "S5",
+   "id": "S6",
+   "mother": "S3",
+   "sex": "F"
+  },
+  {
+   "affected": "affected",
+   "father": "S5",
+   "id": "S7",
+   "mother": "S3",
+   "sex": "M"
+  },
+  {
+   "affected": "unaffected",
+   "father": "S5",
+   "id": "S8",
+   "mother": "S3",
+   "sex": "F"
+  }
+ ]
+}

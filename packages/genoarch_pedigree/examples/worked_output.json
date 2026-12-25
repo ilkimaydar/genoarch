@@ -1,0 +1,248 @@
+{
+ "abstentions": [],
+ "family_id": "SYN-F1",
+ "family_summary": {
+  "concordance": {
+   "affected_carrier": [
+    "S2",
+    "S3",
+    "S7"
+   ],
+   "affected_noncarrier": [],
+   "unaffected_carrier": [],
+   "unaffected_noncarrier": [
+    "S4",
+    "S5",
+    "S8"
+   ],
+   "unknown_status_carrier": [],
+   "unknown_status_noncarrier": []
+  },
+  "informative_meioses": {
+   "concordant": 5,
+   "discordant": 0,
+   "n": 5,
+   "transmissions": [
+    {
+     "child": "S3",
+     "child_carries": true,
+     "parent": "S2",
+     "result": "concordant"
+    },
+    {
+     "child": "S4",
+     "child_carries": false,
+     "parent": "S2",
+     "result": "concordant"
+    },
+    {
+     "child": "S6",
+     "child_carries": true,
+     "parent": "S3",
+     "result": "concordant"
+    },
+    {
+     "child": "S7",
+     "child_carries": true,
+     "parent": "S3",
+     "result": "concordant"
+    },
+    {
+     "child": "S8",
+     "child_carries": false,
+     "parent": "S3",
+     "result": "concordant"
+    }
+   ],
+   "unscored": 0
+  },
+  "lineage": {
+   "carriers_connected_to_proband": [
+    "S2",
+    "S3",
+    "S7"
+   ],
+   "carriers_not_connected": []
+  },
+  "log2_bf_idealised": 5.000000043280851
+ },
+ "knowledge_asof": "2026-12-23",
+ "notice": "Research use only. This is a research triage item for a human reviewer: not a clinical result, and not advice for any person or family.",
+ "origin": {
+  "note": "father typed non-carrier",
+  "proband_origin": "inherited_maternal"
+ },
+ "pedigree": {
+  "checks": [],
+  "consanguineous": false,
+  "has_loop": false,
+  "identity_checked": true,
+  "n_affected": 4,
+  "n_persons": 9,
+  "n_typed": 7
+ },
+ "relatedness": {
+  "identity_checked": true,
+  "rows": [
+   {
+    "a": "S2",
+    "b": "S3",
+    "expected_class": "first_degree",
+    "expected_kinship": 0.25,
+    "mendel_error_rate": 0.0004,
+    "observed_class": "first_degree",
+    "observed_kinship": 0.247,
+    "state": "ok",
+    "status": "consistent"
+   },
+   {
+    "a": "S3",
+    "b": "S6",
+    "expected_class": "first_degree",
+    "expected_kinship": 0.25,
+    "mendel_error_rate": 0.0003,
+    "observed_class": "first_degree",
+    "observed_kinship": 0.253,
+    "state": "ok",
+    "status": "consistent"
+   },
+   {
+    "a": "S3",
+    "b": "S4",
+    "expected_class": "first_degree",
+    "expected_kinship": 0.25,
+    "mendel_error_rate": null,
+    "observed_class": "first_degree",
+    "observed_kinship": 0.262,
+    "state": null,
+    "status": "consistent"
+   },
+   {
+    "a": "S5",
+    "b": "S6",
+    "expected_class": "first_degree",
+    "expected_kinship": 0.25,
+    "mendel_error_rate": null,
+    "observed_class": "first_degree",
+    "observed_kinship": 0.249,
+    "state": null,
+    "status": "consistent"
+   },
+   {
+    "a": "S2",
+    "b": "S6",
+    "expected_class": "second_degree",
+    "expected_kinship": 0.125,
+    "mendel_error_rate": null,
+    "observed_class": "second_degree",
+    "observed_kinship": 0.118,
+    "state": null,
+    "status": "consistent"
+   },
+   {
+    "a": "S1",
+    "b": "S5",
+    "expected_class": "distant_or_unrelated",
+    "expected_kinship": 0.0,
+    "mendel_error_rate": null,
+    "observed_class": "distant_or_unrelated",
+    "observed_kinship": 0.004,
+    "state": null,
+    "status": "consistent"
+   }
+  ]
+ },
+ "research_use_only": true,
+ "resources": [
+  {
+   "name": "phenopacket-schema",
+   "released": "2021-10-21",
+   "retrieved_utc": "2026-12-23T00:00:00Z",
+   "version": "2.0.0"
+  },
+  {
+   "name": "clingen-svi-pp1-bs4-pp4 (Biesecker 2024, doi:10.1016/j.ajhg.2023.11.009)",
+   "released": "2023-12-15",
+   "retrieved_utc": "2026-12-23T00:00:00Z",
+   "version": "AJHG 111:24-38"
+  },
+  {
+   "name": "s04-points-arithmetic",
+   "released": "2026-12-23",
+   "retrieved_utc": "2026-12-23T00:00:00Z",
+   "version": "prior 0.10, odds 350 at 8 points"
+  },
+  {
+   "name": "s16-default-penetrance-table",
+   "released": "2026-12-23",
+   "retrieved_utc": "2026-12-23T00:00:00Z",
+   "version": "0.1.0 (illustrative, my pick)"
+  }
+ ],
+ "risk_ledger": {
+  "alpha_spent": 0.0,
+  "analytic_bound": "P_null(BF>=c)<=1/c under the neutral transmission model",
+  "guarantee": "none",
+  "n_cal": 0,
+  "stage": "S16",
+  "stratum": "AD|9p"
+ },
+ "schema": "udp.s16.out/1",
+ "segregation": {
+  "attainable": {
+   "bf_max": 25.8286634820937,
+   "bf_min": 3.652820248175514e-08,
+   "method": "exact",
+   "n_patterns": 64
+  },
+  "bayes_factor": 25.8286634820937,
+  "conservative_bf": 11.15915807316537,
+  "criterion": "PP1",
+  "human_confirmation_required": true,
+  "log10_bf": 1.4121019339561642,
+  "model": {
+   "mode": "AD",
+   "mu": 1e-08,
+   "pen": {
+    "adult": [
+     0.01,
+     0.9,
+     0.9
+    ]
+   },
+   "q": 0.0001
+  },
+  "next_best_tests": [
+   {
+    "expected_log10_bf_gain": 0.1679054499368562,
+    "id": "S9",
+    "needs": "genotype",
+    "p_reach_supporting": 1.0000000000000002
+   },
+   {
+    "expected_log10_bf_gain": 0.0014108647670423302,
+    "id": "S1",
+    "needs": "phenotype_and_genotype",
+    "p_reach_supporting": 0.999994082327107
+   }
+  ],
+  "notice": "Research use only. This is a research triage item for a human reviewer: not a clinical result, and not advice for any person or family.",
+  "points": 3.2,
+  "points_cap": 5.0,
+  "pp4_coupled": true,
+  "research_triage": true,
+  "ruleset": "clingen-2024",
+  "sensitivity": {
+   "bf_max": 31.398704693891517,
+   "bf_min": 11.15915807316537,
+   "grid_basis": "spec section 4.4",
+   "n": 36
+  },
+  "status": "OK",
+  "strength_jarvik2016_single_family": "Supporting",
+  "strength_tavtigian": "Moderate"
+ },
+ "stage": "S16",
+ "synthetic": true,
+ "verdict": "complete"
+}
