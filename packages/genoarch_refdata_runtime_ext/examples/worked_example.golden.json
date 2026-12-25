@@ -123,7 +123,7 @@
   "liftover": {
     "abstention": {
       "code": "LIFT_FAILURE",
-      "detail": "failure rate 0.4 is above 0.02",
+      "detail": "failure rate 0.400000 is above 0.02",
       "reason": "failure_rate_above_limit"
     },
     "chain_pin_mismatch_refused": true,
