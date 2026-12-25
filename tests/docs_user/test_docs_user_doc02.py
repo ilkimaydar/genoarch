@@ -14,6 +14,7 @@ What is checked, with no network and no new dependency:
 Each detector has a negative control built from a sample, so the test would fail on a document that broke the rule.
 Run `python tests/docs_user/doc02_tables.py --write` to rebuild the two generated blocks.
 """
+
 from __future__ import annotations
 
 import importlib.util
@@ -56,7 +57,7 @@ def repo(path: str) -> str:
 
 def block(text: str, tag: str) -> str:
     a, b = f"<!-- {tag}:start -->", f"<!-- {tag}:end -->"
-    return text[text.index(a) + len(a):text.index(b)].strip("\n")
+    return text[text.index(a) + len(a) : text.index(b)].strip("\n")
 
 
 def table_lines(text: str) -> list[str]:
@@ -123,20 +124,27 @@ def test_the_built_summary_counts_are_the_row_counts():
 
 
 def test_every_row_names_the_ids_its_readme_names_and_a_sentence_that_is_in_the_readme():
-    for r in T.package_rows():
+    for r in (r for r in T.package_rows() if r["has_readme"]):
         text = (ROOT / "packages" / r["package"] / "README.md").read_text(encoding="utf-8")
         for i in r["ids"]:
             assert re.search(rf"(?<![\w-]){re.escape(i)}(?![A-Za-z0-9_])", text), (r["package"], i)
         if r["sentence"]:
             plain = flat(T.strip_markup(text))
-            assert flat(r["sentence"].replace("/", "|")) in plain or all(w in plain for w in flat(r["sentence"]).split()[:3]), (r["package"], r["sentence"][:60])
+            assert flat(r["sentence"].replace("/", "|")) in plain or all(w in plain for w in flat(r["sentence"]).split()[:3]), (
+                r["package"],
+                r["sentence"][:60],
+            )
 
 
 def test_what_is_built_says_what_built_means_before_the_table():
     text = flat(read("WHAT_IS_BUILT.md"))
     head = text[: text.index("## The table")]
-    for needle in ("A package is built when its code and its tests exist on a local branch that is not published", "Its inputs are synthetic",
-                   "No accuracy claim and no clinical claim follows", "for research use only"):
+    for needle in (
+        "A package is built when its code and its tests exist on a local branch that is not published",
+        "Its inputs are synthetic",
+        "No accuracy claim and no clinical claim follows",
+        "for research use only",
+    ):
         assert needle in head, needle
 
 
@@ -214,7 +222,13 @@ def test_the_board_labels_and_notes_in_the_guide_are_the_ones_in_the_board_data(
     d = board_data()
     labels = [lab for state in d["states"] for lab in state["labels"]]
     guide = flat(read("PREVIEW_PAGES.md"))
-    assert ("It gives each card one of these labels: " + ", ".join(labels[:-1]).replace(", Cancelling, Answered", ", Cancelling, Answered") + ", and " + labels[-1] + ".") in guide
+    assert (
+        "It gives each card one of these labels: "
+        + ", ".join(labels[:-1]).replace(", Cancelling, Answered", ", Cancelling, Answered")
+        + ", and "
+        + labels[-1]
+        + "."
+    ) in guide
     assert len(labels) == 13 and "SYN-0001" in guide and "SYN-0001" in d["page"]["case"]["text"] + d["page"]["preview"]["text"]
     assert "connected to nothing" in d["page"]["preview"]["text"] and "Here the buttons are inactive" in d["run_controls"]["hint"]["text"]
     assert "The border style is a second cue and the colour a third" in d["state_note"]
@@ -236,11 +250,20 @@ def test_the_changes_since_the_r6_integration_are_in_the_page_files():
     assert 'const NOT_IN_E0B = "not measured in E0b";' in app and "const first = !key ? NOT_IN_E0B" in app
     unkeyed = re.findall(r'\$\{metric\("([^"]+)", [^,]+, f3\)\}', app)
     assert unkeyed == ["Negative log-likelihood of the true disease", "Expected calibration error before temperature scaling"], unkeyed
-    assert 'Gene expected calibration error, 15 bins</td><td class="num">not measured in E0b</td>' in first and "for the top gene it was not measured in E0b" in first
+    assert (
+        'Gene expected calibration error, 15 bins</td><td class="num">not measured in E0b</td>' in first
+        and "for the top gene it was not measured in E0b" in first
+    )
     assert "takes a ChEMBL identifier (drug) or a gene symbol (knockdown, cytokine) and nothing else" in hub and "looks nothing up" in hub
     assert re.search(r"<th class=\"num\">Case’s own paper in the index</th><th class=\"num\">Case’s own paper withheld</th>", app)
     guide = flat(read("PREVIEW_PAGES.md")) + flat(read("HOW_TO_READ_A_RESULT.md"))
-    for needle in ("negative log-likelihood", "expected calibration error before temperature scaling", "gene expected calibration error", "not measured in E0b", "CellGemma"):
+    for needle in (
+        "negative log-likelihood",
+        "expected calibration error before temperature scaling",
+        "gene expected calibration error",
+        "not measured in E0b",
+        "CellGemma",
+    ):
         assert needle in guide, needle
 
 
@@ -248,7 +271,7 @@ def test_how_to_read_names_the_two_figure_columns_by_the_headers_the_page_prints
     text = flat(read("HOW_TO_READ_A_RESULT.md")).replace("'", "’")
     app = repo("web/js/app.js")
     for header in ("Case’s own paper in the index", "Case’s own paper withheld"):
-        assert f'<th class="num">{header}</th>' in app and f"The column \"{header}\"" in text.replace("“", '"').replace("”", '"'), header
+        assert f'<th class="num">{header}</th>' in app and f'The column "{header}"' in text.replace("“", '"').replace("”", '"'), header
     assert 'the headline column prints "not measured in E0b" and the strict column prints "not measured"' in text
     assert '${strict || "not measured"}' in app
 
@@ -259,8 +282,14 @@ def test_how_to_read_names_the_two_figure_columns_by_the_headers_the_page_prints
 def test_each_new_limit_has_its_heading_and_names_files_that_exist_and_hold_the_key_word():
     text = read("LIMITATIONS.md")
     heads = [m.group(1) for m in re.finditer(r"^### (.+)$", text, re.M)]
-    for h in ("Five direct hand-offs between steps are refused", "One step cannot yet build the object the next step needs", "Abstention is the default when ancestry is not declared",
-              "A default marked DEFAULT_ASSUMED is an unconfirmed owner choice", "NOT_CALIBRATED_V0 means not yet calibrated", "Two steps have no package"):
+    for h in (
+        "Five direct hand-offs between steps are refused",
+        "One step cannot yet build the object the next step needs",
+        "Abstention is the default when ancestry is not declared",
+        "A default marked DEFAULT_ASSUMED is an unconfirmed owner choice",
+        "NOT_CALIBRATED_V0 means not yet calibrated",
+        "Two steps have no package",
+    ):
         assert h in heads, h
     facts = {
         "packages/genoarch_handoff_chain/README.md": ("do not connect as written", "HandoffRefused"),
@@ -270,7 +299,12 @@ def test_each_new_limit_has_its_heading_and_names_files_that_exist_and_hold_the_
         "packages/genoarch_handoff_target/genoarch_handoff_target/ids.py": ("HO_GENE_UNMAPPED",),
         "packages/genoarch_evidence/genoarch_evidence/engine.py": ("points_tier: Optional[str] = None",),
         "packages/genoarch_report/genoarch_report/model.py": ("points_tier: str",),
-        "packages/genoarch_handoff_chain/genoarch_handoff_chain/feeds.py": ("NOT_DECLARED", "DECLINED", "ANCESTRY_STATUS_OWNER_DECISION", "source `unknown`, no weights"),
+        "packages/genoarch_handoff_chain/genoarch_handoff_chain/feeds.py": (
+            "NOT_DECLARED",
+            "DECLINED",
+            "ANCESTRY_STATUS_OWNER_DECISION",
+            "source `unknown`, no weights",
+        ),
         "packages/genoarch_annotate/genoarch_annotate/codes.py": ("ANCESTRY_UNDERREPRESENTED", "UNRESOLVED_ANCESTRY"),
         "packages/genoarch_evidence/README.md": ("NO_EVIDENCE",),
         "packages/genoarch_handoff_target/README.md": ("DEFAULT_ASSUMED", "S12 and S13"),
@@ -297,8 +331,14 @@ def test_the_run_record_holds_the_figures_that_limits_quotes_when_the_planning_f
     if not INT10_E2E.is_file():
         pytest.skip("the run record of the planning folder is not here (set GENOARCH_INT10_E2E)")
     rec = flat(INT10_E2E.read_text(encoding="utf-8"))
-    for needle in ("All five direct feeds are still refused", "five ANCESTRY_UNDERREPRESENTED abstentions", "S04 abstains on all 24 variants", "no stage produces the gene identity table",
-                   "AttributeError: 'CaseSpec' object has no attribute 'build'", "S19 case carries no ancestry status, so the default run assumes self-declared"):
+    for needle in (
+        "All five direct feeds are still refused",
+        "five ANCESTRY_UNDERREPRESENTED abstentions",
+        "S04 abstains on all 24 variants",
+        "no stage produces the gene identity table",
+        "AttributeError: 'CaseSpec' object has no attribute 'build'",
+        "S19 case carries no ancestry status, so the default run assumes self-declared",
+    ):
         assert needle in rec, needle
     text = flat(read("LIMITATIONS.md"))
     assert "five ANCESTRY_UNDERREPRESENTED abstentions" in text and "all 24 variants" in text and "no attribute named `build`" in text
@@ -309,8 +349,19 @@ def test_the_run_record_holds_the_figures_that_limits_quotes_when_the_planning_f
 # ---------------------------------------------------------------------------------------------------------------------------------
 # 4. the first-lines statement of every file
 # ---------------------------------------------------------------------------------------------------------------------------------
-ALL = ["GETTING_STARTED.md", "HOW_TO_READ_A_RESULT.md", "LIMITATIONS.md", "FAQ.md", "GLOSSARY.md", "DATA_AND_LICENCES_FOR_USERS.md", "PRIVACY_DRAFT.md", "TERMS_DRAFT.md",
-       "WHAT_IS_BUILT.md", "PREVIEW_PAGES.md", "INDEX.md"]
+ALL = [
+    "GETTING_STARTED.md",
+    "HOW_TO_READ_A_RESULT.md",
+    "LIMITATIONS.md",
+    "FAQ.md",
+    "GLOSSARY.md",
+    "DATA_AND_LICENCES_FOR_USERS.md",
+    "PRIVACY_DRAFT.md",
+    "TERMS_DRAFT.md",
+    "WHAT_IS_BUILT.md",
+    "PREVIEW_PAGES.md",
+    "INDEX.md",
+]
 RUO = re.compile(r"research[- ]use[- ]only", re.I)
 AUTHOR = re.compile(r"One AI model family \(Anthropic Claude\) wrote (?:this file|it|them)")
 REVIEW = re.compile(r"no person has (?:yet )?reviewed (?:this file|it|them)")
@@ -350,9 +401,16 @@ def test_the_glossary_holds_the_terms_that_the_new_pages_and_labels_create():
 
 def test_the_faq_holds_the_questions_that_the_new_pages_and_labels_create():
     qs = [m.group(1) for m in re.finditer(r"^### (.+\?)$", read("FAQ.md"), re.M)]
-    for q in ('What does "built" mean in WHAT_IS_BUILT.md?', "Can the steps be chained into one run today?", "What does DEFAULT_ASSUMED mean?", "What do ABSTAINED and SKIPPED mean?",
-              "What does NOT_CALIBRATED_V0 mean?", "What are the pedigree, curation and limits pages?", "Do the preview pages send what I type anywhere?",
-              "Why does a case with no declared ancestry get no variant answer?"):
+    for q in (
+        'What does "built" mean in WHAT_IS_BUILT.md?',
+        "Can the steps be chained into one run today?",
+        "What does DEFAULT_ASSUMED mean?",
+        "What do ABSTAINED and SKIPPED mean?",
+        "What does NOT_CALIBRATED_V0 mean?",
+        "What are the pedigree, curation and limits pages?",
+        "Do the preview pages send what I type anywhere?",
+        "Why does a case with no declared ancestry get no variant answer?",
+    ):
         assert q in qs, q
 
 
@@ -360,8 +418,14 @@ def test_the_privacy_draft_names_the_branch_and_the_new_data_flow_rows_and_each_
     text = read("PRIVACY_DRAFT.md")
     assert "`integration-r13-2026-12-25`" in text and "integration-r6" not in text
     rows = [ln for ln in text.split("\n") if ln.startswith("| ")]
-    for lead in ("The five preview pages: network requests", "The five preview pages: storage", "Files you choose on the limits and report pages", "What the pedigree and curation pages take in",
-                 "Menu links to the three newest pages", "What the outgoing-call guard covers"):
+    for lead in (
+        "The five preview pages: network requests",
+        "The five preview pages: storage",
+        "Files you choose on the limits and report pages",
+        "What the pedigree and curation pages take in",
+        "Menu links to the three newest pages",
+        "What the outgoing-call guard covers",
+    ):
         row = [r for r in rows if r.startswith(f"| {lead} |")]
         assert len(row) == 1, lead
         paths = re.findall(r"`([\w./-]+\.(?:html|js|py))`", row[0])

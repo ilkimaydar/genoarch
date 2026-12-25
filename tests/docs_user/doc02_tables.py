@@ -16,6 +16,7 @@ Two builders:
 2. The page blocks. For each preview page the text comes from the page's own HTML (title, the research-use-only paragraph, the preview notice, the headings, the
    table columns, the buttons) and from the labels that its script prints.
 """
+
 from __future__ import annotations
 
 import re
@@ -30,17 +31,23 @@ WEB = ROOT / "web"
 # package table
 # ---------------------------------------------------------------------------------------------------------------------------------
 STAGE_ID = re.compile(r"(?<![\w-])(S\d{2}|SB\d{1,2}|SX\d{1,2}|SL\d{2}|SF\d{1,2}|SI\d{1,2})(?![A-Za-z0-9_])")
-DECISION_ID = re.compile(r"(?<![\w.-])(?:IFC0\d[:-])?(TH\d{1,2}|D-[A-Z]{1,3}\d{1,2}-\d{1,2}|(?:S|SB|SX|SL|SF|SI)\d{1,2}[:-][OD]\d{1,2}|OD-\d{2,3}|D\d{1,3}|O\d{1,2})(?![\w-])")
+DECISION_ID = re.compile(
+    r"(?<![\w.-])(?:IFC0\d[:-])?(TH\d{1,2}|D-[A-Z]{1,3}\d{1,2}-\d{1,2}|(?:S|SB|SX|SL|SF|SI)\d{1,2}[:-][OD]\d{1,2}|OD-\d{2,3}|D\d{1,3}|O\d{1,2})(?![\w-])"
+)
 LABEL = re.compile(r"\bDEFAULT_ASSUMED\b")
 FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 SENT_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\[*_\"'`-])")
-BOILER = re.compile(r"^(?:research use only|\*\*research use only|version\b|status\b|synthetic\b|every (?:example|table|family|input|fixture)|all (?:example|input)|nothing\b|"
-                    r"this (?:package|folder|readme) (?:is|holds) (?:for )?research|not for clinical|built 20\d\d-)", re.I)
+BOILER = re.compile(
+    r"^(?:research use only|\*\*research use only|version\b|status\b|synthetic\b|every (?:example|table|family|input|fixture)|all (?:example|input)|nothing\b|"
+    r"this (?:package|folder|readme) (?:is|holds) (?:for )?research|not for clinical|built 20\d\d-)",
+    re.I,
+)
 _DOC01 = None
 
 
 def doc01():
-    """The DOC01 test module (the project's scope-sweep lexicon and its list of flagged phrases), loaded by path. A README sentence that it would flag in a table row is passed over."""
+    """The DOC01 test module (the project's scope-sweep lexicon and its list of flagged phrases), loaded by path.
+    A README sentence that it would flag in a table row is passed over."""
     global _DOC01
     if _DOC01 is None:
         import importlib.util
@@ -108,9 +115,16 @@ def prose_paragraphs(text: str) -> list[str]:
 
 
 # sentences that state a limit or a disclaimer instead of saying what the package is
-DISCLAIMER = re.compile(r"^(?:every|all|everything)\b[^.]{0,80}\b(?:invented|synthetic)\b|\bresearch record\b|\bresearch triage for a person\b|\b(?:opens|re-runs) no\b|\bnot medical advice\b|"
-                        r"^(?:it|this package) (?:is not|re-runs no|reads no|opens no)\b", re.I)
-CUE = re.compile(r"\b(?:package|library|adapters?|layer|step|stage|engine|leftovers?|reader|generator|planner|register|viewer|renderer|gate|exporter|specification|spec)\b", re.I)
+DISCLAIMER = re.compile(
+    r"^(?:every|all|everything)\b[^.]{0,80}\b(?:invented|synthetic)\b|\bresearch record\b|\bresearch triage for a person\b|"
+    r"\b(?:opens|re-runs) no\b|\bnot medical advice\b|"
+    r"^(?:it|this package) (?:is not|re-runs no|reads no|opens no)\b",
+    re.I,
+)
+CUE = re.compile(
+    r"\b(?:package|library|adapters?|layer|step|stage|engine|leftovers?|reader|generator|planner|register|viewer|renderer|gate|exporter|specification|spec)\b",
+    re.I,
+)
 MAX_WORDS = 70
 
 
@@ -120,7 +134,17 @@ def valid_sentences_by_paragraph(text: str):
         for raw in SENT_END.split(para):
             s = strip_markup(raw)
             n = len(s.split())
-            if not s or not re.match(r"[A-Z0-9`\"(]", s) or BOILER.match(s) or DISCLAIMER.search(s) or n < 6 or n > MAX_WORDS or s.endswith(":") or "|" in s or would_be_flagged(s):
+            if (
+                not s
+                or not re.match(r"[A-Z0-9`\"(]", s)
+                or BOILER.match(s)
+                or DISCLAIMER.search(s)
+                or n < 6
+                or n > MAX_WORDS
+                or s.endswith(":")
+                or "|" in s
+                or would_be_flagged(s)
+            ):
                 continue
             good.append(s)
         if good:
@@ -161,8 +185,16 @@ def package_rows() -> list[dict]:
                 level = len(h.group(1)) if LABEL.search(line) else (None if level is not None and len(h.group(1)) <= level else level)
             if LABEL.search(line) or level is not None:
                 decisions |= {m.group(1) for m in DECISION_ID.finditer(line)}
-        rows.append({"package": folder.name, "ids": ids, "sentence": pick_sentence(text), "decisions": len(decisions), "synthetic": says_synthetic(text),
-                     "has_readme": readme.is_file()})
+        rows.append(
+            {
+                "package": folder.name,
+                "ids": ids,
+                "sentence": pick_sentence(text),
+                "decisions": len(decisions),
+                "synthetic": says_synthetic(text),
+                "has_readme": readme.is_file(),
+            }
+        )
     return rows
 
 
@@ -171,17 +203,24 @@ def cell(s: str) -> str:
 
 
 def package_table() -> str:
-    out = ["| Package | Specification and stage ids it names | What its README says it is | DEFAULT_ASSUMED decisions named | README says synthetic inputs only |",
-           "| --- | --- | --- | --- | --- |"]
+    out = [
+        "| Package | Specification and stage ids it names | What its README says it is | DEFAULT_ASSUMED decisions named | README says synthetic inputs only |",
+        "| --- | --- | --- | --- | --- |",
+    ]
     for r in package_rows():
-        out.append(f"| `{r['package']}` | {', '.join(r['ids']) or 'none named'} | {cell(r['sentence']) or 'no usable sentence'} | {r['decisions']} | {'yes' if r['synthetic'] else 'not stated'} |")
+        out.append(
+            f"| `{r['package']}` | {', '.join(r['ids']) or 'none named'} "
+            f"| {cell(r['sentence']) or ('no usable sentence' if r['has_readme'] else 'no README in this folder')} "
+            f"| {r['decisions']} | {'yes' if r['synthetic'] else 'not stated'} |"
+        )
     return "\n".join(out)
 
 
 def unlisted_label_packages() -> list[str]:
     out = []
     for r in package_rows():
-        text = (PACKAGES / r["package"] / "README.md").read_text(encoding="utf-8")
+        readme = PACKAGES / r["package"] / "README.md"
+        text = readme.read_text(encoding="utf-8") if readme.is_file() else ""
         if r["decisions"] == 0 and any(LABEL.search(line) for line in text.split("\n")):
             out.append(r["package"])
     return out
@@ -191,13 +230,17 @@ def package_summary() -> str:
     rows = package_rows()
     with_dec = [r for r in rows if r["decisions"]]
     named = sorted({i for r in rows for i in r["ids"]}, key=natural)
-    return "\n".join([
-        f"- Packages found under `packages/`: {len(rows)}.",
-        f"- Packages whose README names at least one DEFAULT_ASSUMED decision: {len(with_dec)}; decisions named, summed over packages: {sum(r['decisions'] for r in rows)}.",
-        f"- Packages whose README says synthetic inputs only: {sum(1 for r in rows if r['synthetic'])}; not stated: {sum(1 for r in rows if not r['synthetic'])}.",
-        f"- Different specification and stage ids named anywhere: {len(named)}.",
-        f"- README uses the label DEFAULT_ASSUMED but lists no decision identifier, so its count is 0: {', '.join(unlisted_label_packages()) or 'none'}.",
-    ])
+    return "\n".join(
+        [
+            f"- Packages found under `packages/`: {len(rows)}.",
+            f"- Packages whose README names at least one DEFAULT_ASSUMED decision: {len(with_dec)}; "
+            f"decisions named, summed over packages: {sum(r['decisions'] for r in rows)}.",
+            f"- Packages whose README says synthetic inputs only: {sum(1 for r in rows if r['synthetic'])}; "
+            f"not stated: {sum(1 for r in rows if not r['synthetic'])}.",
+            f"- Different specification and stage ids named anywhere: {len(named)}.",
+            f"- README uses the label DEFAULT_ASSUMED but lists no decision identifier, so its count is 0: {', '.join(unlisted_label_packages()) or 'none'}.",
+        ]
+    )
 
 
 def built_block() -> str:
@@ -217,7 +260,12 @@ def by_id(html: str, suffix: str) -> str:
     return strip_tags(m.group(2)) if m else ""
 
 
-PAGES = [("pedigree.html", "Pedigree form editor"), ("curation.html", "Curation workspace"), ("limits.html", "Limits and unknowns view"), ("report.html", "Report viewer")]
+PAGES = [
+    ("pedigree.html", "Pedigree form editor"),
+    ("curation.html", "Curation workspace"),
+    ("limits.html", "Limits and unknowns view"),
+    ("report.html", "Report viewer"),
+]
 STATUS_WORDS = ["DEFAULT_ASSUMED", "ABSTAINED", "ANSWERED", "SKIPPED", "UNVERIFIED", "SYNTHETIC", "NOT_CALIBRATED_V0"]
 
 
@@ -232,9 +280,21 @@ def page_facts(name: str) -> dict:
     for table in re.findall(r"<thead>(.*?)</thead>", html, re.S):
         heads.append([strip_tags(x) for x in re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S)])
     labels = [w for w in STATUS_WORDS if re.search(r"(?<![A-Za-z_])" + w + r"(?![A-Za-z_])", html + "\n" + js)]
-    return {"file": name, "title": strip_tags(re.search(r"<title>(.*?)</title>", html, re.S).group(1)), "h1": strip_tags(re.search(r"<h1\b[^>]*>(.*?)</h1>", html, re.S).group(1)),
-            "ruo": next((by_id(html, s) for s in ("ruo",) if by_id(html, s)), ""), "preview": by_id(html, "preview"), "h2": h2, "buttons": buttons, "tables": heads,
-            "connect_src_none": bool(csp and "connect-src 'none'" in csp.group(1)), "scripts": js_names, "labels": labels, "html": html, "js": js}
+    return {
+        "file": name,
+        "title": strip_tags(re.search(r"<title>(.*?)</title>", html, re.S).group(1)),
+        "h1": strip_tags(re.search(r"<h1\b[^>]*>(.*?)</h1>", html, re.S).group(1)),
+        "ruo": next((by_id(html, s) for s in ("ruo",) if by_id(html, s)), ""),
+        "preview": by_id(html, "preview"),
+        "h2": h2,
+        "buttons": buttons,
+        "tables": heads,
+        "connect_src_none": bool(csp and "connect-src 'none'" in csp.group(1)),
+        "scripts": js_names,
+        "labels": labels,
+        "html": html,
+        "js": js,
+    }
 
 
 def sentence_of(text: str, first_words: int | None = None) -> str:
@@ -257,8 +317,11 @@ def codes_text(f: dict) -> str:
 
 
 def pages_block() -> str:
-    out = ["| Page (file) | What the page says it is, in its own words | What it refuses or does not do, in its own words | Status words in the page or its script | Codes in its script |",
-           "| --- | --- | --- | --- | --- |"]
+    out = [
+        "| Page (file) | What the page says it is, in its own words | What it refuses or does not do, in its own words "
+        "| Status words in the page or its script | Codes in its script |",
+        "| --- | --- | --- | --- | --- |",
+    ]
     for name, short in PAGES:
         f = page_facts(name)
         out.append(f"| {short} (`web/{name}`) | {cell(shows_text(f))} | {cell(refuses_text(f))} | {', '.join(f['labels']) or 'none'} | {cell(codes_text(f))} |")
