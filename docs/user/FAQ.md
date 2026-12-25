@@ -31,7 +31,7 @@ Type a term name or an identifier such as HP:0001166 in the search box, or paste
 No. It takes HPO terms, not sentences. A phrase such as "no seizures" is not read as a negation, so you add "seizures" and press Absent. Turning clinical text into HPO terms is a specified sub-step that has not been built.
 
 ### Does it use genetic variants or a genome?
-No. Step 1 ranks from phenotype terms only. Variant ingestion, annotation and pathogenicity steps are specified but not built.
+No. Step 1 ranks from phenotype terms only. Variant ingestion, annotation and pathogenicity steps are specified, and tested library packages for them exist in the repository (`packages/genoarch_variants`, `packages/genoarch_annotate` and `packages/genoarch_evidence`), but the page and the API do not use them and none of them has been run on a real case.
 
 ### Can I save or share a result?
 Yes. Download JSON, Download CSV and Copy results as JSON make a file in your browser from the result on the screen. "Make a link to this list" puts the list in the address after the # sign. Anyone with the link can read the list, and your browser history keeps it.
