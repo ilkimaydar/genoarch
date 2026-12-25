@@ -15,13 +15,12 @@ SCANNED = ("api", "core", "docs", "packages", "scripts", "tests", "web")
 SKIPPED_DIRS = {"__pycache__", ".git", "node_modules", ".pytest_cache", ".ruff_cache", ".hypothesis"}
 # Files that already named a workspace path before the R12 build wave (public pull request 4 at de79e04). They are not part of this merge and are listed so
 # that the test is a ratchet: a new file may not add one, and an entry that no longer matches must be removed from this set.
+# Three package test files left this list in the r15 integration: VER26-011 (commit 0365fd1) made them read the plan folder from GENOARCH_PLAN_DIR,
+# or the sibling package by a relative path, so they carry no machine path any more.
 KNOWN_AT_BASE = {
     "docs/evaluation/stats.json",
     "docs/evaluation/summary.json",
     "docs/impl/IMP03/PATCH_NOTES.md",
-    "packages/genoarch_models/tests/test_registry.py",
-    "packages/genoarch_models/tests/test_vocab.py",
-    "packages/genoarch_resources/tests/conftest.py",
     "tests/js/test_references.py",
 }
 
