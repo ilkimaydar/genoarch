@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date
-from typing import Any, Mapping, Optional, Sequence
+from typing import Any, Collection, Mapping, Optional, Sequence
 
 from genoarch_curation.snapshots import snapshot_for
 from genoarch_resources import NoSnapshotError, Resource, select_release
@@ -66,6 +66,18 @@ class HaploRow:
     hi_score: Optional[int]
 
 
+def _by_key(pairs: Sequence[tuple[tuple[str, str], Any]]) -> tuple[dict[tuple[str, str], Any], set[tuple[str, str]]]:
+    """`{key: value}` and the keys that were given with different values. A key given twice with one value is one row; with two values it is a clash, and no
+    value is kept silently for it (review VER21)."""
+    table: dict[tuple[str, str], Any] = {}
+    clashes: set[tuple[str, str]] = set()
+    for key, value in pairs:
+        if key in table and table[key] != value:
+            clashes.add(key)
+        table.setdefault(key, value)
+    return table, clashes
+
+
 def choose_release(as_of: Optional[str], releases: Sequence[ReleaseInfo] = GNOMAD_RELEASES) -> dict[str, Any]:
     """The gnomAD release of a run: the newest published by `as_of` (or the newest dated one without a date). Undatable releases are listed as refused in a
     dated run. Returns `{release, refused, abstention}`; `release` is a `ReleaseInfo` or None."""
@@ -89,7 +101,9 @@ def choose_release(as_of: Optional[str], releases: Sequence[ReleaseInfo] = GNOMA
     return {"release": next(r for r in releases if r.label == label), "refused": refused, "abstention": None}
 
 
-def _constraint_entry(hgnc_id: str, release: ReleaseInfo, rows: Mapping[tuple[str, str], Optional[float]]) -> dict[str, Any]:
+def _constraint_entry(
+    hgnc_id: str, release: ReleaseInfo, rows: Mapping[tuple[str, str], Optional[float]], clashes: Collection[tuple[str, str]] = ()
+) -> dict[str, Any]:
     entry: dict[str, Any] = {
         "release": release.label,
         "release_date": release.published,
@@ -104,6 +118,10 @@ def _constraint_entry(hgnc_id: str, release: ReleaseInfo, rows: Mapping[tuple[st
         return entry
     if (hgnc_id, release.label) not in rows:
         notes.append({"code": "NO_ROW_FOR_GENE", "message": render("NO_ROW_FOR_GENE", gene=hgnc_id, release=release.label)})
+        entry["notes"] = notes
+        return entry
+    if (hgnc_id, release.label) in clashes:
+        notes.append({"code": "CONTRADICTORY_ROWS", "message": render("CONTRADICTORY_ROWS", gene=hgnc_id, release=release.label)})
         entry["notes"] = notes
         return entry
     value = rows[(hgnc_id, release.label)]
@@ -134,25 +152,30 @@ def gene_context(
     if as_of is not None:
         date.fromisoformat(as_of)
     chosen = choose_release(as_of, releases)
-    table = {(r.hgnc_id, r.release): r.oe_lof_upper for r in constraint_rows}
+    table, table_clashes = _by_key([((r.hgnc_id, r.release), r.oe_lof_upper) for r in constraint_rows])
     archives = sorted({h.archive_date for h in haplo_rows})
     snapshot = snapshot_for(as_of, archives, series="clingen_haplo")
-    haplo = {(h.hgnc_id, h.archive_date): h.hi_score for h in haplo_rows}
+    haplo, haplo_clashes = _by_key([((h.hgnc_id, h.archive_date), h.hi_score) for h in haplo_rows])
     out_genes = []
     for gene in sorted(set(genes)):
         row: dict[str, Any] = {"hgnc_id": gene, "adds_points": False}
         row["constraint"] = (
-            _constraint_entry(gene, chosen["release"], table)
+            _constraint_entry(gene, chosen["release"], table, table_clashes)
             if chosen["release"] is not None
             else {"release": None, "reading": "no_value", "notes": [chosen["abstention"]]}
         )
-        score = haplo.get((gene, snapshot["snapshot"])) if snapshot["snapshot"] else None
+        clash = bool(snapshot["snapshot"]) and (gene, snapshot["snapshot"]) in haplo_clashes
+        score = None if clash else (haplo.get((gene, snapshot["snapshot"])) if snapshot["snapshot"] else None)
         row["haploinsufficiency"] = {
             "quality": snapshot["quality"],
             "archive_date": snapshot["snapshot"],
             "hi_score": score,
             "sufficient_evidence": None if score is None else score == 3,
         }
+        if clash:
+            row["haploinsufficiency"]["notes"] = [
+                {"code": "CONTRADICTORY_ROWS", "message": render("CONTRADICTORY_ROWS", gene=gene, release=snapshot["snapshot"])}
+            ]
         out_genes.append(row)
     gnomad_class = settings.value("S04:O3")
     return {

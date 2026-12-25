@@ -86,6 +86,7 @@ TEMPLATES: Mapping[str, str] = {
     # constraint context (S4-09)
     "ASOF_BEFORE_FIRST_RELEASE": "No {source} release was published by {as_of}, so no context was returned for this run.",
     "NO_ROW_FOR_GENE": "No row for {gene} was found in {release}, so no value is shown.",
+    "CONTRADICTORY_ROWS": "Two rows for {gene} in {release} give different values, so no value is shown.",
     "NO_CUTOFF_FOR_RELEASE": "The specification states no constraint cut-off for {release}, so the value is shown without a reading.",
     "NO_CONSTRAINT_IN_RELEASE": "The release {release} carries no constraint values, so none are shown.",
     "RELEASE_NOT_DATABLE": "No publication date is known for {release}, so a dated run cannot use it.",
