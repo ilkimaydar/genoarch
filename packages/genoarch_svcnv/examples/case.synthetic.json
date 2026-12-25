@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "header": "SYNTHETIC, not a real person",
+  "example_id": "S20-WORKED",
+  "description": "The worked example of S20 section 2 as an input file: a synthetic trio, four SV records (a 180 kb loss, a 90 kb loss with a 5,000 bp start interval, an inversion with a breakpoint inside GENE_F, and a chrM deletion). All genes, coordinates, scores and posteriors are invented.",
+  "input": {
+    "case_id": "SYN-0020",
+    "build": "GRCh38",
+    "as_of": "2026-12-23",
+    "files": [{"kind": "sv_vcf", "name": "synthetic_sv.vcf"}],
+    "sex": {"declared": "F", "inferred": "F", "state": "consistent"},
+    "pedigree": {"proband": "PROBAND", "father": "FATHER", "mother": "MOTHER"},
+    "phenotype": ["HP:0001250", "HP:0001263"],
+    "gene_posteriors": {"GENE_A": 0.3, "GENE_D": 0.05, "GENE_F": 0.02},
+    "small_variant_models": {"ar_hom": [{"gene": "GENE_C", "variants": ["3-1130500-G-A"], "note": "proband 1/1, mother 0/1, father 0/0"}]}
+  },
+  "tables": {
+    "genes": "toy_genes.tsv",
+    "dosage": [{"file": "synthetic_dosage_snapshot.tsv", "version": "synthetic-2026-12-01", "released": "2026-12-01"}],
+    "frequency": {"file": "synthetic_gnomad_sv_replay.tsv", "dataset": "synthetic_gnomad_sv_replay (SYNTHETIC)"},
+    "recurrent": null
+  }
+}

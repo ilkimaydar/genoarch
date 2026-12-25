@@ -1,0 +1,381 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC. Genes, coordinates, dosage rows, posteriors and the trio are invented; no patient data. Companion files: synthetic_sv.vcf, synthetic_dosage_snapshot.tsv. Points are checked by s20_reference.py.",
+  "input": {
+    "case_id": "SYN-0020",
+    "build": "GRCh38",
+    "as_of": "2026-12-23",
+    "files": [
+      {
+        "kind": "sv_vcf",
+        "name": "synthetic_sv.vcf"
+      }
+    ],
+    "sex": {
+      "declared": "F",
+      "inferred": "F",
+      "state": "consistent"
+    },
+    "pedigree": "trio; proband affected, father and mother unaffected",
+    "phenotype": [
+      "HP:0001250",
+      "HP:0001263"
+    ],
+    "gene_posteriors": {
+      "GENE_A": 0.3,
+      "GENE_D": 0.05,
+      "GENE_F": 0.02
+    },
+    "small_variant_models": {
+      "ar_hom": [
+        {
+          "gene": "GENE_C",
+          "variants": [
+            "3-1130500-G-A"
+          ],
+          "note": "proband 1/1, mother 0/1, father 0/0"
+        }
+      ]
+    }
+  },
+  "output": {
+    "verdict": "partial",
+    "qc": {
+      "build": {
+        "determined": "GRCh38",
+        "source": "declared; header has no contig lengths",
+        "verified": false,
+        "tier_cap": "B"
+      },
+      "counts": {
+        "records": 4,
+        "sv": 4,
+        "cnv": 0,
+        "dropped": 0
+      },
+      "checks": [
+        {
+          "metric": "sex_copy_state",
+          "state": "ok"
+        },
+        {
+          "metric": "sv_burden",
+          "value": 4,
+          "state": "unreferenced"
+        }
+      ]
+    },
+    "abstentions": [
+      {
+        "event": "sv-5-2000000-2090000-DEL",
+        "code": "TIER_UNSTABLE",
+        "reason": "below_threshold",
+        "message": "The class changes within this call's breakpoint uncertainty (VUS, LP), so no single class was issued. Points range from 0.30 to 0.90.",
+        "resolves_with": [
+          {
+            "action": "junction-resolving assay or a caller with a tighter CIPOS",
+            "quantity": "CIPOS +-5000 bp to under 1000 bp"
+          }
+        ]
+      },
+      {
+        "event": "sv-3-3000000-3215000-INV",
+        "code": "COMPLEX_REARRANGEMENT",
+        "reason": "input_out_of_domain",
+        "message": "This is a balanced or complex rearrangement. The 2020 CNV standard scores copy-number loss and gain only, so no class was issued; gene overlap is listed.",
+        "resolves_with": [
+          {
+            "action": "long-read or optical mapping to confirm the breakpoint inside GENE_F"
+          }
+        ]
+      }
+    ],
+    "resources": [
+      {
+        "name": "dosage snapshot (synthetic)",
+        "version": "synthetic-2026-12-01",
+        "released": "2026-12-01",
+        "sha256": null
+      },
+      {
+        "name": "ruleset clingen_cnv2020",
+        "version": "Riggs 2020 tables, not reconciled with the 2021 correction"
+      }
+    ],
+    "events": [
+      {
+        "id": "sv-3-1000000-1180000-DEL",
+        "type": "DEL",
+        "size": 180000,
+        "ci": {
+          "pos": [
+            -300,
+            300
+          ],
+          "end": [
+            -300,
+            300
+          ]
+        },
+        "genes": [
+          {
+            "symbol": "GENE_A",
+            "part": "whole"
+          },
+          {
+            "symbol": "GENE_B",
+            "part": "whole"
+          },
+          {
+            "symbol": "GENE_C",
+            "part": "whole"
+          }
+        ],
+        "origin": "de_novo_candidate",
+        "freq": {
+          "dataset": "gnomad_sv_r4 (synthetic result)",
+          "state": "ABSENT_NOT_CERTIFIED",
+          "matches": 0
+        },
+        "dosage": {
+          "GENE_A": {
+            "hi": 3
+          },
+          "GENE_C": {
+            "hi": 30
+          },
+          "snapshot": "synthetic-2026-12-01"
+        },
+        "cnv": {
+          "ruleset": "clingen_cnv2020",
+          "codes": [
+            "1A",
+            "2A",
+            "3A"
+          ],
+          "flags": [
+            "2H_unassessable",
+            "section4_skipped_established_HI"
+          ],
+          "sections": {
+            "1": 0,
+            "2": 100,
+            "3": 0,
+            "4O": 0
+          },
+          "points": {
+            "auto": 100,
+            "user": 0,
+            "total": 100,
+            "range": [
+              100,
+              100
+            ]
+          },
+          "tier_rubric": "P",
+          "tier_stable": true,
+          "call": {
+            "status": "rubric_only",
+            "p_calibrated": null
+          },
+          "points_to": {
+            "need": {
+              "LP": 0,
+              "P": 0
+            }
+          },
+          "suggested_evidence": [
+            {
+              "code": "5A",
+              "range": [
+                0,
+                45
+              ],
+              "needs": "phenotype specificity (4A-4D) and parentage confirmation; the user decides"
+            },
+            {
+              "code": "PM3",
+              "target": "S04 variant 3-1130500-G-A",
+              "reason": "whole-gene loss of GENE_C (HI score 30) in trans; accepted only by the user"
+            }
+          ]
+        }
+      },
+      {
+        "id": "sv-5-2000000-2090000-DEL",
+        "type": "DEL",
+        "size": 90000,
+        "ci": {
+          "pos": [
+            -5000,
+            5000
+          ],
+          "end": [
+            -500,
+            500
+          ]
+        },
+        "genes": [
+          {
+            "symbol": "GENE_D",
+            "part": "3p",
+            "last_exon_only_at_nominal": true
+          },
+          {
+            "symbol": "GENE_E",
+            "part": "whole"
+          }
+        ],
+        "origin": "de_novo_candidate",
+        "cnv": {
+          "ruleset": "clingen_cnv2020",
+          "codes_by_corner": {
+            "nominal": "2D-3",
+            "start-5000": "2D-4",
+            "start+5000": "2D-3"
+          },
+          "sections": {
+            "1": 0,
+            "2": 30,
+            "3": 0,
+            "4O": 0
+          },
+          "points": {
+            "auto": 30,
+            "user": 0,
+            "total": 30,
+            "range": [
+              30,
+              90
+            ]
+          },
+          "tier_rubric": null,
+          "tier_range": [
+            "VUS",
+            "LP"
+          ],
+          "tier_stable": false,
+          "call": {
+            "status": "withheld",
+            "p_calibrated": null
+          }
+        }
+      },
+      {
+        "id": "sv-3-3000000-3215000-INV",
+        "type": "INV",
+        "genes": [
+          {
+            "symbol": "GENE_F",
+            "part": "breakpoint_intragenic"
+          }
+        ],
+        "cnv": null
+      },
+      {
+        "id": "sv-MT-9000-12000-DEL",
+        "type": "DEL",
+        "genes": [],
+        "route": "step4_mtdna",
+        "cnv": null
+      }
+    ],
+    "repeats": [
+      {
+        "locus": "SYN_STR1",
+        "gene": "GENE_R",
+        "caller_output": "synthetic ExpansionHunter-style JSON, not run here",
+        "alleles": [
+          {
+            "size": 19
+          },
+          {
+            "size": 44
+          }
+        ],
+        "catalogue": {
+          "source": "synthetic STRchive-style row",
+          "benign_max": 26,
+          "intermediate": [
+            27,
+            39
+          ],
+          "pathogenic_min": 40,
+          "inheritance": "AD"
+        },
+        "threshold_status": [
+          "within_normal",
+          "pathogenic_range"
+        ],
+        "phenotype_flag": "matches (synthetic overlap with HP:0001250)",
+        "needs_confirmation": true,
+        "message": "Caller estimate only. Confirm with an orthogonal assay: in 11,631 patients, 68 of 81 expansion calls were confirmed as full pathogenic (Ibanez 2022)."
+      }
+    ],
+    "gene_alleles": [
+      {
+        "gene": "GENE_A",
+        "event": "sv-3-1000000-1180000-DEL",
+        "effect": "loss",
+        "zygosity": "het"
+      },
+      {
+        "gene": "GENE_C",
+        "event": "sv-3-1000000-1180000-DEL",
+        "effect": "loss",
+        "zygosity": "het"
+      }
+    ],
+    "handoffs": {
+      "to_S03": "3-1130500-G-A (ar_hom candidate, GENE_C) lies inside sv-3-1000000-1180000-DEL: relabel as ar_comp_het with the sv allele, flag hemizygous_in_deletion",
+      "to_step4": [
+        "sv-MT-9000-12000-DEL"
+      ]
+    },
+    "shortlist": [
+      {
+        "event": "sv-3-1000000-1180000-DEL",
+        "rank": 1,
+        "score": -1.95,
+        "why": "GENE_A posterior 0.30, k=3 genes"
+      },
+      {
+        "event": "sv-5-2000000-2090000-DEL",
+        "rank": 2,
+        "score": -3.64,
+        "why": "GENE_D posterior 0.05, k=2 genes"
+      },
+      {
+        "event": "sv-3-3000000-3215000-INV",
+        "rank": 3,
+        "score": -3.89,
+        "why": "GENE_F posterior 0.02, k=1, breakpoint inside gene"
+      }
+    ],
+    "risk_ledger": {
+      "stage": "S20",
+      "alpha_spent": 0,
+      "guarantee": "none",
+      "stratum": "CNV|loss|rubric",
+      "n_cal": 0
+    },
+    "graph_edges": [
+      {
+        "from": "sv-3-1000000-1180000-DEL",
+        "to": "GENE_A",
+        "type": "overlaps_whole",
+        "source": "S20",
+        "date": "2026-12-23",
+        "stage": "S20"
+      },
+      {
+        "from": "sv-3-1000000-1180000-DEL",
+        "to": "3-1130500-G-A",
+        "type": "second_allele_in_trans",
+        "source": "S20",
+        "date": "2026-12-23",
+        "stage": "S20"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+PASS A1a [S20 §8 A1] tier boundaries and gene-count steps equal the spec's stated values :: tiers ['P', 'LP', 'LP', 'VUS', 'VUS', 'LB', 'LB', 'B']; steps ok=True
+PASS A1b [S20 §8 A1] every row of Tables 1 and 2 and every tier boundary equals the oracle :: 30 rows compared; mismatches []
+NOT_RUN A1c [S20 §8 A1] a human matches 30 synthetic scenarios to the ClinGen calculator :: needs a person and the calculator (not fetched)
+NOT_RUN A2 [S20 §8 A2] automated section points equal ClassifyCNV's on 200 or more public ClinVar records for 95% or more :: no records and no oracle offline
+PASS A3 [S20 §8 A3] instability is raised wherever any grid point changes class; the four-corner rule misses at most 1% :: 12 synthetic events, 49 grid points each: grid-unstable 3, corner-unstable 3, misses 0 (rate 0.000)
+PASS A4a [S20 §8 A4] no valid synthetic record is lost :: 300 of 300 kept, 0 dropped
+PASS A4b [S20 §8 A4] 1000 fuzzed lines never crash :: seed 20261225: 0 exceptions, 400 damaged lines still parsed as calls
+NOT_RUN A5 [S20 §8 A5] repeat threshold status equals STRchive's at the pinned tag :: the repeat module is not built (S20-13, LICENCE D-S20-4)
+NOT_RUN A6 [S20 §8 A6] top-10 recovery on a public SV cohort beats S01's gene-only ranking :: cohort UNVERIFIED in the spec; not available offline
+PASS A7a [S20 §8 A7] the same snapshot gives byte-identical output :: output digest d6bf8fee8d4158b5 twice
+REPORTED A7b [S20 §8 A7] class churn between dosage snapshots is reported (no pass line) :: 1 events changed: [{'event': 'sv-5-2000000-2090000-DEL', 'before': 'withheld', 'after': 'VUS'}]
+PASS A8 [S20 §8 A8] no class for unresolved sex, rearrangements or unstable events (100%) :: 3 abstentions checked, violations [], sex contrast True
+SUMMARY pass=7 fail=0 not_run=4 reported=1

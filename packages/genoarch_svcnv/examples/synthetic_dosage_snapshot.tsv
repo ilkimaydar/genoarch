@@ -1,0 +1,9 @@
+#SYNTHETIC dosage snapshot in the column layout of the ClinGen gene curation list; invented genes and scores, not ClinGen data.
+#Score meaning as read in third-party code: 3 sufficient evidence, 30 autosomal recessive, 40 unlikely; text or -1 means unscored.
+#Gene Symbol	Gene ID	cytoBand	Genomic Location	Haploinsufficiency Score	Haploinsufficiency Description	Haploinsufficiency PMID1	Haploinsufficiency PMID2	Haploinsufficiency PMID3	Haploinsufficiency PMID4	Haploinsufficiency PMID5	Haploinsufficiency PMID6	Triplosensitivity Score	Triplosensitivity Description	Triplosensitivity PMID1	Triplosensitivity PMID2	Triplosensitivity PMID3	Triplosensitivity PMID4	Triplosensitivity PMID5	Triplosensitivity PMID6	Date Last Evaluated	Haploinsufficiency Disease ID	Triplosensitivity Disease ID
+GENE_A	9000001	3p26.1	chr3:1050001-1070000	3	Sufficient evidence (synthetic)							0	No evidence (synthetic)							2024-05-01		
+GENE_B	9000002	3p26.1	chr3:1100001-1110000	Not yet evaluated								Not yet evaluated								2023-01-01		
+GENE_C	9000003	3p26.1	chr3:1120001-1140000	30	Gene associated with a recessive phenotype (synthetic)							0								2024-05-01		
+GENE_D	9000004	5p15.2	chr5:1950001-2010000	3	Sufficient evidence (synthetic)							0								2025-02-01		
+GENE_E	9000005	5p15.2	chr5:2040001-2060000	Not yet evaluated								Not yet evaluated								2023-01-01		
+GENE_F	9000006	3p25.3	chr3:3200001-3230000	0	No evidence (synthetic)							0								2023-06-01		

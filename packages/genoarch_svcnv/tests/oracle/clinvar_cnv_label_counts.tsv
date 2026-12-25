@@ -1,0 +1,38 @@
+# REAL counts, not synthetic. ClinVar via NCBI E-utilities esearch (db=clinvar, retmax=0), build 261222-0805.1, 2026-12-22.
+# Two-star-or-better ("2star") = RVST in {"reviewed by expert panel","practice guideline","criteria provided, multiple submitters, no conflicts"}.
+# Property names (clinsig pathogenic etc.) were checked only by observing distinct non-zero counts; their exact definition is UNVERIFIED.
+query	count
+"copy number loss"[VRTP]	24227
+"copy number gain"[VRTP]	25991
+loss AND "clinsig pathogenic"[prop]	8835
+loss AND "clinsig likely pathogenic"[prop]	1262
+loss AND "clinsig benign"[prop]	1754
+loss AND "clinsig likely benign"[prop]	1871
+loss AND "clinsig vus"[prop]	10182
+gain AND "clinsig pathogenic"[prop]	3381
+gain AND "clinsig benign"[prop]	2922
+loss AND "reviewed by expert panel"[RVST]	0
+loss AND "practice guideline"[RVST]	0
+loss AND "criteria provided, multiple submitters, no conflicts"[RVST]	25
+loss AND "criteria provided, single submitter"[RVST]	9279
+loss AND "no assertion criteria provided"[RVST]	14654
+loss AND 2star	25
+gain AND 2star	12
+loss AND 2star AND pathogenic	22
+loss AND 2star AND likely pathogenic	0
+loss AND 2star AND benign	0
+loss AND 2star AND likely benign	0
+loss AND 2star AND vus	3
+gain AND 2star AND pathogenic	8
+gain AND 2star AND benign	1
+gain AND 2star AND vus	3
+Deletion[VRTP] AND 50:100000000[VLEN]	7992
+Deletion AND VLEN>=50 AND 2star AND pathogenic	270
+Deletion AND VLEN>=50 AND 2star	399
+Duplication[VRTP] AND 50:100000000[VLEN]	2226
+Duplication AND VLEN>=50 AND 2star AND pathogenic	33
+Duplication AND VLEN>=50 AND 2star	71
+Insertion AND VLEN>=50 AND 2star AND pathogenic	3
+Indel AND VLEN>=50 AND 2star AND pathogenic	21
+any type AND VLEN>=50 AND 2star AND pathogenic	357
+any type AND VLEN>=50 AND 2star AND (benign OR likely benign)	45
