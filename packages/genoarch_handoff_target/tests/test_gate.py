@@ -71,3 +71,20 @@ def test_the_chain_names_the_three_undeclared_edges_and_marks_s11_skipped():
     assert chain.s11_skipped is not None and chain.s11_skipped.code == "HO_UPSTREAM_ABSTAINED"
     assert chain.undeclared_edges == UNDECLARED_EDGES
     assert chain_inputs(s09_mondo(0)).s11_skipped is None
+
+
+def test_each_of_the_four_gate_conditions_stops_s11_on_its_own():
+    """Review VER18: an undetermined direction must stop S11 even when the decision is not `abstain` and the S11 hand-off mode is set."""
+    import copy
+
+    base = s09_mondo(0)
+    assert s11_gate(base) is None and base["decision"] != "abstain" and base["handoff"]["s11"]["mode"] not in (None, "none")
+    for field, value in (("direction", "undetermined"), ("direction", None), ("decision", "abstain")):
+        out = copy.deepcopy(base)
+        out[field] = value
+        refusal = s11_gate(out)
+        assert refusal is not None and refusal.code == "HO_UPSTREAM_ABSTAINED", (field, value)
+    for mode in (None, "none"):
+        out = copy.deepcopy(base)
+        out["handoff"]["s11"]["mode"] = mode
+        assert s11_gate(out) is not None, mode
