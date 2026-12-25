@@ -45,7 +45,8 @@ def test_classify_with_a_toy_table_and_the_uncertain_tier():
     table = ext.CombiningTable.model_validate(case["combining_table"])
     tiers = {v.id: ext.classify_chrm(v, table) for v in result.request.variants}
     assert tiers["MT-3500-A-G"].tier == "toy_upper" and tiers["MT-3500-A-G"].table_status == "SYNTHETIC"
-    assert tiers["MT-5300-C-T"].tier == "uncertain" and tiers["MT-5300-C-T"].matched == ()
+    assert tiers["DEL-5100-6200"].tier == "uncertain" and tiers["DEL-5100-6200"].matched == ()  # a criterion counted, but no row of the toy table holds
+    assert tiers["MT-5300-C-T"].status == "abstained" and tiers["MT-5300-C-T"].tier is None  # nothing counted: NO_EVIDENCE, not a tier (review VER21)
 
 
 def test_both_sides_matched_gives_the_uncertain_tier():

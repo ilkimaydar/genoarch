@@ -237,7 +237,8 @@ def classify_chrm(request: VariantRequest, table: Optional[CombiningTable]) -> C
     """Combine the counted criteria of one variant under `table`; no points are made or shown.
 
     The first row that holds on each side is matched. Both sides matched, or neither, gives the table's uncertain tier. Without a table the answer is an
-    abstention (COMBINING_TABLE_NOT_SUPPLIED), never a tier.
+    abstention (COMBINING_TABLE_NOT_SUPPLIED), never a tier; a variant with no counted criterion at all is an abstention too (NO_EVIDENCE), not the
+    uncertain tier.
     """
     counts = _count(request.counted)
     if table is None:
@@ -254,6 +255,23 @@ def classify_chrm(request: VariantRequest, table: Optional[CombiningTable]) -> C
                 "COMBINING_TABLE_NOT_SUPPLIED",
                 "No combining table was supplied, so the criteria for this variant were counted and not combined. This is not a result for the variant.",
                 "supply_combining_table",
+                subject=request.id,
+            ),
+        )
+    if not request.counted:  # a variant with no counted criterion gets S04's NO_EVIDENCE, never a tier (SB3 section 4a; S04 section 5: "not a VUS result")
+        return ClassifyResult(
+            variant=request.id,
+            status="abstained",
+            tier=None,
+            counts=counts,
+            matched=(),
+            uncounted=request.uncounted,
+            ruleset=table.ruleset,
+            table_status=table.status,
+            abstention=make_abstention(
+                "NO_EVIDENCE",
+                "No criterion was counted for this variant, so nothing was combined. This is not a VUS result.",
+                "supply_evidence",
                 subject=request.id,
             ),
         )

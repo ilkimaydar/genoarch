@@ -97,26 +97,46 @@
         "variant": "MT-3500-A-G"
       },
       {
-        "abstention": null,
+        "abstention": {
+          "code": "NO_EVIDENCE",
+          "message": "No criterion was counted for this variant, so nothing was combined. This is not a VUS result.",
+          "resolves_with": [
+            {
+              "action": "supply_evidence",
+              "quantity": null
+            }
+          ],
+          "subject": "MT-5300-C-T"
+        },
         "counts": {},
         "matched": [],
         "points": null,
         "ruleset": "toy_synthetic_table",
-        "status": "classified",
+        "status": "abstained",
         "table_status": "SYNTHETIC",
-        "tier": "uncertain",
+        "tier": null,
         "uncounted": [],
         "variant": "MT-5300-C-T"
       },
       {
-        "abstention": null,
+        "abstention": {
+          "code": "NO_EVIDENCE",
+          "message": "No criterion was counted for this variant, so nothing was combined. This is not a VUS result.",
+          "resolves_with": [
+            {
+              "action": "supply_evidence",
+              "quantity": null
+            }
+          ],
+          "subject": "MT-4100-T-C"
+        },
         "counts": {},
         "matched": [],
         "points": null,
         "ruleset": "toy_synthetic_table",
-        "status": "classified",
+        "status": "abstained",
         "table_status": "SYNTHETIC",
-        "tier": "uncertain",
+        "tier": null,
         "uncounted": [
           "BP4"
         ],
@@ -151,14 +171,24 @@
         "variant": "DEL-15900-300"
       },
       {
-        "abstention": null,
+        "abstention": {
+          "code": "NO_EVIDENCE",
+          "message": "No criterion was counted for this variant, so nothing was combined. This is not a VUS result.",
+          "resolves_with": [
+            {
+              "action": "supply_evidence",
+              "quantity": null
+            }
+          ],
+          "subject": "DEL-3100-3300"
+        },
         "counts": {},
         "matched": [],
         "points": null,
         "ruleset": "toy_synthetic_table",
-        "status": "classified",
+        "status": "abstained",
         "table_status": "SYNTHETIC",
-        "tier": "uncertain",
+        "tier": null,
         "uncounted": [],
         "variant": "DEL-3100-3300"
       }
