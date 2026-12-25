@@ -1,4 +1,5 @@
-"""VER21-023: a human-recorded class that is not a platform letter is a refusal with a rule code, never a KeyError, and the refusal does not repeat the value."""
+"""VER21-023: a human-recorded class that is not a platform letter is a refusal with a rule code, never a KeyError,
+and the refusal does not repeat the value."""
 
 from datetime import date
 

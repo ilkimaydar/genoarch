@@ -176,8 +176,9 @@ def second_allele_candidates(rows: Sequence[object], ledger: Optional[Ledger] = 
     for rank, row in enumerate(rows, 1):
         if "SECOND_ALLELE_NOT_SEEN" in getattr(row, "flags", ()):
             gene = getattr(row, "gene_symbol")
+            shown = _slot(gene, "gene from the input")
             out.append(Candidate(id=f"second-allele-{gene}", kind="second_allele_search", source="5b", cost_class="C1", target_ranks=[rank],
-                                 detail=f"One qualifying allele in recessive gene {_slot(gene, 'gene from the input')}: look for a second allele in data already held.",
+                                 detail=f"One qualifying allele in recessive gene {shown}: look for a second allele in data already held.",
                                  tests_done_key=f"second_allele_search:{gene}"))
     return out
 

@@ -257,8 +257,9 @@ def _next_evidence(rows: list[dict[str, Any]], mode: str, step1: Any, extended: 
     for rank, row in enumerate(rows, 1):
         if "SECOND_ALLELE_NOT_SEEN" in row["flags"]:
             if extended:
+                shown_gene = _slot(row["gene"], "gene from the input")
                 out.append(NextEvidence(kind="second_allele_search", source="S05", target_ranks=[rank], gain=None,
-                                        detail=f"One qualifying allele in recessive gene {_slot(row['gene'], 'gene from the input')}: look for a second allele in data already held."))
+                                        detail=f"One qualifying allele in recessive gene {shown_gene}: look for a second allele in data already held."))
             else:
                 flags.append("NEXT_EVIDENCE_KIND_NOT_IN_S05:second_allele_search")
     ranks = [i for i, r in enumerate(rows, 1) if "UNRESOLVED_ANCESTRY" in r["freq_states"]]
@@ -383,7 +384,8 @@ def quote_input(text: str, label: str, limit: int = INPUT_QUOTE_LIMIT) -> str:
 
 
 def _slot(value: str, label: str, shape: "re.Pattern[str]" = _IDENTIFIER) -> str:
-    """An input value for a message slot: bare when it is one token of the given shape (a gene symbol, a disease id, an evidence code), quoted data otherwise."""
+    """An input value for a message slot: bare when it is one token of the given shape (a gene symbol, a disease id, an evidence code), quoted data
+    otherwise."""
     return value if shape.fullmatch(value) else quote_input(value, label)
 
 
