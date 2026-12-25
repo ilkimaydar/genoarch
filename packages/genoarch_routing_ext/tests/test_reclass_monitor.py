@@ -81,3 +81,11 @@ def test_the_signed_classes_come_from_active_human_session_signoffs_only():
         s17_signoff("so_3", "3:g.3000400G>A", actor="agent_proposal") if False else s17_signoff("so_3", "3:g.3000400G>A", acmg_class="uncertain_significance"),
     ]
     assert signed_from_s17(signoffs) == {"7:g.1000200G>A": "likely_pathogenic", "3:g.3000400G>A": "uncertain_significance"}
+
+
+def test_a_variant_missing_from_the_latest_release_is_marked():
+    rels = releases()
+    del rels[-1]["table"]["3:g.3000400G>A"]
+    findings = run(rels=rels)["output"]["monitor"]["findings"]
+    assert sorted(f["absent_in_latest"] for f in findings) == [False, True]
+    assert all(f["absent_in_latest"] is False for f in run()["output"]["monitor"]["findings"])

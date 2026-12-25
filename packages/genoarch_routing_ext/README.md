@@ -33,7 +33,7 @@ SB7-10 (the evidence ledger) was already built in `genoarch_routing` and is not 
 
 | Name | What it does |
 | --- | --- |
-| `AttestationStore`, `HumanSession` | append-only attestation rows; a person attests and revokes, a key or service session is refused |
+| `AttestationStore`, `HumanSession` | append-only attestation rows; a person attests and revokes, a key or service session is refused (the application must build the session from a real login; this package cannot check one) |
 | `share_consent`, `audit_flags`, `wording_hash` | the model `genoarch_routing` reads, a review flag for many attestations in a day, the wording hash |
 | `run_look`, `make_notice`, `digest_notices` | one look of a watch, the notice text (drafts, never sent), the weekly digest |
 | `build_worksheet`, `record_reviews`, `progress` | the curator worksheet and the only fields a person may record |
@@ -84,11 +84,11 @@ Research use only. Drafts and counts for a person to review; nothing is submitte
   passing: SYNTHG1 (bonferroni over 18000 tested genes)
 
 [6] SB7-13, match worksheet (SB7-D6 DEFAULT_ASSUMED: fold; null of 2000 synthetic profiles)
-  m2 tier 2, percentile 87.3, similarity 1.83333, missing: none
-  m5 tier 2, percentile 87.3, similarity 1.83333, missing: none, duplicate of m2
-  m1 tier 2, percentile 60.1, similarity 1.66667, missing: none
+  m2 tier 2, percentile 86.5, similarity 1.83333, missing: none
+  m5 tier 2, percentile 86.5, similarity 1.83333, missing: none, duplicate of m2
+  m1 tier 2, percentile 58.4, similarity 1.66667, missing: none
   m3 tier 3, percentile None, similarity None, missing: phenotype, inheritance, variant
-  m4 tier 4, percentile 43.9, similarity 1.5, missing: none
+  m4 tier 4, percentile 41.7, similarity 1.5, missing: none
 
 [7] SB7-17, reclassification monitor (SB7-D7 DEFAULT_ASSUMED: R2)
   pins compared: 71, 72, 73, events logged locally: 3
@@ -151,5 +151,5 @@ python -m pytest -q -p no:cacheprovider packages/genoarch_routing_ext
 ```
 
 The suite runs in a few seconds, holds hypothesis at 50 examples with a fixed derivation, refuses connections inside every test, and needs nothing installed
-beyond `pydantic`, `numpy` and `pytest` (`hypothesis` is optional; its tests are skipped without it). More detail and the proposed changes to shared files are in
+beyond `pydantic` and `pytest` (`hypothesis` is optional; its tests are skipped without it). More detail and the proposed changes to shared files are in
 `docs/impl/IMP66/`.

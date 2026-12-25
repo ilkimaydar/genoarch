@@ -41,8 +41,10 @@ def qualifying_hits(hits: Sequence[Mapping[str, Any]]) -> List[Dict[str, str]]:
 
 
 def related_pairs(pairs: Sequence[Mapping[str, Any]], included: Sequence[str], policy: CohortPolicy = DEFAULT_COHORT) -> List[Dict[str, Any]]:
-    """Pairs of included cases whose kinship falls in one of the policy's degree classes: `{a, b, class}` sorted. A
-    pair that names an unknown case is refused."""
+    """Pairs of included cases whose kinship falls in one of the policy's degree classes: `{a, b, class}` sorted.
+
+    A pair with a case that is not in the included list is ignored (a family that was left out is not flagged). A kinship that is not a number is refused.
+    """
     known = set(included)
     flagged = []
     for pair in pairs:

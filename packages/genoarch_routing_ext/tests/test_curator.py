@@ -91,3 +91,10 @@ def test_an_abstained_dossier_gives_an_abstained_worksheet():
         assert out["status"] == "ABSTAINED" and out["worksheet"] is None
     else:  # the builder answered without sources: the worksheet then follows it
         assert out["status"] == "ANSWERED"
+
+
+def test_a_retired_dossier_gives_a_retired_worksheet():
+    sources = [{**SOURCES[0]}, {"resource": "clinvar", "pin_id": 52, "genes_with_disease": ["SYNTHG1"]}, SOURCES[2]]
+    retired = dossier(sources=sources)
+    out = C.build_worksheet(retired)
+    assert out["worksheet"]["state"] == "retired" and C.build_worksheet(dossier())["worksheet"]["state"] == "open"

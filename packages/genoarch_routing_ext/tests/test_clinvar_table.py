@@ -83,3 +83,11 @@ def test_the_person_checklist_names_the_steps_that_stay_with_a_person():
     steps = T.person_checklist(template())
     assert steps and all(step["owner"] == "person" for step in steps)
     assert any("terms" in step["step"].lower() for step in steps)
+
+
+def test_a_person_can_record_that_the_template_terms_were_read():
+    spec = template()
+    assert write(template_spec=spec)["output"]["template"]["terms"] == "UNVERIFIED"
+    spec["terms_recorded_by_person"] = True
+    out = write(template_spec=spec)["output"]
+    assert out["template"]["terms"] == "recorded_by_person" and out["template"]["hash_verified"] is True

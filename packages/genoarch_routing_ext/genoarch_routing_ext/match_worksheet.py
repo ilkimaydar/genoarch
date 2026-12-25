@@ -20,9 +20,8 @@ contact data is held.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Dict, Iterator, List, Mapping, Optional, Sequence
 
-import numpy as np
 from genoarch_routing.common import RoutingError
 from genoarch_routing.matches import NODE_SCORE_NOTE, missing_fields, percentile_rank, shared_genes, triage_matches
 
@@ -50,16 +49,34 @@ def best_match_average(query: Sequence[str], profile: Sequence[str], ic: Mapping
     return (_best_match(query, profile, ic, ancestors) + _best_match(profile, query, ic, ancestors)) / 2.0
 
 
-def make_synthetic_null(terms: Sequence[str], *, size: int = NULL_SIZE, length: int = 3, seed: int = 20261225) -> List[List[str]]:
-    """SYNTHETIC null profiles for tests and examples: `size` random term lists of `length` terms drawn without replacement, from a fixed seed.
+def _stream(seed: int) -> Iterator[int]:
+    """A fixed linear congruential stream (the constants of Numerical Recipes), so the same seed gives the same numbers on every Python and library version."""
+    state = seed & 0xFFFFFFFF
+    while True:
+        state = (1664525 * state + 1013904223) & 0xFFFFFFFF
+        yield state >> 8
 
-    A real null holds disease annotations pinned from HPO; this generator makes no biological claim.
+
+def make_synthetic_null(terms: Sequence[str], *, size: int = NULL_SIZE, length: int = 3, seed: int = 20261225) -> List[List[str]]:
+    """SYNTHETIC null profiles for tests and examples: `size` term lists of `length` distinct terms, from a fixed seed.
+
+    The generator is written out here (a partial shuffle driven by a linear congruential stream) so the golden example does not depend on the random
+    number code of
+    any library version. The tiny modulo bias is irrelevant for a synthetic null. A real null holds disease annotations pinned from HPO; this makes
+    no biological claim.
     """
-    rng = np.random.default_rng(seed)
     pool = sorted(terms)
     if length > len(pool):
         raise RoutingError("the term pool is smaller than the profile length")
-    return [sorted(pool[i] for i in rng.choice(len(pool), size=length, replace=False)) for _ in range(size)]
+    stream = _stream(seed)
+    profiles: List[List[str]] = []
+    for _ in range(size):
+        order = list(range(len(pool)))
+        for i in range(length):
+            j = i + next(stream) % (len(order) - i)
+            order[i], order[j] = order[j], order[i]
+        profiles.append(sorted(pool[k] for k in order[:length]))
+    return profiles
 
 
 def null_scores(query: Sequence[str], profiles: Sequence[Sequence[str]], ic: Mapping[str, float], ancestors: Mapping[str, Sequence[str]]) -> List[float]:

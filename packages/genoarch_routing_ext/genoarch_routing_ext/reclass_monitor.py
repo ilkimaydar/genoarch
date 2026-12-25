@@ -107,6 +107,7 @@ def monitor(
                 "pins_seen": len(labels),
                 "changes": len(changed),
                 "differs_from_signoff": bool(labels) and labels[-1] != normalise_label(signed[variant]),
+                "absent_in_latest": variant not in ordered[-1]["table"],  # then the label compared is from an earlier release
                 "flip_flop": flip,
             }
         )

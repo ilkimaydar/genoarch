@@ -23,11 +23,11 @@ Research use only. Drafts and counts for a person to review; nothing is submitte
   passing: SYNTHG1 (bonferroni over 18000 tested genes)
 
 [6] SB7-13, match worksheet (SB7-D6 DEFAULT_ASSUMED: fold; null of 2000 synthetic profiles)
-  m2 tier 2, percentile 87.3, similarity 1.83333, missing: none
-  m5 tier 2, percentile 87.3, similarity 1.83333, missing: none, duplicate of m2
-  m1 tier 2, percentile 60.1, similarity 1.66667, missing: none
+  m2 tier 2, percentile 86.5, similarity 1.83333, missing: none
+  m5 tier 2, percentile 86.5, similarity 1.83333, missing: none, duplicate of m2
+  m1 tier 2, percentile 58.4, similarity 1.66667, missing: none
   m3 tier 3, percentile None, similarity None, missing: phenotype, inheritance, variant
-  m4 tier 4, percentile 43.9, similarity 1.5, missing: none
+  m4 tier 4, percentile 41.7, similarity 1.5, missing: none
 
 [7] SB7-17, reclassification monitor (SB7-D7 DEFAULT_ASSUMED: R2)
   pins compared: 71, 72, 73, events logged locally: 3

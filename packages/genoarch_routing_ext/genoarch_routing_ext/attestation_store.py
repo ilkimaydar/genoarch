@@ -48,7 +48,11 @@ _JURISDICTION = re.compile(r"^[A-Z]{2}(-[A-Z0-9]{1,3})?$")
 
 @dataclass(frozen=True)
 class HumanSession:
-    """Who is writing. Only `interactive_human` with `authenticated` set can write; an API key or a service account never can (S08 section 4.1 (2))."""
+    """Who is writing. Only `interactive_human` with `authenticated` set can write; an API key or a service account never can (S08 section 4.1 (2)).
+
+    This package cannot check a login. The application must build a `HumanSession` only from a real signed-in session and never from a request that
+    carries a key.
+    """
 
     session_kind: str
     account_id: str
