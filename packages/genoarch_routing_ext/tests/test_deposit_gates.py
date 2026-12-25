@@ -171,3 +171,15 @@ def test_a_built_package_is_invalidated_when_its_attestation_expires_or_a_signof
         revoked_at=datetime(2026, 12, 24, tzinfo=timezone.utc),
     )
     assert package_validity(package, attestation=store.get(aid), signoffs=signoffs, released_signoff_ids=released, on=ON)["state"] == "invalidated"
+
+
+@pytest.mark.parametrize("verdict", ["generalise", "abstain"])
+def test_an_sf3_verdict_other_than_pass_stops_the_build_with_no_package(monkeypatch, verdict):
+    """SB7 section 7: an SF3 verdict of generalise or abstain stops the build. Only `abstain` was exercised before this test."""
+    from genoarch_routing_ext import deposit_gates
+
+    stub = {"verdict": verdict, "label": "identifiable", "code": None}
+    monkeypatch.setattr(deposit_gates, "sf3_check", lambda items, gov_projection, *, case_id, as_of: stub)
+    out = run()["output"]
+    assert out["status"] == "ABSTAINED" and out["package"] is None and gate(out, "privacy")["passed"] is False
+    assert "(verdict " + verdict + ")" in out["abstention"]["detail"]
