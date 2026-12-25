@@ -63,3 +63,14 @@ def test_taint_tokens_map_to_the_vocabulary_of_genoarch_models_and_unknown_token
     with pytest.raises(HandoffRefused) as caught:
         taint_for_s11(["no_such_token"])
     assert caught.value.refusal.code == "HO_BAD_SHAPE"
+
+
+@pytest.mark.parametrize("tier, expected", [("E1", (1, 0)), ("E2", (1, 0)), ("M", (0, 1)), ("P", (0, 1)), ("U", (None, None))])
+def test_every_tier_of_the_s10_record_has_its_own_count(tier, expected):
+    """Review VER18: the fixtures hold E1 and M only; E2, P and U were never read, so a change of the tier tuples would not have failed a test."""
+    import copy
+
+    raw = copy.deepcopy(s10_outputs()["case01_answered_experimental"])
+    raw["structure"]["tier"] = tier
+    counts = structure_counts(S10Output.model_validate(raw))
+    assert (counts.n_experimental, counts.n_predicted) == expected
