@@ -29,7 +29,7 @@ The tests put the sibling packages on the path (`conftest.py`). To run the worke
 ```
 export PYTHONPATH=packages/genoarch_translation_ext:packages/genoarch_interop:packages/genoarch_prov:packages/genoarch_schema
 python -m genoarch_translation_ext.worked_example               # prints the table below
-python -m genoarch_translation_ext.worked_example --out /tmp/x  # also writes the blocks and the level-1 TSV export
+python -m genoarch_translation_ext.worked_example --out example_out  # also writes the blocks and the level-1 TSV export
 ```
 
 ## Worked example

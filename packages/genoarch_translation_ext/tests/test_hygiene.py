@@ -57,6 +57,11 @@ def test_no_package_file_names_a_path_on_a_machine_except_the_planted_path_canar
             )
 
 
+def test_no_package_file_shows_a_path_in_a_temporary_folder():
+    # SEC03-014b: the docstring of worked_example.py and the README showed the output folder of the example as a path under a temporary folder.
+    hits = [str(p.relative_to(PACKAGE)) for p in FILES if p.name != "test_hygiene.py" and re.search(r"(?<![\w.])/tmp(?:/|\b)", text_of(p))]
+    assert hits == []
+
 def test_every_synthetic_input_says_so_in_its_first_lines():
     examples = PACKAGE / "examples"
     for name in INPUT_NAMES:
