@@ -12,6 +12,7 @@ refusal codes are this package's own. Research use only: a promoted alias means 
 
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any, Literal, Optional
@@ -24,8 +25,9 @@ from pydantic import field_validator
 from ._base import Ident, IsoDate, Sha40, ShortText, StrictModel
 from .approval import distinct_approvers
 from .constants import ALIASES, DEFAULT_ASSUMED, DEFAULT_SETTINGS, GateSettings
-from .hashing import digest
+from .hashing import digest, with_prefix
 
+_NAME_SHAPE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")  # the shape of `Ident` in _base.py: a name that fits is an identifier, any other is text
 FIRST_ENTRY_NAME = "genoarch_calibration_index"  # SL10 4.4 names "the Genoarch calibration index"; this identifier is the package's own choice
 
 
@@ -130,7 +132,9 @@ class ModelRegistry:
         self._events.append({"seq": len(self._events) + 1, "kind": kind, "name": name, "on": on, **detail})
 
     def _refuse(self, code: str, name: str, on: str, message: str) -> RegistryError:
-        self._event("refusal", name, on, code=code)
+        # A refused name that is not identifier-shaped is free text: the log keeps its sha256 digest, not the text (VER20-16).
+        logged = name if isinstance(name, str) and _NAME_SHAPE.fullmatch(name) else with_prefix(digest(str(name)))
+        self._event("refusal", logged, on, code=code)
         return RegistryError(code, message)
 
     def _get(self, name: str, version: int, on: str) -> ModelVersion:
@@ -156,7 +160,7 @@ class ModelRegistry:
         except ValueError:
             raise self._refuse(
                 "REVISION_NOT_PINNED",
-                str(name)[:64],
+                name,
                 str(registered_on)[:10],
                 "a revision is a 40-hex commit sha, never a branch or tag name such as main; a name, date or lineage did not fit either",
             ) from None
