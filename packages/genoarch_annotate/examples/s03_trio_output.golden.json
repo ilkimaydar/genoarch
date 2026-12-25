@@ -1,0 +1,869 @@
+{
+  "abstentions": [
+    {
+      "code": "ANCESTRY_UNDERREPRESENTED",
+      "group": "mid",
+      "message": "Absence from gnomAD v4.1 cannot show this variant is rare for a patient of mid ancestry: the reference holds 9,000 alleles for this group here and threshold 5.56e-05 needs 53,922. Variants above the threshold were still removed. No variant was labelled rare for this ancestry and no population-absence evidence was passed to Step 4.",
+      "resolves_with": [
+        {
+          "action": "add unrelated same-ancestry controls (individuals)",
+          "quantity": 22461
+        },
+        {
+          "action": "use an ancestry-matched panel with at least this many alleles",
+          "quantity": 53922
+        },
+        {
+          "action": "test relatives for segregation",
+          "quantity": null
+        }
+      ],
+      "variants": [
+        "7-100000100-C-T"
+      ]
+    },
+    {
+      "code": "NO_CALIBRATION_STRATUM",
+      "message": "The shortlist has no recall guarantee: fewer than 100 calibration cases exist for ar comp het.",
+      "resolves_with": [
+        {
+          "action": "add calibration cases for this stratum",
+          "quantity": 100
+        }
+      ],
+      "stratum": "ar_comp_het"
+    },
+    {
+      "code": "NO_CALIBRATION_STRATUM",
+      "message": "The shortlist has no recall guarantee: fewer than 100 calibration cases exist for de novo.",
+      "resolves_with": [
+        {
+          "action": "add calibration cases for this stratum",
+          "quantity": 58
+        }
+      ],
+      "stratum": "de_novo"
+    }
+  ],
+  "case_id": "SYN-0001",
+  "counts": {
+    "common_removed": 1,
+    "in": 4,
+    "not_carried_removed": 0,
+    "not_processed": 0,
+    "out_of_domain": 0,
+    "quality_removed": 0,
+    "retained": 3,
+    "retained_no_model": 0,
+    "shortlisted": 3,
+    "states": {
+      "COMMON": 1,
+      "RARE_RESOLVED": 2,
+      "UNRESOLVED_ANCESTRY": 1,
+      "UNRESOLVED_SPARSE": 0
+    }
+  },
+  "excluded": [
+    {
+      "evidence": "mid AC 6 AN 9000 lb95 2.904e-04 > T 5.556e-05; nfe AC 300 AN 120000 lb95 2.268e-03 > T 5.556e-05",
+      "id": "2-200000200-G-A",
+      "reason": "common_in_patient_group"
+    }
+  ],
+  "graph_edges": [
+    {
+      "date": "2026-12-23",
+      "from": "variant:2-200000200-G-A",
+      "source": "gnomAD v4.1 (replay:SYNTHETIC)",
+      "stage": "S03",
+      "to": "state:COMMON",
+      "type": "frequency_state"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "variant:3-300000300-T-C",
+      "source": "S03 section 4.5",
+      "stage": "S03",
+      "to": "model:ar_comp_het",
+      "type": "inheritance_model"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "variant:3-300000300-T-C",
+      "source": "gnomAD v4.1 (replay:SYNTHETIC)",
+      "stage": "S03",
+      "to": "state:RARE_RESOLVED",
+      "type": "frequency_state"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "variant:3-300000900-G-A",
+      "source": "S03 section 4.5",
+      "stage": "S03",
+      "to": "model:ar_comp_het",
+      "type": "inheritance_model"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "variant:3-300000900-G-A",
+      "source": "gnomAD v4.1 (replay:SYNTHETIC)",
+      "stage": "S03",
+      "to": "state:RARE_RESOLVED",
+      "type": "frequency_state"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "variant:7-100000100-C-T",
+      "source": "S03 section 4.5",
+      "stage": "S03",
+      "to": "model:de_novo",
+      "type": "inheritance_model"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "variant:7-100000100-C-T",
+      "source": "gnomAD v4.1 (replay:SYNTHETIC)",
+      "stage": "S03",
+      "to": "state:UNRESOLVED_ANCESTRY",
+      "type": "frequency_state"
+    }
+  ],
+  "inputs_origin": [
+    "replay:SYNTHETIC"
+  ],
+  "models": {
+    "ad_inherited": [],
+    "ar_comp_het": [
+      {
+        "flags": [],
+        "gene": "GENE_C",
+        "phase": "trans_confirmed",
+        "variants": [
+          "3-300000300-T-C",
+          "3-300000900-G-A"
+        ]
+      }
+    ],
+    "ar_hom": [],
+    "de_novo": [
+      {
+        "flags": [
+          "pm2_withheld",
+          "unresolved_ancestry"
+        ],
+        "gene": "GENE_A",
+        "variants": [
+          "7-100000100-C-T"
+        ]
+      }
+    ],
+    "mt": [],
+    "xl": []
+  },
+  "notice": "Research use only. Not a diagnosis, not clinical advice.",
+  "output_digest": "0a4d757bbc54d44316d52a0e9986f0824919455bf4efb39febe6d7d08e74b577",
+  "parameters": {
+    "ab_max": 0.75,
+    "ab_min": 0.25,
+    "alpha": 0.05,
+    "clinvar_cap": 300,
+    "gnomad_batch": 25,
+    "lambda_scale": 1.0,
+    "max_mendelian_error_fraction": null,
+    "min_calibration_cases": 100,
+    "min_dp": 10,
+    "min_gq": 20,
+    "patient_group_min_weight": 0.2,
+    "removal_groups": [
+      "afr",
+      "amr",
+      "eas",
+      "nfe",
+      "sas"
+    ],
+    "required_groups_when_ancestry_unknown": [
+      "afr",
+      "amr",
+      "eas",
+      "mid",
+      "nfe",
+      "sas"
+    ],
+    "thresholds_default": {
+      "ad": 0.001,
+      "ar_hom": 0.001,
+      "comp_het": 0.02,
+      "mt": 0.002,
+      "x": 0.001
+    },
+    "vep_batch": 200
+  },
+  "resources": [
+    {
+      "as_of": "2026-12-23",
+      "as_of_status": "approximate",
+      "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "id": "clinvar",
+      "name": "ClinVar",
+      "origin": "replay:SYNTHETIC",
+      "released": "2026-12-22",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "version": "Build261222-0805.1"
+    },
+    {
+      "as_of": "2026-12-23",
+      "as_of_status": "exact",
+      "endpoint": "https://gnomad.broadinstitute.org/api",
+      "id": "constraint",
+      "name": "gnomAD constraint (SYNTHETIC values)",
+      "origin": "replay:SYNTHETIC",
+      "released": "2026-09-28",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "version": "v4.1.2"
+    },
+    {
+      "as_of": "2026-12-23",
+      "as_of_status": "exact",
+      "endpoint": "https://gnomad.broadinstitute.org/api",
+      "id": "gnomad",
+      "name": "gnomAD",
+      "origin": "replay:SYNTHETIC",
+      "released": "2024-04-19",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "version": "v4.1"
+    },
+    {
+      "as_of": "2026-12-23",
+      "as_of_status": "exact",
+      "endpoint": "https://rest.ensembl.org/vep/homo_sapiens/region",
+      "id": "vep",
+      "name": "Ensembl VEP REST",
+      "origin": "replay:SYNTHETIC",
+      "released": "2026-06",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "version": "release 116"
+    }
+  ],
+  "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "lambda_hat": null,
+    "n_cal": 42,
+    "reason": "lambda_hat is not applied in this release (the stratum is known only after frequency removal), so no recall guarantee is claimed",
+    "stage": "S03",
+    "stratum": "de_novo"
+  },
+  "unconfirmed_views": [],
+  "variants": [
+    {
+      "annotation": [
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.gene",
+          "source": "Ensembl VEP REST",
+          "value": "GENE_B",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.mane_select",
+          "source": "Ensembl VEP REST",
+          "value": "SYN_TX_B.1",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.consequence",
+          "source": "Ensembl VEP REST",
+          "value": "missense_variant",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.impact",
+          "source": "Ensembl VEP REST",
+          "value": "MODERATE",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.hgvsc",
+          "source": "Ensembl VEP REST",
+          "value": "c.200G>A",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.hgvsp",
+          "source": "Ensembl VEP REST",
+          "value": "p.SynC67SynD",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.most_severe_consequence",
+          "source": "Ensembl VEP REST",
+          "value": "missense_variant",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "gnomad.counts_ac_an_by_group",
+          "source": "gnomAD",
+          "value": {
+            "mid": [
+              6,
+              9000
+            ],
+            "nfe": [
+              300,
+              120000
+            ]
+          },
+          "version": "v4.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "freq.state",
+          "source": "gnomAD",
+          "value": "COMMON",
+          "version": "v4.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "constraint.pli",
+          "source": "gnomAD constraint (SYNTHETIC values)",
+          "value": 0.12,
+          "version": "v4.1.2"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "constraint.loeuf",
+          "source": "gnomAD constraint (SYNTHETIC values)",
+          "value": 0.88,
+          "version": "v4.1.2"
+        }
+      ],
+      "clinvar": null,
+      "constraint": {
+        "loeuf": 0.88,
+        "pli": 0.12
+      },
+      "fate": {
+        "reason_codes": [
+          "common_in_patient_group"
+        ],
+        "status": "excluded"
+      },
+      "flags": [],
+      "freq": {
+        "T": 5.556e-05,
+        "an_required": 53922,
+        "groups": {
+          "mid": {
+            "ac": 6,
+            "an": 9000,
+            "lb95": 0.0002904,
+            "ub95": 0.001315
+          },
+          "nfe": {
+            "ac": 300,
+            "an": 120000,
+            "lb95": 0.002268,
+            "ub95": 0.00275
+          }
+        },
+        "state": "COMMON"
+      },
+      "id": "2-200000200-G-A",
+      "most_severe_consequence": "missense_variant",
+      "pm2_eligible": false,
+      "threshold_basis": "prior_max_credible_af",
+      "vep": {
+        "consequence": "missense_variant",
+        "gene": "GENE_B",
+        "hgvsc": "c.200G>A",
+        "hgvsp": "p.SynC67SynD",
+        "impact": "MODERATE",
+        "mane_select": "SYN_TX_B.1"
+      }
+    },
+    {
+      "annotation": [
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.gene",
+          "source": "Ensembl VEP REST",
+          "value": "GENE_C",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.mane_select",
+          "source": "Ensembl VEP REST",
+          "value": "SYN_TX_C.1",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.consequence",
+          "source": "Ensembl VEP REST",
+          "value": "missense_variant",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.impact",
+          "source": "Ensembl VEP REST",
+          "value": "MODERATE",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.hgvsc",
+          "source": "Ensembl VEP REST",
+          "value": "c.300T>C",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.hgvsp",
+          "source": "Ensembl VEP REST",
+          "value": "p.SynE12SynF",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.most_severe_consequence",
+          "source": "Ensembl VEP REST",
+          "value": "missense_variant",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "gnomad.counts_ac_an_by_group",
+          "source": "gnomAD",
+          "value": {
+            "mid": [
+              2,
+              9000
+            ]
+          },
+          "version": "v4.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "freq.state",
+          "source": "gnomAD",
+          "value": "RARE_RESOLVED",
+          "version": "v4.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "approximate",
+          "name": "clinvar.vcv",
+          "source": "ClinVar",
+          "value": "SYNTHETIC-VCV-1",
+          "version": "Build261222-0805.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "approximate",
+          "name": "clinvar.class",
+          "source": "ClinVar",
+          "value": "Uncertain significance",
+          "version": "Build261222-0805.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "approximate",
+          "name": "clinvar.review_status",
+          "source": "ClinVar",
+          "value": "criteria provided, single submitter",
+          "version": "Build261222-0805.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "approximate",
+          "name": "clinvar.stars",
+          "source": "ClinVar",
+          "value": 1,
+          "version": "Build261222-0805.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "approximate",
+          "name": "clinvar.last_evaluated",
+          "source": "ClinVar",
+          "value": "2025-01-01",
+          "version": "Build261222-0805.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "approximate",
+          "name": "clinvar.pinned",
+          "source": "ClinVar",
+          "value": false,
+          "version": "Build261222-0805.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "constraint.pli",
+          "source": "gnomAD constraint (SYNTHETIC values)",
+          "value": 0.01,
+          "version": "v4.1.2"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "constraint.loeuf",
+          "source": "gnomAD constraint (SYNTHETIC values)",
+          "value": 1.2,
+          "version": "v4.1.2"
+        }
+      ],
+      "clinvar": {
+        "class": "Uncertain significance",
+        "last_evaluated": "2025-01-01",
+        "pinned": false,
+        "review_status": "criteria provided, single submitter",
+        "stars": 1,
+        "vcv": "SYNTHETIC-VCV-1"
+      },
+      "constraint": {
+        "loeuf": 1.2,
+        "pli": 0.01
+      },
+      "fate": {
+        "reason_codes": [],
+        "status": "shortlisted"
+      },
+      "flags": [],
+      "freq": {
+        "T": 0.02,
+        "an_required": 149,
+        "groups": {
+          "mid": {
+            "ac": 2,
+            "an": 9000,
+            "lb95": 3.949e-05,
+            "ub95": 0.0006994
+          }
+        },
+        "state": "RARE_RESOLVED"
+      },
+      "id": "3-300000300-T-C",
+      "most_severe_consequence": "missense_variant",
+      "pm2_eligible": true,
+      "threshold_basis": "default_comp_het",
+      "vep": {
+        "consequence": "missense_variant",
+        "gene": "GENE_C",
+        "hgvsc": "c.300T>C",
+        "hgvsp": "p.SynE12SynF",
+        "impact": "MODERATE",
+        "mane_select": "SYN_TX_C.1"
+      }
+    },
+    {
+      "annotation": [
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.gene",
+          "source": "Ensembl VEP REST",
+          "value": "GENE_C",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.mane_select",
+          "source": "Ensembl VEP REST",
+          "value": "SYN_TX_C.1",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.consequence",
+          "source": "Ensembl VEP REST",
+          "value": "stop_gained",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.impact",
+          "source": "Ensembl VEP REST",
+          "value": "HIGH",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.hgvsc",
+          "source": "Ensembl VEP REST",
+          "value": "c.900G>A",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.hgvsp",
+          "source": "Ensembl VEP REST",
+          "value": "p.SynG300Ter",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.most_severe_consequence",
+          "source": "Ensembl VEP REST",
+          "value": "stop_gained",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "gnomad.counts_ac_an_by_group",
+          "source": "gnomAD",
+          "value": {
+            "mid": [
+              0,
+              9000
+            ]
+          },
+          "version": "v4.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "freq.state",
+          "source": "gnomAD",
+          "value": "RARE_RESOLVED",
+          "version": "v4.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "constraint.pli",
+          "source": "gnomAD constraint (SYNTHETIC values)",
+          "value": 0.01,
+          "version": "v4.1.2"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "constraint.loeuf",
+          "source": "gnomAD constraint (SYNTHETIC values)",
+          "value": 1.2,
+          "version": "v4.1.2"
+        }
+      ],
+      "clinvar": null,
+      "constraint": {
+        "loeuf": 1.2,
+        "pli": 0.01
+      },
+      "fate": {
+        "reason_codes": [],
+        "status": "shortlisted"
+      },
+      "flags": [],
+      "freq": {
+        "T": 0.02,
+        "an_required": 149,
+        "groups": {
+          "mid": {
+            "ac": 0,
+            "an": 9000,
+            "lb95": 0.0,
+            "ub95": 0.0003328
+          }
+        },
+        "state": "RARE_RESOLVED"
+      },
+      "id": "3-300000900-G-A",
+      "most_severe_consequence": "stop_gained",
+      "pm2_eligible": true,
+      "threshold_basis": "default_comp_het",
+      "vep": {
+        "consequence": "stop_gained",
+        "gene": "GENE_C",
+        "hgvsc": "c.900G>A",
+        "hgvsp": "p.SynG300Ter",
+        "impact": "HIGH",
+        "mane_select": "SYN_TX_C.1"
+      }
+    },
+    {
+      "annotation": [
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.gene",
+          "source": "Ensembl VEP REST",
+          "value": "GENE_A",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.mane_select",
+          "source": "Ensembl VEP REST",
+          "value": "SYN_TX_A.1",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.consequence",
+          "source": "Ensembl VEP REST",
+          "value": "missense_variant",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.impact",
+          "source": "Ensembl VEP REST",
+          "value": "MODERATE",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.hgvsc",
+          "source": "Ensembl VEP REST",
+          "value": "c.100C>T",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.hgvsp",
+          "source": "Ensembl VEP REST",
+          "value": "p.SynA34SynB",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "vep.most_severe_consequence",
+          "source": "Ensembl VEP REST",
+          "value": "missense_variant",
+          "version": "release 116"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "gnomad.counts_ac_an_by_group",
+          "source": "gnomAD",
+          "value": {
+            "mid": [
+              0,
+              9000
+            ],
+            "nfe": [
+              0,
+              1200000
+            ]
+          },
+          "version": "v4.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "freq.state",
+          "source": "gnomAD",
+          "value": "UNRESOLVED_ANCESTRY",
+          "version": "v4.1"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "constraint.pli",
+          "source": "gnomAD constraint (SYNTHETIC values)",
+          "value": 0.97,
+          "version": "v4.1.2"
+        },
+        {
+          "as_of": "2026-12-23",
+          "as_of_status": "exact",
+          "name": "constraint.loeuf",
+          "source": "gnomAD constraint (SYNTHETIC values)",
+          "value": 0.25,
+          "version": "v4.1.2"
+        }
+      ],
+      "clinvar": null,
+      "constraint": {
+        "loeuf": 0.25,
+        "pli": 0.97
+      },
+      "fate": {
+        "reason_codes": [],
+        "status": "shortlisted"
+      },
+      "flags": [
+        "pm2_withheld",
+        "unresolved_ancestry"
+      ],
+      "freq": {
+        "T": 5.556e-05,
+        "an_required": 53922,
+        "groups": {
+          "mid": {
+            "ac": 0,
+            "an": 9000,
+            "lb95": 0.0,
+            "ub95": 0.0003328
+          },
+          "nfe": {
+            "ac": 0,
+            "an": 1200000,
+            "lb95": 0.0,
+            "ub95": 2.496e-06
+          }
+        },
+        "state": "UNRESOLVED_ANCESTRY"
+      },
+      "id": "7-100000100-C-T",
+      "most_severe_consequence": "missense_variant",
+      "pm2_eligible": false,
+      "threshold_basis": "prior_max_credible_af",
+      "vep": {
+        "consequence": "missense_variant",
+        "gene": "GENE_A",
+        "hgvsc": "c.100C>T",
+        "hgvsp": "p.SynA34SynB",
+        "impact": "MODERATE",
+        "mane_select": "SYN_TX_A.1"
+      }
+    }
+  ],
+  "verdict": "partial",
+  "withheld": []
+}

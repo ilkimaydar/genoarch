@@ -1,0 +1,217 @@
+{
+ "synthetic": true,
+ "label": "SYNTHETIC: every sequence, accession, gene, panel and case is invented; no real person, sample, accession or file is used.",
+ "four_c_like": {
+  "synthetic": true,
+  "genes": [
+   {
+    "hgnc": "SYNGENE1",
+    "pairs": [
+     {
+      "disease_mondo": "SYN:MONDO:0001",
+      "moi": "monoallelic",
+      "state": "OK",
+      "headline": "Strong"
+     }
+    ]
+   },
+   {
+    "hgnc": "SYNGENE2",
+    "pairs": [
+     {
+      "disease_mondo": "SYN:MONDO:0001",
+      "moi": "biallelic",
+      "state": "LIMITED_OR_BELOW",
+      "headline": "Limited"
+     }
+    ]
+   },
+   {
+    "hgnc": "SYNGENE3",
+    "pairs": [
+     {
+      "disease_mondo": "SYN:MONDO:0001",
+      "moi": "monoallelic",
+      "state": "OK",
+      "headline": "Strong"
+     }
+    ]
+   },
+   {
+    "hgnc": "SYNGENE4",
+    "pairs": [
+     {
+      "disease_mondo": "SYN:MONDO:0001",
+      "moi": "biallelic",
+      "state": "UNKNOWN",
+      "headline": null
+     }
+    ]
+   },
+   {
+    "hgnc": "SYNGENE5",
+    "pairs": [
+     {
+      "disease_mondo": "SYN:MONDO:0001",
+      "moi": "monoallelic",
+      "state": "CONFLICT",
+      "headline": "Limited"
+     }
+    ]
+   },
+   {
+    "hgnc": "SYNGENE6",
+    "pairs": [
+     {
+      "disease_mondo": "SYN:MONDO:0001",
+      "moi": "monoallelic",
+      "state": "OK",
+      "headline": "Moderate"
+     }
+    ]
+   }
+  ]
+ },
+ "snapshots": [
+  {
+   "source": "panelapp_like",
+   "panel_id": "SYN-PA-100",
+   "n": 1,
+   "source_version": "2.3",
+   "kind": "gene_panel",
+   "version_created": "2026-10-01T00:00:00Z",
+   "retrieved_utc": "2026-12-23T00:00:00Z",
+   "history": "none",
+   "licence_class": "U",
+   "terms_recorded": false,
+   "export": "hash_only",
+   "term_map": {
+    "SYN_GREEN": "high",
+    "SYN_AMBER": "moderate",
+    "SYN_RED": "low"
+   },
+   "entries": [
+    {
+     "hgnc_id": "SYN-HGNC:0001",
+     "symbol": "SYNGENE1",
+     "source_term": "SYN_GREEN",
+     "moi": "monoallelic_not_imprinted"
+    },
+    {
+     "hgnc_id": "SYN-HGNC:0002",
+     "symbol": "SYNGENE2",
+     "source_term": "SYN_GREEN",
+     "moi": "biallelic"
+    },
+    {
+     "hgnc_id": "SYN-HGNC:0003",
+     "symbol": "SYNGENE3",
+     "source_term": "SYN_AMBER",
+     "moi": "monoallelic"
+    },
+    {
+     "hgnc_id": "SYN-HGNC:0004",
+     "symbol": "SYNGENE4",
+     "source_term": "SYN_RED",
+     "moi": "biallelic"
+    },
+    {
+     "hgnc_id": "SYN-HGNC:0006",
+     "symbol": "SYNGENE6",
+     "source_term": "SYN_NEW",
+     "moi": "unknown"
+    },
+    {
+     "hgnc_id": "SYN-HGNC:0007",
+     "symbol": "SYNGENE7",
+     "source_term": "SYN_GREEN",
+     "moi": "biallelic"
+    },
+    {
+     "hgnc_id": "SYN-HGNC:0008",
+     "symbol": "SYNGENE8",
+     "source_term": "SYN_GREEN",
+     "moi": "xlinked_monoallelic"
+    }
+   ],
+   "content_sha256": "01508f001e91a602b5d9361851b5ba6cbfd14e151385db97926131ec83f1d49a"
+  },
+  {
+   "source": "gencc_via_4c",
+   "panel_id": "SYN-GC-0001",
+   "n": 1,
+   "source_version": "2026-12-23",
+   "kind": "gene_panel",
+   "retrieved_utc": "2026-12-23T00:00:00Z",
+   "history": "snapshot_from_now",
+   "pinned_at": "2026-12-23",
+   "licence_class": "A",
+   "terms_recorded": true,
+   "export": "attribution",
+   "term_map": {},
+   "entries": [
+    {
+     "hgnc_id": "SYN-HGNC:0001",
+     "symbol": "SYNGENE1",
+     "source_term": "OK:Strong",
+     "entry_class": "high",
+     "moi": "monoallelic"
+    },
+    {
+     "hgnc_id": "SYN-HGNC:0002",
+     "symbol": "SYNGENE2",
+     "source_term": "LIMITED_OR_BELOW:Limited",
+     "entry_class": "low",
+     "moi": "biallelic"
+    },
+    {
+     "hgnc_id": "SYN-HGNC:0003",
+     "symbol": "SYNGENE3",
+     "source_term": "OK:Strong",
+     "entry_class": "high",
+     "moi": "monoallelic"
+    },
+    {
+     "hgnc_id": "SYN-HGNC:0005",
+     "symbol": "SYNGENE5",
+     "source_term": "CONFLICT:Limited",
+     "entry_class": "not_evaluated",
+     "moi": "monoallelic"
+    },
+    {
+     "hgnc_id": "SYN-HGNC:0006",
+     "symbol": "SYNGENE6",
+     "source_term": "OK:Moderate",
+     "entry_class": "moderate",
+     "moi": "monoallelic"
+    }
+   ],
+   "content_sha256": "2911a28a9dae06ce34088f9ad632011165adaafd646cd27ddf52f05916209d30"
+  },
+  {
+   "source": "user",
+   "panel_id": "SYN-USER-1",
+   "n": 1,
+   "source_version": "1",
+   "kind": "gene_panel",
+   "retrieved_utc": "2026-12-23T00:00:00Z",
+   "history": "user_versioned",
+   "created": "2026-06-01",
+   "licence_class": "lab",
+   "terms_recorded": true,
+   "export": "private",
+   "term_map": {
+    "user_listed": "high"
+   },
+   "entries": [
+    {
+     "hgnc_symbol": "SYNGENE5"
+    },
+    {
+     "hgnc_symbol": "SYNGENE8"
+    }
+   ],
+   "content_sha256": "08d76ff8f44b0077c2a90ea35c558f7fa0378768028dd8dda3f636b4c3428abb"
+  }
+ ]
+}
