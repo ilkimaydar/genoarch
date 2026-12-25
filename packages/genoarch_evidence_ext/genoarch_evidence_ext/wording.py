@@ -121,6 +121,7 @@ TEMPLATES: Mapping[str, str] = {
     "TRANSCRIPTION_NOT_CONFIRMED": "The two transcriptions of the point table differ in {n} entries, so no table was confirmed.",
     "TRANSCRIBERS_NOT_DISTINCT": "A table is confirmed only when two different people transcribed it.",
     "TRANSCRIPTION_INCOMPLETE": "A transcription needs a source citation, a date and a reference for the person who made it.",
+    "TRANSCRIPTION_EMPTY": "A transcription needs at least one table entry; two empty copies confirm no table.",
     "BAND_CUTOFFS_NOT_SUPPLIED": "No cut-offs were supplied for banding the phenotype score, so no level was derived.",
     "LEVEL_FROM_UNCALIBRATED_BAND": "The phenotype-match level was banded from an uncalibrated score and is shown as such.",
     # review wiring (SB4-15)

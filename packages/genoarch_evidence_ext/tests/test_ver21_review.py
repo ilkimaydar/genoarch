@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pytest
-from genoarch_evidence_ext import detect_specification
+from genoarch_evidence_ext import Transcription, confirm_tables, detect_specification
 
 from .helpers import example_doc
 from .test_modules import _listed
@@ -21,3 +21,8 @@ def test_a_specification_published_later_is_not_shown_by_a_compact_as_of_date():
     listed = _listed(example_doc()["cspec_list"])
     assert detect_specification(listed, gene="GENE_A", as_of="2026-01-01")["code"] == "SPEC_NOT_YET_PUBLISHED"
     assert detect_specification(listed, gene="GENE_A", as_of="2026-03-01")["found"] is True
+
+
+def test_two_empty_transcriptions_confirm_nothing():
+    out = confirm_tables(Transcription("rev_A", "SYN-CITE-1", "2026-12-01"), Transcription("rev_B", "SYN-CITE-1", "2026-12-02"))
+    assert out["status"] == "abstained" and out["tables"] is None and out["abstention"]["code"] == "TRANSCRIPTION_EMPTY"

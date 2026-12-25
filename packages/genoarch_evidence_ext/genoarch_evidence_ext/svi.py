@@ -59,11 +59,14 @@ def diff_transcriptions(a: Transcription, b: Transcription) -> list[dict[str, An
 
 
 def confirm_tables(a: Transcription, b: Transcription) -> dict[str, Any]:
-    """`{status, differences, abstention, tables}`. `status` is `confirmed` only when both copies are complete, made by two different people from the same
-    cited source, and equal in every entry. `tables` is then a `PointTables` whose ruleset label names the source; otherwise it is None."""
+    """`{status, differences, abstention, tables}`. `status` is `confirmed` only when both copies are complete and hold an entry, made by two different
+    people from the same cited source, and equal in every entry. `tables` is then a `PointTables` whose ruleset label names the source; otherwise it is None."""
     out: dict[str, Any] = {"status": "abstained", "differences": [], "abstention": None, "tables": None, "notice": RUO_NOTICE}
     if not (a.complete() and b.complete()):
         out["abstention"] = abstention("TRANSCRIPTION_INCOMPLETE", ["complete_transcription"])
+        return out
+    if not all(any(getattr(copy, name) for name in TABLE_NAMES) for copy in (a, b)):
+        out["abstention"] = abstention("TRANSCRIPTION_EMPTY", ["complete_transcription"])  # two empty copies agree on nothing
         return out
     if a.transcriber_ref == b.transcriber_ref:
         out["abstention"] = abstention("TRANSCRIBERS_NOT_DISTINCT", ["second_transcriber"])

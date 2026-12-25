@@ -74,7 +74,7 @@ def test_the_difference_count_is_symmetric_and_equal_copies_confirm(left, right)
     a = Transcription("rev_A", "SYN-CITE-1", "2026-12-01", left, {}, {})
     b = Transcription("rev_B", "SYN-CITE-1", "2026-12-02", right, {}, {})
     assert len(diff_transcriptions(a, b)) == len(diff_transcriptions(b, a))
-    assert (confirm_tables(a, b)["status"] == "confirmed") == (left == right)
+    assert (confirm_tables(a, b)["status"] == "confirmed") == (left == right and bool(left))  # two empty copies agree on nothing (review VER21)
 
 
 @given(DAYS)
