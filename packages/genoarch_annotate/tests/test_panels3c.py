@@ -279,3 +279,17 @@ def test_the_tiers_are_not_clinical_classes():
     for word in ("pathogenic", "acmg", "likely benign", "diagnos", "treatment", "dose"):
         assert word not in text.replace("not a diagnosis", ""), word
     assert set(tiers(run(["SYN-PA-100"])).values()) <= {"P1", "P2", "P3"}
+
+
+def test_a_panel_named_twice_is_used_once():
+    once, twice = run(["SYN-PA-100"]), run(["SYN-PA-100", "SYN-PA-100"])
+    assert [row["panel_id"] for row in twice["panel_stamp"]] == ["SYN-PA-100"]
+    assert tiers(once) == tiers(twice) and once["counts"] == twice["counts"]
+
+
+def test_a_malformed_model_list_is_refused_not_guessed():
+    case = copy.deepcopy(CASE)
+    case["models"]["de_novo"] = [{"gene": "SYNGENE2"}]  # no variants key
+    with pytest.raises(PanelInputError) as caught:
+        run(["SYN-PA-100"], case=case)
+    assert caught.value.code == "models_entry_malformed"

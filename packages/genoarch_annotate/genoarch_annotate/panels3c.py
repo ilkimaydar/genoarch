@@ -245,6 +245,10 @@ def _check_case(case: Mapping[str, Any]) -> None:
         vep = item.get("vep")
         _require(vep is None or isinstance(vep, Mapping), "vep_not_object", path + ".vep")
     _require(isinstance(case.get("models"), Mapping), "models_missing", "case.models")
+    for name, entries in case["models"].items():
+        _require(isinstance(entries, list), "models_entry_not_list", "case.models.%s" % name)
+        for index, entry in enumerate(entries):
+            _require(isinstance(entry, Mapping) and isinstance(entry.get("variants"), list), "models_entry_malformed", "case.models.%s[%d]" % (name, index))
 
 
 def run_3c(
@@ -304,7 +308,7 @@ def run_3c(
     suggestions = suggest(available, s01) if s01 and available else None
 
     used: List[Tuple[Mapping[str, Any], List[Dict[str, Any]]]] = []
-    for panel_id in [] if (mode == "restrict" and not confirmed) else use:
+    for panel_id in [] if (mode == "restrict" and not confirmed) else list(dict.fromkeys(use)):  # a panel named twice is used once
         snapshot = by_id[panel_id]
         code = snapshot_gate(snapshot, as_of, open_only)
         if code is not None:
