@@ -264,8 +264,10 @@ _CLAIM_WORDS = re.compile(r"\b(?:conform\w*|certif\w*|fully\s+accessible)\b", re
 def _claim_text(value: Any, what: str) -> str:
     """One caller string for the accessibility sentence, stripped; ValueError (never the value itself) when it is not text, not one printable line, or claims
     conformance or certification."""
-    if not isinstance(value, str) or not value.strip():
+    if not isinstance(value, str):
         raise ValueError(f"an accessibility claim states its {what} as text")
+    if not value.strip():
+        raise ValueError(f"an accessibility claim states its {what}")  # the sentence that a blank scope always had (VER27-014)
     cleaned = value.strip()
     if not _ONE_LINE.fullmatch(cleaned):
         raise ValueError(f"the {what} of an accessibility claim is one printable line of at most {CLAIM_TEXT_MAX} characters, without markup or a pipe")

@@ -107,7 +107,8 @@ def held_out_comparison(seed_ids: Sequence[str], held_out_ids: Sequence[str]) ->
 
 
 def completeness(rows: Sequence[SeedRow]) -> dict[str, Any]:
-    """How the table compares with the size the spec reports (116). A shorter table is reported, not repaired."""
+    """How the table compares with the size the spec reports (116). A shorter table is reported, not repaired. A longer table is reported as not complete too:
+    that reading is a pick, not a spec rule (no document decides it; UNVERIFIED), kept so that nothing counts as complete by accident (VER27-012)."""
     return {"n": len(rows), "spec_n": SPEC_SEED_SIZE, "complete": len(rows) == SPEC_SEED_SIZE}
 
 

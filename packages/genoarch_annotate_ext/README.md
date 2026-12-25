@@ -72,10 +72,10 @@ six seconds apart (10 a minute), answers a second look-up from its in-memory cac
 | SB2-D1 and SB2-D2 service lane | off; self-hosted worker first; the platform never accepts terms | `ServicePolicy(service="on")`; `external_rest` needs `web_terms_recorded=True`, a person's step | `test_the_service_decision_changes_the_output`, `test_the_public_rest_service_needs_the_terms_to_be_recorded_by_a_person` |
 | SB2-D3 registry | local register plus a read-only CAid for public alleles; writing is refused. The read happens only when a caller supplies the E2 door | `RegistryPolicy(registry_read="off")` | `test_the_registry_decision_changes_the_output` |
 | SB2-D5 PanelApp | held: no request is built until a person records the terms | `PanelSourcePolicy(terms_decision_recorded=True)` | `test_a_recorded_terms_decision_changes_the_output_and_the_request_goes_to_the_replay_transport` |
-| SB2-D6 selection | tier mode; suggestions need the researcher's confirmation; restrict mode needs `confirmed=True` | `PanelSelectionPolicy(mode="restrict")` | `test_restrict_mode_is_refused_until_a_person_confirms_it` |
+| SB2-D6 selection | tier mode; suggestions need the researcher's confirmation; restrict mode needs `confirmed=True` | `PanelSelectionPolicy(mode="restrict")`; `suggestions_need_confirmation=False` is refused (the automatic option is not built) | `test_restrict_mode_is_refused_until_a_person_confirms_it` |
 | SB2-D7 floor | `high` | `moderate`, `low` | `test_the_floor_is_an_owner_value_and_another_value_changes_the_counts` |
 | SB2-03 (LICENCE, no decision id in the spec) | class U: a real asset is refused until a person records a terms decision | `AssetTermsPolicy(terms_decision_recorded=True)` | `test_a_real_asset_is_refused_until_a_person_records_the_terms_decision` |
-| SB2-17 (OWNER, no decision id in the spec) | proposed as data; never applied | `ConsumerEditPolicy(first_row_number=...)`; applying is refused | `test_proposed_ids_continue_the_register_and_the_start_is_an_owner_value` |
+| SB2-17 (OWNER, no decision id in the spec) | proposed as data; never applied | `ConsumerEditPolicy(first_row_number=...)`; `applied_by_this_package=True` is refused (applying is never built here) | `test_proposed_ids_continue_the_register_and_the_start_is_an_owner_value` |
 
 Where the spec names no decision id (SB2-03, SB2-17) the stamp says `NO_DECISION_ID_IN_SPEC`; no id was invented.
 

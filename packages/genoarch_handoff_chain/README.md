@@ -75,7 +75,8 @@ Each sits in one frozen object in `settings.py`, and a test shows another value 
 The label travels with the data it shaped: `PermitResult.default_assumed` and `S05Build.default_assumed` (TH17), `S04Variants.default_assumed` (TH18) and
 `DraftBatch.default_assumed` of an S16 draft (D-S16-4) hold the text `DEFAULT_ASSUMED <decision id> (UNVERIFIED)` (function `assumed_label`, read from the pick
 object; the abstention reasons of TH13 carry the same text in `reason_origin`). The worked example prints it as `default_assumed` in its `permits`, `s04` and
-`s16_evidence` blocks. The label is beside the data and changes no value of it (finding VER18-010).
+`s16_evidence` blocks. The label is beside the data and changes no value of it (finding VER18-010). Once the caller passes an object with any pick other than the
+default of its class, the text reads `CALLER_SET <decision id> (UNVERIFIED)` instead (finding VER27-006), as in `genoarch_routing_ext`.
 
 Other behaviour that is a refusal, not a pick: a bare `XL` is refused (never read as XLR), ancestry declared from a lab report is refused, a universe other than
 OMIM only or all three sources is refused, a genome build of T2T-CHM13 ends the case with the S03 `BUILD_UNSUPPORTED` abstention, and a missing frequency is
