@@ -1,0 +1,228 @@
+{
+  "case_spec": {
+    "assembly": "GRCh38",
+    "case_id": "case_synth00002",
+    "created_year": 2026,
+    "f1_case_ref": "SYNTH-INCOMPLETE-0002",
+    "inheritance_models": [
+      "unknown"
+    ],
+    "knowledge_asof": "2026-12-23",
+    "onset_hpo": null,
+    "phenotype_terms": [
+      {
+        "hpo_id": "HP:0001250",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001263",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001252",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000365",
+        "status": "excluded"
+      }
+    ],
+    "prior_tests": [
+      {
+        "analysis_scope": "GENE_PANEL",
+        "coverage": "REPORT_STATEMENT",
+        "data_available": [
+          "REPORT_ON_FILE"
+        ],
+        "design": "PROBAND_ONLY",
+        "gene_count": "100_TO_999",
+        "genome_build": "GRCh37",
+        "method": "TARGETED_PANEL",
+        "reanalysis": "NONE_SINCE_REPORT",
+        "report_year": 2014,
+        "result": "VUS_ONLY",
+        "setting": "UNKNOWN",
+        "test_id": "T01"
+      },
+      {
+        "analysis_scope": "EXOME_OR_GENOME_WIDE",
+        "coverage": "UNKNOWN",
+        "data_available": [],
+        "design": "UNKNOWN",
+        "gene_count": "NOT_APPLICABLE",
+        "genome_build": "UNKNOWN",
+        "method": "EXOME",
+        "reanalysis": "NONE_SINCE_REPORT",
+        "report_year": 2019,
+        "result": "NEGATIVE",
+        "setting": "UNKNOWN",
+        "test_id": "T02"
+      }
+    ],
+    "prior_tests_status": "LISTED",
+    "requested_stages": [
+      "case_intake"
+    ],
+    "schema_version": "2.0",
+    "sex": "M",
+    "variants": []
+  },
+  "declines": [
+    {
+      "key": "parents"
+    }
+  ],
+  "intake": {
+    "ancestry_status": "DECLARED_FROM_LAB",
+    "f1_gate": "OPEN",
+    "family": {
+      "affected_relatives": "UNKNOWN",
+      "parental_consanguinity": "UNKNOWN",
+      "parents_available": "UNKNOWN",
+      "pedigree": "UNKNOWN"
+    },
+    "intake_year": 2026,
+    "phenotyping": {
+      "last_review_year": 2021,
+      "source": "CLINICIAN_CODED"
+    },
+    "prior_variants": [
+      {
+        "assembly": "UNKNOWN",
+        "gene": "GENEA",
+        "hgvs_c": "NM_999000001.1:c.31A>C",
+        "hgvs_g": null,
+        "lab_phenotype_fit": "NOT_STATED",
+        "origin": "UNKNOWN",
+        "reported_class": "UNCERTAIN_SIGNIFICANCE",
+        "reported_gene_moi": "AR",
+        "test_id": "T01",
+        "variant_id": "V01",
+        "zygosity": "HET"
+      },
+      {
+        "assembly": "UNKNOWN",
+        "gene": "GENEB",
+        "hgvs_c": "NM_999000002.1:c.40G>T",
+        "hgvs_g": null,
+        "lab_phenotype_fit": "NOT_STATED",
+        "origin": "UNKNOWN",
+        "reported_class": "UNCERTAIN_SIGNIFICANCE",
+        "reported_gene_moi": "AR",
+        "test_id": "T01",
+        "variant_id": "V02",
+        "zygosity": "HET"
+      },
+      {
+        "assembly": "GRCh37",
+        "gene": "GENEC",
+        "hgvs_c": null,
+        "hgvs_g": "chr3:g.5000A>G",
+        "lab_phenotype_fit": "NOT_STATED",
+        "origin": "UNKNOWN",
+        "reported_class": "UNCERTAIN_SIGNIFICANCE",
+        "reported_gene_moi": "AR",
+        "test_id": "T01",
+        "variant_id": "V03",
+        "zygosity": "HET"
+      }
+    ],
+    "prior_variants_status": "LISTED",
+    "samples": {
+      "affected_relative_dna": "UNKNOWN",
+      "parent_dna": "UNKNOWN",
+      "proband_dna": "UNKNOWN",
+      "proband_rna_or_tissue": "UNKNOWN",
+      "resampling_possible": "UNKNOWN"
+    },
+    "schema_version": "1.0"
+  },
+  "reference": {
+    "build": "GRCh38",
+    "contigs": [
+      {
+        "accession": "NC_999000001.1",
+        "key_name": "1",
+        "length": 400,
+        "sequence": "CATAAGTGCGCTATCCGACTCGCTTGGGAATGGGCCATCAGATGTGTTACCTAACAACCGACGGATACACGGCGTGTGTGAAATGACCACCCGCTTGTGTTCGAAGCGCGTTTTAAATTCTGTTGGCGCGCCGACACGGTACCGAAACGTCCAAATTGAGCAATAATCCTCTGATCCAAGTCGACTTCGGCTGCTGTGAATCGGCATTTAAACCGGTGAGTTGGTATCCGCTACCTCTCCCGCGCTCACTACGTCTCTGAGACGACTGAGTGCTGCGTTCCCCTGTCCTCGAAAAATGGAACGTATTAGCCGATCTATGATCGCCCGCAAACCATGCGAAGAGGCTTCTTCCTCGGCCTGATATCTCTGACAGGGGGTTGATATTTTTGTATGTGAGGAC"
+      },
+      {
+        "accession": "NC_999000002.1",
+        "key_name": "2",
+        "length": 400,
+        "sequence": "TTGCTCTAGCCCATGGCGATTAATTTAACCGTTTCCTTTCCGTGTCATAAACTAGCTCGCTTCCGCTGCAAGCAGGTTGTGGGTCTCTACAGCTTCCAAACTTTGAGAGCTCTTTTCCGATTACAGCGGCTTTAATACTGGAAATTTTTCCGTGATGTTGTTCGAATATAATCACGTTCAATCAATAACTATTTCTTTTCAAGTCACCCGGGTATGGCGCAACTTTCCAACGGGCCGACTTCCCATTTGAAAAGGACTTTTTAGCCCTGCCGATACTAACGCTGTATATGTTACCTCGCTTGATCCCGAATTATGTTGTCAATTTCATTACTTTTTAGAAATAATTGTTCTAAGCCCACACTTCACGATGTTGAGCTATCTATCTTGTCCTACACGCAAT"
+      }
+    ],
+    "genes": [
+      {
+        "hgnc_id": "SYN-HGNC:0101",
+        "symbol": "GENEA"
+      },
+      {
+        "hgnc_id": "SYN-HGNC:0102",
+        "symbol": "GENEB"
+      }
+    ],
+    "label": "SYNTHETIC: every sequence, accession and gene is invented; no real reference, transcript or person is used.",
+    "pinned_set": [
+      "NM_999000001.1",
+      "NM_999000002.1"
+    ],
+    "synthetic": true,
+    "synthetic_notice": "SYNTHETIC, not a real person",
+    "transcripts": [
+      {
+        "accession": "NM_999000001.1",
+        "cds_end_tx": 253,
+        "cds_start_tx": 11,
+        "contig": "NC_999000001.1",
+        "exons": [
+          [
+            21,
+            120
+          ],
+          [
+            171,
+            270
+          ],
+          [
+            301,
+            380
+          ]
+        ],
+        "gene": "GENEA",
+        "mane": "select",
+        "strand": "+"
+      },
+      {
+        "accession": "NM_999000002.1",
+        "cds_end_tx": 253,
+        "cds_start_tx": 11,
+        "contig": "NC_999000002.1",
+        "exons": [
+          [
+            21,
+            120
+          ],
+          [
+            171,
+            270
+          ],
+          [
+            301,
+            380
+          ]
+        ],
+        "gene": "GENEB",
+        "mane": "select",
+        "strand": "-"
+      }
+    ]
+  },
+  "run_utc": "2026-12-25T00:00:00Z",
+  "snapshot": {
+    "released": "2026-12-01",
+    "snapshot_id": "synthetic-snapshot-1"
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

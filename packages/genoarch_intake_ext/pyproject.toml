@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-intake-ext"
+version = "0.1.0"
+description = "Genoarch S19 intake leftovers: consumer adapters for S01 to S04, S05 (L4) and S08, the c. to g. mapper over the annotation reference, the UDPINT code system and gene allow-list guard, the validator job plan (research use only)"
+requires-python = ">=3.10"
+# In-repository packages (packages/) are found by conftest.py without installing; the versions the package was tested with are in the README (UNVERIFIED for others).
+dependencies = [
+    "pydantic>=2.5",
+    "genoarch-schema>=0.1",
+    "genoarch-intake>=0.1",
+    "genoarch-phenotyping>=0.1",
+    "genoarch-annotate>=0.1",
+    "genoarch-variants>=0.1",
+    "genoarch-reconcile>=0.1",
+    "genoarch-routing>=0.1",
+    "genoarch-interop>=0.1",
+]
+
+[project.optional-dependencies]
+# tests only; the floors are the major versions the tests ran with
+test = ["pytest>=8", "hypothesis>=6"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_intake_ext*"]
+
+[tool.setuptools.package-data]
+genoarch_intake_ext = ["data/*.json"]
