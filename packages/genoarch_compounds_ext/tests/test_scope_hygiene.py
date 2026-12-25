@@ -60,6 +60,33 @@ def test_built_outputs_and_goldens_carry_no_forbidden_word_outside_the_fixed_not
         assert not FORBIDDEN_WORDS.search(text), path.name
 
 
+# Words that the guard has to name in order to catch them: a lint family, a forbidden output key and a seeded leak fixture (assembled from pieces at run time).
+LEXICON_ALLOWED = {("audits.py", "dose"), ("guard.py", "dose"), ("vocab.py", "dosing")}
+
+
+def test_every_string_constant_in_the_source_is_free_of_forbidden_wording_or_negates_it_or_is_a_lint_lexicon_word():
+    """The whole source tree, docstrings and f-string parts included: a string that names a forbidden word has to refuse it (a negation word in the string)."""
+    never_rendered = {registry._ENTRIES[key][0] for key in registry.DOCUMENTATION_ONLY}  # the spec's "never imply" items, listed for the lint and never emitted
+    found, seen = [], 0
+    for path in SOURCE_FILES:
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if not (isinstance(node, ast.Constant) and isinstance(node.value, str)) or node.value in never_rendered:
+                continue
+            seen += 1
+            for match in FORBIDDEN_WORDS.finditer(node.value):
+                if not NEGATION.search(node.value) and (path.name, match.group(0).lower()) not in LEXICON_ALLOWED:
+                    found.append((path.name, node.lineno, match.group(0)))
+    assert seen > 1500
+    assert found == []
+
+
+def test_the_lexicon_allowance_is_narrow_and_still_needed():
+    """Each allowed (file, word) pair really occurs; an allowance that nothing uses is removed rather than kept."""
+    for name, word in LEXICON_ALLOWED:
+        text = (PACKAGE / "genoarch_compounds_ext" / name).read_text(encoding="utf-8")
+        assert re.search(rf"\b{word}\b", text), (name, word)
+
+
 def test_readme_names_the_forbidden_words_only_in_negated_lines():
     bad = []
     for number, line in enumerate((PACKAGE / "README.md").read_text(encoding="utf-8").splitlines(), 1):

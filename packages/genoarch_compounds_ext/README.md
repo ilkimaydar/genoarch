@@ -21,6 +21,8 @@ python -m genoarch_compounds_ext settings
 
 The package tests put the sibling packages on the path through `conftest.py`; nothing needs installing. All fixtures are SYNTHETIC copies of the SB10 example files (each carries the
 top-level `synthetic_notice`); the originals stay in the spec folder.
+`tests/test_properties.py` (order independence of the builders, invisible characters in guard probes) needs `hypothesis` and is skipped by `conftest.py` when it is missing. The task table
+with the evidence per task and the proposed edits to shared files are in `docs/impl/IMP69/TASKS.md` and `docs/impl/IMP69/PATCH_NOTES.md` of the repository.
 
 ## Worked example
 
