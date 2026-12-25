@@ -97,3 +97,14 @@ def test_readme_numbers_match_the_run():
     assert "SUMMARY 22 checks: 17 PASS, 0 FAIL, 5 NOT_RUN" in README
     assert "57 of the 60" in README
     assert "18 rows removed" in README
+
+
+def test_the_denial_words_outside_the_sf2_code_list_are_marked_unverified_in_the_readme():
+    """VER28A-004: the evaluator returns two words that the SF2 section 2 code list lacks; the README lists both as UNVERIFIED reference words."""
+    from genoarch_governance_ext.access_matrix import decide
+    from genoarch_governance_ext.audit import CODES
+
+    words = {decide("zzz-not-a-principal", "see_case_content")[1], decide("owner", "zzz-not-an-action")[1]}
+    assert words == {"unknown_principal", "unknown_action"} and not words & set(CODES)
+    lines = [row for row in README.split("## Limits and UNVERIFIED items", 1)[1].splitlines() if all(f"`{word}`" in row for word in sorted(words))]
+    assert len(lines) == 1 and "UNVERIFIED" in lines[0] and "SF2 section 2" in lines[0]
