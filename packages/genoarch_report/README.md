@@ -162,7 +162,7 @@ clinical narrative and no consent record; a privacy scan needs a reference corpu
 
 ## Integration shims
 
-No package exists yet for stages S04 to S08, and their section 2 was not re-read for this package, so the payload views are local models named after the stage and marked
+Packages for stages S04 to S08 now exist under `packages/` (`genoarch_evidence`, `genoarch_reconcile`, `genoarch_mechanism`, `genoarch_omics` and `genoarch_routing`), but this package imports none of them, and their section 2 was not re-read for this package, so the payload views are local models named after the stage and marked
 `integration shim`. They read only the fields S17 uses and ignore the rest, in the shapes of the S17 synthetic example (UNVERIFIED against the real stages):
 
 | Shim | In | Reads |
