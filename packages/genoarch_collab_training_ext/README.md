@@ -54,7 +54,7 @@ The choice sits in `ExtSettings`; a test in this package shows that another valu
 | Wording pack (task 19) | `WORDING`, `WordingItem`, `INBOX_LABELS`, `STATUS_DRAFT`, `render`, `render_pack_markdown`, `share_notice`, `accessibility_claim`, `forbidden_hits` |
 | Panels (task 13) | `PanelStore`, `PanelVersion`, `PanelEntry`, `PanelSource`, `TermsReadRecord`, `CuratedInputStamp`, `PanelFileError`, `PANEL_KINDS`, `SOURCE_TYPES`, `LICENCE_STATUSES`, `USES`, `content_hash`, `curated_input_stamp`, `panel_leaks`, `parse_panel_text` |
 | Matching (task 15) | `MatchBook`, `MatchRecord`, `TRIAGE_STATES`, `TRIAGE_MOVES`, `VALIDATED_API_VERSIONS`, `MATCH_CODES`, `build_node_payload`, `parse_reply` |
-| Inbox and drafts (task 17) | `Inbox`, `InboxMessage`, `DraftLog`, `DraftLogEntry`, `DRAFT_KINDS`, `FORBIDDEN_IMPORTS`, `build_digest`, `egress_findings`, `prepare_mailto` |
+| Inbox and drafts (task 17) | `Inbox`, `InboxMessage`, `DraftLog`, `DraftLogEntry`, `DRAFT_KINDS`, `FORBIDDEN_CALLS`, `FORBIDDEN_IMPORTS`, `build_digest`, `egress_findings`, `prepare_mailto` |
 | Review and share defaults (tasks 3, 7) | `review_policy_for`, `share_registry_for` |
 | Overlap (B4) | `StoreFixture`, `ancestor_closure`, `closure_overlap`, `load_store_fixture`, `pin_label`, `pin_problems`, `threshold_study` |
 | Kinds B and C (B5, B6) | `KindBCase`, `ReviewRecord`, `TOY_CONTIG`, `TOY_GENE`, `build_kind_c`, `external_spiker_plan`, `lint_kind_c`, `load_kind_b_stand_in`, `run_external_validator`, `spike`, `toy_background_vcf` |
@@ -147,6 +147,7 @@ None of its own. `Session` and `AuditChain` come from `genoarch_review`, where t
 
 ## What this does not do
 
+- The no-egress guard `egress_findings` is a lint over source text. It names imports of modules that can reach outside the process and calls such as `eval`, `exec`, `__import__`, `importlib.import_module`, `os.system`, `os.popen`, `os.exec*` and `os.spawn*`, after it resolves the file's own import aliases. It cannot see a name built at run time or an object handed in from elsewhere. The barrier that holds is the connect-refusing fixture of `conftest.py`.
 - It sends nothing, polls nothing and answers no match. A mail draft is a link for the person's own mail program. A digest exists only when a setting turns it on.
 - It is not a matchmaking node, holds no token and calls no node. It does not store the contact of another submitter.
 - It reads no panel service, no store, no ontology file and no validator tool. Every source is a SYNTHETIC fixture. Licence readings stay UNVERIFIED.
