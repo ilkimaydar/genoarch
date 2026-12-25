@@ -537,3 +537,16 @@ def test_an_egress_violation_inside_the_pipeline_becomes_a_refusal_not_a_crash()
 def test_routing_follows_the_assay_and_the_memory_budget():
     assert route("WGS")["route"] == "companion" and route("gvcf")["route"] == "companion" and route("WES")["route"] == "browser"
     assert route("WES", over_memory_budget=True)["route"] == "companion"
+
+
+@pytest.mark.parametrize("bad", ["Start the patient on 50 mg daily and stop treatment", "T1", "t01", "T001", "", "T01 "])
+def test_a_test_id_that_is_not_an_id_never_reaches_a_limitation_sentence(bad):
+    # VER20-60-3: before the fix the text was "G1: coverage in <whatever the caller wrote> is unknown, ...".
+    from genoarch_variants_ext.lens import limitation_for
+
+    with pytest.raises(IngestError) as caught:
+        gene_level_lenses(bad, [], ["SYN_GENE_A"], {"SYN_GENE_A": "SYN_TX_A.1"})
+    assert caught.value.code == "TEST_ID_INVALID" and "50 mg" not in str(caught.value)
+    lens = {"gene": "SYN_GENE_A", "test_id": bad, "state": "coverage_unknown", "assurance": "none", "exons": [], "transcript": "SYN_TX_A.1"}
+    with pytest.raises(IngestError):
+        limitation_for(lens)

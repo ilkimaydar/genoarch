@@ -16,6 +16,7 @@ They never say "excluded" (AT-2c-3).
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping, Sequence
 from typing import Any, Optional
 
@@ -69,7 +70,24 @@ def attested_state(claim: AttestedClaim, d_neg: int) -> tuple[str, set[str]]:
     return ("coverage_unknown" if claim.status == "adequate" else "assessed_with_gaps"), {flag}
 
 
+_TEST_ID = re.compile(r"T[0-9]{2}\Z")  # IFC01-S02TESTID: T followed by two digits
+_GENE_SYMBOL = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,38}\Z")
+
+
+def _require_test_id(test_id: object) -> None:
+    """VER20-60-3: a test id goes into the package's own limitation sentence, so it must be shaped like one; the error never repeats the value."""
+    if not isinstance(test_id, str) or _TEST_ID.match(test_id) is None:
+        raise IngestError("TEST_ID_INVALID", "a test id is T followed by two digits")
+
+
+def _require_ids(test_id: object, gene: object) -> None:
+    _require_test_id(test_id)
+    if not isinstance(gene, str) or _GENE_SYMBOL.match(gene) is None:
+        raise IngestError("GENE_INVALID", "a gene is a symbol of letters, digits, dot, underscore and hyphen")
+
+
 def gene_level_lens(test_id: str, gene: str, transcript: str, sources: Sequence[SeenMap], *, d_neg: int = 20) -> dict[str, Any]:
+    _require_ids(test_id, gene)
     """One lens (SB1 section 2c `lenses[]`) from the attested claims on one gene in the gene-level sources of one test."""
     flags: set[str] = set()
     states: list[str] = []
@@ -113,6 +131,7 @@ def limitation_for(lens: Mapping[str, Any], *, d_neg: int = 20, q_neg: int = 20)
     gene-level lens gets the
     gene-level texts. `gap_exon_ranks` lists the exons whose state is not FULL.
     """
+    _require_ids(lens["test_id"], lens["gene"])
     exons = list(lens.get("exons") or [])
     gaps = sorted(e["rank"] for e in exons if e["state"] != "FULL")
     template = _TEMPLATE_FOR_STATE[lens["state"]]
@@ -130,6 +149,7 @@ def gene_level_lenses(test_id: str, sources: Sequence[SeenMap], genes: Sequence[
 
     A gene the pinned table does not know is counted, not guessed (GENE_NOT_RESOLVED). Positional sources of the test are ignored here (SB1-13).
     """
+    _require_test_id(test_id)
     if not genes:  # VER11-031: an abstained verdict with no reason breaks the rule that every abstention has one, so an empty list is an input error
         raise IngestError("NO_CANDIDATE_GENES", "a gene-level lens needs at least one candidate gene")
     gene_sources = [s for s in sources if s.test_id == test_id and s.kind in GENE_LEVEL_KINDS]
