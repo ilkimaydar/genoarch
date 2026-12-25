@@ -153,6 +153,7 @@ No stage package is imported that does not exist.
 ## Known limits
 
 - `coverage_for_run` with an empty gene list returns the verdict `abstained` with no abstention record (VER11-031). SB1 section 5 and its schema enum name no code for it, so adding a record needs a spec decision (a new code, or an input error instead of a verdict). `tests/test_var_coverage_empty_genes.py` records it as a strict expected failure (IMP83-N02).
+- The lenses, limitation payloads, abstentions and parameters of `coverage_for_run` validate against the SB1 coverage report schema (a byte copy of the spec's file in `examples/spec_copies/SB1/schemas`, checked by `tests/test_var_sb1_schemas.py`; SB1-14, schemas part). The report envelope, the next-evidence kinds and the S17 hook are not built.
 
 ## UNVERIFIED in this package
 
