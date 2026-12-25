@@ -284,6 +284,13 @@ test("importPed passes a parse refusal through with its place", () => {
   assert.deepEqual(r.errors.map((e) => [e.code, e.where]), [["E_PED_COLUMNS", "line 1"]]);
 });
 
+// VER24-IMP77-004: a page that says that nothing is sent must not ask anyone to send. The package text (genoarch_interop PED_CODES) still says "send"; PATCH_NOTES proposes the same change there.
+test("the refusal for two families asks for one family per case in words that suggest nothing is sent (VER24-IMP77-004)", () => {
+  const r = P.parsePed("FAM1 S1 0 0 1 2\nFAM2 S2 0 0 2 2\n");
+  assert.equal(r.errors[0].message, "the rows name more than one family; give one family per case");
+  for (const text of Object.values(P.PED_CODES)) assert.ok(!/\bsend/i.test(text), text);
+});
+
 test("PED text that looks like markup is only ever text: it is refused as an id shape and nothing of it comes back", () => {
   const evil = "<img-src-x-onerror-run>";
   const r = P.importPed("FAM1 " + evil + " 0 0 1 2\n");

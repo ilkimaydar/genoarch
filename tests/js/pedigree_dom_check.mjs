@@ -339,6 +339,16 @@ test("a refused import lists codes and row numbers, loads nothing, and never sho
   assert.equal(p.text("#pd-live"), "Nothing was loaded. 1 reason are listed.".replace("reason are", "reason is").replace("is listed", "are listed"));
 });
 
+test("the two-family refusal asks for one family per case and does not suggest that anything is sent (VER24-IMP77-004)", () => {
+  const p = boot();
+  p.$("#pd-attest").checked = true;
+  p.$("#pd-import-text").value = "FAM1 S1 0 0 1 2\nFAM2 S2 0 0 2 2\n";
+  p.click("#pd-import-go");
+  assert.equal(rowsOf(p).length, 0);
+  assert.match(p.text("#pd-import-msg"), /E_PED_MULTIPLE_FAMILIES: the rows name more than one family; give one family per case\./);
+  assert.ok(!/send/i.test(p.text("#pd-import-msg")));
+});
+
 test("markup typed into the PED box is never turned into elements", () => {
   const p = boot();
   p.$("#pd-attest").checked = true;
