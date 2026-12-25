@@ -11,8 +11,8 @@ from ._helpers import FIXTURE_REVISION, TODAY, example
 
 def test_a_class_label_is_two_to_forty_eight_lower_case_characters():
     """CLASS_LABEL (alphamissense.py) is the shape of the class label that a found row may carry: 2 to 48 characters, the first a lower-case letter, the
-    rest lower-case letters, digits or underscore. No source states the limit: the lookup table is a SYNTHETIC fixture and the real table's labels
-    were not read. The test pins the current shape (a change is an owner decision, not a bug)."""
+    rest lower-case letters, digits or underscore. The module docstring says the provider's class labels were not read (UNVERIFIED), so
+    the shape is this package's own and no source states the limit. The test pins the current shape (a change is an owner decision, not a bug)."""
     adapter = get_adapter("alphamissense")
     request = adapter.prepare_request(
         adapter.validate_input(example("alphamissense")), retrieval_date=TODAY, model_revision=FIXTURE_REVISION, synthetic=True

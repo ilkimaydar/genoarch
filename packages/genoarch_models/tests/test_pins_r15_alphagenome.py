@@ -17,8 +17,8 @@ BAD_ASSEMBLIES = ["", "h", "h" * 25, ".hg38", "-hg38", "_hg38", "hg 38", "hg38/"
 @pytest.mark.parametrize("name", ["alphagenome", "alphamissense"])
 def test_the_assembly_label_is_two_to_twenty_four_plain_characters_for_both_adapters(name):
     """ASSEMBLY (alphagenome.py, imported by alphamissense.py) is the shape of a genome assembly label such as hg38: 2 to 24 characters, the first a
-    letter or digit, the rest letters, digits, dot, underscore or hyphen. The registry notes say the supported assemblies were not stated in the text
-    read, so no source gives the limit 24: the test pins the current shape (a change is an owner decision, not a bug)."""
+    letter or digit, the rest letters, digits, dot, underscore or hyphen. The adapter lists the assembly key as UNVERIFIED (the supported assemblies
+    were not stated in the text read), so no source gives the limit 24: the test pins the current shape (a change is an owner decision, not a bug)."""
     adapter = get_adapter(name)
 
     def with_assembly(value):

@@ -24,8 +24,8 @@ def cg(**changes):
 
 def test_a_control_gene_symbol_is_one_to_twenty_five_upper_case_characters():
     """GENE_SYMBOL (cellgemma.py) is the shape of a gene symbol: 1 to 25 characters, the first a capital letter, the rest capitals, digits, dot,
-    underscore or hyphen. No source states the limit 25 (the model card asks for upper-case symbols); the test pins the current shape through the
-    control-state field (a change is an owner decision, not a bug)."""
+    underscore or hyphen. The module docstring says the model card asks for upper-case HGNC symbols; no source states the limit 25. The test
+    pins the current shape through the control-state field (a change is an owner decision, not a bug)."""
     adapter = get_adapter("cellgemma")
     for good in GOOD_SYMBOLS:
         validated = adapter.validate_input(cg(control_genes=[{"symbol": good, "value": 1.0}]))
