@@ -116,3 +116,13 @@ def test_alternatives_that_are_not_built_are_refused(setting, value):
 def test_hazard_rule_label_is_on_admission_results():
     state = admission.RunState.model_validate(load("sb10_admission_cases.synthetic.json")["base_run_state"])
     assert admission.admit({"stage": "compound_profile"}, state, purpose_ok=True).default_assumed == ("OD-023", "SB10-D11")
+
+
+def test_an_empty_working_set_is_refused_with_a_closed_code_instead_of_an_empty_profile():
+    """VER22-018: with the panel on, no compound used to give verdict profiled and an empty list; with the panel off the licence abstention is first."""
+    inp = profile_input()
+    with pytest.raises(profile.ProfileError) as caught:
+        profile.build_profile(inp, [], settings=ON, retrieved=PINS["retrieved"])
+    assert caught.value.code == "WORKING_SET_EMPTY"
+    off = profile.build_profile(inp, [], retrieved=PINS["retrieved"])
+    assert off["verdict"] == "abstained" and [a["code"] for a in off["abstentions"]] == ["NOT_ASSESSED_LICENCE"]

@@ -303,6 +303,9 @@ def build_profile(
         out["abstentions"].append(registry.abstention12("NOT_ASSESSED_LICENCE", "target"))
         assert_valid("12b", out)
         return out
+    if not working_set:
+        # an empty set would read as a finished profile with nothing measured (VER22-018); the licence abstention above stays first
+        raise ProfileError("WORKING_SET_EMPTY")
     entries = [
         profile_compound(c, inp.activities.get(c, []), inp, as_of_year=as_of_year, as_of_date=as_of, retrieved=retrieved, mad_min=mad_min_documents)
         for c in sorted(set(working_set))
