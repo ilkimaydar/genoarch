@@ -82,6 +82,11 @@ class S20Input:
     caller_names: dict[str, str] = field(default_factory=dict)
     decisions: dict[str, str] = field(default_factory=dict)
 
+    def __post_init__(self) -> None:
+        """A record built directly must carry an `S02Sex` (VER11-026); `from_dict` reads a missing or null sex as unresolved and always builds one."""
+        if not isinstance(self.sex, S02Sex):
+            raise InputError("sex must be an S02Sex record")
+
     @classmethod
     def from_dict(cls, raw: Any) -> "S20Input":
         """Validate a plain dictionary (parsed JSON) and return the record; raises `InputError`."""
