@@ -169,7 +169,7 @@ Where two specifications disagree, this package follows SB4 (its own spec) and a
 | SB4-07 | PARTIAL | Term mapper (`MappingTables`), header check and table diff are built. No G2P snapshot reader: LICENCE and OWNER D4; the real columns are UNVERIFIED. |
 | SB4-08 | BUILT | Combiner, `CIRCULAR_INPUT` firewall, outputs shaped as `S4eOut` for S04, S05 and S09 (the consumers are not wired here). |
 | SB4-09 | PARTIAL | As-of snapshot views and tests B1 to B4 are built. The weekly job and the concordance study need live snapshots (S20-07) and are not built. |
-| SB4-10 | BUILT | Input adapters and gates for S02, S03, S16, S20 and 4d as integration shims (the stage packages do not exist yet). |
+| SB4-10 | BUILT | Input adapters and gates for S02, S03, S16, S20 and 4d as integration shims (packages for these stages now exist under `packages/`: `genoarch_variants` for S02, `genoarch_annotate` for S03, `genoarch_pedigree` for S16, `genoarch_svcnv` for S20 and `genoarch_mito_validity` for 4d; this package imports none of them). |
 | SB4-11 | PARTIAL | PS2 and PM6 drafts with five gates are built. The SVI table is not transcribed (OWNER D5); `PLACEHOLDER_TABLES` holds invented numbers. |
 | SB4-12 | PARTIAL | PM3 and PS4 drafts are built; the PS4 conversion is an injectable function, not transcribed (Rowlands 2024 not read here). |
 | SB4-13 | PARTIAL | PP1 and BS4 pass-through, `vus_feed` and tests C1, C2, C3 and C5 are built. C4 needs a second human author to label 40 cases: not built. |
