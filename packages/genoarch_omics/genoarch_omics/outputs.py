@@ -19,7 +19,7 @@ EVIDENCE_PROVENANCE = "user-supplied, not recomputed"  # S07 section 12, "User-a
 
 
 class _Out(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    model_config = ConfigDict(extra="forbid", frozen=True, hide_input_in_errors=True)
 
 
 class LaneVerdict(_Out):

@@ -22,7 +22,7 @@ VariantId = Annotated[str, Field(pattern=r"^[0-9XYM]+-[0-9]+-[ACGT]+-[ACGT]+$")]
 
 
 class _Strict(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    model_config = ConfigDict(extra="forbid", frozen=True, hide_input_in_errors=True)
 
 
 class S05Hypothesis(_Strict):

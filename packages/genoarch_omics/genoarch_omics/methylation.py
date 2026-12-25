@@ -56,7 +56,7 @@ _ABSTENTION_REASON = {  # UNVERIFIED mapping of the SB6 codes onto the A10 abste
 
 
 class _Strict(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    model_config = ConfigDict(extra="forbid", frozen=True, hide_input_in_errors=True)
 
 
 class Signature(_Strict):

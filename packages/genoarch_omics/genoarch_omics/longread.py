@@ -31,7 +31,7 @@ PHASE_VALUES = ("trans_confirmed", "cis", "unknown")  # the S03 values (SB6 sect
 
 
 class _Strict(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True, populate_by_name=True)
+    model_config = ConfigDict(extra="forbid", frozen=True, populate_by_name=True, hide_input_in_errors=True)
 
 
 class PipelineEntry(_Strict):

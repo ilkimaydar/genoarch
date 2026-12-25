@@ -33,7 +33,7 @@ LaneName = Literal["expression", "splicing", "allelic", "protein", "metabolite"]
 
 
 class _Strict(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    model_config = ConfigDict(extra="forbid", frozen=True, hide_input_in_errors=True)
 
 
 class Candidate(_Strict):
