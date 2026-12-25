@@ -88,3 +88,10 @@ def test_a_report_without_exports_gets_a_rebuilt_fragment():
     report = s17_report()
     del report["exports"]
     assert frag.release_fragment(report, optin(report))["fragment"] == frag.build_fragment(report)
+
+
+def test_a_report_of_the_wrong_type_is_refused():
+    for call in (frag.build_fragment, frag.release_fragment):
+        with pytest.raises(ExtRefused) as caught:
+            call("report")  # type: ignore[arg-type]
+        assert caught.value.code == "REPORT_SHAPE"

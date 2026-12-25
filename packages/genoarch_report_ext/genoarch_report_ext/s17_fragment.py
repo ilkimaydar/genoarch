@@ -40,6 +40,8 @@ def build_fragment(report: Mapping[str, Any], *, settings: Optional[Settings] = 
     """The fragment of `report`: one interpretation per variant, from the live review if there is one."""
     s = settings or default_settings()
     require_built(s, "sf4_fragment_status_words")
+    if not isinstance(report, Mapping):
+        raise ExtRefused("REPORT_SHAPE")
     header, variants = report.get("header"), report.get("variants")
     if not isinstance(header, Mapping) or not isinstance(variants, list) or not isinstance(header.get("case_id"), str):
         raise ExtRefused("REPORT_SHAPE")
@@ -92,9 +94,10 @@ def release_fragment(report: Mapping[str, Any], optin: Any = None, *, settings: 
     The opt-in must be a person's record for this report's content digest (`OPTIN_REQUIRED`, `OPTIN_INVALID`, `OPTIN_STALE`).
     """
     s = settings or default_settings()
-    fragment = (
-        report.get("exports") if report.get("exports") is not None else build_fragment(report, settings=s)
-    )  # the report's own export is checked, not trusted
+    if not isinstance(report, Mapping):
+        raise ExtRefused("REPORT_SHAPE")
+    own_export = report.get("exports")  # the report's own export is checked, not trusted
+    fragment = own_export if own_export is not None else build_fragment(report, settings=s)
     if check_fragment(report, fragment, settings=s):
         raise ExtRefused("FRAGMENT_INVALID")
     if optin is None:

@@ -115,3 +115,9 @@ def test_no_workspace_path_and_no_address_in_any_committed_file():
         if p.is_file() and p.suffix in {".py", ".json", ".md", ".toml"} and "__pycache__" not in p.parts and pattern.search(p.read_text(encoding="utf-8"))
     ]
     assert offenders == []
+
+
+def test_the_command_line_prints_the_golden_summary_from_the_package_folder():
+    done = subprocess.run([sys.executable, "-m", "genoarch_report_ext"], cwd=PACKAGE_DIR, capture_output=True, text=True, timeout=120, check=False)
+    assert done.returncode == 0, done.stderr[-400:]
+    assert done.stdout == (EXAMPLES / "worked_output.json").read_text(encoding="utf-8")

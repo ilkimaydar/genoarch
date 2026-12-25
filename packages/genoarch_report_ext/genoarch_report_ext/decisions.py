@@ -79,7 +79,7 @@ NOT_BUILT = {  # allowed owner options whose code is not built here; choosing on
     "s16_prefill_mode": ("clingen_integer_table",),  # the ClinGen heuristic table is not in the files read (UNVERIFIED)
     "s16_relatives_data": ("store_pseudonymous_pedigree",),  # needs A10's pedigree field and the tier's retention rule
     "s17_core": ("copy",),
-    "s17_status_composer": ("s08_reevaluates",),  # S17 never re-evaluates S05's gate (S17 section 4.2)
+    "s17_status_composer": ("s08_reevaluates", "none"),  # S17 never re-evaluates S05's gate (S17 section 4.2); "none" would hand over no status at all
     "sf4_fragment_status_words": ("level2_diagnosis",),  # level 2 needs S08's consent attestation (SF4 section 4)
 }
 

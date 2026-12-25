@@ -25,7 +25,7 @@ The choices sit in one object, `decisions.Settings`. A test per decision shows t
 ## Worked example
 
 ```
-python -m genoarch_report_ext            # reads examples/, prints the summary
+cd packages/genoarch_report_ext && python -m genoarch_report_ext   # reads examples/, prints the summary
 ```
 
 The inputs are in `examples/` (each file carries `synthetic_notice`): the nine-person synthetic family of S16, a synthetic S17 report, release metadata and a

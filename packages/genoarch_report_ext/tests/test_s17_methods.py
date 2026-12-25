@@ -76,3 +76,20 @@ def test_references_are_written_from_rows_sorted_and_never_invented():
         with pytest.raises(ExtRefused) as caught:
             methods.render_references([bad])  # type: ignore[list-item]
         assert caught.value.code == "REFERENCE_INVALID"
+
+
+def test_a_report_of_the_wrong_type_or_with_a_malformed_stage_row_is_refused():
+    for bad in ("report", None, 3):
+        with pytest.raises(ExtRefused) as caught:
+            methods.render_methods(bad)  # type: ignore[arg-type]
+        assert caught.value.code == "REPORT_SHAPE"
+    report = s17_report()
+    report["methods"]["stages"][0] = {"stage": "S01"}
+    with pytest.raises(ExtRefused) as stage:
+        methods.render_methods(report)
+    assert stage.value.code == "REPORT_SHAPE"
+    report = s17_report()
+    report["cascade"]["stage_ledger"][0] = {"stage": "S01"}
+    with pytest.raises(ExtRefused) as ledger:
+        methods.render_methods(report)
+    assert ledger.value.code == "REPORT_SHAPE"

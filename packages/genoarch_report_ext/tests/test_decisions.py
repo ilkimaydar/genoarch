@@ -45,7 +45,7 @@ def test_unknown_setting_names_and_non_mappings_are_refused_and_none_gives_defau
         ("s16_prefill_mode", "clingen_integer_table"),
         ("s16_relatives_data", "store_pseudonymous_pedigree"),
         ("s17_core", "copy"),
-        ("s17_status_composer", "s08_reevaluates"),
+        ("s17_status_composer", "s08_reevaluates"), ("s17_status_composer", "none"),
         ("sf4_fragment_status_words", "level2_diagnosis"),
     ],
 )

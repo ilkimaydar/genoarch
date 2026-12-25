@@ -72,15 +72,23 @@ def render_methods(report: Mapping[str, Any]) -> dict[str, Any]:
 
     Refuses with `REPORT_SHAPE`, `PIN_FIELD_MISSING` or `METHODS_LINT`.
     """
+    if not isinstance(report, Mapping):
+        raise ExtRefused("REPORT_SHAPE")
     header, pins, methods = report.get("header"), report.get("pins"), report.get("methods")
     if not isinstance(header, Mapping) or not isinstance(pins, list) or not isinstance(methods, Mapping) or not isinstance(methods.get("stages"), list):
         raise ExtRefused("REPORT_SHAPE")
     if any(not isinstance(p, Mapping) or not all(isinstance(p.get(k), str) for k in ("attribution", "version_label", "published_at")) for p in pins):
         raise ExtRefused("PIN_FIELD_MISSING")
+    cascade = report.get("cascade")
+    ledger = (cascade.get("stage_ledger") if isinstance(cascade, Mapping) else None) or []
+    rows_ok = isinstance(ledger, list) and all(isinstance(r, Mapping) and isinstance(r.get("stage"), str) for r in [*methods["stages"], *ledger])
+    rows_ok = rows_ok and all(isinstance(r.get("status"), str) for r in methods["stages"]) and all(isinstance(r.get("guarantee"), str) for r in ledger)
+    if not rows_ok:
+        raise ExtRefused("REPORT_SHAPE")
     stage_lines = [
         f"{st['stage']}: status {st['status']}" + (f", model {st['model_version']}" if st.get("model_version") else "") + "." for st in methods["stages"]
     ]
-    guarantees = (report.get("cascade") or {}).get("stage_ledger") or []
+    guarantees = ledger
     guar_lines = [f"{g['stage']}: guarantee {g['guarantee']}" + (f", {g['n_cal']} calibration cases" if g.get("n_cal") else "") + "." for g in guarantees]
     states: dict[str, int] = {}
     for row in (report.get("coverage") or {}).get("rows", []):
