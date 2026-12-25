@@ -21,7 +21,7 @@ from genoarch_interop import normalise_variant, parse_key
 from . import vocab as V
 from .contract import ExportRequest, S15mOutput, finish
 from .messages import FIXED, RUO_NOTICE, abstention, refusal
-from .shared import Refused, base, is_quoted, mentions_variant, sha_bytes, sha_json, walk
+from .shared import ID_TOKEN, Refused, base, is_quoted, mentions_variant, sha_bytes, sha_json, walk
 from .shims import CaseView
 
 DICT_VERSION = "sb13-dict-1"
@@ -304,8 +304,10 @@ def export(
 ) -> tuple[dict[str, bytes], dict]:
     """One export run: the files and the S15m block. Level 2 without an attestation is refused (`S15M-REFUSE-ATTESTATION`) and nothing is produced. An
     annotated VCF without a chosen file is an ABSTAINED block (`S15M-NO_LOCAL_VCF`)."""
-    if request.level == 2 and not request.attestation_id:
-        event = {"event": "refusal", "stage": "S15m", "code": "S15M-REFUSE-ATTESTATION", "rule_id": "no_attestation", "pointer": "/request/attestation_id"}
+    if request.level == 2 and not (request.attestation_id and ID_TOKEN.fullmatch(request.attestation_id)):
+        # presence and identifier shape only; matching the id against the S15 attestation record is the integration's step (VER14-F29)
+        rule = "no_attestation" if not request.attestation_id else "attestation_id_shape"
+        event = {"event": "refusal", "stage": "S15m", "code": "S15M-REFUSE-ATTESTATION", "rule_id": rule, "pointer": "/request/attestation_id"}
         raise Refused(refusal("S15M-REFUSE-ATTESTATION"), event)
     header = {
         "ruo_notice": RUO_NOTICE, "as_of": case.knowledge_asof.isoformat(), "dossier_sha256": sha_json({k: v for k, v in sorted(blocks.items())}),

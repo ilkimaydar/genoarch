@@ -304,6 +304,7 @@ def append_block_event(log: ProvenanceLog, block: dict, *, run_id: str, at: str)
 
 # ------------------------------------------------------------------ the outbound guard (SB12; 15j and 15k send nothing, the shared fetch step uses it)
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9:._/-]{0,63}$")
+ID_TOKEN = _ID  # the identifier shape, under a public name (the export gate checks an attestation id against it)
 _TERM = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ,;:()'./+-]{0,119}$")
 _TOKEN = re.compile(r"^[A-Za-z0-9_=-]{1,256}$")
 _SHAPES = {

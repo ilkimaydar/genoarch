@@ -228,3 +228,24 @@ def test_parquet_is_offered_only_where_pyarrow_is_installed():
 def test_the_row_reader_refuses_a_file_without_the_header_count():
     with pytest.raises(ValueError):
         T.read_tsv(b"a\tb\n1\t2\n")
+
+
+@pytest.mark.parametrize(
+    "attestation_id",
+    ["", " ", "\t", " att_synthetic_001", "att_synthetic_001 ", "att synthetic 001", "Our consent attestation is on file.", "att_synthetic_001\n"]
+    + ["a" * 65, "-att"],
+)
+def test_level_two_refuses_an_attestation_id_that_is_blank_or_not_an_identifier(attestation_id):
+    # VER14-F29: a single space, a sentence and similar strings exported six files at level 2; only None and "" were refused.
+    with pytest.raises(T.Refused) as caught:
+        run(level=2, attestation_id=attestation_id)
+    assert str(caught.value) == T.refusal("S15M-REFUSE-ATTESTATION")
+    assert caught.value.event["code"] == "S15M-REFUSE-ATTESTATION" and caught.value.event["pointer"] == "/request/attestation_id"
+    assert "consent attestation is on file" not in str(caught.value.event)  # a refusal never repeats the typed text
+
+
+@pytest.mark.parametrize("attestation_id", ["x", "att_synthetic_001", "A1:b.c/d-e_f", "a" * 64])
+def test_level_two_accepts_an_attestation_id_of_the_identifier_shape_and_leaves_the_record_check_to_the_integration(attestation_id):
+    # Shape only: matching the id against the S15 attestation record is the integration's step (UNVERIFIED here).
+    files, block = run(level=2, attestation_id=attestation_id)
+    assert len(files) == 6 and block["request"]["attestation_id"] == attestation_id
