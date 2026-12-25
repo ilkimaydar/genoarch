@@ -20,7 +20,14 @@ pending counsel, OD-013). F6a, F2b and 17e are other agents' rows and are not in
 
 ## Worked example
 
-Run from the package directory (the test suite runs exactly this block and compares the output below).
+Set the path once from the repository root, then run from the package directory. Nothing is installed: the library imports `genoarch_schema`, `genoarch_gov` and
+`genoarch_prov` from the same repository, and the commands further down need only the same four folders. The test suite runs exactly this block (and, in a second test, a clean
+interpreter that starts from the `export` line below) and compares the output below.
+
+```bash
+export PYTHONPATH="$PWD/packages/genoarch_entry:$PWD/packages/genoarch_schema:$PWD/packages/genoarch_gov:$PWD/packages/genoarch_prov"
+cd packages/genoarch_entry
+```
 
 ```python
 import json
@@ -192,6 +199,8 @@ Not imported, and why: `genoarch_dag`, `genoarch_resources`, `genoarch_interop`,
 - It has no key management and reads no network, clock, environment variable or file outside the paths it is given.
 
 ## Run it
+
+The worked example and the commands above need the `PYTHONPATH` line of the Worked example section. The test and example commands below run from the repository root.
 
 ```text
 python -m pytest -q -p no:cacheprovider packages/genoarch_entry      # from the repository root
