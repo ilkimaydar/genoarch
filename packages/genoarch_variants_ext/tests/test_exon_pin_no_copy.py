@@ -7,7 +7,7 @@ import pytest
 
 def test_the_gene_state_rule_is_the_sibling_function_and_not_a_copy_of_it():
     # Before the fix exon_pin held its own copy of this function, line for line.
-    assert pin._gene_state is sibling._gene_state
+    assert pin.gene_state is sibling.gene_state
 
 
 @pytest.mark.parametrize(
@@ -21,4 +21,4 @@ def test_the_gene_state_rule_is_the_sibling_function_and_not_a_copy_of_it():
     ],
 )
 def test_the_gene_state_rule_keeps_its_four_answers(states, callable_total, unknown_total, expected):
-    assert pin._gene_state(states, callable_total, unknown_total) == expected
+    assert pin.gene_state(states, callable_total, unknown_total) == expected
