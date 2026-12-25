@@ -1,7 +1,7 @@
 # Data and licences, in plain words
 
 This page is a plain-language reading of two project files: the licence register in this repository ([docs/LICENCE_REGISTER.md](../LICENCE_REGISTER.md)) and the project's dataset register, version 6 (it lives in the project's planning folder, outside this repository).
-It is not legal advice and it is not in force. It states no licence that the registers do not state. UNVERIFIED means a register says the provider's own terms were not read. Genoarch is for research use only. Words that are new to you are explained in [GLOSSARY.md](GLOSSARY.md).
+It is not legal advice and it is not in force. One AI model family (Anthropic Claude) wrote this file, and no person has reviewed it. It states no licence that the registers do not state. UNVERIFIED means a register says the provider's own terms were not read. Genoarch is for research use only. Words that are new to you are explained in [GLOSSARY.md](GLOSSARY.md).
 
 ## What the site's index is made from
 
