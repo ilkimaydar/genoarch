@@ -24,7 +24,7 @@ The output labels `PP1` or `BS4` are research triage labels for a human to confi
 
 * It does not classify anything, name anything, or give advice. A person decides what to do with a triage item.
 * It does not estimate kinship or call genotypes. It uses the numbers it is given.
-* It has no pedigree editor and no TypeScript port (S16-05 browser half, S16-08, S16-10), no multi-family combination and no compound-heterozygous pair scoring (S16-17), no GA4GH Pedigree mapping (S16-16), and no benchmark of published families (S16-12). See the tracker rows that come with the report.
+* It has no pedigree editor and no TypeScript port (S16-05 browser half, S16-08, S16-10), no compound-heterozygous pair scoring (S16-17, second half; the multi-family combination is in `multi_family.py`, and it assumes independent families), no GA4GH Pedigree mapping (S16-16), and no benchmark of published families (S16-12). See the tracker rows that come with the report.
 * It models neither mitochondrial inheritance nor pseudo-autosomal X sites. Both abstain or are out of scope.
 * Nothing is calibrated empirically in v0: `risk_ledger.guarantee` is `"none"` and the only bound quoted is the analytic Markov bound (`P_null(BF >= c) <= 1/c`).
 
@@ -74,7 +74,7 @@ The spec's own example (`tests/fixtures/example_input.json`, byte copies of the 
 | `PedigreeParseError`, `S16InputError`, `EngineLimitError` | Errors. None of them echoes a value from the input. |
 | `NOTICE` | The research-use-only notice that every output carries. |
 
-Deeper modules (import them by name): `engine.LikelihoodEngine` and `Model`, `segregation` (`bayes_factor`, `sensitivity`, `attainable_evidence`, `rank_tests`), `rules` (points, caps, ruleset registry, strengths), `genotype`, `kinship`, `summary.family_summary`, `calibration` (exact null distribution), `abstain`, `drawing.pedigree_drawing`, `integration` (CaseSpec in, `StageResult` and provenance events out) and `shims`. Note that `genoarch_pedigree.validate` and `genoarch_pedigree.run` name the functions; import their modules with `from genoarch_pedigree.validate import ...`.
+Deeper modules (import them by name): `engine.LikelihoodEngine` and `Model`, `segregation` (`bayes_factor`, `sensitivity`, `attainable_evidence`, `rank_tests`), `rules` (points, caps, ruleset registry, strengths), `genotype`, `kinship`, `summary.family_summary`, `calibration` (exact null distribution), `multi_family.combine_families` (S16-17, first half: the product of the Bayes factors of two or more scored families, with the points on the S04 scale and the ruleset's cap; independence is assumed, not checked, and no multi-family tier is given; IMP88, edited and unverified), `abstain`, `drawing.pedigree_drawing`, `integration` (CaseSpec in, `StageResult` and provenance events out) and `shims`. Note that `genoarch_pedigree.validate` and `genoarch_pedigree.run` name the functions; import their modules with `from genoarch_pedigree.validate import ...`.
 
 ## Composition with the platform
 
@@ -115,7 +115,7 @@ Codes that appear in the spec's examples are used as written. Codes the spec doe
 
 ## UNVERIFIED and package picks
 
-Kinship class boundaries `2^-(d + 1.5)` (0.354, 0.177, 0.088, 0.044); the AR and X-linked default penetrance rows and their sensitivity grids; the Monte Carlo settings (400 samples, seed 16), the exact-enumeration limit (1024 patterns) and the elimination width limit (9 variables); the stage name `pedigree_segregation`; the shape of the drawing data and of `family_summary` (S16 and SI1 define neither); the online date of Jarvik 2016 used for the `jarvik-2016` ruleset start; the multi-family Jarvik tiers (not implemented). The four dated resource pins are the spec's.
+Kinship class boundaries `2^-(d + 1.5)` (0.354, 0.177, 0.088, 0.044); the AR and X-linked default penetrance rows and their sensitivity grids; the Monte Carlo settings (400 samples, seed 16), the exact-enumeration limit (1024 patterns) and the elimination width limit (9 variables); the stage name `pedigree_segregation`; the shape of the drawing data and of `family_summary` (S16 and SI1 define neither); the online date of Jarvik 2016 used for the `jarvik-2016` ruleset start; the multi-family Jarvik tiers (not implemented); in `multi_family.py` the basis `BASIS = "grid_worst_case"` (the end of the sensitivity grid that lies against the evidence, the rule `run` applies to one family) and `MIN_FAMILIES = 2`, both picks, with `basis="nominal"` as the other value. The four dated resource pins are the spec's.
 
 ## Tests
 
