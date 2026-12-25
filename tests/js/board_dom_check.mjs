@@ -399,8 +399,28 @@ test("when the embedded data fails its own check the page says so, builds nothin
   assert.deepEqual(p.log.net, []);
 });
 
-test("without the data file the auto start does nothing and does not throw", () => {
+test("without the data file the auto start builds no card and does not throw", () => {
   const dom = new JSDOM(HTML, { url: "http://127.0.0.1:8123/board.html", runScripts: "outside-only" });
   dom.window.eval(MOD_JS);
   assert.equal(dom.window.document.querySelectorAll(".bd-card").length, 0);
 });
+
+test("when the data script is gone, did not parse or left no data, the auto start says in the main area that the page could not start (V17-IMP35-001)", () => {
+  for (const how of ["missing", "null", "syntax error"]) {
+    const dom = new JSDOM(HTML, { url: "http://127.0.0.1:8123/board.html", runScripts: "outside-only" });
+    const w = dom.window;
+    const logged = [];
+    for (const m of ["log", "info", "warn", "error", "debug"]) w.console[m] = (...a) => logged.push(a.map(String).join(" "));
+    if (how === "null") w.GenoarchBoardData = null;
+    if (how === "syntax error") { try { w.eval("window.GenoarchBoardData = {"); } catch (e) { /* the file does not parse, as in a browser: the global is never set */ } }
+    w.eval(MOD_JS);
+    const body = w.document.getElementById("bd-body");
+    const status = body.querySelector(".bd-status");
+    assert.ok(status, `${how}: no message in the main area`);
+    assert.match(status.textContent, /^This page could not start: its embedded data failed its own check\. Nothing was loaded\. Research use only\.$/, how);
+    assert.equal(body.children.length, 1, how);
+    assert.equal(w.document.querySelectorAll(".bd-card").length, 0, how);
+    assert.deepEqual(logged, [], `${how}: nothing is logged`);
+  }
+});
+

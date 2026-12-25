@@ -429,7 +429,7 @@
   function boot() {
     const doc = root.document;
     if (!doc || !doc.getElementById("bd-main")) return null;
-    if (!root.GenoarchBoardData) return null;
+    // A data file that is gone (404), does not parse or left no global is the same failure as data that fails its check: initPage says so in the main area (V17-IMP35-001).
     return initPage(doc, root.GenoarchBoardData, { win: root });
   }
   if (typeof document !== "undefined" && root.document === document && !root.GenoarchBoardNoBoot) {
