@@ -35,15 +35,16 @@ class AuditEvent:
 
 
 def make_event(action: str, outcome: str, **detail: Any) -> AuditEvent:
-    """Build an event; detail values are turned into text and must then be tokens. Raises AuditRejected for anything else."""
-    if action not in ACTIONS:
-        raise AuditRejected(f"unregistered action {action!r}")
-    if outcome not in OUTCOMES:
+    """Build an event; detail values are turned into text and must then be tokens. Raises AuditRejected for anything else. The error text names the registry
+    and never prints the value that was given (VER15-28)."""
+    if not isinstance(action, str) or action not in ACTIONS:
+        raise AuditRejected("unregistered action")
+    if not isinstance(outcome, str) or outcome not in OUTCOMES:
         raise AuditRejected(f"outcome must be one of {OUTCOMES}")
     clean: Dict[str, str] = {}
     for key, value in detail.items():
         if key not in DETAIL_KEYS:
-            raise AuditRejected(f"detail key {key!r} is not registered")
+            raise AuditRejected("a detail key is not registered")
         text = str(value)
         if not TOKEN.fullmatch(text) or _IDENTIFIER_SHAPE.search(text):
             raise AuditRejected(f"detail value for {key!r} is not a plain token")

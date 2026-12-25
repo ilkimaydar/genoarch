@@ -53,8 +53,11 @@ MAX_WORDS = 40
 
 
 def render(code: str, **fields: Any) -> str:
-    """Fill the template of ``code``; an unknown code or a missing field raises."""
-    return TEMPLATES[code].format(**fields)
+    """Fill the template of ``code``; an unknown code or a missing field raises. The error for an unknown code has a fixed text and does not repeat it."""
+    template = TEMPLATES.get(code) if isinstance(code, str) else None
+    if template is None:
+        raise KeyError("no fixed text for this code")
+    return template.format(**fields)
 
 
 def fmt_int(value: int) -> str:
