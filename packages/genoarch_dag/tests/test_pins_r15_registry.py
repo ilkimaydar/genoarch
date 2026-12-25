@@ -5,7 +5,7 @@ printed by its refusal message, with no README sentence behind it: a change of s
 SYNTHETIC (invented names, no real data, no network).
 """
 import pytest
-from genoarch_dag import RegistryError, StageResult, StageSpec
+from genoarch_dag import Placement, RegistryError, StageResult, StageSpec
 
 
 def ok(ctx):
@@ -74,3 +74,27 @@ def test_a_resource_name_may_contain_a_dash():
     (the character class). The old suite accepted resources with colon, slash, at sign, dot and underscore but none with a dash."""
     name = "hf:org/my-model@v1-rc"
     assert spec(resources=(name,)).resources == (name,)
+
+
+# ---- numeric bounds and defaults ---------------------------------------------------------------------------------------------------------------
+def test_a_stage_may_declare_a_one_second_timeout_and_not_zero():
+    """timeout_s is an integer >= 1, and the refusal says so. Source: registry.py. The old suite refused 0 but never accepted 1, so a minimum of 2
+    stayed green."""
+    assert spec(timeout_s=1).timeout_s == 1
+    with pytest.raises(RegistryError, match=r"timeout_s must be an integer >= 1"):
+        spec(timeout_s=0)
+
+
+@pytest.mark.parametrize("key", ["rel", "abs"])
+def test_an_infinite_tolerance_is_refused(key):
+    """A tolerance bound must be a finite number >= 0 (the refusal says so; the README names only the keys rel and abs). An infinite bound would let
+    any difference pass as within tolerance. Source: registry.py. The old suite refused nan, a negative number, a boolean and a string, but not
+    infinity (a check that only looked for nan stayed green)."""
+    with pytest.raises(RegistryError, match="finite"):
+        spec(determinism_class="tolerance", tolerance={key: float("inf")})
+
+
+def test_a_stage_that_names_no_placement_is_placed_on_the_api_tier():
+    """Placement defaults to T1_API. Source: the StageSpec field default only; the README does not state it, so this pins the current value and a
+    change is a spec decision. The old suite never asserted the default (a default of T3_JOB stayed green)."""
+    assert spec().placement is Placement.T1_API
