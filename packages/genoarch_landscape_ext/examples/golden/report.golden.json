@@ -1,0 +1,284 @@
+{
+  "clinvar": {
+    "fetches": [
+      {
+        "gene": "GENE_B",
+        "n_requests": 2,
+        "n_rows": 16,
+        "n_total": 13,
+        "status": "ASSESSED",
+        "truncated": false
+      },
+      {
+        "gene": "GENE_D",
+        "n_requests": 2,
+        "n_rows": 16,
+        "n_total": 16,
+        "status": "ASSESSED",
+        "truncated": false
+      },
+      {
+        "gene": "GENE_E",
+        "n_requests": 2,
+        "n_rows": 5,
+        "n_total": 5,
+        "status": "ASSESSED",
+        "truncated": false
+      }
+    ],
+    "n_requests_sent": 6,
+    "request_audit_findings": []
+  },
+  "decisions": [
+    {
+      "decision_id": "D-S21-2",
+      "label": "DEFAULT_ASSUMED",
+      "recommended": "soft",
+      "register_id": "OD-086",
+      "setting": "stop_mode",
+      "value": "soft"
+    },
+    {
+      "decision_id": "D-S21-4",
+      "label": "DEFAULT_ASSUMED",
+      "recommended": "manual_export",
+      "register_id": "OD-087",
+      "setting": "oopd_acquisition",
+      "value": "manual_export"
+    },
+    {
+      "decision_id": "D-S21-5",
+      "label": "DEFAULT_ASSUMED",
+      "recommended": "static_dated_table",
+      "register_id": "OD-088",
+      "setting": "seed_policy",
+      "value": "static_dated_table"
+    },
+    {
+      "decision_id": "D-S21-7",
+      "label": "DEFAULT_ASSUMED",
+      "recommended": 9,
+      "register_id": "OD-089",
+      "setting": "cluster_max",
+      "value": 9
+    }
+  ],
+  "frames": [
+    {
+      "combination_rule": "largest_lower_bound",
+      "disease": "SYNTH:DIS_B",
+      "frame": {
+        "basis": "observed_count",
+        "label": "cluster",
+        "rule_id": "F2.some_observations"
+      },
+      "gene": "GENE_B",
+      "group_definition": "variant",
+      "hints": [
+        {
+          "code": "HAPLOSPECIFIC_MAY_WIDEN_POOL",
+          "refs": [
+            "UDL-04386",
+            "UDL-06276"
+          ]
+        }
+      ],
+      "message": "Frame label: cluster (rule F2.some_observations). Lower-bound count of independent reported observations for the exact variant: 4 in clinvar_gene_list on 2026-12-23. Absence from these sources does not show that no one else carries it. Research use only; not a treatment recommendation.",
+      "n_used": 4,
+      "per_variant": [
+        {
+          "index": 0,
+          "n_group_variants": 11,
+          "n_variant_observations": 4
+        }
+      ],
+      "status": "ASSESSED"
+    },
+    {
+      "combination_rule": "largest_lower_bound",
+      "disease": "SYNTH:DIS_D",
+      "frame": {
+        "basis": "observed_count",
+        "label": "broader",
+        "rule_id": "F3.many_observations"
+      },
+      "gene": "GENE_D",
+      "group_definition": "mechanism_group",
+      "hints": [],
+      "message": "Frame label: broader (rule F3.many_observations). Lower-bound count of independent reported observations for the mechanism group (distinct pathogenic or likely pathogenic variants with the same predicted consequence): 14 in clinvar_gene_list on 2026-12-23. Absence from these sources does not show that no one else carries it. Research use only; not a treatment recommendation.",
+      "n_used": 14,
+      "per_variant": [
+        {
+          "index": 0,
+          "n_group_variants": 14,
+          "n_variant_observations": 0
+        }
+      ],
+      "status": "ASSESSED"
+    },
+    {
+      "combination_rule": "largest_lower_bound",
+      "disease": "SYNTH:DIS_E",
+      "frame": {
+        "basis": "absence_in_scope",
+        "label": "individualized",
+        "rule_id": "F1.few_observations"
+      },
+      "gene": "GENE_E",
+      "group_definition": "variant",
+      "hints": [
+        {
+          "code": "HAPLOSPECIFIC_MAY_WIDEN_POOL",
+          "refs": [
+            "UDL-04386",
+            "UDL-06276"
+          ]
+        }
+      ],
+      "message": "Frame label: individualized (rule F1.few_observations). Lower-bound count of independent reported observations for the exact variant: 0 in clinvar_gene_list on 2026-12-23. Absence from these sources does not show that no one else carries it. Research use only; not a treatment recommendation.",
+      "n_used": 0,
+      "per_variant": [
+        {
+          "index": 0,
+          "n_group_variants": 3,
+          "n_variant_observations": 0
+        }
+      ],
+      "status": "ASSESSED"
+    }
+  ],
+  "gate": [
+    {
+      "acknowledged": false,
+      "context": "Context for SYNTH:DIS_A: a therapy record exists in the sources searched. The records are listed with their sources and dates, as sourced records. Research use only; not a treatment recommendation.",
+      "decisions": [
+        {
+          "decision_id": "D-S21-2",
+          "label": "DEFAULT_ASSUMED",
+          "recommended": "soft",
+          "register_id": "OD-086",
+          "setting": "stop_mode",
+          "value": "soft"
+        }
+      ],
+      "disease_id": "SYNTH:DIS_A",
+      "ignored_acknowledgements": 0,
+      "mode": "soft",
+      "needs_acknowledgement": false,
+      "notice": null,
+      "outcome": "proceed_with_context",
+      "rank": 1,
+      "reasons": [
+        "THERAPY_RECORDED"
+      ],
+      "step9_may_run": true
+    },
+    {
+      "acknowledged": false,
+      "context": null,
+      "decisions": [
+        {
+          "decision_id": "D-S21-2",
+          "label": "DEFAULT_ASSUMED",
+          "recommended": "soft",
+          "register_id": "OD-086",
+          "setting": "stop_mode",
+          "value": "soft"
+        }
+      ],
+      "disease_id": "SYNTH:DIS_B",
+      "ignored_acknowledgements": 0,
+      "mode": "soft",
+      "needs_acknowledgement": false,
+      "notice": null,
+      "outcome": "proceed",
+      "rank": 2,
+      "reasons": [],
+      "step9_may_run": true
+    },
+    {
+      "acknowledged": false,
+      "context": null,
+      "decisions": [
+        {
+          "decision_id": "D-S21-2",
+          "label": "DEFAULT_ASSUMED",
+          "recommended": "soft",
+          "register_id": "OD-086",
+          "setting": "stop_mode",
+          "value": "soft"
+        }
+      ],
+      "disease_id": "SYNTH:DIS_C_GROUP",
+      "ignored_acknowledgements": 0,
+      "mode": "soft",
+      "needs_acknowledgement": false,
+      "notice": "Disease mapping for SYNTH:DIS_C_GROUP is not fixed (several identifiers fit the disease). Step 9 continues and shows this notice beside its results. Research use only; not a treatment recommendation.",
+      "outcome": "stop_for_review",
+      "rank": 3,
+      "reasons": [
+        "AMBIGUOUS_MAPPING"
+      ],
+      "step9_may_run": true
+    }
+  ],
+  "oopd": {
+    "acquisition": "manual_export",
+    "exported": "2026-12-20",
+    "n_rows": 4,
+    "note": "export supplied by a person",
+    "queued_for_review": [],
+    "sha256": "a9eed12696ab1278ab117c24e84ce2a32cfc5e9ed0a460be5aa3718877324ca2",
+    "status": "ASSESSED"
+  },
+  "orphadata": {
+    "age_days": 22,
+    "contract_ok": [
+      true,
+      true
+    ],
+    "diff_first_to_last": {
+      "added": [
+        "SYNTH:ORPHA_9001",
+        "SYNTH:ORPHA_G200",
+        "SYNTH:ORPHA_M201"
+      ],
+      "epidemiology_changed": [
+        "SYNTH:ORPHA_2001"
+      ],
+      "gene_association_changed": [],
+      "removed": []
+    },
+    "fell_back": false,
+    "licence_note": "LICENCE: AI-use statement unread; UNVERIFIED",
+    "n_disorders": [
+      2,
+      5
+    ],
+    "used_released": "2026-12",
+    "used_version": "SYNTHETIC-2026-12"
+  },
+  "retrieved_date": "2026-12-23",
+  "seed": {
+    "completeness": {
+      "complete": false,
+      "n": 2,
+      "spec_n": 116
+    },
+    "differences": [],
+    "held_out": {
+      "in_both": [
+        "SYNTH:ORPHA_1001"
+      ],
+      "missing_from_seed": [
+        "SYNTH:ORPHA_5555"
+      ],
+      "n_held_out": 2,
+      "n_seed": 2
+    },
+    "licence_note": "LICENCE: confirm CC BY 4.0 (D-S21-5); UNVERIFIED",
+    "policy": "static_dated_table",
+    "second_keying_agrees": true
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}
