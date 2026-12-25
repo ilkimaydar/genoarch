@@ -1,0 +1,283 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "_label": "SYNTHETIC EXAMPLE. HPO ids and labels are real terms checked in OLS (HPO 2026-12-09). Every number, SYNTH: id, GENE_ symbol and run id is illustrative and is not engine output. No real patient.",
+  "case_proceed": {
+    "input": {
+      "case_id": "SYNTH-001",
+      "clinical_text": "Male infant with generalized hypotonia and global developmental delay from birth, a seizure at 4 months, and microcephaly. No hearing impairment.",
+      "hpo_terms": [
+        {
+          "id": "HP:0003623",
+          "source": "user"
+        }
+      ],
+      "alpha": 0.1,
+      "consent": {
+        "send_text_to_server": false
+      },
+      "config": {
+        "universe": "all",
+        "null_samples": 100,
+        "k_max": 10
+      }
+    },
+    "output": {
+      "provenance": {
+        "ontology_release": "v2026-09-01",
+        "annotation_release": "2026-09-02",
+        "index_sha256": "9ff8cc6bf2fa9d8bd64a65e56aecf49e15ca48e7d3eb10f1e20bd88c53aade02",
+        "engine": "0.1.0",
+        "calibration_run_id": "ILLUSTRATIVE-RUN",
+        "models": {
+          "lexical_matcher": "ILLUSTRATIVE-REVISION"
+        },
+        "as_of_date": "2026-12-23",
+        "releases_behind": 1
+      },
+      "s1a": {
+        "terms": [
+          {
+            "id": "HP:0001290",
+            "label": "Generalized hypotonia",
+            "assertion": "present",
+            "conf": 0.93,
+            "spans": [
+              [
+                17,
+                38
+              ]
+            ],
+            "extractors": [
+              "lexical"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "HP:0001263",
+            "label": "Global developmental delay",
+            "assertion": "present",
+            "conf": 0.95,
+            "spans": [
+              [
+                43,
+                69
+              ]
+            ],
+            "extractors": [
+              "lexical"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "HP:0001250",
+            "label": "Seizure",
+            "assertion": "present",
+            "conf": 0.96,
+            "spans": [
+              [
+                84,
+                91
+              ]
+            ],
+            "extractors": [
+              "lexical"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "HP:0000252",
+            "label": "Microcephaly",
+            "assertion": "present",
+            "conf": 0.97,
+            "spans": [
+              [
+                109,
+                121
+              ]
+            ],
+            "extractors": [
+              "lexical"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "HP:0000365",
+            "label": "Hearing impairment",
+            "assertion": "excluded",
+            "conf": 0.86,
+            "spans": [
+              [
+                126,
+                144
+              ]
+            ],
+            "extractors": [
+              "lexical"
+            ],
+            "needs_review": true
+          }
+        ]
+      },
+      "s1b": {
+        "present": [
+          "HP:0001290",
+          "HP:0001263",
+          "HP:0001250",
+          "HP:0000252"
+        ],
+        "absent": [
+          "HP:0000365"
+        ],
+        "passthrough": {
+          "inheritance": [],
+          "onset": [
+            "HP:0003623"
+          ],
+          "modifier": []
+        },
+        "folded": [],
+        "flags": [],
+        "unresolved": []
+      },
+      "s1c": {
+        "diseases": [
+          {
+            "id": "SYNTH:D1",
+            "name": "Synthetic disease one",
+            "posterior": 0.41
+          },
+          {
+            "id": "SYNTH:D2",
+            "name": "Synthetic disease two",
+            "posterior": 0.22
+          },
+          {
+            "id": "SYNTH:D3",
+            "name": "Synthetic disease three",
+            "posterior": 0.12
+          },
+          {
+            "id": "SYNTH:D4",
+            "name": "Synthetic disease four",
+            "posterior": 0.08
+          }
+        ],
+        "genes": [
+          {
+            "symbol": "GENE_A",
+            "posterior": 0.47
+          },
+          {
+            "symbol": "GENE_B",
+            "posterior": 0.19
+          }
+        ],
+        "uncertainty": {
+          "top1_posterior": 0.41,
+          "top1_margin": 0.19,
+          "entropy_bits": 2.6,
+          "no_known_gene_mass": 0.03
+        },
+        "open_world": {
+          "z": 0.4,
+          "p": 0.01,
+          "abstain": false
+        },
+        "rank_stability": 0.88,
+        "next_phenotypes": [
+          {
+            "id": "HP:0001999",
+            "label": "Abnormal facial shape",
+            "gain": 0.31
+          },
+          {
+            "id": "HP:0011097",
+            "label": "Epileptic spasm",
+            "gain": 0.24
+          }
+        ],
+        "hypotheses": []
+      },
+      "s1d": {
+        "verdict": "proceed",
+        "score": 0.81,
+        "threshold": 0.62,
+        "reason_code": "SET_WITHIN_KMAX",
+        "message": "",
+        "conformal_set": {
+          "diseases": [
+            "SYNTH:D1",
+            "SYNTH:D2",
+            "SYNTH:D3",
+            "SYNTH:D4"
+          ],
+          "genes": [
+            "GENE_A",
+            "GENE_B",
+            "GENE_C"
+          ],
+          "size": 4,
+          "alpha": 0.1,
+          "stratum": "text|n4-6|mid"
+        },
+        "next_evidence": [
+          {
+            "type": "phenotype",
+            "id": "HP:0001999",
+            "gain": 0.31
+          }
+        ],
+        "selection_record": {
+          "stratum": "text|n4-6|mid",
+          "n_cal": 412,
+          "q_hat": 0.93,
+          "alpha_spent": 0.1
+        }
+      }
+    }
+  },
+  "variant_b_abstain": {
+    "input": {
+      "case_id": "SYNTH-002",
+      "hpo_terms": [
+        {
+          "id": "HP:0001263",
+          "source": "user"
+        }
+      ],
+      "alpha": 0.1,
+      "consent": {
+        "send_text_to_server": false
+      }
+    },
+    "output_s1d": {
+      "verdict": "abstain",
+      "score": 0.12,
+      "threshold": 0.62,
+      "reason_code": "SET_TOO_LARGE",
+      "message": "These phenotypes do not separate the candidate diseases at your error budget (37 diseases remain plausible). Examining Seizure, Microcephaly or Hypotonia would narrow them most.",
+      "conformal_set": {
+        "size": 37,
+        "alpha": 0.1,
+        "stratum": "terms|n1-3|low"
+      },
+      "next_evidence": [
+        {
+          "type": "phenotype",
+          "id": "HP:0001250",
+          "gain": 0.42
+        },
+        {
+          "type": "phenotype",
+          "id": "HP:0000252",
+          "gain": 0.37
+        },
+        {
+          "type": "phenotype",
+          "id": "HP:0001252",
+          "gain": 0.33
+        }
+      ]
+    }
+  }
+}
