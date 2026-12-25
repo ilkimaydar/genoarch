@@ -1,0 +1,1886 @@
+{
+ "outputs": [
+  {
+   "abstentions": [],
+   "case_id": "SYNTH-IMP39-001",
+   "decision": "proceed_with_flags",
+   "direction": "increase",
+   "handoff": {
+    "s11": {
+     "blocked_rows": [
+      "allele_selective_reduction",
+      "total_reduction"
+     ],
+     "direction": "increase",
+     "mode": "direction_conditioned"
+    }
+   },
+   "mechanism": {
+    "consistency": [
+     {
+      "check": "S04 PVS1 not applied, or set includes LoF",
+      "ok": true
+     },
+     {
+      "check": "case variant class compatible with the assertion",
+      "ok": true
+     }
+    ],
+    "evidence": [
+     {
+      "asserted": [
+       "LoF"
+      ],
+      "level": "curated_gene_disease",
+      "pin": "OT 26.09",
+      "source": "gene2phenotype row via Open Targets evidences (directionOnTarget)",
+      "strength": "curated",
+      "used": true
+     }
+    ],
+    "set": [
+     "LoF"
+    ],
+    "tier": 2
+   },
+   "mechanism_map": {
+    "flags": [],
+    "labels": [],
+    "sensitivity": {
+     "constraint": {
+      "lof_oe_upper": 0.74,
+      "source": "mirrors S09 panels.constraint",
+      "threshold": 0.6,
+      "version": "OT 26.09"
+     },
+     "hi": {
+      "date": "2026-11-02",
+      "pin": "SYNTH-DOSAGE-2026-12-20",
+      "score": 30,
+      "state": "recessive"
+     },
+     "mave": {
+      "available": 0,
+      "used": false
+     },
+     "ts": {
+      "date": "2026-11-02",
+      "pin": "SYNTH-DOSAGE-2026-12-20",
+      "score": null,
+      "state": "not_curated"
+     }
+    },
+    "warnings": []
+   },
+   "modalities": {
+    "audit": [
+     {
+      "blocked_by": [],
+      "cells": {
+       "LoF": "+"
+      },
+      "conditions": {
+       "coding_sequence_fits_vector": false,
+       "delivery_feasible": null
+      },
+      "outcome": "not_applicable",
+      "row": "augment_or_replace",
+      "unmet": []
+     },
+     {
+      "blocked_by": [],
+      "cells": {
+       "LoF": "+"
+      },
+      "conditions": {
+       "residual_protein_or_premature_stop": true
+      },
+      "outcome": "supported",
+      "row": "potentiate_correct_readthrough",
+      "unmet": []
+     },
+     {
+      "blocked_by": [],
+      "cells": {
+       "LoF": "+"
+      },
+      "conditions": {
+       "frame_preserved_if_skipping": null,
+       "variant_alters_splicing_with_evidence": true
+      },
+      "outcome": "conditional",
+      "row": "redirect_splicing",
+      "unmet": [
+       "frame_preserved_if_skipping"
+      ]
+     },
+     {
+      "blocked_by": [
+       "LoF"
+      ],
+      "cells": {
+       "LoF": "x"
+      },
+      "conditions": {
+       "heterozygous": false,
+       "mutant_allele_distinguishable": null
+      },
+      "outcome": "blocked",
+      "row": "allele_selective_reduction",
+      "unmet": []
+     },
+     {
+      "blocked_by": [
+       "LoF"
+      ],
+      "cells": {
+       "LoF": "x"
+      },
+      "conditions": {
+       "partial_loss_tolerated": null
+      },
+      "outcome": "blocked",
+      "row": "total_reduction",
+      "unmet": []
+     },
+     {
+      "blocked_by": [],
+      "cells": {
+       "LoF": "+"
+      },
+      "conditions": {
+       "pathway_context_available": null
+      },
+      "outcome": "conditional",
+      "row": "substrate_or_pathway_offset",
+      "unmet": [
+       "pathway_context_available"
+      ]
+     }
+    ],
+    "blocked": [
+     "allele_selective_reduction",
+     "total_reduction"
+    ],
+    "conditional": [
+     {
+      "id": "redirect_splicing",
+      "unmet": [
+       "frame_preserved_if_skipping"
+      ]
+     },
+     {
+      "id": "substrate_or_pathway_offset",
+      "unmet": [
+       "pathway_context_available"
+      ]
+     }
+    ],
+    "facts": {
+     "coding_sequence_fits_vector": false,
+     "delivery_feasible": null,
+     "frame_preserved_if_skipping": null,
+     "heterozygous": false,
+     "mutant_allele_distinguishable": null,
+     "partial_loss_tolerated": null,
+     "pathway_context_available": null,
+     "residual_protein_or_premature_stop": true,
+     "variant_alters_splicing_with_evidence": true
+    },
+    "not_applicable": [
+     "augment_or_replace"
+    ],
+    "not_offered": [],
+    "supported": [
+     "potentiate_correct_readthrough"
+    ]
+   },
+   "negative_evidence": [
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_chemical_probe",
+     "consequence": "info",
+     "note": "Class C resource; the share-alike panel is off (owner decision D1).",
+     "scope": {
+      "resources": []
+     },
+     "status": "NOT_ASSESSED_LICENCE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_experimental_structure",
+     "consequence": "info",
+     "note": "No structure resolver output was supplied.",
+     "scope": {
+      "resources": []
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "not_expressed_in_affected_tissue",
+     "consequence": "info",
+     "scope": {
+      "resources": [
+       {
+        "name": "S06 expression_evidence",
+        "pin": "illustrative"
+       }
+      ],
+      "tissue": "UBERON:9999991"
+     },
+     "status": "PRESENT"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "not_expressed_in_affected_tissue",
+     "consequence": "info",
+     "scope": {
+      "resources": [
+       {
+        "name": "S06 expression_evidence",
+        "pin": "illustrative"
+       }
+      ],
+      "tissue": "UBERON:9999992"
+     },
+     "status": "PRESENT"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_mouse_phenotype_or_ortholog",
+     "consequence": "info",
+     "note": "Absence needs the ortholog resource, which is not in the S09 query set.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_clinical_precedent",
+     "consequence": "info",
+     "note": "Class C resource; the share-alike panel is off (owner decision D1).",
+     "scope": {
+      "resources": []
+     },
+     "status": "NOT_ASSESSED_LICENCE"
+    },
+    {
+     "affects": [
+      "augment_or_replace"
+     ],
+     "as_of": "2026-12-25",
+     "claim": "no_tractability_for_modality",
+     "consequence": "info",
+     "note": "No public resource scores tractability for replacement modalities.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [
+      "potentiate_correct_readthrough"
+     ],
+     "as_of": "2026-12-25",
+     "claim": "no_tractability_for_modality",
+     "consequence": "flag",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "CONFIRMED_ABSENT"
+    },
+    {
+     "affects": [
+      "redirect_splicing"
+     ],
+     "as_of": "2026-12-25",
+     "claim": "no_tractability_for_modality",
+     "consequence": "info",
+     "note": "No public resource scores tractability for oligonucleotide modalities.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [
+      "substrate_or_pathway_offset"
+     ],
+     "as_of": "2026-12-25",
+     "claim": "no_tractability_for_modality",
+     "consequence": "info",
+     "note": "No public resource scores tractability for small molecule modalities.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_safety_data",
+     "consequence": "flag",
+     "note": "Empty list is no information, not evidence of safety.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    }
+   ],
+   "notice": "Research use only; not a treatment recommendation.",
+   "oligo_criteria": {
+    "approaches": [
+     {
+      "approach": "splice_correction",
+      "assay_needed": true,
+      "basis": null,
+      "category": "partly_met",
+      "criteria": [
+       {
+        "by": "machine",
+        "id": "SYN-SC1",
+        "kind": "required",
+        "ref": "SYN-DOC-1 item 1",
+        "state": "met"
+       },
+       {
+        "by": "machine",
+        "id": "SYN-SC2",
+        "kind": "required",
+        "ref": "SYN-DOC-1 item 2",
+        "state": "met"
+       },
+       {
+        "by": "assessor",
+        "id": "SYN-SC3",
+        "kind": "assessor_only",
+        "ref": "SYN-DOC-1 item 3",
+        "state": "unknown"
+       }
+      ],
+      "functional_evidence": "not_searched"
+     },
+     {
+      "approach": "exon_skipping",
+      "assay_needed": false,
+      "basis": "insufficient",
+      "category": "cannot_assess",
+      "criteria": [
+       {
+        "by": "machine",
+        "id": "SYN-ES1",
+        "kind": "exclusion",
+        "ref": "SYN-DOC-1 item 4",
+        "state": "unknown"
+       },
+       {
+        "by": "machine",
+        "id": "SYN-ES2",
+        "kind": "required",
+        "ref": "SYN-DOC-1 item 5",
+        "state": "unknown"
+       },
+       {
+        "by": "assessor",
+        "id": "SYN-ES3",
+        "kind": "assessor_only",
+        "ref": "SYN-DOC-1 item 6",
+        "state": "unknown"
+       }
+      ],
+      "functional_evidence": "not_searched"
+     },
+     {
+      "approach": "rna_knockdown",
+      "assay_needed": false,
+      "basis": "molecular_unlikely",
+      "category": "not_met",
+      "criteria": [
+       {
+        "by": "machine",
+        "id": "SYN-KD1",
+        "kind": "required",
+        "ref": "SYN-DOC-1 item 7",
+        "state": "not_met"
+       },
+       {
+        "by": "machine",
+        "id": "SYN-KD2",
+        "kind": "exclusion",
+        "ref": "SYN-DOC-1 item 8",
+        "state": "met"
+       }
+      ],
+      "functional_evidence": "not_searched"
+     }
+    ],
+    "assessor": null,
+    "criteria_source": {
+     "dated": "2026-06-01",
+     "name": "SYNTHETIC placeholder criteria",
+     "version": "SYN-1"
+    },
+    "flags": [
+     "S09C-CLASS_MODE",
+     "S09C-ASSAY_NEEDED"
+    ],
+    "mode": "class",
+    "note_id": "criteria_scope_note",
+    "state": "prefill"
+   },
+   "panels": {
+    "constraint": {
+     "lof_oe_upper": 0.74,
+     "source": "Open Targets geneticConstraint (gnomAD)",
+     "threshold": 0.6,
+     "version": "OT 26.09"
+    },
+    "essentiality": {
+     "is_essential": false,
+     "source": "Open Targets isEssential (DepMap)"
+    },
+    "expression": {
+     "UBERON:9999991": {
+      "median_tpm": 12.0
+     },
+     "UBERON:9999992": {
+      "median_tpm": 3.0
+     }
+    },
+    "safety": [],
+    "structure": {
+     "source": "S10 structure_resolve",
+     "status": "not_assessable"
+    },
+    "tractability": [
+     {
+      "detail": "small molecule buckets all false",
+      "row": "potentiate_correct_readthrough",
+      "source": "Open Targets tractability",
+      "status": "assessed"
+     },
+     {
+      "detail": "no public resource scores oligonucleotide tractability",
+      "row": "redirect_splicing",
+      "source": "none",
+      "status": "not_assessable"
+     },
+     {
+      "detail": "no public resource scores this modality tractability",
+      "row": "substrate_or_pathway_offset",
+      "source": "none",
+      "status": "not_assessable"
+     },
+     {
+      "detail": "no public resource scores gene replacement tractability",
+      "row": "augment_or_replace",
+      "source": "none",
+      "status": "not_assessable"
+     }
+    ]
+   },
+   "reach_map": {
+    "cells": [
+     {
+      "conditions": [
+       {
+        "id": "tissue_in_documented_reach",
+        "state": "met",
+        "strength": "assumed"
+       },
+       {
+        "id": "cds_fits_vector",
+        "state": "unmet",
+        "strength": null
+       }
+      ],
+      "family": "replacement",
+      "flags": [
+       "S09B-CDS_EXCEEDS_CAPACITY",
+       "S09B-RULE_UNREVIEWED"
+      ],
+      "modality": "augment_or_replace",
+      "tissue": "UBERON:9999991",
+      "verdict": "conditional"
+     },
+     {
+      "conditions": [],
+      "family": "replacement",
+      "flags": [
+       "S09B-NO_RULE"
+      ],
+      "modality": "augment_or_replace",
+      "tissue": "UBERON:9999992",
+      "verdict": "not_assessable"
+     },
+     {
+      "conditions": [],
+      "family": "small_molecule",
+      "flags": [],
+      "modality": "potentiate_correct_readthrough",
+      "tissue": "UBERON:9999991",
+      "verdict": "not_assessable"
+     },
+     {
+      "conditions": [],
+      "family": "small_molecule",
+      "flags": [],
+      "modality": "potentiate_correct_readthrough",
+      "tissue": "UBERON:9999992",
+      "verdict": "not_assessable"
+     },
+     {
+      "conditions": [
+       {
+        "id": "tissue_in_documented_reach",
+        "state": "met",
+        "strength": "assumed"
+       },
+       {
+        "id": "target_expressed_in_tissue",
+        "state": "met",
+        "strength": null
+       }
+      ],
+      "family": "oligonucleotide",
+      "flags": [
+       "S09B-RULE_UNREVIEWED"
+      ],
+      "modality": "redirect_splicing",
+      "tissue": "UBERON:9999991",
+      "verdict": "conditional"
+     },
+     {
+      "conditions": [
+       {
+        "id": "tissue_in_documented_reach",
+        "state": "met",
+        "strength": "assumed"
+       },
+       {
+        "id": "target_expressed_in_tissue",
+        "state": "met",
+        "strength": null
+       }
+      ],
+      "family": "oligonucleotide",
+      "flags": [
+       "S09B-RULE_UNREVIEWED"
+      ],
+      "modality": "redirect_splicing",
+      "tissue": "UBERON:9999992",
+      "verdict": "conditional"
+     },
+     {
+      "conditions": [],
+      "family": "small_molecule",
+      "flags": [],
+      "modality": "substrate_or_pathway_offset",
+      "tissue": "UBERON:9999991",
+      "verdict": "not_assessable"
+     },
+     {
+      "conditions": [],
+      "family": "small_molecule",
+      "flags": [],
+      "modality": "substrate_or_pathway_offset",
+      "tissue": "UBERON:9999992",
+      "verdict": "not_assessable"
+     }
+    ],
+    "flags": [
+     "S09B-CDS_EXCEEDS_CAPACITY",
+     "S09B-RULE_UNREVIEWED",
+     "S09B-NO_RULE"
+    ],
+    "inputs": {
+     "cds_length_nt": 5400,
+     "vector_capacity_nt": 4700
+    },
+    "rule_table": {
+     "signed_on": null,
+     "state": "draft",
+     "version": "SYN-0.1"
+    }
+   },
+   "resources": [
+    {
+     "endpoint": "https://api.platform.opentargets.org/graphql",
+     "licence_class": "A",
+     "name": "Open Targets Platform GraphQL",
+     "released": "2026-09-17",
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "26.09"
+    },
+    {
+     "endpoint": "S20-07 weekly archive, read through 4c",
+     "licence_class": "D",
+     "name": "ClinGen dosage snapshot (via 4c)",
+     "released": null,
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "SYNTH-DOSAGE-2026-12-20"
+    },
+    {
+     "endpoint": "SB3 4c pinned file",
+     "licence_class": "A",
+     "name": "GenCC pin (via 4c)",
+     "released": "2026-12-18",
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "SYNTH-GENCC-2026-12-18"
+    },
+    {
+     "endpoint": "SF5 pinned annotation",
+     "licence_class": "A",
+     "name": "MANE Select annotation pin (SF5)",
+     "released": "2026-12-01",
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "SYNTH-MANE-PIN"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "curated_assertion",
+    "n_cal": null,
+    "q_hat": null,
+    "stage": "S09",
+    "stratum": "tier2|AR|stop_gained"
+   },
+   "target": {
+    "disease": {
+     "id": "SYNTH:DIS_3"
+    },
+    "gene": {
+     "ensembl": "SYNTH:GENE_C",
+     "symbol": "GENE_C"
+    }
+   },
+   "validity_gate": {
+    "flags": [],
+    "gate": "pass",
+    "ot_check": {
+     "agrees": true,
+     "compared": true
+    },
+    "pairs": [
+     {
+      "asof": "exact",
+      "assertions": [
+       {
+        "curated_on": "2023-03-01",
+        "panel": "SYN-GCEP-1",
+        "tier": "Strong"
+       }
+      ],
+      "disease_mondo": "SYNTH:DIS_3",
+      "headline": "Strong",
+      "moi": "AR",
+      "state": "OK"
+     }
+    ],
+    "pin": "SYNTH-GENCC-2026-12-18",
+    "source": "4c"
+   }
+  },
+  {
+   "abstentions": [],
+   "case_id": "SYNTH-IMP39-001",
+   "decision": "proceed_with_flags",
+   "direction": "increase",
+   "handoff": {
+    "s11": {
+     "blocked_rows": [
+      "allele_selective_reduction",
+      "total_reduction"
+     ],
+     "direction": "increase",
+     "mode": "direction_conditioned"
+    }
+   },
+   "mechanism": {
+    "consistency": [
+     {
+      "check": "S04 PVS1 not applied, or set includes LoF",
+      "ok": true
+     },
+     {
+      "check": "case variant class compatible with the assertion",
+      "ok": true
+     }
+    ],
+    "evidence": [
+     {
+      "asserted": [
+       "LoF"
+      ],
+      "date": "2025-09-15",
+      "level": "curated_gene_disease",
+      "pin": "SYNTH-DOSAGE-2026-12-20",
+      "source": "clingen dosage HI 3 via 4c",
+      "strength": "curated",
+      "used": true
+     }
+    ],
+    "set": [
+     "LoF"
+    ],
+    "tier": 2
+   },
+   "mechanism_map": {
+    "flags": [
+     "S09A-INCREASE_WITH_TS"
+    ],
+    "labels": [
+     {
+      "asserted": true,
+      "evidence_ref": "mechanism.evidence[0]",
+      "from_label_source": true,
+      "label": "HI",
+      "parent": "LoF",
+      "strength": "curated",
+      "tier": 2
+     },
+     {
+      "asserted": true,
+      "evidence_ref": null,
+      "from_label_source": false,
+      "label": "TS",
+      "parent": null,
+      "strength": "curated",
+      "tier": 2
+     }
+    ],
+    "sensitivity": {
+     "constraint": {
+      "lof_oe_upper": 0.31,
+      "source": "mirrors S09 panels.constraint",
+      "threshold": 0.6,
+      "version": "OT 26.09"
+     },
+     "hi": {
+      "date": "2025-09-15",
+      "pin": "SYNTH-DOSAGE-2026-12-20",
+      "score": 3,
+      "state": "sufficient"
+     },
+     "mave": {
+      "available": 2,
+      "used": false
+     },
+     "ts": {
+      "date": "2025-09-15",
+      "pin": "SYNTH-DOSAGE-2026-12-20",
+      "score": 3,
+      "state": "sufficient"
+     }
+    },
+    "warnings": [
+     {
+      "applies_to": [
+       "augment_or_replace"
+      ],
+      "code": "S09A-INCREASE_WITH_TS",
+      "text_id": "S09A-INCREASE_WITH_TS"
+     }
+    ]
+   },
+   "modalities": {
+    "audit": [
+     {
+      "blocked_by": [],
+      "cells": {
+       "LoF": "+"
+      },
+      "conditions": {
+       "coding_sequence_fits_vector": true,
+       "delivery_feasible": null
+      },
+      "outcome": "conditional",
+      "row": "augment_or_replace",
+      "unmet": [
+       "delivery_feasible"
+      ]
+     },
+     {
+      "blocked_by": [],
+      "cells": {
+       "LoF": "+"
+      },
+      "conditions": {
+       "residual_protein_or_premature_stop": true
+      },
+      "outcome": "supported",
+      "row": "potentiate_correct_readthrough",
+      "unmet": []
+     },
+     {
+      "blocked_by": [],
+      "cells": {
+       "LoF": "+"
+      },
+      "conditions": {
+       "frame_preserved_if_skipping": null,
+       "variant_alters_splicing_with_evidence": null
+      },
+      "outcome": "conditional",
+      "row": "redirect_splicing",
+      "unmet": [
+       "variant_alters_splicing_with_evidence",
+       "frame_preserved_if_skipping"
+      ]
+     },
+     {
+      "blocked_by": [
+       "LoF"
+      ],
+      "cells": {
+       "LoF": "x"
+      },
+      "conditions": {
+       "heterozygous": true,
+       "mutant_allele_distinguishable": null
+      },
+      "outcome": "blocked",
+      "row": "allele_selective_reduction",
+      "unmet": []
+     },
+     {
+      "blocked_by": [
+       "LoF"
+      ],
+      "cells": {
+       "LoF": "x"
+      },
+      "conditions": {
+       "partial_loss_tolerated": false
+      },
+      "outcome": "blocked",
+      "row": "total_reduction",
+      "unmet": []
+     },
+     {
+      "blocked_by": [],
+      "cells": {
+       "LoF": "+"
+      },
+      "conditions": {
+       "pathway_context_available": null
+      },
+      "outcome": "conditional",
+      "row": "substrate_or_pathway_offset",
+      "unmet": [
+       "pathway_context_available"
+      ]
+     }
+    ],
+    "blocked": [
+     "allele_selective_reduction",
+     "total_reduction"
+    ],
+    "conditional": [
+     {
+      "id": "augment_or_replace",
+      "unmet": [
+       "delivery_feasible"
+      ]
+     },
+     {
+      "id": "redirect_splicing",
+      "unmet": [
+       "variant_alters_splicing_with_evidence",
+       "frame_preserved_if_skipping"
+      ]
+     },
+     {
+      "id": "substrate_or_pathway_offset",
+      "unmet": [
+       "pathway_context_available"
+      ]
+     }
+    ],
+    "facts": {
+     "coding_sequence_fits_vector": true,
+     "delivery_feasible": null,
+     "frame_preserved_if_skipping": null,
+     "heterozygous": true,
+     "mutant_allele_distinguishable": null,
+     "partial_loss_tolerated": false,
+     "pathway_context_available": null,
+     "residual_protein_or_premature_stop": true,
+     "variant_alters_splicing_with_evidence": null
+    },
+    "not_applicable": [],
+    "not_offered": [],
+    "supported": [
+     "potentiate_correct_readthrough"
+    ]
+   },
+   "negative_evidence": [
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_chemical_probe",
+     "consequence": "info",
+     "note": "Class C resource; the share-alike panel is off (owner decision D1).",
+     "scope": {
+      "resources": []
+     },
+     "status": "NOT_ASSESSED_LICENCE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_experimental_structure",
+     "consequence": "info",
+     "note": "No structure resolver output was supplied.",
+     "scope": {
+      "resources": []
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "not_expressed_in_affected_tissue",
+     "consequence": "info",
+     "scope": {
+      "resources": [
+       {
+        "name": "S06 expression_evidence",
+        "pin": "illustrative"
+       }
+      ],
+      "tissue": "UBERON:9999991"
+     },
+     "status": "PRESENT"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_mouse_phenotype_or_ortholog",
+     "consequence": "info",
+     "note": "Absence needs the ortholog resource, which is not in the S09 query set.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_clinical_precedent",
+     "consequence": "info",
+     "note": "Class C resource; the share-alike panel is off (owner decision D1).",
+     "scope": {
+      "resources": []
+     },
+     "status": "NOT_ASSESSED_LICENCE"
+    },
+    {
+     "affects": [
+      "augment_or_replace"
+     ],
+     "as_of": "2026-12-25",
+     "claim": "no_tractability_for_modality",
+     "consequence": "info",
+     "note": "No public resource scores tractability for replacement modalities.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [
+      "potentiate_correct_readthrough"
+     ],
+     "as_of": "2026-12-25",
+     "claim": "no_tractability_for_modality",
+     "consequence": "flag",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "CONFIRMED_ABSENT"
+    },
+    {
+     "affects": [
+      "redirect_splicing"
+     ],
+     "as_of": "2026-12-25",
+     "claim": "no_tractability_for_modality",
+     "consequence": "info",
+     "note": "No public resource scores tractability for oligonucleotide modalities.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [
+      "substrate_or_pathway_offset"
+     ],
+     "as_of": "2026-12-25",
+     "claim": "no_tractability_for_modality",
+     "consequence": "info",
+     "note": "No public resource scores tractability for small molecule modalities.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_safety_data",
+     "consequence": "flag",
+     "note": "Empty list is no information, not evidence of safety.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    }
+   ],
+   "notice": "Research use only; not a treatment recommendation.",
+   "oligo_criteria": {
+    "approaches": [
+     {
+      "approach": "splice_correction",
+      "assay_needed": false,
+      "basis": "molecular_unlikely",
+      "category": "not_met",
+      "criteria": [
+       {
+        "by": "machine",
+        "id": "SYN-SC1",
+        "kind": "required",
+        "ref": "SYN-DOC-1 item 1",
+        "state": "not_met"
+       },
+       {
+        "by": "machine",
+        "id": "SYN-SC2",
+        "kind": "required",
+        "ref": "SYN-DOC-1 item 2",
+        "state": "not_met"
+       },
+       {
+        "by": "assessor",
+        "id": "SYN-SC3",
+        "kind": "assessor_only",
+        "ref": "SYN-DOC-1 item 3",
+        "state": "unknown"
+       }
+      ],
+      "functional_evidence": "not_searched"
+     },
+     {
+      "approach": "exon_skipping",
+      "assay_needed": false,
+      "basis": "insufficient",
+      "category": "cannot_assess",
+      "criteria": [
+       {
+        "by": "machine",
+        "id": "SYN-ES1",
+        "kind": "exclusion",
+        "ref": "SYN-DOC-1 item 4",
+        "state": "unknown"
+       },
+       {
+        "by": "machine",
+        "id": "SYN-ES2",
+        "kind": "required",
+        "ref": "SYN-DOC-1 item 5",
+        "state": "unknown"
+       },
+       {
+        "by": "assessor",
+        "id": "SYN-ES3",
+        "kind": "assessor_only",
+        "ref": "SYN-DOC-1 item 6",
+        "state": "unknown"
+       }
+      ],
+      "functional_evidence": "not_searched"
+     },
+     {
+      "approach": "rna_knockdown",
+      "assay_needed": false,
+      "basis": "molecular_exclusion",
+      "category": "not_met",
+      "criteria": [
+       {
+        "by": "machine",
+        "id": "SYN-KD1",
+        "kind": "required",
+        "ref": "SYN-DOC-1 item 7",
+        "state": "not_met"
+       },
+       {
+        "by": "machine",
+        "id": "SYN-KD2",
+        "kind": "exclusion",
+        "ref": "SYN-DOC-1 item 8",
+        "state": "not_met"
+       }
+      ],
+      "functional_evidence": "not_searched"
+     }
+    ],
+    "assessor": null,
+    "criteria_source": {
+     "dated": "2026-06-01",
+     "name": "SYNTHETIC placeholder criteria",
+     "version": "SYN-1"
+    },
+    "flags": [
+     "S09C-CLASS_MODE"
+    ],
+    "mode": "class",
+    "note_id": "criteria_scope_note",
+    "state": "prefill"
+   },
+   "panels": {
+    "constraint": {
+     "lof_oe_upper": 0.31,
+     "source": "Open Targets geneticConstraint (gnomAD)",
+     "threshold": 0.6,
+     "version": "OT 26.09"
+    },
+    "essentiality": {
+     "is_essential": false,
+     "source": "Open Targets isEssential (DepMap)"
+    },
+    "expression": {
+     "UBERON:9999991": {
+      "median_tpm": 8.0
+     }
+    },
+    "safety": [],
+    "structure": {
+     "source": "S10 structure_resolve",
+     "status": "not_assessable"
+    },
+    "tractability": [
+     {
+      "detail": "small molecule buckets all false",
+      "row": "potentiate_correct_readthrough",
+      "source": "Open Targets tractability",
+      "status": "assessed"
+     },
+     {
+      "detail": "no public resource scores gene replacement tractability",
+      "row": "augment_or_replace",
+      "source": "none",
+      "status": "not_assessable"
+     },
+     {
+      "detail": "no public resource scores oligonucleotide tractability",
+      "row": "redirect_splicing",
+      "source": "none",
+      "status": "not_assessable"
+     },
+     {
+      "detail": "no public resource scores this modality tractability",
+      "row": "substrate_or_pathway_offset",
+      "source": "none",
+      "status": "not_assessable"
+     }
+    ]
+   },
+   "reach_map": {
+    "cells": [
+     {
+      "conditions": [
+       {
+        "id": "tissue_in_documented_reach",
+        "state": "met",
+        "strength": "assumed"
+       },
+       {
+        "id": "cds_fits_vector",
+        "state": "met",
+        "strength": null
+       }
+      ],
+      "family": "replacement",
+      "flags": [
+       "S09B-RULE_UNREVIEWED"
+      ],
+      "modality": "augment_or_replace",
+      "tissue": "UBERON:9999991",
+      "verdict": "conditional"
+     },
+     {
+      "conditions": [],
+      "family": "small_molecule",
+      "flags": [],
+      "modality": "potentiate_correct_readthrough",
+      "tissue": "UBERON:9999991",
+      "verdict": "not_assessable"
+     },
+     {
+      "conditions": [
+       {
+        "id": "tissue_in_documented_reach",
+        "state": "met",
+        "strength": "assumed"
+       },
+       {
+        "id": "target_expressed_in_tissue",
+        "state": "met",
+        "strength": null
+       }
+      ],
+      "family": "oligonucleotide",
+      "flags": [
+       "S09B-RULE_UNREVIEWED"
+      ],
+      "modality": "redirect_splicing",
+      "tissue": "UBERON:9999991",
+      "verdict": "conditional"
+     },
+     {
+      "conditions": [],
+      "family": "small_molecule",
+      "flags": [],
+      "modality": "substrate_or_pathway_offset",
+      "tissue": "UBERON:9999991",
+      "verdict": "not_assessable"
+     }
+    ],
+    "flags": [
+     "S09B-RULE_UNREVIEWED"
+    ],
+    "inputs": {
+     "cds_length_nt": 3100,
+     "vector_capacity_nt": 4700
+    },
+    "rule_table": {
+     "signed_on": null,
+     "state": "draft",
+     "version": "SYN-0.1"
+    }
+   },
+   "resources": [
+    {
+     "endpoint": "https://api.platform.opentargets.org/graphql",
+     "licence_class": "A",
+     "name": "Open Targets Platform GraphQL",
+     "released": "2026-09-17",
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "26.09"
+    },
+    {
+     "endpoint": "S20-07 weekly archive, read through 4c",
+     "licence_class": "D",
+     "name": "ClinGen dosage snapshot (via 4c)",
+     "released": null,
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "SYNTH-DOSAGE-2026-12-20"
+    },
+    {
+     "endpoint": "SB3 4c pinned file",
+     "licence_class": "A",
+     "name": "GenCC pin (via 4c)",
+     "released": "2026-12-18",
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "SYNTH-GENCC-2026-12-18"
+    },
+    {
+     "endpoint": "SF5 pinned annotation",
+     "licence_class": "A",
+     "name": "MANE Select annotation pin (SF5)",
+     "released": "2026-12-01",
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "SYNTH-MANE-PIN"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "curated_assertion",
+    "n_cal": null,
+    "q_hat": null,
+    "stage": "S09",
+    "stratum": "tier2|AD|frameshift_variant"
+   },
+   "target": {
+    "disease": {
+     "id": "SYNTH:DIS_4"
+    },
+    "gene": {
+     "ensembl": "SYNTH:GENE_D",
+     "symbol": "GENE_D"
+    }
+   },
+   "validity_gate": {
+    "flags": [
+     "S09D-SOURCE_DISAGREE"
+    ],
+    "gate": "pass",
+    "ot_check": {
+     "agrees": false,
+     "compared": true
+    },
+    "pairs": [
+     {
+      "asof": "exact",
+      "assertions": [
+       {
+        "curated_on": "2024-02-14",
+        "panel": "SYN-GCEP-3",
+        "tier": "Definitive"
+       }
+      ],
+      "disease_mondo": "SYNTH:DIS_4",
+      "headline": "Definitive",
+      "moi": "AD",
+      "state": "OK"
+     }
+    ],
+    "pin": "SYNTH-GENCC-2026-12-18",
+    "source": "4c"
+   }
+  },
+  {
+   "abstentions": [
+    {
+     "code": "VALIDITY_CONFLICT",
+     "message": "Curators disagree about GENE_A and synthetic dominant syndrome 1 (Strong, SYN-GCEP-2, 2023-03-01; Limited, SYN-PANEL-B, 2024-05-20); no single tier is shown. This platform gives no direction or modality for the pair. Direction-free context is shown with sources and dates. Research use only; not a treatment recommendation.",
+     "reason": "evidence_conflict",
+     "resolves_with": [
+      {
+       "action": "new_curation",
+       "separates": "n/a",
+       "text": "a new curation of the gene and disease pair"
+      },
+      {
+       "action": "stated_disease_moi",
+       "separates": "n/a",
+       "text": "a stated disease and mode of inheritance"
+      }
+     ]
+    }
+   ],
+   "case_id": "SYNTH-IMP39-001",
+   "decision": "abstain",
+   "direction": "undetermined",
+   "handoff": {
+    "s11": {
+     "blocked_rows": [],
+     "direction": "undetermined",
+     "mode": "none"
+    }
+   },
+   "mechanism": {
+    "consistency": [],
+    "evidence": [],
+    "set": [],
+    "tier": null
+   },
+   "modalities": {
+    "blocked": [],
+    "conditional": [],
+    "facts": {},
+    "not_applicable": [],
+    "not_offered": [],
+    "supported": []
+   },
+   "negative_evidence": [
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_chemical_probe",
+     "consequence": "info",
+     "note": "Class C resource; the share-alike panel is off (owner decision D1).",
+     "scope": {
+      "resources": []
+     },
+     "status": "NOT_ASSESSED_LICENCE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_experimental_structure",
+     "consequence": "info",
+     "note": "No structure resolver output was supplied.",
+     "scope": {
+      "resources": []
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "not_expressed_in_affected_tissue",
+     "consequence": "info",
+     "note": "The tissue is not covered by the expression data.",
+     "scope": {
+      "resources": [
+       {
+        "name": "S06 expression_evidence",
+        "pin": "UNPINNED"
+       }
+      ],
+      "tissue": "UBERON:9999991"
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_mouse_phenotype_or_ortholog",
+     "consequence": "info",
+     "note": "Absence needs the ortholog resource, which is not in the S09 query set.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_clinical_precedent",
+     "consequence": "info",
+     "note": "Class C resource; the share-alike panel is off (owner decision D1).",
+     "scope": {
+      "resources": []
+     },
+     "status": "NOT_ASSESSED_LICENCE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_safety_data",
+     "consequence": "flag",
+     "note": "Empty list is no information, not evidence of safety.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    }
+   ],
+   "notice": "Research use only; not a treatment recommendation.",
+   "panels": {
+    "constraint": {
+     "lof_oe_upper": 0.8,
+     "source": "Open Targets geneticConstraint (gnomAD)",
+     "threshold": 0.6,
+     "version": "OT 26.09"
+    },
+    "context_only": true,
+    "essentiality": {
+     "is_essential": false,
+     "source": "Open Targets isEssential (DepMap)"
+    },
+    "expression": {
+     "UBERON:9999991": {
+      "covered": null,
+      "median_tpm": null
+     }
+    },
+    "structure": {
+     "source": "S10 structure_resolve",
+     "status": "not_assessable"
+    }
+   },
+   "resources": [
+    {
+     "endpoint": "https://api.platform.opentargets.org/graphql",
+     "licence_class": "A",
+     "name": "Open Targets Platform GraphQL",
+     "released": "2026-09-17",
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "26.09"
+    },
+    {
+     "endpoint": "S20-07 weekly archive, read through 4c",
+     "licence_class": "D",
+     "name": "ClinGen dosage snapshot (via 4c)",
+     "released": null,
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "SYNTH-DOSAGE-2026-12-20"
+    },
+    {
+     "endpoint": "SB3 4c pinned file",
+     "licence_class": "A",
+     "name": "GenCC pin (via 4c)",
+     "released": "2026-12-18",
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "SYNTH-GENCC-2026-12-18"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "n_cal": null,
+    "q_hat": null,
+    "stage": "S09",
+    "stratum": "gate_hold"
+   },
+   "target": {
+    "disease": {
+     "id": "SYNTH:DIS_1"
+    },
+    "gene": {
+     "ensembl": "SYNTH:GENE_A",
+     "symbol": "GENE_A"
+    }
+   },
+   "validity_gate": {
+    "flags": [],
+    "gate": "hold",
+    "ot_check": {
+     "agrees": null,
+     "compared": false
+    },
+    "pairs": [
+     {
+      "asof": "exact",
+      "assertions": [
+       {
+        "curated_on": "2023-03-01",
+        "panel": "SYN-GCEP-2",
+        "tier": "Strong"
+       },
+       {
+        "curated_on": "2024-05-20",
+        "panel": "SYN-PANEL-B",
+        "tier": "Limited"
+       }
+      ],
+      "disease_mondo": "SYNTH:DIS_1",
+      "headline": null,
+      "moi": "AD",
+      "state": "CONFLICT"
+     }
+    ],
+    "pin": "SYNTH-GENCC-2026-12-18",
+    "source": "4c"
+   }
+  },
+  {
+   "abstentions": [
+    {
+     "code": "MECHANISM_CONFLICT",
+     "message": "Direction of effect not established for GENE_B in synthetic syndrome 2. Public evidence conflicts (LoF, GoF), so this platform will not say whether GENE_B activity should be raised or lowered, and it has skipped compound retrieval that depends on that direction. Direction-independent gene context is shown with sources and dates, and the evidence that would resolve this is listed below. Research use only; not a treatment recommendation.",
+     "reason": "evidence_conflict",
+     "resolves_with": [
+      {
+       "action": "functional_evidence_with_direction",
+       "separates": "any pair",
+       "text": "functional evidence with a stated direction for the case variant"
+      },
+      {
+       "action": "affected_truncating_carriers",
+       "separates": "LoF versus non-LoF",
+       "text": "affected carriers with truncating variants in this gene (tests haploinsufficiency)"
+      },
+      {
+       "action": "curated_mechanism_record",
+       "separates": "any pair",
+       "text": "a curated gene-disease record that states the mechanism"
+      }
+     ]
+    }
+   ],
+   "case_id": "SYNTH-IMP39-001",
+   "decision": "abstain",
+   "direction": "undetermined",
+   "handoff": {
+    "s11": {
+     "blocked_rows": [],
+     "direction": "undetermined",
+     "mode": "none"
+    }
+   },
+   "mechanism": {
+    "consistency": [],
+    "evidence": [
+     {
+      "asserted": [
+       "LoF",
+       "GoF"
+      ],
+      "level": "constraint_prior",
+      "source": "S09 learned model SYNTH-LEARNED-0",
+      "strength": "learned",
+      "used": true
+     }
+    ],
+    "set": [
+     "LoF",
+     "GoF"
+    ],
+    "tier": 3
+   },
+   "modalities": {
+    "blocked": [],
+    "conditional": [],
+    "facts": {},
+    "not_applicable": [],
+    "not_offered": [],
+    "supported": []
+   },
+   "negative_evidence": [
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_chemical_probe",
+     "consequence": "info",
+     "note": "Class C resource; the share-alike panel is off (owner decision D1).",
+     "scope": {
+      "resources": []
+     },
+     "status": "NOT_ASSESSED_LICENCE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_experimental_structure",
+     "consequence": "info",
+     "note": "No structure resolver output was supplied.",
+     "scope": {
+      "resources": []
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "not_expressed_in_affected_tissue",
+     "consequence": "info",
+     "note": "The tissue is not covered by the expression data.",
+     "scope": {
+      "resources": [
+       {
+        "name": "S06 expression_evidence",
+        "pin": "UNPINNED"
+       }
+      ],
+      "tissue": "UBERON:9999991"
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_mouse_phenotype_or_ortholog",
+     "consequence": "info",
+     "note": "Absence needs the ortholog resource, which is not in the S09 query set.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_clinical_precedent",
+     "consequence": "info",
+     "note": "Class C resource; the share-alike panel is off (owner decision D1).",
+     "scope": {
+      "resources": []
+     },
+     "status": "NOT_ASSESSED_LICENCE"
+    },
+    {
+     "affects": [],
+     "as_of": "2026-12-25",
+     "claim": "no_safety_data",
+     "consequence": "flag",
+     "note": "Empty list is no information, not evidence of safety.",
+     "scope": {
+      "resources": [
+       {
+        "name": "Open Targets Platform GraphQL",
+        "pin": "26.09"
+       }
+      ]
+     },
+     "status": "NOT_ASSESSABLE"
+    }
+   ],
+   "notice": "Research use only; not a treatment recommendation.",
+   "panels": {
+    "constraint": {
+     "lof_oe_upper": 0.8,
+     "source": "Open Targets geneticConstraint (gnomAD)",
+     "threshold": 0.6,
+     "version": "OT 26.09"
+    },
+    "context_only": true,
+    "essentiality": {
+     "is_essential": false,
+     "source": "Open Targets isEssential (DepMap)"
+    },
+    "expression": {
+     "UBERON:9999991": {
+      "covered": null,
+      "median_tpm": null
+     }
+    },
+    "structure": {
+     "source": "S10 structure_resolve",
+     "status": "not_assessable"
+    }
+   },
+   "resources": [
+    {
+     "endpoint": "https://api.platform.opentargets.org/graphql",
+     "licence_class": "A",
+     "name": "Open Targets Platform GraphQL",
+     "released": "2026-09-17",
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "26.09"
+    },
+    {
+     "endpoint": "S20-07 weekly archive, read through 4c",
+     "licence_class": "D",
+     "name": "ClinGen dosage snapshot (via 4c)",
+     "released": null,
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "SYNTH-DOSAGE-2026-12-20"
+    },
+    {
+     "endpoint": "SB3 4c pinned file",
+     "licence_class": "A",
+     "name": "GenCC pin (via 4c)",
+     "released": "2026-12-18",
+     "retrieved_utc": "2026-12-25T00:00:00Z",
+     "version": "SYNTH-GENCC-2026-12-18"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": 0.1,
+    "guarantee": "class_conditional",
+    "n_cal": {
+     "DN": 48,
+     "GoF": 61,
+     "LoF": 212
+    },
+    "q_hat": {
+     "DN": 0.81,
+     "GoF": 0.78,
+     "LoF": 0.62
+    },
+    "stage": "S09",
+    "stratum": "tier3|unknown|missense_variant"
+   },
+   "target": {
+    "disease": {
+     "id": "SYNTH:DIS_2"
+    },
+    "gene": {
+     "ensembl": "SYNTH:GENE_B",
+     "symbol": "GENE_B"
+    }
+   },
+   "validity_gate": {
+    "flags": [
+     "S09D-NOTICE_UNCURATED"
+    ],
+    "gate": "pass_with_notice",
+    "ot_check": {
+     "agrees": null,
+     "compared": false
+    },
+    "pairs": [
+     {
+      "asof": "exact",
+      "assertions": [],
+      "disease_mondo": "SYNTH:DIS_2",
+      "headline": null,
+      "moi": null,
+      "state": "UNKNOWN"
+     }
+    ],
+    "pin": "SYNTH-GENCC-2026-12-18",
+    "source": "4c"
+   }
+  }
+ ],
+ "source": "genoarch_target/examples/golden_output.json",
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}
