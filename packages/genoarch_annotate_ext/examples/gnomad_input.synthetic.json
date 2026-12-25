@@ -1,0 +1,311 @@
+{
+  "as_of": "2026-12-23",
+  "build": "GRCh38",
+  "label": "SYNTHETIC. Invented counts and an invented schema shape.",
+  "schema": {
+    "queryType": {
+      "name": "Query"
+    },
+    "types": [
+      {
+        "fields": [
+          {
+            "args": [
+              {
+                "name": "variantId"
+              },
+              {
+                "name": "dataset"
+              }
+            ],
+            "name": "variant",
+            "type": {
+              "kind": "OBJECT",
+              "name": "Variant",
+              "ofType": null
+            }
+          }
+        ],
+        "kind": "OBJECT",
+        "name": "Query"
+      },
+      {
+        "fields": [
+          {
+            "args": [],
+            "name": "variant_id",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            }
+          },
+          {
+            "args": [],
+            "name": "joint",
+            "type": {
+              "kind": "OBJECT",
+              "name": "Block",
+              "ofType": null
+            }
+          },
+          {
+            "args": [],
+            "name": "exome",
+            "type": {
+              "kind": "OBJECT",
+              "name": "Block",
+              "ofType": null
+            }
+          },
+          {
+            "args": [],
+            "name": "genome",
+            "type": {
+              "kind": "OBJECT",
+              "name": "Block",
+              "ofType": null
+            }
+          }
+        ],
+        "kind": "OBJECT",
+        "name": "Variant"
+      },
+      {
+        "fields": [
+          {
+            "args": [],
+            "name": "ac",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            }
+          },
+          {
+            "args": [],
+            "name": "an",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            }
+          },
+          {
+            "args": [],
+            "name": "populations",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "Population",
+                "ofType": null
+              }
+            }
+          }
+        ],
+        "kind": "OBJECT",
+        "name": "Block"
+      },
+      {
+        "fields": [
+          {
+            "args": [],
+            "name": "id",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            }
+          },
+          {
+            "args": [],
+            "name": "ac",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            }
+          },
+          {
+            "args": [],
+            "name": "an",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            }
+          },
+          {
+            "args": [],
+            "name": "ac_hom",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            }
+          }
+        ],
+        "kind": "OBJECT",
+        "name": "Population"
+      }
+    ]
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "variants": {
+    "2-200000200-G-A": {
+      "exome": null,
+      "genome": null,
+      "joint": {
+        "ac": 306,
+        "ac_hom": 0,
+        "an": 129000,
+        "faf95": null,
+        "populations": [
+          {
+            "ac": 6,
+            "ac_hom": 0,
+            "an": 9000,
+            "id": "mid"
+          },
+          {
+            "ac": 300,
+            "ac_hom": 0,
+            "an": 120000,
+            "id": "nfe"
+          }
+        ]
+      },
+      "variant_id": "2-200000200-G-A"
+    },
+    "3-300000300-T-C": {
+      "exome": null,
+      "genome": null,
+      "joint": {
+        "ac": 2,
+        "ac_hom": 0,
+        "an": 9000,
+        "faf95": null,
+        "populations": [
+          {
+            "ac": 2,
+            "ac_hom": 0,
+            "an": 9000,
+            "id": "mid"
+          }
+        ]
+      },
+      "variant_id": "3-300000300-T-C"
+    },
+    "3-300000900-G-A": {
+      "exome": {
+        "ac": 0,
+        "ac_hom": 0,
+        "an": 9000,
+        "faf95": null,
+        "populations": [
+          {
+            "ac": 0,
+            "ac_hom": 0,
+            "an": 9000,
+            "id": "mid"
+          }
+        ]
+      },
+      "genome": null,
+      "joint": null,
+      "variant_id": "3-300000900-G-A"
+    },
+    "5-500000500-A-G": null,
+    "6-600000600-A-G": {
+      "exome": {
+        "ac": 1,
+        "ac_hom": 0,
+        "an": 5000,
+        "faf95": null,
+        "populations": [
+          {
+            "ac": 1,
+            "ac_hom": 0,
+            "an": 5000,
+            "id": "mid"
+          }
+        ]
+      },
+      "genome": {
+        "ac": 1,
+        "ac_hom": 0,
+        "an": 4000,
+        "faf95": null,
+        "populations": [
+          {
+            "ac": 1,
+            "ac_hom": 0,
+            "an": 4000,
+            "id": "mid"
+          }
+        ]
+      },
+      "joint": null,
+      "variant_id": "6-600000600-A-G"
+    },
+    "7-100000100-C-T": {
+      "exome": null,
+      "genome": null,
+      "joint": {
+        "ac": 0,
+        "ac_hom": 0,
+        "an": 1209000,
+        "faf95": null,
+        "populations": [
+          {
+            "ac": 0,
+            "ac_hom": 0,
+            "an": 9000,
+            "id": "mid"
+          },
+          {
+            "ac": 0,
+            "ac_hom": 0,
+            "an": 1200000,
+            "id": "nfe"
+          }
+        ]
+      },
+      "variant_id": "7-100000100-C-T"
+    },
+    "8-800000800-C-A": {
+      "exome": null,
+      "genome": null,
+      "joint": {
+        "ac": 3,
+        "ac_hom": 0,
+        "an": 20000,
+        "faf95": null,
+        "populations": [
+          {
+            "ac": 3,
+            "ac_hom": 0,
+            "an": 9000,
+            "id": "mid"
+          },
+          {
+            "ac": 0,
+            "ac_hom": 0,
+            "an": 1000,
+            "id": "zzz"
+          }
+        ]
+      },
+      "variant_id": "8-800000800-C-A"
+    }
+  },
+  "variants_asked": [
+    "7-100000100-C-T",
+    "2-200000200-G-A",
+    "3-300000300-T-C",
+    "3-300000900-G-A",
+    "5-500000500-A-G"
+  ]
+}
