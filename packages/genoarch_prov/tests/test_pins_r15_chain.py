@@ -37,3 +37,22 @@ def test_a_run_id_may_carry_dot_colon_and_dash_and_start_with_a_digit_or_a_capit
     digits and underscores that start with a lower-case letter (removing the dot, the colon, the dash, the digits or the capitals stayed green)."""
     event = log.append("run_started", run_id=run_id, at=AT)
     assert event["run_id"] == run_id and verify_chain(log.path).ok, what
+
+
+# ---- stage -------------------------------------------------------------------------------------------------------------------------------------
+def test_a_stage_may_have_63_characters_and_not_64(log):
+    """stage matches [a-z][a-z0-9_]{0,62}, so 63 characters is the longest stage name. Source: the README event-format table and chain.py. The old suite
+    refused 64 characters but wrote no stage of 63 (a longest stage of 62 characters stayed green)."""
+    longest = "s" * 63
+    event = log.append("stage_started", run_id="run_t0", at=AT, stage=longest)
+    assert event["stage"] == longest and verify_chain(log.path).ok
+    with pytest.raises(EventRejected):
+        log.append("stage_succeeded", run_id="run_t0", at=AT, stage=longest + "s")
+    assert log.count == 1
+
+
+@pytest.mark.parametrize("stage", ["stage_2", "s2", "a1b2_c3"])
+def test_a_stage_may_contain_digits_after_its_first_letter(log, stage):
+    """The stage class is [a-z] for the first character and [a-z0-9_] after it, so names such as stage_2 are valid. Source: the README event-format
+    table and chain.py. The old suite wrote only stage names without digits (a class without digits stayed green)."""
+    assert log.append("stage_started", run_id="run_t0", at=AT, stage=stage)["stage"] == stage
