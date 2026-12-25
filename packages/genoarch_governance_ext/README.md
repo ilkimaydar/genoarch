@@ -85,7 +85,7 @@ The choice sits in `GovernanceSettings`; `tests/test_settings.py` shows that ano
 
 | Id | Default | Where it bites |
 | --- | --- | --- |
-| D-SF1-1, D-SF1-5 | operator not charged, non-commercial; researcher alone attests | imported from `genoarch_gov`; a different attester is refused, not guessed |
+| D-SF1-1, D-SF1-5 | operator not charged, non-commercial; researcher alone attests | imported from `genoarch_gov`; `GovernanceSettings` refuses at construction an `operator_status` that is not an `OperatorStatus` with a known profile and a charged flag, and a `who_attests` that is not a non-empty text label; a different attester is refused by `make_attestation`, not guessed. `operator_status` is a label only here: no function of this package branches on it, and `decision_rows` is the one output that shows it |
 | D-SF2-1 | option c, teams dormant | access matrix has no team principal |
 | D-SF2-2 | chain kept 3 years (option b) | class C4 days |
 | D-SF2-3 | model C: 30 days for real cases, longer tiers dark | `RetentionRegistry` |

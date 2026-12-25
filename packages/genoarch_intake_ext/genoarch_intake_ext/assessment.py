@@ -13,16 +13,17 @@ from typing import Any, Literal, Optional
 from genoarch_annotate import Reference
 from genoarch_intake import triage
 from genoarch_intake.handoff import Handoff, HandoffReport, TranscriptMapper, TranscriptSnapshotRef
-from genoarch_intake.ledger import DeclineRecord, EraTable, RestartPlan, build_ledger, partition_requests, restart_plan
+from genoarch_intake.ledger import DeclineRecord, EraTable, RestartPlan, build_ledger, default_era_table, partition_requests, restart_plan
 from genoarch_intake.priors import ReinterpretationRow, plan_prior_variants
-from genoarch_schema import CaseIntake, CaseSpec, TriageConfig, canonical_json, sha256_hex
+from genoarch_schema import CaseIntake, CaseSpec, TriageConfig, TriageResult, canonical_json, sha256_hex, triage_raw
 from genoarch_schema.intake import DEFAULT_CONFIG, TriageAbstention
+from pydantic import ValidationError
 
 from ._models import StrictModel
 from .allowlist import GeneAllowList, guarded_triage
 from .l4 import L4Items, to_next_evidence
 from .mapper import AnnotateTranscriptMapper, snapshot_for
-from .policy import DEFAULT_POLICY, AdapterPolicy, Assumption
+from .policy import DEFAULT_POLICY, AdapterPolicy, Assumption, abstain
 from .s01 import S01Feed, to_s01
 from .s02 import S02Feed, to_s02
 from .s03 import S03Feed, to_s03
@@ -90,16 +91,39 @@ def assess(
     )
 
 
+def _hold_schema_assessment(result: TriageResult, policy: AdapterPolicy = DEFAULT_POLICY) -> IntakeAssessment:
+    """The assessment of a form that breaks the schema: the shipped HOLD_SCHEMA result (field paths only), every feed abstains, nothing read from the form."""
+    held, era = abstain("ADAPT_INTAKE_HELD"), default_era_table()
+    return IntakeAssessment(
+        calibration=result.calibration, verdict="HOLD", abstention=result.abstention, intake_supplied=result.intake_supplied, spec_hash=None, intake_hash=None,
+        s01=S01Feed(terms=[], universe=None, context=None, abstention=held),
+        s02=S02Feed(
+            declared_build=None, declared_sex=None, pedigree_declared=False, coverage_ingest_test_ids=[], coverage_unknown_test_ids=[], coverage_unknown=[],
+            thin_tests=[], abstention=held,
+        ),
+        s03=to_s03(result, policy), s04=to_s04(result), s08=to_s08(result), next_evidence=to_next_evidence([], policy), suppressed_request_codes=[],
+        restart=RestartPlan(
+            era_table_profile=era.profile, era_table_digest=era.digest, allow_unverified_eras=False, tests=[], restart_from=[], earliest=None, era_outcomes={}
+        ),
+        reinterpretation=[], handoff=Handoff().report([]), assumptions=policy.assumptions(),
+    )
+
+
 def assess_document(doc: Mapping[str, Any]) -> IntakeAssessment:
     """The assessment of an example form: `synthetic_notice`, `case_spec`, `intake`, optional `declines`, and optional `reference`, `snapshot` and `run_utc`.
 
-    A form without the synthetic marker is refused, so a real person's record cannot enter by accident. A form with a `reference` also needs `snapshot`
+    A form without the synthetic marker is refused, so a real person's record cannot enter by accident. A `case_spec` or `intake` that breaks the schema (or no
+    `case_spec`) gives a HOLD with the code HOLD_SCHEMA and field paths only, never a value. A form with a `reference` also needs `snapshot`
     (`snapshot_id`, `released`) and `run_utc`; the c. to g. mapper then runs over that SYNTHETIC reference.
     """
     if doc.get("synthetic_notice") != SYNTHETIC_NOTICE:
         raise ValueError("this release reads only forms that carry the synthetic notice")
-    case = CaseSpec.model_validate(doc["case_spec"])
-    intake = CaseIntake.model_validate(doc["intake"]) if doc.get("intake") is not None else None
+    try:
+        case = CaseSpec.model_validate(doc.get("case_spec"))
+        intake = CaseIntake.model_validate(doc["intake"]) if doc.get("intake") is not None else None
+    except ValidationError:  # the shipped triage reports the same failure as HOLD_SCHEMA with field paths only (S19 sections 2 and 7)
+        held = _hold_schema_assessment(triage_raw(doc.get("case_spec"), doc.get("intake")))
+        return held.model_copy(update={"synthetic_notice": SYNTHETIC_NOTICE})
     declines = [DeclineRecord.model_validate(d) for d in doc.get("declines", [])]
     snapshot = mapper = None
     if doc.get("reference") is not None:

@@ -112,7 +112,12 @@ class GateReport:
 
 
 def cp_upper(successes: int, n: int, alpha: float = 0.05) -> float:
-    """The exact one-sided (1 - alpha) Clopper-Pearson upper bound for `successes` of `n`: one minus the lower bound for the failures."""
+    """The exact one-sided (1 - alpha) Clopper-Pearson upper bound for `successes` of `n`: one minus the lower bound for the failures.
+
+    A count that cannot occur (`n` below 0, or `successes` below 0 or above `n`) is refused with ValueError, so that no bound is computed from it (VER19-010).
+    """
+    if n < 0 or not 0 <= successes <= n:
+        raise ValueError("cp_upper needs 0 <= successes <= n")
     return 1.0 - clopper_pearson_lower(n - successes, n, alpha)
 
 

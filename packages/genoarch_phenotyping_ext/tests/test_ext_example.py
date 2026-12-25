@@ -79,7 +79,10 @@ def test_the_spec_copy_has_not_drifted_from_the_original():
     spec_dir = os.environ.get("GENOARCH_SPEC_DIR")
     if not spec_dir:
         pytest.skip("GENOARCH_SPEC_DIR is not set")
-    original = json.loads((Path(spec_dir) / "S01_examples" / "S01_worked_example.synthetic.json").read_text(encoding="utf-8"))
+    path = Path(spec_dir) / "S01_examples" / "S01_worked_example.synthetic.json"
+    if not path.is_file():
+        pytest.skip("GENOARCH_SPEC_DIR is set but its folder has no S01_examples folder with the worked example; it must be the folder that holds S01_examples")
+    original = json.loads(path.read_text(encoding="utf-8"))
     copy = json.loads((FIXTURES / "S01_worked_example.synthetic.json").read_text(encoding="utf-8"))
     copy.pop("synthetic_notice")
     assert copy == original

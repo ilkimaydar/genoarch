@@ -5,7 +5,7 @@ Nothing here labels a payload de-identified, and nothing here sends anything: th
 statement about a person.
 
 `genoarch_privacy` (IMP15) already holds the models, the detectors, the scorer, the field policy and the keyed-token functions. This package imports it and adds what its report listed as
-missing. Python 3.10 or later; the only dependency is `pydantic` (through `genoarch_privacy`). Run the tests from this folder with `python -m pytest -q -p no:cacheprovider`.
+missing. Python 3.10 or later; it needs `pydantic` and the sibling packages `genoarch-privacy`, `genoarch-gov`, `genoarch-prov` and `genoarch-variants` of this repository (declared in `pyproject.toml`; the tests find them through `conftest.py`). Run the tests from this folder with `python -m pytest -q -p no:cacheprovider`.
 
 ## What was built, by task
 
@@ -35,7 +35,7 @@ Not in the pool: F3-02, F3-04, F3-05, F3-09, F3-15. The linkage simulator (F3-09
 | `propose_generalisation(corpus, view, tau, max_level=)`, `ladder_views(...)` | first ladder level that clears the limit, with the operations |
 | `pin_of`, `verify_pin`, `select_as_of`, `label_status` | corpus pin, closure check, as-of choice, label expiry |
 | `pin_label_table`, `verify_label_pin` | label-table pin |
-| `plan_vcf_headers(lines, allow)` | what happens to each header line; values are never copied into the plan |
+| `plan_vcf_headers(lines, allow)` | what happens to each header line; the value of a dropped line is never copied into the plan or into a report row, but a line on the allow-list is kept and copied whole, so an allow-list entry for a key that can carry free text (a note, the description of an INFO line) puts that text into the plan; the default allow-list is empty |
 | `case_tokens(spec_view, params, deployment_key=, account_id=)` | keyed tokens for a stored case |
 | `make_canaries`, `run_canary_audit`, `scan_sinks` | canary audit (AT-5) |
 | `reader_row`, `cgr_delta`, `projection_conflicts` | the cgr 1.1 proposal |
