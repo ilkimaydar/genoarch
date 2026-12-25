@@ -257,6 +257,14 @@ class RouteChoice:
         return {"route": self.route, "resource_id": self.resource_id, "closed": [list(c) for c in self.closed], "code": self.code, "reason": self.reason}
 
 
+def failure_detail(report: LiftReport, settings: Settings = Settings()) -> str:
+    """The text of the failure-rate abstention. The share is the unrounded ratio of failed records to six places: the report's own `failure_rate` is rounded
+    to four, so in the 2.00 to 2.005 percent band it would read 'failure rate 0.02 is above 0.02' (VER20-09)."""
+    failed = sum(report.outcome[k] for k in LIFT_FAILURES)
+    share = failed / report.n_in if report.n_in else 0.0
+    return f"failure rate {share:.6f} is above {settings.lift_failure_max}"
+
+
 def choose_route(registry: Registry, src_build: str, dst_build: str, settings: Settings = Settings(), *, single_variant: bool = False) -> RouteChoice:
     """First permitted route for (source, target) under the licence gate and the operator profile; a bulk request skips single-variant routes."""
     candidates = ROUTE_TABLE.get((src_build, dst_build), ())
@@ -352,7 +360,7 @@ def lift_all(
     if report.abstain:
         return (
             report,
-            LiftAbstention(LIFT_FAILURE, "failure_rate_above_limit", f"failure rate {report.failure_rate} is above {settings.lift_failure_max}"),
+            LiftAbstention(LIFT_FAILURE, "failure_rate_above_limit", failure_detail(report, settings)),
             records,
         )
     return report, None, records

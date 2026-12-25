@@ -30,6 +30,7 @@ FALLBACK_VERSION = "1.2"
 PROFILE = "ro-crate/out/1"
 PHENOPACKET_FILE = "phenopacket.json"
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
+_VERSION = re.compile(r"[0-9][A-Za-z0-9.+!_-]{0,31}")  # the shape of a pinned version in `notebook.py`
 _FORMATS = {
     ".json": "application/json",
     ".tsv": "text/tab-separated-values",
@@ -73,6 +74,19 @@ class RoCrateExport:
             "ruo_notice": self.ruo_notice,
             "content_sha256": self.content_sha256,
         }
+
+
+def _check_platform_fields(run_record: Any) -> None:
+    """VER19-016: `engine.name`, `engine.version` and `hash_scheme` are set by the platform and reach the crate unchanged, so a value that is not a plain
+    token is refused before the crate is built, as `build_notebook` refuses a run id or a pin. The message names no value. The free-text `label` is not
+    checked here."""
+    problem = RoCrateError("E_RC_RECORD_FIELD", "engine.name, engine.version and hash_scheme must be plain tokens")
+    engine = run_record.get("engine", {}) if isinstance(run_record, Mapping) else None
+    if not isinstance(engine, Mapping):
+        raise problem
+    for value, shape in ((engine.get("name"), _NAME), (engine.get("version"), _VERSION), (run_record.get("hash_scheme"), _NAME)):
+        if value is not None and not (isinstance(value, str) and shape.fullmatch(value)):
+            raise problem
 
 
 def _issues(crate: dict[str, Any], prov_sidecar: dict[str, Any], files: Mapping[str, bytes]) -> list[str]:
@@ -166,6 +180,7 @@ def export_ro_crate(
     the default is this module's stand-in.
     """
     settings.require("D-SF4-4")
+    _check_platform_fields(run_record)
     files: dict[str, bytes] = {}
     derived: dict[str, list[str]] = {}
     if level1 is not None:

@@ -75,17 +75,17 @@ Output: `examples/worked_example.golden.json`, byte-stable (the test compares th
 
 ## DEFAULT_ASSUMED choices (owner decisions not yet made)
 
-Each choice lives in one place: `decisions.Settings` (a frozen dataclass). One test per choice shows that another value changes the output. None of these is an owner decision.
+Each choice lives in one place: `decisions.Settings` (a frozen dataclass). One test per consumed choice shows that another value changes the output. Two settings are recorded, not yet consumed: no code reads `row_date_gate` (D-SF5-4) or `credits_are_quota_units` (D-SF6-2), so no value of them changes any output, and where they act is left to the owner (`tests/test_settings_consumption.py` fails when a setting gains or loses its reader). None of these is an owner decision.
 
 | Decision | Default built | Setting |
 | --- | --- | --- |
 | D-SF5-1 chain files | option a: non-commercial research behind a profile switch; UCSC terms are UNVERIFIED (fixtures only) | `operator_profile` |
 | D-SF5-2 class U | stays U until a person records class, date and evidence | `licence.reconcile` rule |
 | D-SF5-3 mirrors | classes A and B only | `mirror_classes` |
-| D-SF5-4 row-date gate | 0.98 recall and precision | `row_date_gate` |
+| D-SF5-4 row-date gate | 0.98 recall and precision | `row_date_gate` (recorded, not yet consumed) |
 | D-SF5-5 interfaces | exact, approximate, refused with adapters; RO-Crate 1.3 and run crate 0.6 | `adapters` |
 | D-SF5-6 CAid | no lookups for patient-derived variants | `caid_lookup_patient_variants` |
-| D-SF6-2 credits | quota units, no purchase rail | `credits_are_quota_units` |
+| D-SF6-2 credits | quota units, no purchase rail | `credits_are_quota_units` (recorded, not yet consumed) |
 | D-SF6-6 Free replay | Free replays its own runs inside 30 days; choosing another date is paid | `free_replay_own_runs`, `free_retention_days` |
 | F6-07 caps | no member cap | `member_cap_credits` |
 | F6-04 NCBI | no registered key, 3 requests a second | `limiter.DEFAULT_LIMITS` |
@@ -103,6 +103,7 @@ Each choice lives in one place: `decisions.Settings` (a frozen dataclass). One t
 3. SF5 4.2 gives class U for unread terms; the shipped `genoarch_resources` register holds single-row classes (gnomAD C, HPA B, PanelApp and the UCSC chain D). This package follows SF5 and fails closed; the register stays the register's (IFC04 TH08 and TH09).
 4. `genoarch_schema` and `genoarch_dag` each define a `StageStatus` enum with equal values; the WES table in the CSV and `WES_STATE_TABLE` agree row for row (tested).
 5. The seed registry gives no `genome_build` field on coordinate-bearing rows (ClinVar, gnomAD); `coordinate_build_issues` flags them.
+6. SF5 section 7 says to back off 2, 4, 8, 16 seconds on a rate limit (Ensembl, UCSC 429, NCBI 3/s); SF6 section 4.3 says a 429 halves the rate, recovery is additive and `Retry-After` overrides. `limiter` follows SF6 section 4.3 and holds no fixed 2, 4, 8, 16 second schedule: a 429 without `Retry-After` only halves the rate (`tests/test_limiter_rule.py`). Whether the SF5 schedule is meant for the oracle path is UNVERIFIED and open. Adding it needs a choice about how it meets `BLOCK_AFTER_429` (three answers in a row engage the kill switch, so a fourth step of 16 seconds would not run) (VER20-06).
 
 ## UNVERIFIED
 
