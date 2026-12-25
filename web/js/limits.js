@@ -202,7 +202,7 @@
 
   // ---------------------------------------------------------------------------------------------------------------------------------------
   // Wording lint, a port of the example script (stand-in for the shared lint of F2b). NFKC and zero-width stripping first; a negator within 60 characters
-  // exempts the guarded families. Reports the family names, never the text.
+  // exempts the guarded families. Reports the family names, never the text. The family safety_claim is this page's own addition (VER24-IMP78-005): the example script has none.
 
   const GUARDED = [
     ["diagnosis_claim", /\bdiagnos\w*/g],
@@ -210,7 +210,8 @@
     ["recommendation", /\b(?:recommend\w*|should|advis\w+|ought)\b/g],
     ["eligibility", /\b(?:eligible|eligibility|qualif(?:y|ies|ied))\b/g],
     ["dosing", /\b(?:dose|doses|dosing|mg\/kg)\b/g],
-    ["efficacy", /\b(?:efficac\w*|effective|will help|benefit\w*)\b/g]
+    ["efficacy", /\b(?:efficac\w*|effective|will help|benefit\w*)\b/g],
+    ["safety_claim", /\b(?:safe|safely)\b/g]
   ];
   const UNGUARDED = [
     ["result_word", /\b(?:negative|positive)\b/g],
@@ -577,7 +578,7 @@
     if (v) {
       list.push({ id: "text_hash", state: "pass", text: "The text equals the join of its lines, and its hash was recomputed here." });
       list.push({ id: "notice", state: "pass", text: "The footer is byte-identical to the pinned research-use-only notice, and its hash starts as the pinned one does." });
-      list.push({ id: "wording", state: "pass", text: "Stand-in wording check: no line was flagged. The production check is the shared lint of F2b, not this page." });
+      list.push({ id: "wording", state: "pass", text: "Stand-in wording check: no line was flagged. It lets a flagged word through when a negator such as not or no stands within 60 characters, and it has no check for instructions to stop a medicine. The production check is the shared lint of F2b, not this page." });
       list.push({ id: "grade", state: v.fk_grade <= MAX_GRADE ? "pass" : "fail", text: "Reading grade " + v.fk_grade + " against a limit of " + MAX_GRADE +
         " (approximate syllable counter; short strings score unreliably; the gate itself is SX3-13)." });
       list.push({ id: "words", state: v.words <= MAX_WORDS ? "pass" : "fail", text: plural(v.words, "word", "words") + " against a limit of " + MAX_WORDS + " (one page)." });

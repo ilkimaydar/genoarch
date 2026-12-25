@@ -143,6 +143,21 @@ test("a negator exempts a guarded word only inside its sentence and within sixty
   assert.deepEqual(L.lintText("No. " + "x".repeat(80) + " treatment"), ["treatment"]);
 });
 
+// VER24-IMP78-005: the stand-in lint had no family for the word safe, and the page-check line did not say that a negator lets a flagged word through. The negator rule is kept (the
+// platform's own sentences deny safety in words); the two things the lint cannot do are named on the page.
+test("the stand-in lint flags the word safe unless a negator stands near it, and the check line says what the stand-in does not do (VER24-IMP78-005)", () => {
+  assert.deepEqual(L.lintText("It is safe to stop the medicine."), ["safety_claim"]);
+  assert.deepEqual(L.lintText("The compound can safely be used."), ["safety_claim"]);
+  assert.deepEqual(L.lintText("This does not mean that it is safe."), []);
+  assert.deepEqual(L.lintText("One safety source was not checked."), [], "the word safety is not the word safe");
+  const line = L.pageChecks(answered(), null).find((c) => c.id === "wording");
+  assert.equal(line.state, "pass");
+  assert.match(line.text, /^Stand-in wording check: no line was flagged\. /);
+  assert.match(line.text, /negator such as not or no stands within 60 characters/);
+  assert.match(line.text, /no check for instructions to stop a medicine/);
+  assert.match(line.text, /The production check is the shared lint of F2b, not this page\.$/);
+});
+
 test("every fixed sentence of the example input passes the lint, and so does every card", () => {
   const texts = [];
   for (const k of Object.keys(INPUT.strings)) if (typeof INPUT.strings[k] === "string") texts.push(INPUT.strings[k]);
