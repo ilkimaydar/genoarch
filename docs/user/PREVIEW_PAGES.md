@@ -6,8 +6,10 @@ Genoarch is for research use only. It is not a medical device, and it gives no d
 
 ## Which pages this file covers
 
-Five pages sit in the `web/` folder of the branch `integration-r13-2026-12-25`. All five were added after the r6 integration. Two are linked from the menu of the Analyze page: the case board and the report viewer. The other three are the newest and are the "three new pages": the pedigree form editor, the curation workspace and the limits and unknowns view.
+Five pages sit in the `web/` folder of the branch `integration-r14-2026-12-25`. All five were added after the r6 integration. Two are linked from the menu of the Analyze page: the case board and the report viewer. The other three are the newest and are the "three new pages": the pedigree form editor, the curation workspace and the limits and unknowns view.
 No menu on any other page links to those three. You open them by the name of the file: `web/pedigree.html`, `web/curation.html` and `web/limits.html`. Each of the three carries a menu with a link back to the Analyze page.
+
+Seven more preview pages were added to `web/` after those five: `web/si1_gate.html`, `web/si1_evidence.html`, `web/si1_asof.html`, `web/si1_runs.html`, `web/si1_export.html`, `web/si1_account.html` and `web/si1_review.html`. Each shows one screen of the planned case-board design on SYNTHETIC example data, and each says in its title that it is a preview. No menu links to them, and each is connected to nothing. The table below does not copy their text, and nobody has opened them in a browser yet, so how they look and behave is UNVERIFIED.
 
 ## What the text of each page says
 
@@ -66,6 +68,12 @@ Changed after that update, and described here for the first time:
 - The structure viewer calls a probability a "reported probability" and adds the word "uncalibrated" unless the loaded file names a calibration id.
 - The Models and services page puts its wide tables in boxes that a keyboard can reach. It also words the CellGemma adapter differently: the adapter takes a ChEMBL identifier or a gene symbol and nothing else, and it looks nothing up.
 - The five pages above were added, with their style sheets and scripts.
+
+Changed after the r13 integration, by the R14 wave (each of these is a change of words or of what a page shows, and none changes a result):
+
+- The pedigree page now says "give one family per case" when the rows name more than one family. After a refusal of an id shape it adds one sentence that says to rename each person to P, F, M or S1 to S99 and the family to a short code such as FAM1. A text longer than 20000 characters is refused; that number is this page's own limit and not a value of the specification.
+- The limits page says what its stand-in wording check lets through: a flagged word that has a negator such as not or no within 60 characters of it. The production check is the shared lint, not this page.
+- The case board shows the sentence "This page could not start: its embedded data failed its own check" when its data script is missing or fails its own check; before, it showed nothing in that case. The name that a screen reader reads for its roadmap table is now "Steps and roadmap status, table".
 
 ## What these pages cannot do
 

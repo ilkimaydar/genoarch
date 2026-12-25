@@ -4,7 +4,7 @@ Genoarch is for research use only. It is not a medical device, and it gives no d
 
 **What "built" means here.** A package is built when its code and its tests exist on a local branch that is not published. Its inputs are synthetic. No accuracy claim and no clinical claim follows from a package being built.
 
-This file lists every folder under `packages/` on the integration branch `integration-r13-2026-12-25`. A script builds the table from those folders. A test fails if a folder has no row, so a package cannot be left out unseen. The pages that run in a browser are described in [PREVIEW_PAGES.md](PREVIEW_PAGES.md). What the packages cannot do together is in [LIMITATIONS.md](LIMITATIONS.md).
+This file lists every folder under `packages/` on the integration branch `integration-r14-2026-12-25`. A script builds the table from those folders. A test fails if a folder has no row, so a package cannot be left out unseen. The pages that run in a browser are described in [PREVIEW_PAGES.md](PREVIEW_PAGES.md). What the packages cannot do together is in [LIMITATIONS.md](LIMITATIONS.md).
 
 ## What the table shows
 
@@ -15,10 +15,10 @@ Every number in this section comes from the script. None was typed by hand. The 
 
 <!-- built-run:start -->
 - Packages found under `packages/`: 67.
-- Packages whose README names at least one DEFAULT_ASSUMED decision: 25; decisions named, summed over packages: 219.
+- Packages whose README names at least one DEFAULT_ASSUMED decision: 25; decisions named, summed over packages: 222.
 - Packages whose README says synthetic inputs only: 66; not stated: 1.
 - Different specification and stage ids named anywhere: 48.
-- README uses the label DEFAULT_ASSUMED but lists no decision identifier, so its count is 0: genoarch_annotate_ext, genoarch_report_ext, genoarch_svcnv_ext.
+- README uses the label DEFAULT_ASSUMED but lists no decision identifier, so its count is 0: genoarch_annotate_ext, genoarch_reconcile, genoarch_report_ext, genoarch_svcnv_ext.
 
 | Package | Specification and stage ids it names | What its README says it is | DEFAULT_ASSUMED decisions named | README says synthetic inputs only |
 | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Every number in this section comes from the script. None was typed by hand. The 
 | `genoarch_interop` | S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, SF4 | The interchange layer of SF4's R1 slice (work package IMP16). | 0 | yes |
 | `genoarch_interop_ext` | S01, S08, SF4 | Work package IMP57: the leftovers of the SF4 standards and interoperability spec that genoarch_interop (IMP16) does not cover. | 5 | yes |
 | `genoarch_landscape` | S01, S05, S08, S09, S15, S16, S21 | It labels how well a candidate rare disease is documented and how many reported observations a gene-disease target has. | 0 | yes |
-| `genoarch_landscape_ext` | S05, S08, S09, S15, S21 | It adds what the R12 package left open: ingest of Orphadata releases and of an FDA designation export, treatable-seed checks, a hard stop with acknowledgement, a gene-level ClinVar list through genoarch_connectors, edges from S05 and S09, and a query audit with a stricter wording lint. | 13 | yes |
+| `genoarch_landscape_ext` | S05, S08, S09, S15, S21 | It adds what the R12 package left open: ingest of Orphadata releases and of an FDA designation export, treatable-seed checks, a hard stop with acknowledgement, a gene-level ClinVar list through genoarch_connectors, edges from S05 and S09, and a query audit with a stricter wording lint. | 16 | yes |
 | `genoarch_mechanism` | S01, S03, S04, S05, S06, S09, SB4, SB5 | Specification: plan/stages/S06 - Mechanism and functional evidence.md (sections 2, 4, 5, 6 and 10). | 0 | yes |
 | `genoarch_mechanism_ext` | S01, S03, S06, S07 | This package finishes the leftovers of two stages that R12 left open: the mechanism and functional evidence stage (S06) and the multi-omics corroboration stage (S07). | 19 | yes |
 | `genoarch_mito_validity` | S04, S05, S20, SB3, SF1, SF3, SF5 | SB3-16 is covered by running the copied reference script of the SB3 examples as a test (99 checks). | 0 | yes |
@@ -66,13 +66,13 @@ Every number in this section comes from the script. None was typed by hand. The 
 | `genoarch_reconcile` | S01, S03, S04, S05, S19, SB5 | Step 5 of the platform: phenotype-genotype reconciliation (S05) and its three sub-steps, 5a reverse phenotyping, 5b next-best-test selection and 6a functional assay intake (SB5). | 0 | yes |
 | `genoarch_reconcile_ext` | S01, S04, S05, S07, S08, S19, SB5 | This package extends genoarch_reconcile (the Step 5 reconcile stage and the sub-steps 5a, 5b and 6a built in R12) with the leftover tasks of two specs, built by import, never by copy: S05 tasks T1, T2, T8, T10, and SB5 tasks 01, 07, 08, 10, 12, 13, 15. | 8 | yes |
 | `genoarch_refdata_runtime_ext` | S03, S11, S14, SF5, SF6, SL06 | It adds the SF5 (reference data and genome-build versioning) and SF6 (workflow orchestration) pieces that genoarch_resources, genoarch_dag and genoarch_prov did not have, and it composes those packages by import (nothing is copied). | 9 | yes |
-| `genoarch_release_gate` | S08, S16, S22, SL10 | The leftovers of spec SL10 (quality assurance and release management) that genoarch_qa does not hold: the two-approver rule for changing a golden value, the coverage report for R1 rows without a test, the T3 replay wiring with the R0 integrity check, the own-source overlap library with the leakage record builder, the full release-note generator, a model and index registry, and the Phase B target registry with its event corpus. | 4 | yes |
+| `genoarch_release_gate` | S08, S09, S10, S12, S16, S22, SL10 | The leftovers of spec SL10 (quality assurance and release management) that genoarch_qa does not hold: the two-approver rule for changing a golden value, the coverage report for R1 rows without a test, the T3 replay wiring with the R0 integrity check, the own-source overlap library with the leakage record builder, the full release-note generator, a model and index registry, and the Phase B target registry with its event corpus. | 4 | yes |
 | `genoarch_replay` | S11, S12, S13, SB13, SF2, SL06, SL08, SX2 | Cohort batch runs (F6b), third-party run verification, replay and diff (F6c) and group usage rollup (F2a): the offline, deterministic part of the SX2 specification (SX2 - Run, usage and local-profile additions F6b F6c F6d F2a, tasks SX2-01 to SX2-12 and SX2-19 to SX2-21). | 0 | yes |
 | `genoarch_report` | S01, S04, S05, S06, S07, S08, S15, S17, SX1 | The research findings report (stage S17) and the method and validation cards (SX1 task 17e) of the Undiagnosed Disease Platform, as a small offline Python package. | 0 | yes |
 | `genoarch_report_ext` | S03, S04, S05, S08, S09, S16, S17 | Report and pedigree leftovers of the R12 wave (tasks of S16 and S17 that the Task selection rule excluded). | 0 | yes |
 | `genoarch_resources` | SF5 | Resource register, licence conflicts, version pins and a content-addressed cache for the Genoarch platform. | 0 | yes |
 | `genoarch_review` | S04, S05, S08, S15, SF3, SL06, SL08 | Layer L8, collaboration and review (spec: SL08 Collaboration and review). | 0 | yes |
-| `genoarch_routing` | S01, S03, S04, S05, S06, S08, S16, S17, S19, SB7, SF3 | Step 8 unsolved-case routing (S08) with the sub-steps 8d to 8h (SB7), as a library of pure functions. | 0 | yes |
+| `genoarch_routing` | S01, S03, S04, S05, S06, S08, S16, S17, S19, SB7, SF3, SL08 | Step 8 unsolved-case routing (S08) with the sub-steps 8d to 8h (SB7), as a library of pure functions. | 0 | yes |
 | `genoarch_routing_ext` | S03, S08, S16, S17, SB7, SL08 | The package extends genoarch_routing (Step 8, specifications S08 and SB7) with the tasks that the first build left out because they wait for an owner decision or a licence reading. | 10 | yes |
 | `genoarch_runpolicy` | S01, S05, S09, SF2, SF4, SF5, SL06, SX1, SX2 | Specifications: SX1 sections 2, 4, 5 and 8 (F6a, F2b) and SX2 sections 2, 4 and 5 (F6d). | 0 | yes |
 | `genoarch_safety` | S09, S11, S14, S15 | Step 14 of the Genoarch pipeline: the safety and liability screen (research use only). | 0 | yes |
@@ -81,13 +81,13 @@ Every number in this section comes from the script. None was typed by hand. The 
 | `genoarch_structure` | S10, S11, S12, SF5, SF6 | Step 10 of the platform (structure and binding site), offline logic on supplied evidence. | 0 | yes |
 | `genoarch_svcnv` | S01, S02, S03, S04, S06, S20 | Step 20 of the platform (structural variant and copy-number analysis), offline and deterministic. | 0 | yes |
 | `genoarch_svcnv_ext` | S02, S03, S04, S05, S06, S20, SI1, SX3 | Leftovers of two specifications, built offline and deterministically under the specs' recommended defaults: S20 (structural variants, copy number, repeats) and SX3 (case lookup, limits view, hypothesis ledger). | 0 | yes |
-| `genoarch_target` | S03, S06, S09, S10, S11, S12, SB3, SB9, SF5, SL08 | Step 9 of the Genoarch platform: target assessment (S09) with the sub-steps 9a to 9d (SB9). | 0 | yes |
+| `genoarch_target` | S03, S06, S09, S10, S11, S12, S14, S21, SB3, SB9, SF5, SL08 | Step 9 of the Genoarch platform: target assessment (S09) with the sub-steps 9a to 9d (SB9). | 0 | yes |
 | `genoarch_target_ext` | S09, S10, S14, S21, SB9 | This package produces research triage output for hypotheses about targets and structures: no diagnosis, no treatment advice, no dose, no cure claim and no ready-for-care result. | 6 | yes |
 | `genoarch_target_sub_ext` | S09, SB3, SB9, SF5, SL08 | The leftovers of the Step 9 sub-steps (spec "SB9 - Target assessment sub-steps 9a-9d"): the tasks that genoarch_target (IMP39) did not build because the spec flags them OWNER (a decision that only a person can make) or LICENCE (a terms reading that is still open). | 12 | yes |
 | `genoarch_training` | S01, S02, S05, S08, S15, S99, SL10, SL11 | Layer L11 of the Undiagnosed Disease Platform (spec SL11, "Documentation, training cases and accessibility"). | 0 | yes |
 | `genoarch_translation` | S01, S14, S15, SB12, SL08 | Step 15 of the platform: the translation package. | 0 | yes |
 | `genoarch_translation_ext` | S04, S06, S09, S15, S21, SB12, SB13 | This package builds documents and routes for a person to read. | 0 | yes |
-| `genoarch_variants` | S02, S03, SB1 | Step 2 of the platform: variant ingestion and QC (spec S02) with its sub-steps 2a to 2c (spec SB1), as an offline, deterministic Python package. | 0 | yes |
+| `genoarch_variants` | S02, S03, S17, SB1 | Step 2 of the platform: variant ingestion and QC (spec S02) with its sub-steps 2a to 2c (spec SB1), as an offline, deterministic Python package. | 0 | yes |
 | `genoarch_variants_ext` | S02, S05, S17, S19, SB1, SB5 | The ingestion leftovers of Step 2 (variant ingestion and QC), built on genoarch_variants by import: nothing from that package or the other siblings is copied. | 13 | yes |
 <!-- built-run:end -->
 

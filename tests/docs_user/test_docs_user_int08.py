@@ -208,11 +208,11 @@ def _git(*args: str):
 
 
 def test_f17_the_guide_names_the_branch_and_a_commit_that_is_in_this_history():
-    """DOC02 (2026-12-25) moved the pin from the r8 branch to the r13 branch. The guide names the integration tip it was written against and the
-    commit under it. The test checks that both are in this history, that the packages folder holds the number of packages the guide states, and
-    that the commit count holds."""
+    """DOC02 (2026-12-25) moved the pin from the r8 branch to the r13 branch; INT11 moved it to the r14 branch. The guide names the integration tip
+    it was written against and the commit under it. The test checks that both are in this history, that the packages folder holds the number of
+    packages the guide states, and that the commit count holds."""
     text = flat(read("GETTING_STARTED.md"))
-    m = re.search(r"on the branch `(integration-r13-2026-12-25)`\. The tip of that branch was ([0-9a-f]{40}) when this guide was written\. "
+    m = re.search(r"on the branch `(integration-r14-2026-12-25)`\. The tip of that branch was ([0-9a-f]{40}) when this guide was written\. "
                   r"The branch holds (\d+) packages and is built on the commit ([0-9a-f]{40}), which is (\d+) commits below that tip\.", text)
     assert m, text[:900]
     assert "A guide cannot hold the hash of the commit that contains it" in text
