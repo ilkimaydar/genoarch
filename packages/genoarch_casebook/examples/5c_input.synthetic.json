@@ -1,0 +1,434 @@
+{
+ "_header": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC EXAMPLE for SX3 row 5c. Invented feature tree and information-content values, 14 invented published cases from 7 invented publications, five invented queries. No real patient data.",
+ "ontology": {
+  "SYN:0001": {
+   "label": "synthetic root",
+   "parent": null,
+   "ic": 0.0
+  },
+  "SYN:0010": {
+   "label": "synthetic neuro group",
+   "parent": "SYN:0001",
+   "ic": 0.9
+  },
+  "SYN:0011": {
+   "label": "synthetic neuro feature a",
+   "parent": "SYN:0010",
+   "ic": 2.1
+  },
+  "SYN:0012": {
+   "label": "synthetic neuro feature b",
+   "parent": "SYN:0010",
+   "ic": 2.4
+  },
+  "SYN:0013": {
+   "label": "synthetic neuro feature b1",
+   "parent": "SYN:0012",
+   "ic": 3.6
+  },
+  "SYN:0020": {
+   "label": "synthetic skeletal group",
+   "parent": "SYN:0001",
+   "ic": 1.0
+  },
+  "SYN:0021": {
+   "label": "synthetic skeletal feature a",
+   "parent": "SYN:0020",
+   "ic": 2.2
+  },
+  "SYN:0022": {
+   "label": "synthetic skeletal feature b",
+   "parent": "SYN:0020",
+   "ic": 2.9
+  },
+  "SYN:0030": {
+   "label": "synthetic cardiac group",
+   "parent": "SYN:0001",
+   "ic": 1.1
+  },
+  "SYN:0031": {
+   "label": "synthetic cardiac feature a",
+   "parent": "SYN:0030",
+   "ic": 2.6
+  },
+  "SYN:0032": {
+   "label": "synthetic cardiac feature b",
+   "parent": "SYN:0030",
+   "ic": 3.3
+  },
+  "SYN:0040": {
+   "label": "synthetic ocular group",
+   "parent": "SYN:0001",
+   "ic": 1.0
+  },
+  "SYN:0041": {
+   "label": "synthetic ocular feature a",
+   "parent": "SYN:0040",
+   "ic": 2.3
+  },
+  "SYN:0042": {
+   "label": "synthetic ocular feature b",
+   "parent": "SYN:0040",
+   "ic": 3.1
+  },
+  "SYN:0050": {
+   "label": "synthetic renal group",
+   "parent": "SYN:0001",
+   "ic": 1.2
+  },
+  "SYN:0051": {
+   "label": "synthetic renal feature a",
+   "parent": "SYN:0050",
+   "ic": 2.8
+  },
+  "SYN:0052": {
+   "label": "synthetic renal feature b",
+   "parent": "SYN:0050",
+   "ic": 3.4
+  },
+  "SYN:0053": {
+   "label": "synthetic renal feature c",
+   "parent": "SYN:0050",
+   "ic": 3.0
+  },
+  "SYN:0054": {
+   "label": "synthetic renal feature d",
+   "parent": "SYN:0050",
+   "ic": 2.5
+  }
+ },
+ "ic_pin": {
+  "resource_id": "synthetic_ic_table",
+  "release_id": "SYN-IC-0.0.1",
+  "released_at": "2026-09-01",
+  "date_quality": "release"
+ },
+ "corpus": {
+  "resource_id": "synthetic_case_corpus",
+  "release_id": "SYN-0.0.1",
+  "released_at": "2026-06-09",
+  "date_quality": "release",
+  "floor": {
+   "4-5": 1.644,
+   "6-8": 2.317,
+   "9-12": 2.2,
+   "13+": 2.0
+  },
+  "cases": [
+   {
+    "case_id": "SYN-CASE-01",
+    "pub": "SYN-PUB-001",
+    "terms": [
+     "SYN:0011",
+     "SYN:0013",
+     "SYN:0021"
+    ],
+    "genes": [
+     "SYNGENE_A"
+    ],
+    "disease": {
+     "id": "SYN:D1",
+     "label": "synthetic disease one"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-02",
+    "pub": "SYN-PUB-001",
+    "terms": [
+     "SYN:0011",
+     "SYN:0012",
+     "SYN:0031"
+    ],
+    "genes": [
+     "SYNGENE_A"
+    ],
+    "disease": {
+     "id": "SYN:D1",
+     "label": "synthetic disease one"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-03",
+    "pub": "SYN-PUB-002",
+    "terms": [
+     "SYN:0011",
+     "SYN:0013",
+     "SYN:0021",
+     "SYN:0031"
+    ],
+    "genes": [
+     "SYNGENE_A"
+    ],
+    "disease": {
+     "id": "SYN:D1",
+     "label": "synthetic disease one"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-04",
+    "pub": "SYN-PUB-002",
+    "terms": [
+     "SYN:0013",
+     "SYN:0022"
+    ],
+    "genes": [
+     "SYNGENE_A"
+    ],
+    "disease": {
+     "id": "SYN:D1",
+     "label": "synthetic disease one"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-05",
+    "pub": "SYN-PUB-003",
+    "terms": [
+     "SYN:0032",
+     "SYN:0041",
+     "SYN:0021"
+    ],
+    "genes": [
+     "SYNGENE_B"
+    ],
+    "disease": {
+     "id": "SYN:D2",
+     "label": "synthetic disease two"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-06",
+    "pub": "SYN-PUB-003",
+    "terms": [
+     "SYN:0031",
+     "SYN:0042"
+    ],
+    "genes": [
+     "SYNGENE_B"
+    ],
+    "disease": {
+     "id": "SYN:D2",
+     "label": "synthetic disease two"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-07",
+    "pub": "SYN-PUB-004",
+    "terms": [
+     "SYN:0032",
+     "SYN:0042",
+     "SYN:0022"
+    ],
+    "genes": [
+     "SYNGENE_B"
+    ],
+    "disease": {
+     "id": "SYN:D2",
+     "label": "synthetic disease two"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-08",
+    "pub": "SYN-PUB-004",
+    "terms": [
+     "SYN:0031",
+     "SYN:0041",
+     "SYN:0011"
+    ],
+    "genes": [
+     "SYNGENE_B"
+    ],
+    "disease": {
+     "id": "SYN:D2",
+     "label": "synthetic disease two"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-09",
+    "pub": "SYN-PUB-005",
+    "terms": [
+     "SYN:0012",
+     "SYN:0022",
+     "SYN:0041"
+    ],
+    "genes": [
+     "SYNGENE_C"
+    ],
+    "disease": {
+     "id": "SYN:D3",
+     "label": "synthetic disease three"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-10",
+    "pub": "SYN-PUB-005",
+    "terms": [
+     "SYN:0013",
+     "SYN:0042"
+    ],
+    "genes": [
+     "SYNGENE_C"
+    ],
+    "disease": {
+     "id": "SYN:D3",
+     "label": "synthetic disease three"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-11",
+    "pub": "SYN-PUB-006",
+    "terms": [
+     "SYN:0022",
+     "SYN:0042",
+     "SYN:0021"
+    ],
+    "genes": [
+     "SYNGENE_D"
+    ],
+    "disease": {
+     "id": "SYN:D4",
+     "label": "synthetic disease four"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-12",
+    "pub": "SYN-PUB-006",
+    "terms": [
+     "SYN:0022",
+     "SYN:0032"
+    ],
+    "genes": [
+     "SYNGENE_D"
+    ],
+    "disease": {
+     "id": "SYN:D4",
+     "label": "synthetic disease four"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-13",
+    "pub": "SYN-PUB-007",
+    "terms": [
+     "SYN:0011",
+     "SYN:0012",
+     "SYN:0042"
+    ],
+    "genes": [
+     "SYNGENE_C"
+    ],
+    "disease": {
+     "id": "SYN:D3",
+     "label": "synthetic disease three"
+    }
+   },
+   {
+    "case_id": "SYN-CASE-14",
+    "pub": "SYN-PUB-007",
+    "terms": [
+     "SYN:0021",
+     "SYN:0041",
+     "SYN:0013"
+    ],
+    "genes": [
+     "SYNGENE_C"
+    ],
+    "disease": {
+     "id": "SYN:D3",
+     "label": "synthetic disease three"
+    }
+   }
+  ]
+ },
+ "fixed": {
+  "lookup_header": "Published cases only, from corpus {release} ({date}). This is a similarity ranking, not a count of similar patients.",
+  "few_rows": "Only {n} published cases passed the similarity floor. This does not show that no other similar case exists.",
+  "link_outs": [
+   {
+    "id": "pubcasefinder_home",
+    "label": "PubCaseFinder (case-report search)",
+    "kind": "static_landing",
+    "params": [],
+    "terms_read": false
+   },
+   {
+    "id": "decipher_home",
+    "label": "DECIPHER",
+    "kind": "static_landing",
+    "params": [],
+    "terms_read": false
+   },
+   {
+    "id": "phenomecentral_home",
+    "label": "PhenomeCentral",
+    "kind": "static_landing",
+    "params": [],
+    "terms_read": false
+   }
+  ]
+ },
+ "queries": [
+  {
+   "query_id": "Q-A",
+   "terms": [
+    "SYN:0011",
+    "SYN:0013",
+    "SYN:0021",
+    "SYN:0031"
+   ],
+   "own_publications": [
+    "SYN-PUB-002"
+   ],
+   "s01_1d_status": "ANSWERED",
+   "corpus_pinned": true
+  },
+  {
+   "query_id": "Q-B",
+   "terms": [
+    "SYN:0051",
+    "SYN:0052",
+    "SYN:0053",
+    "SYN:0054"
+   ],
+   "own_publications": [],
+   "s01_1d_status": "ANSWERED",
+   "corpus_pinned": true
+  },
+  {
+   "query_id": "Q-C",
+   "terms": [
+    "SYN:0013",
+    "SYN:0022",
+    "SYN:0032",
+    "SYN:0042",
+    "SYN:0021",
+    "SYN:0011"
+   ],
+   "own_publications": [],
+   "s01_1d_status": "ANSWERED",
+   "corpus_pinned": true
+  },
+  {
+   "query_id": "Q-D",
+   "terms": [
+    "SYN:0011",
+    "SYN:0013",
+    "SYN:0021",
+    "SYN:0031"
+   ],
+   "own_publications": [],
+   "s01_1d_status": "ANSWERED",
+   "corpus_pinned": false
+  },
+  {
+   "query_id": "Q-E",
+   "terms": [
+    "SYN:0011",
+    "SYN:0021",
+    "SYN:0031"
+   ],
+   "own_publications": [],
+   "s01_1d_status": "ABSTAINED",
+   "corpus_pinned": true
+  }
+ ]
+}

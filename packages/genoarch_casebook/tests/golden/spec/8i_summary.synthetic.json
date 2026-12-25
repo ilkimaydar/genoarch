@@ -1,0 +1,88 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SX3 row 8i. Summary of the invented ledger beside it.",
+ "status": "ANSWERED",
+ "abstention": null,
+ "abstentions": [
+  {
+   "reason": "outcome_not_reported",
+   "detail": "3 hypotheses have no outcome reported. They are counted as not reported, never as failure.",
+   "statistic": {
+    "n": 3.0
+   },
+   "next_action": "Enter the outcome when it is known. Research use only; not a treatment recommendation.",
+   "resolves_with": "enter_outcome"
+  },
+  {
+   "reason": "candidate_unconfirmed",
+   "detail": "2 suggested events from public registries are not counted until a person confirms each one.",
+   "statistic": {
+    "n": 2.0
+   },
+   "next_action": "Review each suggestion. Research use only; not a treatment recommendation.",
+   "resolves_with": "person_confirm"
+  }
+ ],
+ "counts": {
+  "n_active_hypotheses": 19,
+  "n_with_prospective_outcome": 15,
+  "n_pre_asof_only": 1,
+  "n_not_reported": 3,
+  "n_tombstoned": 1,
+  "by_kind": {
+   "approval": 4,
+   "own_test:inconclusive": 1,
+   "own_test:not_supported": 1,
+   "own_test:supported": 2,
+   "trial_result:met_endpoint": 3,
+   "trial_result:mixed": 1,
+   "trial_result:not_met": 2,
+   "trial_result:terminated": 1
+  },
+  "candidates": {
+   "suggested": 2,
+   "accepted": 1,
+   "dismissed": 1
+  }
+ },
+ "label": "Self-reported counts from this group's own ledger. Not a performance estimate of the platform or of any method.",
+ "csv": {
+  "name": "8i_counts.synthetic.csv",
+  "sha256": "sha256:60f8c59733479ca9183cbb2d4edc48e920a88b6aa45805bee3d81e02fc0ba662",
+  "suppressed_cells": 8
+ },
+ "timeline_example": {
+  "hypothesis_hash": "bfd89bbfe7c432eb5f9dd3cf54047370fca1b23fcb357371d6b4337ba81be48c",
+  "steps": [
+   {
+    "state": "recorded",
+    "entry_id": "h05",
+    "date": "2025-05-02",
+    "superseded": false
+   },
+   {
+    "state": "outcome",
+    "entry_id": "o05",
+    "date": "2026-04-10",
+    "result": "met_endpoint",
+    "superseded": true
+   },
+   {
+    "state": "corrected_outcome",
+    "entry_id": "o05b",
+    "date": "2026-08-15",
+    "result": "mixed",
+    "superseded": false
+   }
+  ]
+ },
+ "pins": [
+  {
+   "resource_id": "synthetic_ledger",
+   "release_id": "SYN-8I-0.0.1",
+   "released_at": "2026-12-23",
+   "date_quality": "release"
+  }
+ ],
+ "knowledge_asof": "2026-12-23",
+ "output_hash": "sha256:ca15f2dcf508446d2af024ff0196d7c160622f74f1b4339fbe7b0b7491e705ac"
+}

@@ -1,0 +1,3 @@
+SYNTHETIC, not a real person.
+Every file in this folder is the output of the worked example (python -m genoarch_casebook demo) on invented data from ../*.synthetic.json.
+The .json files carry the same line in their _label field; the .txt, .csv and .jsonl files are kept byte for byte as the program writes them, so they carry no header of their own.

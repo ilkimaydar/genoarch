@@ -1,0 +1,11 @@
+5c Q-A: ANSWERED rows=3 masked_cases=2 reason=-
+5c Q-B: ABSTAINED rows=0 masked_cases=0 reason=no_case_above_floor
+5c Q-C: ANSWERED rows=2 masked_cases=0 reason=-
+5c Q-D: ABSTAINED rows=0 masked_cases=0 reason=corpus_pin_missing
+5c Q-E: ABSTAINED rows=0 masked_cases=0 reason=phenotype_nonspecific
+17f view: ANSWERED words=510 grade=4.3 blocked=False reason=-
+17f nocard: ABSTAINED words=544 grade=4.2 blocked=True reason=card_missing
+17f refused: ABSTAINED no page reason=lint_refused
+8i ledger: entries=44 chain_ok=True active=19 prospective=15 pre_asof=1 not_reported=3 tombstoned=1
+8i refused: ABSTAINED reason=dossier_unverified
+audit: events=54 refusals=2 issues=0

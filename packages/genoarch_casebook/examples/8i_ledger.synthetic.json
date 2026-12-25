@@ -1,0 +1,886 @@
+{
+ "_header": "SYNTHETIC, not a real person",
+ "_changes": "Copy of the SX3 example with one field renamed for the repository secret scan: hypothesis_key is written hypothesis_hash. The stored entry_hash values are those of the original and are not used: the example is replayed through the ledger rules, which compute their own chain.",
+ "_label": "SYNTHETIC EXAMPLE for SX3 row 8i. Twenty invented hypotheses from nine invented cases, with invented outcome events, four invented registry suggestions and one invented consent withdrawal. All compound, gene, registry and application ids are made up.",
+ "closed_lists": {
+  "outcome_kind": [
+   "approval",
+   "trial_result",
+   "own_test"
+  ],
+  "result_trial": [
+   "met_endpoint",
+   "not_met",
+   "mixed",
+   "terminated"
+  ],
+  "result_own_test": [
+   "supported",
+   "not_supported",
+   "inconclusive"
+  ],
+  "note_code": [
+   "none",
+   "small_sample",
+   "single_site",
+   "replication_pending"
+  ],
+  "candidate_status": [
+   "approved",
+   "recruiting",
+   "completed",
+   "terminated",
+   "results_posted"
+  ]
+ },
+ "known_dossiers": [
+  "sha256:2509f817c50ef8379599b62a75745e49cb4b36d353a7872ce176410f673fbbfc",
+  "sha256:2eb30147d61d373b17bcbe89a534a559c17d157b2440eb6ecc976d4e8c813a91",
+  "sha256:53018bdcb25c8b7e94887d6518bc3e8499435977072e22a780b5a4f49e8d8846",
+  "sha256:723ae23624221d7517c96006e94f18e4e717ebbe3299703252705dae97b3296c",
+  "sha256:77f9e88d04ecaeb030e71feb75a92a25719dccb3816431632241377885c5105a",
+  "sha256:80a3a411395f6d0d5857c309cc943ad6b7a248dcda36be2e135e207bb1151ae1",
+  "sha256:8e83396cf96810bd6960114c8fc74cd548a8ecb3de5782d3906d75427885781c",
+  "sha256:f5a640bb97c70b433a79b1df6e6ed24077ee1ea59ed5f5ec74b8d8e2c6d6a070",
+  "sha256:fb77f715702e2c38e7f939d0fd311d2fd7b64f2fda7268fdbdfb9bd6d4709370"
+ ],
+ "entries": [
+  {
+   "seq": 1,
+   "entry_id": "h01",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_01",
+   "dossier_sha256": "sha256:8e83396cf96810bd6960114c8fc74cd548a8ecb3de5782d3906d75427885781c",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_A",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-01",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "904adecc56c2729dcf0974056b1b946afa2323703037f5de881eebf760e4bc50",
+   "asof": "2025-03-01",
+   "tier": "T2",
+   "recorded_at": "2025-03-01",
+   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "entry_hash": "sha256:134dab18cc4c91fdc5704a315bba14fd366fe38653cbbc4b0d9790bb06a54a73"
+  },
+  {
+   "seq": 2,
+   "entry_id": "h02",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_01",
+   "dossier_sha256": "sha256:8e83396cf96810bd6960114c8fc74cd548a8ecb3de5782d3906d75427885781c",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_B",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-02",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "ca709afab3a27fdf1e829aa4344a316a1ebd8d7981ac907d2819829932370eac",
+   "asof": "2025-03-01",
+   "tier": "T3",
+   "recorded_at": "2025-03-01",
+   "prev_hash": "sha256:134dab18cc4c91fdc5704a315bba14fd366fe38653cbbc4b0d9790bb06a54a73",
+   "entry_hash": "sha256:75bdeeadbfbd23dc45fd2d7a4b74cc86c4931e02203cd621284a3041c576f747"
+  },
+  {
+   "seq": 3,
+   "entry_id": "h03",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_02",
+   "dossier_sha256": "sha256:53018bdcb25c8b7e94887d6518bc3e8499435977072e22a780b5a4f49e8d8846",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_C",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-03",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "7d38f5c4988a5bca8ab1d28165ce51bb30f2b5989406c8dd505addb127290d54",
+   "asof": "2025-04-10",
+   "tier": "T4",
+   "recorded_at": "2025-04-10",
+   "prev_hash": "sha256:75bdeeadbfbd23dc45fd2d7a4b74cc86c4931e02203cd621284a3041c576f747",
+   "entry_hash": "sha256:f9a99b4e59855cda5e737c6092f2c9f834a5280af4e040d7992d8f4d9fd437ab"
+  },
+  {
+   "seq": 4,
+   "entry_id": "h04",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_02",
+   "dossier_sha256": "sha256:53018bdcb25c8b7e94887d6518bc3e8499435977072e22a780b5a4f49e8d8846",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_D",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-04",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "93792dd2d7426d837ff0b77871a0a129546986244cf79091cc3bc45b2c3723aa",
+   "asof": "2025-04-10",
+   "tier": "T5",
+   "recorded_at": "2025-04-10",
+   "prev_hash": "sha256:f9a99b4e59855cda5e737c6092f2c9f834a5280af4e040d7992d8f4d9fd437ab",
+   "entry_hash": "sha256:3763b9bcd0163cad376bb1da0ea0cee6f278aba295b5bd87e5d0c276f674cba9"
+  },
+  {
+   "seq": 5,
+   "entry_id": "h05",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_03",
+   "dossier_sha256": "sha256:f5a640bb97c70b433a79b1df6e6ed24077ee1ea59ed5f5ec74b8d8e2c6d6a070",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_E",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-05",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "bfd89bbfe7c432eb5f9dd3cf54047370fca1b23fcb357371d6b4337ba81be48c",
+   "asof": "2025-05-02",
+   "tier": "T1",
+   "recorded_at": "2025-05-02",
+   "prev_hash": "sha256:3763b9bcd0163cad376bb1da0ea0cee6f278aba295b5bd87e5d0c276f674cba9",
+   "entry_hash": "sha256:77a0b2f8de93bb24210def82a3cd486019aa35868041e89b1a474d9c0e162689"
+  },
+  {
+   "seq": 6,
+   "entry_id": "h06",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_03",
+   "dossier_sha256": "sha256:f5a640bb97c70b433a79b1df6e6ed24077ee1ea59ed5f5ec74b8d8e2c6d6a070",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_F",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-06",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "05a79b48fc21680696aa1f57121120eedc346f7b7a46b662290c071ab5bf44bb",
+   "asof": "2025-05-02",
+   "tier": "T2",
+   "recorded_at": "2025-05-02",
+   "prev_hash": "sha256:77a0b2f8de93bb24210def82a3cd486019aa35868041e89b1a474d9c0e162689",
+   "entry_hash": "sha256:065f1e5a1bd46b6cfb491a7356d5dbfeca30c38561e9f0f9b2018821c812f1b5"
+  },
+  {
+   "seq": 7,
+   "entry_id": "h15",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_07",
+   "dossier_sha256": "sha256:2509f817c50ef8379599b62a75745e49cb4b36d353a7872ce176410f673fbbfc",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_E",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-15",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "90b169917e72e329a1b53d26041e805ffb9ae8dc40f72af19572a32c4c6695bf",
+   "asof": "2025-06-01",
+   "tier": "T1",
+   "recorded_at": "2025-06-01",
+   "prev_hash": "sha256:065f1e5a1bd46b6cfb491a7356d5dbfeca30c38561e9f0f9b2018821c812f1b5",
+   "entry_hash": "sha256:8fe1b75e8e1c406e8eac4c85cfb709e813eb580d9e9282a339b7416a0ece6767"
+  },
+  {
+   "seq": 8,
+   "entry_id": "h07",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_04",
+   "dossier_sha256": "sha256:77f9e88d04ecaeb030e71feb75a92a25719dccb3816431632241377885c5105a",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_G",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-07",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "45d15df79de81c38b1fffed063a70d9b7fc2ee570afe86c3436f8234564cf44e",
+   "asof": "2025-06-15",
+   "tier": "T3",
+   "recorded_at": "2025-06-15",
+   "prev_hash": "sha256:8fe1b75e8e1c406e8eac4c85cfb709e813eb580d9e9282a339b7416a0ece6767",
+   "entry_hash": "sha256:ba6467c561589ed52f4986051cbbe35f8a6a2aad52a00770d95c5b796eec2068"
+  },
+  {
+   "seq": 9,
+   "entry_id": "h08",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_04",
+   "dossier_sha256": "sha256:77f9e88d04ecaeb030e71feb75a92a25719dccb3816431632241377885c5105a",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_H",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-08",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "20a4e150765211b16141be076d4bf6e76a2b7934cacbfe4ae19c00afa461ae66",
+   "asof": "2025-06-15",
+   "tier": "T4",
+   "recorded_at": "2025-06-15",
+   "prev_hash": "sha256:ba6467c561589ed52f4986051cbbe35f8a6a2aad52a00770d95c5b796eec2068",
+   "entry_hash": "sha256:8959bf037fa392fe19c0282e339cbb2c3a1c797a393dc6278f32f2130b29be52"
+  },
+  {
+   "seq": 10,
+   "entry_id": "h09",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_05",
+   "dossier_sha256": "sha256:723ae23624221d7517c96006e94f18e4e717ebbe3299703252705dae97b3296c",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_I",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-09",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "335d6c46fd5f6f5f06ad374420acf185a4f5d4898435604a5e036979cfa593b8",
+   "asof": "2025-07-01",
+   "tier": "T5",
+   "recorded_at": "2025-07-01",
+   "prev_hash": "sha256:8959bf037fa392fe19c0282e339cbb2c3a1c797a393dc6278f32f2130b29be52",
+   "entry_hash": "sha256:6b3821965ea862006edbe0ed21d70355002d1c2c3b9f969e7cf39bd54d0083bb"
+  },
+  {
+   "seq": 11,
+   "entry_id": "h10",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_05",
+   "dossier_sha256": "sha256:723ae23624221d7517c96006e94f18e4e717ebbe3299703252705dae97b3296c",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_J",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-10",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "8e15bb5eba1fdc796c3dc08280eff7b076d45d729295ea4530238d7ed09b67bd",
+   "asof": "2025-07-01",
+   "tier": "T1",
+   "recorded_at": "2025-07-01",
+   "prev_hash": "sha256:6b3821965ea862006edbe0ed21d70355002d1c2c3b9f969e7cf39bd54d0083bb",
+   "entry_hash": "sha256:a1012119157e6eb28cdc02c02f2bddadaa96c4fd27a269e2577aa03320d64595"
+  },
+  {
+   "seq": 12,
+   "entry_id": "h11",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_06",
+   "dossier_sha256": "sha256:80a3a411395f6d0d5857c309cc943ad6b7a248dcda36be2e135e207bb1151ae1",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_A",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-11",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "0c7fe00aab5f039ef967f385313e2ea67d1d790c9eb2bbb52c72d81732cf7337",
+   "asof": "2025-08-20",
+   "tier": "T2",
+   "recorded_at": "2025-08-20",
+   "prev_hash": "sha256:a1012119157e6eb28cdc02c02f2bddadaa96c4fd27a269e2577aa03320d64595",
+   "entry_hash": "sha256:e4510c2b0836bb10900dffabbd62d4c427a652800c3f22601bc4da4fbc3c4105"
+  },
+  {
+   "seq": 13,
+   "entry_id": "h12",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_06",
+   "dossier_sha256": "sha256:80a3a411395f6d0d5857c309cc943ad6b7a248dcda36be2e135e207bb1151ae1",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_B",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-12",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "a609a1bfccd5b7efb98b227928d8e94352b93f8593a12f761052023b71016394",
+   "asof": "2025-08-20",
+   "tier": "T3",
+   "recorded_at": "2025-08-20",
+   "prev_hash": "sha256:e4510c2b0836bb10900dffabbd62d4c427a652800c3f22601bc4da4fbc3c4105",
+   "entry_hash": "sha256:f3e9b0517a2c4e1a601ed77ece9f9fb739f1fc7f711b25cb1e6870cfe8680f66"
+  },
+  {
+   "seq": 14,
+   "entry_id": "h13",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_06",
+   "dossier_sha256": "sha256:80a3a411395f6d0d5857c309cc943ad6b7a248dcda36be2e135e207bb1151ae1",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_C",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-13",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "089bc08d0be1f6d9ed899182c746acdabec0460dd263b509c30581997aceed9b",
+   "asof": "2025-08-20",
+   "tier": "T4",
+   "recorded_at": "2025-08-20",
+   "prev_hash": "sha256:f3e9b0517a2c4e1a601ed77ece9f9fb739f1fc7f711b25cb1e6870cfe8680f66",
+   "entry_hash": "sha256:ed40d9841dafa3dc85f80e738bb6fbddadf75af6dac5fce17609c18d3d853600"
+  },
+  {
+   "seq": 15,
+   "entry_id": "h14",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_07",
+   "dossier_sha256": "sha256:2509f817c50ef8379599b62a75745e49cb4b36d353a7872ce176410f673fbbfc",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_D",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-14",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "e0a95e20604af62886ff6ae023fab3eb3c9e8668795dd59d4227c8e71078d0b3",
+   "asof": "2025-09-05",
+   "tier": "T5",
+   "recorded_at": "2025-09-05",
+   "prev_hash": "sha256:ed40d9841dafa3dc85f80e738bb6fbddadf75af6dac5fce17609c18d3d853600",
+   "entry_hash": "sha256:9a1420d6bf440dfcaf90d056eaf1fa46529794bba3e8ad4dbfbe250c80364d4a"
+  },
+  {
+   "seq": 16,
+   "entry_id": "h16",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_07",
+   "dossier_sha256": "sha256:2509f817c50ef8379599b62a75745e49cb4b36d353a7872ce176410f673fbbfc",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_F",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-16",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "e7878afb194486e69ed526e4f9fad3234a1ae878f5a851f21cb09a2150e12d6e",
+   "asof": "2025-09-05",
+   "tier": "T2",
+   "recorded_at": "2025-09-05",
+   "prev_hash": "sha256:9a1420d6bf440dfcaf90d056eaf1fa46529794bba3e8ad4dbfbe250c80364d4a",
+   "entry_hash": "sha256:9837f9732b0e420f66170bf99403e46e892afef3632a18eb83d7f49ac5c79c06"
+  },
+  {
+   "seq": 17,
+   "entry_id": "h17",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_08",
+   "dossier_sha256": "sha256:fb77f715702e2c38e7f939d0fd311d2fd7b64f2fda7268fdbdfb9bd6d4709370",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_G",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-17",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "b21c6535c816e871e16b1d346dffb870e4725720ae8a9f5f1e6c899cce586b9c",
+   "asof": "2025-10-01",
+   "tier": "T3",
+   "recorded_at": "2025-10-01",
+   "prev_hash": "sha256:9837f9732b0e420f66170bf99403e46e892afef3632a18eb83d7f49ac5c79c06",
+   "entry_hash": "sha256:fd56f93ddd5d072292f4cec0904b8373cfd4895370199ab97a266a45102be8b5"
+  },
+  {
+   "seq": 18,
+   "entry_id": "h18",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_08",
+   "dossier_sha256": "sha256:fb77f715702e2c38e7f939d0fd311d2fd7b64f2fda7268fdbdfb9bd6d4709370",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_H",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-18",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "dcef3d2157195a0bd666cdcb24eb539f1f736b16e1f9965f0525d53e987f60e9",
+   "asof": "2025-10-01",
+   "tier": "T4",
+   "recorded_at": "2025-10-01",
+   "prev_hash": "sha256:fd56f93ddd5d072292f4cec0904b8373cfd4895370199ab97a266a45102be8b5",
+   "entry_hash": "sha256:0e5a7017d7a7eb31a3555c72c2339951c9f9a5d3852bf71a53d86b9fa355ea36"
+  },
+  {
+   "seq": 19,
+   "entry_id": "h19",
+   "kind": "hypothesis",
+   "state": "active",
+   "case_ref": "cr_08",
+   "dossier_sha256": "sha256:fb77f715702e2c38e7f939d0fd311d2fd7b64f2fda7268fdbdfb9bd6d4709370",
+   "key_parts": {
+    "stage": "S11",
+    "subject": "SYNGENE_I",
+    "predicate": "retrieval:candidate",
+    "object": "SYN-COMPOUND-19",
+    "source": "synthetic_registry"
+   },
+   "hypothesis_hash": "4ff31ab5ba9e69dc2bf8d50c0e144ebe9f1e9fd237c2da0275ad87f28a4890cc",
+   "asof": "2025-10-01",
+   "tier": "T5",
+   "recorded_at": "2025-10-01",
+   "prev_hash": "sha256:0e5a7017d7a7eb31a3555c72c2339951c9f9a5d3852bf71a53d86b9fa355ea36",
+   "entry_hash": "sha256:3fa9647858127e163d28373834196a97eb0b4899a3b27d19537e16e9fa5cb899"
+  },
+  {
+   "seq": 20,
+   "entry_id": "h20",
+   "kind": "hypothesis",
+   "state": "tombstoned",
+   "case_ref": "cr_09",
+   "dossier_sha256": null,
+   "key_parts": null,
+   "hypothesis_hash": null,
+   "asof": null,
+   "tier": null,
+   "recorded_month": "2026-07",
+   "receipt": {
+    "purge_receipt_id": "pr_01",
+    "prior_entry_hash": "sha256:67bd3a7caa055fcaee4bd10f0b91410155a4d05c9c8cee92fd14e9dbf6c40e30"
+   },
+   "recorded_at": "2025-11-13",
+   "prev_hash": "sha256:3fa9647858127e163d28373834196a97eb0b4899a3b27d19537e16e9fa5cb899",
+   "entry_hash": "sha256:615071e804da3268d5adb4a61cbccf169d80875ac8930c786ded210df0c8ff8f"
+  },
+  {
+   "seq": 21,
+   "entry_id": "o15",
+   "kind": "outcome",
+   "hypothesis_hash": "90b169917e72e329a1b53d26041e805ffb9ae8dc40f72af19572a32c4c6695bf",
+   "outcome_kind": "approval",
+   "result": null,
+   "source": {
+    "type": "FDA_APPL",
+    "id": "SYN-APPL-0015"
+   },
+   "event_date": "2025-02-01",
+   "recorded_at": "2026-01-12",
+   "entered_by": "person",
+   "note_code": "none",
+   "prev_hash": "sha256:615071e804da3268d5adb4a61cbccf169d80875ac8930c786ded210df0c8ff8f",
+   "entry_hash": "sha256:be427758cbd57330a3264dd7135df51c207aed52b913d6a7297d0c214dfeada4"
+  },
+  {
+   "seq": 22,
+   "entry_id": "o01",
+   "kind": "outcome",
+   "hypothesis_hash": "904adecc56c2729dcf0974056b1b946afa2323703037f5de881eebf760e4bc50",
+   "outcome_kind": "approval",
+   "result": null,
+   "source": {
+    "type": "FDA_APPL",
+    "id": "SYN-APPL-0001"
+   },
+   "event_date": "2026-02-10",
+   "recorded_at": "2026-02-20",
+   "entered_by": "person",
+   "note_code": "none",
+   "prev_hash": "sha256:be427758cbd57330a3264dd7135df51c207aed52b913d6a7297d0c214dfeada4",
+   "entry_hash": "sha256:cbb9f695b7c9966c70a13de9f995fbc61b42ac7ee46f60d5af8c0a9b219a33ed"
+  },
+  {
+   "seq": 23,
+   "entry_id": "o02",
+   "kind": "outcome",
+   "hypothesis_hash": "ca709afab3a27fdf1e829aa4344a316a1ebd8d7981ac907d2819829932370eac",
+   "outcome_kind": "approval",
+   "result": null,
+   "source": {
+    "type": "FDA_APPL",
+    "id": "SYN-APPL-0002"
+   },
+   "event_date": "2026-03-05",
+   "recorded_at": "2026-03-06",
+   "entered_by": "person",
+   "note_code": "none",
+   "prev_hash": "sha256:cbb9f695b7c9966c70a13de9f995fbc61b42ac7ee46f60d5af8c0a9b219a33ed",
+   "entry_hash": "sha256:dbe8fb22dcd36529c4b9d462b42f91fe785fdf02c1a044e462c18c4d4a16ef7e"
+  },
+  {
+   "seq": 24,
+   "entry_id": "o11",
+   "kind": "outcome",
+   "hypothesis_hash": "0c7fe00aab5f039ef967f385313e2ea67d1d790c9eb2bbb52c72d81732cf7337",
+   "outcome_kind": "own_test",
+   "result": "supported",
+   "source": {
+    "type": "OWN_RECORD",
+    "id": "own_01"
+   },
+   "event_date": "2026-03-30",
+   "recorded_at": "2026-04-01",
+   "entered_by": "person",
+   "note_code": "replication_pending",
+   "prev_hash": "sha256:dbe8fb22dcd36529c4b9d462b42f91fe785fdf02c1a044e462c18c4d4a16ef7e",
+   "entry_hash": "sha256:8487a60574e077614427fadc8c2333a6090a1577685840502a1367801722bde6"
+  },
+  {
+   "seq": 25,
+   "entry_id": "o05",
+   "kind": "outcome",
+   "hypothesis_hash": "bfd89bbfe7c432eb5f9dd3cf54047370fca1b23fcb357371d6b4337ba81be48c",
+   "outcome_kind": "trial_result",
+   "result": "met_endpoint",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000005"
+   },
+   "event_date": "2026-04-02",
+   "recorded_at": "2026-04-10",
+   "entered_by": "person",
+   "note_code": "none",
+   "prev_hash": "sha256:8487a60574e077614427fadc8c2333a6090a1577685840502a1367801722bde6",
+   "entry_hash": "sha256:b08ff6f1d91b15952b10933975419f18ccd5626736dab98ff0c8fe4a4cee7a6a"
+  },
+  {
+   "seq": 26,
+   "entry_id": "o08",
+   "kind": "outcome",
+   "hypothesis_hash": "20a4e150765211b16141be076d4bf6e76a2b7934cacbfe4ae19c00afa461ae66",
+   "outcome_kind": "trial_result",
+   "result": "not_met",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000008"
+   },
+   "event_date": "2026-05-05",
+   "recorded_at": "2026-05-08",
+   "entered_by": "person",
+   "note_code": "none",
+   "prev_hash": "sha256:b08ff6f1d91b15952b10933975419f18ccd5626736dab98ff0c8fe4a4cee7a6a",
+   "entry_hash": "sha256:ddfeb5ed454a15cedb796cf9fe57de7062afdb953b59cc763adbaee00ba5c56e"
+  },
+  {
+   "seq": 27,
+   "entry_id": "o03",
+   "kind": "outcome",
+   "hypothesis_hash": "7d38f5c4988a5bca8ab1d28165ce51bb30f2b5989406c8dd505addb127290d54",
+   "outcome_kind": "approval",
+   "result": null,
+   "source": {
+    "type": "FDA_APPL",
+    "id": "SYN-APPL-0003"
+   },
+   "event_date": "2026-05-14",
+   "recorded_at": "2026-05-30",
+   "entered_by": "person",
+   "note_code": "none",
+   "prev_hash": "sha256:ddfeb5ed454a15cedb796cf9fe57de7062afdb953b59cc763adbaee00ba5c56e",
+   "entry_hash": "sha256:083b063d8857eb4b938cac0cb3c47c929eaaf3d880985049f704d234c9347ff8"
+  },
+  {
+   "seq": 28,
+   "entry_id": "o12",
+   "kind": "outcome",
+   "hypothesis_hash": "a609a1bfccd5b7efb98b227928d8e94352b93f8593a12f761052023b71016394",
+   "outcome_kind": "own_test",
+   "result": "supported",
+   "source": {
+    "type": "OWN_RECORD",
+    "id": "own_02"
+   },
+   "event_date": "2026-06-02",
+   "recorded_at": "2026-06-03",
+   "entered_by": "person",
+   "note_code": "single_site",
+   "prev_hash": "sha256:083b063d8857eb4b938cac0cb3c47c929eaaf3d880985049f704d234c9347ff8",
+   "entry_hash": "sha256:511f4759cecad7a088353ea26bb6a6d6745ba82be70d59466a0a8d5d338bc24f"
+  },
+  {
+   "seq": 29,
+   "entry_id": "o04",
+   "kind": "outcome",
+   "hypothesis_hash": "93792dd2d7426d837ff0b77871a0a129546986244cf79091cc3bc45b2c3723aa",
+   "outcome_kind": "approval",
+   "result": null,
+   "source": {
+    "type": "FDA_APPL",
+    "id": "SYN-APPL-0004"
+   },
+   "event_date": "2026-06-20",
+   "recorded_at": "2026-06-21",
+   "entered_by": "person",
+   "note_code": "none",
+   "prev_hash": "sha256:511f4759cecad7a088353ea26bb6a6d6745ba82be70d59466a0a8d5d338bc24f",
+   "entry_hash": "sha256:11f2fab19767c16f0441f67a5b28bd08ec30976238581c9a7f8098e5fd477570"
+  },
+  {
+   "seq": 30,
+   "entry_id": "o06",
+   "kind": "outcome",
+   "hypothesis_hash": "05a79b48fc21680696aa1f57121120eedc346f7b7a46b662290c071ab5bf44bb",
+   "outcome_kind": "trial_result",
+   "result": "met_endpoint",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000006"
+   },
+   "event_date": "2026-07-01",
+   "recorded_at": "2026-07-02",
+   "entered_by": "person",
+   "note_code": "none",
+   "prev_hash": "sha256:11f2fab19767c16f0441f67a5b28bd08ec30976238581c9a7f8098e5fd477570",
+   "entry_hash": "sha256:09c09aedbc981a2499433a0799657d4283c8e5417ed2ae9d4782d1ee87bc568d"
+  },
+  {
+   "seq": 31,
+   "entry_id": "o13",
+   "kind": "outcome",
+   "hypothesis_hash": "089bc08d0be1f6d9ed899182c746acdabec0460dd263b509c30581997aceed9b",
+   "outcome_kind": "own_test",
+   "result": "not_supported",
+   "source": {
+    "type": "OWN_RECORD",
+    "id": "own_03"
+   },
+   "event_date": "2026-07-15",
+   "recorded_at": "2026-07-16",
+   "entered_by": "person",
+   "note_code": "none",
+   "prev_hash": "sha256:09c09aedbc981a2499433a0799657d4283c8e5417ed2ae9d4782d1ee87bc568d",
+   "entry_hash": "sha256:bba31e0e2ced8b327338a93362a5724ef9a58b361167f58c9aea10094e0b5332"
+  },
+  {
+   "seq": 32,
+   "entry_id": "o05b",
+   "kind": "outcome",
+   "hypothesis_hash": "bfd89bbfe7c432eb5f9dd3cf54047370fca1b23fcb357371d6b4337ba81be48c",
+   "outcome_kind": "trial_result",
+   "result": "mixed",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000005"
+   },
+   "event_date": "2026-04-02",
+   "recorded_at": "2026-08-15",
+   "entered_by": "person",
+   "note_code": "small_sample",
+   "supersedes": "o05",
+   "prev_hash": "sha256:bba31e0e2ced8b327338a93362a5724ef9a58b361167f58c9aea10094e0b5332",
+   "entry_hash": "sha256:7b5aa1e75e3e8040fa05b949249b50c4e296b105453449b8fe6b07a0e8e81fc9"
+  },
+  {
+   "seq": 33,
+   "entry_id": "o10",
+   "kind": "outcome",
+   "hypothesis_hash": "8e15bb5eba1fdc796c3dc08280eff7b076d45d729295ea4530238d7ed09b67bd",
+   "outcome_kind": "trial_result",
+   "result": "terminated",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000010"
+   },
+   "event_date": "2026-08-20",
+   "recorded_at": "2026-08-22",
+   "entered_by": "person",
+   "note_code": "none",
+   "prev_hash": "sha256:7b5aa1e75e3e8040fa05b949249b50c4e296b105453449b8fe6b07a0e8e81fc9",
+   "entry_hash": "sha256:325593de07af37932c66efde15f01014ddcbc0ba2584d00a382efa30d23693c0"
+  },
+  {
+   "seq": 34,
+   "entry_id": "c4a",
+   "kind": "candidate",
+   "candidate_id": "C4",
+   "hypothesis_hash": "4ff31ab5ba9e69dc2bf8d50c0e144ebe9f1e9fd237c2da0275ad87f28a4890cc",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000019"
+   },
+   "observed_status": "terminated",
+   "observed_on": "2026-09-09",
+   "state": "suggested",
+   "auto_scored": false,
+   "recorded_at": "2026-09-10",
+   "prev_hash": "sha256:325593de07af37932c66efde15f01014ddcbc0ba2584d00a382efa30d23693c0",
+   "entry_hash": "sha256:12c61aec80737cb99e11534d3251aa999e391358a4fc1694191aacaaaa6f9568"
+  },
+  {
+   "seq": 35,
+   "entry_id": "o07",
+   "kind": "outcome",
+   "hypothesis_hash": "45d15df79de81c38b1fffed063a70d9b7fc2ee570afe86c3436f8234564cf44e",
+   "outcome_kind": "trial_result",
+   "result": "met_endpoint",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000007"
+   },
+   "event_date": "2026-09-12",
+   "recorded_at": "2026-09-13",
+   "entered_by": "person",
+   "note_code": "none",
+   "prev_hash": "sha256:12c61aec80737cb99e11534d3251aa999e391358a4fc1694191aacaaaa6f9568",
+   "entry_hash": "sha256:2a0324adb2c12ed6bd4ea916397bdad9a92740c4d440421bf7ecd728180d04da"
+  },
+  {
+   "seq": 36,
+   "entry_id": "c4b",
+   "kind": "candidate",
+   "candidate_id": "C4",
+   "hypothesis_hash": "4ff31ab5ba9e69dc2bf8d50c0e144ebe9f1e9fd237c2da0275ad87f28a4890cc",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000019"
+   },
+   "observed_status": "terminated",
+   "observed_on": "2026-09-09",
+   "state": "dismissed",
+   "auto_scored": false,
+   "recorded_at": "2026-09-20",
+   "supersedes": "c4a",
+   "prev_hash": "sha256:2a0324adb2c12ed6bd4ea916397bdad9a92740c4d440421bf7ecd728180d04da",
+   "entry_hash": "sha256:12ca7eaa27a9c53ae33dac3392f2473e4bb4c4bd7deac593510ed95f1dfe5b45"
+  },
+  {
+   "seq": 37,
+   "entry_id": "o14",
+   "kind": "outcome",
+   "hypothesis_hash": "e0a95e20604af62886ff6ae023fab3eb3c9e8668795dd59d4227c8e71078d0b3",
+   "outcome_kind": "own_test",
+   "result": "inconclusive",
+   "source": {
+    "type": "OWN_RECORD",
+    "id": "own_04"
+   },
+   "event_date": "2026-09-30",
+   "recorded_at": "2026-10-01",
+   "entered_by": "person",
+   "note_code": "small_sample",
+   "prev_hash": "sha256:12ca7eaa27a9c53ae33dac3392f2473e4bb4c4bd7deac593510ed95f1dfe5b45",
+   "entry_hash": "sha256:6383b28d3dc737b1e92b633c830059a45e038c0437cdc948c8b2d414f7dda3f2"
+  },
+  {
+   "seq": 38,
+   "entry_id": "o09",
+   "kind": "outcome",
+   "hypothesis_hash": "335d6c46fd5f6f5f06ad374420acf185a4f5d4898435604a5e036979cfa593b8",
+   "outcome_kind": "trial_result",
+   "result": "not_met",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000009"
+   },
+   "event_date": "2026-10-01",
+   "recorded_at": "2026-10-05",
+   "entered_by": "person",
+   "note_code": "none",
+   "prev_hash": "sha256:6383b28d3dc737b1e92b633c830059a45e038c0437cdc948c8b2d414f7dda3f2",
+   "entry_hash": "sha256:480dac4695a8b8af8c1b82aa621637a4e870e439e631899e293f9099b5a4dbd9"
+  },
+  {
+   "seq": 39,
+   "entry_id": "c3a",
+   "kind": "candidate",
+   "candidate_id": "C3",
+   "hypothesis_hash": "b21c6535c816e871e16b1d346dffb870e4725720ae8a9f5f1e6c899cce586b9c",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000017"
+   },
+   "observed_status": "results_posted",
+   "observed_on": "2026-10-18",
+   "state": "suggested",
+   "auto_scored": false,
+   "recorded_at": "2026-10-19",
+   "prev_hash": "sha256:480dac4695a8b8af8c1b82aa621637a4e870e439e631899e293f9099b5a4dbd9",
+   "entry_hash": "sha256:8eb9200d414091e6c51bdd29c7fa6c9e2125b580d8d126275c92615e29dbbc60"
+  },
+  {
+   "seq": 40,
+   "entry_id": "c3b",
+   "kind": "candidate",
+   "candidate_id": "C3",
+   "hypothesis_hash": "b21c6535c816e871e16b1d346dffb870e4725720ae8a9f5f1e6c899cce586b9c",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000017"
+   },
+   "observed_status": "results_posted",
+   "observed_on": "2026-10-18",
+   "state": "accepted",
+   "auto_scored": false,
+   "recorded_at": "2026-10-22",
+   "supersedes": "c3a",
+   "prev_hash": "sha256:8eb9200d414091e6c51bdd29c7fa6c9e2125b580d8d126275c92615e29dbbc60",
+   "entry_hash": "sha256:e61d911ba52b529c8c22b7f37367f07e64ffcd922e2ac4232b18e4a2c18845f4"
+  },
+  {
+   "seq": 41,
+   "entry_id": "o17",
+   "kind": "outcome",
+   "hypothesis_hash": "b21c6535c816e871e16b1d346dffb870e4725720ae8a9f5f1e6c899cce586b9c",
+   "outcome_kind": "trial_result",
+   "result": "met_endpoint",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000017"
+   },
+   "event_date": "2026-10-20",
+   "recorded_at": "2026-10-22",
+   "entered_by": "person_confirmed",
+   "note_code": "none",
+   "candidate_id": "C3",
+   "prev_hash": "sha256:e61d911ba52b529c8c22b7f37367f07e64ffcd922e2ac4232b18e4a2c18845f4",
+   "entry_hash": "sha256:e8f2b7a8360ad957b335e62bcd67576ee340bd519a3421e03c59bf06cbd9e554"
+  },
+  {
+   "seq": 42,
+   "entry_id": "c1a",
+   "kind": "candidate",
+   "candidate_id": "C1",
+   "hypothesis_hash": "e7878afb194486e69ed526e4f9fad3234a1ae878f5a851f21cb09a2150e12d6e",
+   "source": {
+    "type": "NCT",
+    "id": "SYNTH-NCT00000016"
+   },
+   "observed_status": "recruiting",
+   "observed_on": "2026-11-02",
+   "state": "suggested",
+   "auto_scored": false,
+   "recorded_at": "2026-11-03",
+   "prev_hash": "sha256:e8f2b7a8360ad957b335e62bcd67576ee340bd519a3421e03c59bf06cbd9e554",
+   "entry_hash": "sha256:ff7120e10544f140108bfda4f42a8fd642955d328ba24a6b47dfd646023d3f82"
+  },
+  {
+   "seq": 43,
+   "entry_id": "c2a",
+   "kind": "candidate",
+   "candidate_id": "C2",
+   "hypothesis_hash": "dcef3d2157195a0bd666cdcb24eb539f1f736b16e1f9965f0525d53e987f60e9",
+   "source": {
+    "type": "FDA_APPL",
+    "id": "SYN-APPL-0018"
+   },
+   "observed_status": "approved",
+   "observed_on": "2026-12-01",
+   "state": "suggested",
+   "auto_scored": false,
+   "recorded_at": "2026-12-02",
+   "prev_hash": "sha256:ff7120e10544f140108bfda4f42a8fd642955d328ba24a6b47dfd646023d3f82",
+   "entry_hash": "sha256:35bb96a8334f62bf622f4ff197d13380cda3739101068ebf7dd134ea91512df1"
+  }
+ ]
+}

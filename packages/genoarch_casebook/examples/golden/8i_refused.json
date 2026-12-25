@@ -1,0 +1,23 @@
+{
+ "_label": "SYNTHETIC, not a real person. Golden output of the genoarch_casebook worked example (8i_refused.json).",
+ "abstention": {
+  "detail": "The dossier hash does not match a stored dossier, so no hypothesis was recorded.",
+  "next_action": "Open the dossier and record again. Research use only; not a treatment recommendation.",
+  "reason": "dossier_unverified",
+  "resolves_with": "dossier_hash",
+  "statistic": {}
+ },
+ "entry": null,
+ "knowledge_asof": "2026-12-23",
+ "output_hash": "sha256:3e0bf860130325d227fd2944571df012c24cc71ab9775e3c7f073aa8d4271f11",
+ "pins": [
+  {
+   "date_quality": "release",
+   "release_id": "SYN-8I-0.0.1",
+   "released_at": "2026-12-23",
+   "resource_id": "synthetic_ledger",
+   "sha256": null
+  }
+ ],
+ "status": "ABSTAINED"
+}

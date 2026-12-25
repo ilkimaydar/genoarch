@@ -1,0 +1,10 @@
+{
+ "_label": "SYNTHETIC, not a real person",
+ "note": "Manifest of the worked example: three synthetic input files copied from the SX3 specification examples. No real person, case or publication.",
+ "inputs": {
+  "5c": "5c_input.synthetic.json",
+  "17f": "17f_input.synthetic.json",
+  "8i": "8i_ledger.synthetic.json"
+ },
+ "knowledge_asof": "2026-12-23"
+}
