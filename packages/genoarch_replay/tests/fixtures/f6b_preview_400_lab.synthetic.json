@@ -1,0 +1,29 @@
+{
+ "audit_events": [
+  {
+   "action": "cohort.create",
+   "detail": {
+    "code": "COHORT_COST_EXCEEDS_CREDITS"
+   },
+   "outcome": "denied"
+  }
+ ],
+ "available": 20000,
+ "code": "COHORT_COST_EXCEEDS_CREDITS",
+ "cohort_created": false,
+ "decision": "DENY",
+ "environment": {
+  "sg4_quotas_passed": true,
+  "tier": "lab"
+ },
+ "hold_total_if_started": 23600,
+ "holds_placed": 0,
+ "label": "SYNTHETIC EXAMPLE. Invented cases, labels, keys and numbers; no real data.",
+ "ledger_rows_added": 0,
+ "manifest_cohort_hash": "9c8ae810542e19cad77ef964da528de8842757fbf980d316823d25cdbe3ef3e8",
+ "message": "This cohort will not start: about 24,000 credits needed, 20,000 available. Nothing was started and nothing was charged.",
+ "n_cases": 400,
+ "need": 23600,
+ "need_display": 24000,
+ "per_case": 59
+}

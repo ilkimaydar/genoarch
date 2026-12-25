@@ -1,0 +1,182 @@
+{
+  "f2a_usage": {
+    "audit": {
+      "action": "usage.export",
+      "detail": {
+        "period": "2026-12",
+        "rows": "8"
+      },
+      "outcome": "allowed"
+    },
+    "csv_first_row": "2026-12,lab-a,CL-01,clinical_assertion,50,150",
+    "csv_header_row": "period,workspace,client_label,stage,runs,credits",
+    "csv_lines": 10,
+    "ledger_mismatch": [],
+    "non_admin": {
+      "code": "USAGE_NOT_ADMIN",
+      "message": "Usage reports are available to workspace admins only."
+    },
+    "rows": 8,
+    "runs_per_row": [
+      49,
+      50
+    ],
+    "stages": [
+      "clinical_assertion",
+      "expression_evidence",
+      "mechanism_context",
+      "repurposing_hypotheses",
+      "structure_resolve",
+      "target_assessment",
+      "variant_consequence",
+      "variant_frequency"
+    ],
+    "total": 2923
+  },
+  "f6b_cohort": {
+    "admission": {
+      "audit": [
+        {
+          "action": "cohort.create",
+          "detail": {
+            "n": "50",
+            "tier": "lab"
+          },
+          "outcome": "allowed"
+        }
+      ],
+      "available": 20000,
+      "cohort_created": false,
+      "cohort_hash": "805db15ec7cbb4950efef5bd4758b62c5695ba7d278ad28077f6f01e4b0321f7",
+      "decision": "ALLOW",
+      "need": 2950
+    },
+    "at_kill": {
+      "counts": {
+        "cancelled": 0,
+        "complete": 19,
+        "denied": 0,
+        "failed": 0,
+        "partial": 0,
+        "queued": 30,
+        "running": 1
+      },
+      "held": 50,
+      "settled": 1126,
+      "status": "RUNNING"
+    },
+    "attempts_of_killed_stage": [
+      {
+        "attempt": 1,
+        "same_seed_as_first": true,
+        "worker": "w1"
+      },
+      {
+        "attempt": 2,
+        "same_seed_as_first": true,
+        "worker": "w2"
+      }
+    ],
+    "final": {
+      "counts": {
+        "cancelled": 0,
+        "complete": 50,
+        "denied": 0,
+        "failed": 0,
+        "partial": 0,
+        "queued": 0,
+        "running": 0
+      },
+      "executor_calls": 400,
+      "held": 0,
+      "settled": 2923,
+      "status": "COMPLETE"
+    },
+    "invariants": {
+      "every_charged_stage_settled_once": true,
+      "every_stage_completed_once": true,
+      "holds_and_releases_balance": true,
+      "ledger_settles_equal_stage_credits": true,
+      "one_hold_per_started_case": true,
+      "settle_digests_unique": true
+    },
+    "queue_audit": [
+      {
+        "action": "cohort.resume",
+        "detail": {
+          "why": "lease_expired"
+        },
+        "outcome": "allowed"
+      }
+    ],
+    "refused_400": {
+      "code": "COHORT_COST_EXCEEDS_CREDITS",
+      "decision": "DENY",
+      "holds_placed": 0,
+      "message": "This cohort will not start: about 24,000 credits needed, 20,000 available. Nothing was started and nothing was charged."
+    }
+  },
+  "f6c_run": {
+    "diff": {
+      "counts": {
+        "added": 2,
+        "changed": 1,
+        "removed": 1,
+        "unchanged": 8
+      },
+      "diff_hash": "f1f739057d864f0376cddb64981c14c72d0b77686aac6ade19647d87d3ec5321",
+      "planted": {
+        "added": 2,
+        "changed": 1,
+        "removed": 1,
+        "unchanged": 8
+      }
+    },
+    "replay": {
+      "credits_charged": 0,
+      "float_stage_bound": {
+        "rel": 1e-12
+      },
+      "float_stage_rel_diff": "2.47e-15",
+      "footer": "Reproduced is not valid: a match shows the run can be repeated, not that its result is right.",
+      "outcomes": {
+        "toy_exact_hash": "identical",
+        "toy_float_sum": "within_tolerance",
+        "toy_pinned_lookup": "cannot_replay",
+        "toy_seeded_pick": "identical",
+        "toy_stored_lookup": "stored_output_reread"
+      },
+      "service_calls": 0,
+      "stages_started": 3
+    },
+    "replay_case_derived": {
+      "credits_charged": 0,
+      "quota_used": 1,
+      "refused": {
+        "code": "REPLAY_CASE_UNAVAILABLE",
+        "message": "This run used a case you do not have. Verify the record, or replay on a public or synthetic input."
+      },
+      "stages_started": 0
+    },
+    "verify_forged": {
+      "flagged_stages": [],
+      "issued_by_platform": false,
+      "verdict": "consistent_not_issued"
+    },
+    "verify_issued": {
+      "flags": [
+        "pin_not_resolvable:synth_archive_old"
+      ],
+      "issued_on": "2026-12-01",
+      "note": "Consistent means the record matches its own hashes. It says nothing about whether the result is valid or current.",
+      "verdict": "consistent_issued"
+    },
+    "verify_tampered": {
+      "flagged_stages": [
+        "toy_float_sum"
+      ],
+      "verdict": "inconsistent"
+    }
+  },
+  "header": "SYNTHETIC, not a real person"
+}
