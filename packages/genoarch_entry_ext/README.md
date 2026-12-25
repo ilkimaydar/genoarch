@@ -59,7 +59,7 @@ The corpus line is the one to read twice. A 40 + 20 + 40 sentence draft written 
 
 ## Tests
 
-`python -m pytest -q -p no:cacheprovider packages/genoarch_entry_ext` (about 10 s on a quiet machine; no network, no environment variable). Golden file test, a source scan for network, process, clock and environment use, a scan of every non-docstring string for care and diagnosis wording, and a scan for workspace paths are in `tests/test_example_and_hygiene.py`.
+`python -m pytest -q -p no:cacheprovider packages/genoarch_entry_ext` (no network and no environment variable; pytest prints the run time, which depends on the machine load). Golden file test, a source scan for network, process, clock and environment use, a scan of every non-docstring string for care and diagnosis wording, and a scan for workspace paths are in `tests/test_example_and_hygiene.py`.
 
 ## What this does not do
 
