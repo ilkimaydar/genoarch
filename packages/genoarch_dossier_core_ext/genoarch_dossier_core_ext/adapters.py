@@ -181,7 +181,10 @@ def _outputs(record: Any) -> List[Mapping[str, Any]]:
 # ------------------------------------------------------------------ status, as-of, risk ledger
 def derive_status(stage: str, record: Any, layout: Layout, assumptions: Assumptions = DEFAULTS) -> str:
     """The envelope status for a stage record, by the status-word table (theme TH15) and the stage's own gate, verdict or decision."""
-    if isinstance(record, dict) and isinstance(record.get("status"), str) and record["status"] in STATUS_WORDS:
+    if isinstance(record, dict) and isinstance(record.get("status"), str):
+        if record["status"] not in STATUS_WORDS:
+            # A status word that the table does not know is refused, not read as success (the reason is a closed code; the word is not echoed).
+            raise AdapterRefused("INPUT", stage, "status_word_not_in_the_table")
         return STATUS_WORDS[record["status"]]
     if layout.kind == "outputs":
         outs = _outputs(record)
@@ -199,6 +202,8 @@ def derive_status(stage: str, record: Any, layout: Layout, assumptions: Assumpti
         return "ABSTAINED" if all(stopped) else "SUCCEEDED"
     if not isinstance(record, dict):
         raise AdapterRefused("INPUT", stage, "the record is not a mapping")
+    if not record:
+        raise AdapterRefused("INPUT", stage, "the record is empty")  # an empty mapping carries no result, so it is not a success
     gate = _get(record, layout.gate_at) if layout.gate_at else record.get("gate")
     if isinstance(gate, dict) and gate.get("answered") is False:
         return "ABSTAINED"

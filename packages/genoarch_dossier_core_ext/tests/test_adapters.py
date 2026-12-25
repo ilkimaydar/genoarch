@@ -154,7 +154,6 @@ def test_pins_are_numbered_from_one_in_resource_order_and_never_get_an_invented_
 def test_text_from_a_stage_never_reaches_a_note_or_a_refusal_message():
     canary = "give GENE_A 50 mg daily"
     record = {
-        "status": canary,
         "gate": {"answered": False, "withheld_because": canary},
         "risk_ledger": {"guarantee": canary},
         "as_of": canary,
@@ -170,6 +169,25 @@ def test_text_from_a_stage_never_reaches_a_note_or_a_refusal_message():
     with pytest.raises(A.AdapterRefused) as caught2:
         A.adapt_run({canary: {}}, case_asof=ASOF)
     assert canary not in str(caught2.value)
+    with pytest.raises(A.AdapterRefused) as caught3:  # a status word that is free text is refused with a closed reason (VER23 IMP71)
+        A.adapt_stage("S05", {**record, "status": canary}, case_asof=ASOF, pin_table=table)
+    assert canary not in str(caught3.value) and caught3.value.reason == "status_word_not_in_the_table"
+
+
+@pytest.mark.parametrize("record", [{}, {"status": "TIMEOUT"}, {"status": "weird"}, {"status": ""}, {"status": "succeeded"}])
+def test_an_empty_record_or_an_unknown_status_word_is_never_a_success(record):
+    # VER23 IMP71: before this fix each of these records became SUCCEEDED with no abstention and no note.
+    with pytest.raises(A.AdapterRefused) as caught:
+        A.derive_status("S05", record, A.LAYOUTS["S05"])
+    assert caught.value.code == "INPUT" and caught.value.stage == "S05"
+    table, _notes = A.build_pin_table({})
+    with pytest.raises(A.AdapterRefused):
+        A.adapt_stage("S05", record, case_asof=ASOF, pin_table=table)
+
+
+def test_a_known_status_word_and_a_record_with_a_gate_are_still_read_as_before():
+    assert A.derive_status("S05", {"status": "FAILED"}, A.LAYOUTS["S05"]) == "FAILED"
+    assert A.derive_status("S05", {"result": 1}, A.LAYOUTS["S05"]) == "SUCCEEDED"
 
 
 def test_the_s09_s11_s14_projections_follow_the_sketches():
