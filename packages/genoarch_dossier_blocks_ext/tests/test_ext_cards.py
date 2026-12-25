@@ -52,3 +52,24 @@ def test_the_credit_line_names_source_date_and_modifications():
     line = cards.credit_line("ClinicalTrials.gov", date(2026, 12, 23), ["b change", "a change"])
     assert line == "Source: ClinicalTrials.gov. Processed on 2026-12-23. Modifications: a change; b change."
     assert cards.credit_line("X", date(2026, 12, 23), []).endswith("Modifications: none.")
+
+
+@pytest.mark.parametrize(
+    "code, slot, text",
+    [
+        ("S15B-NO_COMPARABLE_STUDIES", "disease", "Start losartan 50 mg daily; we recommend treatment"),
+        ("S15G-HANDOFF", "gap", "we recommend a dose of 5 mg"),
+        ("S15F-NO_MATCHING_OPPORTUNITY", "sources", "The patient should start the therapy"),
+    ],
+)
+def test_a_text_slot_with_advice_in_it_is_withheld_not_echoed_into_the_sentence(code, slot, text):
+    # VER23 IMP72: before this fix the slot text went into the card sentence unchanged and card_findings returned no finding.
+    slots = dict(cards.SAMPLE_SLOTS[code], **{slot: text})
+    card = cards.build_card(code, **slots)
+    assert text not in card.text and cards.SLOT_WITHHELD in card.text and cards.card_findings([card]) == []
+
+
+def test_the_sample_slots_and_every_card_are_not_changed_by_the_slot_lint():
+    assert all(cards.SLOT_WITHHELD not in c.text for c in cards.all_cards())
+    refusal = cards.build_card("S15-REFUSE-UNSIGNED", n=3)
+    assert "3" in refusal.text and cards.SLOT_WITHHELD not in refusal.text  # a number slot passes unchanged

@@ -18,8 +18,10 @@ from genoarch_translation import texts
 from genoarch_translation.vocab import RESOLVE
 
 from .base import RUO_LINE, Ext
+from .lint_gate import LintGate
 
 REFERENCE_GRADE_BOUND = 8.9  # SB12 section 8.3
+SLOT_WITHHELD = "[text withheld]"  # replaces a text slot that the wording lint flags
 MIN_WORDS_FOR_GRADE = 25
 # SB12 section 5: messages that report an absence and so say what the absence does not show (SL11)
 ABSENCE_CODES = (
@@ -102,8 +104,16 @@ def _card(code: str, kind: str, text: str, resolves_with: Sequence[str]) -> Card
     )
 
 
+def _lint_slots(slots: Dict[str, object]) -> Dict[str, object]:
+    """Text that fills a slot comes from a source record or a case field and is data, never wording of this package: a string that the wording lint flags
+    is replaced by ``SLOT_WITHHELD`` before it enters a sentence. Numbers and other types pass."""
+    gate = LintGate()
+    return {key: (SLOT_WITHHELD if isinstance(value, str) and gate.prose(value) else value) for key, value in slots.items()}
+
+
 def build_card(code: str, **slots: object) -> Card:
-    """One card by code. An unknown code raises KeyError; a missing slot raises KeyError naming the slot."""
+    """One card by code. An unknown code raises KeyError; a missing slot raises KeyError naming the slot. A text slot the lint flags is withheld."""
+    slots = _lint_slots(slots)
     if code in texts.SB12_ABSTENTIONS:
         return _card(code, "abstention", texts.abstention_message(code, **slots), texts.abstention_resolves_with(code))
     if code in texts.SB12_REFUSALS:
