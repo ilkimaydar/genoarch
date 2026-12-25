@@ -105,6 +105,7 @@
       if (STATUS_IDS.indexOf(m.status) < 0) errors.push(p + ": status is not one of " + STATUS_IDS.join(", "));
       if ((m.status === "NO_TEXT") !== (m.text === "")) errors.push(p + ": NO_TEXT must be exactly the rows with no text");
       if (!isStr(m.status_reason)) errors.push(p + ": status_reason missing");
+      if (!isStr(m.step) || !isStr(m.audience) || !isStr(m.code) || typeof m.note !== "string" || !Array.isArray(m.tags)) errors.push(p + ": step, audience, code, note and tags are required");
       counts[m.status] = (counts[m.status] || 0) + 1;
     });
     if (isObj(data.register)) {
@@ -112,7 +113,21 @@
       if (JSON.stringify(data.register.by_status) !== JSON.stringify(counts)) errors.push("register.by_status does not equal the counts of the messages");
     } else errors.push("register missing");
     if (!Array.isArray(data.states) || data.states.map(function (s) { return s && s.id; }).join() !== STATE_IDS.join()) errors.push("states must be " + STATE_IDS.join(", ") + " in this order");
+    (Array.isArray(data.states) ? data.states : []).forEach(function (s, i) {
+      if (!isObj(s) || !Array.isArray(s.labels) || !s.labels.length || !s.labels.every(isStr) || !isStr(s.border) || !isStr(s.from) || !isStr(s.shows)) errors.push("states[" + i + "]: labels, border, from and shows are required");
+    });
     if (JSON.stringify(data.part_order) !== JSON.stringify(PART_ORDER)) errors.push("part_order must be " + PART_ORDER.join(", "));
+    // The tables that the page indexes while it draws (V17-IMP35-002): each must be there and hold every id that is looked up in it, or the page refuses to start.
+    const statuses = Array.isArray(data.statuses) ? data.statuses : [];
+    if (statuses.map(function (s) { return s && s.id; }).join() !== STATUS_IDS.join()) errors.push("statuses must be " + STATUS_IDS.join(", ") + " in this order");
+    statuses.forEach(function (s, i) { if (!isObj(s) || !isStr(s.label) || !isStr(s.meaning)) errors.push("statuses[" + i + "]: label and meaning are required"); });
+    if (!isObj(data.part_labels) || PART_ORDER.some(function (name) { return !isStr(data.part_labels[name]); })) errors.push("part_labels must name every part of the card: " + PART_ORDER.join(", "));
+    const rc = data.run_controls;
+    if (!isObj(rc) || !isStr(rc.announce) || !isObj(rc.hint) || !isStr(rc.hint.text) || !Array.isArray(rc.buttons) || !rc.buttons.every(function (b) { return isObj(b) && isStr(b.id) && isStr(b.label); })) errors.push("run_controls: announce, hint and buttons (id and label) are required");
+    if (!isStr(data.state_note)) errors.push("state_note missing");
+    if (!isObj(data.roadmap) || !isStr(data.roadmap.caveat) || !isStr(data.roadmap.as_of) || !Array.isArray(data.steps) || !data.steps.every(function (s) { return isObj(s) && isStr(s.id) && isStr(s.name) && isStr(s.status) && isStr(s.release); })) errors.push("roadmap and steps: caveat, as_of and, for each step, id, name, status and release are required");
+    if (!Array.isArray(data.summary)) errors.push("summary missing");
+    if (!Array.isArray(data.cards)) errors.push("cards missing");
     (Array.isArray(data.not_connected) ? data.not_connected : []).forEach(function (r, i) {
       if (!isObj(r) || !isStr(r.item) || r.state !== NOT_CONNECTED || !isStr(r.detail) || !isStr(r.source)) errors.push("not_connected[" + i + "]: item, state 'Not connected', detail and source are required");
     });
@@ -125,6 +140,7 @@
       if (!isObj(c)) { errors.push(p + ": not an object"); return; }
       if (STATE_IDS.indexOf(c.state) < 0) errors.push(p + ": state is not one of the eight");
       if (!isStr(c.heading) || !isStr(c.label)) errors.push(p + ": heading and label are required");
+      if (!isStr(c.id)) errors.push(p + ": id is required");
       checkText(c.where, p + ".where", errors);
       if (!isObj(c.parts)) { errors.push(p + ".parts missing"); return; }
       Object.keys(c.parts).forEach(function (part) {
@@ -245,15 +261,22 @@
       });
       return e;
     }
-    function table(caption, headers, rows, cls) {
-      const t = h("table", { class: "bd-table" + (cls ? " " + cls : "") }, [h("caption", { text: caption })]);
+    // A table in its own scroll region, with its caption in a paragraph above the region. Inside the region a caption is as wide as the table and is
+    // cut off on a narrow screen; above it the caption wraps at the width of the page. The table is named by that paragraph (aria-labelledby).
+    let captions = 0;
+    function scrolledTable(label, caption, headers, rows, cls) {
+      captions += 1;
+      const id = "bd-cap-" + captions;
+      const t = h("table", { class: "bd-table" + (cls ? " " + cls : ""), "aria-labelledby": id });
       t.appendChild(h("thead", {}, [h("tr", {}, headers.map(function (x) { return h("th", { scope: "col", text: x }); }))]));
       const tb = h("tbody");
       rows.forEach(function (r) { tb.appendChild(r); });
       t.appendChild(tb);
-      return t;
+      const box = doc.createDocumentFragment();
+      box.appendChild(h("p", { class: "bd-caption", id: id, text: caption }));
+      box.appendChild(h("div", { class: "bd-scroll", role: "region", "aria-label": label, tabindex: "0" }, [t]));
+      return box;
     }
-    function scroller(label, child) { return h("div", { class: "bd-scroll", role: "region", "aria-label": label, tabindex: "0" }, [child]); }
     function inactiveButton(label) {
       const b = h("button", { type: "button", class: "bd-btn", "aria-disabled": "true", "aria-describedby": "bd-inactive-hint" }, [label + " ", h("span", { class: "bd-nc", text: "(" + NOT_CONNECTED.toLowerCase() + ")" })]);
       b.addEventListener("click", function (ev) { ev.preventDefault(); say(data.run_controls.announce); });
@@ -277,10 +300,10 @@
     // ---- what is not connected
     const nc = h("section", { id: "bd-nc", "aria-labelledby": "bd-nc-title", tabindex: "-1" }, [h("h2", { id: "bd-nc-title", text: "What is not connected" })]);
     nc.appendChild(h("p", { class: "bd-note", text: "Each row names a part of the full design that this page does not have. The state is a word in every row." }));
-    nc.appendChild(scroller("Parts of the design that are not connected", table("Parts of the SI1 design and their state in this preview.", ["Part", "State", "What this means here"],
+    nc.appendChild(scrolledTable("Parts of the design that are not connected", "Parts of the SI1 design and their state in this preview.", ["Part", "State", "What this means here"],
       data.not_connected.map(function (r) {
         return h("tr", { "data-nc": r.state }, [h("th", { scope: "row", text: r.item }), h("td", {}, [h("strong", { class: "bd-nc", text: r.state })]), h("td", { text: r.detail })]);
-      }))));
+      })));
     body.appendChild(nc);
 
     // ---- case summary and run controls
@@ -295,10 +318,10 @@
     data.run_controls.buttons.forEach(function (b) { const x = inactiveButton(b.label); x.id = "bd-" + b.id; row.appendChild(x); });
     ctl.appendChild(row);
     const legend = h("details", { class: "bd-details", id: "bd-legend" }, [h("summary", { text: "What the state labels mean" })]);
-    legend.appendChild(scroller("Card states", table("Eight card states. Every state has a text label and a border style.", ["State", "Label", "Border", "From", "Shows"],
+    legend.appendChild(scrolledTable("Card states", "Eight card states. Every state has a text label and a border style.", ["State", "Label", "Border", "From", "Shows"],
       data.states.map(function (s) {
         return h("tr", { "data-state": s.id }, [h("th", { scope: "row", text: s.id.replace("_", " ") }), h("td", { text: s.labels.join(", ") }), h("td", { text: s.border }), h("td", { text: s.from }), h("td", { text: s.shows })]);
-      }))));
+      })));
     legend.appendChild(h("p", { class: "bd-note", text: data.state_note }));
     ctl.appendChild(legend);
     body.appendChild(ctl);
@@ -363,10 +386,10 @@
     // ---- roadmap table
     const road = h("section", { id: "bd-roadmap", "aria-labelledby": "bd-road-title", tabindex: "-1" }, [h("h2", { id: "bd-road-title", text: "Steps and roadmap status" })]);
     road.appendChild(h("p", { class: "bd-note", text: data.roadmap.caveat }));
-    road.appendChild(scroller("Steps and roadmap status", table("Every step of the roadmap, its status there and whether this page connects to it. Source: web/data/roadmap.json, as of " + data.roadmap.as_of + ".",
+    road.appendChild(scrolledTable("Steps and roadmap status, table", "Every step of the roadmap, its status there and whether this page connects to it. Source: web/data/roadmap.json, as of " + data.roadmap.as_of + ".",
       ["Step", "Name", "Roadmap status", "Release", "Connected to this page"], data.steps.map(function (s) {
         return h("tr", { "data-step": s.id }, [h("th", { scope: "row", text: s.id }), h("td", { text: s.name }), h("td", { text: s.status + (s.detail ? " (" + s.detail + ")" : "") }), h("td", { text: s.release }), h("td", {}, [h("span", { class: "bd-nc", text: "No" })])]);
-      }))));
+      })));
     body.appendChild(road);
 
     // ---- catalogue
@@ -405,8 +428,8 @@
       ]);
       rows.push({ id: m.id, node: tr });
     });
-    cat.appendChild(scroller("Message catalogue table", table("Messages of the SI1 register: id, where it comes from, code, text, status today and the register's note.",
-      ["ID", "Where", "Code", "Text", "Status today", "Register note"], rows.map(function (r) { return r.node; }), "bd-cat-table")));
+    cat.appendChild(scrolledTable("Message catalogue table", "Messages of the SI1 register: id, where it comes from, code, text, status today and the register's note.",
+      ["ID", "Where", "Code", "Text", "Status today", "Register note"], rows.map(function (r) { return r.node; }), "bd-cat-table"));
     body.appendChild(cat);
 
     function applyFilter() {
@@ -429,7 +452,7 @@
   function boot() {
     const doc = root.document;
     if (!doc || !doc.getElementById("bd-main")) return null;
-    if (!root.GenoarchBoardData) return null;
+    // A data file that is gone (404), does not parse or left no global is the same failure as data that fails its check: initPage says so in the main area (V17-IMP35-001).
     return initPage(doc, root.GenoarchBoardData, { win: root });
   }
   if (typeof document !== "undefined" && root.document === document && !root.GenoarchBoardNoBoot) {

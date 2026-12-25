@@ -227,6 +227,17 @@ def tokens() -> dict[str, str]:
     return dict(re.findall(r"--pd-([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\s*;", block))
 
 
+def test_the_selects_of_the_people_table_keep_a_readable_width_even_in_the_small_screen_block():
+    """VER24-IMP77-006: at 320 px the chosen values were cut ("Unkno", "Affect", "Fem"). The rule has to out-rank the 44 px minimum of the
+    small-screen block, so it names the page and the table (three selectors deep). A real browser was not available here, so the effect on
+    screen is UNVERIFIED and this test pins the rule."""
+    css = css_text()
+    rule = re.search(r"\.pd-page \.pd-table select\s*\{([^}]*)\}", css)
+    assert rule, "the table selects have no rule that out-ranks the small-screen minimum width"
+    assert re.search(r"(?:^|[;\s])min-width:\s*6rem\s*;", rule.group(1)), rule.group(1)
+    assert re.search(r"\.pd-page select\s*\{[^}]*min-width:\s*44px", css), "the small-screen block that the rule has to out-rank is gone: revisit this test"
+
+
 def luminance(hex_colour: str) -> float:
     rgb = [int(hex_colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]

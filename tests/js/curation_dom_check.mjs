@@ -1,5 +1,5 @@
 // DOM tests for the curation workspace view (IMP78), in jsdom. The real web/curation.html is booted with its own script; the network, storage and console are stubs that
-// record every use. Run: GENOARCH_JSDOM_PREFIX=/tmp/imp08_jsdom node --test tests/js/curation_dom_check.mjs   (see tests/js/conftest.py for how jsdom is found)
+// record every use. Run: GENOARCH_JSDOM_PREFIX=<folder that holds node_modules/jsdom> node --test tests/js/curation_dom_check.mjs   (see tests/js/conftest.py for how jsdom is found)
 // Everything is SYNTHETIC. Every mutation is made on a copy. Nothing here leaves this process.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..", "..");
-const prefix = [process.env.GENOARCH_JSDOM_PREFIX, "/tmp/imp08_jsdom", "/tmp/genoarch_jsdom"].find((p) => p && fs.existsSync(path.join(p, "node_modules", "jsdom", "package.json")));
+const prefix = [process.env.GENOARCH_JSDOM_PREFIX, path.join(root, "tests", "js")].find((p) => p && fs.existsSync(path.join(p, "node_modules", "jsdom", "package.json")));
 if (!prefix) { console.log("# SKIP: jsdom not found (set GENOARCH_JSDOM_PREFIX)"); process.exit(0); }
 const { JSDOM } = createRequire(path.join(prefix, "x.js"))("jsdom");
 globalThis.GenoarchCurationViewNoBoot = true;

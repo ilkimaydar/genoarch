@@ -143,6 +143,21 @@ test("a negator exempts a guarded word only inside its sentence and within sixty
   assert.deepEqual(L.lintText("No. " + "x".repeat(80) + " treatment"), ["treatment"]);
 });
 
+// VER24-IMP78-005: the stand-in lint had no family for the word safe, and the page-check line did not say that a negator lets a flagged word through. The negator rule is kept (the
+// platform's own sentences deny safety in words); the two things the lint cannot do are named on the page.
+test("the stand-in lint flags the word safe unless a negator stands near it, and the check line says what the stand-in does not do (VER24-IMP78-005)", () => {
+  assert.deepEqual(L.lintText("It is safe to stop the medicine."), ["safety_claim"]);
+  assert.deepEqual(L.lintText("The compound can safely be used."), ["safety_claim"]);
+  assert.deepEqual(L.lintText("This does not mean that it is safe."), []);
+  assert.deepEqual(L.lintText("One safety source was not checked."), [], "the word safety is not the word safe");
+  const line = L.pageChecks(answered(), null).find((c) => c.id === "wording");
+  assert.equal(line.state, "pass");
+  assert.match(line.text, /^Stand-in wording check: no line was flagged\. /);
+  assert.match(line.text, /negator such as not or no stands within 60 characters/);
+  assert.match(line.text, /no check for instructions to stop a medicine/);
+  assert.match(line.text, /The production check is the shared lint of F2b, not this page\.$/);
+});
+
 test("every fixed sentence of the example input passes the lint, and so does every card", () => {
   const texts = [];
   for (const k of Object.keys(INPUT.strings)) if (typeof INPUT.strings[k] === "string") texts.push(INPUT.strings[k]);
@@ -261,6 +276,22 @@ test("error messages never repeat the text of the file: a marker in a refused va
 
 test("validation of a non-object, a list and null fails closed", () => {
   for (const v of [null, [], 5, "x", undefined]) assert.equal(L.validateOutput(v, PINNED).ok, false);
+});
+
+// VER24-IMP78-002: the no-extra-fields rule exempted every key that starts with an underscore, and a key named __proto__ never reached the hash body (assigning it to a plain object
+// changes the prototype and adds no key), so such a file passed while the page listed the rule as passed. Only the two label keys are exempt now, by name.
+test("an extra top-level key is refused when it starts with an underscore, __proto__ included; the two label keys stay allowed (VER24-IMP78-002)", () => {
+  const stored = ex("17f_view.synthetic.json");
+  assert.ok(L.validateOutput(stored, PINNED).ok, "the stored example carries _label and synthetic_notice and is valid");
+  const proto = JSON.parse(JSON.stringify(stored).replace(/^\{/, '{"__proto__":{"x":1},'));
+  assert.ok(Object.prototype.hasOwnProperty.call(proto, "__proto__"), "JSON.parse keeps __proto__ as an own key");
+  const res = L.validateOutput(proto, PINNED);
+  assert.equal(res.ok, false);
+  assert.ok(res.errors.some((e) => e.code === "SHAPE" && e.pointer === "/__proto__"), JSON.stringify(res.errors.slice(0, 3)));
+  assert.notEqual(L.outputHashOf(proto), L.outputHashOf(stored), "the hash body holds a __proto__ key as a key");
+  const extra = L.validateOutput(rehash({ ...stored, _extra: 1 }), PINNED);
+  assert.equal(extra.ok, false);
+  assert.ok(extra.errors.some((e) => e.pointer === "/_extra"), JSON.stringify(extra.errors.slice(0, 3)));
 });
 
 // ------------------------------------------------------------------ validation of the join input

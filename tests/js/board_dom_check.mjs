@@ -58,6 +58,7 @@ function boot(opts = {}) {
   return { dom, w, doc: w.document, log, page, $, $$, type, choose, click, visibleRows, cookieBefore };
 }
 const sentenceOf = (n, total = 174) => `Showing ${n} of ${total} messages.`;
+const captionOf = (p, table) => p.doc.getElementById(table.getAttribute("aria-labelledby"));
 
 // ------------------------------------------------------------------ the page
 test("the page boots from its data: one h1, the research-use-only line directly under it, the preview banner, the footer", () => {
@@ -128,7 +129,7 @@ test("the page makes no request, writes no storage, sets no cookie, opens nothin
 test("the not-connected table has a caption, column headers, a row header per row, and the word Not connected in every state cell", () => {
   const p = boot();
   const t = p.$("#bd-nc table");
-  assert.ok(t.querySelector("caption").textContent.length > 10);
+  assert.ok(captionOf(p, t).textContent.length > 10);
   assert.deepEqual(Array.from(t.querySelectorAll("thead th")).map((h) => h.getAttribute("scope")), ["col", "col", "col"]);
   const rows = Array.from(t.querySelectorAll("tbody tr"));
   assert.equal(rows.length, DATA.not_connected.length);
@@ -343,13 +344,37 @@ test("the count line is a polite status region and so is the page's live line", 
   assert.match(p.$("#bd-live").textContent, /^Board loaded\. 8 synthetic cards: 1 Answered, 1 Out of date, 1 Declined to answer, 1 Ready, 1 Not allowed, 1 Error, 1 Running, 1 Replaced by a newer run\. Preview: connected to nothing\. Showing 174 of 174 messages\.$/);
 });
 
+test("no two landmarks of one kind share a name: the section of a table and the scroll region inside it are named apart (V17-IMP35-003)", () => {
+  const p = boot();
+  const nameOf = (e) => (e.getAttribute("aria-labelledby") ? e.getAttribute("aria-labelledby").split(/\s+/).map((id) => p.doc.getElementById(id).textContent).join(" ") : e.getAttribute("aria-label") || "").trim().toLowerCase();
+  const keys = p.$$("section[aria-labelledby], [role=region][aria-label], nav[aria-label], [role=search][aria-label]").map((e) => `${e.tagName === "NAV" ? "navigation" : e.getAttribute("role") === "search" ? "search" : "region"}|${nameOf(e)}`);
+  assert.ok(keys.length >= 20, `only ${keys.length} landmarks found`);
+  assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i), []);
+  assert.equal(p.$("#bd-roadmap .bd-scroll").getAttribute("aria-label"), "Steps and roadmap status, table");
+});
+
+// V17-IMP35-005: inside the scroll region a caption is as wide as its table (640 px), so on a 320 px screen only its first 288 px can be read without scrolling sideways
+test("every table is named by a caption paragraph above its scroll region, not by a caption inside it (V17-IMP35-005)", () => {
+  const p = boot();
+  const tables = p.$$("table.bd-table");
+  assert.equal(tables.length, 4);
+  for (const t of tables) {
+    assert.equal(t.querySelector("caption"), null);
+    const cap = p.doc.getElementById(t.getAttribute("aria-labelledby"));
+    assert.ok(cap && cap.tagName === "P" && cap.textContent.length > 10);
+    assert.equal(cap.closest(".bd-scroll"), null);
+    assert.equal(cap.nextElementSibling, t.closest(".bd-scroll"));
+  }
+  assert.equal(new Set(tables.map((t) => t.getAttribute("aria-labelledby"))).size, 4);
+});
+
 test("the filter controls have visible labels, the table has a caption and column headers, and the scroll region is focusable and named", () => {
   const p = boot();
   assert.equal(p.doc.querySelector("label[for='bd-q']").textContent, "Search the messages");
   assert.equal(p.doc.querySelector("label[for='bd-status']").textContent, "Status today");
   assert.equal(p.$("#bd-q").type, "search");
   const t = p.$(".bd-cat-table");
-  assert.ok(t.querySelector("caption").textContent.startsWith("Messages of the SI1 register"));
+  assert.ok(captionOf(p, t).textContent.startsWith("Messages of the SI1 register"));
   assert.equal(t.querySelectorAll("thead th[scope='col']").length, 6);
   assert.equal(t.closest(".bd-scroll").getAttribute("role"), "region");
   assert.equal(t.closest(".bd-scroll").getAttribute("tabindex"), "0");
@@ -399,8 +424,48 @@ test("when the embedded data fails its own check the page says so, builds nothin
   assert.deepEqual(p.log.net, []);
 });
 
-test("without the data file the auto start does nothing and does not throw", () => {
+test("without the data file the auto start builds no card and does not throw", () => {
   const dom = new JSDOM(HTML, { url: "http://127.0.0.1:8123/board.html", runScripts: "outside-only" });
   dom.window.eval(MOD_JS);
   assert.equal(dom.window.document.querySelectorAll(".bd-card").length, 0);
+});
+
+test("when the data script is gone, did not parse or left no data, the auto start says in the main area that the page could not start (V17-IMP35-001)", () => {
+  for (const how of ["missing", "null", "syntax error"]) {
+    const dom = new JSDOM(HTML, { url: "http://127.0.0.1:8123/board.html", runScripts: "outside-only" });
+    const w = dom.window;
+    const logged = [];
+    for (const m of ["log", "info", "warn", "error", "debug"]) w.console[m] = (...a) => logged.push(a.map(String).join(" "));
+    if (how === "null") w.GenoarchBoardData = null;
+    if (how === "syntax error") { try { w.eval("window.GenoarchBoardData = {"); } catch (e) { /* the file does not parse, as in a browser: the global is never set */ } }
+    w.eval(MOD_JS);
+    const body = w.document.getElementById("bd-body");
+    const status = body.querySelector(".bd-status");
+    assert.ok(status, `${how}: no message in the main area`);
+    assert.match(status.textContent, /^This page could not start: its embedded data failed its own check\. Nothing was loaded\. Research use only\.$/, how);
+    assert.equal(body.children.length, 1, how);
+    assert.equal(w.document.querySelectorAll(".bd-card").length, 0, how);
+    assert.deepEqual(logged, [], `${how}: nothing is logged`);
+  }
+});
+
+test("data whose lookup tables lack what the page looks up in them is refused before anything is drawn, and never throws (V17-IMP35-002)", () => {
+  const cuts = [
+    ["a status id that messages use", (d) => { d.statuses = d.statuses.filter((s) => s.id !== "HELD"); }],
+    ["a part of the card without its label", (d) => { delete d.part_labels.evidence; }],
+    ["a state without its labels", (d) => { delete d.states[1].labels; }],
+    ["no list of roadmap steps", (d) => { delete d.steps; }],
+    ["a message without its step", (d) => { delete d.messages[3].step; }],
+    ["no run controls", (d) => { delete d.run_controls; }],
+  ];
+  for (const [name, cut] of cuts) {
+    const bad = JSON.parse(JSON.stringify(DATA));
+    cut(bad);
+    const p = boot({ data: bad });
+    assert.equal(p.page.ok, false, name);
+    assert.match(p.$("#bd-body").textContent, /could not start: its embedded data failed its own check/, name);
+    assert.equal(p.$$(".bd-card").length, 0, name);
+    assert.equal(p.$$("tr[data-id]").length, 0, name);
+    assert.equal(p.$("#bd-body").children.length, 1, name);
+  }
 });

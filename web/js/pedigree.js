@@ -60,13 +60,20 @@
     I_CONSANGUINEOUS_MATING: ["info", "the parents of a person share an ancestor", ""],
     I_CONSANGUINITY_DECLARED_MISMATCH: ["info", "the declared consanguinity flag does not match the pedigree for the proband's parents", "check the flag or add the missing ancestors"],
   };
-  // PED reader refusals: genoarch_interop PED_CODES (messages) as used by genoarch_pedigree parse_ped.
+  // PED reader refusals: genoarch_interop PED_CODES (messages) as used by genoarch_pedigree parse_ped; one wording differs on purpose: the package says "send one family per
+  // case", which does not fit a page that sends nothing (VER24-IMP77-004; the same change to the package is proposed in docs/impl/IMP98/PATCH_NOTES.md).
   const PED_CODES = {
     E_PED_INPUT_TYPE: "the input must be text or an iterable of text lines",
     E_PED_EMPTY: "the file has no person rows",
     E_PED_COLUMNS: "a person row has fewer than six columns",
-    E_PED_MULTIPLE_FAMILIES: "the rows name more than one family; send one family per case",
+    E_PED_MULTIPLE_FAMILIES: "the rows name more than one family; give one family per case",
   };
+  // The page's own limit on pasted text (VER24-IMP77-003): not a value of the spec (UNVERIFIED). Twelve rows at the longest that the package id pattern allows (four ids of 32
+  // characters, a sex and a phenotype column, five spaces: 136 characters) are under 2,000 characters, so this leaves room for header and comment lines.
+  const PED_TEXT_LIMIT = 20000;
+  const PAGE_CODES = { E_PED_TOO_LONG: "the text is longer than this page reads (at most " + PED_TEXT_LIMIT + " characters)" };
+  // What an import refused for the shape of its ids says about the form (VER24-IMP77-002): a fixed sentence, never an id. The form holds coded member ids only (IFC04 TH03 option a).
+  const ID_FORM_HINT = "Rename each person to P, F, M or S1 to S99, and the family to a short code such as FAM1.";
   const CASESPEC_CODES = {
     E_PEDIGREE: "the pedigree cannot be placed (the proband is missing, an id repeats, a parent is not a listed person, or the parents form a loop)",
     E_CAP_PEDIGREE: "the pedigree has more than 12 people",
@@ -346,8 +353,22 @@
   // ---------------------------------------------------------------------------------------------------------------------------------------
   // Import of PED text under the form's rules: refuse what the form cannot hold, by code and row number, never by value.
 
+  // What the reader folded to unknown or dropped, in words and counts, never as values (VER24-IMP77-003).
+  function foldNotes(folded) {
+    const f = folded || {};
+    const notes = [];
+    [["SEX_FOLDED_TO_UNKNOWN", "sex value", "not stated"], ["AFFECTED_FOLDED_TO_UNKNOWN", "phenotype value", "status unknown"]].forEach(function (r) {
+      const n = f[r[0]] || 0;
+      if (n) notes.push(n + " " + r[1] + (n === 1 ? " was" : "s were") + " not recognised and " + (n === 1 ? "is" : "are") + " read as " + r[2] + ".");
+    });
+    const extra = f.rows_with_extra_columns_dropped || 0;
+    if (extra) notes.push(extra + (extra === 1 ? " row" : " rows") + " had more than six columns; the extra columns were ignored.");
+    return notes;
+  }
+
   function importPed(text, settings) {
     const cap = (settings && settings.sizeCap) || DEFAULT_SETTINGS.sizeCap;
+    if (typeof text === "string" && text.length > PED_TEXT_LIMIT) return { ok: false, errors: [{ code: "E_PED_TOO_LONG", message: PAGE_CODES.E_PED_TOO_LONG, where: "" }] };
     const parsed = parsePed(text);
     if (!parsed.ok) return { ok: false, errors: parsed.errors };
     const fam = parsed.family;
@@ -372,8 +393,9 @@
       if (shape) shape.where = "family column" + (shape.where ? ", " + shape.where : "");
       else errors.unshift({ code: "E_ID_SHAPE", message: CHECK_TABLE.E_ID_SHAPE[1], hint: CHECK_TABLE.E_ID_SHAPE[2], where: "family column" });
     }
+    errors.forEach(function (e) { if (e.code === "E_ID_SHAPE") e.importHint = ID_FORM_HINT; });
     if (errors.length) return { ok: false, errors: errors };
-    return { ok: true, family: fam, folded: parsed.folded, checks: checks };
+    return { ok: true, family: fam, folded: parsed.folded, checks: checks, notes: foldNotes(parsed.folded) };
   }
 
   // ---------------------------------------------------------------------------------------------------------------------------------------
@@ -792,13 +814,13 @@
       const res = importPed($("pd-import-text").value, settings);
       if (!res.ok) {
         replaceKids(msg, [el("span", { text: "Nothing was loaded. " + res.errors.length + (res.errors.length === 1 ? " reason: " : " reasons: ") }), el("ul", { class: "pd-problems" }, res.errors.map(function (e) {
-          return el("li", {}, [el("code", { text: e.code }), ": " + e.message + (e.where ? " (" + e.where + ")" : "") + "."]);
+          return el("li", {}, [el("code", { text: e.code }), ": " + e.message + (e.where ? " (" + e.where + ")" : "") + "." + (e.importHint ? " " + e.importHint : "")]);
         }))]);
         msg.setAttribute("data-state", "refused");
         say("Nothing was loaded. " + res.errors.length + (res.errors.length === 1 ? " reason" : " reasons") + " are listed.");
         return;
       }
-      msg.textContent = "Read " + res.family.persons.length + " people. Choose the proband to finish.";
+      msg.textContent = "Read " + res.family.persons.length + " people. " + (res.notes.length ? res.notes.join(" ") + " " : "") + "Choose the proband to finish.";
       msg.setAttribute("data-state", "ok");
       $("pd-import-text").value = "";
       replaceWith(res.family, false, "Read PED text.", "pd-import-go");
@@ -822,7 +844,7 @@
 
   return {
     SYNTHETIC_NOTICE: SYNTHETIC_NOTICE, DEFAULT_SETTINGS: DEFAULT_SETTINGS, DEFAULT_ASSUMED: DEFAULT_ASSUMED, CASESPEC_CAP: CASESPEC_CAP, MEMBER_ID: MEMBER_ID, PACKAGE_ID: PACKAGE_ID,
-    CHECK_TABLE: CHECK_TABLE, PED_CODES: PED_CODES, FORM_BLOCKING: FORM_BLOCKING, DEMO: DEMO, identifierShape: identifierShape, newFamily: newFamily, cloneFamily: cloneFamily,
+    ID_FORM_HINT: ID_FORM_HINT, PED_TEXT_LIMIT: PED_TEXT_LIMIT, CHECK_TABLE: CHECK_TABLE, PED_CODES: PED_CODES, FORM_BLOCKING: FORM_BLOCKING, DEMO: DEMO, identifierShape: identifierShape, newFamily: newFamily, cloneFamily: cloneFamily,
     addPerson: addPerson, removePerson: removePerson, nextId: nextId, parsePed: parsePed, toPed: toPed, importPed: importPed, validate: validate, summarize: summarize,
     countBySeverity: countBySeverity, hasLoop: hasLoop, buildCaseSpecMembers: buildCaseSpecMembers, intakeSuggestion: intakeSuggestion, drawingLayout: drawingLayout, initPage: initPage,
   };

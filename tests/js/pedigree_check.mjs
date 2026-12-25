@@ -240,7 +240,7 @@ test("importPed refuses what the form cannot hold, by code and row number, and n
   const got = Object.fromEntries(r.errors.map((e) => [e.code, e.where]));
   assert.deepEqual(got, { E_ID_SHAPE: "rows 2", E_DUPLICATE_ID: "rows 1, 3", E_MISSING_PARENT: "rows 4", E_SELF_PARENT: "rows 4" });
   assert.ok(!JSON.stringify(r).includes(secret), "no id in the refusal");
-  assert.ok(!JSON.stringify(r).includes("S9"), "no missing-parent id in the refusal");
+  assert.ok(!JSON.stringify(r).split(P.ID_FORM_HINT).join("").includes("S9"), "no missing-parent id in the refusal (the fixed hint sentence, which names S1 to S99, is set aside)");
 });
 
 test("importPed refuses a family above the cap, and a different cap changes the answer", () => {
@@ -282,6 +282,51 @@ test("a bad family id and a bad person id are one refusal that names the column 
 test("importPed passes a parse refusal through with its place", () => {
   const r = P.importPed("FAM1 S1 0 0\n");
   assert.deepEqual(r.errors.map((e) => [e.code, e.where]), [["E_PED_COLUMNS", "line 1"]]);
+});
+
+// VER24-IMP77-004: a page that says that nothing is sent must not ask anyone to send. The package text (genoarch_interop PED_CODES) still says "send"; PATCH_NOTES proposes the same change there.
+test("the refusal for two families asks for one family per case in words that suggest nothing is sent (VER24-IMP77-004)", () => {
+  const r = P.parsePed("FAM1 S1 0 0 1 2\nFAM2 S2 0 0 2 2\n");
+  assert.equal(r.errors[0].message, "the rows name more than one family; give one family per case");
+  for (const text of Object.values(P.PED_CODES)) assert.ok(!/\bsend/i.test(text), text);
+});
+
+// VER24-IMP77-002: the id refusal names the allowed form. The form holds coded member ids only (IFC04 TH03 option a), so an id such as SYN-P is refused; the hint is a fixed sentence and never repeats an id.
+test("an import refused for the shape of its ids names the allowed form in words, without any id, and only on that refusal (VER24-IMP77-002)", () => {
+  const r = P.importPed("FAM1 SYN-P SYN-F SYN-M 2 2\nFAM1 SYN-F 0 0 1 1\nFAM1 SYN-M 0 0 2 1\n");
+  assert.equal(r.ok, false);
+  const e = r.errors.find((x) => x.code === "E_ID_SHAPE");
+  assert.equal(e.importHint, P.ID_FORM_HINT);
+  assert.equal(P.ID_FORM_HINT, "Rename each person to P, F, M or S1 to S99, and the family to a short code such as FAM1.");
+  assert.ok(!JSON.stringify(r).includes("SYN-P"), "no id comes back");
+  assert.deepEqual(P.importPed("FAM1 S1 0 0 1 2\nFAM1 S1 0 0 1 2\n").errors.map((x) => [x.code, x.importHint]), [["E_DUPLICATE_ID", undefined]]);
+});
+
+// VER24-IMP77-003: the reader folds what it does not recognise to unknown (as the package does); the page says how many values it folded, with counts only, and refuses a text above a stated size.
+test("importPed says how many values it read as unknown and how many extra columns it ignored, with counts and never with values (VER24-IMP77-003)", () => {
+  const r = P.importPed("FAM1 S1 0 0 1 <img-src-x>\nFAM1 S2 S1 0 7 2 extra1 extra2\nFAM1 S3 S1 0 2 -9\n");
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.notes, [
+    "1 sex value was not recognised and is read as not stated.",
+    "1 phenotype value was not recognised and is read as status unknown.",
+    "1 row had more than six columns; the extra columns were ignored.",
+  ]);
+  assert.ok(!JSON.stringify(r.notes).includes("img") && !JSON.stringify(r.notes).includes("extra1"));
+  assert.deepEqual(P.importPed("FAM1 S1 0 0 9 9\nFAM1 S2 S1 0 8 8\n").notes, ["2 sex values were not recognised and are read as not stated.", "2 phenotype values were not recognised and are read as status unknown."]);
+  assert.deepEqual(P.importPed(P.DEMO.ped_text).notes, []);
+});
+
+test("importPed refuses a text above the reading limit by code and limit, reads one exactly at the limit, and never echoes it (VER24-IMP77-003)", () => {
+  assert.equal(P.PED_TEXT_LIMIT, 20000);
+  const row = "FAM1 S1 0 0 1 2\n";
+  const text = "#" + "x".repeat(P.PED_TEXT_LIMIT - row.length - 2) + "\n" + row;
+  assert.equal(text.length, P.PED_TEXT_LIMIT);
+  assert.equal(P.importPed(text).ok, true);
+  const r = P.importPed(text + "\n");
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.errors.map((e) => [e.code, e.message, e.where]), [["E_PED_TOO_LONG", "the text is longer than this page reads (at most 20000 characters)", ""]]);
+  assert.ok(!JSON.stringify(r).includes("xxxx"));
+  assert.equal(P.importPed("FAM1 S1 0 0 1 2 " + "y".repeat(200000) + "\n").ok, false, "a 200 KB line is refused");
 });
 
 test("PED text that looks like markup is only ever text: it is refused as an id shape and nothing of it comes back", () => {
@@ -342,6 +387,16 @@ test("buildCaseSpecMembers names what the member has no slot for, and refuses wi
   assert.equal(P.buildCaseSpecMembers(loop).reason, "parent_loop");
   const big = family(Array.from({ length: 13 }, (_, i) => person("S" + (i + 1), null, null, "U", "A")), "S1");
   assert.deepEqual([P.buildCaseSpecMembers(big).code, P.buildCaseSpecMembers(big).reason], ["E_CAP_PEDIGREE", "too_many_people"]);
+});
+
+// VER24-IMP77-005: the package builder (genoarch_interop) let through a loop that runs only through mothers whose father slot is empty; the page must keep refusing it
+test("a loop that runs only through mothers, every father slot empty, is an E_CYCLE and no CaseSpec members are built", () => {
+  const f = family([person("S3", null, "S1", "F", "A"), person("S1", null, "S2", "F", "N"), person("S2", null, "S1", "F", "N")], "S3");
+  const looped = P.validate(f).filter((c) => c.code === "E_CYCLE").map((c) => c.ids[0]).sort();
+  assert.deepEqual(looped, ["S1", "S2"]);
+  const r = P.buildCaseSpecMembers(f);
+  assert.deepEqual([r.ok, r.code, r.reason], [false, "E_PEDIGREE", "parent_loop"]);
+  assert.equal(r.members, undefined);
 });
 
 // ------------------------------------------------------------------ intake suggestion

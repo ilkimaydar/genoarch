@@ -52,6 +52,8 @@
 .pd-table thead th { background: var(--pd-surface); }
 .pd-table tbody th { white-space: nowrap; }
 .pd-table select { min-height: 28px; max-width: 14rem; }
+/* VER24-IMP77-006: three selectors deep so that it out-ranks the 44 px minimum of the small-screen block below; a chosen value ("Affected", "Female") stays readable at 320 px. */
+.pd-page .pd-table select { min-width: 6rem; }
 .pd-id { font-family: var(--mono); font-weight: 700; color: var(--pd-ink); }
 .pd-empty, .pd-none { color: var(--pd-ink-2); font-style: italic; }
 

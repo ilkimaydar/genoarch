@@ -424,7 +424,8 @@ def test_the_page_files_ship_in_both_site_builds_and_the_committed_files_are_unc
 
 # ------------------------------------------------------------------ Node and jsdom
 def jsdom_prefix() -> str | None:
-    for prefix in (os.environ.get("GENOARCH_JSDOM_PREFIX", ""), str(ROOT / "tests" / "js"), "/tmp/imp08_jsdom", "/tmp/genoarch_jsdom"):
+    """The folder that holds node_modules/jsdom: GENOARCH_JSDOM_PREFIX first, then tests/js of the repository (as the pedigree test does; SEC03-014)."""
+    for prefix in (os.environ.get("GENOARCH_JSDOM_PREFIX", ""), str(ROOT / "tests" / "js")):
         if prefix and (Path(prefix) / "node_modules" / "jsdom" / "package.json").is_file():
             return prefix
     return None
@@ -454,14 +455,65 @@ def test_join_parity_hashes_lint_validation_and_text_building_in_node(node):
 def test_the_page_in_jsdom_shows_the_three_states_escapes_markup_and_refuses_bad_files(node):
     prefix = jsdom_prefix()
     if prefix is None:
-        pytest.skip("jsdom not found: run `npm install --prefix /tmp/imp08_jsdom jsdom` (outside the repository) or set GENOARCH_JSDOM_PREFIX")
+        pytest.skip("jsdom not found: run `npm ci --prefix tests/js --ignore-scripts` or set GENOARCH_JSDOM_PREFIX (see tests/js/conftest.py)")
     c = run_node_tests(node, NODE_DOM, dict(os.environ, GENOARCH_JSDOM_PREFIX=prefix))
     assert c["returncode"] == 0, c["tail"]
     assert c["fail"] == 0 and c["cancelled"] == 0, c["tail"]
     assert c["tests"] >= 15 and c["pass"] == c["tests"], c["tail"]
 
 
+def test_the_jsdom_search_has_no_temporary_folder_fallback_only_the_variable_and_the_repository_folder(monkeypatch, tmp_path):
+    """SEC03-014: GENOARCH_JSDOM_PREFIX first, then tests/js of the repository (where `npm ci --prefix tests/js` puts jsdom); nothing else is searched."""
+    def with_jsdom(folder: Path) -> Path:
+        (folder / "node_modules" / "jsdom").mkdir(parents=True)
+        (folder / "node_modules" / "jsdom" / "package.json").write_text("{}", encoding="utf-8")
+        return folder
+
+    elsewhere = with_jsdom(tmp_path / "elsewhere")
+    monkeypatch.setenv("GENOARCH_JSDOM_PREFIX", str(elsewhere))
+    assert jsdom_prefix() == str(elsewhere)
+    monkeypatch.delenv("GENOARCH_JSDOM_PREFIX")
+    bare = tmp_path / "bare"
+    bare.mkdir()
+    monkeypatch.setitem(globals(), "ROOT", bare)
+    assert jsdom_prefix() is None, "a folder that is neither the variable nor tests/js of the repository must not be searched"
+    repo = tmp_path / "repo"
+    with_jsdom(repo / "tests" / "js")
+    monkeypatch.setitem(globals(), "ROOT", repo)
+    assert jsdom_prefix() == str(repo / "tests" / "js")
+
+
+def test_no_page_test_file_names_a_temporary_folder_for_jsdom():
+    folder = "/" + "tmp" + "/"
+    for path in (THIS_FILE, NODE_PURE, NODE_DOM):
+        text = path.read_text(encoding="utf-8")
+        assert folder not in text, f"{path.name} still names a temporary folder"
+    dom = NODE_DOM.read_text(encoding="utf-8")
+    assert 'process.env.GENOARCH_JSDOM_PREFIX, path.join(root, "tests", "js")' in dom, "the jsdom test must search the variable and the repository folder"
+
+
+def test_the_print_test_starts_chrome_with_every_name_lookup_refused_except_loopback_and_no_proxy():
+    """VER24-IMP78-004: the print test serves the page on loopback; the browser itself must not be able to reach any other host
+    (in one run it tried a component host)."""
+    cmd = chrome_print_command("chrome-binary", Path("profile-dir"), Path("out.pdf"), "http://127.0.0.1:1/limits.html")
+    assert cmd[0] == "chrome-binary" and cmd[-1] == "http://127.0.0.1:1/limits.html"
+    assert "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1" in cmd
+    assert "--no-proxy-server" in cmd and "--proxy-bypass-list=*" in cmd
+    assert "--disable-component-update" in cmd and "--disable-background-networking" in cmd
+    assert "--user-data-dir=profile-dir" in cmd and "--print-to-pdf=out.pdf" in cmd
+    assert not any(arg.startswith("--proxy-server") for arg in cmd), "no proxy may be named"
+
+
 # ------------------------------------------------------------------ opt-in: print to PDF in headless Chrome
+def chrome_print_command(chrome: str, profile: Path, pdf: Path, url: str) -> list[str]:
+    """The headless Chrome command of the opt-in print test. Every name lookup is refused except loopback (where the page is served) and the environment proxy
+    is ignored, so the browser cannot reach another host on its own (VER24-IMP78-004). The flags are those of tests/browser; no Chrome was available when this
+    was written (UNVERIFIED)."""
+    return [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-component-update", "--disable-background-networking", "--no-first-run",
+            "--no-proxy-server", "--proxy-bypass-list=*", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+            f"--user-data-dir={profile}", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", url]
+
+
 @pytest.mark.skipif(os.environ.get("GENOARCH_BROWSER_TESTS") != "1", reason="set GENOARCH_BROWSER_TESTS=1 to print the page in headless Chrome")
 def test_every_printed_page_carries_the_research_use_only_line(tmp_path):
     chrome = os.environ.get("GENOARCH_CHROME") or shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
@@ -481,9 +533,7 @@ def test_every_printed_page_carries_the_research_use_only_line(tmp_path):
     try:
         for attempt in range(2):  # a loaded machine can make the first run miss the end of the page load; one more try is allowed
             pdf = tmp_path / f"limits{attempt}.pdf"
-            cmd = [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-component-update", "--disable-background-networking", "--no-first-run",
-                   f"--user-data-dir={tmp_path / f'profile{attempt}'}", "--no-pdf-header-footer", f"--print-to-pdf={pdf}",
-                   f"http://127.0.0.1:{server.server_address[1]}/limits.html"]
+            cmd = chrome_print_command(chrome, tmp_path / f"profile{attempt}", pdf, f"http://127.0.0.1:{server.server_address[1]}/limits.html")
             run = subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=False)
             note = f"attempt {attempt + 1}: exit {run.returncode}, pdf written {pdf.is_file()}, stderr tail {run.stderr[-300:]!r}"
             if not pdf.is_file():
