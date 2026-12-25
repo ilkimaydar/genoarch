@@ -121,6 +121,10 @@ DISCLAIMER = re.compile(
     r"^(?:it|this package) (?:is not|re-runs no|reads no|opens no)\b",
     re.I,
 )
+# A table cell must not carry a claim of calibration or certification in the voice of this guide,
+# so a README sentence that uses one of these words without a negation is passed over.
+CLAIM_WORD = re.compile(r"\b(?:calibrated|certified|validated)\b", re.I)
+NEGATION = re.compile(r"\b(?:not|no|never|un|without|none)\b", re.I)
 CUE = re.compile(
     r"\b(?:package|library|adapters?|layer|step|stage|engine|leftovers?|reader|generator|planner|register|viewer|renderer|gate|exporter|specification|spec)\b",
     re.I,
@@ -144,6 +148,7 @@ def valid_sentences_by_paragraph(text: str):
                 or s.endswith(":")
                 or "|" in s
                 or would_be_flagged(s)
+                or (CLAIM_WORD.search(s) and not NEGATION.search(s))
             ):
                 continue
             good.append(s)
