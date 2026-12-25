@@ -91,7 +91,7 @@ fetches publisher files (needs the network; LICENCE OD-018, OWNER SX2-D5). The R
 ## UNVERIFIED (this package's picks, not in the specifications)
 
 POLICY_HASH_MISMATCH text; POL-05 (a resource cannot be both required and excluded); policy-name cap of 80 characters; the shape `0.xxx` of a free alpha; `rule`
-defaulting to `on_or_before` (SX1 section 2 lists it as required, SF5 `AsOfRequest` as optional); the audit class `export` for `local.export`; the destination-class and
+defaulting to `on_or_before` (SX1 section 2 lists it as required, SF5 `AsOfRequest` as optional); the audit class `export` for `local.export` and the class `guard` for all three guard events; the destination-class and
 kind vocabulary (short lower-case words); that an `institution_hosted` profile is not held to the loopback-only start rule; that an unlisted bundle file counts as a
 mismatch (stricter than the SX2 reference); the `GOV_` codes of the gate adapter; `allow_approximate` is hashed but not acted on; the Unicode confusables table (ten
 letters folded, as SX1 section 3 says; the reference file's comment says eight); the second-author recall and false-refusal thresholds hold only on the first-author seed.

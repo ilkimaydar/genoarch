@@ -55,7 +55,7 @@ SX1_ADDITIONS: Dict[str, Tuple[str, FrozenSet[str]]] = {
     "consent.propagate": ("consent", frozenset({"kind", "artefact", "result"})),
     "scope_guard.deny": ("guard", frozenset({"stage", "rule", "target", "library"})),
     "lint.refuse": ("guard", frozenset({"stage", "rule", "target", "library"})),
-    "scope_guard.reinstate": ("admin", frozenset()),
+    "scope_guard.reinstate": ("guard", frozenset()),  # class guard for all three guard events: a reading of the SX1 conflicts table (UNVERIFIED)
 }
 RUN_START_EXTRA = frozenset({"policy", "spec"})
 SX2_ADDITIONS: Dict[str, Tuple[str, FrozenSet[str]]] = {"local.export": ("export", frozenset({"files", "level"}))}  # class: this package's pick (UNVERIFIED)

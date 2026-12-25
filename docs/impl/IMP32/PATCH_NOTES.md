@@ -37,7 +37,7 @@ run completes, not when the record is read (SX2 conflicts table), so a sealed re
 |---|---|---|---|
 | `lint.refuse` | guard | stage, rule, target, library | SX1 section 4 (F2b) |
 | `scope_guard.deny` | guard | stage, rule, target, library | SX1 section 4 (written by SG-2's admission guard, counted here) |
-| `scope_guard.reinstate` | admin | none | SX1 section 4 (F2b) |
+| `scope_guard.reinstate` | guard (SX1 conflicts table names one new class, `guard`, after the five new names; read here as covering the three guard events, UNVERIFIED) | none | SX1 section 4 (F2b) |
 | `consent.event`, `consent.propagate` | consent | kind, version / kind, artefact, result | SX1 section 4 (F1b and F1c, not this package) |
 | `run.start` | content_access | tier, **policy**, **spec** (two keys added) | SX1 conflicts table (F6a) |
 | `local.export` | export (this package's pick, UNVERIFIED) | files, level | SX2 section 4 (F6d) |
