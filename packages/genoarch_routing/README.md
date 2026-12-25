@@ -15,11 +15,11 @@ Specifications: `plan/stages/S08 - Unsolved-case routing.md` and `plan/stages/SB
 | Dossier (`build_dossier`) | Informal evidence inventory in seven categories, no points, no tiers, OMIM never consulted, "novel at date D" from as-of pins. | S08 4.5 |
 | Watch and dated pins (`watch`) | As-of pin selection (undatable resources refused), pin diff, dirty-stage planner, local watch match, look budget `alpha_case / horizon_looks`, alert policy ("watch paused", never silence). | S08 4.3, 4.6, 6, 7 |
 | Release-delta attribution (`attribute_release_delta`) | Exhaustive minimal sufficient sets for at most 8 changed pins (at most 255 replays), greedy reduction above that, necessary pins, chronological flip, code-only replay, integrity check, unattributable list. | S08 4.4 |
-| Look-correlation evaluation (`ar1_false_alert_rate`) | Seeded synthetic AR(1) null: how often a no-signal case alerts at least once in 36 looks, checked against the figures recorded in the spec (independent looks 0.5175 at 0.02; Bonferroni 0.0494 down to 0.0057). A toy null, not replay data. | S08 5, 8; backlog 13 (synthetic part) |
+| Look-correlation evaluation (`ar1_false_alert_rate`) | Seeded synthetic AR(1) null: how often a no-signal case alerts at least once in 36 looks, checked against the figures recorded in the spec (independent looks 0.5175 at 0.02; Bonferroni 0.0494 down to 0.0057). A toy null, not replay data. Also the metric arithmetic of S08 section 8 that needs no replay data (`alert_burden`: alerts per 1,000 case-cycles; `permuted_null_report`: the share of permuted-label null cases that alert in 36 looks, beside the 5% target, which is a target and not a measurement; `permute_labels`: the seeded permutation). They take a run's alert records as input; the permuted replay that makes the records (backlog 12) is not built. | S08 5, 8; backlog 13 (synthetic part) |
 | 8d deposit draft (`build_deposit_package`) | Draft table from active human sign-offs, byte-for-byte class strings, held-back list, loss manifest, person-only checklist, `submitted: false`; refuses without a live `repository_deposit` attestation. | SB7 4 8d, checks D1 to D7 |
 | 8e cohort test (`run_cohort`) | Poisson upper tail for de novo counts, Bonferroni or BH over the declared gene count, neutral-variant ratio check, `cohort_too_small` abstention, `<5` suppression in the summary export. numpy only. | SB7 4 8e, E1 to E7 |
 | 8f yield (`Ledger`, `run_yield`) | Append-only local ledger, counts, the two bounds, stalled-stage tally, counts-only CSV. "Not reported" is never counted as unsolved. | SB7 4 8f, F1 to F7 |
-| 8g match triage (`triage_matches`) | Tiers by rule, duplicates by payload hash, disclosure gate on drafts, fixed templates, outcome log by gene. No outbound call. | SB7 4 8g, G1 to G7 |
+| 8g match triage (`triage_matches`) | Tiers by rule, duplicates by payload hash, disclosure gate on drafts, fixed templates, outcome log by gene. No outbound call. Third-party contact details in a pasted reply are never read into a row, a draft or the log (pinned by `tests/test_match_contact_local.py`; SB7-14). The stored class label on the local reply record belongs to the SL08 store, which is not part of this package. | SB7 4 8g, G1 to G7 |
 | 8h trigger registry (`run_triggers`) | Idempotent event ids, consent disarm, ranked proposals (all `open`), ISO-week digest, S19 restart map, local reclassification comparator. | SB7 4 8h, H1 to H8 |
 
 ## Worked example
@@ -111,7 +111,7 @@ copied SB7 fixtures in `tests/fixtures/sb7`.
 | `build_dossier`, `is_retired` | functions | Informal evidence inventory |
 | `pins_as_of`, `asof_output`, `diff_pins`, `dirty_stages`, `match_watch`, `LookBudget`, `per_look_alpha`, `alert_decision`, `transition_of` | functions, class | Dated knowledge, watch, look budget, alert policy |
 | `attribute_release_delta`, `minimal_sufficient_sets`, `greedy_minimal_set` | functions | Release-delta attribution |
-| `ar1_false_alert_rate`, `normal_isf`, `independent_looks_false_alert` | functions | Look-correlation evaluation and its analytic reference |
+| `ar1_false_alert_rate`, `normal_isf`, `independent_looks_false_alert`, `alert_burden`, `permuted_null_report`, `permute_labels` | functions | Look-correlation evaluation, its analytic reference and the replay-free metric arithmetic |
 | `build_deposit_package`, `package_state`, `check_hgvsg`, `refuses_genotype_files`, `render_table`, `scan_canaries` | functions | 8d |
 | `run_cohort`, `poisson_sf`, `bonferroni_adjust`, `bh_adjust`, `suppress` | functions | 8e |
 | `Ledger`, `run_yield`, `tally` | class, functions | 8f |
@@ -159,6 +159,9 @@ Each integration shim stands in for a stage that has no package yet; each is a p
 
 1. `PinRef.resource` (S08 section 2) against `genoarch_schema.PinRef.resource_id`; `to_schema_pinref` converts.
 2. `case_id` free text such as `SYN-0001` against `CaseSpec.case_id` pattern `case_[0-9a-z]{8,26}`; a pseudonym is derived from a hash for the export.
+   Since VER13-009 `S08Input.case_id` must be a plain token (letters, digits, `_` and `-`, at most 64) with no personal-identifier shape, and a candidate of the
+   routing state and a qualifying hit of 8e must have the shape of a gene symbol. `Candidate.gene_symbol` of the contract stays free so that the export gate can
+   deny it with `identifier_detected` (S08 section 5 (i)); the 8d held-back list and the 8g reply fields do not yet check the shape.
 3. The examples write HGVS genomic strings as `7:g.1000200G>A`, which `genoarch_interop.gate_hgvs` refuses (no accession); `check_hgvsg` accepts the A10 pattern or a keyed `NC_` string.
 4. `genoarch_gov` attestation scopes cover levels 1 and 2 only; SB7 proposes `repository_deposit`.
 5. The fixtures' `output_hash` values use Python `json.dumps`; this package hashes with the canonical JSON of `genoarch_schema`, so hashes differ and fields are compared.

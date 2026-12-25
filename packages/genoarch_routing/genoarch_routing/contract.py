@@ -13,11 +13,18 @@ from datetime import date, datetime
 from typing import Annotated, Dict, List, Literal, Optional
 
 from genoarch_schema import PinRef, identifier_shape
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 
 Hpo = Annotated[str, StringConstraints(pattern=r"^HP:\d{7}$")]
 HgvsG = Annotated[str, StringConstraints(pattern=r"^(chr)?[\dXYM]+:g\.\d+[ACGT]+>[ACGT]+$")]  # the A10 pattern, as S08 section 2 writes it
 Sha = Annotated[str, StringConstraints(pattern=r"^sha256:[0-9a-f]{64}$")]
+# VER13-009: the shape of a gene symbol and of a case token, not a lookup. S08 section 2 keeps free text and identifiers out of the case record.
+# The symbol shape is the one `exports` applies to the files; a case token keeps the `SYN-0001` form of the specification examples (README spec conflict 2),
+# so it is not the `CaseSpec.case_id` pattern.
+GENE_SYMBOL_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9._-]{0,30}$"
+CASE_TOKEN_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+GeneSymbol = Annotated[str, StringConstraints(pattern=GENE_SYMBOL_PATTERN)]
+CaseToken = Annotated[str, StringConstraints(pattern=CASE_TOKEN_PATTERN)]
 Prob = Annotated[float, Field(ge=0, le=1)]
 Level = Literal["level1_terms", "level2_phenotype_variant"]  # the two levels of the MME consent guidance (S08 section 4.1)
 Scope = Literal["level1_terms", "level2_phenotype_variant", "repository_deposit"]  # `repository_deposit` is SB7's addition (SB7-D2 default)
@@ -55,7 +62,10 @@ class ConsentAttestation(_Strict):
 
 
 class Candidate(_Strict):
-    gene_symbol: str  # HGNC symbol
+    # HGNC symbol. Kept a plain string on purpose: S08 section 5 (i) has the export gate DENY an identifier or free text in the payload with
+    # `identifier_detected` (`exports.export_gate`, pinned by a test), so the contract must let such a value reach the gate.
+    # `routing.CandidateState` and 8e check the shape.
+    gene_symbol: str
     variants: List[HgvsG] = []  # exported at level 2 only
     evidence_edge_ids: List[str]  # prov_event ids from S03 to S06
     s06_verdict: Literal["plausible", "implausible", "unassessable"]
@@ -87,7 +97,7 @@ class Watch(_Strict):
 
 
 class S08Input(_Strict):
-    case_id: str
+    case_id: CaseToken
     spec_hash: Sha
     prior_run_id: str
     hpo_present: List[Hpo]
@@ -96,6 +106,13 @@ class S08Input(_Strict):
     share: Share = Share()
     watch: Watch = Watch()
     knowledge_asof: Optional[date] = None
+
+    @field_validator("case_id")
+    @classmethod
+    def _case_id_is_no_identifier(cls, value: str) -> str:
+        if identifier_shape(value) is not None:
+            raise ValueError("case_id looks like a personal identifier")
+        return value
 
 
 class PinRecord(_Strict):

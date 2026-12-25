@@ -14,6 +14,7 @@ Rounding rule for outputs: `expected` to 6 decimals, `p` and `p_adj` to 6 signif
 from __future__ import annotations
 
 import math
+import re
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
@@ -24,6 +25,8 @@ FAMILIES = ("trio", "duo", "singleton")
 LINKAGE = ("yes", "no", "unknown")
 CORRECTIONS = ("bonferroni", "bh")
 RECURRENCE_LABEL = "Descriptive only. No test was run."
+# The shape of `contract.GENE_SYMBOL_PATTERN`; a test holds the two equal (this module stays numpy and stdlib only).
+_GENE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,30}$")
 
 
 def _sig(value: float, digits: int = 6) -> float:
@@ -114,8 +117,8 @@ def _validate(inp: Mapping[str, Any]) -> None:
         if case.get("family") not in FAMILIES or case.get("data_linkage") not in LINKAGE:
             raise RoutingError("a case has a family type or a data_linkage value outside the closed lists")
         for hit in case.get("qualifying", []):
-            if not isinstance(hit.get("gene_symbol"), str) or not hit["gene_symbol"]:
-                raise RoutingError("a qualifying hit has no gene symbol")
+            if not isinstance(hit.get("gene_symbol"), str) or not _GENE.fullmatch(hit["gene_symbol"]):
+                raise RoutingError("a qualifying hit has no gene symbol of the plain symbol shape")
     for gene, rate in inp["expected_per_family"].items():
         if not (isinstance(rate, (int, float)) and rate > 0):
             raise RoutingError("an expected rate must be a positive number")

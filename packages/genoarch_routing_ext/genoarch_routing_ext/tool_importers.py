@@ -119,7 +119,10 @@ def summarise(imported: Mapping[str, Any], params: Mapping[str, Any], *, policy:
         "column_map_status": imported["column_map_status"],
         "rejected_rows": len(imported["rejected"]),
     }
-    cohort = {"families_in": int(params["cohort_families"]), "syn_ratio": None}
+    families = params["cohort_families"]
+    if isinstance(families, bool) or not isinstance(families, int) or families < 0:
+        raise RoutingError("cohort_families must be a non-negative whole number")
+    cohort = {"families_in": families, "syn_ratio": None}
     if cohort["families_in"] < params["min_families"]:
         abstention = make_abstention(
             "cohort_too_small", {"families": cohort["families_in"], "min_families": params["min_families"]}, n=cohort["families_in"], min=params["min_families"]

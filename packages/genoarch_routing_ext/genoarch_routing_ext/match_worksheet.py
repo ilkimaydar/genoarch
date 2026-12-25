@@ -25,11 +25,14 @@ from typing import Any, Dict, Iterator, List, Mapping, Optional, Sequence
 from genoarch_routing.common import RoutingError
 from genoarch_routing.matches import NODE_SCORE_NOTE, missing_fields, percentile_rank, shared_genes, triage_matches
 
-from .common_ext import ext_output
+from .common_ext import ext_abstention, ext_output
 from .settings import DEFAULT_WORKSHEET, WorksheetPolicy
 from .shims import SL08MatchRecord
 
 NULL_SIZE = 2000  # SB7 section 4 8g, "my pick"
+# IMP87 pick (VER22-032), not in the specification (UNVERIFIED): below this many profiles the percentile moves in steps coarser than one point, too coarse
+# for the tier lines at 50 and 90, and a one-profile null puts most replies at percentile 100. The worksheet then abstains instead of ranking.
+MIN_NULL_SIZE = 100
 IMPORT_KEYS = ("match_id", "node", "genes", "hpo", "inheritance", "variant_same", "inheritance_consistent", "payload_sha256", "node_score")
 CONTACT_KEYS = ("contact", "contact_name", "contact_href", "email", "phone", "name")  # third-party contact details stay local (SB7 section 7)
 
@@ -95,6 +98,25 @@ def completeness(match: Mapping[str, Any]) -> int:
     )
 
 
+def _unranked(unreadable: Sequence[Mapping[str, str]]) -> List[Dict[str, str]]:
+    return [{"match_id": item["match_id"], "node": item["node"], "triage_state": "unreadable"} for item in unreadable]
+
+
+def _null_too_small(size: int, unreadable: Sequence[Mapping[str, str]], policy: WorksheetPolicy) -> Dict[str, Any]:
+    """The abstention for a null below `MIN_NULL_SIZE`: a percentile against so few profiles is a coarse rank, so no reply is ranked (VER22-032)."""
+    stop = ext_abstention(
+        "null_too_small",
+        "The null of random disease profiles holds fewer profiles than the worksheet needs, so a percentile against it would be a coarse rank. "
+        "No reply is ranked.",
+        "Supply the pinned null of random disease profiles with at least the minimum number of profiles, then build the worksheet again.",
+        "larger_null",
+        {"null_size": size, "minimum": MIN_NULL_SIZE},
+    )
+    extra: Dict[str, Any] = {"unreadable": _unranked(unreadable), "outbound_calls": 0, "null": {"size": size, "pinned_size": NULL_SIZE, "pinned": False}}
+    extra.update({"records": []} if policy.model == "fold" else {"imports": [], "rows": []})
+    return ext_output("ABSTAINED", [policy.note("SB7-13")], cascade_status="ABSTAINED", abstention=stop, **extra)
+
+
 def worksheet(
     export: Mapping[str, Any],
     matches: Sequence[SL08MatchRecord],
@@ -109,6 +131,7 @@ def worksheet(
     """The worksheet for pasted replies: features, tier, percentile, missing list and duplicates, as a sealed output.
 
     A reply with a contact key is refused (contact details stay local). A reply that could not be parsed (`unreadable`: `match_id`, `node`) is listed unranked.
+    A null with fewer than `MIN_NULL_SIZE` profiles gives an ABSTAINED output (`null_too_small`) and ranks nothing (VER22-032).
     Under `fold` the output holds `records` (one per reply, import and triage fields together); under `two_models` it holds `imports` and `rows`
     joined by `match_id`.
     """
@@ -117,6 +140,8 @@ def worksheet(
             raise RoutingError("a reply holds contact data; third-party contact details stay out of the worksheet")
         if set(match) - set(IMPORT_KEYS):
             raise RoutingError("a reply holds a field outside the import shape")
+    if len(null_profiles) < MIN_NULL_SIZE:
+        return _null_too_small(len(null_profiles), unreadable, policy)
     null = null_scores(query_hpo, null_profiles, ic, ancestors)
     pinned = len(null_profiles) == NULL_SIZE
     prepared: List[Dict[str, Any]] = []
@@ -150,8 +175,7 @@ def worksheet(
             }
         )
     imports = [{key: match[key] for key in IMPORT_KEYS if key in match} for match in matches]
-    unranked = [{"match_id": item["match_id"], "node": item["node"], "triage_state": "unreadable"} for item in unreadable]
-    extra: Dict[str, Any] = {"unreadable": unranked, "outbound_calls": 0, "null": {"size": len(null), "pinned_size": NULL_SIZE, "pinned": pinned}}
+    extra: Dict[str, Any] = {"unreadable": _unranked(unreadable), "outbound_calls": 0, "null": {"size": len(null), "pinned_size": NULL_SIZE, "pinned": pinned}}
     if policy.model == "fold":
         by_row = {row["match_id"]: row for row in rows}
         order = [row["match_id"] for row in rows]

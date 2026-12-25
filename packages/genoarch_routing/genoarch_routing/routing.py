@@ -19,7 +19,7 @@ from genoarch_schema import TriageConfig
 from pydantic import BaseModel, ConfigDict, Field
 
 from .common import RoutingError, envelope, seal
-from .contract import CATEGORIES
+from .contract import CATEGORIES, GeneSymbol
 from .watch import per_look_alpha
 
 MIN_FAMILIES = 30  # SB7 section 5 (cohort_too_small), "my pick"
@@ -44,7 +44,7 @@ class _Strict(BaseModel):
 
 
 class CandidateState(_Strict):
-    gene_symbol: str
+    gene_symbol: GeneSymbol
     s06_verdict: Literal["plausible", "implausible", "unassessable"]
     n_case_level_items: int = Field(0, ge=0)
 

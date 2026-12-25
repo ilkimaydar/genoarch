@@ -34,7 +34,7 @@ from .deposit import (
     scan_canaries,
 )
 from .dossier import build_dossier, is_retired
-from .evaluation import ar1_false_alert_rate, normal_isf
+from .evaluation import alert_burden, ar1_false_alert_rate, normal_isf, permute_labels, permuted_null_report
 from .exports import (
     build_genematcher_submission,
     build_mme_patient,
@@ -89,6 +89,7 @@ __all__ = [
     "RoutingState",
     "S08Input",
     "S08Output",
+    "alert_burden",
     "alert_decision",
     "ar1_false_alert_rate",
     "asof_output",
@@ -128,6 +129,8 @@ __all__ = [
     "parse_day",
     "per_look_alpha",
     "percentile_rank",
+    "permute_labels",
+    "permuted_null_report",
     "pins_as_of",
     "poisson_sf",
     "rank_proposals",
