@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import copy
 import json
+import os
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+import pytest
 from genoarch_target import CaseBundle, OpenTargetsSlice, Target
 from genoarch_target.assess import assess_target
 from genoarch_target.models import Params, SubstepInputs, Tier3Input
@@ -16,6 +19,18 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 EXAMPLES = PACKAGE_DIR / "examples"
 RUN_UTC = "2026-12-25T00:00:00Z"
 AS_OF = "2026-12-25"
+
+
+def spec_file_or_skip(name: str, environ: Mapping[str, str] | None = None) -> Path:
+    """The planning spec file `name` from the folder that GENOARCH_SPEC_DIR names. The file is outside the repository, so a missing variable or file
+    skips the test and says why; it never lets a comparison pass by doing nothing (VER16-15). The message never repeats the caller's path."""
+    root = (os.environ if environ is None else environ).get("GENOARCH_SPEC_DIR", "")
+    if not root:
+        pytest.skip(f"GENOARCH_SPEC_DIR is not set; it must name the planning stages folder that holds {name!r}")
+    path = Path(root) / name
+    if not path.is_file():
+        pytest.skip(f"GENOARCH_SPEC_DIR is set but its folder does not hold {name!r}; it must name the planning stages folder")
+    return path
 
 
 def load(rel: str) -> Any:

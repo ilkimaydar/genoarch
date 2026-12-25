@@ -4,17 +4,15 @@ abstention is never turned into a positive. Synthetic gene and disease pairs onl
 
 import copy
 import json
-import os
 import re
 import string
-from pathlib import Path
 
 import pytest
 from genoarch_target.lint import DESIGN_KEYS, FORBIDDEN_KEYS, lint_text, route_question, scope_findings, walk
 from genoarch_target.messages import all_template_texts, ruo_banner, s09_message
 from genoarch_target.vocab import ABSTENTION_TEMPLATE, NOTICE, TEMPLATES
 
-from ._helpers import PACKAGE_DIR, assess, bundle, make_slice, make_target, sb9
+from ._helpers import PACKAGE_DIR, assess, bundle, make_slice, make_target, sb9, spec_file_or_skip
 from .test_substeps import run
 
 LIBRARY = PACKAGE_DIR / "genoarch_target"
@@ -68,13 +66,30 @@ def test_the_s09_message_is_the_fixed_template_with_its_research_use_only_line()
     msg = s09_message("GENE_B", "synthetic syndrome 2", "conflicts (LoF, GoF)")
     assert msg.endswith("Research use only; not a treatment recommendation.") and "GENE_B" in msg and "synthetic syndrome 2" in msg
     assert {f for _, f, _, _ in string.Formatter().parse(ABSTENTION_TEMPLATE) if f} == {"sym", "dis", "why"} and lint_text(msg) == []
-    spec_root = os.environ.get("GENOARCH_SPEC_DIR", "")  # the planning `stages` folder; the spec file is outside the repository
-    spec = Path(spec_root) / "S09 - Target assessment.md" if spec_root else None
-    if spec is not None and spec.exists():  # compared only when GENOARCH_SPEC_DIR is set and the file is there
-        text = (
-            spec.read_text(encoding="utf-8").replace("{symbol}", "{sym}").replace("{disease}", "{dis}").replace("{is absent | conflicts ({classes})}", "{why}")
-        )
-        assert ABSTENTION_TEMPLATE in text  # same words as section 5; the spec's two forms of the evidence clause are the `why` field
+
+
+def test_the_template_has_the_same_words_as_section_5_of_the_spec_file():
+    """The spec file is outside the repository: the test is skipped, with the reason shown, when GENOARCH_SPEC_DIR does not lead to it (VER16-15)."""
+    spec = spec_file_or_skip("S09 - Target assessment.md")
+    text = spec.read_text(encoding="utf-8").replace("{symbol}", "{sym}").replace("{disease}", "{dis}").replace("{is absent | conflicts ({classes})}", "{why}")
+    assert ABSTENTION_TEMPLATE in text  # same words as section 5; the spec's two forms of the evidence clause are the `why` field
+
+
+def test_a_spec_gated_test_skips_with_its_reason_when_the_variable_is_unset():
+    with pytest.raises(pytest.skip.Exception, match="GENOARCH_SPEC_DIR is not set"):
+        spec_file_or_skip("S09 - Target assessment.md", environ={})
+
+
+def test_a_spec_gated_test_skips_and_names_the_folder_it_expects_when_the_file_is_missing(tmp_path):
+    with pytest.raises(pytest.skip.Exception, match="planning stages folder") as caught:
+        spec_file_or_skip("S09 - Target assessment.md", environ={"GENOARCH_SPEC_DIR": str(tmp_path)})
+    assert "S09 - Target assessment.md" in str(caught.value) and str(tmp_path) not in str(caught.value)  # the message never repeats the caller's path
+
+
+def test_a_spec_gated_test_gets_the_file_when_the_folder_holds_it(tmp_path):
+    (tmp_path / "S09 - Target assessment.md").write_text("SYNTHETIC stand-in\n", encoding="utf-8")
+    found = spec_file_or_skip("S09 - Target assessment.md", environ={"GENOARCH_SPEC_DIR": str(tmp_path)})
+    assert found == tmp_path / "S09 - Target assessment.md"
 
 
 def test_the_banner_and_the_notice_are_present_in_every_output_and_the_ui_banner():
