@@ -12,9 +12,11 @@ From the repository root (no install, no environment variable):
 
     python -m pytest -q -p no:cacheprovider packages/genoarch_annotate
 
-The three worked examples print JSON to the screen:
+The three worked examples print JSON to the screen. Outside pytest the sibling packages that the library imports (`genoarch_schema`, `genoarch_interop`) must be on the path; `conftest.py`
+does that for the tests, and this line does it for the commands:
 
     cd packages/genoarch_annotate
+    export PYTHONPATH=.:../genoarch_interop:../genoarch_schema
     python -m genoarch_annotate.demo s03 examples/s03_trio_input.synthetic.json examples/s03_annotation_fixture.synthetic.json
     python -m genoarch_annotate.demo 3b tests/data/synthetic_reference.json tests/data/hgvs_cases.json
     python -m genoarch_annotate.demo 3c tests/data/synthetic_panels.json tests/data/case_3c_input.json
