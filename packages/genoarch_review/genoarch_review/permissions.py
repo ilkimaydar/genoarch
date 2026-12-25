@@ -38,8 +38,11 @@ ACTIONS = tuple(MATRIX)
 
 
 def cell(action: str, role: str) -> str:
-    """The cell of the matrix; an unknown action or role is a `KeyError`, never a silent allow."""
-    return MATRIX[action][role]
+    """The cell of the matrix; an unknown action or role is a `KeyError` with fixed text (it does not repeat the value), never a silent allow."""
+    try:
+        return MATRIX[action][role]
+    except KeyError:
+        raise KeyError("unknown action or role") from None
 
 
 def allowed(action: str, role: str, *, footnote_ok: bool = False) -> bool:
