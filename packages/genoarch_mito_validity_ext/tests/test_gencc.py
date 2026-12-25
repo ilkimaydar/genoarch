@@ -42,7 +42,7 @@ def test_pair_store_names_a_term_it_cannot_map():
 
 
 def test_guards_abstain_on_an_empty_gene_list_and_an_empty_table():
-    # review finding VER12-015: the base resolver answers `complete` for both
+    # review finding VER12-015: this guard also covers the open-only step; the base resolver abstains for both since the IMP85 fix
     none = ext.resolve_validity([], _rows(), _pin())
     assert none.verdict == "abstained" and none.abstentions[0].code == "GENES_MISSING" and none.base is None
     empty = ext.resolve_validity(["GENE_A"], [], _pin())
