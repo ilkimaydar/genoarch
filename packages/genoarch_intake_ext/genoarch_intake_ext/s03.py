@@ -42,10 +42,10 @@ class S03Feed(StrictModel):
 
 
 def ancestry_source(status: str, policy: AdapterPolicy = DEFAULT_POLICY) -> Optional[Literal["self", "unknown"]]:
-    """S03's word for an S19 ancestry status; None for a status without a mapped word that the policy refuses (DECLARED_FROM_LAB)."""
+    """S03's word for an S19 ancestry status; None for DECLARED_FROM_LAB when the policy refuses it and for a status not in the table (VER19-009)."""
     if status == "DECLARED_FROM_LAB":
         return "unknown" if policy.ancestry_from_lab == "AS_UNKNOWN" else None
-    return ANCESTRY_SOURCE_OF[status]  # type: ignore[return-value]
+    return ANCESTRY_SOURCE_OF.get(status) if isinstance(status, str) else None  # type: ignore[return-value]
 
 
 def to_s03(result: TriageResult, policy: AdapterPolicy = DEFAULT_POLICY) -> S03Feed:
@@ -53,9 +53,11 @@ def to_s03(result: TriageResult, policy: AdapterPolicy = DEFAULT_POLICY) -> S03F
     feed, abstention = read_feed(result, "s03", _KEYS)
     if feed is None:
         return S03Feed(ancestry_source=None, family=None, prior_negative_test_ids=[], abstention=abstention)
-    source = ancestry_source(str(feed["ancestry_status"]), policy)
-    if source is None:
-        return S03Feed(ancestry_source=None, family=None, prior_negative_test_ids=[], abstention=abstain("ADAPT_ANCESTRY_FROM_LAB_UNMAPPED"))
+    status = str(feed["ancestry_status"])
+    source = ancestry_source(status, policy)
+    if source is None:  # the lab statement has its own code; a status the table does not hold is a feed this adapter cannot read
+        code = "ADAPT_ANCESTRY_FROM_LAB_UNMAPPED" if status == "DECLARED_FROM_LAB" else "ADAPT_FEED_SHAPE"
+        return S03Feed(ancestry_source=None, family=None, prior_negative_test_ids=[], abstention=abstain(code))
     family = S03Family(
         parents_available=str(feed["parents_available"]), affected_relatives=str(feed["affected_relatives"]),
         parental_consanguinity=str(feed["parental_consanguinity"]), pedigree=str(feed["pedigree"]),
