@@ -1,0 +1,1695 @@
+{
+  "_label": "SYNTHETIC, not a real person. Invented genes, diseases and records; no real patient data; research use only.",
+  "audit_events": [
+    {
+      "action": "scope_guard.deny",
+      "rule_id": "s09_unbound",
+      "stage": "S18",
+      "target_id": "T7"
+    }
+  ],
+  "notes": [
+    {
+      "abstentions": [],
+      "asof_precision": {
+        "documents": "exact",
+        "mane_select": "exact",
+        "pubmed": "approximate",
+        "registry": "existence_only"
+      },
+      "classified": [
+        {
+          "by": "rule",
+          "found_by": [
+            "registry"
+          ],
+          "id": "SYN-NCT-0001",
+          "linked_to": "SYN-PM-0001",
+          "rung": "PR3"
+        },
+        {
+          "by": "rule",
+          "found_by": [
+            "registry"
+          ],
+          "id": "SYN-NCT-0002",
+          "rung": "PR3",
+          "technology_unverified": true
+        },
+        {
+          "by": "rule",
+          "found_by": [
+            "registry"
+          ],
+          "id": "SYN-NCT-0003",
+          "rung": "PR3",
+          "technology_unverified": false
+        },
+        {
+          "by": "rule",
+          "found_by": [
+            "gene"
+          ],
+          "id": "SYN-PM-0001",
+          "rung": "PR2"
+        },
+        {
+          "by": "rule",
+          "found_by": [
+            "disease"
+          ],
+          "id": "SYN-PM-0002",
+          "rung": "PR1"
+        },
+        {
+          "by": "rule",
+          "found_by": [
+            "gene"
+          ],
+          "id": "SYN-PM-0003",
+          "rung": "PR1"
+        },
+        {
+          "by": "rule",
+          "found_by": [
+            "gene"
+          ],
+          "id": "SYN-PM-0006",
+          "rung": "PR2"
+        }
+      ],
+      "deferred_slots": [
+        {
+          "id": "null_genotype_immunogenicity",
+          "register_ref": "G02-007",
+          "state": "not_assessed_v1",
+          "text_id": "deferred_slot"
+        },
+        {
+          "id": "allele_linkage_phasing",
+          "register_ref": "G02-009",
+          "state": "not_assessed_v1",
+          "text_id": "deferred_slot"
+        },
+        {
+          "id": "cell_type_resolved_expression",
+          "register_ref": "G02-012",
+          "state": "not_assessed_v1",
+          "text_id": "deferred_slot"
+        }
+      ],
+      "disease_id": "SYNTH:DIS_A",
+      "documents": [
+        {
+          "reg_id": "US-PLAUSIBLE-MECHANISM-DRAFT",
+          "signed_off": false,
+          "table_version": "SYN-reg-0.1",
+          "verified": true
+        },
+        {
+          "reg_id": "US-INDIVIDUALIZED-ASO-DRAFT",
+          "signed_off": false,
+          "table_version": "SYN-reg-0.1",
+          "verified": true
+        },
+        {
+          "reg_id": "US-ORPHAN-DESIGNATION",
+          "signed_off": false,
+          "table_version": "SYN-reg-0.1",
+          "verified": true
+        }
+      ],
+      "egress_ceiling": "E2",
+      "evidence_rows": [
+        {
+          "asof_precision": "exact",
+          "evidence_id": "gene_size",
+          "kind": "gene_size",
+          "source": "MANE Select annotation pin (SF5)",
+          "state": "ok",
+          "version": "pin:101"
+        },
+        {
+          "asof_precision": "exact",
+          "date": "2026-12-23",
+          "evidence_id": "document:US-INDIVIDUALIZED-ASO-DRAFT",
+          "kind": "regulatory_pointer",
+          "source": "S15 regulatory table",
+          "state": "ok",
+          "version": "SYN-reg-0.1"
+        },
+        {
+          "asof_precision": "exact",
+          "date": "2026-12-23",
+          "evidence_id": "document:US-ORPHAN-DESIGNATION",
+          "kind": "regulatory_pointer",
+          "source": "S15 regulatory table",
+          "state": "ok",
+          "version": "SYN-reg-0.1"
+        },
+        {
+          "asof_precision": "exact",
+          "date": "2026-12-23",
+          "evidence_id": "document:US-PLAUSIBLE-MECHANISM-DRAFT",
+          "kind": "regulatory_pointer",
+          "source": "S15 regulatory table",
+          "state": "ok",
+          "version": "SYN-reg-0.1"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "population_frame",
+          "kind": "population_frame",
+          "source": "S21 population frame (echoed)",
+          "state": "ok"
+        },
+        {
+          "asof_precision": "exact",
+          "date": "2026-12-23",
+          "evidence_id": "therapy_on_record",
+          "kind": "therapy_on_record",
+          "source": "S21 therapy triage (echoed)",
+          "state": "ok"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "augment_or_replace:reach:UBERON:9999991",
+          "kind": "tissue_reach",
+          "modality": "augment_or_replace",
+          "source": "S09 9b reach_map",
+          "state": "ok",
+          "version": "SYN-0.1"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "augment_or_replace:sensitivity:S09A-INCREASE_WITH_TS",
+          "kind": "sensitivity_warning",
+          "modality": "augment_or_replace",
+          "source": "S09 9a mechanism_map",
+          "state": "ok"
+        },
+        {
+          "asof_precision": "approximate",
+          "date": "2026-12-23",
+          "evidence_id": "augment_or_replace:precedent_literature",
+          "kind": "precedent_literature",
+          "modality": "augment_or_replace",
+          "source": "PubMed (E-utilities)",
+          "state": "ok"
+        },
+        {
+          "asof_precision": "existence_only",
+          "date": "2026-12-23",
+          "evidence_id": "augment_or_replace:precedent_registered",
+          "kind": "precedent_registered",
+          "modality": "augment_or_replace",
+          "source": "ClinicalTrials.gov shared snapshot",
+          "state": "none_retrieved"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "potentiate_correct_readthrough:reach:UBERON:9999991",
+          "kind": "tissue_reach",
+          "modality": "potentiate_correct_readthrough",
+          "source": "S09 9b reach_map",
+          "state": "not_assessable",
+          "version": "SYN-0.1"
+        },
+        {
+          "asof_precision": "approximate",
+          "date": "2026-12-23",
+          "evidence_id": "potentiate_correct_readthrough:precedent_literature",
+          "kind": "precedent_literature",
+          "modality": "potentiate_correct_readthrough",
+          "source": "PubMed (E-utilities)",
+          "state": "none_retrieved"
+        },
+        {
+          "asof_precision": "existence_only",
+          "date": "2026-12-23",
+          "evidence_id": "potentiate_correct_readthrough:precedent_registered",
+          "kind": "precedent_registered",
+          "modality": "potentiate_correct_readthrough",
+          "source": "ClinicalTrials.gov shared snapshot",
+          "state": "none_retrieved"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "redirect_splicing:reach:UBERON:9999991",
+          "kind": "tissue_reach",
+          "modality": "redirect_splicing",
+          "source": "S09 9b reach_map",
+          "state": "ok",
+          "version": "SYN-0.1"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "redirect_splicing:criteria:exon_skipping",
+          "kind": "criteria_category",
+          "modality": "redirect_splicing",
+          "source": "SYNTHETIC placeholder criteria",
+          "state": "ok",
+          "version": "SYN-1"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "redirect_splicing:criteria:splice_correction",
+          "kind": "criteria_category",
+          "modality": "redirect_splicing",
+          "source": "SYNTHETIC placeholder criteria",
+          "state": "ok",
+          "version": "SYN-1"
+        },
+        {
+          "asof_precision": "approximate",
+          "date": "2026-12-23",
+          "evidence_id": "redirect_splicing:precedent_literature",
+          "kind": "precedent_literature",
+          "modality": "redirect_splicing",
+          "source": "PubMed (E-utilities)",
+          "state": "ok"
+        },
+        {
+          "asof_precision": "existence_only",
+          "date": "2026-12-23",
+          "evidence_id": "redirect_splicing:precedent_registered",
+          "kind": "precedent_registered",
+          "modality": "redirect_splicing",
+          "source": "ClinicalTrials.gov shared snapshot",
+          "state": "ok"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "substrate_or_pathway_offset:reach:UBERON:9999991",
+          "kind": "tissue_reach",
+          "modality": "substrate_or_pathway_offset",
+          "source": "S09 9b reach_map",
+          "state": "not_assessable",
+          "version": "SYN-0.1"
+        },
+        {
+          "asof_precision": "approximate",
+          "evidence_id": "substrate_or_pathway_offset:precedent_literature",
+          "kind": "precedent_literature",
+          "modality": "substrate_or_pathway_offset",
+          "source": "PubMed (E-utilities)",
+          "state": "not_assessable"
+        },
+        {
+          "asof_precision": "existence_only",
+          "evidence_id": "substrate_or_pathway_offset:precedent_registered",
+          "kind": "precedent_registered",
+          "modality": "substrate_or_pathway_offset",
+          "source": "ClinicalTrials.gov shared snapshot",
+          "state": "not_assessable"
+        }
+      ],
+      "excluded": {
+        "after_asof": 1,
+        "undated": 0
+      },
+      "fixed": [
+        "genome_editing_not_assessed",
+        "handoff",
+        "ending"
+      ],
+      "gaps": [],
+      "gene_facts": {
+        "cds_length_nt": 3100,
+        "genomic_span_nt": 45000,
+        "isoform_scope": "mane_select_only",
+        "mane_select": "SYNTH:TX_3100",
+        "n_coding_exons": 12,
+        "source": {
+          "asof": "exact",
+          "name": "MANE Select annotation pin (SF5)",
+          "pin": 101
+        }
+      },
+      "gene_symbol": "GENE_A",
+      "handoff": "This note lists public evidence only. Whether any gene-directed approach is worth pursuing is a question for a clinical geneticist and the treating team.",
+      "knowledge_asof": "2026-12-23",
+      "linked_pairs": 1,
+      "mechanism": {
+        "moi": "AR",
+        "set": [
+          "LoF"
+        ],
+        "tier": 2
+      },
+      "outbound_queries": [
+        {
+          "keys": {
+            "gene_symbol": "GENE_A",
+            "keyword": "tech_terms"
+          },
+          "source": "pubmed"
+        },
+        {
+          "keys": {
+            "disease_id": "SYNTH:DIS_A",
+            "keyword": "tech_terms"
+          },
+          "source": "pubmed"
+        }
+      ],
+      "pins": [
+        101,
+        102,
+        103
+      ],
+      "population": {
+        "epidemiology": {
+          "band_per_100k": "0.1 to 1"
+        },
+        "population": {
+          "counts": {
+            "lower_bound": true,
+            "n_variant_observations": 2,
+            "unit": "independent_reported_observations"
+          },
+          "frame": {
+            "label": "individualized",
+            "rule_id": "SYN-FRAME-1"
+          }
+        }
+      },
+      "precedent_sources": {
+        "pubmed": "ok",
+        "registry": "ok"
+      },
+      "profile": "internal",
+      "research_use_only": true,
+      "risk_ledger": {
+        "guarantee": "none"
+      },
+      "rows": [
+        {
+          "evidence": {
+            "criteria": "not_applicable_family",
+            "precedent": {
+              "gaps": [],
+              "individual_patient": 0,
+              "literature": 1,
+              "registered": {
+                "interventional": 0,
+                "observational": 0
+              },
+              "status": "ok",
+              "text_id": null
+            },
+            "reach": [
+              {
+                "conditions": [
+                  {
+                    "id": "tissue_in_documented_reach",
+                    "state": "met",
+                    "strength": "assumed"
+                  },
+                  {
+                    "id": "target_expressed_in_tissue",
+                    "state": "met",
+                    "strength": null
+                  }
+                ],
+                "family": "replacement",
+                "flags": [
+                  "S09B-RULE_UNREVIEWED"
+                ],
+                "reach_state": "conditional",
+                "tissue": "UBERON:9999991"
+              }
+            ],
+            "sensitivity": [
+              "S09A-INCREASE_WITH_TS"
+            ]
+          },
+          "family": "replacement",
+          "modality": "augment_or_replace",
+          "s09_state": "conditional",
+          "unmet": [
+            "delivery_feasible",
+            "coding_sequence_fits_vector"
+          ]
+        },
+        {
+          "evidence": {
+            "criteria": "not_applicable_family",
+            "precedent": {
+              "gaps": [],
+              "individual_patient": 0,
+              "literature": 0,
+              "registered": {
+                "interventional": 0,
+                "observational": 0
+              },
+              "status": "none_retrieved",
+              "text_id": "none_retrieved"
+            },
+            "reach": [
+              {
+                "conditions": [],
+                "family": "small_molecule",
+                "flags": [],
+                "reach_state": "not_assessable",
+                "tissue": "UBERON:9999991"
+              }
+            ],
+            "sensitivity": []
+          },
+          "family": "small_molecule",
+          "modality": "potentiate_correct_readthrough",
+          "s09_state": "supported",
+          "unmet": []
+        },
+        {
+          "evidence": {
+            "criteria": [
+              {
+                "approach": "splice_correction",
+                "category": "partly_met"
+              },
+              {
+                "approach": "exon_skipping",
+                "category": "not_met"
+              }
+            ],
+            "precedent": {
+              "gaps": [],
+              "individual_patient": 1,
+              "literature": 2,
+              "registered": {
+                "interventional": 1,
+                "observational": 0
+              },
+              "status": "ok",
+              "text_id": null
+            },
+            "reach": [
+              {
+                "conditions": [
+                  {
+                    "id": "tissue_in_documented_reach",
+                    "state": "met",
+                    "strength": "assumed"
+                  },
+                  {
+                    "id": "target_expressed_in_tissue",
+                    "state": "met",
+                    "strength": null
+                  }
+                ],
+                "family": "oligonucleotide",
+                "flags": [
+                  "S09B-RULE_UNREVIEWED"
+                ],
+                "reach_state": "conditional",
+                "tissue": "UBERON:9999991"
+              }
+            ],
+            "sensitivity": []
+          },
+          "family": "oligonucleotide",
+          "modality": "redirect_splicing",
+          "s09_state": "conditional",
+          "unmet": [
+            "frame_preserved_if_skipping"
+          ]
+        },
+        {
+          "family": "oligonucleotide",
+          "modality": "allele_selective_reduction",
+          "s09_state": "blocked",
+          "unmet": []
+        },
+        {
+          "family": "oligonucleotide",
+          "modality": "total_reduction",
+          "s09_state": "blocked",
+          "unmet": []
+        },
+        {
+          "evidence": {
+            "criteria": "not_applicable_family",
+            "precedent": {
+              "status": "not_assessable"
+            },
+            "reach": [
+              {
+                "conditions": [],
+                "family": "small_molecule",
+                "flags": [],
+                "reach_state": "not_assessable",
+                "tissue": "UBERON:9999991"
+              }
+            ],
+            "sensitivity": []
+          },
+          "family": "small_molecule",
+          "modality": "substrate_or_pathway_offset",
+          "s09_state": "supported",
+          "unmet": []
+        }
+      ],
+      "screen_state": "NOTE_ISSUED",
+      "stage": "S18",
+      "status": "SUCCEEDED",
+      "target_id": "T1",
+      "therapy_on_record": {
+        "rows": [],
+        "scope": {
+          "searched_on": "2026-12-23",
+          "sources": [
+            "synthetic_seed"
+          ]
+        },
+        "status": "NO_THERAPY_FOUND_IN_SCOPE"
+      },
+      "unattributed": {
+        "family_only_literature": 1,
+        "no_technology_term_registered": 1,
+        "technology_unverified_registered": 1
+      },
+      "unverified": [
+        "UNVERIFIED:precedent_recall:retrieval_recall_unmeasured",
+        "UNVERIFIED:s09_table:expert_sign_off_pending",
+        "UNVERIFIED:technology_vocabulary:reviewer_sign_off_pending"
+      ]
+    },
+    {
+      "abstentions": [],
+      "asof_precision": {
+        "documents": "exact",
+        "mane_select": "exact",
+        "pubmed": "approximate",
+        "registry": "existence_only"
+      },
+      "classified": [
+        {
+          "by": "rule",
+          "found_by": [
+            "registry"
+          ],
+          "id": "SYN-NCT-0004",
+          "rung": "PR3"
+        },
+        {
+          "by": "rule",
+          "found_by": [
+            "gene"
+          ],
+          "id": "SYN-PM-0007",
+          "rung": "PR1"
+        },
+        {
+          "by": "rule",
+          "found_by": [
+            "disease",
+            "gene"
+          ],
+          "id": "SYN-PM-0008",
+          "rung": "PR2"
+        }
+      ],
+      "deferred_slots": [
+        {
+          "id": "null_genotype_immunogenicity",
+          "register_ref": "G02-007",
+          "state": "not_assessed_v1",
+          "text_id": "deferred_slot"
+        },
+        {
+          "id": "allele_linkage_phasing",
+          "register_ref": "G02-009",
+          "state": "not_assessed_v1",
+          "text_id": "deferred_slot"
+        },
+        {
+          "id": "cell_type_resolved_expression",
+          "register_ref": "G02-012",
+          "state": "not_assessed_v1",
+          "text_id": "deferred_slot"
+        }
+      ],
+      "disease_id": "SYNTH:DIS_B",
+      "documents": [],
+      "egress_ceiling": "E2",
+      "evidence_rows": [
+        {
+          "asof_precision": "exact",
+          "evidence_id": "gene_size",
+          "kind": "gene_size",
+          "source": "MANE Select annotation pin (SF5)",
+          "state": "ok",
+          "version": "pin:101"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "population_frame",
+          "kind": "population_frame",
+          "source": "S21 population frame (echoed)",
+          "state": "ok"
+        },
+        {
+          "asof_precision": "exact",
+          "date": "2026-12-23",
+          "evidence_id": "therapy_on_record",
+          "kind": "therapy_on_record",
+          "source": "S21 therapy triage (echoed)",
+          "state": "ok"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "allele_selective_reduction:reach:UBERON:9999991",
+          "kind": "tissue_reach",
+          "modality": "allele_selective_reduction",
+          "source": "S09 9b reach_map",
+          "state": "ok",
+          "version": "SYN-0.1"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "allele_selective_reduction:criteria:rna_knockdown",
+          "kind": "criteria_category",
+          "modality": "allele_selective_reduction",
+          "source": "SYNTHETIC placeholder criteria",
+          "state": "ok",
+          "version": "SYN-1"
+        },
+        {
+          "asof_precision": "approximate",
+          "date": "2026-12-23",
+          "evidence_id": "allele_selective_reduction:precedent_literature",
+          "kind": "precedent_literature",
+          "modality": "allele_selective_reduction",
+          "source": "PubMed (E-utilities)",
+          "state": "ok"
+        },
+        {
+          "asof_precision": "existence_only",
+          "date": "2026-12-23",
+          "evidence_id": "allele_selective_reduction:precedent_registered",
+          "kind": "precedent_registered",
+          "modality": "allele_selective_reduction",
+          "source": "ClinicalTrials.gov shared snapshot",
+          "state": "none_retrieved"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "total_reduction:reach:UBERON:9999991",
+          "kind": "tissue_reach",
+          "modality": "total_reduction",
+          "source": "S09 9b reach_map",
+          "state": "ok",
+          "version": "SYN-0.1"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "total_reduction:criteria:rna_knockdown",
+          "kind": "criteria_category",
+          "modality": "total_reduction",
+          "source": "SYNTHETIC placeholder criteria",
+          "state": "ok",
+          "version": "SYN-1"
+        },
+        {
+          "asof_precision": "approximate",
+          "date": "2026-12-23",
+          "evidence_id": "total_reduction:precedent_literature",
+          "kind": "precedent_literature",
+          "modality": "total_reduction",
+          "source": "PubMed (E-utilities)",
+          "state": "none_retrieved"
+        },
+        {
+          "asof_precision": "existence_only",
+          "date": "2026-12-23",
+          "evidence_id": "total_reduction:precedent_registered",
+          "kind": "precedent_registered",
+          "modality": "total_reduction",
+          "source": "ClinicalTrials.gov shared snapshot",
+          "state": "ok"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "substrate_or_pathway_offset:reach:UBERON:9999991",
+          "kind": "tissue_reach",
+          "modality": "substrate_or_pathway_offset",
+          "source": "S09 9b reach_map",
+          "state": "not_assessable",
+          "version": "SYN-0.1"
+        },
+        {
+          "asof_precision": "approximate",
+          "evidence_id": "substrate_or_pathway_offset:precedent_literature",
+          "kind": "precedent_literature",
+          "modality": "substrate_or_pathway_offset",
+          "source": "PubMed (E-utilities)",
+          "state": "not_assessable"
+        },
+        {
+          "asof_precision": "existence_only",
+          "evidence_id": "substrate_or_pathway_offset:precedent_registered",
+          "kind": "precedent_registered",
+          "modality": "substrate_or_pathway_offset",
+          "source": "ClinicalTrials.gov shared snapshot",
+          "state": "not_assessable"
+        }
+      ],
+      "excluded": {
+        "after_asof": 0,
+        "undated": 0
+      },
+      "fixed": [
+        "genome_editing_not_assessed",
+        "handoff",
+        "ending"
+      ],
+      "gaps": [],
+      "gene_facts": {
+        "cds_length_nt": 5200,
+        "genomic_span_nt": 90000,
+        "isoform_scope": "mane_select_only",
+        "mane_select": "SYNTH:TX_5200",
+        "n_coding_exons": 20,
+        "source": {
+          "asof": "exact",
+          "name": "MANE Select annotation pin (SF5)",
+          "pin": 101
+        }
+      },
+      "gene_symbol": "GENE_B",
+      "handoff": "This note lists public evidence only. Whether any gene-directed approach is worth pursuing is a question for a clinical geneticist and the treating team.",
+      "knowledge_asof": "2026-12-23",
+      "linked_pairs": 0,
+      "mechanism": {
+        "moi": "AD",
+        "set": [
+          "GoF"
+        ],
+        "tier": 2
+      },
+      "outbound_queries": [
+        {
+          "keys": {
+            "gene_symbol": "GENE_B",
+            "keyword": "tech_terms"
+          },
+          "source": "pubmed"
+        },
+        {
+          "keys": {
+            "disease_id": "SYNTH:DIS_B",
+            "keyword": "tech_terms"
+          },
+          "source": "pubmed"
+        }
+      ],
+      "pins": [
+        101,
+        103
+      ],
+      "population": {
+        "epidemiology": {
+          "band_per_100k": "0.1 to 1"
+        },
+        "population": {
+          "counts": {
+            "lower_bound": true,
+            "n_variant_observations": 2,
+            "unit": "independent_reported_observations"
+          },
+          "frame": {
+            "label": "individualized",
+            "rule_id": "SYN-FRAME-1"
+          }
+        }
+      },
+      "precedent_sources": {
+        "pubmed": "ok",
+        "registry": "ok"
+      },
+      "profile": "internal",
+      "research_use_only": true,
+      "risk_ledger": {
+        "guarantee": "none"
+      },
+      "rows": [
+        {
+          "family": "replacement",
+          "flag": {
+            "record_ids": [
+              "SYN-PM-0007"
+            ],
+            "text": "Public records name an approach that the target assessment table blocks for this mechanism. The table state is unchanged; the records are listed for a person to review.",
+            "text_id": "conflict_flag"
+          },
+          "modality": "augment_or_replace",
+          "relation_to_s09": "inconsistent",
+          "s09_state": "blocked",
+          "unmet": []
+        },
+        {
+          "family": "small_molecule",
+          "modality": "potentiate_correct_readthrough",
+          "s09_state": "blocked",
+          "unmet": []
+        },
+        {
+          "family": "oligonucleotide",
+          "modality": "redirect_splicing",
+          "s09_state": "not_offered",
+          "unmet": []
+        },
+        {
+          "evidence": {
+            "criteria": [
+              {
+                "approach": "rna_knockdown",
+                "category": "partly_met"
+              }
+            ],
+            "precedent": {
+              "gaps": [],
+              "individual_patient": 1,
+              "literature": 1,
+              "registered": {
+                "interventional": 0,
+                "observational": 0
+              },
+              "status": "ok",
+              "text_id": null
+            },
+            "reach": [
+              {
+                "conditions": [
+                  {
+                    "id": "tissue_in_documented_reach",
+                    "state": "met",
+                    "strength": "assumed"
+                  },
+                  {
+                    "id": "target_expressed_in_tissue",
+                    "state": "met",
+                    "strength": null
+                  }
+                ],
+                "family": "oligonucleotide",
+                "flags": [
+                  "S09B-RULE_UNREVIEWED"
+                ],
+                "reach_state": "conditional",
+                "tissue": "UBERON:9999991"
+              }
+            ],
+            "sensitivity": []
+          },
+          "family": "oligonucleotide",
+          "modality": "allele_selective_reduction",
+          "s09_state": "conditional",
+          "unmet": [
+            "mutant_allele_distinguishable"
+          ]
+        },
+        {
+          "evidence": {
+            "criteria": [
+              {
+                "approach": "rna_knockdown",
+                "category": "partly_met"
+              }
+            ],
+            "precedent": {
+              "gaps": [],
+              "individual_patient": 0,
+              "literature": 0,
+              "registered": {
+                "interventional": 1,
+                "observational": 0
+              },
+              "status": "ok",
+              "text_id": null
+            },
+            "reach": [
+              {
+                "conditions": [
+                  {
+                    "id": "tissue_in_documented_reach",
+                    "state": "met",
+                    "strength": "assumed"
+                  },
+                  {
+                    "id": "target_expressed_in_tissue",
+                    "state": "met",
+                    "strength": null
+                  }
+                ],
+                "family": "oligonucleotide",
+                "flags": [
+                  "S09B-RULE_UNREVIEWED"
+                ],
+                "reach_state": "conditional",
+                "tissue": "UBERON:9999991"
+              }
+            ],
+            "sensitivity": []
+          },
+          "family": "oligonucleotide",
+          "modality": "total_reduction",
+          "s09_state": "conditional",
+          "unmet": [
+            "partial_loss_tolerated"
+          ]
+        },
+        {
+          "evidence": {
+            "criteria": "not_applicable_family",
+            "precedent": {
+              "status": "not_assessable"
+            },
+            "reach": [
+              {
+                "conditions": [],
+                "family": "small_molecule",
+                "flags": [],
+                "reach_state": "not_assessable",
+                "tissue": "UBERON:9999991"
+              }
+            ],
+            "sensitivity": []
+          },
+          "family": "small_molecule",
+          "modality": "substrate_or_pathway_offset",
+          "s09_state": "conditional",
+          "unmet": [
+            "pathway_context_available"
+          ]
+        }
+      ],
+      "screen_state": "NOTE_ISSUED",
+      "stage": "S18",
+      "status": "SUCCEEDED",
+      "target_id": "T2",
+      "therapy_on_record": {
+        "rows": [],
+        "scope": {
+          "searched_on": "2026-12-23",
+          "sources": [
+            "synthetic_seed"
+          ]
+        },
+        "status": "NO_THERAPY_FOUND_IN_SCOPE"
+      },
+      "unattributed": {
+        "family_only_literature": 0,
+        "no_technology_term_registered": 0,
+        "technology_unverified_registered": 0
+      },
+      "unverified": [
+        "UNVERIFIED:precedent_recall:retrieval_recall_unmeasured",
+        "UNVERIFIED:s09_table:expert_sign_off_pending",
+        "UNVERIFIED:technology_vocabulary:reviewer_sign_off_pending"
+      ]
+    },
+    {
+      "abstentions": [],
+      "deferred_slots": [],
+      "disease_id": "SYNTH:DIS_C",
+      "fixed": [
+        "ending"
+      ],
+      "gaps": [],
+      "gene_symbol": "GENE_C",
+      "knowledge_asof": "2026-12-23",
+      "outbound_queries": [],
+      "pins": [],
+      "profile": "internal",
+      "research_use_only": true,
+      "resolves_with": [
+        "run_upstream_step"
+      ],
+      "risk_ledger": {
+        "guarantee": "none"
+      },
+      "screen_state": "SKIPPED",
+      "skipped_reason": "upstream_abstained",
+      "stage": "S18",
+      "status": "SKIPPED",
+      "target_id": "T3",
+      "text": "The target assessment step abstained, so this screen did not run and made no outbound query. The upstream code is carried unchanged.",
+      "text_id": "skipped_upstream",
+      "unverified": [],
+      "upstream": {
+        "code": "MECHANISM_UNKNOWN",
+        "stage": "S09"
+      }
+    },
+    {
+      "abstentions": [],
+      "asof_precision": {
+        "documents": "exact",
+        "mane_select": "exact",
+        "pubmed": "approximate",
+        "registry": "existence_only"
+      },
+      "deferred_slots": [
+        {
+          "id": "null_genotype_immunogenicity",
+          "register_ref": "G02-007",
+          "state": "not_assessed_v1",
+          "text_id": "deferred_slot"
+        },
+        {
+          "id": "allele_linkage_phasing",
+          "register_ref": "G02-009",
+          "state": "not_assessed_v1",
+          "text_id": "deferred_slot"
+        },
+        {
+          "id": "cell_type_resolved_expression",
+          "register_ref": "G02-012",
+          "state": "not_assessed_v1",
+          "text_id": "deferred_slot"
+        }
+      ],
+      "disease_id": "SYNTH:DIS_D",
+      "documents": [],
+      "evidence_rows": [
+        {
+          "asof_precision": "exact",
+          "evidence_id": "gene_size",
+          "kind": "gene_size",
+          "source": "MANE Select annotation pin (SF5)",
+          "state": "ok",
+          "version": "pin:101"
+        }
+      ],
+      "fixed": [
+        "not_offered",
+        "genome_editing_not_assessed",
+        "ending"
+      ],
+      "gaps": [],
+      "gene_facts": {
+        "cds_length_nt": 2400,
+        "genomic_span_nt": 20000,
+        "isoform_scope": "mane_select_only",
+        "mane_select": "SYNTH:TX_2400",
+        "n_coding_exons": 8,
+        "source": {
+          "asof": "exact",
+          "name": "MANE Select annotation pin (SF5)",
+          "pin": 101
+        }
+      },
+      "gene_symbol": "GENE_D",
+      "knowledge_asof": "2026-12-23",
+      "mechanism": {
+        "moi": "AD",
+        "set": [
+          "DN"
+        ],
+        "tier": 2
+      },
+      "outbound_queries": [],
+      "pins": [
+        101
+      ],
+      "population": null,
+      "profile": "internal",
+      "research_use_only": true,
+      "risk_ledger": {
+        "guarantee": "none"
+      },
+      "rows": [
+        {
+          "family": "replacement",
+          "modality": "augment_or_replace",
+          "s09_state": "blocked",
+          "unmet": []
+        },
+        {
+          "family": "small_molecule",
+          "modality": "potentiate_correct_readthrough",
+          "s09_state": "blocked",
+          "unmet": []
+        },
+        {
+          "family": "oligonucleotide",
+          "modality": "redirect_splicing",
+          "s09_state": "not_offered",
+          "unmet": []
+        },
+        {
+          "family": "oligonucleotide",
+          "modality": "allele_selective_reduction",
+          "s09_state": "not_applicable",
+          "unmet": []
+        },
+        {
+          "family": "oligonucleotide",
+          "modality": "total_reduction",
+          "s09_state": "not_applicable",
+          "unmet": []
+        },
+        {
+          "family": "small_molecule",
+          "modality": "substrate_or_pathway_offset",
+          "s09_state": "not_offered",
+          "unmet": []
+        }
+      ],
+      "screen_state": "NOT_OFFERED",
+      "stage": "S18",
+      "status": "SUCCEEDED",
+      "target_id": "T4",
+      "text": "The target assessment table offers no row for this mechanism and these facts. This is a finding of the table, not a statement about the disease.",
+      "text_id": "not_offered",
+      "therapy_on_record": null,
+      "unverified": [
+        "UNVERIFIED:technology_vocabulary:reviewer_sign_off_pending",
+        "UNVERIFIED:precedent_recall:retrieval_recall_unmeasured",
+        "UNVERIFIED:s09_table:expert_sign_off_pending"
+      ]
+    },
+    {
+      "abstentions": [
+        {
+          "code": "NO_TISSUE",
+          "message": "No affected tissue is on record for this gene and disease, so this screen cannot show where an approach would need to act or whether the gene is expressed there, and it has not issued a feasibility note. Gene-level facts are shown with sources and dates. Research use only; not a treatment recommendation.",
+          "resolves_with": [
+            "provide_affected_tissue",
+            "run_upstream_step"
+          ]
+        }
+      ],
+      "deferred_slots": [],
+      "disease_id": "SYNTH:DIS_E",
+      "evidence_rows": [
+        {
+          "asof_precision": "exact",
+          "evidence_id": "gene_size",
+          "kind": "gene_size",
+          "source": "MANE Select annotation pin (SF5)",
+          "state": "ok",
+          "version": "pin:101"
+        }
+      ],
+      "fixed": [
+        "ending"
+      ],
+      "gaps": [],
+      "gene_facts": {
+        "cds_length_nt": 1800,
+        "genomic_span_nt": 15000,
+        "isoform_scope": "mane_select_only",
+        "mane_select": "SYNTH:TX_1800",
+        "n_coding_exons": 6,
+        "source": {
+          "asof": "exact",
+          "name": "MANE Select annotation pin (SF5)",
+          "pin": 101
+        }
+      },
+      "gene_symbol": "GENE_E",
+      "knowledge_asof": "2026-12-23",
+      "outbound_queries": [],
+      "pins": [
+        101
+      ],
+      "profile": "internal",
+      "research_use_only": true,
+      "risk_ledger": {
+        "guarantee": "none"
+      },
+      "screen_state": "ABSTAINED",
+      "stage": "S18",
+      "status": "ABSTAINED",
+      "target_id": "T5",
+      "unverified": [
+        "UNVERIFIED:technology_vocabulary:reviewer_sign_off_pending",
+        "UNVERIFIED:precedent_recall:retrieval_recall_unmeasured",
+        "UNVERIFIED:s09_table:expert_sign_off_pending"
+      ]
+    },
+    {
+      "abstentions": [],
+      "asof_precision": {
+        "documents": "exact",
+        "mane_select": "exact",
+        "pubmed": "approximate",
+        "registry": "existence_only"
+      },
+      "classified": [],
+      "deferred_slots": [
+        {
+          "id": "null_genotype_immunogenicity",
+          "register_ref": "G02-007",
+          "state": "not_assessed_v1",
+          "text_id": "deferred_slot"
+        },
+        {
+          "id": "allele_linkage_phasing",
+          "register_ref": "G02-009",
+          "state": "not_assessed_v1",
+          "text_id": "deferred_slot"
+        },
+        {
+          "id": "cell_type_resolved_expression",
+          "register_ref": "G02-012",
+          "state": "not_assessed_v1",
+          "text_id": "deferred_slot"
+        }
+      ],
+      "disease_id": "SYNTH:DIS_G",
+      "documents": [],
+      "egress_ceiling": "E2",
+      "evidence_rows": [
+        {
+          "asof_precision": "exact",
+          "evidence_id": "gene_size",
+          "kind": "gene_size",
+          "source": "MANE Select annotation pin (SF5)",
+          "state": "ok",
+          "version": "pin:101"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "augment_or_replace:reach:UBERON:9999991",
+          "kind": "tissue_reach",
+          "modality": "augment_or_replace",
+          "source": "S09 9b reach_map",
+          "state": "ok",
+          "version": "SYN-0.1"
+        },
+        {
+          "asof_precision": "approximate",
+          "evidence_id": "augment_or_replace:precedent_literature",
+          "kind": "precedent_literature",
+          "modality": "augment_or_replace",
+          "source": "PubMed (E-utilities)",
+          "state": "NOT_ASSESSED_ERROR"
+        },
+        {
+          "asof_precision": "existence_only",
+          "date": "2026-12-23",
+          "evidence_id": "augment_or_replace:precedent_registered",
+          "kind": "precedent_registered",
+          "modality": "augment_or_replace",
+          "source": "ClinicalTrials.gov shared snapshot",
+          "state": "none_retrieved"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "potentiate_correct_readthrough:reach:UBERON:9999991",
+          "kind": "tissue_reach",
+          "modality": "potentiate_correct_readthrough",
+          "source": "S09 9b reach_map",
+          "state": "not_assessable",
+          "version": "SYN-0.1"
+        },
+        {
+          "asof_precision": "approximate",
+          "evidence_id": "potentiate_correct_readthrough:precedent_literature",
+          "kind": "precedent_literature",
+          "modality": "potentiate_correct_readthrough",
+          "source": "PubMed (E-utilities)",
+          "state": "NOT_ASSESSED_ERROR"
+        },
+        {
+          "asof_precision": "existence_only",
+          "date": "2026-12-23",
+          "evidence_id": "potentiate_correct_readthrough:precedent_registered",
+          "kind": "precedent_registered",
+          "modality": "potentiate_correct_readthrough",
+          "source": "ClinicalTrials.gov shared snapshot",
+          "state": "none_retrieved"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "redirect_splicing:reach:UBERON:9999991",
+          "kind": "tissue_reach",
+          "modality": "redirect_splicing",
+          "source": "S09 9b reach_map",
+          "state": "not_assessable",
+          "version": "SYN-0.1"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "redirect_splicing:criteria:exon_skipping",
+          "kind": "criteria_category",
+          "modality": "redirect_splicing",
+          "source": "SYNTHETIC placeholder criteria",
+          "state": "not_assessable",
+          "version": "SYN-1"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "redirect_splicing:criteria:splice_correction",
+          "kind": "criteria_category",
+          "modality": "redirect_splicing",
+          "source": "SYNTHETIC placeholder criteria",
+          "state": "not_assessable",
+          "version": "SYN-1"
+        },
+        {
+          "asof_precision": "approximate",
+          "evidence_id": "redirect_splicing:precedent_literature",
+          "kind": "precedent_literature",
+          "modality": "redirect_splicing",
+          "source": "PubMed (E-utilities)",
+          "state": "NOT_ASSESSED_ERROR"
+        },
+        {
+          "asof_precision": "existence_only",
+          "date": "2026-12-23",
+          "evidence_id": "redirect_splicing:precedent_registered",
+          "kind": "precedent_registered",
+          "modality": "redirect_splicing",
+          "source": "ClinicalTrials.gov shared snapshot",
+          "state": "none_retrieved"
+        },
+        {
+          "asof_precision": "not_dated",
+          "evidence_id": "substrate_or_pathway_offset:reach:UBERON:9999991",
+          "kind": "tissue_reach",
+          "modality": "substrate_or_pathway_offset",
+          "source": "S09 9b reach_map",
+          "state": "not_assessable",
+          "version": "SYN-0.1"
+        },
+        {
+          "asof_precision": "approximate",
+          "evidence_id": "substrate_or_pathway_offset:precedent_literature",
+          "kind": "precedent_literature",
+          "modality": "substrate_or_pathway_offset",
+          "source": "PubMed (E-utilities)",
+          "state": "not_assessable"
+        },
+        {
+          "asof_precision": "existence_only",
+          "evidence_id": "substrate_or_pathway_offset:precedent_registered",
+          "kind": "precedent_registered",
+          "modality": "substrate_or_pathway_offset",
+          "source": "ClinicalTrials.gov shared snapshot",
+          "state": "not_assessable"
+        }
+      ],
+      "excluded": {
+        "after_asof": 0,
+        "undated": 0
+      },
+      "fixed": [
+        "genome_editing_not_assessed",
+        "handoff",
+        "ending"
+      ],
+      "gaps": [
+        {
+          "item": "precedent:augment_or_replace",
+          "resolves_with": [
+            "search_another_source",
+            "enable_trial_lookup"
+          ],
+          "state": "partial"
+        },
+        {
+          "item": "precedent:potentiate_correct_readthrough",
+          "resolves_with": [
+            "search_another_source",
+            "enable_trial_lookup"
+          ],
+          "state": "partial"
+        },
+        {
+          "item": "precedent:redirect_splicing",
+          "resolves_with": [
+            "search_another_source",
+            "enable_trial_lookup"
+          ],
+          "state": "partial"
+        }
+      ],
+      "gene_facts": {
+        "cds_length_nt": 4100,
+        "genomic_span_nt": 60000,
+        "isoform_scope": "mane_select_only",
+        "mane_select": "SYNTH:TX_4100",
+        "n_coding_exons": 15,
+        "source": {
+          "asof": "exact",
+          "name": "MANE Select annotation pin (SF5)",
+          "pin": 101
+        }
+      },
+      "gene_symbol": "GENE_G",
+      "handoff": "This note lists public evidence only. Whether any gene-directed approach is worth pursuing is a question for a clinical geneticist and the treating team.",
+      "knowledge_asof": "2026-12-23",
+      "linked_pairs": 0,
+      "mechanism": {
+        "moi": "AR",
+        "set": [
+          "LoF"
+        ],
+        "tier": 2
+      },
+      "outbound_queries": [
+        {
+          "keys": {
+            "gene_symbol": "GENE_G",
+            "keyword": "tech_terms"
+          },
+          "source": "pubmed"
+        },
+        {
+          "keys": {
+            "disease_id": "SYNTH:DIS_G",
+            "keyword": "tech_terms"
+          },
+          "source": "pubmed"
+        }
+      ],
+      "pins": [
+        101
+      ],
+      "population": null,
+      "precedent_sources": {
+        "pubmed": "error",
+        "registry": "ok"
+      },
+      "profile": "internal",
+      "research_use_only": true,
+      "risk_ledger": {
+        "guarantee": "none"
+      },
+      "rows": [
+        {
+          "evidence": {
+            "criteria": "not_applicable_family",
+            "precedent": {
+              "gaps": [
+                "pubmed_error"
+              ],
+              "individual_patient": null,
+              "literature": null,
+              "registered": {
+                "interventional": 0,
+                "observational": 0
+              },
+              "status": "partial",
+              "text_id": "error_not_assessed"
+            },
+            "reach": [
+              {
+                "conditions": [
+                  {
+                    "id": "tissue_in_documented_reach",
+                    "state": "met",
+                    "strength": "assumed"
+                  },
+                  {
+                    "id": "target_expressed_in_tissue",
+                    "state": "met",
+                    "strength": null
+                  }
+                ],
+                "family": "replacement",
+                "flags": [
+                  "S09B-RULE_UNREVIEWED"
+                ],
+                "reach_state": "conditional",
+                "tissue": "UBERON:9999991"
+              }
+            ],
+            "sensitivity": []
+          },
+          "family": "replacement",
+          "modality": "augment_or_replace",
+          "s09_state": "conditional",
+          "unmet": [
+            "delivery_feasible",
+            "coding_sequence_fits_vector"
+          ]
+        },
+        {
+          "evidence": {
+            "criteria": "not_applicable_family",
+            "precedent": {
+              "gaps": [
+                "pubmed_error"
+              ],
+              "individual_patient": null,
+              "literature": null,
+              "registered": {
+                "interventional": 0,
+                "observational": 0
+              },
+              "status": "partial",
+              "text_id": "error_not_assessed"
+            },
+            "reach": [
+              {
+                "conditions": [],
+                "family": "small_molecule",
+                "flags": [],
+                "reach_state": "not_assessable",
+                "tissue": "UBERON:9999991"
+              }
+            ],
+            "sensitivity": []
+          },
+          "family": "small_molecule",
+          "modality": "potentiate_correct_readthrough",
+          "s09_state": "conditional",
+          "unmet": [
+            "residual_protein_or_premature_stop"
+          ]
+        },
+        {
+          "evidence": {
+            "criteria": [
+              {
+                "approach": "splice_correction",
+                "category": "cannot_assess"
+              },
+              {
+                "approach": "exon_skipping",
+                "category": "cannot_assess"
+              }
+            ],
+            "precedent": {
+              "gaps": [
+                "pubmed_error"
+              ],
+              "individual_patient": null,
+              "literature": null,
+              "registered": {
+                "interventional": 0,
+                "observational": 0
+              },
+              "status": "partial",
+              "text_id": "error_not_assessed"
+            },
+            "reach": [
+              {
+                "conditions": [],
+                "family": "oligonucleotide",
+                "flags": [],
+                "reach_state": "not_assessable",
+                "tissue": "UBERON:9999991"
+              }
+            ],
+            "sensitivity": []
+          },
+          "family": "oligonucleotide",
+          "modality": "redirect_splicing",
+          "s09_state": "conditional",
+          "unmet": [
+            "variant_alters_splicing_with_evidence",
+            "frame_preserved_if_skipping"
+          ]
+        },
+        {
+          "family": "oligonucleotide",
+          "modality": "allele_selective_reduction",
+          "s09_state": "blocked",
+          "unmet": []
+        },
+        {
+          "family": "oligonucleotide",
+          "modality": "total_reduction",
+          "s09_state": "blocked",
+          "unmet": []
+        },
+        {
+          "evidence": {
+            "criteria": "not_applicable_family",
+            "precedent": {
+              "status": "not_assessable"
+            },
+            "reach": [
+              {
+                "conditions": [],
+                "family": "small_molecule",
+                "flags": [],
+                "reach_state": "not_assessable",
+                "tissue": "UBERON:9999991"
+              }
+            ],
+            "sensitivity": []
+          },
+          "family": "small_molecule",
+          "modality": "substrate_or_pathway_offset",
+          "s09_state": "conditional",
+          "unmet": [
+            "pathway_context_available"
+          ]
+        }
+      ],
+      "screen_state": "NOTE_WITH_GAPS",
+      "stage": "S18",
+      "status": "SUCCEEDED",
+      "target_id": "T6",
+      "therapy_on_record": null,
+      "unattributed": {
+        "family_only_literature": 0,
+        "no_technology_term_registered": 0,
+        "technology_unverified_registered": 0
+      },
+      "unverified": [
+        "UNVERIFIED:precedent_recall:retrieval_recall_unmeasured",
+        "UNVERIFIED:s09_table:expert_sign_off_pending",
+        "UNVERIFIED:technology_vocabulary:reviewer_sign_off_pending"
+      ]
+    },
+    {
+      "abstentions": [],
+      "deferred_slots": [],
+      "disease_id": null,
+      "fixed": [
+        "ending"
+      ],
+      "gaps": [],
+      "gene_symbol": null,
+      "knowledge_asof": "2026-12-23",
+      "outbound_queries": [],
+      "pins": [],
+      "profile": "internal",
+      "refusal": {
+        "code": "S18-REFUSE-ADMISSION",
+        "rule_id": "s09_unbound",
+        "text": "The request did not pass the admission guard because a field was unknown or the upstream object could not be matched to this run. Nothing was queried.",
+        "text_id": "refuse_admission"
+      },
+      "research_use_only": true,
+      "risk_ledger": {
+        "guarantee": "none"
+      },
+      "screen_state": "REFUSED",
+      "stage": "S18",
+      "status": "ABSTAINED",
+      "target_id": "T7",
+      "unverified": []
+    }
+  ]
+}
