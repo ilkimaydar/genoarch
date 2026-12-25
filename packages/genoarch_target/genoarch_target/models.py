@@ -28,13 +28,13 @@ Cls = Literal["LoF", "GoF", "DN"]
 
 
 class _Strict(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    model_config = ConfigDict(hide_input_in_errors=True, extra="forbid", frozen=True)
 
 
 class _Open(BaseModel):
     """For records that come from another stage: unknown fields are dropped, never echoed."""
 
-    model_config = ConfigDict(extra="ignore", frozen=True)
+    model_config = ConfigDict(hide_input_in_errors=True, extra="ignore", frozen=True)
 
 
 def _date(value: str | None, name: str) -> str | None:
@@ -64,7 +64,7 @@ class AcmgCode(_Open):
 
 
 class Acmg(_Open):
-    model_config = ConfigDict(extra="ignore", frozen=True, populate_by_name=True)
+    model_config = ConfigDict(hide_input_in_errors=True, extra="ignore", frozen=True, populate_by_name=True)
     cls: Literal["P", "LP", "VUS", "LB", "B"] | None = Field(default=None, alias="class")
     codes: list[AcmgCode] = Field(default_factory=list)
 
@@ -324,7 +324,7 @@ class CaseBundle(_Strict):
     open_targets: dict[str, OpenTargetsSlice] = Field(default_factory=dict)
     tier3: dict[str, Tier3Input] = Field(default_factory=dict)
     substeps: SubstepInputs | None = None
-    model_config = ConfigDict(extra="forbid", frozen=True, populate_by_name=True)
+    model_config = ConfigDict(hide_input_in_errors=True, extra="forbid", frozen=True, populate_by_name=True)
 
     @field_validator("label")
     @classmethod

@@ -24,7 +24,7 @@ TESTS = ("consequence_in_splice_class", "splice_evidence_true", "exon_count_gt_1
 
 
 class CriterionRow(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    model_config = ConfigDict(hide_input_in_errors=True, extra="forbid", frozen=True)
     id: str
     kind: Literal["required", "exclusion", "assessor_only"]
     test: str | None = None
@@ -42,7 +42,7 @@ class CriterionRow(BaseModel):
 
 
 class CriteriaSource(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    model_config = ConfigDict(hide_input_in_errors=True, extra="forbid", frozen=True)
     name: str
     version: str
     dated: str
@@ -56,7 +56,7 @@ class CriteriaSource(BaseModel):
 
 
 class CriteriaTable(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True, populate_by_name=True)
+    model_config = ConfigDict(hide_input_in_errors=True, extra="forbid", frozen=True, populate_by_name=True)
     label: str | None = Field(default=None, alias="_label")
     source: CriteriaSource
     approaches: dict[str, list[CriterionRow]]

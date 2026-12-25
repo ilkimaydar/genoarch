@@ -19,7 +19,7 @@ from .vocab import MODALITY_FAMILY
 
 
 class RuleRow(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    model_config = ConfigDict(hide_input_in_errors=True, extra="forbid", frozen=True)
     id: str
     family: Literal["replacement", "oligonucleotide"]
     tissues: list[str] = Field(min_length=1)
@@ -49,7 +49,7 @@ class ReachRuleTable(BaseModel):
             dt.date.fromisoformat(self.signed_on)
         return self
 
-    model_config = ConfigDict(extra="forbid", frozen=True, populate_by_name=True)
+    model_config = ConfigDict(hide_input_in_errors=True, extra="forbid", frozen=True, populate_by_name=True)
 
 
 def select_table(tables: Sequence[ReachRuleTable], as_of: str) -> ReachRuleTable | None:
