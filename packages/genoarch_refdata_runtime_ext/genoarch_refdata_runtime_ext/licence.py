@@ -19,7 +19,9 @@ from genoarch_resources import resource as declare_resource
 
 from ._common import DEFAULT_ASSUMED, is_iso_date
 from .decisions import Settings
-from .models import PER_RELEASE, Registry, Release, Resource
+from .models import Registry, Release, Resource
+
+_CLASSES = ("A", "B", "C", "D")  # the classes a person can record; anything else is U, so the gate fails closed (VER20-08)
 
 
 @dataclass(frozen=True)
@@ -45,6 +47,8 @@ def reconcile(reported: Iterable[Any]) -> str:
     classes = {_cls(r) for r in reported}
     unread = "?" in classes
     classes.discard("?")
+    if not classes <= set(_CLASSES):  # a letter outside A to D is never a class (VER20-08)
+        return "U"
     if unread:
         return "D" if classes == {"D"} else "U"
     if not classes:
@@ -74,11 +78,10 @@ def record_decision(registry: Registry, resource_id: str, cls: str, decision_id:
 
 
 def effective_class(resource: Resource, release: Optional[Release] = None) -> str:
-    """A release's own class when it has one (AlphaMissense), else the resource class; a `per_release` resource with no class on the release is U."""
-    if release is not None and release.licence_class:
-        return release.licence_class
-    cls = resource.licence_class
-    return "U" if cls == PER_RELEASE else cls
+    """A release's own class when it has one (AlphaMissense), else the resource class. A `per_release` resource with no class on the release, and any
+    letter outside A to D, is U (VER20-08: registry validation refuses such a letter, this is the second line)."""
+    cls = release.licence_class if release is not None and release.licence_class else resource.licence_class
+    return cls if cls in _CLASSES else "U"
 
 
 def mirror_ok(resource: Resource, release: Optional[Release], settings: Settings = Settings()) -> bool:
@@ -124,7 +127,7 @@ def evaluate(resource: Resource, release: Optional[Release] = None, settings: Se
     cls = effective_class(resource, release)
     gate = resource.operator_gate
     gate_ok = not gate or gate.get("requires") == settings.operator_profile
-    route_open = cls != "U" and gate_ok
+    route_open = cls in _CLASSES and gate_ok
     code = reason = None
     if not route_open:
         code, reason = "LICENCE_ROUTE_CLOSED", ("class_unresolved" if cls == "U" else "operator_profile_not_declared")
