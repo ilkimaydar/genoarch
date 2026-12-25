@@ -82,9 +82,13 @@ def test_a_failed_read_adds_a_note_that_absent_is_not_a_finding(s09_outputs):
 def test_the_panel_is_removed_while_the_share_alike_setting_is_off(s09_outputs):
     from genoarch_target_ext.licence_wiring import apply_panel_gate
 
-    gated = apply_panel_gate(s09_outputs[0])
-    assert "share_alike_panel" not in gated
+    # The shipped outputs carry no share_alike_panel key, so the check below would hold even if the gate removed nothing (VER22-010): put the key in.
+    with_panel = {**copy.deepcopy(s09_outputs[0]), "share_alike_panel": {"licence_class": "C", "excluded_from_verdict": True}}
+    gated = apply_panel_gate(with_panel)
+    assert "share_alike_panel" not in gated and gated["licence_wiring"]["panel_removed"] is True
     assert ui_json.build_ui(gated)["sections"][-1]["licence_check"] == []
+    kept = apply_panel_gate(with_panel, DEFAULT_SETTINGS.changed(share_alike_panel="on_accept_share_alike"))
+    assert "share_alike_panel" in kept and kept["licence_wiring"]["panel_removed"] is False
 
 
 def test_the_wording_review_setting_changes_the_label_the_digest_and_the_assumption_row(s09_outputs):
