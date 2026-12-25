@@ -7,13 +7,20 @@ name = "genoarch-mechanism-ext"
 version = "0.1.0"
 description = "Genoarch R13 extension of Steps 6 and 7 (S06 and S07 leftovers): licence registry, affected-set mapper, expression, splicing, abstention, s07-prep, protein and metabolite lanes, privacy. Research use only."
 requires-python = ">=3.10"
-# genoarch-mechanism, genoarch-omics, genoarch-schema, genoarch-prov, genoarch-resources, genoarch-connectors and genoarch-interop are sibling packages
-# of this repository; the tests find them through conftest.py.
-dependencies = ["pydantic>=2.5"]
+# The genoarch-* packages are the repository's own (packages/...), not on an index; the tests find them through conftest.py. genoarch-mechanism brings
+# genoarch-prov and genoarch-interop with it.
+dependencies = [
+    "genoarch-mechanism>=0.1.0",
+    "genoarch-omics>=0.1.0",
+    "genoarch-schema>=0.1.0",
+    "genoarch-resources>=0.1.0",
+    "genoarch-connectors>=0.1.0",
+    "pydantic>=2.5",
+]
 
 [project.optional-dependencies]
-# tests and tooling only
-test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+# tests and tooling only (one test imports genoarch-interop directly)
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4", "genoarch-interop>=0.1.0"]
 
 [tool.setuptools.packages.find]
 include = ["genoarch_mechanism_ext*"]

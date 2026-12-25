@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from genoarch_mechanism.lint import strings_of
 from genoarch_schema.case import find_identifier_keys, identifier_shape
 
 FORBIDDEN = (
@@ -35,21 +36,6 @@ FORBIDDEN = (
     "drug design",
 )
 _PATTERNS = [(word, re.compile(r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", re.IGNORECASE)) for word in FORBIDDEN]
-
-
-def strings_of(node: Any, path: str = "$") -> list[tuple[str, str]]:
-    """Every (path, string) of a JSON-like tree, keys included."""
-    if isinstance(node, str):
-        return [(path, node)]
-    found: list[tuple[str, str]] = []
-    if isinstance(node, dict):
-        for key, value in node.items():
-            found.extend(strings_of(key, f"{path}.<key>"))
-            found.extend(strings_of(value, f"{path}.{key}"))
-    elif isinstance(node, (list, tuple)):
-        for index, value in enumerate(node):
-            found.extend(strings_of(value, f"{path}[{index}]"))
-    return found
 
 
 def wording_hits(node: Any, allow: tuple[str, ...] = (), allow_text: tuple[str, ...] = ()) -> list[tuple[str, str]]:
