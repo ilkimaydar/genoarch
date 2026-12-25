@@ -113,3 +113,11 @@ def test_the_block_is_labelled_default_assumed_for_both_decisions_and_a_caller_v
     flipped = _run("SYNTH:GENE_C", 4700, DEFAULT_SETTINGS.with_values(sb9_d2_second_person=False))
     assert [(a["decision"], a["label"]) for a in flipped["assumptions"]] == [("SB9-D2", CHOICE_LABEL), ("OD-056", DEFAULT_LABEL)]
     assert out["assumptions"] != flipped["assumptions"]
+
+
+@pytest.mark.parametrize("cell", ["\u00b2", "\u0661\u0662", "\uff11\uff12"])
+def test_a_length_cell_with_non_ascii_digits_is_refused_by_line_number_and_never_echoed(cell):
+    text = SYNTHETIC_NOTICE + "\n" + "\t".join(COLUMNS) + "\nG\tE\tT\t" + cell + "\n"
+    with pytest.raises(ValueError) as error:
+        parse_mane_tsv(text, PIN)
+    assert "line 3" in str(error.value) and cell not in str(error.value)

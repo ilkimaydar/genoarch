@@ -48,7 +48,8 @@ def parse_mane_tsv(text: str, pin: Mapping[str, str] | None) -> ManeTable:
     rows = []
     for number, line in enumerate(lines[2:], start=3):
         cells = line.split("\t")
-        if len(cells) != len(COLUMNS) or not cells[3].isdigit() or int(cells[3]) < 1:
+        # isdigit() alone admits superscripts and other scripts, which int() then refuses with the cell in its message (VER22-015)
+        if len(cells) != len(COLUMNS) or not (cells[3].isascii() and cells[3].isdigit()) or int(cells[3]) < 1:
             raise ValueError(f"annotation line {number} is malformed")
         rows.append(ManeRow(cells[0], cells[1], cells[2], int(cells[3])))
     return ManeTable(tuple(rows), dict(pin) if pin else None)
