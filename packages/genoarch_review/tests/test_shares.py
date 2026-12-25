@@ -195,6 +195,16 @@ def test_a_bearer_link_is_off_by_default_lasts_at_most_30_days_and_stores_only_a
     )
 
 
+def test_the_link_grant_cap_is_exactly_30_days():
+    # VER15 boundary test: 30 days exactly is kept; one second more, and a 31st day, are refused (D-SL08-2, LINK_GRANT_MAX_DAYS).
+    store, version, audit, registry = build()
+    link_registry = ShareRegistry(audit=audit, link_sharing=True)
+    secret = "synthetic-link-" + "secret-value-0002"
+    assert grant(link_registry, version, token=secret, expires_at="2027-01-10T09:30:01Z").code == "EXPIRY_OUT_OF_RANGE"
+    assert grant(link_registry, version, token=secret, expires_at="2027-01-11T09:30:00Z").code == "EXPIRY_OUT_OF_RANGE"
+    assert grant(link_registry, version, token=secret, expires_at=IN_30).ok
+
+
 def test_withdrawing_a_version_revokes_its_link_grants_but_not_a_named_grant():
     store, version, audit, _ = build()
     registry = ShareRegistry(audit=audit, link_sharing=True)

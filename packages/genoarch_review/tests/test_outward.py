@@ -144,6 +144,13 @@ def test_a_token_that_was_never_issued_or_is_missing_is_refused():
     assert issue(ledger, version, destination="self").code == "WRONG_DESTINATION"
 
 
+def test_the_token_secret_needs_at_least_16_characters():
+    # VER15 boundary test: 15 characters are refused and 16 are kept (outward.MIN_SECRET_CHARS).
+    _, version, _, ledger = build()
+    assert issue(ledger, version, secret="s" * 15).code == "SECRET_TOO_SHORT"
+    assert issue(ledger, version, secret="s" * 16).ok
+
+
 def test_only_the_owner_can_prepare_an_external_export():
     _, version, _, ledger = build()
     for role in ("analyst", "reviewer", "commenter", "reader", "auditor"):
