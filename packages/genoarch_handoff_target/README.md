@@ -59,9 +59,10 @@ workarounds for open review findings (VER16-08, VER16-09, VER16-20) are named th
 ## Worked example
 
 `examples/chain_input.synthetic.json` holds two real S09 outputs (copied from the S09 golden file; the disease id of the first is swapped for one that
-S11 accepts) under a `synthetic_notice`. The command
+S11 accepts) under a `synthetic_notice`. The command, run in the package folder (the package imports its sibling packages, so `PYTHONPATH` must hold the
+repository's `core` folder and every folder under `packages/`; POSIX shell; without it the command ends in `ModuleNotFoundError` for a sibling package):
 
-    python -m genoarch_handoff_target examples/chain_input.synthetic.json
+    PYTHONPATH="../../core:$(printf '%s:' ../*/)" python -m genoarch_handoff_target examples/chain_input.synthetic.json
 
 prints `examples/chain_report.golden.json`, byte for byte, on every run (a test holds this). For each target it shows what the gate does:
 
