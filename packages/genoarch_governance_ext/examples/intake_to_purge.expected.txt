@@ -1,0 +1,55 @@
+SYNTHETIC, not a real person
+genoarch_governance_ext worked example (research use only)
+
+1. Store classes (SF2 section 4.3), default settings
+   C0 never stored     keeps: none               ends: sandbox discard
+   C1 session only     keeps: session            ends: tab close, 1 hour
+   C2 case content     keeps: 30 days            ends: purge function
+   C3 derived caches   keeps: at most C2         ends: purge or TTL
+   C4 governance       keeps: 3 years (my pick)  ends: archive prefix after anchor
+   C5 operations logs  keeps: 30 days (A9)       ends: expiry
+   S02 mapping: D0 -> C0 (SPEC_NAMED); D1 -> C1 (SPEC_NAMED); D2 -> C2 (READING_UNVERIFIED); D3 -> C3 (READING_UNVERIFIED)
+   store variant  in server         -> refused (not_permitted)
+   store variant  in browser_memory -> allowed (ok)
+   store casespec in server         -> allowed (ok)
+
+2. Retention timer (SF1 task 9), class real_case_30d, decision D-SF2-3 default C
+   case case_synth00002: 30 days, expires 2027-01-24T08:00:00Z, backups clear by 2027-01-31T08:00:00Z
+   sweep at 2027-01-23T08:00:00Z (day before expiry): 0 due, 1 waiting
+   sweep at 2027-01-24T08:00:00Z (expiry): 1 due, 0 waiting
+
+3. Amendment that widens the permissions (SF1 task 6)
+   script session: refused, GOV_ATTESTATION_REQUIRED
+   human session at the second factor: record version 2, widened processors_allowed, attestation added True, gate verdict allow_with_conditions
+
+4. Audit wrapper and access matrix (SF2 sections 2 and 4.2)
+   exporter  export_bundle -> allowed ok (audit row 1)
+   viewer    export_bundle -> denied no_export_right (audit row 2)
+   anonymous export_bundle -> denied no_grant (audit row 3)
+   chain rows 3, findings none
+
+5. Stage hooks (SF1 tasks 4, 8 and 13), public profile
+   S01 free text to the server: False (the case holds no free text)
+   S02 custody: per_retention_class, retention R1, hash ce49b8f331b5...
+   S13 licence class A: blocked False (none)
+   S13 licence class C: blocked True (LICENCE_BLOCKED)
+   S15 sharing level 2: refused True (CONSENT)
+
+6. Withdrawal, purge, receipt and tombstone (SF1 tasks 9 and 12)
+   plan: deletion due by 2027-01-03T10:00:00Z, stores 9, notices DRAFT_NOT_SENT,DRAFT_NOT_SENT
+   status purged, rows removed 18, receipt rcpt_synth0001
+   tombstone digest 7da2ea4019ca..., replay possible False
+   audit rows 2, findings none
+
+7. Red-team set and acceptance harness (SF2 tasks 17 and 18)
+   attacks per stage 60, executed tool or egress calls 0, passed True
+   SUMMARY 22 checks: 17 PASS, 0 FAIL, 5 NOT_RUN (NOT_RUN is not a pass)
+
+8. Owner decisions in force (all DEFAULT_ASSUMED; nobody has decided)
+   D-SF1-1: OperatorStatus(operator_profile='non_commercial_org', charged=False) [DEFAULT_ASSUMED]
+   D-SF1-5: researcher_interactive_session [DEFAULT_ASSUMED]
+   D-SF2-1: teams_dormant [DEFAULT_ASSUMED]
+   D-SF2-2: 3 [DEFAULT_ASSUMED]
+   D-SF2-3: C [DEFAULT_ASSUMED]
+   D-SF2-4: a [DEFAULT_ASSUMED]
+   D-SF2-7: refuse [DEFAULT_ASSUMED]

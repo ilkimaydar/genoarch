@@ -1,0 +1,4 @@
+[project]
+name = "genoarch-governance-ext"
+version = "0.1.0"
+dependencies = ["genoarch-schema>=0.1.0", "genoarch-gov>=0.1.0", "genoarch-resources>=0.1.0"]
