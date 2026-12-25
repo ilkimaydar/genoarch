@@ -155,3 +155,9 @@ def test_the_hosts_and_variables_default_to_the_shipped_lists():
 def test_reading_is_a_plain_record():
     assert Reading("k", "L02A-01", "A", "C", "VERIFIED_OPEN").status == "UNVERIFIED"
     assert Path(__file__).exists()
+
+
+def test_an_empty_resources_list_blocks_the_gate_and_says_why():
+    """VER22-016: all([]) is true, so a lost resources[] used to read as a pass that checked nothing."""
+    block = gate_resources([], {}, {})
+    assert block["gate"] == "blocked" and block["rows"] == [] and block["reason"] == "no_resources"

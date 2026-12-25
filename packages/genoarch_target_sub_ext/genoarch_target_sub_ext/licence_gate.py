@@ -116,12 +116,15 @@ def gate_resources(
                 "reading_status": reading.status if reading else None,
             }
         )
-    return {
+    block = {
         "block": "licence_gate",
-        "gate": "pass" if all(r["verdict"] == "ok" for r in rows) else "blocked",
+        "gate": "pass" if rows and all(r["verdict"] == "ok" for r in rows) else "blocked",
         "rows": rows,
         "assumptions": assumptions(settings, "OD-002", "OD-018", "OD-031"),
     }
+    if not rows:
+        block["reason"] = "no_resources"  # an empty resources[] is a missing input, never a pass: the gate fails closed (VER22-016)
+    return block
 
 
 def persistence_plan(
