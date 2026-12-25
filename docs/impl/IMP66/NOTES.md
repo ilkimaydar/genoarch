@@ -9,13 +9,13 @@ Created 2026-12-25. Status: DRAFT. Research use only. Author-run tests only; no 
 | --- | --- | --- | --- | --- |
 | S08 task 2 | PARTIAL_IN_R12 | BUILT (DEFAULT_ASSUMED D-S08-1, OD-048) | `attestation_store` | counsel and IRB review of the wording |
 | S08 task 10 | PARTIAL_IN_R12 | PARTIAL (DEFAULT_ASSUMED, no id named) | `alerts`: notices, look budget, digest, email draft | delivery: email provider and DPA unnamed |
-| S08 task 11 | PARTIAL_IN_R12 | BUILT as a blank worksheet (LICENCE, UNVERIFIED) | `curator` | scoring, tiering, any SOP content |
-| S08 task 14 | NOT_BUILT_IN_R12 | BUILT as drafts (OD-144 A, OD-013) | `withdrawal` | counsel-approved wording |
+| S08 task 11 | PARTIAL_IN_R12 | PARTIAL: worksheet built blank; SOP and terms not read (LICENCE, UNVERIFIED) | `curator` | scoring, tiering, any SOP content |
+| S08 task 14 | NOT_BUILT_IN_R12 | BUILT as drafts; legal review pending (OD-144 A, OD-013) | `withdrawal` | counsel-approved wording |
 | SB7-03 | PARTIAL_IN_R12 | BUILT on a fixture template (UNVERIFIED terms) | `clinvar_table` | the real archive template |
 | SB7-04 | PARTIAL_IN_R12 | BUILT (SB7-D1, D2) | `deposit_gates` | any submission |
 | SB7-06 | NOT_BUILT_IN_R12 | PARTIAL: checklists only (SB7-D1) | `archive_checklists` | field lists, archive terms |
 | SB7-07 | PARTIAL_IN_R12 | BUILT (SB7-D4) | `cohort_intake` | hosted pooling; the S03 and S16 inputs are shims |
-| SB7-09 | PARTIAL_IN_R12 | BUILT on placeholder columns (SB7-D4, LICENCE) | `tool_importers` | running a tool; real layouts |
+| SB7-09 | PARTIAL_IN_R12 | PARTIAL: importers on placeholder columns; real layouts not read (SB7-D4, LICENCE) | `tool_importers` | running a tool; real layouts |
 | SB7-10 | BUILT_IN_R12 | dropped | `genoarch_routing` `Ledger` (closed lists, `add_entry`, save and load, `purge_case`, check F4) | nothing |
 | SB7-13 | PARTIAL_IN_R12 | BUILT (SB7-D6) | `match_worksheet` | the SL08 record (shim) |
 | SB7-17 | PARTIAL_IN_R12 | BUILT (SB7-D7) | `reclass_monitor` | a release feed |
