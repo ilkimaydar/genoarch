@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Optional, Sequence
 
 from genoarch_schema import canonical_json
+from pydantic import ValidationError
 
 from .engine import InputRefused, assess
 
@@ -33,6 +34,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         output = assess(load_input(args.input))
     except InputRefused as error:
         print(f"refused: {error.code}", file=sys.stderr)
+        return 2
+    except ValidationError as error:
+        # The kinds of error only: pydantic's own text would repeat the refused value (an id, a free-text field) on the terminal.
+        kinds = ", ".join(sorted({str(item["type"]) for item in error.errors()}))
+        print(f"refused: INPUT_INVALID ({kinds})", file=sys.stderr)
         return 2
     if args.out is not None:
         args.out.write_text(canonical_json(output) + "\n", encoding="utf-8")

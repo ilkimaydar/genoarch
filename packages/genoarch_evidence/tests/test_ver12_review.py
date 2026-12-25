@@ -18,3 +18,20 @@ def test_a_multi_term_inframe_consequence_is_assessed_and_does_not_crash(consequ
     output = assess(make_input([variant(consequence=consequence, scores={}, in_repeat_region=repeat)]))
     assert "NO_PREDICTOR_IN_DOMAIN" in [a["code"] for a in output["abstentions"]]
     assert all("&" not in a["message"] for a in output["abstentions"])
+
+
+def test_the_command_line_refuses_a_malformed_input_without_echoing_its_values(tmp_path, capsys):
+    """A rejected input exits with code 2 and names the kind of error only; the value that was refused (here an address-shaped case id) is never printed."""
+    import json
+
+    from genoarch_evidence.__main__ import main
+
+    from ._helpers import ADDRESS_LIKE
+
+    bad = make_input([variant(scores={})], case_id=ADDRESS_LIKE)
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps(bad), encoding="utf-8")
+    assert main([str(path)]) == 2
+    captured = capsys.readouterr()
+    assert ADDRESS_LIKE not in captured.out + captured.err
+    assert "refused: INPUT_INVALID" in captured.err
