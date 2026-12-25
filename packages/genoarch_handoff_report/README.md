@@ -61,7 +61,7 @@ Stages S01 to S04 have no stage package composed here; the worked example carrie
 
 1. The S07 candidates carry text variants (`chr3:g.50000200G>A`); `rank_link` converts each to a key for the case build and joins it with the S05 hypotheses on gene and key: c1 to rank 1, c2 to 2, c3 to 3 (with the S07 input candidates omitted the join is on the gene alone and the variant is not compared). A candidate that does not join one to one is refused.
 2. `s05_envelope`, `s06_envelope`, `s07_envelope` and `s08_envelope` write the report records: statuses from the shipped word tables, S07 pins as integer ids, the cascade status checked against the S05 gate, and the report's own hash on each record.
-3. `signoff_from_decision` restates the recorded decision with the evidence hash and the wording hash apart; the second read gives a second record.
+3. `signoff_from_decision` restates the recorded decision with the evidence hash and the wording hash apart; the second read gives a second record. It checks the session of the decision it is given; the second reader's session is not available to it (the SL08 second read holds a name, a time and a verdict and has no session field), so the check that the second reader worked in an interactive session is the one SL08 makes when it records the read, and this package relies on it.
 4. `genoarch_report` assembles the report. Expected: status `candidate` (S05 answered, S07 contradicts the top hypothesis), no refusals, variant `9-30000400-A-G` in state `live`.
 
 The golden text is `examples/worked_example.golden.txt` (byte-stable; the test compares it). Negative cases are in `tests/test_report_chain.py`: a candidate with no rank, a missing disease id, an observed pin, a contradictory gate, a cascade disagreement.
