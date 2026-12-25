@@ -237,13 +237,19 @@ _PIECES = (
     ("pathogenic ", "call for ", "care"),
     ("com", "plian", r"(?:t|ce)"),
 )
-_ZERO_WIDTH = re.compile("[\u200b\u200c\u200d\u2060\ufeff\u00ad]")  # characters that hide a word from a plain pattern
+_HIDDEN_CATEGORIES = ("Cf", "Mn")  # format characters (zero-width, soft hyphen, right-to-left mark) and combining marks: they hide a word from a plain pattern
 _FORBIDDEN = [re.compile(r"\b" + "".join(piece) + r"\b", re.I) for piece in _PIECES]
 
 
 def forbidden_hits(text: str) -> list[str]:
-    """The forbidden words found in a text, after the shared notice is taken out (it is the one allowed place). Empty means clean."""
-    cleaned = _ZERO_WIDTH.sub("", unicodedata.normalize("NFKC", text.replace(RUO_NOTICE, " ")))
+    """The forbidden words found in a text, after the shared notice is taken out (it is the one allowed place). Empty means clean.
+
+    The text is folded to its compatibility form (full-width and styled letters become plain ones) and format characters and combining marks are dropped, so a
+    word is found through a zero-width character, a soft hyphen, a right-to-left mark or an accent. A look-alike letter of another script, a hyphen and a space
+    inside a word are not seen: the accessibility claim refuses non-ASCII letters for that reason (VER24-IMP81-008).
+    """
+    decomposed = unicodedata.normalize("NFKD", text.replace(RUO_NOTICE, " "))
+    cleaned = "".join(c for c in decomposed if unicodedata.category(c) not in _HIDDEN_CATEGORIES)
     return sorted({m.group(0).lower() for pattern in _FORBIDDEN for m in pattern.finditer(cleaned)})
 
 
@@ -263,6 +269,8 @@ def _claim_text(value: Any, what: str) -> str:
     cleaned = value.strip()
     if not _ONE_LINE.fullmatch(cleaned):
         raise ValueError(f"the {what} of an accessibility claim is one printable line of at most {CLAIM_TEXT_MAX} characters, without markup or a pipe")
+    if any(unicodedata.category(c) in _HIDDEN_CATEGORIES or (c.isalpha() and not c.isascii()) for c in cleaned):
+        raise ValueError(f"the {what} of an accessibility claim uses plain letters A to Z; other scripts and hidden or combining characters are refused")
     if _CLAIM_WORDS.search(unicodedata.normalize("NFKC", cleaned)):
         raise ValueError(f"the {what} of an accessibility claim says it was tested; it does not claim conformance or certification")
     return cleaned
@@ -271,7 +279,8 @@ def _claim_text(value: Any, what: str) -> str:
 def accessibility_claim(*, date: str, tools: Sequence[str], scope: str) -> str:
     """The accessibility sentence of D-SL11-6: tested against WCAG 2.2 AA on a date with named tools, for a stated scope. Refuses an empty tool list (and a bare
     string or any non-list for the tools), a date that is not YYYY-MM-DD, an empty scope, text that is not one printable line, the words of a conformance or
-    certification claim in the tools or the scope, and any value that brings a forbidden word (the word for legal conformance included) into the sentence.
+    certification claim in the tools or the scope, letters that are not A to Z and hidden or combining characters, and any value that brings a forbidden word
+    (the word for legal conformance included) into the sentence.
     Every refusal is a ValueError that does not repeat the value."""
     if isinstance(tools, str) or not isinstance(tools, (list, tuple)):
         raise ValueError("an accessibility claim names the tools it used as a list")

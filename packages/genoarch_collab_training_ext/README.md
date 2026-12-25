@@ -153,7 +153,7 @@ None of its own. `Session` and `AuditChain` come from `genoarch_review`, where t
 - It reads no panel service, no store, no ontology file and no validator tool. Every source is a SYNTHETIC fixture. Licence readings stay UNVERIFIED.
 - It loads no real published individual and builds no real genotype. Kind B is a stand-in with a reserved PMID; kind C is a made-up variant in a made-up file.
 - It has no screen, no row-level security and no SQL. Human review of a case and the roles of the five gallery cases come from a person.
-- It computes no scientific result and makes no accuracy claim. Accessibility claims name a date, tools and scope and never use the word for legal conformance.
+- It computes no scientific result and makes no accuracy claim. Accessibility claims name a date, tools and scope, are plain one-line text with letters A to Z only, and never use the word for legal conformance. The word scanner `forbidden_hits` sees through hidden and combining characters but not through a look-alike letter of another script or a hyphen inside a word.
 
 ## UNVERIFIED
 
