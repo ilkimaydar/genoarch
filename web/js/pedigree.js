@@ -251,8 +251,12 @@
 
   // The package prints an id that fails the shape rule (name, date or identifier look) as a fixed token, never as the text (genoarch_pedigree echo_safe).
   const UNUSABLE_ID = "(id of unusable shape)";
+  // The shape rule of genoarch_pedigree for an id it will print (the id pattern, no date shape, no identifier shape); the family id of an import gets the same screen.
+  function pseudonymLike(id) {
+    return typeof id === "string" && PACKAGE_ID.test(id) && !DATE_SHAPE.test(id) && identifierShape(id) === null;
+  }
   function echoSafe(ids) {
-    return (ids || []).map(function (i) { return PACKAGE_ID.test(i) && !DATE_SHAPE.test(i) && identifierShape(i) === null ? i : UNUSABLE_ID; });
+    return (ids || []).map(function (i) { return pseudonymLike(i) ? i : UNUSABLE_ID; });
   }
 
   function makeCheck(code, ids) {
@@ -362,6 +366,12 @@
       });
       errors.push({ code: code, message: CHECK_TABLE[code][1], hint: CHECK_TABLE[code][2], where: rows.size ? "rows " + Array.from(rows).sort(function (a, b) { return a - b; }).join(", ") : "" });
     });
+    // The family column is an id too (VER24-IMP77-001): one that looks like an address, a date, an identifier or a long text is refused by column, never by value.
+    if (!pseudonymLike(fam.familyId)) {
+      const shape = errors.filter(function (e) { return e.code === "E_ID_SHAPE"; })[0];
+      if (shape) shape.where = "family column" + (shape.where ? ", " + shape.where : "");
+      else errors.unshift({ code: "E_ID_SHAPE", message: CHECK_TABLE.E_ID_SHAPE[1], hint: CHECK_TABLE.E_ID_SHAPE[2], where: "family column" });
+    }
     if (errors.length) return { ok: false, errors: errors };
     return { ok: true, family: fam, folded: parsed.folded, checks: checks };
   }

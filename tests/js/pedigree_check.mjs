@@ -251,6 +251,34 @@ test("importPed refuses a family above the cap, and a different cap changes the 
   assert.deepEqual(r.errors.map((e) => e.code), ["E_CAP_PEDIGREE"]);
 });
 
+// VER24-IMP77-001: the help text says that text which looks like a name, a date or an identifier is refused, so the family column gets the screen the package applies
+// to its own family id (the id pattern, the date shape and the identifier shape); the refusal names the column, never the value.
+test("importPed refuses a family id that looks like an address, a date, an identifier or a very long token, by code and place, and never echoes it", () => {
+  const at = String.fromCharCode(64);
+  const bad = { address: "jane.doe" + at + "example.org", date: "1960-01-31", identifier: "NHS-1234567890", long: "X".repeat(5000), over_the_id_length: "A".repeat(33) };
+  for (const [kind, fid] of Object.entries(bad)) {
+    const r = P.importPed([fid + " S6 F M 1 2", fid + " F 0 0 1 1", fid + " M 0 0 2 1"].join("\n"));
+    assert.equal(r.ok, false, kind);
+    assert.deepEqual(r.errors.map((e) => [e.code, e.where]), [["E_ID_SHAPE", "family column"]], kind);
+    assert.ok(!JSON.stringify(r).includes(fid.slice(0, 12)), kind + ": no part of the value comes back");
+  }
+});
+
+test("importPed still reads a family id that is a short pseudonymous token, and writes it back unchanged", () => {
+  for (const fid of ["FAM1", "SYN-F1", "fam_a.2", "A".repeat(32)]) {
+    const r = P.importPed([fid + " S6 F M 1 2", fid + " F 0 0 1 1", fid + " M 0 0 2 1"].join("\n"));
+    assert.equal(r.ok, true, fid);
+    assert.equal(r.family.familyId, fid);
+    assert.ok(P.toPed(r.family).startsWith(fid + " S6 F M 1 2"), fid);
+  }
+});
+
+test("a bad family id and a bad person id are one refusal that names the column and the rows, and the package parser is unchanged", () => {
+  const r = P.importPed("1960-01-31 S1 0 0 1 2\n1960-01-31 Zeta S1 0 2 1\n");
+  assert.deepEqual(r.errors.map((e) => [e.code, e.where]), [["E_ID_SHAPE", "family column, rows 2"]]);
+  assert.equal(P.parsePed("1960-01-31 S1 0 0 1 2\n").family.familyId, "1960-01-31");
+});
+
 test("importPed passes a parse refusal through with its place", () => {
   const r = P.importPed("FAM1 S1 0 0\n");
   assert.deepEqual(r.errors.map((e) => [e.code, e.where]), [["E_PED_COLUMNS", "line 1"]]);
