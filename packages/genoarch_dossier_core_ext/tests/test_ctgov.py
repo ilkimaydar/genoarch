@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 from genoarch_connectors.errors import ConnectorError, UpstreamUnavailableError
@@ -156,3 +156,17 @@ def test_the_result_carries_the_label_and_decision_id():
     result, _, _ = run()
     assert result.assumed["label"] == "DEFAULT_ASSUMED"
     assert {c["choice"] for c in result.assumed["choices"]} == {"ctgov_licence_class", "ctgov_max_requests", "ctgov_min_interval_s", "ctgov_page_size"}
+
+
+def test_a_study_first_posted_on_the_as_of_day_is_kept_and_the_next_day_is_dropped():
+    """VER23-008: the filter keeps first_posted up to and including the as-of day; the boundary is pinned on both sides."""
+    result, _, _ = run()
+    base = result.snapshot.studies[0]
+    studies = [
+        base.model_copy(update={"id": "SYNTH-NCT00000101", "first_posted": ASOF - timedelta(days=1)}),
+        base.model_copy(update={"id": "SYNTH-NCT00000102", "first_posted": ASOF}),
+        base.model_copy(update={"id": "SYNTH-NCT00000103", "first_posted": ASOF + timedelta(days=1)}),
+    ]
+    kept, dropped = ctgov.apply_first_posted_filter(result.snapshot.model_copy(update={"studies": studies}), ASOF)
+    assert [s.id for s in kept.studies] == ["SYNTH-NCT00000101", "SYNTH-NCT00000102"]
+    assert dropped == ("SYNTH-NCT00000103",)
