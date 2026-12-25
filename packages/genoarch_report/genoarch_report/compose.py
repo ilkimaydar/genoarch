@@ -12,6 +12,7 @@ from typing import Optional
 
 from .constants import DOWNGRADE_S06, DOWNGRADE_S07, RULE_ID
 from .inputs import Views
+from .model import S05Hypothesis
 from .templates import TemplateSet
 
 STATUS_RANK = {"abstained": 0, "candidate": 1, "answered": 2}
@@ -50,7 +51,7 @@ def s07_view(views: Views, rank: int) -> Optional[str]:
     return None
 
 
-def top_hypothesis(views: Views):
+def top_hypothesis(views: Views) -> Optional[S05Hypothesis]:
     """The S05 hypothesis with the lowest rank, or None."""
     return min(views.s05.hypotheses, key=lambda h: h.rank) if views.s05.hypotheses else None
 
