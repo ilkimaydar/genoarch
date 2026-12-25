@@ -1,0 +1,14 @@
+{
+ "note": "What the tab-order model of tests/js/a11y_check.mjs (scenario tab_stops) computed for the page of commit df8f0ad, the base of IMP13, before F25. Lists are SYNTHETIC: 5 = the Marfan-like example of the page, 40 = tests/fixtures/a11y_terms_synthetic.json. 'from_search_to_results' is the number of Tab presses from the search box until focus is on the first control inside the results block (the 28th and the 168th stop). The same counts were measured with real Tab key presses in Chrome for Testing 159 (Playwright), so the model agrees with the browser on these two numbers.",
+ "base_commit": "df8f0ad",
+ "from_search_to_results": {
+  "5": 28,
+  "40": 168
+ },
+ "stops_in_term_list": {
+  "5": 20,
+  "40": 160
+ },
+ "stops_per_term": 4,
+ "stops_per_term_were": "link to the HPO term, Present button, Absent button, Remove button"
+}

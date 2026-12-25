@@ -1,0 +1,531 @@
+{
+  "$defs": {
+    "Abstain": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "PRIV_IDENTIFIERS_REMAIN",
+            "PRIV_CLASS_CONTRADICTION",
+            "PRIV_RISK_ABOVE_TAU",
+            "PRIV_PROFILE_UNCOVERED",
+            "PRIV_PUBLIC_MATCH",
+            "PRIV_BLOCKED"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "resolves_with": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Resolves With",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "resolves_with"
+      ],
+      "title": "Abstain",
+      "type": "object"
+    },
+    "FieldAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "drop",
+            "replace",
+            "generalise",
+            "keep"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "rule": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Rule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "action",
+        "rule"
+      ],
+      "title": "FieldAction",
+      "type": "object"
+    },
+    "LabelTableStamp": {
+      "additionalProperties": false,
+      "description": "Where the eponym, gene and vocabulary lists came from. `source_file_sha256` is the hash of the index file read, when there was one.",
+      "properties": {
+        "annotation_release": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annotation Release"
+        },
+        "kind": {
+          "enum": [
+            "genoarch-index",
+            "synthetic",
+            "none"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ontology_version": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ontology Version"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source_file_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source File Sha256"
+        }
+      },
+      "required": [
+        "kind",
+        "sha256"
+      ],
+      "title": "LabelTableStamp",
+      "type": "object"
+    },
+    "RedactedText": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "text_id": {
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "title": "Text Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text_id",
+        "text"
+      ],
+      "title": "RedactedText",
+      "type": "object"
+    },
+    "Resources": {
+      "additionalProperties": false,
+      "description": "Versions and hashes (SF3 section 6). Nothing here comes from the request except the governance hash and record version it carried.",
+      "properties": {
+        "corpus_date": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Corpus Date"
+        },
+        "corpus_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$",
+          "title": "Corpus Id",
+          "type": "string"
+        },
+        "corpus_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Corpus Sha256"
+        },
+        "date_policy": {
+          "enum": [
+            "year_only",
+            "day_offset"
+          ],
+          "title": "Date Policy",
+          "type": "string"
+        },
+        "detector_build": {
+          "maxLength": 80,
+          "title": "Detector Build",
+          "type": "string"
+        },
+        "dictionaries_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Dictionaries Sha256",
+          "type": "string"
+        },
+        "governance_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Governance Hash",
+          "type": "string"
+        },
+        "hash_scope": {
+          "enum": [
+            "account",
+            "deployment"
+          ],
+          "title": "Hash Scope",
+          "type": "string"
+        },
+        "label_table": {
+          "$ref": "#/$defs/LabelTableStamp"
+        },
+        "max_ladder_level": {
+          "enum": [
+            "g0",
+            "g1",
+            "g3"
+          ],
+          "title": "Max Ladder Level",
+          "type": "string"
+        },
+        "ner": {
+          "const": "off",
+          "default": "off",
+          "title": "Ner",
+          "type": "string"
+        },
+        "notices": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Notices",
+          "type": "array"
+        },
+        "record_version": {
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Record Version",
+          "type": "integer"
+        },
+        "rules_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Rules Sha256",
+          "type": "string"
+        },
+        "rules_snapshot": {
+          "$ref": "#/$defs/RulesSnapshot"
+        }
+      },
+      "required": [
+        "detector_build",
+        "rules_sha256",
+        "dictionaries_sha256",
+        "label_table",
+        "corpus_id",
+        "rules_snapshot",
+        "governance_hash",
+        "record_version",
+        "date_policy",
+        "max_ladder_level",
+        "hash_scope"
+      ],
+      "title": "Resources",
+      "type": "object"
+    },
+    "Risk": {
+      "additionalProperties": false,
+      "properties": {
+        "corpus_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$",
+          "title": "Corpus Id",
+          "type": "string"
+        },
+        "direct_residual": {
+          "minimum": 0,
+          "title": "Direct Residual",
+          "type": "integer"
+        },
+        "genomic": {
+          "title": "Genomic",
+          "type": "boolean"
+        },
+        "k_hat": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "K Hat"
+        },
+        "public_match": {
+          "title": "Public Match",
+          "type": "boolean"
+        },
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "tau": {
+          "enum": [
+            0.02,
+            0.05,
+            0.1
+          ],
+          "title": "Tau",
+          "type": "number"
+        }
+      },
+      "required": [
+        "direct_residual",
+        "public_match",
+        "genomic",
+        "score",
+        "tau",
+        "corpus_id"
+      ],
+      "title": "Risk",
+      "type": "object"
+    },
+    "RulesSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "hhs_page_modified": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "Hhs Page Modified",
+          "type": "string"
+        },
+        "l02b_read": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "L02B Read",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hhs_page_modified",
+        "l02b_read"
+      ],
+      "title": "RulesSnapshot",
+      "type": "object"
+    },
+    "Span": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "replace",
+            "offset",
+            "band",
+            "review",
+            "keep"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "cls": {
+          "enum": [
+            "NAME",
+            "CONTACT",
+            "ID",
+            "DATE",
+            "AGE",
+            "PLACE",
+            "ORG",
+            "FAMILY",
+            "URL_IP",
+            "UNRESOLVED"
+          ],
+          "title": "Cls",
+          "type": "string"
+        },
+        "detector": {
+          "enum": [
+            "rule",
+            "dict",
+            "ner"
+          ],
+          "title": "Detector",
+          "type": "string"
+        },
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "text_id": {
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "title": "Text Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text_id",
+        "start",
+        "end",
+        "cls",
+        "detector",
+        "action"
+      ],
+      "title": "Span",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "abstain": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Abstain"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "contradictions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Contradictions",
+      "type": "array"
+    },
+    "effective_class": {
+      "enum": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "title": "Effective Class",
+      "type": "string"
+    },
+    "field_actions": {
+      "items": {
+        "$ref": "#/$defs/FieldAction"
+      },
+      "title": "Field Actions",
+      "type": "array"
+    },
+    "label": {
+      "enum": [
+        "identifiable",
+        "reduced"
+      ],
+      "title": "Label",
+      "type": "string"
+    },
+    "redacted": {
+      "items": {
+        "$ref": "#/$defs/RedactedText"
+      },
+      "title": "Redacted",
+      "type": "array"
+    },
+    "resources": {
+      "$ref": "#/$defs/Resources"
+    },
+    "risk": {
+      "$ref": "#/$defs/Risk"
+    },
+    "spans": {
+      "items": {
+        "$ref": "#/$defs/Span"
+      },
+      "title": "Spans",
+      "type": "array"
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "generalise",
+        "abstain"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "risk",
+    "effective_class",
+    "verdict",
+    "label",
+    "resources"
+  ],
+  "title": "PrivacyReport",
+  "type": "object",
+  "x-genoarch-rules": {
+    "RP-01": "abstain is present exactly when verdict is abstain",
+    "RP-02": "verdict abstain carries label identifiable",
+    "RP-03": "label reduced requires verdict pass, no contradictions, direct_residual 0, no public match and k_hat at least ceil(1/tau)",
+    "RP-04": "a contradiction means effective_class C3",
+    "RP-05": "spans are ordered by text then start, each start is below its end, and spans of one text do not overlap",
+    "RP-06": "redacted text ids are unique and every span text_id has a redacted entry",
+    "RP-07": "abstain.message ends with `Nothing was sent off your device.` and resolves_with is not empty",
+    "RP-08": "score equals round(1/k_hat, 4) when k_hat is at least 1, and 1.0 when k_hat is null or 0",
+    "RP-09": "direct_residual equals the number of spans with action review",
+    "RP-10": "the abstain code agrees with the report (uncovered: k_hat 0; risk above tau: k_hat below ceil(1/tau); public match: public_match true; identifiers remain: direct_residual above 0; class contradiction: a contradiction is listed)"
+  }
+}

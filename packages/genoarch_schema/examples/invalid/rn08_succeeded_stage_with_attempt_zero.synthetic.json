@@ -1,0 +1,27 @@
+{
+  "breaks": "RN-08",
+  "document": {
+    "attempt": 0,
+    "attempt_group": "g1",
+    "container": "sha256:abababababababababababababababababababababababababababababababab",
+    "credits": {
+      "reserved": 2,
+      "settled": 1.5
+    },
+    "determinism_class": "tolerance",
+    "input_hash": "abababababababababababababababababababababababababababababababab",
+    "output_hash": "abababababababababababababababababababababababababababababababab",
+    "placement": "t1_api",
+    "seed": 12655672608161816920,
+    "stage": "phenotype_rank",
+    "status": "SUCCEEDED",
+    "tolerance": {
+      "rel": 1e-12
+    },
+    "version": "1.0.0"
+  },
+  "model": "StageRun",
+  "rule": "attempt is at least 1 once a worker has claimed the stage: RUNNING, SUCCEEDED, ABSTAINED or FAILED (A10 2.4)",
+  "synthetic": true,
+  "what_is_wrong": "A succeeded stage with attempt 0 (no worker ever claimed it)."
+}

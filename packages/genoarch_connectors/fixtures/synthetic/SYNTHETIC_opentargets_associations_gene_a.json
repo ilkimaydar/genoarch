@@ -1,0 +1,76 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "opentargets_associations_gene_a",
+  "adapter": "opentargets.associations",
+  "note": "Open Targets GraphQL. The query and therefore the response shape are A4 section 2.5's (approvedSymbol, associatedDiseases rows with score and disease id and name). Fake gene, diseases and scores. The disease id format is not documented in A4; these ids are plainly fake.",
+  "plan_sections": [
+    "A4 2.5"
+  ],
+  "unverified_fields": [
+    "data.target.associatedDiseases.rows.disease.id format"
+  ],
+  "request_key": "rk1:50cd74c899b7b6bf4ae77d5625d78ec1ec7bb593834a63c85d6b87d240ec24c0",
+  "request": {
+    "method": "POST",
+    "url": "https://api.platform.opentargets.org/api/v4/graphql",
+    "params": [],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ],
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "query": "query($g:String!){ target(ensemblId:$g){ approvedSymbol associatedDiseases(page:{index:0,size:25}){ rows{ score disease{ id name } } } } }",
+        "variables": {
+          "g": "ENSG00000999901"
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "data": {
+          "target": {
+            "approvedSymbol": "GENE_A",
+            "associatedDiseases": {
+              "rows": [
+                {
+                  "score": 0.91,
+                  "disease": {
+                    "id": "SYNTH_0000001",
+                    "name": "Synthetic disease A"
+                  }
+                },
+                {
+                  "score": 0.42,
+                  "disease": {
+                    "id": "SYNTH_0000002",
+                    "name": "Synthetic disease B"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

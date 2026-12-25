@@ -1,0 +1,9 @@
+##fileformat=VCFv4.1
+##contig=<ID=1,length=249250621>
+##contig=<ID=7,length=159138663>
+##contig=<ID=X,length=155270560>
+##contig=<ID=MT,length=16569>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+7	100000100	.	C	T	50	PASS	.
+MT	8993	.	T	G	50	PASS	.
+X	3000000	.	C	G	50	PASS	.

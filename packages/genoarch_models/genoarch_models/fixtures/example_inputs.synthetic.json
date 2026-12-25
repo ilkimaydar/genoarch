@@ -1,0 +1,106 @@
+{
+  "adapter": "all",
+  "description": "SYNTHETIC: invented for tests of the adapter contract. It is not the output of any model and carries no real data.",
+  "inputs": {
+    "alphafold_server": {
+      "entities": [
+        {
+          "copies": 2,
+          "sequence": "ACDEFGHIKLMNPQRSTVWY",
+          "type": "protein"
+        },
+        {
+          "code": "ATP",
+          "copies": 1,
+          "type": "ligand"
+        },
+        {
+          "copies": 2,
+          "name": "magnesium",
+          "type": "ion"
+        }
+      ],
+      "name": "synthetic example job",
+      "seeds": [],
+      "template_mode": "off"
+    },
+    "alphagenome": {
+      "alt": "C",
+      "assembly": "example_assembly",
+      "cell_type_term": "CL:0000001",
+      "chromosome": "chr1",
+      "position": 1000,
+      "ref": "A",
+      "tissue_term": "UBERON:0000001"
+    },
+    "alphamissense": {
+      "alt": "C",
+      "assembly": "example_assembly",
+      "chromosome": "chr1",
+      "position": 1000,
+      "ref": "A"
+    },
+    "cellgemma": {
+      "control_genes": [
+        {
+          "symbol": "GENEA1",
+          "value": 9.5
+        },
+        {
+          "symbol": "GENEB2",
+          "value": 8.25
+        },
+        {
+          "symbol": "GENEC3",
+          "value": 7.0
+        },
+        {
+          "symbol": "GENED4",
+          "value": 6.5
+        },
+        {
+          "symbol": "GENEE5",
+          "value": 5.0
+        },
+        {
+          "symbol": "GENEF6",
+          "value": 4.75
+        },
+        {
+          "symbol": "GENEG7",
+          "value": 3.0
+        },
+        {
+          "symbol": "GENEH8",
+          "value": 2.5
+        }
+      ],
+      "decoder": "tahoe",
+      "decoder_assay_normalisation_matches": true,
+      "global_prior_line": "SYNTHETIC global prior line",
+      "library_size_normalised": true,
+      "log1p": true,
+      "perturbation": {
+        "kg_sentence": "SYNTHETIC sentence: GENEA1 is an invented gene.",
+        "kind": "gene_knockdown",
+        "name": "GENEA1"
+      },
+      "pseudobulk": true,
+      "top_k": 4
+    },
+    "medgemma_hpo": {
+      "max_candidates": 3,
+      "task": "hpo_candidate_terms",
+      "text": "SYNTHETIC note: an invented person-like record mentions invented findings A and B."
+    },
+    "medgemma_report": {
+      "task": "report_draft",
+      "text": "SYNTHETIC facts: invented fact one. Invented fact two."
+    },
+    "medgemma_summary": {
+      "task": "literature_summary",
+      "text": "SYNTHETIC passages: invented passage one. Invented passage two."
+    }
+  },
+  "synthetic": true
+}

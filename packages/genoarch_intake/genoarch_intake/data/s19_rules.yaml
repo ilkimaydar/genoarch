@@ -1,0 +1,485 @@
+# S19 completeness rule table, profile "s19-reference" (task IMP17, S19 backlog task 3).
+#
+# Source: `S19 - Case intake and completeness triage.md` sections 4.1 to 4.3 (rules R01 to R20, ledger, prior-variant flags) and the reference contract
+# `S19_examples/s19_contract.py`; the evaluation order is the order of that contract. The table is data: conditions are written in the small expression
+# language of `genoarch_intake.expr` (no eval) and are checked at load time against the field names and enumerations of the `genoarch_schema` models.
+# Every rule row repeats code, severity, consumers, ask key and effect of `genoarch_schema.intake.RULES`; the loader refuses a table that differs, so
+# the table cannot drift from the shipped models without a test failing.
+#
+# Thresholds are the three constants of `TriageConfig` (min_present_terms, pre_acmg_year, review_stale_after_years). They are S19's own picks
+# (owner decision D-S19-6, clinician review pending): UNVERIFIED, not evidence-based values.
+#
+# `resolves_with` texts are new wording written for this table. They say what to supply and make no clinical judgement.
+format: genoarch-intake-rule-table/1
+ruleset_version: S19-rules-0.1
+profile: s19-reference
+sources:
+  - "S19 - Case intake and completeness triage, section 4.1 (rules), 4.2 (ledger), 4.3 (prior-variant flags), section 5 (abstention)"
+  - "S19_examples/s19_contract.py (reference evaluation order)"
+
+# The code list. Item codes are the message codes of checklist items; the other lists mirror the Literal types of the shipped models.
+codes:
+  item:
+    - F1_GATE_NOT_OPEN
+    - NOTHING_TO_ANALYSE
+    - NO_PHENOTYPE_TERMS
+    - FEW_PHENOTYPE_TERMS
+    - ONSET_UNKNOWN
+    - PHENOTYPE_REVIEW_UNKNOWN_OR_OLD
+    - PHENOTYPE_REVIEW_YEAR_UNKNOWN
+    - PHENOTYPE_REVIEW_OLD
+    - PRIOR_TESTS_STATUS_UNKNOWN
+    - TEST_YEAR_UNKNOWN
+    - TEST_BUILD_UNKNOWN
+    - COVERAGE_STATEMENT_MISSING
+    - RAW_DATA_NOT_HELD
+    - PRIOR_VARIANTS_NOT_LISTED
+    - PRIOR_VARIANT_DETAIL_GAP
+    - PRIOR_VARIANT_ASSEMBLY_UNKNOWN
+    - PARENTS_AVAILABILITY_UNKNOWN
+    - FAMILY_HISTORY_UNKNOWN
+    - PEDIGREE_NOT_STRUCTURED
+    - SAMPLE_AVAILABILITY_UNKNOWN
+    - ANCESTRY_NOT_DECLARED
+    - SPEC_ASSEMBLY_MISSING
+    - PRIOR_RESULT_SELF_REPORTED
+  abstention: [HOLD_F1_GATE, HOLD_NOTHING_TO_ANALYSE, HOLD_SCHEMA]
+  status: [PRESENT, MISSING, NOT_APPLICABLE, ATTESTED_UNVERIFIED]
+  severity: [BLOCKING, LIMITING, ADVISORY]
+  verdict: [READY, READY_WITH_LIMITS, HOLD]
+  priority: [HIGH, MEDIUM, LOW]
+  flag: [REPORTED_AT_OR_BEFORE_ACMG_2015, SINGLE_HET_IN_RECESSIVE_GENE, LAB_PHENOTYPE_MISFIT]
+  rerun_reason: [ELAPSED_OVER_1Y, ELAPSED_POSSIBLY_OVER_1Y, PHENOTYPE_UPDATED_SINCE_TEST, VARIANTS_REPORTED]
+  restart_stage: [S01, S03, S04]
+  elapsed_class: [SAME_YEAR, POSSIBLY_GT_1Y, GT_1Y, UNKNOWN]
+  basis: [REPORT_OR_RAW_DATA_HELD, SELF_REPORTED]
+
+# Named sets used in conditions. The first four equal the constants in `genoarch_schema.case` (checked at load); the others are used only here and
+# every member is checked against the enumeration of the field it is compared with.
+sets:
+  SEQ_METHODS: [EXOME, GENOME_LONG_READ, GENOME_SHORT_READ, TARGETED_PANEL]
+  EXOME_GENOME_METHODS: [EXOME, GENOME_LONG_READ, GENOME_SHORT_READ]
+  NEEDS_BUILD_METHODS: [CMA, EXOME, GENOME_LONG_READ, GENOME_SHORT_READ, RNA_SEQ, TARGETED_PANEL]
+  RAW_DATA_KINDS: [CRAM_OR_BAM, FASTQ, GVCF, VCF]
+  OPEN_RESULTS: [NEGATIVE, PARTIAL_FINDING, VUS_ONLY]
+  GAP_RESULTS: [PARTIAL_FINDING, VUS_ONLY]
+  COVERAGE_UNSTATED: [NONE, UNKNOWN]
+  PARENTS_PRESENT: [BOTH, FATHER_ONLY, MOTHER_ONLY]
+  RELATIVES_AFFECTED: [ONE, TWO_OR_MORE]
+  BENIGN_CLASSES: [BENIGN, LIKELY_BENIGN]
+  FLAGGABLE_CLASSES: [LIKELY_PATHOGENIC, PATHOGENIC, UNCERTAIN_SIGNIFICANCE]
+
+# Case-level variables, evaluated once, in order, before any rule.
+vars:
+  year: intake.intake_year
+  n_present: len(case.present_phenotypes)
+  n_variants: len(case.variants)
+  review_year: intake.phenotyping.last_review_year
+  review_age: 'if(review_year == null, null, year - review_year)'
+
+# Where a rule runs. `case` runs once; the other scopes run once per element of `over`, with the element bound to `var`.
+scopes:
+  case: {}
+  test:
+    over: case.prior_tests
+    var: test
+    subject: test.test_id
+    vars:
+      has_raw: any_in(test.data_available, sets.RAW_DATA_KINDS)
+      held: 'has_raw or "REPORT_ON_FILE" in test.data_available'
+  prior_variant:
+    over: intake.prior_variants
+    var: pv
+    subject: pv.variant_id
+
+# The order in which rules run; the checklist is emitted in this order (it is part of the output and of the golden files).
+plan:
+  - {scope: case, rules: [R01, R02, R03, R04, R05, R06, R07]}
+  - {scope: test, rules: [R08, R09, R10, R11, R20]}
+  - {scope: case, rules: [R12]}
+  - {scope: prior_variant, rules: [R13]}
+  - {scope: case, rules: [R14, R15, R16, R17, R18, R19]}
+
+rules:
+  - id: R01
+    title: F1 gate not open, or no F1 case reference
+    source: S19 4.1
+    scope: case
+    code: F1_GATE_NOT_OPEN
+    severity: BLOCKING
+    consumers: [ALL]
+    ask: ASK_F1_GATE
+    effect: no stage runs
+    abstention_code: HOLD_F1_GATE
+    config: []
+    resolves_with: Open the case's data-use record in step F1 and give the intake its F1 case reference. The gate is read from F1, never decided here.
+    outcomes:
+      - {when: 'intake.f1_gate == "OPEN" and case.f1_case_ref != null', status: PRESENT}
+      - {status: MISSING}
+
+  - id: R02
+    title: No phenotype term and no variant
+    source: S19 4.1
+    scope: case
+    code: NOTHING_TO_ANALYSE
+    severity: BLOCKING
+    consumers: [ALL]
+    ask: ASK_PHENOTYPE_OR_VARIANT
+    effect: no stage runs
+    abstention_code: HOLD_NOTHING_TO_ANALYSE
+    config: []
+    resolves_with: Add at least one coded phenotype term (HPO) or at least one variant.
+    outcomes:
+      - {when: 'n_present == 0 and n_variants == 0', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R03
+    title: No coded phenotype term (variants only)
+    source: S19 4.1
+    scope: case
+    code: NO_PHENOTYPE_TERMS
+    severity: LIMITING
+    consumers: [S01, S05]
+    ask: ASK_PHENOTYPE
+    effect: S01 and S05 cannot rank by phenotype
+    config: []
+    resolves_with: Add coded phenotype terms (HPO) for the person being assessed.
+    outcomes:
+      - {when: 'n_present == 0 and n_variants > 0', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R04
+    title: Fewer present phenotype terms than the threshold
+    source: S19 4.1
+    scope: case
+    code: FEW_PHENOTYPE_TERMS
+    severity: LIMITING
+    consumers: [S01, S05]
+    ask: ASK_PHENOTYPE_MORE
+    effect: phenotype ranking is weakly constrained
+    config: [min_present_terms]
+    resolves_with: Add further coded phenotype terms until the configured minimum is reached (default three, an unreviewed pick).
+    outcomes:
+      - {when: 'n_present > 0 and n_present < config.min_present_terms', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R05
+    title: Onset unknown
+    source: S19 4.1
+    scope: case
+    code: ONSET_UNKNOWN
+    severity: LIMITING
+    consumers: [S01, S03]
+    ask: ASK_ONSET
+    effect: onset-based filters and priors are skipped
+    config: []
+    resolves_with: Give the onset as an HPO onset class; an age at onset can be turned into a class with the onset helper (genoarch_intake.onset).
+    outcomes:
+      - {when: 'case.onset_hpo == null', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R06
+    title: Phenotype review year unknown or at least the stale age
+    source: S19 4.1
+    scope: case
+    code: PHENOTYPE_REVIEW_UNKNOWN_OR_OLD
+    severity: ADVISORY
+    consumers: [S01, S08]
+    ask: ASK_PHENOTYPE_REVIEW
+    effect: re-phenotyping is not triggered
+    config: [review_stale_after_years]
+    resolves_with: Give the year in which the phenotype was last reviewed, or have it reviewed and record that year.
+    outcomes:
+      - {when: 'review_year == null', status: MISSING, code: PHENOTYPE_REVIEW_YEAR_UNKNOWN}
+      - {when: 'review_age >= config.review_stale_after_years', status: MISSING, code: PHENOTYPE_REVIEW_OLD}
+      - {status: PRESENT}
+
+  - id: R07
+    title: Prior-testing status unknown
+    source: S19 4.1
+    scope: case
+    code: PRIOR_TESTS_STATUS_UNKNOWN
+    severity: LIMITING
+    consumers: [S02, S05, S08]
+    ask: ASK_PRIOR_TESTS
+    effect: negatives cannot be read; assays may be duplicated
+    config: []
+    resolves_with: List the genetic tests already done, or record that none were done.
+    outcomes:
+      - {when: 'case.prior_tests_status == "UNKNOWN"', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R08
+    title: Report year of a prior test unknown
+    source: S19 4.1
+    scope: test
+    code: TEST_YEAR_UNKNOWN
+    severity: LIMITING
+    consumers: [S08]
+    ask: ASK_TEST_YEAR
+    effect: elapsed-time rerun trigger cannot be computed
+    config: []
+    resolves_with: Give the calendar year of the report for this test.
+    outcomes:
+      - {when: 'test.report_year == null', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R09
+    title: Genome build of a sequencing, array or RNA test unknown
+    source: S19 4.1
+    scope: test
+    code: TEST_BUILD_UNKNOWN
+    severity: LIMITING
+    consumers: [S02]
+    ask: ASK_TEST_BUILD
+    effect: coordinates of reported findings are ambiguous
+    config: []
+    resolves_with: Give the genome build the test was reported on.
+    outcomes:
+      - {when: 'test.method not in sets.NEEDS_BUILD_METHODS', status: NOT_APPLICABLE}
+      - {when: 'test.genome_build == "UNKNOWN"', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R10
+    title: Coverage statement missing for a sequencing test with a negative, VUS or partial result
+    source: S19 4.1
+    scope: test
+    code: COVERAGE_STATEMENT_MISSING
+    severity: LIMITING
+    consumers: ["2b", S02, S05]
+    ask: ASK_COVERAGE
+    effect: S02 abstains on candidate-gene coverage; negatives not exclusions
+    config: []
+    resolves_with: Give the laboratory's coverage statement, a per-gene coverage table or a region file for this test.
+    outcomes:
+      - {when: 'test.method not in sets.SEQ_METHODS or test.result not in sets.OPEN_RESULTS', status: NOT_APPLICABLE}
+      - {when: 'test.coverage in sets.COVERAGE_UNSTATED', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R11
+    title: No raw data held for an exome or genome
+    source: S19 4.1
+    scope: test
+    code: RAW_DATA_NOT_HELD
+    severity: ADVISORY
+    consumers: [S08, "2a"]
+    ask: ASK_RAW_DATA
+    effect: only report-level reanalysis is possible
+    config: []
+    resolves_with: Say whether the laboratory can release raw data (VCF, gVCF, CRAM or BAM, FASTQ) for this test.
+    outcomes:
+      - {when: 'test.method not in sets.EXOME_GENOME_METHODS', status: NOT_APPLICABLE}
+      - {when: has_raw, status: PRESENT}
+      - {status: MISSING}
+
+  - id: R20
+    title: Result held neither as a report nor as raw data
+    source: S19 4.1
+    scope: test
+    code: PRIOR_RESULT_SELF_REPORTED
+    severity: ADVISORY
+    consumers: [S05, S08]
+    ask: ASK_REPORT_COPY
+    effect: result is attested, not verified
+    config: []
+    resolves_with: Attach the report or the raw data for this test; until then the result stays attested and unverified.
+    outcomes:
+      - {when: held, status: PRESENT}
+      - {status: ATTESTED_UNVERIFIED}
+
+  - id: R12
+    title: Variants reported by a test are not listed
+    source: S19 4.1
+    scope: case
+    code: PRIOR_VARIANTS_NOT_LISTED
+    severity: LIMITING
+    consumers: [S03, S04, S08]
+    ask: ASK_PRIOR_VARIANTS
+    effect: reported VUS cannot be re-interpreted
+    config: []
+    resolves_with: List the variants the report named, or record that none were reported.
+    vars:
+      listed_tests: 'map(intake.prior_variants, v, v.test_id)'
+      gap_tests: 'map(filter(case.prior_tests, t, t.result in sets.GAP_RESULTS and t.test_id not in listed_tests), t, t.test_id)'
+    outcomes:
+      - {when: 'intake.prior_variants_status == "UNKNOWN"', status: MISSING}
+      - {when: 'len(gap_tests) > 0', status: MISSING, each: gap_tests}
+      - {status: PRESENT}
+
+  - id: R13
+    title: Reported variant lacks assembly, origin or zygosity
+    source: S19 4.1
+    scope: prior_variant
+    code: PRIOR_VARIANT_DETAIL_GAP
+    severity: ADVISORY
+    consumers: [S03, S04]
+    ask: ASK_VARIANT_DETAIL
+    effect: origin or zygosity not used in inheritance filtering
+    config: []
+    resolves_with: Give the reported origin and zygosity of the variant.
+    outcomes:
+      - when: 'pv.hgvs_g != null and pv.assembly == "UNKNOWN"'
+        status: MISSING
+        code: PRIOR_VARIANT_ASSEMBLY_UNKNOWN
+        severity: LIMITING
+        resolves_with: Give the genome assembly of the reported genomic coordinate.
+      - {when: 'pv.origin == "UNKNOWN" or pv.zygosity == "UNKNOWN"', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R14
+    title: Parents' availability unknown
+    source: S19 4.1
+    scope: case
+    code: PARENTS_AVAILABILITY_UNKNOWN
+    severity: LIMITING
+    consumers: [S03]
+    ask: ASK_PARENTS
+    effect: de novo and segregation logic is skipped
+    config: []
+    resolves_with: State which parents are available for follow-up.
+    outcomes:
+      - {when: 'intake.family.parents_available == "UNKNOWN"', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R15
+    title: Affected relatives or parental consanguinity unknown
+    source: S19 4.1
+    scope: case
+    code: FAMILY_HISTORY_UNKNOWN
+    severity: LIMITING
+    consumers: [S03]
+    ask: ASK_FAMILY_HISTORY
+    effect: inheritance prior stays uninformative
+    config: []
+    resolves_with: State whether relatives are affected and whether the parents are related.
+    outcomes:
+      - {when: 'intake.family.affected_relatives == "UNKNOWN" or intake.family.parental_consanguinity == "UNKNOWN"', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R16
+    title: Pedigree not structured although relatives or parents are involved
+    source: S19 4.1
+    scope: case
+    code: PEDIGREE_NOT_STRUCTURED
+    severity: ADVISORY
+    consumers: ["16", S03]
+    ask: ASK_PEDIGREE
+    effect: segregation analysis is not available
+    config: []
+    resolves_with: Provide a structured pedigree (built in step 16).
+    outcomes:
+      - {when: 'intake.family.affected_relatives not in sets.RELATIVES_AFFECTED and intake.family.parents_available not in sets.PARENTS_PRESENT', status: NOT_APPLICABLE}
+      - {when: 'intake.family.pedigree == "STRUCTURED_AVAILABLE"', status: PRESENT}
+      - {status: MISSING}
+
+  - id: R17
+    title: Sample availability unknown
+    source: S19 4.1
+    scope: case
+    code: SAMPLE_AVAILABILITY_UNKNOWN
+    severity: ADVISORY
+    consumers: [S05]
+    ask: ASK_SAMPLES
+    effect: L4 cannot tell which assays are feasible
+    config: []
+    resolves_with: State which samples can be provided (proband DNA, RNA or tissue, parent DNA, relative DNA, resampling).
+    outcomes:
+      - {when: '"UNKNOWN" in values(intake.samples)', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R18
+    title: Ancestry not declared
+    source: S19 4.1
+    scope: case
+    code: ANCESTRY_NOT_DECLARED
+    severity: ADVISORY
+    consumers: [S03]
+    ask: ASK_ANCESTRY_STATUS
+    effect: S03 uses its undeclared-ancestry path
+    config: []
+    resolves_with: Record the declared ancestry, or record that it was declined (a declined answer counts as an answer).
+    outcomes:
+      - {when: 'intake.ancestry_status == "NOT_DECLARED"', status: MISSING}
+      - {status: PRESENT}
+
+  - id: R19
+    title: Assembly of the current variants missing
+    source: S19 4.1
+    scope: case
+    code: SPEC_ASSEMBLY_MISSING
+    severity: LIMITING
+    consumers: [S02]
+    ask: ASK_ASSEMBLY
+    effect: variants cannot be placed on a build
+    config: []
+    resolves_with: Give the genome assembly (GRCh37 or GRCh38) of the variants in the case.
+    outcomes:
+      - {when: 'n_variants == 0', status: NOT_APPLICABLE}
+      - {when: 'case.assembly == null', status: MISSING}
+      - {status: PRESENT}
+
+# Verdict: the first entry whose severity has a MISSING checklist item applies; the last entry (no condition) is the default.
+verdict:
+  - {verdict: HOLD, when_missing_severity: BLOCKING}
+  - {verdict: READY_WITH_LIMITS, when_missing_severity: LIMITING}
+  - {verdict: READY}
+
+# Requests: one per MISSING or ATTESTED_UNVERIFIED item, de-duplicated by item code (ask key plus ":" plus subject), ordered by priority then code.
+requests:
+  statuses: [MISSING, ATTESTED_UNVERIFIED]
+  priority_by_severity: {BLOCKING: HIGH, LIMITING: MEDIUM, ADVISORY: LOW}
+  priority_order: [HIGH, MEDIUM, LOW]
+
+# Ledger rows (S19 4.2), one per prior test. `years` is the number of calendar years from the report to the intake.
+ledger:
+  scope: test
+  vars:
+    years: 'if(test.report_year == null, null, year - test.report_year)'
+  years_elapsed: years
+  elapsed_class:
+    - {when: 'years == null', value: UNKNOWN}
+    - {when: 'years <= 0', value: SAME_YEAR}
+    - {when: 'years == 1', value: POSSIBLY_GT_1Y}
+    - {value: GT_1Y}
+  strong_negative: 'test.method in sets.EXOME_GENOME_METHODS and test.analysis_scope == "EXOME_OR_GENOME_WIDE" and test.result == "NEGATIVE"'
+  basis:
+    - {when: held, value: REPORT_OR_RAW_DATA_HELD}
+    - {value: SELF_REPORTED}
+  rerun:
+    - {reason: ELAPSED_OVER_1Y, restart_stage: S03, when: 'elapsed_class == "GT_1Y"'}
+    - {reason: ELAPSED_POSSIBLY_OVER_1Y, restart_stage: S03, when: 'elapsed_class == "POSSIBLY_GT_1Y"'}
+    - {reason: PHENOTYPE_UPDATED_SINCE_TEST, restart_stage: S01, when: 'review_year != null and test.report_year != null and review_year > test.report_year'}
+    - {reason: VARIANTS_REPORTED, restart_stage: S04, when: 'test.result in sets.GAP_RESULTS'}
+
+# Prior-variant rows (S19 4.3): flags, then priority. `flags` is the list of flags raised for the variant, in this order.
+prior_variants:
+  scope: prior_variant
+  vars:
+    test_report_year: 'first(map(filter(case.prior_tests, t, t.test_id == pv.test_id), t, t.report_year))'
+    same_gene_count: 'count(intake.prior_variants, w, w.test_id == pv.test_id and w.gene == pv.gene)'
+  flags:
+    - {flag: REPORTED_AT_OR_BEFORE_ACMG_2015, when: 'test_report_year != null and test_report_year <= config.pre_acmg_year'}
+    - {flag: SINGLE_HET_IN_RECESSIVE_GENE, when: 'pv.zygosity == "HET" and pv.reported_gene_moi == "AR" and pv.gene != null and same_gene_count == 1'}
+    - {flag: LAB_PHENOTYPE_MISFIT, when: 'pv.lab_phenotype_fit == "MISFIT"'}
+  priority:
+    - {when: 'pv.reported_class in sets.BENIGN_CLASSES', value: LOW}
+    - {when: 'pv.reported_class in sets.FLAGGABLE_CLASSES and len(flags) > 0', value: HIGH}
+    - {value: MEDIUM}
+
+# Refusals: input that is well formed on its own but inconsistent across the two objects. The result is HOLD_SCHEMA with field paths only.
+refusals:
+  - id: RF-01
+    title: A prior variant names a test that is not in the prior-testing ledger
+    source: S19 4.1 (reference contract) and IMP01 completeness_triage
+    code: HOLD_SCHEMA
+    over: intake.prior_variants
+    var: pv
+    index: i
+    when: 'pv.test_id not in map(case.prior_tests, t, t.test_id)'
+    path: 'prior_variants.{i}.test_id'
+
+# Validation rules that the shipped models enforce (so a JSON Schema cannot state them); listed so that the table names every S19 check.
+# The loader compares these ids with `INTAKE_RULES` and `CASE_SPEC_RULES` of genoarch_schema.
+schema_rules:
+  intake: [IN-01, IN-02, IN-03]
+  case_spec: [CS-01, CS-02, CS-03, CS-04, CS-05, CS-06, CS-07, CS-08, CS-09, CS-10, CS-11, CS-12]

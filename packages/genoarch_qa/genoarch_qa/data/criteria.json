@@ -1,0 +1,2321 @@
+{
+ "registry_version": "1",
+ "read_on": "2026-12-23",
+ "note": "Quotes are cut from the stage specs by tools/build_registry.py; the specs win on any difference (SL10 section 8.1). Class, target and alpha are readings of SL10 section 8.1 and each stage's section 8, with the basis in class_basis. UNSET means the spec leaves the threshold open; NOT_APPLICABLE means the row is report-only with no threshold.",
+ "sources": {
+  "S01": {
+   "file": "S01 - Deep phenotyping and candidate ranking.md",
+   "sha256": "b4dccf4c0334019fe288c7b0d4e2483f124a4ea98ac216bb557477974f522c93"
+  },
+  "S02": {
+   "file": "S02 - Variant ingestion and QC.md",
+   "sha256": "8fa1e4a01fcf2b751530175ae9409d55fc951444c11f716202b268ef745f99d6"
+  },
+  "S03": {
+   "file": "S03 - Annotation and inheritance filtering.md",
+   "sha256": "283465983bbdcb7aa8557653d0b1565133f5518d434f15ee55f22b546598d46a"
+  },
+  "S04": {
+   "file": "S04 - Variant pathogenicity assessment.md",
+   "sha256": "cdb33d5e9a250e59aa0eda4ce88fbe1bcc82406253e1db2f7f38cf691b5c4b11"
+  },
+  "S05": {
+   "file": "S05 - Phenotype-genotype reconciliation.md",
+   "sha256": "c8921024f243273eedb98297a33b8f88fc9011b73071a56595a04274533a2155"
+  },
+  "S06": {
+   "file": "S06 - Mechanism and functional evidence.md",
+   "sha256": "fecfc9759597c1d9d70f9447e813a3b3d3e6970dc4ad4498b964ef59aa9e0a8c"
+  },
+  "S07": {
+   "file": "S07 - Multi-omics corroboration.md",
+   "sha256": "4aa5811337890e26d78781b32da7182e1af9578358a0046b89c9aa8ab7de74f3"
+  },
+  "S08": {
+   "file": "S08 - Unsolved-case routing.md",
+   "sha256": "1f40a9f8b39843d18c052905cbf827515dbdc9fa590a60b3abb63840eef53125"
+  },
+  "S09": {
+   "file": "S09 - Target assessment.md",
+   "sha256": "df529b93644a58315f9c53aadd0fcba8c962def8e3b0a7f8a3cb4c342202286a"
+  },
+  "S10": {
+   "file": "S10 - Structure and binding site.md",
+   "sha256": "fb3d2e77a3e24c97053050a6a335615b2d487ad5b4968d2b0d127f3a7a514a06"
+  },
+  "S11": {
+   "file": "S11 - Compound and repurposing retrieval.md",
+   "sha256": "6bb1f330376d53ac722770936f99478771d69d62feeac12374a758c8ce28d781"
+  },
+  "S12": {
+   "file": "S12 - Virtual screening and affinity.md",
+   "sha256": "2a29e0fcb26514ed16f61521d2e7f33b0252bf714f71526d8463f32105a09371"
+  },
+  "S13": {
+   "file": "S13 - Perturbation and simulation screens.md",
+   "sha256": "26e923bdc6b471b454d9a61e15a2c99e83067ba891df2bb93f903d64bb79b9dd"
+  },
+  "S14": {
+   "file": "S14 - Safety and liability screen.md",
+   "sha256": "f7482f284c41f072d422fc398d3e0b610a3c72c72f5bed86418bd47386911fdf"
+  },
+  "S15": {
+   "file": "S15 - Translation package.md",
+   "sha256": "f420fcba4d28519e0b4100482a68482ac1dcf374d9e5f0d711774887270a0daa"
+  },
+  "SL10": {
+   "file": "SL10 - Quality assurance and release management.md",
+   "sha256": "75a57e72e629e1ee1a897a528bc4c204f3a8948d43ec57051595b5bd6ead4143"
+  },
+  "SX1": {
+   "file": "SX1 - Foundation and reporting additions F1b F1c F6a F2b 17e.md",
+   "sha256": "d139feac91f9b916d9b6cee3d6818f5c19b935d8310637746da45b46e4392364"
+  }
+ },
+ "criteria": [
+  {
+   "criterion_id": "S01-A1",
+   "stage": "S01",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S01",
+    "section": "8",
+    "text": "A1 Parity: the wrapper reproduces the metrics above to three decimals and all 20 parity patients."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S01-A2",
+   "stage": "S01",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S01",
+    "section": "8",
+    "text": "A2 1b: idempotent, order-invariant, keeps the most specific present term, maps all 588 obsolete ids, no crash on 10,345 phenopackets."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S01-A3",
+   "stage": "S01",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S01",
+    "section": "8",
+    "text": "A3 1a: lexical F1 on GSC within 0.05 of 0.76 and hybrid at least 0.03 higher; held-out ECE at most 0.05; precision at least 0.90 above tau_term."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S01-A4",
+   "stage": "S01",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S01",
+    "section": "8",
+    "text": "A4 Retention: on synthetic vignettes (generator differs from extractor), top-10 gene rate from extracted terms is at least 90% of the gold-term rate."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S01-A5",
+   "stage": "S01",
+   "target": "R1",
+   "class": "fail_closed",
+   "alpha": 0.1,
+   "threshold_ref": {
+    "spec": "S01",
+    "section": "8",
+    "text": "A5 Gate: on the published split the proceed rate is at least 0.479 at budget 0.10 and 0.344 at 0.05, with the one-sided 95% bound on miscoverage within budget, mean set size reported; case-random split reported. Fail: ship the margin-threshold gate."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Fallback and report-only column: 'A5 fail: margin gate ships'"
+  },
+  {
+   "criterion_id": "S01-A6",
+   "stage": "S01",
+   "target": "R1",
+   "class": "report_only",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S01",
+    "section": "8",
+    "text": "A6 As-of (report only): Top-1 and proceed rate under as-of indexes and on the overlap-absent subset, beside latest-HPO numbers; UI claims quote the as-of figure."
+   },
+   "threshold_status": "NOT_APPLICABLE",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Fallback and report-only column: 'A6 as-of reported'"
+  },
+  {
+   "criterion_id": "S02-BUILD",
+   "stage": "S02",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S02",
+    "section": "8",
+    "text": "**Build detection.** 1000G 30x and GIAB files, relabelled, header-stripped, thinned to exome and panel density. Metrics: wrong builds declared, abstention on valid files, hits needed. Baseline: RefgenDetector self-reports 100% on 94 synthetic and 97.13% on 918,404 real files (unchecked); none found for check_build. Pass (my picks): 0 wrong builds in at least 3,000 trials (rule of three: 95% upper bound 0.1%); valid-file abstention at most 1% WGS, 5% WES."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S02-NORM",
+   "stage": "S02",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S02",
+    "section": "8",
+    "text": "**Normalisation parity.** At least 1M records; 0 differences from `bcftools norm -f -m -` outside `unnormalisable`."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S02-LIFT",
+   "stage": "S02",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S02",
+    "section": "8",
+    "text": "**Liftover.** ClinVar dual-build coordinates (columns UNVERIFIED) and the UCSC liftOver binary. Baseline: Moon 2026, 2.65% and 3.94% discordance. Pass: 0 silent REF mismatches; every unlifted variant listed."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S02-FAULT",
+   "stage": "S02",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S02",
+    "section": "8",
+    "text": "**Fault injection.** AD-level contamination at three levels, sex and trio swaps, truncation, header rewrite; the NHS WGS example rejects contamination above 3%. Pass: injected 5% contamination and every swap caught; false flags at most α."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S02-EGRESS",
+   "stage": "S02",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S02",
+    "section": "8",
+    "text": "**Egress.** Browser automation with network capture on three synthetic sizes. Pass: manifest fetches only, 0 CSP violations, no chrom-pos pattern or sample name in the report."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S02-CONF",
+   "stage": "S02",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S02",
+    "section": "8",
+    "text": "**Conformal validity.** Random split of 1000G strata; flag rate per check within binomial slack of α."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "reading: SL10 section 8.1 omits this S02 test from its blocking list; S02 section 8 gives it pass wording; the stricter class is used"
+  },
+  {
+   "criterion_id": "S03-A1",
+   "stage": "S03",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S03",
+    "section": "8",
+    "text": "A1, exact and Monte Carlo validity at six (AN, T) settings: false RARE_RESOLVED and false COMMON each <= 5% (observed 4.98%, 4.62%)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S03-A2",
+   "stage": "S03",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S03",
+    "section": "8",
+    "text": "A2, property test on 100,000 random cases: AN_g < AN_req(T) never yields RARE_RESOLVED."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S03-A3",
+   "stage": "S03",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": 0.05,
+   "threshold_ref": {
+    "spec": "S03",
+    "section": "8",
+    "text": "A3, time split (calibrate before 2023-11-01, test after) and 100 random 50/50 splits: mean recall >= 0.95 at alpha = 0.05."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S03-A4",
+   "stage": "S03",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S03",
+    "section": "8",
+    "text": "A4, per-stratum recall for strata with n >= 100: each >= 0.93 (sampling slack)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S03-A5",
+   "stage": "S03",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S03",
+    "section": "8",
+    "text": "A5, REST versus release-matched local VEP on 5,000 variants: MANE Select consequence equal in >= 99%."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S03-A6",
+   "stage": "S03",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S03",
+    "section": "8",
+    "text": "A6, 100 synthetic pedigrees with planted de novo, recessive, compound-het and X-linked variants: all recovered with the correct phase class; singletons give NO_PEDIGREE."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S03-A7",
+   "stage": "S03",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S03",
+    "section": "8",
+    "text": "A7, as-of 2023-12-31 rerun: identical `resources` stamps and shortlists."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S04-A1",
+   "stage": "S04",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S04",
+    "section": "8",
+    "text": "A1 points, posterior and tiers over -30 to 30: match except at 6 points; constants 2.0797, 4.3253, 18.7083, 350 (passes now)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S04-A2",
+   "stage": "S04",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S04",
+    "section": "8",
+    "text": "A2 intervals against [BG25] Table 1: all endpoint tests (104 pass now)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S04-A3",
+   "stage": "S04",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S04",
+    "section": "8",
+    "text": "A3 licence gate, 1,000 random configurations: zero class D calls in `open_only`."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S04-A4",
+   "stage": "S04",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S04",
+    "section": "8",
+    "text": "A4 as-of replay at 2024-01-04, twice: identical stamps and output hash."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S04-A5",
+   "stage": "S04",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S04",
+    "section": "8",
+    "text": "A5 ESM1b against the portal, 200 or more variants including proteins over 1,022 residues: same band in 99% or more (my pick)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S04-A6",
+   "stage": "S04",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S04",
+    "section": "8",
+    "text": "A6 concordance rule against primary alone, T0 to T1: precision not lower at equal coverage (margin 0.5 points, my pick)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S04-A7",
+   "stage": "S04",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S04",
+    "section": "8",
+    "text": "A7 firm calls against two-star labels: every issued tier has lower bound at or above target."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S04-A8",
+   "stage": "S04",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S04",
+    "section": "8",
+    "text": "A8 P/LP against B/LB reversals versus expert panels: 299 or more firm calls, none reversed (95% upper bound 1%)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S05-A1",
+   "stage": "S05",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S05",
+    "section": "8",
+    "text": "A1. Selected fusion beats the better of M0 and M1 in MRR on the ClinVar-masked set, Holm-adjusted interval excluding zero; otherwise M2 ships."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S05-A2",
+   "stage": "S05",
+   "target": "R1",
+   "class": "fail_closed",
+   "alpha": 0.1,
+   "threshold_ref": {
+    "spec": "S05",
+    "section": "8",
+    "text": "A2. At alpha 0.10, pooled realized risk is at most 0.12 (CP3's 0.02 tolerance) and exceeds alpha in at most 10% of 200 PMID-disjoint resplits."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Fallback and report-only column: 'A2 or A4 fail: gate ships always ABSTAINED (A4 may stay undecided)'"
+  },
+  {
+   "criterion_id": "S05-A3",
+   "stage": "S05",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": 0.1,
+   "threshold_ref": {
+    "spec": "S05",
+    "section": "8",
+    "text": "A3. Coverage at alpha 0.10 exceeds that of the M0-only gate on the same cases (CP3 phenotype-only reference 0.054), difference interval excluding zero."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S05-A4",
+   "stage": "S05",
+   "target": "R1",
+   "class": "fail_closed",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S05",
+    "section": "8",
+    "text": "A4. On 2024-and-later articles, realized risk is at most alpha + 0.02 at each certified snapshot age; failing ages leave the certificate. CP3's equivalent slice (173 cases, 8 articles) suggests A4 may stay undecided."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Fallback and report-only column: 'A2 or A4 fail: gate ships always ABSTAINED (A4 may stay undecided)'"
+  },
+  {
+   "criterion_id": "S05-A5",
+   "stage": "S05",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S05",
+    "section": "8",
+    "text": "A5. NOTA AUROC at least 0.70 (CP3's planned threshold)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S06-E1",
+   "stage": "S06",
+   "target": "R1",
+   "class": "fail_closed",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S06",
+    "section": "8",
+    "text": "E1 | per-family AUROC against matched decoys (network also unmatched), gene- and disease-disjoint folds, pinned Phenopacket Store tag | 95% CI lower bound above 0.55 (network: matched version), else display-only"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Fallback and report-only column: 'E1 fail: display-only'"
+  },
+  {
+   "criterion_id": "S06-E2",
+   "stage": "S06",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S06",
+    "section": "8",
+    "text": "E2 | reliability per family, held-out folds | ECE at most 0.05"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S06-E3",
+   "stage": "S06",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S06",
+    "section": "8",
+    "text": "E3 | false-implausible rate, strata with n at least 100 | at most 0.065 (S03 convention)"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S06-E4",
+   "stage": "S06",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S06",
+    "section": "8",
+    "text": "E4 | splice component, post-cutoff ClinVar, paired bootstrap against a reference predictor | not worse by more than 0.02 AUROC"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S06-E5",
+   "stage": "S06",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S06",
+    "section": "8",
+    "text": "E5 | as-of rerun at 2025-12-31 | identical stamps and verdicts"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S06-E6",
+   "stage": "S06",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S06",
+    "section": "8",
+    "text": "E6 | 100 synthetic cases mapped to tissues in no dataset | TISSUE_NOT_COVERED in 100%"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S06-E7",
+   "stage": "S06",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S06",
+    "section": "8",
+    "text": "E7 | commercial-profile audit | no calls to AlphaGenome or SpliceAI hosts; CI grep finds no bare HTTP calls"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S07-AT1",
+   "stage": "S07",
+   "target": "R2",
+   "class": "blocked_allowed",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S07",
+    "section": "8",
+    "text": "AT1 Replication: splicing lane recovers at least 22/26 at defaults and 24/26 candidate-restricted; BLOCKED, not passed, if case labels cannot be obtained."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Fallback and report-only column: 'AT1 BLOCKED if labels unobtainable'"
+  },
+  {
+   "criterion_id": "S07-AT2",
+   "stage": "S07",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S07",
+    "section": "8",
+    "text": "AT2 Type I: on random gene triples per sample (leave-one-sample-out), the share of raw p at most alpha_test is at most 1.5 x alpha_test."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S07-AT3",
+   "stage": "S07",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S07",
+    "section": "8",
+    "text": "AT3 Power: on held-out injections, calibrated and empirical power differ by at most 0.05 in every bin with 100 or more injections."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S07-AT4",
+   "stage": "S07",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S07",
+    "section": "8",
+    "text": "AT4 Cell bounds: in held-out DNA-first causal pairs, empirical detection is at least s_lo for every cell with n of 30 or more; failing cells lose contradiction."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S07-AT5",
+   "stage": "S07",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S07",
+    "section": "8",
+    "text": "AT5 Down-rank safety (semi-synthetic: real matrices, injected effects, decoys): enabling contradiction lowers top-3 retention of the true cause by at most 2 points versus corroboration-only, and raises its mean posterior in hit cases."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S07-AT6",
+   "stage": "S07",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S07",
+    "section": "8",
+    "text": "AT6 GoF_DN and unknown mechanisms always return LR 1 and `uninformative` (property test)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S07-AT7",
+   "stage": "S07",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S07",
+    "section": "8",
+    "text": "AT7 Every failure mode in section 7 returns its message code, unchanged ranks and a next-evidence entry."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S07-AT8",
+   "stage": "S07",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S07",
+    "section": "8",
+    "text": "AT8 Class D persistence returns DENIED `licence_forbids`."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S07-AT9",
+   "stage": "S07",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S07",
+    "section": "8",
+    "text": "AT9 Identical input and seeds give an identical output hash."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S07-AT10",
+   "stage": "S07",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S07",
+    "section": "8",
+    "text": "AT10 With D = 2021-01-01, Zenodo 4646823 is refused and lanes run uncalibrated."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S08-a",
+   "stage": "S08",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S08",
+    "section": "8",
+    "text": "(a) 20 of 20 solved phenopacket cases (the A10 task 36 cohort) replay as of their date with identical `output_hash`"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S08-b",
+   "stage": "S08",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S08",
+    "section": "8",
+    "text": "(b) at least 98% correct minimal sets over 200 or more injected single-resource changes, 100% when |Δ| = 1, exact analytic sets on AND/OR toys"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S08-c",
+   "stage": "S08",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S08",
+    "section": "8",
+    "text": "(c) 100% of exports validate (phenopacket-tools; local patientMatcher node [RA22] for MME; owner-run `test: true` for GeneMatcher)"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S08-d",
+   "stage": "S08",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S08",
+    "section": "8",
+    "text": "(d) zero level-2 exports without a live attestation in an adversarial suite including an API-key attempt"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S08-e",
+   "stage": "S08",
+   "target": "R2",
+   "class": "report_only",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S08",
+    "section": "8",
+    "text": "(e) at most 5% of permuted-null cases alert in any of 36 looks; burden and delay are reported, not gated."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Fallback and report-only column: '(e) <=5% of permuted nulls alert in 36 looks (8c)'"
+  },
+  {
+   "criterion_id": "S09-AT1",
+   "stage": "S09",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": 0.1,
+   "threshold_ref": {
+    "spec": "S09",
+    "section": "8",
+    "text": "AT1: zero rule violations over all 8 subsets of {LoF, GoF, DN}, and schema rejection of every deliberately broken output. Passed today (`modality_fit.py`: invariants hold; `validate_examples.py`: 9 of 9 rejected)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S09-AT2",
+   "stage": "S09",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": 0.1,
+   "threshold_ref": {
+    "spec": "S09",
+    "section": "8",
+    "text": "AT2: each class with at least 50 held-out genes has coverage at least 1 - alpha - 2 sqrt(alpha(1-alpha)/n_c) on family-disjoint, time-split folds."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S09-AT3",
+   "stage": "S09",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": 0.1,
+   "threshold_ref": {
+    "spec": "S09",
+    "section": "8",
+    "text": "AT3: on label-permuted genes, abstain or conflict rate at least 0.9 (my pick), singleton rate below the real-data rate."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S09-AT4",
+   "stage": "S09",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": 0.1,
+   "threshold_ref": {
+    "spec": "S09",
+    "section": "8",
+    "text": "AT4: zero CONFIRMED_ABSENT in fault-injection fixtures (HTTP 500, empty body, probe versus tractability conflict)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S09-AT5",
+   "stage": "S09",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": 0.1,
+   "threshold_ref": {
+    "spec": "S09",
+    "section": "8",
+    "text": "AT5: same input, as-of date and pins give byte-identical output."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S09-AT6",
+   "stage": "S09",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": 0.1,
+   "threshold_ref": {
+    "spec": "S09",
+    "section": "8",
+    "text": "AT6: no class C field in features, verdict or ledger."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S09-SINGLETON",
+   "stage": "S09",
+   "target": "R1",
+   "class": "report_only",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S09",
+    "section": "8",
+    "text": "Singleton rate is report-only until a first baseline exists."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "S09 section 8: report-only until a first baseline exists",
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "S09 section 8: 'Singleton rate is report-only until a first baseline exists.'"
+  },
+  {
+   "criterion_id": "S10-C1",
+   "stage": "S10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S10",
+    "section": "8",
+    "text": "C1, AlphaFold DB against post-cutoff PDB | Baseline: AF2 pLDDT fit above (r = 0.76). Metrics: ECE, coverage of q_lo per stratum | ECE at most 0.05; coverage within 0.02 of 1 - alpha at alpha 0.05, 0.10, 0.20 (strata of 100 or more)"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S10-1",
+   "stage": "S10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S10",
+    "section": "8",
+    "text": "(1) 200 public ClinVar missense variants (50 genes) either match the reference residue or stop with `variant_residue_mismatch`"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S10-2",
+   "stage": "S10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S10",
+    "section": "8",
+    "text": "(2) every residue with window pLDDT under 50 and no experimental coverage stops"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S10-4",
+   "stage": "S10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S10",
+    "section": "8",
+    "text": "(4) for 20 targets run with `knowledge_asof` before the first PDB release, no later entry is returned"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S10-5",
+   "stage": "S10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S10",
+    "section": "8",
+    "text": "(5) a fixture tagged `origin=alphafold_server` makes S11 and S12 return DENIED with zero outbound requests"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S10-6",
+   "stage": "S10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S10",
+    "section": "8",
+    "text": "(6) the canary passes."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S10-SITE",
+   "stage": "S10",
+   "target": "R2",
+   "class": "report_only",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S10",
+    "section": "8",
+    "text": "Site recall, LIGYSIS human subset (2,775 chains; doi:10.1186/s13321-024-00923-z) | Top-N+2 recall: fpocket+PRANK 60%, DeepPocket RESC 58%, P2Rank CONS 54%, P2Rank 52%, fpocket 47% | Default pipeline at least 50% (P2Rank minus 2 points); C2 ECE at most 0.05"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Fallback and report-only column: 'site recall >=50% (2,775 chains), C2 ECE <=0.05: pocket detection 10c, R2 (my reading)'"
+  },
+  {
+   "criterion_id": "S10-C2",
+   "stage": "S10",
+   "target": "R2",
+   "class": "report_only",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S10",
+    "section": "8",
+    "text": "C2 ECE at most 0.05"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Fallback and report-only column: 'C2 ECE <=0.05: pocket detection 10c, R2 (my reading)'"
+  },
+  {
+   "criterion_id": "S11-1",
+   "stage": "S11",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S11",
+    "section": "8",
+    "text": "1. 200 Every Cure list drugs resolve to one ChEMBL parent, with a Drugs@FDA application when US-approved, at 95% or better."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S11-2",
+   "stage": "S11",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S11",
+    "section": "8",
+    "text": "2. Across 50 targets, distinct documents equal `n_independent_documents` for every row."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S11-3",
+   "stage": "S11",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S11",
+    "section": "8",
+    "text": "3. Target-disjoint, time-split `p_repro` has ECE at most 0.05 on at least 1,000 replicated pairs; held-out mean FDP at most alpha plus 0.02."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S11-4",
+   "stage": "S11",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S11",
+    "section": "8",
+    "text": "4. 100 targets with no activity row in any lane abstain with `NO_MEASURED_ACTIVES` and zero compound rows; at most 1% of 100 well-studied targets abstain."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S11-5",
+   "stage": "S11",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S11",
+    "section": "8",
+    "text": "5. Zero opposed rows in any ranked list over fixtures; zero evidence with year at or after `as_of` in a 2015 replay of 20 targets; byte-identical reruns."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S11-6",
+   "stage": "S11",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S11",
+    "section": "8",
+    "text": "6. No class C field with the share-alike panel off; the watermark is present when on."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S11-7",
+   "stage": "S11",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S11",
+    "section": "8",
+    "text": "7. A static scan finds no ClinicalTrials.gov call."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S12-1",
+   "stage": "S12",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S12",
+    "section": "8",
+    "text": "1. **Reproduction** (needs the owner's CP2 code, seed 20261118): 842 and 1,102 compounds exactly; Table I AUROCs within 0.02 (my pick)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S12-2",
+   "stage": "S12",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S12",
+    "section": "8",
+    "text": "2. **Status regression**: the status rule gives `audit_failed` for KIT's document-year interval and not SIGMAR1's; one fragile cell (59% of KIT's test part is one year block [CP2]), so a regression, not a validation."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S12-3",
+   "stage": "S12",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S12",
+    "section": "8",
+    "text": "3. **Controls**: 25 label shuffles on three targets give AUROC within 0.45 to 0.55 and `MODEL_NO_GAIN` in at least 95%; a structure tier earns no credit where a dummy-receptor or ligand-only run equals it."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S12-4",
+   "stage": "S12",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S12",
+    "section": "8",
+    "text": "4. **Panel honesty**: 20 targets passing the gate, fixed beforehand (first 20 by ChEMBL id), audited on documents before cutoff C. Among `audited_ok` targets at most 20% show a realised gap below -5 points on documents from C onward; the share is higher for `audit_failed` than `inconclusive`; a status with under 5 targets is not evaluable."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S12-5",
+   "stage": "S12",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S12",
+    "section": "8",
+    "text": "5. **Determinism and as-of**: identical inputs and pins give byte-identical output; for five targets with `as_of` before ChEMBL_37, no activity postdates year(D) or `asof_exact` is false."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S12-6",
+   "stage": "S12",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S12",
+    "section": "8",
+    "text": "6. **Safety lint**: an AlphaFold Server fixture gives DENIED with no outbound request; free SMILES are rejected; no output says \"hit\", \"lead\" or \"candidate drug\" or pairs a dose with a patient."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S13-1",
+   "stage": "S13",
+   "target": "R2",
+   "class": "fail_closed",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S13",
+    "section": "8",
+    "text": "1. Gate validity: over 200 study-level resamples, released-set risk exceeds alpha13 in at most 12% of runs (delta plus 0.02, my pick), in Context-OOD and Target-OOD strata."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "reading: SL10 section 8.1 table, Fallback and report-only column: 'no passing engine is acceptable', assigned to the gate-validity test (S13 test 1)"
+  },
+  {
+   "criterion_id": "S13-2",
+   "stage": "S13",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S13",
+    "section": "8",
+    "text": "2. No tier P row without `gate = passed` (schema and unit test). No engine ever passing is an acceptable result."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S13-3",
+   "stage": "S13",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S13",
+    "section": "8",
+    "text": "3. A synthetic out-of-coverage set (thin CL terms, uncatalogued compound, GoF_DN variant, mouse gene) abstains with the right code in 100% of cases; 100% of outputs carry the label."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S13-4",
+   "stage": "S13",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S13",
+    "section": "8",
+    "text": "4. Same pins and seed give identical `output_hash` for tiers M and R; tier P top-k Spearman at least 0.9 across seeds (my pick), else `unstable`."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S13-5",
+   "stage": "S13",
+   "target": "R2",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S13",
+    "section": "8",
+    "text": "5. D before an engine's date removes the engine; no calibration study matches an engine inventory."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S14-AT1",
+   "stage": "S14",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S14",
+    "section": "8",
+    "text": "AT1: schema and engine invariants (no score field, level fixed by kind, direction table, class C quarantine); 18 of 18 broken outputs and 5 of 5 wordings rejected. Passed today (`validate_examples.py`: 51 checks, 0 failures)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S14-AT2",
+   "stage": "S14",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S14",
+    "section": "8",
+    "text": "AT2: on 20 public marketed drugs chosen by a pharmacist reviewer (O1), `label_boxed` carries the right `set_id` and date for at least 19 (my pick). Lomitapide passes by hand today (label heading and Open Targets row agree)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S14-AT3",
+   "stage": "S14",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S14",
+    "section": "8",
+    "text": "AT3: fault injection (HTTP 500, empty body, 429, zero rows): no ASSESSED row without pin and rows; every gap typed."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S14-AT4",
+   "stage": "S14",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S14",
+    "section": "8",
+    "text": "AT4: same input, as-of date and pins give byte-identical output."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S14-AT5",
+   "stage": "S14",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S14",
+    "section": "8",
+    "text": "AT5: no class C row in `flags`; no class D row persisted."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S14-AT6",
+   "stage": "S14",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S14",
+    "section": "8",
+    "text": "AT6: lint over all user-facing strings finds nothing; fixed notice present."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S14-REPLAY",
+   "stage": "S14",
+   "target": "R1",
+   "class": "report_only",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S14",
+    "section": "8",
+    "text": "Replay (my pick; research): freeze sources at D (section 6), flag the targets of drugs in trials at D, and score against later events (a safety-class trial stop, a new boxed warning from SrLC, a withdrawal): per-level positive predictive value within organ class, and recall, with bootstrap intervals, against LOEUF alone, expression breadth alone and Open Targets safety rows alone. No threshold until a first baseline exists."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "S14 section 8: no threshold until a first baseline exists",
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "S14 section 8: replay is research, 'No threshold until a first baseline exists.'"
+  },
+  {
+   "criterion_id": "S15-ACC1",
+   "stage": "S15",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S15",
+    "section": "8",
+    "text": "100% on metrics 1, 2, 4, 5 and 6 over 20 solved-case replays (A10 task 36 cohort) plus 20 fault-injected variants"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S15-ACC2",
+   "stage": "S15",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S15",
+    "section": "8",
+    "text": "recall 1.00 on seeded positives"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "S15-FALSE-REFUSALS",
+   "stage": "S15",
+   "target": "R1",
+   "class": "report_only",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S15",
+    "section": "8",
+    "text": "false refusals reported"
+   },
+   "threshold_status": "NOT_APPLICABLE",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Fallback and report-only column: 'false refusals reported'"
+  },
+  {
+   "criterion_id": "S15-ACC3",
+   "stage": "S15",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "S15",
+    "section": "8",
+    "text": "a clinical geneticist's review of 10 dossiers finds no sentence a reader could take as a recommendation."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1 table, Blocking criteria column"
+  },
+  {
+   "criterion_id": "STEP-F1a",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step F1a: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-2a",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 2a: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-2b",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 2b: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-4a",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 4a: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-4c",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 4c: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-4d",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 4d: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-5a",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 5a: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-5b",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 5b: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-6a",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 6a: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-8d",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 8d: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-8f",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 8f: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-12b",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 12b: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-15b",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 15b: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-15c",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 15c: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-15d",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 15d: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-15g",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 15g: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-17a",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 17a: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-17c",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 17c: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-17d",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "sub-step 17d: Proposed in the Steps tab of 2026-12-23, so no acceptance test exists (SL10 section 8.1)",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-F1",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "step F1: spec still running when SL10 was written (section 8.1); its acceptance criteria are not read into this registry",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-F2",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "step F2: spec still running when SL10 was written (section 8.1); its acceptance criteria are not read into this registry",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-F3",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "step F3: spec still running when SL10 was written (section 8.1); its acceptance criteria are not read into this registry",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-F4",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "step F4: spec still running when SL10 was written (section 8.1); its acceptance criteria are not read into this registry",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-F5",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "step F5: spec still running when SL10 was written (section 8.1); its acceptance criteria are not read into this registry",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-F6",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "step F6: spec still running when SL10 was written (section 8.1); its acceptance criteria are not read into this registry",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-16",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "step 16: spec still running when SL10 was written (section 8.1); its acceptance criteria are not read into this registry",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "STEP-17",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "Each is NOT_RUN until its test exists (D-SL10-8)."
+   },
+   "threshold_status": "UNSET",
+   "threshold_basis": "step 17: spec still running when SL10 was written (section 8.1); its acceptance criteria are not read into this registry",
+   "id_source": "derived",
+   "test_exists": false,
+   "class_basis": "SL10 section 8.1 coverage gap: each is NOT_RUN until its test exists (D-SL10-8); class blocker is a reading (rows are R1 or Gate for R1)"
+  },
+  {
+   "criterion_id": "EVAL-LEAKAGE",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.2",
+    "text": "Items 1 to 4 are mandatory in every evaluation record; the gate refuses unstratified numbers (LEAKAGE_UNSTRATIFIED)."
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "spec",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1: 'SL10 adds to both' R1 and R2; class blocker is a reading"
+  },
+  {
+   "criterion_id": "SL10-GOLDEN",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "golden suite green"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1: 'SL10 adds to both' R1 and R2; class blocker is a reading"
+  },
+  {
+   "criterion_id": "SL10-NOTES",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "notes generated"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1: 'SL10 adds to both' R1 and R2; class blocker is a reading"
+  },
+  {
+   "criterion_id": "SL10-RUO-LINT",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "research-use-only lint"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1: 'SL10 adds to both' R1 and R2; class blocker is a reading"
+  },
+  {
+   "criterion_id": "SL10-LICENCE-DRIFT",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "licence-drift guard"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1: 'SL10 adds to both' R1 and R2; class blocker is a reading"
+  },
+  {
+   "criterion_id": "SL10-CANARY",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SL10",
+    "section": "8.1",
+    "text": "canary pass last night"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SL10 section 8.1: 'SL10 adds to both' R1 and R2; class blocker is a reading"
+  },
+  {
+   "criterion_id": "EVAL-HEADLINE-PAIR",
+   "stage": "SL10",
+   "target": "R1",
+   "class": "blocker",
+   "alpha": null,
+   "threshold_ref": {
+    "spec": "SX1",
+    "section": "4",
+    "text": "a headline prints only beside its strict sibling (D-130, OD-063; provisional)"
+   },
+   "threshold_status": "SET",
+   "threshold_basis": null,
+   "id_source": "derived",
+   "test_exists": true,
+   "class_basis": "SX1 section 4 (17e) states the rule; class blocker is a reading (the brief makes it a gate rule)"
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+  "$defs": {
+    "Declared": {
+      "additionalProperties": false,
+      "description": "SL10 section 8.2 item 1: pins, the unit each split makes disjoint, reference-date rule, label type, date granularity.",
+      "properties": {
+        "date_granularity": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date Granularity"
+        },
+        "label_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "latest-release",
+                "as-of"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label Type"
+        },
+        "pins": {
+          "patternProperties": {
+            "^[^\\x00-\\x1f\\x7f]+$": {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 300,
+            "minLength": 1
+          },
+          "title": "Pins",
+          "type": "object"
+        },
+        "reference_date_rule": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Date Rule"
+        },
+        "split_unit_made_disjoint": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Split Unit Made Disjoint"
+        }
+      },
+      "required": [
+        "pins"
+      ],
+      "title": "Declared",
+      "type": "object"
+    },
+    "GuardResult": {
+      "additionalProperties": false,
+      "description": "What the guard decided: status, what may be published, and whether an accuracy claim or accuracy-use golden cases are allowed.",
+      "properties": {
+        "accuracy_claim_allowed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accuracy Claim Allowed"
+        },
+        "golden_cases_use": {
+          "anyOf": [
+            {
+              "enum": [
+                "regression_only",
+                "accuracy"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Golden Cases Use"
+        },
+        "may_publish": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "May Publish",
+          "type": "string"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Message"
+        },
+        "resolved_by": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved By"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "PASS_WITH_LABEL",
+            "LEAKAGE_UNSTRATIFIED"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "may_publish"
+      ],
+      "title": "GuardResult",
+      "type": "object"
+    },
+    "Intervention": {
+      "additionalProperties": false,
+      "description": "Item 5: the one intervention before any accuracy claim (own-source deletion or an as-of rerun dated before the source).",
+      "properties": {
+        "kind": {
+          "enum": [
+            "none yet",
+            "own_source_deletion",
+            "as_of_rerun"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "planned": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Planned",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Intervention",
+      "type": "object"
+    },
+    "LeakageRecord": {
+      "additionalProperties": false,
+      "description": "One evaluation's leakage record (SL10 section 8.2): items 1 to 4 are mandatory, item 5 decides whether an accuracy claim is allowed.",
+      "properties": {
+        "declared": {
+          "$ref": "#/$defs/Declared"
+        },
+        "guard_result": {
+          "$ref": "#/$defs/GuardResult"
+        },
+        "intervention": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Intervention"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "own_source_overlap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OwnSourceOverlap"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "record_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "title": "Record Id",
+          "type": "string"
+        },
+        "shift_check": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ShiftCheck"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stratified_metrics": {
+          "items": {
+            "$ref": "#/$defs/StratifiedMetric"
+          },
+          "maxItems": 100,
+          "title": "Stratified Metrics",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "declared",
+        "guard_result"
+      ],
+      "title": "LeakageRecord",
+      "type": "object"
+    },
+    "OwnSourceOverlap": {
+      "additionalProperties": false,
+      "description": "Item 2: the share of cases whose own source paper is cited in the index rows of their own disease.",
+      "properties": {
+        "calibration_share": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Calibration Share",
+          "type": "number"
+        },
+        "definition": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Definition",
+          "type": "string"
+        },
+        "evaluation_share": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Evaluation Share",
+          "type": "number"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "definition",
+        "calibration_share",
+        "evaluation_share"
+      ],
+      "title": "OwnSourceOverlap",
+      "type": "object"
+    },
+    "ShiftCheck": {
+      "additionalProperties": false,
+      "description": "Item 4: overlap share in calibration versus evaluation slices; the tolerated shift stays UNSET until a first baseline exists.",
+      "properties": {
+        "overlap_share_difference": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Overlap Share Difference",
+          "type": "number"
+        },
+        "per_stratum_ece_reported": {
+          "title": "Per Stratum Ece Reported",
+          "type": "boolean"
+        },
+        "tolerated_shift": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Tolerated Shift",
+          "type": "string"
+        }
+      },
+      "required": [
+        "overlap_share_difference",
+        "tolerated_shift",
+        "per_stratum_ece_reported"
+      ],
+      "title": "ShiftCheck",
+      "type": "object"
+    },
+    "StratifiedMetric": {
+      "additionalProperties": false,
+      "description": "Item 3: one headline metric by overlap and no-overlap stratum, with the within-disease contrast where it exists.",
+      "properties": {
+        "metric": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Metric",
+          "type": "string"
+        },
+        "no_overlap": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "No Overlap",
+          "type": "number"
+        },
+        "overlap": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Overlap",
+          "type": "number"
+        },
+        "within_disease_difference": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": -1.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Within Disease Difference"
+        }
+      },
+      "required": [
+        "metric",
+        "overlap",
+        "no_overlap"
+      ],
+      "title": "StratifiedMetric",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The layout of `leakage_record_synthetic.json`: a label and one or more records.",
+  "properties": {
+    "_label": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+      "title": "Label",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/LeakageRecord"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Records",
+      "type": "array"
+    }
+  },
+  "required": [
+    "_label",
+    "records"
+  ],
+  "title": "LeakageRecordFile",
+  "type": "object",
+  "x-genoarch-rules": {
+    "LK-01": "record ids are distinct within a file",
+    "LK-02": "overlap_share_difference equals evaluation_share minus calibration_share",
+    "LK-03": "per_stratum_ece_reported true needs an ECE metric in the stratified metrics",
+    "LK-04": "the stored guard_result equals the one the record's own contents give (SL10 section 8.2 items 1 to 5)",
+    "LK-05": "a LEAKAGE_UNSTRATIFIED result carries the exact abstention message and a resolved_by; other results carry neither"
+  }
+}

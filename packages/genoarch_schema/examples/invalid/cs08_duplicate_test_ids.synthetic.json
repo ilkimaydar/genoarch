@@ -1,0 +1,64 @@
+{
+  "breaks": "CS-08",
+  "document": {
+    "case_id": "case_example90",
+    "created_year": 2026,
+    "phenotype_terms": [
+      {
+        "hpo_id": "HP:0001250",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001263",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001252",
+        "status": "present"
+      }
+    ],
+    "prior_tests": [
+      {
+        "analysis_scope": "EXOME_OR_GENOME_WIDE",
+        "coverage": "NONE",
+        "data_available": [
+          "REPORT_ON_FILE"
+        ],
+        "design": "TRIO",
+        "gene_count": "NOT_APPLICABLE",
+        "genome_build": "GRCh38",
+        "method": "EXOME",
+        "reanalysis": "NONE_SINCE_REPORT",
+        "report_year": 2024,
+        "result": "NEGATIVE",
+        "setting": "CLINICAL",
+        "test_id": "T01"
+      },
+      {
+        "analysis_scope": "EXOME_OR_GENOME_WIDE",
+        "coverage": "NONE",
+        "data_available": [
+          "REPORT_ON_FILE"
+        ],
+        "design": "TRIO",
+        "gene_count": "NOT_APPLICABLE",
+        "genome_build": "GRCh38",
+        "method": "EXOME",
+        "reanalysis": "NONE_SINCE_REPORT",
+        "report_year": 2024,
+        "result": "NEGATIVE",
+        "setting": "CLINICAL",
+        "test_id": "T01"
+      }
+    ],
+    "prior_tests_status": "LISTED",
+    "requested_stages": [
+      "phenotype_rank"
+    ],
+    "schema_version": "2.0"
+  },
+  "model": "CaseSpec",
+  "rule": "prior test ids must be distinct",
+  "synthetic": true,
+  "what_is_wrong": "Two ledger rows share the id T01."
+}

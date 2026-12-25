@@ -1,0 +1,26 @@
+{
+  "content_hash": "sha256:67e21754dbe85eff7f3ea75a4df7a66b1fb6765e28d916a66038ef27d3510a1e",
+  "db": "clinvar",
+  "endpoint": "ncbi.esearch",
+  "ids": [
+    "5049046",
+    "5048645",
+    "5048528"
+  ],
+  "licence_class": "B",
+  "licence_note": "NCBI asserts no copyright over the records it distributes (A4 section 2.2); the register's class is B (attribution) with the diagnostic-use limit.",
+  "licence_taint": null,
+  "origin": "replay:RECORDED:2026-12-23",
+  "query": "db=clinvar&retmax=3&retmode=json&retstart=0&term=FBN1%5Bgene%5D&tool=udp-research",
+  "query_translation": "FBN1[gene]",
+  "release": null,
+  "request_key": "rk1:167e2397e01a8e676ac108532a51df12e948ed1534364084203cad2350f918f5",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "retstart": 0,
+  "returned_count": 3,
+  "source": "NCBI E-utilities: ClinVar",
+  "terms_note": "Credit ClinVar and state that its records are not for direct diagnostic use (CE-024, L02A-02). A4 section 2.2 prefers the bulk mirror to per-variant E-utilities calls; use this adapter for interactive lookups only. Keep the SCV ids: esummary does not carry the submitter.",
+  "total_count": 9827,
+  "truncated": true,
+  "warnings": []
+}

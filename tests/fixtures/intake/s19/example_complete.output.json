@@ -1,0 +1,406 @@
+{
+  "_label": "SYNTHETIC - not real patient data",
+  "schema_version": "1.0",
+  "ruleset_version": "S19-rules-0.1",
+  "case_ref": "SYNTH-BASE-0001",
+  "spec_hash": "sha256:b163648a0ff7e4b09d4a762119ab6d35ff42c8d2837bd5c60d04b7ebeaae3f1a",
+  "intake_hash": "sha256:c82032fc1e7d81c949013dc689ffa9387cf571e949098d3b2961d8e390b0cff6",
+  "verdict": "READY",
+  "abstention": null,
+  "calibration": "NOT_CALIBRATED_V0",
+  "checklist": [
+    {
+      "rule": "R01",
+      "code": "F1_GATE_NOT_OPEN",
+      "status": "PRESENT",
+      "severity": "BLOCKING",
+      "subject": null,
+      "consumers": [
+        "ALL"
+      ]
+    },
+    {
+      "rule": "R02",
+      "code": "NOTHING_TO_ANALYSE",
+      "status": "PRESENT",
+      "severity": "BLOCKING",
+      "subject": null,
+      "consumers": [
+        "ALL"
+      ]
+    },
+    {
+      "rule": "R03",
+      "code": "NO_PHENOTYPE_TERMS",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": null,
+      "consumers": [
+        "S01",
+        "S05"
+      ]
+    },
+    {
+      "rule": "R04",
+      "code": "FEW_PHENOTYPE_TERMS",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": null,
+      "consumers": [
+        "S01",
+        "S05"
+      ]
+    },
+    {
+      "rule": "R05",
+      "code": "ONSET_UNKNOWN",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": null,
+      "consumers": [
+        "S01",
+        "S03"
+      ]
+    },
+    {
+      "rule": "R06",
+      "code": "PHENOTYPE_REVIEW_UNKNOWN_OR_OLD",
+      "status": "PRESENT",
+      "severity": "ADVISORY",
+      "subject": null,
+      "consumers": [
+        "S01",
+        "S08"
+      ]
+    },
+    {
+      "rule": "R07",
+      "code": "PRIOR_TESTS_STATUS_UNKNOWN",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": null,
+      "consumers": [
+        "S02",
+        "S05",
+        "S08"
+      ]
+    },
+    {
+      "rule": "R08",
+      "code": "TEST_YEAR_UNKNOWN",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": "T01",
+      "consumers": [
+        "S08"
+      ]
+    },
+    {
+      "rule": "R09",
+      "code": "TEST_BUILD_UNKNOWN",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": "T01",
+      "consumers": [
+        "S02"
+      ]
+    },
+    {
+      "rule": "R10",
+      "code": "COVERAGE_STATEMENT_MISSING",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": "T01",
+      "consumers": [
+        "2b",
+        "S02",
+        "S05"
+      ]
+    },
+    {
+      "rule": "R11",
+      "code": "RAW_DATA_NOT_HELD",
+      "status": "PRESENT",
+      "severity": "ADVISORY",
+      "subject": "T01",
+      "consumers": [
+        "S08",
+        "2a"
+      ]
+    },
+    {
+      "rule": "R20",
+      "code": "PRIOR_RESULT_SELF_REPORTED",
+      "status": "PRESENT",
+      "severity": "ADVISORY",
+      "subject": "T01",
+      "consumers": [
+        "S05",
+        "S08"
+      ]
+    },
+    {
+      "rule": "R08",
+      "code": "TEST_YEAR_UNKNOWN",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": "T02",
+      "consumers": [
+        "S08"
+      ]
+    },
+    {
+      "rule": "R09",
+      "code": "TEST_BUILD_UNKNOWN",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": "T02",
+      "consumers": [
+        "S02"
+      ]
+    },
+    {
+      "rule": "R10",
+      "code": "COVERAGE_STATEMENT_MISSING",
+      "status": "NOT_APPLICABLE",
+      "severity": "LIMITING",
+      "subject": "T02",
+      "consumers": [
+        "2b",
+        "S02",
+        "S05"
+      ]
+    },
+    {
+      "rule": "R11",
+      "code": "RAW_DATA_NOT_HELD",
+      "status": "NOT_APPLICABLE",
+      "severity": "ADVISORY",
+      "subject": "T02",
+      "consumers": [
+        "S08",
+        "2a"
+      ]
+    },
+    {
+      "rule": "R20",
+      "code": "PRIOR_RESULT_SELF_REPORTED",
+      "status": "PRESENT",
+      "severity": "ADVISORY",
+      "subject": "T02",
+      "consumers": [
+        "S05",
+        "S08"
+      ]
+    },
+    {
+      "rule": "R12",
+      "code": "PRIOR_VARIANTS_NOT_LISTED",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": null,
+      "consumers": [
+        "S03",
+        "S04",
+        "S08"
+      ]
+    },
+    {
+      "rule": "R14",
+      "code": "PARENTS_AVAILABILITY_UNKNOWN",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": null,
+      "consumers": [
+        "S03"
+      ]
+    },
+    {
+      "rule": "R15",
+      "code": "FAMILY_HISTORY_UNKNOWN",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": null,
+      "consumers": [
+        "S03"
+      ]
+    },
+    {
+      "rule": "R16",
+      "code": "PEDIGREE_NOT_STRUCTURED",
+      "status": "PRESENT",
+      "severity": "ADVISORY",
+      "subject": null,
+      "consumers": [
+        "16",
+        "S03"
+      ]
+    },
+    {
+      "rule": "R17",
+      "code": "SAMPLE_AVAILABILITY_UNKNOWN",
+      "status": "PRESENT",
+      "severity": "ADVISORY",
+      "subject": null,
+      "consumers": [
+        "S05"
+      ]
+    },
+    {
+      "rule": "R18",
+      "code": "ANCESTRY_NOT_DECLARED",
+      "status": "PRESENT",
+      "severity": "ADVISORY",
+      "subject": null,
+      "consumers": [
+        "S03"
+      ]
+    },
+    {
+      "rule": "R19",
+      "code": "SPEC_ASSEMBLY_MISSING",
+      "status": "PRESENT",
+      "severity": "LIMITING",
+      "subject": null,
+      "consumers": [
+        "S02"
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "test_id": "T01",
+      "method": "EXOME",
+      "analysis_scope": "EXOME_OR_GENOME_WIDE",
+      "result": "NEGATIVE",
+      "report_year": 2024,
+      "years_elapsed": 2,
+      "elapsed_class": "GT_1Y",
+      "strong_negative": true,
+      "basis": "REPORT_OR_RAW_DATA_HELD",
+      "rerun": [
+        {
+          "reason": "ELAPSED_OVER_1Y",
+          "restart_stage": "S03"
+        },
+        {
+          "reason": "PHENOTYPE_UPDATED_SINCE_TEST",
+          "restart_stage": "S01"
+        }
+      ]
+    },
+    {
+      "test_id": "T02",
+      "method": "CMA",
+      "analysis_scope": "NOT_APPLICABLE",
+      "result": "NEGATIVE",
+      "report_year": 2022,
+      "years_elapsed": 4,
+      "elapsed_class": "GT_1Y",
+      "strong_negative": false,
+      "basis": "REPORT_OR_RAW_DATA_HELD",
+      "rerun": [
+        {
+          "reason": "ELAPSED_OVER_1Y",
+          "restart_stage": "S03"
+        },
+        {
+          "reason": "PHENOTYPE_UPDATED_SINCE_TEST",
+          "restart_stage": "S01"
+        }
+      ]
+    }
+  ],
+  "prior_variants": [],
+  "requests": [],
+  "feeds": {
+    "s01": {
+      "may_run": true,
+      "n_present": 5,
+      "n_absent": 2,
+      "onset_known": true,
+      "phenotype_source": "CLINICIAN_CODED",
+      "review_age_years": 0
+    },
+    "s02": {
+      "coverage_ingest_test_ids": [
+        "T01"
+      ],
+      "coverage_unknown_test_ids": [],
+      "pedigree_declared": true
+    },
+    "s03": {
+      "parents_available": "BOTH",
+      "affected_relatives": "NONE",
+      "parental_consanguinity": "NO",
+      "pedigree": "STRUCTURED_AVAILABLE",
+      "ancestry_status": "DECLARED_SELF",
+      "prior_negative_test_ids": [
+        "T01"
+      ]
+    },
+    "s04": {
+      "prior_reports": []
+    },
+    "s05": {
+      "tests_done": [
+        {
+          "test_id": "T01",
+          "method": "EXOME",
+          "analysis_scope": "EXOME_OR_GENOME_WIDE",
+          "result": "NEGATIVE",
+          "elapsed_class": "GT_1Y"
+        },
+        {
+          "test_id": "T02",
+          "method": "CMA",
+          "analysis_scope": "NOT_APPLICABLE",
+          "result": "NEGATIVE",
+          "elapsed_class": "GT_1Y"
+        }
+      ],
+      "samples": {
+        "proband_dna": "YES",
+        "proband_rna_or_tissue": "NO",
+        "parent_dna": "YES",
+        "affected_relative_dna": "NO",
+        "resampling_possible": "YES"
+      },
+      "open_request_codes": []
+    },
+    "s08": {
+      "baseline": [
+        {
+          "test_id": "T01",
+          "report_year": 2024,
+          "rerun": [
+            {
+              "reason": "ELAPSED_OVER_1Y",
+              "restart_stage": "S03"
+            },
+            {
+              "reason": "PHENOTYPE_UPDATED_SINCE_TEST",
+              "restart_stage": "S01"
+            }
+          ]
+        },
+        {
+          "test_id": "T02",
+          "report_year": 2022,
+          "rerun": [
+            {
+              "reason": "ELAPSED_OVER_1Y",
+              "restart_stage": "S03"
+            },
+            {
+              "reason": "PHENOTYPE_UPDATED_SINCE_TEST",
+              "restart_stage": "S01"
+            }
+          ]
+        }
+      ],
+      "prior_variant_ids_high": [],
+      "phenotype_review_year": 2026
+    }
+  }
+}

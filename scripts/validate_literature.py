@@ -3,8 +3,11 @@
 
 Usage: python scripts/validate_literature.py <records.tsv | literature.json>
 
-Importable: read_tsv, validate_rows, validate_tsv, validate_document, first_author, split_authors, link_url.
+Importable: read_tsv, validate_rows, validate_tsv, validate_document, first_author, split_authors, link_url, normalise_doi.
 Exit status 0 when no error is found, 1 otherwise; every error names the line (TSV) or entry (JSON) it belongs to.
+
+DOIs are stored and shown with plain parentheses. A TSV that spells them in web-address form is read with plain ones (normalise_doi), and a
+JSON entry that still holds the encoded form is an error.
 """
 from __future__ import annotations
 
@@ -31,6 +34,7 @@ MAX_NOTE_WORDS = 25
 
 ID_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 DOI_RE = re.compile(r"^10\.\d{4,9}/\S+$")
+ENCODED_PAREN_RE = re.compile(r"%2[89]")  # a parenthesis written in web-address form; never part of a stored DOI
 PMID_RE = re.compile(r"^\d+$")
 PMCID_RE = re.compile(r"^PMC\d+$")
 ARXIV_RE = re.compile(r"^(?:\d{4}\.\d{4,5}(?:v\d+)?|[a-z]+(?:-[a-z]+)*(?:\.[A-Z]{2})?/\d{7}(?:v\d+)?)$")
@@ -62,6 +66,11 @@ def arxiv_id(flags: str) -> str:
         if f.startswith("ARXIV:"):
             return f[len("ARXIV:"):]
     return ""
+
+
+def normalise_doi(doi: str) -> str:
+    """A DOI as it is stored and shown: parentheses written in web-address form become ( and ); every other character is kept as it is."""
+    return doi.replace("%28", "(").replace("%29", ")")
 
 
 def link_url(kind: str, rec: dict) -> str | None:
@@ -106,6 +115,8 @@ def read_tsv(path: str | Path) -> tuple[list[str], list[dict], list[str]]:
             errors.append(f"line {n}: {len(cells)} fields, the header has {len(header)}")
             continue
         row = dict(zip(header, cells))
+        if "doi" in row:
+            row["doi"] = normalise_doi(row["doi"])
         row["_line"] = n
         rows.append(row)
     return header, rows, errors
@@ -166,6 +177,8 @@ def validate_row(row: dict) -> list[str]:
         errs.append(f"year {y} is outside {MIN_YEAR} to {MAX_YEAR}")
     if sg("doi") and not DOI_RE.match(sg("doi")):
         errs.append(f"doi {sg('doi')!r} does not match 10.<4-9 digits>/<no whitespace>")
+    if ENCODED_PAREN_RE.search(sg("doi")):
+        errs.append(f"doi {sg('doi')!r} holds a parenthesis in web-address form; store it as ( or )")
     if sg("pmid") and not PMID_RE.match(sg("pmid")):
         errs.append(f"pmid {sg('pmid')!r} is not digits only")
     if sg("pmcid") and not PMCID_RE.match(sg("pmcid")):

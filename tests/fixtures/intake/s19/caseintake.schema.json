@@ -1,0 +1,544 @@
+{
+  "$defs": {
+    "FamilySummary": {
+      "additionalProperties": false,
+      "description": "Presence flags only. Pedigree structure and validation belong to step 16 / S03.",
+      "properties": {
+        "affected_relatives": {
+          "enum": [
+            "NONE",
+            "ONE",
+            "TWO_OR_MORE",
+            "UNKNOWN"
+          ],
+          "title": "Affected Relatives",
+          "type": "string"
+        },
+        "parental_consanguinity": {
+          "enum": [
+            "YES",
+            "NO",
+            "UNKNOWN"
+          ],
+          "title": "Parental Consanguinity",
+          "type": "string"
+        },
+        "parents_available": {
+          "enum": [
+            "BOTH",
+            "MOTHER_ONLY",
+            "FATHER_ONLY",
+            "NONE",
+            "UNKNOWN"
+          ],
+          "title": "Parents Available",
+          "type": "string"
+        },
+        "pedigree": {
+          "enum": [
+            "NONE",
+            "DRAWN_ONLY",
+            "STRUCTURED_AVAILABLE",
+            "UNKNOWN"
+          ],
+          "title": "Pedigree",
+          "type": "string"
+        }
+      },
+      "required": [
+        "parents_available",
+        "affected_relatives",
+        "parental_consanguinity",
+        "pedigree"
+      ],
+      "title": "FamilySummary",
+      "type": "object"
+    },
+    "PhenotypingInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "last_review_year": {
+          "anyOf": [
+            {
+              "maximum": 2100,
+              "minimum": 1990,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Review Year"
+        },
+        "source": {
+          "enum": [
+            "CLINICIAN_CODED",
+            "PATIENT_REPORTED",
+            "TEXT_EXTRACTED_REVIEWED",
+            "TEXT_EXTRACTED_UNREVIEWED",
+            "UNKNOWN"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "last_review_year"
+      ],
+      "title": "PhenotypingInfo",
+      "type": "object"
+    },
+    "PriorTest": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_scope": {
+          "enum": [
+            "EXOME_OR_GENOME_WIDE",
+            "GENE_PANEL",
+            "SINGLE_GENE",
+            "TARGETED_VARIANT",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ],
+          "title": "Analysis Scope",
+          "type": "string"
+        },
+        "coverage": {
+          "enum": [
+            "PER_GENE_TABLE",
+            "REGION_FILE",
+            "REPORT_STATEMENT",
+            "NONE",
+            "UNKNOWN"
+          ],
+          "title": "Coverage",
+          "type": "string"
+        },
+        "data_available": {
+          "items": {
+            "enum": [
+              "REPORT_ON_FILE",
+              "VCF",
+              "GVCF",
+              "CRAM_OR_BAM",
+              "FASTQ",
+              "TARGET_BED",
+              "COVERAGE_TABLE"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "title": "Data Available",
+          "type": "array"
+        },
+        "design": {
+          "enum": [
+            "PROBAND_ONLY",
+            "TRIO",
+            "OTHER_FAMILY",
+            "UNKNOWN"
+          ],
+          "title": "Design",
+          "type": "string"
+        },
+        "gene_count": {
+          "enum": [
+            "LT_10",
+            "10_TO_99",
+            "100_TO_999",
+            "GE_1000",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ],
+          "title": "Gene Count",
+          "type": "string"
+        },
+        "genome_build": {
+          "enum": [
+            "GRCh37",
+            "GRCh38",
+            "T2T_CHM13",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ],
+          "title": "Genome Build",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "KARYOTYPE",
+            "FISH",
+            "CMA",
+            "MLPA_OR_TARGETED_CNV",
+            "SANGER_SINGLE_GENE",
+            "TARGETED_PANEL",
+            "EXOME",
+            "GENOME_SHORT_READ",
+            "GENOME_LONG_READ",
+            "RNA_SEQ",
+            "MITOCHONDRIAL",
+            "REPEAT_EXPANSION",
+            "METHYLATION",
+            "BIOCHEMICAL",
+            "OTHER",
+            "UNKNOWN"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "reanalysis": {
+          "enum": [
+            "NONE_SINCE_REPORT",
+            "LAB_REANALYSIS",
+            "RESEARCH_REANALYSIS",
+            "UNKNOWN"
+          ],
+          "title": "Reanalysis",
+          "type": "string"
+        },
+        "report_year": {
+          "anyOf": [
+            {
+              "maximum": 2100,
+              "minimum": 1990,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Report Year"
+        },
+        "result": {
+          "enum": [
+            "NEGATIVE",
+            "VUS_ONLY",
+            "PARTIAL_FINDING",
+            "INCONCLUSIVE_QC",
+            "UNKNOWN"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "setting": {
+          "enum": [
+            "CLINICAL",
+            "RESEARCH",
+            "DIRECT_TO_CONSUMER",
+            "UNKNOWN"
+          ],
+          "title": "Setting",
+          "type": "string"
+        },
+        "test_id": {
+          "pattern": "^T\\d{2}$",
+          "title": "Test Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "test_id",
+        "method",
+        "analysis_scope",
+        "gene_count",
+        "setting",
+        "report_year",
+        "result",
+        "genome_build",
+        "design",
+        "reanalysis",
+        "data_available",
+        "coverage"
+      ],
+      "title": "PriorTest",
+      "type": "object"
+    },
+    "PriorVariant": {
+      "additionalProperties": false,
+      "properties": {
+        "assembly": {
+          "enum": [
+            "GRCh37",
+            "GRCh38",
+            "UNKNOWN"
+          ],
+          "title": "Assembly",
+          "type": "string"
+        },
+        "gene": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9-]{0,14}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gene"
+        },
+        "hgvs_c": {
+          "anyOf": [
+            {
+              "pattern": "^(?:NM_\\d{6,9}\\.\\d{1,3}:c|NR_\\d{6,9}\\.\\d{1,3}:n|NC_\\d{6}\\.\\d{1,3}:m)\\.(?:[-*]?\\d+(?:[+-]\\d+)?)(?:_(?:[-*]?\\d+(?:[+-]\\d+)?))?(?:[ACGT]>[ACGT]|del[ACGT]*|dup[ACGT]*|ins[ACGT]+|delins[ACGT]+|inv|=)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hgvs C"
+        },
+        "hgvs_g": {
+          "anyOf": [
+            {
+              "pattern": "^(chr)?[\\dXYM]+:g\\.\\d+[ACGT]+>[ACGT]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hgvs G"
+        },
+        "lab_phenotype_fit": {
+          "enum": [
+            "FIT",
+            "PARTIAL_FIT",
+            "MISFIT",
+            "NOT_STATED"
+          ],
+          "title": "Lab Phenotype Fit",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "DE_NOVO",
+            "MATERNAL",
+            "PATERNAL",
+            "INHERITED_UNKNOWN_PARENT",
+            "PARENTS_NOT_TESTED",
+            "UNKNOWN"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "reported_class": {
+          "enum": [
+            "PATHOGENIC",
+            "LIKELY_PATHOGENIC",
+            "UNCERTAIN_SIGNIFICANCE",
+            "LIKELY_BENIGN",
+            "BENIGN",
+            "NOT_PROVIDED"
+          ],
+          "title": "Reported Class",
+          "type": "string"
+        },
+        "reported_gene_moi": {
+          "enum": [
+            "AD",
+            "AR",
+            "XLD",
+            "XLR",
+            "MT",
+            "UNKNOWN"
+          ],
+          "title": "Reported Gene Moi",
+          "type": "string"
+        },
+        "test_id": {
+          "pattern": "^T\\d{2}$",
+          "title": "Test Id",
+          "type": "string"
+        },
+        "variant_id": {
+          "pattern": "^V\\d{2}$",
+          "title": "Variant Id",
+          "type": "string"
+        },
+        "zygosity": {
+          "enum": [
+            "HET",
+            "HOM",
+            "HEMI",
+            "UNKNOWN"
+          ],
+          "title": "Zygosity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "variant_id",
+        "test_id",
+        "gene",
+        "hgvs_g",
+        "hgvs_c",
+        "assembly",
+        "reported_class",
+        "zygosity",
+        "origin",
+        "reported_gene_moi",
+        "lab_phenotype_fit"
+      ],
+      "title": "PriorVariant",
+      "type": "object"
+    },
+    "SampleAvailability": {
+      "additionalProperties": false,
+      "description": "Coded booleans about follow-up feasibility. Provenance and consent for samples stay in F1.",
+      "properties": {
+        "affected_relative_dna": {
+          "enum": [
+            "YES",
+            "NO",
+            "UNKNOWN"
+          ],
+          "title": "Affected Relative Dna",
+          "type": "string"
+        },
+        "parent_dna": {
+          "enum": [
+            "YES",
+            "NO",
+            "UNKNOWN"
+          ],
+          "title": "Parent Dna",
+          "type": "string"
+        },
+        "proband_dna": {
+          "enum": [
+            "YES",
+            "NO",
+            "UNKNOWN"
+          ],
+          "title": "Proband Dna",
+          "type": "string"
+        },
+        "proband_rna_or_tissue": {
+          "enum": [
+            "YES",
+            "NO",
+            "UNKNOWN"
+          ],
+          "title": "Proband Rna Or Tissue",
+          "type": "string"
+        },
+        "resampling_possible": {
+          "enum": [
+            "YES",
+            "NO",
+            "UNKNOWN"
+          ],
+          "title": "Resampling Possible",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proband_dna",
+        "proband_rna_or_tissue",
+        "parent_dna",
+        "affected_relative_dna",
+        "resampling_possible"
+      ],
+      "title": "SampleAvailability",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ancestry_status": {
+      "enum": [
+        "DECLARED_SELF",
+        "DECLARED_FROM_LAB",
+        "NOT_DECLARED",
+        "DECLINED"
+      ],
+      "title": "Ancestry Status",
+      "type": "string"
+    },
+    "f1_case_ref": {
+      "pattern": "^[A-Za-z0-9_-]{8,64}$",
+      "title": "F1 Case Ref",
+      "type": "string"
+    },
+    "f1_gate": {
+      "enum": [
+        "OPEN",
+        "CLOSED",
+        "UNKNOWN"
+      ],
+      "title": "F1 Gate",
+      "type": "string"
+    },
+    "family": {
+      "$ref": "#/$defs/FamilySummary"
+    },
+    "intake_year": {
+      "maximum": 2100,
+      "minimum": 2000,
+      "title": "Intake Year",
+      "type": "integer"
+    },
+    "phenotyping": {
+      "$ref": "#/$defs/PhenotypingInfo"
+    },
+    "prior_tests": {
+      "items": {
+        "$ref": "#/$defs/PriorTest"
+      },
+      "maxItems": 30,
+      "title": "Prior Tests",
+      "type": "array"
+    },
+    "prior_tests_status": {
+      "enum": [
+        "LISTED",
+        "NONE_DONE",
+        "UNKNOWN"
+      ],
+      "title": "Prior Tests Status",
+      "type": "string"
+    },
+    "prior_variants": {
+      "items": {
+        "$ref": "#/$defs/PriorVariant"
+      },
+      "maxItems": 25,
+      "title": "Prior Variants",
+      "type": "array"
+    },
+    "prior_variants_status": {
+      "enum": [
+        "LISTED",
+        "NONE_REPORTED",
+        "UNKNOWN"
+      ],
+      "title": "Prior Variants Status",
+      "type": "string"
+    },
+    "samples": {
+      "$ref": "#/$defs/SampleAvailability"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "f1_case_ref",
+    "f1_gate",
+    "intake_year",
+    "phenotyping",
+    "prior_tests_status",
+    "prior_variants_status",
+    "family",
+    "samples",
+    "ancestry_status"
+  ],
+  "title": "CaseIntake",
+  "type": "object"
+}

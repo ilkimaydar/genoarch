@@ -1,0 +1,67 @@
+# SYNTHETIC test corpus for the lexical proposer (1a). Every sentence is invented for this test; none comes from a real note, and there are no
+# names, dates of birth or other identifiers. Authored by the implementing agent, not a clinician, before the proposer was first run on it. Two
+# annotations (C13, C29) were corrected afterwards because a label that exists in the index had been overlooked; see docs/lexical_rules.md.
+# Format: ID<TAB>text. A finding is marked [[surface|label-or-HPO-id|class]]. Classes: P present, E negated (excluded), U uncertain, H hypothetical,
+# F about a relative. The label is the concept the author meant, looked up in the shipped HPO index by exact label (or HP: id) by tools/corpus.py compile.
+# A surface that the dictionary cannot reach (a paraphrase such as "floppy") is marked anyway: the proposer is expected to miss it.
+# \n in a text is a newline.
+C01	Male infant with [[generalized hypotonia|Generalized hypotonia|P]] and [[global developmental delay|Global developmental delay|P]] from birth, a [[seizure|Seizure|P]] at 4 months, and [[microcephaly|Microcephaly|P]]. No [[hearing impairment|Hearing impairment|E]].
+C02	A 6-year-old girl presented with [[intellectual disability|Intellectual disability|P]], [[ataxia|Ataxia|P]] and [[nystagmus|Nystagmus|P]].
+C03	Examination showed [[hypertelorism|Hypertelorism|P]], [[low-set ears|Low-set ears|P]], [[micrognathia|Micrognathia|P]] and a [[cleft palate|Cleft palate|P]].
+C04	Echocardiography confirmed a [[ventricular septal defect|Ventricular septal defect|P]]; there was no [[atrial septal defect|Atrial septal defect|E]].
+C05	Parents report [[poor feeding|Feeding difficulties|P]] and [[vomiting|Vomiting|P]] since the first weeks of life, with [[failure to thrive|Failure to thrive|P]].
+C06	She denies [[headache|Headache|E]] and [[fever|Fever|E]] but has had [[diarrhoea|Diarrhea|P]] for three days.
+C07	No history of [[seizures|Seizure|E]] or [[developmental regression|Developmental regression|E]].
+C08	Possible [[strabismus|Strabismus|U]] on the left; ophthalmology review pending.
+C09	Suspected [[craniosynostosis|Craniosynostosis|U]], to be confirmed on imaging.
+C10	The newborn was noted to be [[jaundiced|Jaundice|P]] on day two.
+C11	Family history: mother has [[migraine|Migraine|F]] and a maternal uncle had [[seizures|Seizure|F]].
+C12	Her father is of [[short stature|Short stature|F]].
+C13	The child has [[scoliosis|Scoliosis|P]] and [[joint hypermobility|Joint hypermobility|P]], and walks with an [[unsteady gait|Unsteady gait|P]].
+C14	Bilateral [[cataracts|Cataract|P]] were noted at the first eye examination.
+C15	If [[seizures|Seizure|H]] recur, start the rescue protocol.
+C16	Monitor for [[hypoglycaemia|Hypoglycemia|H]] during fasting.
+C17	The risk of [[hearing loss|Hearing impairment|H]] with this medication was discussed with the family.
+C18	Mild [[hepatomegaly|Hepatomegaly|P]] without [[splenomegaly|Splenomegaly|E]].
+C19	[[ASD|Atrial septal defect|P]] and [[VSD|Ventricular septal defect|P]] were repaired in infancy.
+C20	Findings: [[GDD|Global developmental delay|P]], [[FTT|Failure to thrive|P]] and [[GERD|Gastroesophageal reflux|P]].
+C21	[[Macrocephaly|Macrocephaly|P]] with a [[prominent forehead|Prominent forehead|P]] and a [[depressed nasal bridge|Depressed nasal bridge|P]].
+C22	He has not had any [[seizures|Seizure|E]] since starting treatment.
+C23	[[Seizure|Seizure|E]]-free for two years on the current regimen.
+C24	Urinalysis was negative for [[proteinuria|Proteinuria|E]].
+C25	[[Tremor|Tremor|P]] and [[dystonia|Dystonia|P]] of the upper limbs; no [[chorea|Chorea|E]].
+C26	Absence of [[ptosis|Ptosis|E]] was documented bilaterally.
+C27	[[Hepatomegaly|Hepatomegaly|E]] was absent on examination.
+C28	[[Strabismus|Strabismus|E]] was not observed.
+C29	[[Mild intellectual disability|Mild intellectual disability|P]], [[hyperactivity|Hyperactivity|P]] and [[aggressive behaviour|Aggressive behavior|P]]; sleeps well.
+C30	[[Sensorineural hearing loss|Sensorineural hearing impairment|P]] was diagnosed at age 3.
+C31	Brain MRI showed [[agenesis of the corpus callosum|Agenesis of corpus callosum|P]] and [[ventriculomegaly|Ventriculomegaly|P]].
+C32	Recurrent [[febrile seizures|HP:0002373|P]] between 1 and 3 years of age.
+C33	[[Generalised tonic-clonic seizures|HP:0002069|P]] occur mainly during sleep.
+C34	[[Absence seizures|HP:0002121|P]] with eyelid fluttering several times a day.
+C35	Admitted with [[fever|Fever|P]] and [[cough|Cough|P]]. No [[dyspnoea|Dyspnea|E]]. [[Wheezing|Wheezing|P]] on auscultation. Oxygen saturation normal.
+C36	Problem list:\n- [[hypotonia|Hypotonia|P]]\n- [[feeding difficulties|Feeding difficulties|P]]\n- [[gastro-oesophageal reflux|Gastroesophageal reflux|P]]
+C37	[[Seizures|Seizure|P]] began at age 2. Later the [[seizures|Seizure|P]] became more frequent, mainly at night.
+C38	Eyes: [[myopia|Myopia|P]], [[coloboma|Coloboma|P]] of the left iris; no [[glaucoma|Glaucoma|E]] or [[cataract|Cataract|E]].
+C39	No [[fever|Fever|E]] but [[seizures|Seizure|P]] persist.
+C40	Denies [[headache|Headache|E]]; reports [[vomiting|Vomiting|P]].
+C41	The patient attended the clinic for routine follow-up and growth measurements. Consent was obtained from the parents.
+C42	Head circumference was measured and plotted on the growth chart; parents are concerned about school progress.
+C43	He had [[pain|Pain|P]] in the left knee after the fall and was given paracetamol.
+C44	At 18 months she has [[delayed speech|Delayed speech and language development|P]] and no words.
+C45	The baby is [[floppy|Hypotonia|P]] and has [[fits|Seizure|P]].
+C46	Her head is [[abnormally small|Microcephaly|P]].
+C47	Uncertain whether [[nystagmus|Nystagmus|U]] is present.
+C48	[[Cardiomyopathy|Cardiomyopathy|U]] cannot be excluded.
+C49	Echocardiography to rule out [[hypertrophic cardiomyopathy|Hypertrophic cardiomyopathy|U]].
+C50	Mother and sister have [[hypothyroidism|Hypothyroidism|F]], and the proband has [[obesity|Obesity|P]].
+C51	Both parents are healthy and there is no family history of [[hearing impairment|Hearing impairment|F]].
+C52	[[Epicanthus|Epicanthus|P]], [[telecanthus|Telecanthus|P]] and a [[long philtrum|Long philtrum|P]] were noted, along with a [[thin upper lip|Thin upper lip vermilion|P]].
+C53	X-ray: [[hip dislocation|Hip dislocation|P]] on the right and [[talipes equinovarus|Talipes equinovarus|P]] bilaterally.
+C54	Plasma ammonia was elevated, consistent with [[hyperammonemia|Hyperammonemia|P]], with [[lactic acidosis|Lactic acidosis|P]].
+C55	Blood count: [[thrombocytopenia|Thrombocytopenia|P]], no [[anaemia|Anemia|E]].
+C56	No [[oedema|Edema|E]] and no [[rash|Skin rash|E]].
+C57	The girl is [[blind|Blindness|P]] in the right eye.
+C58	A boy aged 3 years with [[autistic behaviour|Autistic behavior|P]] and [[hyperreflexia|Hyperreflexia|P]].
+C59	[[Spasticity|Spasticity|P]] of the lower limbs, no [[ataxia|Ataxia|E]], and [[dysarthria|Dysarthria|P]].
+C60	She may have [[hypertension|Hypertension|U]] but the readings were not repeated.

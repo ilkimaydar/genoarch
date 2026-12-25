@@ -1,0 +1,246 @@
+{
+  "checks": [
+    "digits_7_15",
+    "digits_8_15",
+    "has_digit",
+    "ipv6_valid",
+    "not_unit_follower",
+    "trim_tail"
+  ],
+  "format": "genoarch-privacy-rules/1",
+  "regex_subset": "ECMAScript-compatible: explicit [0-9] classes, fixed-length look-behind, no named groups, flags listed per rule",
+  "rules": [
+    {
+      "check": "",
+      "cls": "CONTACT",
+      "flags": "",
+      "group": 0,
+      "id": "R-EMAIL",
+      "note": "address with a dotted domain",
+      "pattern": "(?<![A-Za-z0-9_])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}(?![A-Za-z0-9_])"
+    },
+    {
+      "check": "",
+      "cls": "CONTACT",
+      "flags": "",
+      "group": 0,
+      "id": "R-PHONE-US",
+      "note": "ten digits in 3-3-4 groups, optional +1",
+      "pattern": "(?<![A-Za-z0-9_.+-])(?:\\+?1[ .-]?)?(?:\\([0-9]{3}\\)[ .-]?|[0-9]{3}[ .-])[0-9]{3}[ .-][0-9]{4}(?![A-Za-z0-9_-])"
+    },
+    {
+      "check": "not_unit_follower",
+      "cls": "CONTACT",
+      "flags": "",
+      "group": 0,
+      "id": "R-PHONE-7",
+      "note": "seven digits as 3-4; not before a unit such as mg or years",
+      "pattern": "(?<![A-Za-z0-9_.+-])[0-9]{3}-[0-9]{4}(?![A-Za-z0-9_-]|\\.[0-9])"
+    },
+    {
+      "check": "digits_8_15",
+      "cls": "CONTACT",
+      "flags": "",
+      "group": 0,
+      "id": "R-PHONE-INTL",
+      "note": "leading plus and 8 to 15 digits",
+      "pattern": "(?<![A-Za-z0-9_.+])\\+[0-9]{1,3}(?:[ .-]?\\(?[0-9]{1,4}\\)?){2,5}(?![A-Za-z0-9_])"
+    },
+    {
+      "check": "digits_7_15",
+      "cls": "CONTACT",
+      "flags": "i",
+      "group": 1,
+      "id": "R-PHONE-LABEL",
+      "note": "a number after a phone word",
+      "pattern": "(?<![A-Za-z0-9_])(?:phone|tel|telephone|mobile|mob|cell|fax|call)(?:[ ]?(?:number|no\\.?|#))?\\.?[ ]?:?[ ]*([+(]?[0-9][0-9 ().-]{5,19}[0-9])"
+    },
+    {
+      "check": "trim_tail",
+      "cls": "URL_IP",
+      "flags": "i",
+      "group": 0,
+      "id": "R-URL-SCHEME",
+      "note": "scheme URL",
+      "pattern": "(?<![A-Za-z0-9_])(?:https?|ftp|sftp|ssh|file)://[^\\s<>\"'`\\]\\[(){}|\\\\^]*"
+    },
+    {
+      "check": "trim_tail",
+      "cls": "URL_IP",
+      "flags": "i",
+      "group": 0,
+      "id": "R-URL-WWW",
+      "note": "www host",
+      "pattern": "(?<![A-Za-z0-9_.@-])www\\.[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*(?::[0-9]{2,5})?(?:/[^\\s<>\"'`\\]\\[(){}|\\\\^]*)?"
+    },
+    {
+      "check": "trim_tail",
+      "cls": "URL_IP",
+      "flags": "i",
+      "group": 0,
+      "id": "R-URL-BARE",
+      "note": "bare domain with one of a short list of top-level domains",
+      "pattern": "(?<![A-Za-z0-9_.@/-])[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\\.(?:com|org|net|edu|gov|mil|int|info|biz|io|health|clinic|hospital|uk|ca|au|de|fr|nl|eu)(?::[0-9]{2,5})?(?:/[^\\s<>\"'`\\]\\[(){}|\\\\^]*)?(?![A-Za-z0-9_@-])"
+    },
+    {
+      "check": "",
+      "cls": "URL_IP",
+      "flags": "",
+      "group": 0,
+      "id": "R-IPV4",
+      "note": "dotted quad",
+      "pattern": "(?<![0-9.])(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(?![0-9]|\\.[0-9])"
+    },
+    {
+      "check": "ipv6_valid",
+      "cls": "URL_IP",
+      "flags": "",
+      "group": 0,
+      "id": "R-IPV6",
+      "note": "colon-hex groups with :: or 8 groups",
+      "pattern": "(?<![A-Za-z0-9_:.])[0-9A-Fa-f]{0,4}(?::[0-9A-Fa-f]{0,4}){2,7}(?![A-Za-z0-9_:])"
+    },
+    {
+      "check": "has_digit",
+      "cls": "ID",
+      "flags": "i",
+      "group": 0,
+      "id": "R-ID-LABEL",
+      "note": "a record-number label with its value; the span includes the label",
+      "pattern": "(?<![A-Za-z0-9_])(?:MRN|medical[ ]record(?:[ ]?(?:number|no\\.?|#))?|record(?:[ ]?(?:number|no\\.?|#))|patient[ ](?:id|number|no\\.?|#)|pt[ ](?:id|no\\.?|#)|account(?:[ ]?(?:number|no\\.?|#))|acct(?:[ ]?(?:number|no\\.?|#))?|case(?:[ ]?(?:number|no\\.?|#))|chart(?:[ ]?(?:number|no\\.?|#))|file(?:[ ]?(?:number|no\\.?|#))|NHS(?:[ ]?(?:number|no\\.?|#))?|SSN|social[ ]security(?:[ ]?(?:number|no\\.?|#))?|health[ ]card(?:[ ]?(?:number|no\\.?|#))?|insurance[ ](?:id|number|no\\.?|#)|policy(?:[ ]?(?:number|no\\.?|#))|member[ ](?:id|number|no\\.?|#)|passport(?:[ ]?(?:number|no\\.?|#))?|driver.?s[ ]licen[sc]e(?:[ ]?(?:number|no\\.?|#))?|NPI|visit[ ](?:id|number|no\\.?|#)|study[ ](?:id|number|no\\.?|#)|subject[ ](?:id|number|no\\.?|#)|participant[ ](?:id|number|no\\.?|#)|sample[ ](?:id|number|no\\.?|#)|specimen[ ](?:id|number|no\\.?|#)|barcode)[ ]*[:#=]?[ ]*(?:[0-9]{2,4}(?:[ -][0-9]{2,5}){1,4}|[A-Za-z0-9][A-Za-z0-9_-]{2,})"
+    },
+    {
+      "check": "",
+      "cls": "ID",
+      "flags": "",
+      "group": 0,
+      "id": "R-ID-SSN",
+      "note": "3-2-4 digit groups",
+      "pattern": "(?<![0-9-])[0-9]{3}-[0-9]{2}-[0-9]{4}(?![0-9-])"
+    },
+    {
+      "check": "",
+      "cls": "ID",
+      "flags": "",
+      "group": 0,
+      "id": "R-ID-LONG",
+      "note": "run of nine or more digits",
+      "pattern": "(?<![0-9A-Za-z_.-])[0-9]{9,}(?![0-9A-Za-z_]|\\.[0-9])"
+    },
+    {
+      "check": "",
+      "cls": "PLACE",
+      "flags": "i",
+      "group": 1,
+      "id": "R-POSTAL-LABEL",
+      "note": "a postal code after its label (US, UK or Canada shape)",
+      "pattern": "(?<![A-Za-z0-9_])(?:zip(?:[ ]?code)?|postal[ ]?code|post[ ]?code|postcode)[ ]*[:#]?[ ]*([0-9]{5}(?:-[0-9]{4})?|[A-Za-z]{1,2}[0-9][A-Za-z0-9]?[ ]?[0-9][A-Za-z]{2}|[A-Za-z][0-9][A-Za-z][ ]?[0-9][A-Za-z][0-9])(?![A-Za-z0-9_])"
+    },
+    {
+      "check": "",
+      "cls": "PLACE",
+      "flags": "",
+      "group": 1,
+      "id": "R-POSTAL-STATE",
+      "note": "US state abbreviation then ZIP",
+      "pattern": "(?<![A-Za-z0-9_])(?:AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)[ ,]+([0-9]{5}(?:-[0-9]{4})?)(?![0-9A-Za-z_-])"
+    },
+    {
+      "check": "",
+      "cls": "PLACE",
+      "flags": "",
+      "group": 0,
+      "id": "R-POSTAL-UK",
+      "note": "UK postcode shape",
+      "pattern": "(?<![A-Za-z0-9_])[A-Z]{1,2}[0-9][A-Z0-9]?[ ]?[0-9][A-Z]{2}(?![A-Za-z0-9_])"
+    },
+    {
+      "check": "",
+      "cls": "PLACE",
+      "flags": "",
+      "group": 0,
+      "id": "R-POSTAL-CA",
+      "note": "Canadian postal code shape",
+      "pattern": "(?<![A-Za-z0-9_])[ABCEGHJ-NPRSTVXY][0-9][ABCEGHJ-NPRSTV-Z][ ]?[0-9][ABCEGHJ-NPRSTV-Z][0-9](?![A-Za-z0-9_])"
+    },
+    {
+      "check": "",
+      "cls": "PLACE",
+      "flags": "",
+      "group": 0,
+      "id": "R-ADDR-STREET",
+      "note": "number, capitalised words, street word",
+      "pattern": "(?<![A-Za-z0-9_])[0-9]{1,6}(?:[ ]+[A-Z][A-Za-z'\\u2019]*){1,3}[ ]+(?:Street|St|Avenue|Ave|Road|Rd|Lane|Ln|Drive|Dr|Boulevard|Blvd|Court|Ct|Way|Place|Pl|Terrace|Close|Crescent|Highway|Hwy|Parkway|Pkwy)(?![A-Za-z0-9_])"
+    },
+    {
+      "check": "",
+      "cls": "PLACE",
+      "flags": "i",
+      "group": 0,
+      "id": "R-ADDR-POBOX",
+      "note": "post office box",
+      "pattern": "(?<![A-Za-z0-9_])P\\.?[ ]?O\\.?[ ]?Box[ ]+[0-9]+(?![A-Za-z0-9_])"
+    },
+    {
+      "check": "",
+      "cls": "ORG",
+      "flags": "",
+      "group": 0,
+      "id": "R-ORG-SUFFIX",
+      "note": "capitalised words then an organisation noun",
+      "pattern": "(?<![A-Za-z0-9_])(?:(?:[A-Z][A-Za-z'\\u2019-]*|St\\.|Mt\\.)[ ]+){1,4}(?:Hospitals?|Clinics?|Medical[ ]Cent(?:er|re)|Health[ ]Cent(?:er|re)|Health[ ]System|Healthcare|Institute|University|College|Foundation|Laborator(?:y|ies)|Pharmacy|Hospice|Surgery)(?![A-Za-z0-9_])"
+    },
+    {
+      "check": "",
+      "cls": "ORG",
+      "flags": "",
+      "group": 0,
+      "id": "R-ORG-OF",
+      "note": "University of X and the like",
+      "pattern": "(?<![A-Za-z0-9_])(?:University|College|Institute|Hospital)[ ]+of[ ]+[A-Z][A-Za-z'\\u2019-]*(?:[ ]+[A-Z][A-Za-z'\\u2019-]*){0,3}(?![A-Za-z0-9_])"
+    }
+  ],
+  "unit_followers": [
+    "mg",
+    "mcg",
+    "ug",
+    "ml",
+    "kg",
+    "g",
+    "cm",
+    "mm",
+    "m",
+    "iu",
+    "u",
+    "unit",
+    "units",
+    "bpm",
+    "ms",
+    "hz",
+    "mmhg",
+    "mmol",
+    "x",
+    "%",
+    "day",
+    "days",
+    "week",
+    "weeks",
+    "wk",
+    "wks",
+    "month",
+    "months",
+    "mo",
+    "mos",
+    "year",
+    "years",
+    "yr",
+    "yrs",
+    "y",
+    "hour",
+    "hours",
+    "hr",
+    "hrs",
+    "h",
+    "min"
+  ]
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-qa"
+version = "0.1.0"
+description = "Genoarch quality gate (SL10) release-1 slice: criterion registry, verdict engine, golden-case comparison, leakage record, wording checks (research use only)"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.5", "genoarch-schema"]  # pydantic floor is the repository's own; tested with pydantic 2.14.4 only (UNVERIFIED for older versions)
+
+[project.optional-dependencies]
+# tests and tooling only (the floors are the major versions the tests ran with); the package itself imports pydantic and genoarch_schema only
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[project.scripts]
+genoarch-qa = "genoarch_qa.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["genoarch_qa*"]
+
+[tool.setuptools.package-data]
+genoarch_qa = ["data/*.json", "schemas/*.json"]

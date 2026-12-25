@@ -1,0 +1,19 @@
+# CODEOWNERS: who must review a change to a path. GitHub reads this file from the repository root, docs/ or .github/.
+#
+# These are the owner-only paths of review tier 0 (ENG01 section 5). The owner is the public GitHub account named in the
+# repository URL. The file does nothing on its own: the branch ruleset must also switch on "Require review from Code Owners"
+# (owner step, ENG-003; run scripts/owner_settings_checklist.py for the list).
+#
+# One account cannot approve its own pull request. Until a second identity exists (ENG01 section 5, "Agent identity"), an
+# owner-only change is merged by the owner through the ruleset's bypass list, after the checks are green.
+#
+# Tier 0 also covers things that have no fixed path yet: settings, secrets, billing, terms and legal wording, domain and DNS,
+# the licence register and seed, the research-use-only text, calibration and evaluation numbers, golden snapshots and
+# thresholds. When one of them gets a file, add a line for it here in the same pull request.
+#
+# The last matching pattern wins. There is no catch-all line on purpose: only tier 0 paths need the owner by rule.
+/.github/workflows/**  @ilkimaydar
+/db/migrations/**      @ilkimaydar
+/web/**                @ilkimaydar
+/web/data/**           @ilkimaydar
+/CODEOWNERS            @ilkimaydar

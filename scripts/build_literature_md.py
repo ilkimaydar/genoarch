@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from validate_literature import TOPICS, link_url  # noqa: E402
+from validate_literature import TOPICS, link_url, normalise_doi  # noqa: E402
 
 TOPIC_LABELS = {
     "RESOURCES": "Ontologies and resources",
@@ -56,8 +56,18 @@ def esc(text: str) -> str:
 
 
 def dest(url: str) -> str:
-    """A URL as a Markdown link destination (parentheses percent-encoded; the address is the same)."""
-    return url.replace("(", "%28").replace(")", "%29")
+    """A URL as a Markdown link destination, written exactly as it is.
+
+    CommonMark takes a balanced pair of parentheses inside a destination, as in a DOI such as 10.1016/S2589-7500(23)00225-X, so the
+    address is not rewritten. A destination whose parentheses are not balanced goes between angle brackets, which accept any
+    parenthesis. Spaces, angle brackets and backslashes never occur here: link_url has already percent-encoded them.
+    """
+    depth = 0
+    for ch in url:
+        depth += (ch == "(") - (ch == ")")
+        if depth < 0:
+            break
+    return url if depth == 0 else f"<{url}>"
 
 
 def slug(text: str) -> str:
@@ -80,6 +90,7 @@ def citation_tail(e: dict) -> str:
 
 
 def entry_line(e: dict) -> str:
+    e = {**e, "doi": normalise_doi(str(e.get("doi") or ""))}  # an encoded spelling in the data would otherwise be encoded a second time
     doi_url, pm_url, pmc_url, ax_url = (link_url(k, e) for k in ("doi", "pubmed", "pmc", "arxiv"))
     title_url = doi_url or pm_url or ax_url
     title = esc(e["title"])

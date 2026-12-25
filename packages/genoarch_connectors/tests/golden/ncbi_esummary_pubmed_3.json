@@ -1,0 +1,135 @@
+{
+  "content_hash": "sha256:6dadc7a2593ccca7dffe2b61aa6c642cabe6675efdaae8ebd97ae1f438ac5d95",
+  "db": "pubmed",
+  "endpoint": "ncbi.esummary",
+  "licence_class": "B",
+  "licence_note": "A4 section 2.9 says public domain; CE-065 sets class B because abstracts may be publisher copyright. Class B is used.",
+  "licence_taint": null,
+  "missing_ids": [],
+  "origin": "replay:RECORDED:2026-12-23",
+  "query": "db=pubmed&id=43163207%2C43139897%2C43085943&retmode=json&tool=udp-research",
+  "records": [
+    {
+      "authors": [
+        "Carati F",
+        "Urizar E",
+        "Bouysran Y",
+        "Reggiani C",
+        "You-Hout T",
+        "Cugnon G",
+        "Dubois F",
+        "Verboogen L",
+        "Hanna N",
+        "Arnaud P",
+        "Verstraeten A",
+        "Van Den Heuvel LJF",
+        "Mosquera LM",
+        "Lenaerts T",
+        "De Paepe A",
+        "De Backer J",
+        "Jondeau G",
+        "Coucke PJ",
+        "Loeys B",
+        "Boileau C",
+        "Alderweireldt R",
+        "Smits G"
+      ],
+      "doi": "10.1093/narmme/ugag049",
+      "epubdate": "2026 Nov 10",
+      "full_journal_name": "NAR molecular medicine",
+      "has_abstract": true,
+      "issue": "4",
+      "languages": [
+        "eng"
+      ],
+      "pages": "ugag049",
+      "pmc_ref_count": 67,
+      "pmcid": "PMC13848477",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "pubdate": "2026 Oct",
+      "retracted": false,
+      "source": "NAR Mol Med",
+      "title": "Leveraging the importance of amino acid's type to improve the prediction of missense pathogenicity.",
+      "uid": "43163207",
+      "volume": "3"
+    },
+    {
+      "authors": [
+        "Yao Q",
+        "Pan Z",
+        "Tian L",
+        "Kong W",
+        "Liu H",
+        "Zhu J",
+        "Zhou Z",
+        "Liu X",
+        "Ma B",
+        "Jiang W",
+        "Wang K"
+      ],
+      "doi": "10.1038/s44321-026-00571-w",
+      "epubdate": "2026 Dec 4",
+      "full_journal_name": "EMBO molecular medicine",
+      "has_abstract": true,
+      "issue": "",
+      "languages": [
+        "eng"
+      ],
+      "pages": "",
+      "pmc_ref_count": null,
+      "pmcid": null,
+      "pub_types": [
+        "Journal Article"
+      ],
+      "pubdate": "2026 Dec 4",
+      "retracted": false,
+      "source": "EMBO Mol Med",
+      "title": "Mature iPSC-derived vascular smooth muscle cells reveal a role for STAT1 in phenotypic switching in Marfan syndrome.",
+      "uid": "43139897",
+      "volume": ""
+    },
+    {
+      "authors": [
+        "Tominaga K",
+        "Tanaka N",
+        "Hayashi Y",
+        "Kadoya M",
+        "Yagi H",
+        "Aono-Setoguchi H",
+        "Takeda N",
+        "Takeda N",
+        "Mikata T"
+      ],
+      "doi": "10.2169/internalmedicine.8176-26",
+      "epubdate": "2026 Nov 26",
+      "full_journal_name": "Internal medicine (Tokyo, Japan)",
+      "has_abstract": true,
+      "issue": "",
+      "languages": [
+        "eng"
+      ],
+      "pages": "",
+      "pmc_ref_count": null,
+      "pmcid": null,
+      "pub_types": [
+        "Journal Article"
+      ],
+      "pubdate": "2026 Nov 26",
+      "retracted": false,
+      "source": "Intern Med",
+      "title": "Dual Molecular Diagnosis of Myotonic Dystrophy Type 1 and Marfan Syndrome in a Patient with Composite Neuromuscular and Aortic Manifestations.",
+      "uid": "43085943",
+      "volume": ""
+    }
+  ],
+  "release": null,
+  "request_key": "rk1:e1db79c6dbb1537d5e2534285022d676bd5dd0b4da020e8cd4b8de5c88620c80",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 3,
+  "source": "NCBI E-utilities: PubMed",
+  "terms_note": "NLM terms apply (L02A-51). Abstracts may be publisher copyright (CE-065), so this package drops abstracts and affiliations. A4 says `tool` and `email` are required by policy; the project sends no email, so how NCBI treats that is UNVERIFIED.",
+  "total_count": 3,
+  "truncated": false
+}

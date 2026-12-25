@@ -1,0 +1,3978 @@
+{
+ "cases": [
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "contig-bare",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "contig-chr",
+   "input": {
+    "alt": "T",
+    "contig": "chr7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "contig-CHR",
+   "input": {
+    "alt": "T",
+    "contig": "CHR7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "contig-Chr",
+   "input": {
+    "alt": "T",
+    "contig": "Chr7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "A",
+    "build": null,
+    "contig": "X",
+    "key": "X-2000000-G-A",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "ok": true,
+    "pos": 2000000,
+    "ref": "G",
+    "variant_class": "snv"
+   },
+   "id": "contig-chrX",
+   "input": {
+    "alt": "A",
+    "contig": "chrX",
+    "pos": 2000000,
+    "ref": "G"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "A",
+    "build": null,
+    "contig": "X",
+    "key": "X-2000000-G-A",
+    "notes": [],
+    "ok": true,
+    "pos": 2000000,
+    "ref": "G",
+    "variant_class": "snv"
+   },
+   "id": "contig-x-lower",
+   "input": {
+    "alt": "A",
+    "contig": "x",
+    "pos": 2000000,
+    "ref": "G"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "C",
+    "build": null,
+    "contig": "Y",
+    "key": "Y-3000000-A-C",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "ok": true,
+    "pos": 3000000,
+    "ref": "A",
+    "variant_class": "snv"
+   },
+   "id": "contig-chrY",
+   "input": {
+    "alt": "C",
+    "contig": "chrY",
+    "pos": 3000000,
+    "ref": "A"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "G",
+    "build": null,
+    "contig": "MT",
+    "key": "MT-5000-A-G",
+    "notes": [
+     "MITO_ALIAS_TO_MT"
+    ],
+    "ok": true,
+    "pos": 5000,
+    "ref": "A",
+    "variant_class": "snv"
+   },
+   "id": "contig-M",
+   "input": {
+    "alt": "G",
+    "contig": "M",
+    "pos": 5000,
+    "ref": "A"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "G",
+    "build": null,
+    "contig": "MT",
+    "key": "MT-5000-A-G",
+    "notes": [],
+    "ok": true,
+    "pos": 5000,
+    "ref": "A",
+    "variant_class": "snv"
+   },
+   "id": "contig-MT",
+   "input": {
+    "alt": "G",
+    "contig": "MT",
+    "pos": 5000,
+    "ref": "A"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "G",
+    "build": null,
+    "contig": "MT",
+    "key": "MT-5000-A-G",
+    "notes": [
+     "CHR_PREFIX_STRIPPED",
+     "MITO_ALIAS_TO_MT"
+    ],
+    "ok": true,
+    "pos": 5000,
+    "ref": "A",
+    "variant_class": "snv"
+   },
+   "id": "contig-chrM",
+   "input": {
+    "alt": "G",
+    "contig": "chrM",
+    "pos": 5000,
+    "ref": "A"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "G",
+    "build": null,
+    "contig": "MT",
+    "key": "MT-5000-A-G",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "ok": true,
+    "pos": 5000,
+    "ref": "A",
+    "variant_class": "snv"
+   },
+   "id": "contig-chrMT",
+   "input": {
+    "alt": "G",
+    "contig": "chrMT",
+    "pos": 5000,
+    "ref": "A"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "G",
+    "build": null,
+    "contig": "MT",
+    "key": "MT-5000-A-G",
+    "notes": [],
+    "ok": true,
+    "pos": 5000,
+    "ref": "A",
+    "variant_class": "snv"
+   },
+   "id": "contig-mt-lower",
+   "input": {
+    "alt": "G",
+    "contig": "mt",
+    "pos": 5000,
+    "ref": "A"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-leading-zero",
+   "input": {
+    "alt": "T",
+    "contig": "chr07",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-23",
+   "input": {
+    "alt": "T",
+    "contig": "23",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-chr23",
+   "input": {
+    "alt": "T",
+    "contig": "chr23",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-0",
+   "input": {
+    "alt": "T",
+    "contig": "0",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-scaffold",
+   "input": {
+    "alt": "T",
+    "contig": "chrUn_KI270302v1",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-gl",
+   "input": {
+    "alt": "T",
+    "contig": "GL000191.1",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-hla",
+   "input": {
+    "alt": "T",
+    "contig": "HLA-A*01:01:01:01",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-leading-space",
+   "input": {
+    "alt": "T",
+    "contig": " 7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-trailing-space",
+   "input": {
+    "alt": "T",
+    "contig": "7 ",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-empty",
+   "input": {
+    "alt": "T",
+    "contig": "",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-chr-only",
+   "input": {
+    "alt": "T",
+    "contig": "chr",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-accession",
+   "input": {
+    "alt": "T",
+    "contig": "NC_000007.14",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_CONTIG_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-plus",
+   "input": {
+    "alt": "T",
+    "contig": "+7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_INPUT_TYPE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-type-int",
+   "input": {
+    "alt": "T",
+    "contig": 7,
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_INPUT_TYPE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "contig-type-none",
+   "input": {
+    "alt": "T",
+    "contig": null,
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": "GRCh38",
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [
+     "BUILD_TAG_NORMALISED",
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "build-hg38",
+   "input": {
+    "alt": "T",
+    "contig": "chr7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {
+    "build": "hg38"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": "GRCh38",
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "build-GRCh38",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {
+    "build": "GRCh38"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": "GRCh37",
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [
+     "BUILD_TAG_NORMALISED"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "build-grch37-lower",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {
+    "build": "grch37"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": "GRCh37",
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [
+     "BUILD_TAG_NORMALISED"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "build-hg19",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {
+    "build": "hg19"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": "GRCh38",
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [
+     "BUILD_TAG_NORMALISED"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "build-GRCh38-patch",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {
+    "build": "GRCh38.p14"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_BUILD_UNSUPPORTED",
+    "notes": [],
+    "ok": false
+   },
+   "id": "build-chm13",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {
+    "build": "T2T-CHM13v2.0"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_BUILD_UNSUPPORTED",
+    "notes": [],
+    "ok": false
+   },
+   "id": "build-hg18",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {
+    "build": "hg18"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_BUILD_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "build-b37",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {
+    "build": "b37"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_BUILD_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "build-empty",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {
+    "build": ""
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_BUILD_UNKNOWN",
+    "notes": [],
+    "ok": false
+   },
+   "id": "build-type-int",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {
+    "build": 38
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "G",
+    "build": "GRCh37",
+    "contig": "MT",
+    "key": "MT-5000-A-G",
+    "notes": [
+     "BUILD_TAG_NORMALISED",
+     "CHR_PREFIX_STRIPPED",
+     "MITO_ALIAS_TO_MT",
+     "MT_UCSC_HG19_TAG"
+    ],
+    "ok": true,
+    "pos": 5000,
+    "ref": "A",
+    "variant_class": "snv"
+   },
+   "id": "build-mt-hg19",
+   "input": {
+    "alt": "G",
+    "contig": "chrM",
+    "pos": 5000,
+    "ref": "A"
+   },
+   "options": {
+    "build": "hg19"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_POS_INVALID",
+    "notes": [],
+    "ok": false
+   },
+   "id": "pos-zero",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 0,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_POS_INVALID",
+    "notes": [],
+    "ok": false
+   },
+   "id": "pos-negative",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": -1,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_POS_INVALID",
+    "notes": [],
+    "ok": false
+   },
+   "id": "pos-too-large",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 10000000000,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-9999999999-C-T",
+    "notes": [],
+    "ok": true,
+    "pos": 9999999999,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "pos-max",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 9999999999,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_INPUT_TYPE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "pos-bool",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": true,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_INPUT_TYPE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "pos-float",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100.0,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_INPUT_TYPE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "pos-string",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": "100",
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-1-C-T",
+    "notes": [],
+    "ok": true,
+    "pos": 1,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "pos-zero-based-0",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 0,
+    "ref": "C"
+   },
+   "options": {
+    "zero_based": true
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100-C-T",
+    "notes": [],
+    "ok": true,
+    "pos": 100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "pos-zero-based-99",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 99,
+    "ref": "C"
+   },
+   "options": {
+    "zero_based": true
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_POS_INVALID",
+    "notes": [],
+    "ok": false
+   },
+   "id": "pos-zero-based-negative",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": -1,
+    "ref": "C"
+   },
+   "options": {
+    "zero_based": true
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": "GRCh38",
+    "contig": "7",
+    "key": "7-159345973-C-T",
+    "notes": [],
+    "ok": true,
+    "pos": 159345973,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "pos-end-of-chr7-grch38",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 159345973,
+    "ref": "C"
+   },
+   "options": {
+    "build": "GRCh38"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": "GRCh38",
+    "code": "E_POS_OUT_OF_RANGE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "pos-past-end-chr7-grch38",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 159345974,
+    "ref": "C"
+   },
+   "options": {
+    "build": "GRCh38"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": "GRCh38",
+    "code": "E_POS_OUT_OF_RANGE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "pos-ref-spans-end",
+   "input": {
+    "alt": "C",
+    "contig": "7",
+    "pos": 159345973,
+    "ref": "CA"
+   },
+   "options": {
+    "build": "GRCh38"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-159345974-C-T",
+    "notes": [],
+    "ok": true,
+    "pos": 159345974,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "pos-past-end-no-build",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 159345974,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "G",
+    "build": "GRCh38",
+    "contig": "MT",
+    "key": "MT-16569-A-G",
+    "notes": [],
+    "ok": true,
+    "pos": 16569,
+    "ref": "A",
+    "variant_class": "snv"
+   },
+   "id": "pos-mt-end",
+   "input": {
+    "alt": "G",
+    "contig": "MT",
+    "pos": 16569,
+    "ref": "A"
+   },
+   "options": {
+    "build": "GRCh38"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": "GRCh38",
+    "code": "E_POS_OUT_OF_RANGE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "pos-mt-past-end",
+   "input": {
+    "alt": "G",
+    "contig": "MT",
+    "pos": 16570,
+    "ref": "A"
+   },
+   "options": {
+    "build": "GRCh38"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": "GRCh37",
+    "code": "E_POS_OUT_OF_RANGE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "pos-chr7-grch37-past-end",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 159300000,
+    "ref": "C"
+   },
+   "options": {
+    "build": "GRCh37"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": "GRCh38",
+    "contig": "7",
+    "key": "7-159300000-C-T",
+    "notes": [],
+    "ok": true,
+    "pos": 159300000,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "pos-chr7-grch38-inside",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 159300000,
+    "ref": "C"
+   },
+   "options": {
+    "build": "GRCh38"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [
+     "ALLELES_UPPERCASED"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "allele-lower",
+   "input": {
+    "alt": "t",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "c"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_ALLELE_AMBIGUOUS_BASE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "allele-ref-N",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "N"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_ALLELE_AMBIGUOUS_BASE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "allele-alt-R",
+   "input": {
+    "alt": "R",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_ALLELE_INVALID",
+    "notes": [],
+    "ok": false
+   },
+   "id": "allele-U",
+   "input": {
+    "alt": "U",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_ALLELE_INVALID",
+    "notes": [],
+    "ok": false
+   },
+   "id": "allele-digit",
+   "input": {
+    "alt": "1",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_ALLELE_EMPTY",
+    "notes": [],
+    "ok": false
+   },
+   "id": "allele-ref-empty",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": ""
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_ALLELE_EMPTY",
+    "notes": [],
+    "ok": false
+   },
+   "id": "allele-alt-empty",
+   "input": {
+    "alt": "",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_NO_ALT",
+    "notes": [],
+    "ok": false
+   },
+   "id": "alt-dot",
+   "input": {
+    "alt": ".",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_SPANNING_DELETION",
+    "notes": [],
+    "ok": false
+   },
+   "id": "alt-star",
+   "input": {
+    "alt": "*",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_SYMBOLIC_ALLELE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "alt-symbolic-del",
+   "input": {
+    "alt": "<DEL>",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_SYMBOLIC_ALLELE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "alt-symbolic-star",
+   "input": {
+    "alt": "<*>",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_SYMBOLIC_ALLELE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "alt-symbolic-nonref",
+   "input": {
+    "alt": "<NON_REF>",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_SYMBOLIC_ALLELE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "alt-symbolic-mei",
+   "input": {
+    "alt": "<INS:ME:ALU>",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_BREAKEND",
+    "notes": [],
+    "ok": false
+   },
+   "id": "alt-breakend-1",
+   "input": {
+    "alt": "G]7:100]",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_BREAKEND",
+    "notes": [],
+    "ok": false
+   },
+   "id": "alt-breakend-2",
+   "input": {
+    "alt": "]7:100]G",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_BREAKEND",
+    "notes": [],
+    "ok": false
+   },
+   "id": "alt-breakend-3",
+   "input": {
+    "alt": "G[7:100[",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_BREAKEND",
+    "notes": [],
+    "ok": false
+   },
+   "id": "alt-breakend-4",
+   "input": {
+    "alt": "[7:100[G",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_BREAKEND",
+    "notes": [],
+    "ok": false
+   },
+   "id": "alt-breakend-5",
+   "input": {
+    "alt": ".A",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_BREAKEND",
+    "notes": [],
+    "ok": false
+   },
+   "id": "alt-breakend-6",
+   "input": {
+    "alt": "A.",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_NOT_A_VARIANT",
+    "notes": [],
+    "ok": false
+   },
+   "id": "same-allele",
+   "input": {
+    "alt": "C",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_NOT_A_VARIANT",
+    "notes": [
+     "ALLELES_UPPERCASED"
+    ],
+    "ok": false
+   },
+   "id": "same-allele-case",
+   "input": {
+    "alt": "C",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "c"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_ALLELE_TOO_LONG",
+    "notes": [],
+    "ok": false
+   },
+   "id": "allele-too-long-raw",
+   "input": {
+    "alt": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "A"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "TGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-A-TGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "A",
+    "variant_class": "indel"
+   },
+   "id": "allele-50-ok",
+   "input": {
+    "alt": "TGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "A"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_ALLELE_TOO_LONG",
+    "notes": [],
+    "ok": false
+   },
+   "id": "allele-51-too-long",
+   "input": {
+    "alt": "TGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "A"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000160-C-T",
+    "notes": [
+     "TRIMMED_COMMON_BASES"
+    ],
+    "ok": true,
+    "pos": 100000160,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "allele-long-trims-to-snv",
+   "input": {
+    "alt": "ACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTT",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "ACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTC"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [
+     "TRIMMED_COMMON_BASES"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "trim-right-snv",
+   "input": {
+    "alt": "TA",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "CA"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000101-C-T",
+    "notes": [
+     "TRIMMED_COMMON_BASES"
+    ],
+    "ok": true,
+    "pos": 100000101,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "trim-left-snv",
+   "input": {
+    "alt": "AT",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "AC"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000101-C-T",
+    "notes": [
+     "TRIMMED_COMMON_BASES"
+    ],
+    "ok": true,
+    "pos": 100000101,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "trim-both",
+   "input": {
+    "alt": "ATG",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "ACG"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "G",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-GC-G",
+    "notes": [
+     "TRIMMED_COMMON_BASES"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "GC",
+    "variant_class": "deletion"
+   },
+   "id": "trim-deletion",
+   "input": {
+    "alt": "GA",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "GCA"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "CA",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000101-C-CA",
+    "notes": [
+     "TRIMMED_COMMON_BASES"
+    ],
+    "ok": true,
+    "pos": 100000101,
+    "ref": "C",
+    "variant_class": "insertion"
+   },
+   "id": "trim-insertion",
+   "input": {
+    "alt": "GCA",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "GC"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "GT",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-AC-GT",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "AC",
+    "variant_class": "mnv"
+   },
+   "id": "mnv",
+   "input": {
+    "alt": "GT",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "AC"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "TT",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000101-CG-TT",
+    "notes": [
+     "TRIMMED_COMMON_BASES"
+    ],
+    "ok": true,
+    "pos": 100000101,
+    "ref": "CG",
+    "variant_class": "mnv"
+   },
+   "id": "mnv-partial",
+   "input": {
+    "alt": "ATT",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "ACG"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "G",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-AT-G",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "AT",
+    "variant_class": "indel"
+   },
+   "id": "delins-1",
+   "input": {
+    "alt": "G",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "AT"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "GT",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-A-GT",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "A",
+    "variant_class": "indel"
+   },
+   "id": "delins-2",
+   "input": {
+    "alt": "GT",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "A"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "C",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-CA-C",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "CA",
+    "variant_class": "deletion"
+   },
+   "id": "deletion-anchored",
+   "input": {
+    "alt": "C",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "CA"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "C",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-CAA-C",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "CAA",
+    "variant_class": "deletion"
+   },
+   "id": "deletion-long-anchored",
+   "input": {
+    "alt": "C",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "CAA"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "CAT",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-C-CAT",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "insertion"
+   },
+   "id": "insertion-anchored",
+   "input": {
+    "alt": "CAT",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_ALIGNMENT_UNVERIFIED",
+    "notes": [],
+    "ok": false
+   },
+   "id": "indel-needs-alignment-ins",
+   "input": {
+    "alt": "AA",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "A"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_ALIGNMENT_UNVERIFIED",
+    "notes": [],
+    "ok": false
+   },
+   "id": "indel-needs-alignment-del",
+   "input": {
+    "alt": "A",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "AA"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_ALIGNMENT_UNVERIFIED",
+    "notes": [],
+    "ok": false
+   },
+   "id": "indel-needs-alignment-multibase",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "CTT"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "G",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-GA-G",
+    "notes": [
+     "TRIMMED_COMMON_BASES"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "GA",
+    "variant_class": "deletion"
+   },
+   "id": "trim-then-anchored-deletion",
+   "input": {
+    "alt": "GA",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "GAA"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "GA",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-G-GA",
+    "notes": [
+     "TRIMMED_COMMON_BASES"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "G",
+    "variant_class": "insertion"
+   },
+   "id": "trim-then-anchored-insertion",
+   "input": {
+    "alt": "GAAA",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "GAA"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "asserted",
+    "alt": "AA",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-A-AA",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "A",
+    "variant_class": "insertion"
+   },
+   "id": "indel-asserted-ins",
+   "input": {
+    "alt": "AA",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "A"
+   },
+   "options": {
+    "assume_left_aligned": true
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "asserted",
+    "alt": "A",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-AA-A",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "AA",
+    "variant_class": "deletion"
+   },
+   "id": "indel-asserted-del",
+   "input": {
+    "alt": "A",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "AA"
+   },
+   "options": {
+    "assume_left_aligned": true
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "reference",
+    "alt": "C",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000009-CT-C",
+    "notes": [
+     "LEFT_ALIGNED"
+    ],
+    "ok": true,
+    "pos": 100000009,
+    "ref": "CT",
+    "variant_class": "deletion"
+   },
+   "id": "ref-deletion-right-end",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000014,
+    "ref": "TT"
+   },
+   "options": {
+    "reference": "ref7"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "C",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000009-CT-C",
+    "notes": [],
+    "ok": true,
+    "pos": 100000009,
+    "ref": "CT",
+    "variant_class": "deletion"
+   },
+   "id": "ref-deletion-left-end",
+   "input": {
+    "alt": "C",
+    "contig": "7",
+    "pos": 100000009,
+    "ref": "CT"
+   },
+   "options": {
+    "reference": "ref7"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "reference",
+    "alt": "C",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000009-CT-C",
+    "notes": [
+     "LEFT_ALIGNED"
+    ],
+    "ok": true,
+    "pos": 100000009,
+    "ref": "CT",
+    "variant_class": "deletion"
+   },
+   "id": "ref-deletion-middle",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000012,
+    "ref": "TT"
+   },
+   "options": {
+    "reference": "ref7"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "reference",
+    "alt": "CT",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000009-C-CT",
+    "notes": [
+     "LEFT_ALIGNED"
+    ],
+    "ok": true,
+    "pos": 100000009,
+    "ref": "C",
+    "variant_class": "insertion"
+   },
+   "id": "ref-insertion-right-end",
+   "input": {
+    "alt": "TT",
+    "contig": "7",
+    "pos": 100000015,
+    "ref": "T"
+   },
+   "options": {
+    "reference": "ref7"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "reference",
+    "alt": "CCA",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000018-C-CCA",
+    "notes": [
+     "LEFT_ALIGNED"
+    ],
+    "ok": true,
+    "pos": 100000018,
+    "ref": "C",
+    "variant_class": "insertion"
+   },
+   "id": "ref-insertion-dinucleotide",
+   "input": {
+    "alt": "ACA",
+    "contig": "7",
+    "pos": 100000026,
+    "ref": "A"
+   },
+   "options": {
+    "reference": "ref7"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "reference",
+    "alt": "C",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000018-CCA-C",
+    "notes": [
+     "LEFT_ALIGNED"
+    ],
+    "ok": true,
+    "pos": 100000018,
+    "ref": "CCA",
+    "variant_class": "deletion"
+   },
+   "id": "ref-deletion-dinucleotide",
+   "input": {
+    "alt": "A",
+    "contig": "7",
+    "pos": 100000024,
+    "ref": "ACA"
+   },
+   "options": {
+    "reference": "ref7"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "reference",
+    "alt": "C",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000009-CT-C",
+    "notes": [
+     "LEFT_ALIGNED"
+    ],
+    "ok": true,
+    "pos": 100000009,
+    "ref": "CT",
+    "variant_class": "deletion"
+   },
+   "id": "ref-masked-lowercase",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000014,
+    "ref": "TT"
+   },
+   "options": {
+    "reference": "ref7_masked"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000009-C-T",
+    "notes": [],
+    "ok": true,
+    "pos": 100000009,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "ref-snv-checked",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000009,
+    "ref": "C"
+   },
+   "options": {
+    "reference": "ref7"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_REF_MISMATCH",
+    "notes": [],
+    "ok": false
+   },
+   "id": "ref-mismatch",
+   "input": {
+    "alt": "A",
+    "contig": "7",
+    "pos": 100000009,
+    "ref": "G"
+   },
+   "options": {
+    "reference": "ref7"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_REFERENCE_UNAVAILABLE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "ref-unavailable-outside-window",
+   "input": {
+    "alt": "AA",
+    "contig": "7",
+    "pos": 100000500,
+    "ref": "A"
+   },
+   "options": {
+    "reference": "ref7"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_REFERENCE_UNAVAILABLE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "ref-wrong-contig",
+   "input": {
+    "alt": "T",
+    "contig": "X",
+    "pos": 100000014,
+    "ref": "TT"
+   },
+   "options": {
+    "reference": "ref7"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "build": null,
+    "code": "E_LEFT_ALIGNMENT_LIMIT",
+    "notes": [],
+    "ok": false
+   },
+   "id": "ref-left-limit-at-contig-start",
+   "input": {
+    "alt": "AA",
+    "contig": "1",
+    "pos": 3,
+    "ref": "A"
+   },
+   "options": {
+    "reference": "ref1"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "C",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000009-CT-C",
+    "notes": [],
+    "ok": true,
+    "pos": 100000009,
+    "ref": "CT",
+    "variant_class": "deletion"
+   },
+   "id": "ref-already-left-aligned-needs-no-shift",
+   "input": {
+    "alt": "C",
+    "contig": "7",
+    "pos": 100000009,
+    "ref": "CT"
+   },
+   "options": {
+    "assume_left_aligned": true,
+    "reference": "ref7"
+   }
+  },
+  {
+   "call": "normalise_variant",
+   "expect": {
+    "alignment": "reference",
+    "alt": "C",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000009-CT-C",
+    "notes": [
+     "LEFT_ALIGNED"
+    ],
+    "ok": true,
+    "pos": 100000009,
+    "ref": "CT",
+    "variant_class": "deletion"
+   },
+   "id": "ref-wins-over-assertion",
+   "input": {
+    "alt": "T",
+    "contig": "7",
+    "pos": 100000014,
+    "ref": "TT"
+   },
+   "options": {
+    "assume_left_aligned": true,
+    "reference": "ref7"
+   }
+  },
+  {
+   "call": "split_multiallelic",
+   "expect": {
+    "results": [
+     {
+      "alignment": "not_needed",
+      "alt": "T",
+      "build": null,
+      "contig": "7",
+      "key": "7-100000100-C-T",
+      "notes": [],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "C",
+      "variant_class": "snv"
+     },
+     {
+      "alignment": "not_needed",
+      "alt": "G",
+      "build": null,
+      "contig": "7",
+      "key": "7-100000100-C-G",
+      "notes": [],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "C",
+      "variant_class": "snv"
+     }
+    ],
+    "unique_keys": [
+     "7-100000100-C-G",
+     "7-100000100-C-T"
+    ]
+   },
+   "id": "multi-two-snv",
+   "input": {
+    "alts": "T,G",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "split_multiallelic",
+   "expect": {
+    "results": [
+     {
+      "alignment": "not_needed",
+      "alt": "C",
+      "build": null,
+      "contig": "7",
+      "key": "7-100000100-CA-C",
+      "notes": [],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "CA",
+      "variant_class": "deletion"
+     },
+     {
+      "alignment": "not_needed",
+      "alt": "CA",
+      "build": null,
+      "contig": "7",
+      "key": "7-100000100-C-CA",
+      "notes": [
+       "TRIMMED_COMMON_BASES"
+      ],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "C",
+      "variant_class": "insertion"
+     },
+     {
+      "alignment": "not_needed",
+      "alt": "T",
+      "build": null,
+      "contig": "7",
+      "key": "7-100000100-CA-T",
+      "notes": [],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "CA",
+      "variant_class": "indel"
+     }
+    ],
+    "unique_keys": [
+     "7-100000100-C-CA",
+     "7-100000100-CA-C",
+     "7-100000100-CA-T"
+    ]
+   },
+   "id": "multi-mixed",
+   "input": {
+    "alts": "C,CAA,T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "CA"
+   },
+   "options": {}
+  },
+  {
+   "call": "split_multiallelic",
+   "expect": {
+    "results": [
+     {
+      "alignment": "not_needed",
+      "alt": "T",
+      "build": null,
+      "contig": "7",
+      "key": "7-100000100-C-T",
+      "notes": [],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "C",
+      "variant_class": "snv"
+     },
+     {
+      "build": null,
+      "code": "E_SPANNING_DELETION",
+      "notes": [],
+      "ok": false
+     }
+    ],
+    "unique_keys": [
+     "7-100000100-C-T"
+    ]
+   },
+   "id": "multi-with-star",
+   "input": {
+    "alts": "T,*",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "split_multiallelic",
+   "expect": {
+    "results": [
+     {
+      "alignment": "not_needed",
+      "alt": "T",
+      "build": null,
+      "contig": "7",
+      "key": "7-100000100-C-T",
+      "notes": [],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "C",
+      "variant_class": "snv"
+     },
+     {
+      "build": null,
+      "code": "E_SYMBOLIC_ALLELE",
+      "notes": [],
+      "ok": false
+     }
+    ],
+    "unique_keys": [
+     "7-100000100-C-T"
+    ]
+   },
+   "id": "multi-with-symbolic",
+   "input": {
+    "alts": "T,<*>",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "split_multiallelic",
+   "expect": {
+    "results": [
+     {
+      "build": null,
+      "code": "E_NO_ALT",
+      "notes": [],
+      "ok": false
+     }
+    ],
+    "unique_keys": []
+   },
+   "id": "multi-dot",
+   "input": {
+    "alts": ".",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "split_multiallelic",
+   "expect": {
+    "results": [
+     {
+      "alignment": "not_needed",
+      "alt": "T",
+      "build": null,
+      "contig": "7",
+      "key": "7-100000100-C-T",
+      "notes": [],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "C",
+      "variant_class": "snv"
+     },
+     {
+      "alignment": "not_needed",
+      "alt": "T",
+      "build": null,
+      "contig": "7",
+      "key": "7-100000100-C-T",
+      "notes": [],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "C",
+      "variant_class": "snv"
+     }
+    ],
+    "unique_keys": [
+     "7-100000100-C-T"
+    ]
+   },
+   "id": "multi-duplicate",
+   "input": {
+    "alts": "T,T",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "split_multiallelic",
+   "expect": {
+    "results": [
+     {
+      "build": null,
+      "code": "E_ALIGNMENT_UNVERIFIED",
+      "notes": [],
+      "ok": false
+     },
+     {
+      "alignment": "not_needed",
+      "alt": "G",
+      "build": null,
+      "contig": "7",
+      "key": "7-100000100-A-G",
+      "notes": [],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "A",
+      "variant_class": "snv"
+     }
+    ],
+    "unique_keys": [
+     "7-100000100-A-G"
+    ]
+   },
+   "id": "multi-needs-alignment",
+   "input": {
+    "alts": "AA,G",
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "A"
+   },
+   "options": {}
+  },
+  {
+   "call": "split_multiallelic",
+   "expect": {
+    "results": [
+     {
+      "build": null,
+      "code": "E_NO_ALT",
+      "notes": [],
+      "ok": false
+     }
+    ],
+    "unique_keys": []
+   },
+   "id": "multi-empty-list",
+   "input": {
+    "alts": [],
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "split_multiallelic",
+   "expect": {
+    "results": [
+     {
+      "alignment": "not_needed",
+      "alt": "T",
+      "build": null,
+      "contig": "7",
+      "key": "7-100000100-C-T",
+      "notes": [],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "C",
+      "variant_class": "snv"
+     },
+     {
+      "alignment": "not_needed",
+      "alt": "G",
+      "build": null,
+      "contig": "7",
+      "key": "7-100000100-C-G",
+      "notes": [],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "C",
+      "variant_class": "snv"
+     }
+    ],
+    "unique_keys": [
+     "7-100000100-C-G",
+     "7-100000100-C-T"
+    ]
+   },
+   "id": "multi-sequence-form",
+   "input": {
+    "alts": [
+     "T",
+     "G"
+    ],
+    "contig": "7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {}
+  },
+  {
+   "call": "split_multiallelic",
+   "expect": {
+    "results": [
+     {
+      "alignment": "not_needed",
+      "alt": "T",
+      "build": "GRCh38",
+      "contig": "7",
+      "key": "7-100000100-C-T",
+      "notes": [
+       "BUILD_TAG_NORMALISED",
+       "CHR_PREFIX_STRIPPED"
+      ],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "C",
+      "variant_class": "snv"
+     },
+     {
+      "alignment": "not_needed",
+      "alt": "G",
+      "build": "GRCh38",
+      "contig": "7",
+      "key": "7-100000100-C-G",
+      "notes": [
+       "BUILD_TAG_NORMALISED",
+       "CHR_PREFIX_STRIPPED"
+      ],
+      "ok": true,
+      "pos": 100000100,
+      "ref": "C",
+      "variant_class": "snv"
+     }
+    ],
+    "unique_keys": [
+     "7-100000100-C-G",
+     "7-100000100-C-T"
+    ]
+   },
+   "id": "multi-chr-and-build",
+   "input": {
+    "alts": "T,G",
+    "contig": "chr7",
+    "pos": 100000100,
+    "ref": "C"
+   },
+   "options": {
+    "build": "hg38"
+   }
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "text-dash",
+   "input": {
+    "text": "chr7-100000100-C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "text-colon",
+   "input": {
+    "text": "7:100000100:C:T"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "G",
+    "build": null,
+    "contig": "MT",
+    "key": "MT-5000-A-G",
+    "notes": [
+     "CHR_PREFIX_STRIPPED",
+     "MITO_ALIAS_TO_MT"
+    ],
+    "ok": true,
+    "pos": 5000,
+    "ref": "A",
+    "variant_class": "snv"
+   },
+   "id": "text-underscore",
+   "input": {
+    "text": "chrM_5000_A_G"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "text-canonical",
+   "input": {
+    "text": "7-100000100-C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "alignment": "not_needed",
+    "alt": "T",
+    "build": "GRCh38",
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [
+     "BUILD_TAG_NORMALISED",
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "text-with-build",
+   "input": {
+    "text": "chr7:100000100:C:T"
+   },
+   "options": {
+    "build": "hg38"
+   }
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "text-mixed-separators",
+   "input": {
+    "text": "7-100000100:C:T"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "text-three-fields",
+   "input": {
+    "text": "7-100000100-C"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "text-five-fields",
+   "input": {
+    "text": "7-100000100-C-T-X"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "text-gt-form",
+   "input": {
+    "text": "7:100000100:C>T"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "build": null,
+    "code": "E_POS_INVALID",
+    "notes": [],
+    "ok": false
+   },
+   "id": "text-nondigit-position",
+   "input": {
+    "text": "7-abc-C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "text-empty-field",
+   "input": {
+    "text": "7--C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "build": null,
+    "code": "E_INPUT_TYPE",
+    "notes": [],
+    "ok": false
+   },
+   "id": "text-not-a-string",
+   "input": {
+    "text": 5
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_key_text",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "text-hgvs-like",
+   "input": {
+    "text": "NC_000007.14:g.100000100C>T"
+   },
+   "options": {}
+  },
+  {
+   "call": "parse_key",
+   "expect": {
+    "alignment": null,
+    "alt": "T",
+    "build": null,
+    "contig": "7",
+    "key": "7-100000100-C-T",
+    "notes": [],
+    "ok": true,
+    "pos": 100000100,
+    "ref": "C",
+    "variant_class": "snv"
+   },
+   "id": "parse-ok",
+   "input": {
+    "text": "7-100000100-C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "parse_key",
+   "expect": {
+    "alignment": null,
+    "alt": "G",
+    "build": null,
+    "contig": "MT",
+    "key": "MT-5000-A-G",
+    "notes": [],
+    "ok": true,
+    "pos": 5000,
+    "ref": "A",
+    "variant_class": "snv"
+   },
+   "id": "parse-mt",
+   "input": {
+    "text": "MT-5000-A-G"
+   },
+   "options": {}
+  },
+  {
+   "call": "parse_key",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "parse-chr-prefix",
+   "input": {
+    "text": "chr7-100000100-C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "parse_key",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "parse-lowercase",
+   "input": {
+    "text": "7-100000100-c-t"
+   },
+   "options": {}
+  },
+  {
+   "call": "parse_key",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "parse-zero-pos",
+   "input": {
+    "text": "7-0-C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "parse_key",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "parse-leading-zero-pos",
+   "input": {
+    "text": "7-0100-C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "parse_key",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "parse-n-allele",
+   "input": {
+    "text": "7-100-N-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "parse_key",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "parse-contig-23",
+   "input": {
+    "text": "23-100-C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "parse_key",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "parse-51-allele",
+   "input": {
+    "text": "7-100-A-GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+   },
+   "options": {}
+  },
+  {
+   "call": "parse_key",
+   "expect": {
+    "alignment": null,
+    "alt": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "build": null,
+    "contig": "7",
+    "key": "7-100-A-GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "notes": [],
+    "ok": true,
+    "pos": 100,
+    "ref": "A",
+    "variant_class": "indel"
+   },
+   "id": "parse-50-allele",
+   "input": {
+    "text": "7-100-A-GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+   },
+   "options": {}
+  },
+  {
+   "call": "parse_key",
+   "expect": {
+    "build": null,
+    "code": "E_KEY_SYNTAX",
+    "notes": [],
+    "ok": false
+   },
+   "id": "parse-not-a-string",
+   "input": {
+    "text": null
+   },
+   "options": {}
+  },
+  {
+   "call": "to_zero_based",
+   "expect": {
+    "value": 99
+   },
+   "id": "zero-from-one",
+   "input": {
+    "pos": 100
+   },
+   "options": {}
+  },
+  {
+   "call": "to_zero_based",
+   "expect": {
+    "value": 0
+   },
+   "id": "zero-from-one-min",
+   "input": {
+    "pos": 1
+   },
+   "options": {}
+  },
+  {
+   "call": "to_zero_based",
+   "expect": {
+    "error": "ValueError"
+   },
+   "id": "zero-from-zero-error",
+   "input": {
+    "pos": 0
+   },
+   "options": {}
+  },
+  {
+   "call": "to_zero_based",
+   "expect": {
+    "error": "ValueError"
+   },
+   "id": "zero-from-bool-error",
+   "input": {
+    "pos": true
+   },
+   "options": {}
+  },
+  {
+   "call": "to_zero_based",
+   "expect": {
+    "error": "ValueError"
+   },
+   "id": "zero-from-negative-error",
+   "input": {
+    "pos": -3
+   },
+   "options": {}
+  },
+  {
+   "call": "to_zero_based",
+   "expect": {
+    "error": "ValueError"
+   },
+   "id": "zero-from-float-error",
+   "input": {
+    "pos": 2.0
+   },
+   "options": {}
+  },
+  {
+   "call": "to_one_based",
+   "expect": {
+    "value": 100
+   },
+   "id": "one-from-zero",
+   "input": {
+    "start": 99
+   },
+   "options": {}
+  },
+  {
+   "call": "to_one_based",
+   "expect": {
+    "value": 1
+   },
+   "id": "one-from-zero-min",
+   "input": {
+    "start": 0
+   },
+   "options": {}
+  },
+  {
+   "call": "to_one_based",
+   "expect": {
+    "error": "ValueError"
+   },
+   "id": "one-from-negative-error",
+   "input": {
+    "start": -1
+   },
+   "options": {}
+  },
+  {
+   "call": "to_one_based",
+   "expect": {
+    "error": "ValueError"
+   },
+   "id": "one-from-bool-error",
+   "input": {
+    "start": false
+   },
+   "options": {}
+  },
+  {
+   "call": "mme_coordinates",
+   "expect": {
+    "ok": true,
+    "value": {
+     "alternateBases": "T",
+     "assembly": "GRCh38",
+     "end": 100000100,
+     "referenceBases": "C",
+     "referenceName": "7",
+     "start": 100000099
+    }
+   },
+   "id": "mme-snv",
+   "input": {
+    "build": "GRCh38",
+    "key": "7-100000100-C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "mme_coordinates",
+   "expect": {
+    "ok": true,
+    "value": {
+     "alternateBases": "C",
+     "assembly": "GRCh37",
+     "end": 100000101,
+     "referenceBases": "CA",
+     "referenceName": "7",
+     "start": 100000099
+    }
+   },
+   "id": "mme-deletion",
+   "input": {
+    "build": "hg19",
+    "key": "7-100000100-CA-C"
+   },
+   "options": {}
+  },
+  {
+   "call": "mme_coordinates",
+   "expect": {
+    "ok": true,
+    "value": {
+     "alternateBases": "A",
+     "assembly": "GRCh38",
+     "end": 2000000,
+     "referenceBases": "G",
+     "referenceName": "X",
+     "start": 1999999
+    }
+   },
+   "id": "mme-x",
+   "input": {
+    "build": "grch38",
+    "key": "X-2000000-G-A"
+   },
+   "options": {}
+  },
+  {
+   "call": "mme_coordinates",
+   "expect": {
+    "code": "E_CONTIG_UNKNOWN",
+    "ok": false
+   },
+   "id": "mme-mt-refused",
+   "input": {
+    "build": "GRCh38",
+    "key": "MT-5000-A-G"
+   },
+   "options": {}
+  },
+  {
+   "call": "mme_coordinates",
+   "expect": {
+    "code": "E_BUILD_UNSUPPORTED",
+    "ok": false
+   },
+   "id": "mme-build-unsupported",
+   "input": {
+    "build": "hg18",
+    "key": "7-100000100-C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "mme_coordinates",
+   "expect": {
+    "code": "E_BUILD_UNKNOWN",
+    "ok": false
+   },
+   "id": "mme-build-unknown",
+   "input": {
+    "build": "foo",
+    "key": "7-100000100-C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "mme_coordinates",
+   "expect": {
+    "code": "E_KEY_SYNTAX",
+    "ok": false
+   },
+   "id": "mme-noncanonical-key",
+   "input": {
+    "build": "GRCh38",
+    "key": "chr7-100000100-C-T"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "7"
+   },
+   "id": "contig-name-7-165",
+   "input": {
+    "text": "7"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "7"
+   },
+   "id": "contig-name-chr7-166",
+   "input": {
+    "text": "chr7"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "22"
+   },
+   "id": "contig-name-CHR22-167",
+   "input": {
+    "text": "CHR22"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "1"
+   },
+   "id": "contig-name-1-168",
+   "input": {
+    "text": "1"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "1"
+   },
+   "id": "contig-name-chr1-169",
+   "input": {
+    "text": "chr1"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "X"
+   },
+   "id": "contig-name-X-170",
+   "input": {
+    "text": "X"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "X"
+   },
+   "id": "contig-name-chrx-171",
+   "input": {
+    "text": "chrx"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "Y"
+   },
+   "id": "contig-name-y-172",
+   "input": {
+    "text": "y"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "Y"
+   },
+   "id": "contig-name-Y-173",
+   "input": {
+    "text": "Y"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "MT"
+   },
+   "id": "contig-name-M-174",
+   "input": {
+    "text": "M"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "MT"
+   },
+   "id": "contig-name-chrM-175",
+   "input": {
+    "text": "chrM"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "MT"
+   },
+   "id": "contig-name-MT-176",
+   "input": {
+    "text": "MT"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "MT"
+   },
+   "id": "contig-name-chrMT-177",
+   "input": {
+    "text": "chrMT"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": "MT"
+   },
+   "id": "contig-name-mt-178",
+   "input": {
+    "text": "mt"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-23-179",
+   "input": {
+    "text": "23"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-24-180",
+   "input": {
+    "text": "24"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-0-181",
+   "input": {
+    "text": "0"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-07-182",
+   "input": {
+    "text": "07"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-chr07-183",
+   "input": {
+    "text": "chr07"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-plus7-184",
+   "input": {
+    "text": "+7"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-7_space-185",
+   "input": {
+    "text": "7 "
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-empty-186",
+   "input": {
+    "text": ""
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-chr-187",
+   "input": {
+    "text": "chr"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-chrUn_gl000220-188",
+   "input": {
+    "text": "chrUn_gl000220"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-NC_000007.14-189",
+   "input": {
+    "text": "NC_000007.14"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-\u0667-190",
+   "input": {
+    "text": "\u0667"
+   },
+   "options": {}
+  },
+  {
+   "call": "normalise_contig",
+   "expect": {
+    "value": null
+   },
+   "id": "contig-name-1e1-191",
+   "input": {
+    "text": "1e1"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": "GRCh37",
+    "problem": null
+   },
+   "id": "build-tag-GRCh37-192",
+   "input": {
+    "text": "GRCh37"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": "GRCh37",
+    "problem": null
+   },
+   "id": "build-tag-grch37-193",
+   "input": {
+    "text": "grch37"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": "GRCh37",
+    "problem": null
+   },
+   "id": "build-tag-hg19-194",
+   "input": {
+    "text": "hg19"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": "GRCh37",
+    "problem": null
+   },
+   "id": "build-tag-HG19-195",
+   "input": {
+    "text": "HG19"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": "GRCh38",
+    "problem": null
+   },
+   "id": "build-tag-GRCh38-196",
+   "input": {
+    "text": "GRCh38"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": "GRCh38",
+    "problem": null
+   },
+   "id": "build-tag-hg38-197",
+   "input": {
+    "text": "hg38"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": "GRCh38",
+    "problem": null
+   },
+   "id": "build-tag-GRCh38.p14-198",
+   "input": {
+    "text": "GRCh38.p14"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": "GRCh37",
+    "problem": null
+   },
+   "id": "build-tag-GRCh37.p13-199",
+   "input": {
+    "text": "GRCh37.p13"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": null,
+    "problem": "unknown"
+   },
+   "id": "build-tag-GRCh38.p100-200",
+   "input": {
+    "text": "GRCh38.p100"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": null,
+    "problem": "unknown"
+   },
+   "id": "build-tag-GRCh38.p-201",
+   "input": {
+    "text": "GRCh38.p"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": null,
+    "problem": "unsupported"
+   },
+   "id": "build-tag-T2T-CHM13v2.0-202",
+   "input": {
+    "text": "T2T-CHM13v2.0"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": null,
+    "problem": "unsupported"
+   },
+   "id": "build-tag-chm13-203",
+   "input": {
+    "text": "chm13"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": null,
+    "problem": "unsupported"
+   },
+   "id": "build-tag-hs1-204",
+   "input": {
+    "text": "hs1"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": null,
+    "problem": "unsupported"
+   },
+   "id": "build-tag-hg18-205",
+   "input": {
+    "text": "hg18"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": null,
+    "problem": "unsupported"
+   },
+   "id": "build-tag-NCBI36-206",
+   "input": {
+    "text": "NCBI36"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": null,
+    "problem": "unknown"
+   },
+   "id": "build-tag-b37-207",
+   "input": {
+    "text": "b37"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": null,
+    "problem": "unknown"
+   },
+   "id": "build-tag-hg39-208",
+   "input": {
+    "text": "hg39"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": null,
+    "problem": "unknown"
+   },
+   "id": "build-tag-empty-209",
+   "input": {
+    "text": ""
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": null,
+    "problem": "unknown"
+   },
+   "id": "build-tag-GRCh3-210",
+   "input": {
+    "text": "GRCh3"
+   },
+   "options": {}
+  },
+  {
+   "call": "build_status",
+   "expect": {
+    "build": null,
+    "problem": "unknown"
+   },
+   "id": "build-tag-not-a-string",
+   "input": {
+    "text": null
+   },
+   "options": {}
+  }
+ ],
+ "contig_table_source": "NCBI Nucleotide esummary through E-utilities, read 2026-12-23 (see the package README)",
+ "format": "genoarch-interop-variant-vectors/1",
+ "note": "SYNTHETIC test vectors for the variant key library. Every input is invented; `references` are made-up sequences on real contig names, not the human reference. A browser implementation must give the same `expect` for every case. Each case names the function (`call`), its `input`, its `options` (`reference` names an entry of `references`; the reference function returns bases `start` to `end` inclusive, 1-based, and fails outside the window), and the `expect`ed result. Codes, notes and key text must match exactly.",
+ "references": [
+  {
+   "contig": "7",
+   "id": "ref7",
+   "sequence": "GATTACAGCTTTTTTGACCACACACAGGTACATATATATCCGTAAAAAAAATGGCTAGCT",
+   "start": 100000001
+  },
+  {
+   "contig": "7",
+   "id": "ref7_masked",
+   "sequence": "gattacagcttttttgaccaCACACAGGTACATATATATCcgtaaaaaaaatggctagct",
+   "start": 100000001
+  },
+  {
+   "contig": "1",
+   "id": "ref1",
+   "sequence": "AAAAC",
+   "start": 1
+  }
+ ],
+ "synthetic": true
+}

@@ -1,0 +1,5 @@
+{
+ "format": "genoarch-build",
+ "commit": "unknown",
+ "note": "Placeholder. The page asks for this optional file on every load; a host that has no copy answers 404 and the browser logs an error. The file says unknown, which is what the footer shows when no build identifier is known. A deploy that knows the commit replaces the file with the commit's identifier."
+}

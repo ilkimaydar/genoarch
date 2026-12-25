@@ -1,0 +1,95 @@
+{
+  "fixture_format": 1,
+  "kind": "RECORDED",
+  "synthetic": false,
+  "fixture_id": "ncbi_esearch_pubmed_zero_hits",
+  "adapter": "ncbi.esearch",
+  "recorded_on": "2026-12-23",
+  "note": "PubMed esearch for a token that matches nothing: the empty-result shape and any warning fields.",
+  "redactions": [],
+  "plan_sections": [
+    "A4 2.9",
+    "CE-065"
+  ],
+  "request_key": "rk1:60cad07d3b9d6e4f9f19a3771876201b0b92bb8a39cce585f74722466ccfb447",
+  "request": {
+    "method": "GET",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+    "params": [
+      [
+        "db",
+        "pubmed"
+      ],
+      [
+        "term",
+        "genoarchzeroqx"
+      ],
+      [
+        "retmode",
+        "json"
+      ],
+      [
+        "retmax",
+        "3"
+      ],
+      [
+        "retstart",
+        "0"
+      ],
+      [
+        "tool",
+        "udp-research"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json; charset=UTF-8"
+      ],
+      [
+        "x-ratelimit-limit",
+        "3"
+      ],
+      [
+        "x-ratelimit-remaining",
+        "1"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "header": {
+          "type": "esearch",
+          "version": "0.3"
+        },
+        "esearchresult": {
+          "count": "0",
+          "retmax": "0",
+          "retstart": "0",
+          "idlist": [],
+          "translationset": [],
+          "querytranslation": "genoarchzeroqx",
+          "warninglist": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [
+              "\"genoarchzeroqx\""
+            ],
+            "outputmessages": [
+              "No items found."
+            ]
+          }
+        }
+      }
+    }
+  }
+}

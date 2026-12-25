@@ -1,0 +1,27 @@
+{
+  "breaks": "ST-05",
+  "document": {
+    "determinism_class": "exact",
+    "input_hash": "abababababababababababababababababababababababababababababababab",
+    "output_hash": "abababababababababababababababababababababababababababababababab",
+    "payload": {
+      "too_large": 1e999
+    },
+    "provenance": [
+      {
+        "date_quality": "release",
+        "pin_id": 41,
+        "published_at": "2026-09-01",
+        "resource_id": "hpo",
+        "sha256": "abababababababababababababababababababababababababababababababab",
+        "version_label": "HPO 2026-09-01"
+      }
+    ],
+    "stage": "phenotype_rank",
+    "version": "1.0.0"
+  },
+  "model": "StageResult",
+  "rule": "the payload must be canonicalisable JSON (finite numbers, string keys, no sets or bytes)",
+  "synthetic": true,
+  "what_is_wrong": "The payload holds 1e999, which parses to infinity and cannot be canonicalised."
+}

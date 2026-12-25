@@ -15,6 +15,8 @@ PATIENTS = [
     {"name": "alt-id+conflict", "present": ["HP:0009999", "HP:0007359"], "absent": ["HP:0001250", "HP:0000545"],
      "options": {"universe": "omim", "beta": 1.0}},
     {"name": "excluded", "present": ["HP:0000545"], "absent": [], "options": {"exclude_diseases": ["OMIM:100003"], "mode": "asymmetric"}},
+    {"name": "abstains", "present": ["HP:0001083", "HP:0000545"], "absent": [], "options": {"null_samples": 100}},  # status "abstained" (F01)
+    {"name": "test-off", "present": ["HP:0001083", "HP:0000545"], "absent": [], "options": {"null_samples": 0}},  # no test, status "answered"
 ]
 
 
@@ -33,5 +35,7 @@ def test_js_matches_python_on_mini_index(mini_engine, mini_index, node, tmp_path
         compare(py, jr["result"], p["name"], 1e-9, stats, mism)
         assert not mism, mism[:5]
         assert stats["ranking_float_not_identical"] == 0
+        assert jr["result"]["status"] == py["status"]  # F01: the same top-level status in both engines
+    assert {mini_engine.analyze(p["present"], p["absent"], **p["options"])["status"] for p in PATIENTS} == {"answered", "abstained"}
     for q, jr in zip(["seizure", "long slender", "HP:0009999"], js["search"]):
         assert mini_engine.search(q, 10) == jr["result"]

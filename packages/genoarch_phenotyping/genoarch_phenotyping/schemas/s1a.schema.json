@@ -1,0 +1,151 @@
+{
+  "$defs": {
+    "Abstain": {
+      "additionalProperties": false,
+      "description": "`Abstain = {code, message}` of S01 section 2.",
+      "properties": {
+        "code": {
+          "pattern": "^[A-Z][A-Z0-9_]{2,47}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Abstain",
+      "type": "object"
+    },
+    "S1aTerm": {
+      "additionalProperties": false,
+      "description": "One extracted term: grouped by id, assertion and whether the cue was about a relative.",
+      "properties": {
+        "assertion": {
+          "enum": [
+            "present",
+            "excluded"
+          ],
+          "title": "Assertion",
+          "type": "string"
+        },
+        "conf": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Conf",
+          "type": "number"
+        },
+        "extractors": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{1,31}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Extractors",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^HP:[0-9]{7}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "needs_review": {
+          "title": "Needs Review",
+          "type": "boolean"
+        },
+        "review_reasons": {
+          "items": {
+            "enum": [
+              "negation",
+              "uncertain",
+              "hypothetical",
+              "family",
+              "low_confidence",
+              "ambiguous"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Review Reasons",
+          "type": "array"
+        },
+        "spans": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 500,
+          "minItems": 1,
+          "title": "Spans",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "assertion",
+        "conf",
+        "spans",
+        "extractors",
+        "needs_review"
+      ],
+      "title": "S1aTerm",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`s1a`: terms found in the text, or an abstention when too few reliable terms were found.",
+  "properties": {
+    "abstain": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Abstain"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "terms": {
+      "items": {
+        "$ref": "#/$defs/S1aTerm"
+      },
+      "maxItems": 2000,
+      "title": "Terms",
+      "type": "array"
+    }
+  },
+  "required": [
+    "terms"
+  ],
+  "title": "S1aResult",
+  "type": "object",
+  "x-genoarch-rules": {
+    "S1-01": "s1a: needs_review is true exactly when review_reasons is not empty."
+  }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap | Genoarch</title>
+<meta name="description" content="Roadmap and status of Genoarch, a research-use-only platform from clinical description to research dossier: what is built, what has a written specification and what is only planned. Research use only.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 28V15a9 9 0 0 1 18 0v13' fill='none' stroke='%2314171a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html#analyze">Genoarch</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#analyze">Analyze</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#literature">Literature</a>
+      <a href="roadmap.html" aria-current="page">Roadmap</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#legal">Legal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="rm-view">
+  <div class="page-head">
+    <h1 id="rm-title">Roadmap and status</h1>
+    <p class="ruo-strong" id="rm-ruo">Research use only. Genoarch is not a medical device and must not be used for diagnosis, treatment or any clinical decision.</p>
+  </div>
+  <p id="rm-status" class="status" role="status" hidden>Loading the roadmap…</p>
+  <noscript><p class="status error">This page needs JavaScript to show the roadmap table. The same table is in the README of the source repository.</p></noscript>
+
+  <div id="rm-body" hidden>
+    <div class="prose rm-intro">
+      <p id="rm-scope"></p>
+      <p id="rm-caveat"></p>
+      <p><a href="index.html#analyze">Open the analysis page</a> to use what is built today.</p>
+      <p class="data-line" id="rm-summary"></p>
+    </div>
+
+    <div class="rm-controls" role="group" aria-label="Filter the roadmap">
+      <div class="rm-field"><label for="rm-phase">Phase</label><select id="rm-phase"></select></div>
+      <div class="rm-field"><label for="rm-status-filter">Status</label><select id="rm-status-filter"></select></div>
+      <div class="rm-field rm-field-reset"><button type="button" class="btn lg neutral" id="rm-reset">Reset</button></div>
+    </div>
+    <p class="meta rm-count" id="rm-count" aria-live="polite"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Roadmap table">
+      <table class="grid rm" id="rm-table">
+        <caption id="rm-caption"></caption>
+        <thead><tr>
+          <th scope="col">ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Phase</th>
+          <th scope="col">Status</th>
+          <th scope="col">Release target</th>
+          <th scope="col">Specification</th>
+          <th scope="col">Note</th>
+        </tr></thead>
+        <tbody id="rm-rows"></tbody>
+      </table>
+    </div>
+
+    <div class="prose rm-legend-block">
+      <h2>What the labels mean</h2>
+      <dl class="defs" id="rm-legend"></dl>
+      <p id="rm-substeps"></p>
+      <p class="meta" id="rm-source"></p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="inner">
+    <p class="ruo-footer">Research use only. Not a medical device. Not for diagnosis.</p>
+    <p class="meta links"><a href="index.html#analyze">Analysis page</a> <a href="https://github.com/ilkimaydar/genoarch">Source repository</a> <a href="https://github.com/ilkimaydar/genoarch/issues">Issue tracker</a> <a href="https://github.com/ilkimaydar/genoarch/blob/main/docs/DATA_CARD.md">Data card</a></p>
+  </div>
+</footer>
+<script src="js/roadmap.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
  "name": "Genoarch phenotype-driven disease and gene ranking",
  "engine_version": "0.1.0",
  "research_use_only": "Research use only. Genoarch is not a medical device and must not be used for diagnosis, treatment or any clinical decision.",
- "intended_use": "Research prioritisation of candidate diseases and genes for undiagnosed cases from a set of HPO phenotype terms, with calibrated uncertainty, suggested next phenotypes to examine and gene-association hypotheses.",
+ "intended_use": "Research prioritisation of candidate diseases and genes for undiagnosed cases from a set of HPO phenotype terms, with a model confidence, the terms that would most change the ranking and gene-association hypotheses.",
  "not_intended_for": [
   "clinical diagnosis or treatment decisions",
   "screening of individuals",
@@ -21,7 +21,7 @@
   "absent_terms": "Penalty beta * sum_e IC(e) f_D(e) / |P| where f_D(e) is the highest annotated frequency of e or a descendant in D (unknown frequency = 0.5). beta is fitted on the calibration slice.",
   "posterior": "softmax(score / T) over the selected disease universe; T fitted by minimum negative log-likelihood of the true disease on the calibration slice (temperature scaling).",
   "gene_posterior": "P(g) = sum over linked diseases D of P(D) / k(D), k(D) = number of genes linked to D. Mass on diseases without a linked gene is reported as no_known_gene_mass.",
-  "uncertainty": "Top-1 posterior (calibrated confidence), top-1 margin, Shannon entropy (bits and normalised).",
+  "uncertainty": "Top-1 posterior (model confidence from the temperature-scaled softmax; over-confident when the case's own paper is withheld from the evidence, see Evaluation), top-1 margin, Shannon entropy (bits and normalised).",
   "open_world": "Permutation null: each present term is replaced by a random directly-annotated term from the same IC decile (R null patients, seeded). Per-disease scores are standardised by the null mean and variance plus a pooled variance floor (leave-one-out for null patients); statistic = maximum standardised score; abstain when p > alpha.",
   "next_phenotypes": "Expected information gain (bits) about the disease among the top-K posterior diseases for each curated annotation term not yet answered, under a Bernoulli model P(term | D) = annotated frequency clamped to [eps, q_max], eps for diseases without the term.",
   "hypotheses": "Genes not linked to any of the top diseases whose known phenotype profile (union of their diseases' annotations) matches at least hyp_min_terms patient terms with IC >= hyp_min_ic. Listed with the matching terms as evidence and labelled as hypotheses.",
@@ -347,15 +347,253 @@
    }
   ]
  },
+ "evaluation_labels": {
+  "default_config": {
+   "disease_top1": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.disease_top1",
+   "disease_top3": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.disease_top3",
+   "disease_top10": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.disease_top10",
+   "disease_mrr": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.disease_mrr",
+   "disease_top1_macro": "Case's own paper in the index (inflated by source-publication overlap); no strict value is stored for this key",
+   "gene_top1": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.gene_top1",
+   "gene_top3": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.gene_top3",
+   "gene_top10": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.gene_top10",
+   "gene_mrr": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.gene_mrr",
+   "nll": "Case's own paper in the index (inflated by source-publication overlap); no strict value is stored for this key",
+   "ece_15": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.ece_15",
+   "ece_15_T1": "Case's own paper in the index (inflated by source-publication overlap); no strict value is stored for this key",
+   "brier_top1": "Case's own paper in the index (inflated by source-publication overlap); no strict value is stored for this key",
+   "mean_top1_confidence": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.mean_top1_confidence",
+   "auroc_conf_vs_correct": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.auroc_conf_vs_correct",
+   "auroc_neg_entropy_vs_correct": "Case's own paper in the index (inflated by source-publication overlap); no strict value is stored for this key",
+   "auroc_margin_vs_correct": "Case's own paper in the index (inflated by source-publication overlap); no strict value is stored for this key",
+   "coverage_conf_ge_0.5": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.coverage_conf_ge_0.5",
+   "accuracy_conf_ge_0.5": "Case's own paper in the index (inflated by source-publication overlap); strict partner: strict_leave_publication_out.default_config.accuracy_conf_ge_0.5",
+   "gene_ece_15": "Case's own paper in the index (inflated by source-publication overlap); no strict value is stored for this key"
+  },
+  "all_configs": "Case's own paper in the index (inflated by source-publication overlap); no strict value is stored in this card",
+  "open_world": "Case's own paper in the index (inflated by source-publication overlap); no strict value is stored in this card",
+  "next_phenotype_simulation": "Case's own paper in the index (inflated by source-publication overlap); no strict value is stored in this card"
+ },
+ "strict_leave_publication_out": {
+  "label": "Strict leave-publication-out: the case's own source paper is withheld from the evidence (experiment E0b).",
+  "pairs_with": "evaluation.default_config of the method card: measured with the case's own paper in the index, inflated by source-publication overlap",
+  "status": "Internal re-evaluation of 23 December 2026, run by AI agents; not peer reviewed; no person has reproduced it. The files behind it are not in this repository.",
+  "source": {
+   "file": "E0b_results.tsv",
+   "sha256": "1af29794fde1b46d705e312fc9d50a477fbd47208c16bb5425095364a82dab39",
+   "bytes": 840604,
+   "configuration": "strict|all|T_original|blended/all",
+   "slice": "test",
+   "n_cases": 6726,
+   "n_cases_with_gene_in_index": 6584,
+   "n_diseases": 537,
+   "interval": "cluster bootstrap over diseases, 95% percentile",
+   "documented_in": "docs/EVALUATION.md"
+  },
+  "default_config": {
+   "disease_top1": {
+    "estimate": 0.232382,
+    "ci95": [
+     0.174835,
+     0.283509
+    ]
+   },
+   "disease_top3": {
+    "estimate": 0.315641,
+    "ci95": [
+     0.25029,
+     0.375704
+    ]
+   },
+   "disease_top10": {
+    "estimate": 0.392507,
+    "ci95": [
+     0.323866,
+     0.453375
+    ]
+   },
+   "disease_mrr": {
+    "estimate": 0.288953,
+    "ci95": [
+     0.228105,
+     0.343858
+    ]
+   },
+   "gene_top1": {
+    "estimate": 0.305134,
+    "ci95": [
+     0.243716,
+     0.360255
+    ]
+   },
+   "gene_top3": {
+    "estimate": 0.392467,
+    "ci95": [
+     0.326371,
+     0.453356
+    ]
+   },
+   "gene_top10": {
+    "estimate": 0.489368,
+    "ci95": [
+     0.424267,
+     0.548868
+    ]
+   },
+   "gene_mrr": {
+    "estimate": 0.367494,
+    "ci95": [
+     0.306566,
+     0.423144
+    ]
+   },
+   "ece_15": {
+    "estimate": 0.090412,
+    "ci95": [
+     0.064844,
+     0.126161
+    ]
+   },
+   "mean_top1_confidence": {
+    "estimate": 0.318247,
+    "ci95": [
+     0.282112,
+     0.355334
+    ]
+   },
+   "auroc_conf_vs_correct": {
+    "estimate": 0.824004,
+    "ci95": [
+     0.782886,
+     0.859215
+    ]
+   },
+   "coverage_conf_ge_0.5": {
+    "estimate": 0.249034,
+    "ci95": [
+     0.206351,
+     0.293784
+    ]
+   },
+   "accuracy_conf_ge_0.5": {
+    "estimate": 0.569552,
+    "ci95": [
+     0.453721,
+     0.656125
+    ]
+   }
+  },
+  "with_own_paper": {
+   "label": "Same file and slice, with the case's own source paper in the index (the first column of the Method table). Intervals are 95% cluster-bootstrap percentile intervals.",
+   "configuration": "full|all|T_original|blended/all",
+   "default_config": {
+    "disease_top1": {
+     "estimate": 0.612994,
+     "ci95": [
+      0.55741,
+      0.667486
+     ]
+    },
+    "disease_top3": {
+     "estimate": 0.695361,
+     "ci95": [
+      0.637544,
+      0.750222
+     ]
+    },
+    "disease_top10": {
+     "estimate": 0.76405,
+     "ci95": [
+      0.709101,
+      0.8154
+     ]
+    },
+    "disease_mrr": {
+     "estimate": 0.666933,
+     "ci95": [
+      0.612371,
+      0.719514
+     ]
+    },
+    "gene_top1": {
+     "estimate": 0.658414,
+     "ci95": [
+      0.608947,
+      0.707342
+     ]
+    },
+    "gene_top3": {
+     "estimate": 0.737242,
+     "ci95": [
+      0.688091,
+      0.784949
+     ]
+    },
+    "gene_top10": {
+     "estimate": 0.818499,
+     "ci95": [
+      0.77534,
+      0.858773
+     ]
+    },
+    "gene_mrr": {
+     "estimate": 0.712261,
+     "ci95": [
+      0.665913,
+      0.757948
+     ]
+    },
+    "ece_15": {
+     "estimate": 0.118955,
+     "ci95": [
+      0.087116,
+      0.152242
+     ]
+    },
+    "mean_top1_confidence": {
+     "estimate": 0.500754,
+     "ci95": [
+      0.456825,
+      0.544172
+     ]
+    },
+    "auroc_conf_vs_correct": {
+     "estimate": 0.890703,
+     "ci95": [
+      0.865116,
+      0.912582
+     ]
+    },
+    "coverage_conf_ge_0.5": {
+     "estimate": 0.479483,
+     "ci95": [
+      0.428782,
+      0.530953
+     ]
+    },
+    "accuracy_conf_ge_0.5": {
+     "estimate": 0.909767,
+     "ci95": [
+      0.874559,
+      0.939818
+     ]
+    }
+   }
+  },
+  "derived": {
+   "coverage_conf_ge_0.5": "one minus abstain_rate_conf_lt_0.5; the two interval ends are swapped"
+  }
+ },
  "limitations": [
   "Phenotype-only: no variant, segregation or inheritance input; ranks reflect HPO annotation similarity only.",
   "Knowledge is limited to diseases and gene links annotated in the HPO release; incomplete or biased annotations propagate to the ranking.",
   "The evaluation uses solved phenopacket cases (Phenopacket Store 0.1.27) as a retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so the reported metrics describe solved, published cases and performance on undiagnosed cohorts is expected to be lower.",
-  "Calibration was fitted on one disease-disjoint slice of Phenopacket Store; confidence values may be miscalibrated for other populations or phenotyping styles.",
+  "The reported accuracy was measured with the case's own source paper in the index (inflated by source-publication overlap): for 5,346 of the 6,726 test cases (79.5%) that paper is cited by the annotation rows of the case's own disease. With the paper withheld (strict leave-publication-out), disease top-1 is 0.232 (95% CI 0.175-0.284) and gene top-1 is 0.305 (0.244-0.360) instead of 0.613 and 0.658. What was not tested is listed in docs/EVALUATION.md.",
+  "The confidence temperature was fitted on one disease-disjoint slice of Phenopacket Store with the case's own paper in the index; with that paper withheld the confidence values are over-confident (mean top-1 confidence 0.318 against disease top-1 accuracy 0.232), and they may be miscalibrated for other populations or phenotyping styles.",
   "The open-world test detects phenotype sets not better matched than random sets of similar specificity; it is not a reliable detector of novel diseases when similar known diseases exist.",
   "Gene hypotheses are generated from phenotype overlap only and are not evidence of causality.",
   "OMIM and Orphanet entries for the same condition are not merged in the 'all' universe."
  ],
- "license": "Code: MIT (see LICENSE). Data: HPO release files (hpo.jax.org) used unchanged; see docs/DATA_CARD.md.",
+ "license": "Code: MIT (see LICENSE); the MIT licence covers the source code only. Data: the index in web/data/ is derived from HPO release 2026-09-01; see Data card (docs/DATA_CARD.md). It is not a copy of the HPO files. Third-party terms, including those of the OMIM, Orphanet and DECIPHER rows, are in NOTICE.",
  "ai_use_disclosure": "Genoarch code, documentation and evaluation scripts were written with assistance from an AI model (Anthropic Claude) under the direction of the project owner; all reported numbers come from logged runs."
 }

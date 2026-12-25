@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-privacy"
+version = "0.1.0"
+description = "Genoarch privacy checks before any payload leaves the browser: identifier detection and replacement, structured-field policy, re-identification score and abstention (reference implementation, research use only)"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.5"]  # the repository's own floor; tested with pydantic 2.14.4 only (UNVERIFIED for older versions). Also needs the sibling package genoarch-schema.
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_privacy*"]
+
+[tool.setuptools.package-data]
+genoarch_privacy = ["data/*.json"]

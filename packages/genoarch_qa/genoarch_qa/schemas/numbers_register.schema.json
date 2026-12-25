@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "RegisterEntry": {
+      "additionalProperties": false,
+      "description": "One number already quoted somewhere: what it is, which golden case and field it is read from, where it is quoted, and its as-of label.",
+      "properties": {
+        "as_of_label": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "As Of Label",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Description",
+          "type": "string"
+        },
+        "number_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "title": "Number Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.\\[\\]:]*$",
+          "title": "Path",
+          "type": "string"
+        },
+        "quoted_in": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Quoted In",
+          "type": "array"
+        }
+      },
+      "required": [
+        "number_id",
+        "description",
+        "case_id",
+        "path",
+        "quoted_in",
+        "as_of_label"
+      ],
+      "title": "RegisterEntry",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The register of quoted numbers (seeded from Genoarch `docs/evaluation/summary.json` in the real gate; here synthetic).",
+  "properties": {
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/RegisterEntry"
+      },
+      "maxItems": 2000,
+      "minItems": 1,
+      "title": "Entries",
+      "type": "array"
+    },
+    "label": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+      "title": "Label",
+      "type": "string"
+    }
+  },
+  "required": [
+    "label",
+    "entries"
+  ],
+  "title": "NumbersRegister",
+  "type": "object",
+  "x-genoarch-rules": {}
+}

@@ -1,0 +1,102 @@
+{
+  "case_spec": {
+    "assembly": "GRCh37",
+    "case_id": "case_example05",
+    "created_year": 2026,
+    "f1_case_ref": "EXAMPLE-F1-0005",
+    "onset_hpo": "HP:0003593",
+    "phenotype_terms": [
+      {
+        "hpo_id": "HP:0001250",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001263",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001252",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000252",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001627",
+        "status": "excluded"
+      }
+    ],
+    "prior_tests": [
+      {
+        "analysis_scope": "EXOME_OR_GENOME_WIDE",
+        "coverage": "NONE",
+        "data_available": [
+          "REPORT_ON_FILE"
+        ],
+        "design": "PROBAND_ONLY",
+        "gene_count": "NOT_APPLICABLE",
+        "genome_build": "GRCh37",
+        "method": "EXOME",
+        "reanalysis": "NONE_SINCE_REPORT",
+        "report_year": 2018,
+        "result": "NEGATIVE",
+        "setting": "CLINICAL",
+        "test_id": "T01"
+      }
+    ],
+    "prior_tests_status": "LISTED",
+    "requested_stages": [
+      "phenotype_rank"
+    ],
+    "schema_version": "2.0",
+    "sex": "M"
+  },
+  "description": "One negative exome reported in 2018 on GRCh37, kept as a report only, with no coverage statement. It counts as a strong negative; it is a reason to rerun, and the missing coverage and raw data are listed (R10, R11).",
+  "example_id": "05_prior_negative_exome",
+  "expect": {
+    "case_spec_valid": true,
+    "rerun_reasons": {
+      "T01": [
+        "ELAPSED_OVER_1Y",
+        "PHENOTYPE_UPDATED_SINCE_TEST"
+      ]
+    },
+    "spec_hash": "sha256:e4caf61fb006dee1c51cd4a8c7d85f507e2de5ef031060ede6e38f3d25f6df87",
+    "strong_negative_tests": [
+      "T01"
+    ],
+    "unmet_rules": [
+      "R10",
+      "R11"
+    ],
+    "verdict": "READY_WITH_LIMITS"
+  },
+  "intake": {
+    "ancestry_status": "DECLARED_SELF",
+    "f1_gate": "OPEN",
+    "family": {
+      "affected_relatives": "NONE",
+      "parental_consanguinity": "NO",
+      "parents_available": "BOTH",
+      "pedigree": "STRUCTURED_AVAILABLE"
+    },
+    "intake_year": 2026,
+    "phenotyping": {
+      "last_review_year": 2026,
+      "source": "CLINICIAN_CODED"
+    },
+    "prior_variants": [],
+    "prior_variants_status": "NONE_REPORTED",
+    "samples": {
+      "affected_relative_dna": "NO",
+      "parent_dna": "YES",
+      "proband_dna": "YES",
+      "proband_rna_or_tissue": "NO",
+      "resampling_possible": "YES"
+    },
+    "schema_version": "1.0"
+  },
+  "synthetic": true,
+  "title": "A prior-testing ledger with a negative exome"
+}

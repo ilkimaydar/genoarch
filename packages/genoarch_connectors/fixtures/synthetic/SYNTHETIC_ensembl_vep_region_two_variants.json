@@ -1,0 +1,97 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "ensembl_vep_region_two_variants",
+  "adapter": "ensembl.vep_region",
+  "note": "Ensembl VEP region POST for two fake variants. The request form is from A4 section 2.2 and S03 section 3. The response keys are the ones S03 section 4.1 lists (most_severe_consequence, transcript_consequences with gene_symbol, mane_select, consequence_terms, impact, hgvsc, hgvsp, and colocated_variants with clin_sig). No input echo is included because the plan does not name one. Fake coordinates, genes and transcript ids.",
+  "plan_sections": [
+    "A4 2.2",
+    "S03 3",
+    "S03 4.1"
+  ],
+  "unverified_fields": [
+    "colocated_variants.clin_sig value type (a list is assumed)",
+    "array order equals input order"
+  ],
+  "request_key": "rk1:d7415ab168a18c6a2802b222b1ed9a077f78a7b4bdaa6311431522be4dc587e4",
+  "request": {
+    "method": "POST",
+    "url": "https://rest.ensembl.org/vep/human/region",
+    "params": [],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ],
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "variants": [
+          "1 100001 . A G . . .",
+          "2 200002 . C T . . ."
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": [
+        {
+          "most_severe_consequence": "missense_variant",
+          "transcript_consequences": [
+            {
+              "gene_symbol": "GENE_A",
+              "mane_select": "NM_9999901.1",
+              "consequence_terms": [
+                "missense_variant"
+              ],
+              "impact": "MODERATE",
+              "hgvsc": "ENST00000999901.1:c.100A>G",
+              "hgvsp": "ENSP00000999901.1:p.Thr34Ala"
+            },
+            {
+              "gene_symbol": "GENE_A",
+              "consequence_terms": [
+                "intron_variant"
+              ],
+              "impact": "MODIFIER"
+            }
+          ],
+          "colocated_variants": [
+            {
+              "clin_sig": [
+                "uncertain_significance"
+              ]
+            }
+          ]
+        },
+        {
+          "most_severe_consequence": "intron_variant",
+          "transcript_consequences": [
+            {
+              "gene_symbol": "GENE_B",
+              "consequence_terms": [
+                "intron_variant"
+              ],
+              "impact": "MODIFIER"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

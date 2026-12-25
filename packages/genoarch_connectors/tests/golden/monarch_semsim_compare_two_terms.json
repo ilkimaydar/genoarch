@@ -1,0 +1,18 @@
+{
+  "content_hash": "sha256:b29fd22e027727212a4c3c8d633cb3d5ac172695cfcfa8f6f1f04330adeffb34",
+  "endpoint": "monarch.semsim_compare",
+  "licence_class": "B",
+  "licence_note": "Class B in S06; the register says that understates per-source licence stacking (L02A-09): check each integrated source before re-serving a Monarch-derived field.",
+  "licence_taint": null,
+  "origin": "replay:SYNTHETIC",
+  "payload_json": "{\"placeholder\":\"response shape not documented in A4; this body carries no modelled field\"}",
+  "query": "objects=MONDO%3A9999901&subjects=HP%3A9999901%2CHP%3A9999902",
+  "release": null,
+  "request_key": "rk1:8d97dcb489b2fa38aada503c237c20c66ff31630e44e2f0d8b7fb8dd28ad94d7",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 1,
+  "source": "Monarch API: semsim compare",
+  "terms_note": "Code BSD-3; the knowledge graph aggregates sources that keep their own terms; attribution per source is required (A4 section 2.1, L02A-09).",
+  "total_count": null,
+  "truncated": false
+}

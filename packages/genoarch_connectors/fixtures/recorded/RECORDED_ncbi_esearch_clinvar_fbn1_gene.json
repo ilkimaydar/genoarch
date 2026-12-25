@@ -1,0 +1,99 @@
+{
+  "fixture_format": 1,
+  "kind": "RECORDED",
+  "synthetic": false,
+  "fixture_id": "ncbi_esearch_clinvar_fbn1_gene",
+  "adapter": "ncbi.esearch",
+  "recorded_on": "2026-12-23",
+  "note": "ClinVar esearch, A4 example term, 3 ids.",
+  "redactions": [],
+  "plan_sections": [
+    "A4 2.2",
+    "CE-024"
+  ],
+  "request_key": "rk1:167e2397e01a8e676ac108532a51df12e948ed1534364084203cad2350f918f5",
+  "request": {
+    "method": "GET",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+    "params": [
+      [
+        "db",
+        "clinvar"
+      ],
+      [
+        "term",
+        "FBN1[gene]"
+      ],
+      [
+        "retmode",
+        "json"
+      ],
+      [
+        "retmax",
+        "3"
+      ],
+      [
+        "retstart",
+        "0"
+      ],
+      [
+        "tool",
+        "udp-research"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json; charset=UTF-8"
+      ],
+      [
+        "x-ratelimit-limit",
+        "3"
+      ],
+      [
+        "x-ratelimit-remaining",
+        "1"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "header": {
+          "type": "esearch",
+          "version": "0.3"
+        },
+        "esearchresult": {
+          "count": "9827",
+          "retmax": "3",
+          "retstart": "0",
+          "idlist": [
+            "5049046",
+            "5048645",
+            "5048528"
+          ],
+          "translationset": [],
+          "translationstack": [
+            {
+              "term": "FBN1[gene]",
+              "field": "gene",
+              "count": "9827",
+              "explode": "N"
+            },
+            "GROUP"
+          ],
+          "querytranslation": "FBN1[gene]"
+        }
+      }
+    }
+  }
+}

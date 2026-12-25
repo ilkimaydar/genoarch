@@ -1,0 +1,35 @@
+##fileformat=VCFv4.2
+##fileDate=20260101
+##source=synthetic-generator-0
+##reference=file:///data/refs/synthetic-GRCh38.fa
+##commandline="synthetic-caller --sample SYN-P --out /home/syn/run1"
+##contig=<ID=chr1,length=248956422>
+##contig=<ID=chr7,length=159345973>
+##contig=<ID=chrX,length=156040895>
+##contig=<ID=chrM,length=16569>
+##contig=<ID=chrUn_KI270302v1,length=2274>
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total depth, SYN-P run">
+##INFO=<ID=END,Number=1,Type=Integer,Description="End of block">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+##FILTER=<ID=LowQual,Description="Low quality">
+##ALT=<ID=DEL,Description="Deletion">
+##ALT=<ID=NON_REF,Description="Any other allele">
+##SAMPLE=<ID=SYN-P,Description="synthetic proband">
+##PEDIGREE=<Name_0=SYN-F,Name_1=SYN-M,Name_2=SYN-P>
+##synthetic_note=this file is SYNTHETIC and holds no real person
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SYN-P	SYN-F	SYN-M
+chr7	100000100	.	C	T	50	PASS	DP=30	GT:DP	0/1:30	0/1:30	0/0:30
+chr7	100000200	.	C	T,G	50	PASS	DP=30	GT:DP	1/2:30	0/1:30	0/2:30
+chr7	100000300	.	CA	C	50	PASS	DP=30	GT:DP	0/1:30	0/0:30	0/0:30
+chr7	100000400	.	A	AA	50	PASS	DP=30	GT:DP	1/1:30	0/1:30	0/1:30
+chr7	100000500	.	AC	AT	50	PASS	DP=30	GT:DP	0/1:30	0/0:30	0/0:30
+chrX	2000000	.	G	A	50	PASS	DP=30	GT:DP	1:30	0:30	0/0:30
+chrM	5000	.	A	G	50	PASS	DP=30	GT:DP	1:30	1:30	1:30
+chr7	100000600	.	G	<DEL>	50	PASS	DP=30	GT:DP	0/1:30	0/0:30	0/0:30
+chr7	100000700	.	N	A	50	PASS	DP=30	GT:DP	0/1:30	0/0:30	0/0:30
+chrUn_KI270302v1	100	.	A	C	50	PASS	DP=30	GT:DP	0/1:30	0/0:30	0/0:30
+chr1	1000000	.	A	<*>	50	PASS	END=1000100	GT:DP	0/0:30	0/0:30	0/0:30
+chr1	1000101	.	T	G,<NON_REF>	50	PASS	DP=30	GT:DP	0/1:30	0/0:30	0/0:30
+chr7	100000900	.	C
+chr7	100000800	.	g	a	50	PASS	DP=30	GT:DP	./.:30	0/0:30	0/0:30

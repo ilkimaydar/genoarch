@@ -1,0 +1,319 @@
+{
+  "manifest_format": 1,
+  "note": "Requests the refresh script can re-run. Params are adapter build_request arguments. Entries whose file already exists are re-recorded and diffed against it. Entries with compare_with ask for a real response to a public documentation example and are diffed by shape against the SYNTHETIC stand-in; the identifiers in them come from A4 and S03 examples, or are well-known public ones (P00533 and CHEMBL203 for EGFR, ENSG00000166147 for FBN1). Keep case data out of this file: entries whose adapter sends variant strings or phenotype terms (E2, E3) run only with --ack EGRESS_EXAMPLES_ONLY. Entries with requires_ack need --ack <name> to be written.",
+  "entries": [
+    {
+      "fixture_id": "europepmc_search_lite_fbn1_page1",
+      "adapter": "europepmc.search",
+      "params": {
+        "query": "\"FBN1\" AND SRC:MED",
+        "page_size": 3,
+        "result_type": "lite"
+      },
+      "redactions": [
+        "europepmc_json"
+      ],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_europepmc_search_lite_fbn1_page1.json"
+    },
+    {
+      "fixture_id": "europepmc_search_core_fbn1",
+      "adapter": "europepmc.search",
+      "params": {
+        "query": "\"FBN1\" AND SRC:MED",
+        "page_size": 2,
+        "result_type": "core"
+      },
+      "redactions": [
+        "europepmc_json"
+      ],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_europepmc_search_core_fbn1.json"
+    },
+    {
+      "fixture_id": "europepmc_search_lite_zero_hits",
+      "adapter": "europepmc.search",
+      "params": {
+        "query": "genoarchzeroqx",
+        "page_size": 3,
+        "result_type": "lite"
+      },
+      "redactions": [
+        "europepmc_json"
+      ],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_europepmc_search_lite_zero_hits.json"
+    },
+    {
+      "fixture_id": "europepmc_search_lite_fbn1_page2",
+      "adapter": "europepmc.search",
+      "params": {
+        "query": "\"FBN1\" AND SRC:MED",
+        "page_size": 3,
+        "result_type": "lite",
+        "cursor_mark": "AoIIQG17iCg1Njg5NDk0Nw=="
+      },
+      "redactions": [
+        "europepmc_json"
+      ],
+      "refresh": false,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_europepmc_search_lite_fbn1_page2.json"
+    },
+    {
+      "fixture_id": "ncbi_esearch_pubmed_fbn1_aortic",
+      "adapter": "ncbi.esearch",
+      "params": {
+        "db": "pubmed",
+        "term": "FBN1 AND aortic",
+        "retmax": 3
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_ncbi_esearch_pubmed_fbn1_aortic.json"
+    },
+    {
+      "fixture_id": "ncbi_esummary_pubmed_3",
+      "adapter": "ncbi.esummary",
+      "params": {
+        "db": "pubmed",
+        "ids": [
+          "43163207",
+          "43139897",
+          "43085943"
+        ]
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_ncbi_esummary_pubmed_3.json"
+    },
+    {
+      "fixture_id": "ncbi_efetch_pubmed_2_xml",
+      "adapter": "ncbi.efetch",
+      "params": {
+        "db": "pubmed",
+        "ids": [
+          "43163207",
+          "43139897"
+        ]
+      },
+      "redactions": [
+        "pubmed_xml"
+      ],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_ncbi_efetch_pubmed_2_xml.json"
+    },
+    {
+      "fixture_id": "ncbi_esearch_clinvar_fbn1_gene",
+      "adapter": "ncbi.esearch",
+      "params": {
+        "db": "clinvar",
+        "term": "FBN1[gene]",
+        "retmax": 3
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_ncbi_esearch_clinvar_fbn1_gene.json"
+    },
+    {
+      "fixture_id": "ncbi_esummary_clinvar_3",
+      "adapter": "ncbi.esummary",
+      "params": {
+        "db": "clinvar",
+        "ids": [
+          "5049046",
+          "5048645",
+          "5048528"
+        ]
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_ncbi_esummary_clinvar_3.json"
+    },
+    {
+      "fixture_id": "ncbi_esearch_pubmed_zero_hits",
+      "adapter": "ncbi.esearch",
+      "params": {
+        "db": "pubmed",
+        "term": "genoarchzeroqx",
+        "retmax": 3
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_ncbi_esearch_pubmed_zero_hits.json"
+    },
+    {
+      "fixture_id": "ncbi_esummary_pubmed_unknown_id",
+      "adapter": "ncbi.esummary",
+      "params": {
+        "db": "pubmed",
+        "ids": [
+          "999999999"
+        ]
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_ncbi_esummary_pubmed_unknown_id.json"
+    },
+    {
+      "fixture_id": "ensembl_lookup_symbol_fbn1",
+      "adapter": "ensembl.lookup_symbol",
+      "params": {
+        "symbol": "FBN1",
+        "expand": true
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_ensembl_lookup_symbol_fbn1.json",
+      "compare_with": "synthetic/SYNTHETIC_ensembl_lookup_symbol_gene_a.json"
+    },
+    {
+      "fixture_id": "ensembl_vep_region_doc_examples",
+      "adapter": "ensembl.vep_region",
+      "params": {
+        "variant_keys": [
+          "1-230710048-A-G",
+          "21-26960070-G-A"
+        ],
+        "assembly": "GRCh38",
+        "egress_gate_passed": true
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_ensembl_vep_region_doc_examples.json",
+      "compare_with": "synthetic/SYNTHETIC_ensembl_vep_region_two_variants.json"
+    },
+    {
+      "fixture_id": "uniprot_entry_p35555",
+      "adapter": "uniprot.entry",
+      "params": {
+        "accession": "P35555",
+        "fields": [
+          "accession",
+          "sequence",
+          "ft_domain"
+        ]
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_uniprot_entry_p35555.json",
+      "compare_with": "synthetic/SYNTHETIC_uniprot_entry_a0syn1.json"
+    },
+    {
+      "fixture_id": "uniprot_search_fbn1",
+      "adapter": "uniprot.search",
+      "params": {
+        "gene_symbol": "FBN1",
+        "size": 5,
+        "fields": [
+          "accession",
+          "ft_domain",
+          "ft_variant"
+        ]
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_uniprot_search_fbn1.json",
+      "compare_with": "synthetic/SYNTHETIC_uniprot_search_gene_a.json"
+    },
+    {
+      "fixture_id": "opentargets_associations_fbn1",
+      "adapter": "opentargets.associations",
+      "params": {
+        "ensembl_gene_id": "ENSG00000166147",
+        "size": 25
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_opentargets_associations_fbn1.json",
+      "compare_with": "synthetic/SYNTHETIC_opentargets_associations_gene_a.json"
+    },
+    {
+      "fixture_id": "opentargets_unknown_gene",
+      "adapter": "opentargets.associations",
+      "params": {
+        "ensembl_gene_id": "ENSG00000999902",
+        "size": 25
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_opentargets_unknown_gene.json",
+      "compare_with": "synthetic/SYNTHETIC_opentargets_target_not_found.json"
+    },
+    {
+      "fixture_id": "chembl_target_by_uniprot_p00533",
+      "adapter": "chembl.target_by_uniprot",
+      "params": {
+        "accession": "P00533",
+        "limit": 20
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": "SHARE_ALIKE",
+      "file": "recorded/RECORDED_chembl_target_by_uniprot_p00533.json",
+      "compare_with": "synthetic/SYNTHETIC_chembl_target_by_uniprot_a0syn1.json"
+    },
+    {
+      "fixture_id": "chembl_mechanism_chembl203",
+      "adapter": "chembl.mechanism",
+      "params": {
+        "target_chembl_id": "CHEMBL203",
+        "limit": 100
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": "SHARE_ALIKE",
+      "file": "recorded/RECORDED_chembl_mechanism_chembl203.json",
+      "compare_with": "synthetic/SYNTHETIC_chembl_mechanism_chembl9999901.json"
+    },
+    {
+      "fixture_id": "monarch_association_mondo_0007947",
+      "adapter": "monarch.association",
+      "params": {
+        "subject": "MONDO:0007947",
+        "category": "biolink:DiseaseToPhenotypicFeatureAssociation",
+        "limit": 100
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_monarch_association_mondo_0007947.json",
+      "compare_with": "synthetic/SYNTHETIC_monarch_association_mondo_9999901.json"
+    },
+    {
+      "fixture_id": "monarch_semsim_compare_doc_example",
+      "adapter": "monarch.semsim_compare",
+      "params": {
+        "subjects": [
+          "HP:0001250",
+          "HP:0001263"
+        ],
+        "objects": [
+          "MONDO:0007947"
+        ],
+        "egress_gate_passed": true
+      },
+      "redactions": [],
+      "refresh": true,
+      "requires_ack": null,
+      "file": "recorded/RECORDED_monarch_semsim_compare_doc_example.json",
+      "compare_with": "synthetic/SYNTHETIC_monarch_semsim_compare_two_terms.json"
+    }
+  ]
+}

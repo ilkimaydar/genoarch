@@ -1,0 +1,2186 @@
+{
+  "cell_corrections": [
+    {
+      "column": "access_route",
+      "correction": "A keyed programmatic API (Python and REST) plus downloadable gated weights; the Antigravity skill is a client of that API and needs its key.",
+      "entry": "alphagenome2_api",
+      "owner_wording": "Web portal & Antigravity skills",
+      "placement_note": null,
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, Errors in the owner's matrix, item 1"
+      },
+      "status": "wrong"
+    },
+    {
+      "column": "licence",
+      "correction": "The restriction is on the organisation (non-commercial organisations only), not on the use; journalism is the only carve-out.",
+      "entry": "alphagenome2_api",
+      "owner_wording": "Non-commercial/Academic",
+      "placement_note": "A2 does not name the matrix column of the owner's wording; it is placed on the licence cell because the correction concerns the licence.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, Errors in the owner's matrix, item 2"
+      },
+      "status": "understated"
+    },
+    {
+      "column": "access_route",
+      "correction": "Server access and weights access are different tracks: the weights carry a confidentiality duty and may not leave the organisation that received them.",
+      "entry": "alphafold_server",
+      "owner_wording": "Academic weights requestable",
+      "placement_note": "A2 does not name the matrix column of the owner's wording; it is placed on the access-route cell because the correction separates server access from weights access.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, Errors in the owner's matrix, item 3"
+      },
+      "status": "conflated"
+    },
+    {
+      "column": "licence",
+      "correction": "The weights are open, but the licence is the bespoke HAI-DEF terms with an indemnity, not Apache 2.0 and not the Gemma licence.",
+      "entry": "medgemma2",
+      "owner_wording": "Open weights",
+      "placement_note": "A2 does not name the matrix column of the owner's wording; it is placed on the licence cell because the correction concerns the licence.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, Errors in the owner's matrix, item 4"
+      },
+      "status": "right_in_spirit_wrong_on_licence"
+    },
+    {
+      "column": "free",
+      "correction": "No such programme was found and the plans page lists no academic tier.",
+      "entry": "antigravity_runtime",
+      "owner_wording": "Free academic access program",
+      "placement_note": null,
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, Errors in the owner's matrix, item 5"
+      },
+      "status": "wrong"
+    },
+    {
+      "column": "access_route",
+      "correction": "Science is a plugin that wraps DeepMind's open-source science skills, not an edition of the product.",
+      "entry": "antigravity_science_skills",
+      "owner_wording": "Free academic access program",
+      "placement_note": "Item 5 makes two corrections for one owner entry; the second (plugin, not edition) is placed on the skills-pack row.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, Errors in the owner's matrix, item 5"
+      },
+      "status": "partly_corrected"
+    },
+    {
+      "column": "access_route",
+      "correction": "Local GPU and Colab are confirmed; AI Studio hosting is UNVERIFIED (a secondary outlet asserts it; the model card says no inference provider deploys it).",
+      "entry": "cellgemma_e4b",
+      "owner_wording": "Local GPU, Colab, AI Studio",
+      "placement_note": null,
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, Errors in the owner's matrix, item 6"
+      },
+      "status": "partly_corrected"
+    },
+    {
+      "column": "licence",
+      "correction": "Confirmed; A2 calls it the strongest row in the matrix.",
+      "entry": "cellgemma_e4b",
+      "owner_wording": "Apache 2.0",
+      "placement_note": null,
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, Errors in the owner's matrix, item 7"
+      },
+      "status": "confirmed"
+    }
+  ],
+  "cells_marked_without_wording": [
+    {
+      "column": "may_call",
+      "entry": "cellgemma_e4b",
+      "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, corrected summary matrix (bold marks a correction)"
+      },
+      "status": "marked_corrected"
+    },
+    {
+      "column": "quota",
+      "entry": "alphagenome2_api",
+      "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, corrected summary matrix (bold marks a correction)"
+      },
+      "status": "marked_corrected"
+    },
+    {
+      "column": "may_call",
+      "entry": "alphagenome2_api",
+      "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, corrected summary matrix (bold marks a correction)"
+      },
+      "status": "marked_corrected"
+    },
+    {
+      "column": "quota",
+      "entry": "alphafold_server",
+      "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, corrected summary matrix (bold marks a correction)"
+      },
+      "status": "marked_corrected"
+    },
+    {
+      "column": "may_call",
+      "entry": "alphafold_server",
+      "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, corrected summary matrix (bold marks a correction)"
+      },
+      "status": "marked_corrected"
+    },
+    {
+      "column": "access_route",
+      "entry": "medgemma2",
+      "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, corrected summary matrix (bold marks a correction)"
+      },
+      "status": "marked_corrected"
+    },
+    {
+      "column": "may_call",
+      "entry": "medgemma2",
+      "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, corrected summary matrix (bold marks a correction)"
+      },
+      "status": "marked_corrected"
+    },
+    {
+      "column": "primary_task",
+      "entry": "antigravity_runtime",
+      "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, corrected summary matrix (bold marks a correction)"
+      },
+      "status": "marked_corrected"
+    },
+    {
+      "column": "quota",
+      "entry": "antigravity_runtime",
+      "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, corrected summary matrix (bold marks a correction)"
+      },
+      "status": "marked_corrected"
+    },
+    {
+      "column": "may_call",
+      "entry": "antigravity_runtime",
+      "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, corrected summary matrix (bold marks a correction)"
+      },
+      "status": "marked_corrected"
+    },
+    {
+      "column": "may_call",
+      "entry": "antigravity_science_skills",
+      "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A2_model_api_inventory.md",
+        "note": null,
+        "row": "section 1, corrected summary matrix (bold marks a correction)"
+      },
+      "status": "marked_corrected"
+    }
+  ],
+  "columns": [
+    {
+      "key": "primary_task",
+      "label": "Primary bio task"
+    },
+    {
+      "key": "access_route",
+      "label": "Access route"
+    },
+    {
+      "key": "auth",
+      "label": "Auth"
+    },
+    {
+      "key": "quota",
+      "label": "Rate limit / quota"
+    },
+    {
+      "key": "licence",
+      "label": "Licence"
+    },
+    {
+      "key": "free",
+      "label": "Free?"
+    },
+    {
+      "key": "may_call",
+      "label": "Hosted platform may call for end users?"
+    }
+  ],
+  "conflicts": [
+    {
+      "handling": "The registry keeps the bar as a fail-closed taint and marks the quota text UNVERIFIED; the platform never calls the server (OD-022 default a).",
+      "id": "C01",
+      "positions": [
+        {
+          "claim": "No API; 30 jobs a day per user; 5,000 tokens a job; outputs may not feed docking or screening.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/A2_model_api_inventory.md",
+            "note": null,
+            "row": "section 1 matrix and section 2.1"
+          }
+        },
+        {
+          "claim": "These figures trace to a secondary course page; the output terms read have no docking clause; the server's own terms were unreadable.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "vault/Datasets/Model inputs - AlphaFold Server.md",
+            "note": null,
+            "row": "DS02 note Model inputs - AlphaFold Server, terms table"
+          }
+        }
+      ],
+      "topic": "AlphaFold Server limits and the docking ban"
+    },
+    {
+      "handling": "The registry entry is openfold3, with the disagreement in its notes.",
+      "id": "C02",
+      "positions": [
+        {
+          "claim": "A2 names OpenFold2.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/A2_model_api_inventory.md",
+            "note": null,
+            "row": "section 2"
+          }
+        },
+        {
+          "claim": "L02B and A6 name OpenFold3.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/licences/L02B_models_services.tsv",
+            "note": null,
+            "row": "L02B and A6 rows for the OpenFold entry"
+          }
+        }
+      ],
+      "topic": "OpenFold version"
+    },
+    {
+      "handling": "The estimator reports a band: exact seconds at the low end, whole minutes with a one-minute minimum at the high end.",
+      "id": "C03",
+      "positions": [
+        {
+          "claim": "Billed by the minute.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/ops/HF01_compute_skeleton.zip",
+            "note": null,
+            "row": "genoarch-compute/docs/HF_MAPPING.md, statement 11"
+          }
+        },
+        {
+          "claim": "Billed per second (also L02B-058).",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/A6_huggingface_backend.md",
+            "note": null,
+            "row": "section 1 and section 4"
+          }
+        }
+      ],
+      "topic": "Jobs billing granularity"
+    },
+    {
+      "handling": "The cost table keeps both numbers and marks the upper one UNVERIFIED.",
+      "id": "C04",
+      "positions": [
+        {
+          "claim": "CPU intel-spr from 0.033 to 0.536 dollars an hour.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/A6_huggingface_backend.md",
+            "note": null,
+            "row": "section 1, Inference Endpoints row"
+          }
+        },
+        {
+          "claim": "Only 0.033 dollars an hour was seen on the pricing page.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/licences/L02B_models_services.tsv",
+            "note": null,
+            "row": "L02B-057"
+          }
+        }
+      ],
+      "topic": "Inference Endpoints CPU price"
+    },
+    {
+      "handling": "The registry entry esmc_300m answers UNVERIFIED for hosted use and carries both ids in its notes.",
+      "id": "C05",
+      "positions": [
+        {
+          "claim": "Status OPEN.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/licences/L02B_models_services.tsv",
+            "note": null,
+            "row": "L02B-011"
+          }
+        },
+        {
+          "claim": "Status CANDIDATE, Hub id biohub/ESMC-300M; A6 gives a different id.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/datasets/DS04_register.tsv",
+            "note": null,
+            "row": "DS04-056"
+          }
+        }
+      ],
+      "topic": "ESM-C status and Hub id"
+    },
+    {
+      "handling": "stage_mapping follows SL06 (ABSTAINED, reason model_unavailable) and records the SF6 alternative; the integration agent decides.",
+      "id": "C06",
+      "positions": [
+        {
+          "claim": "ABSTAINED with no charge.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/stages/SL06 - Identity accounts and metering.md",
+            "note": null,
+            "row": "section 4.6"
+          }
+        },
+        {
+          "claim": "FAILED (infrastructure).",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/stages/SF6 - Workflow orchestration and reproducibility.md",
+            "note": null,
+            "row": "section 4.1 item 5"
+          }
+        }
+      ],
+      "topic": "What an unavailable model becomes in a run record"
+    },
+    {
+      "handling": "The registry follows DS04 and A6, which were read from the Hub.",
+      "id": "C07",
+      "positions": [
+        {
+          "claim": "A2 writes the repository ids in lower case.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/A2_model_api_inventory.md",
+            "note": null,
+            "row": "section 1"
+          }
+        },
+        {
+          "claim": "DS04 and A6 write google/medgemma-2-26B-A4B-it.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/datasets/DS04_register.tsv",
+            "note": null,
+            "row": "DS04-050"
+          }
+        }
+      ],
+      "topic": "MedGemma repository id casing"
+    },
+    {
+      "handling": "The registry records no gate for cellgemma_e4b and notes the disagreement.",
+      "id": "C08",
+      "positions": [
+        {
+          "claim": "A Hugging Face account is needed to download.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/A2_model_api_inventory.md",
+            "note": null,
+            "row": "section 1"
+          }
+        },
+        {
+          "claim": "No token is needed and the model is not gated (also L02B-031).",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/datasets/DS04_register.tsv",
+            "note": null,
+            "row": "DS04-045"
+          }
+        }
+      ],
+      "topic": "CellGemma download account"
+    },
+    {
+      "handling": "The registry lists the DS04 steps with the HF01 step 13 note and flags the tag difference.",
+      "id": "C09",
+      "positions": [
+        {
+          "claim": "Steps 7 and 13.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/datasets/DS04_register.tsv",
+            "note": null,
+            "row": "DS04-045"
+          }
+        },
+        {
+          "claim": "Tagged S06.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/datasets/DS02_register.tsv",
+            "note": null,
+            "row": "DS02 tag"
+          }
+        }
+      ],
+      "topic": "Which step uses CellGemma"
+    },
+    {
+      "handling": "The gate answers needs_human until the owner records the OD-039 decision.",
+      "id": "C10",
+      "positions": [
+        {
+          "claim": "Default (a) uses Apache-2.0 models only for Step 1a.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/tracker/owner_decisions.tsv",
+            "note": null,
+            "row": "OD-039"
+          }
+        },
+        {
+          "claim": "S01's reason for excluding MedGemma is stale: HAI-DEF permits hosted access with passed-on terms.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/licences/L02B_models_services.tsv",
+            "note": null,
+            "row": "L02B-034"
+          }
+        }
+      ],
+      "topic": "MedGemma in Step 1a"
+    },
+    {
+      "handling": "The registry entry txgemma carries the HAI-DEF gate and the no_clinical rule; no adapter is built.",
+      "id": "C11",
+      "positions": [
+        {
+          "claim": "Proposes striking it as out of scope.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/tracker/owner_decisions.tsv",
+            "note": null,
+            "row": "OD-076"
+          }
+        }
+      ],
+      "topic": "TxGemma trial-approval prediction"
+    },
+    {
+      "handling": "The adapter and the gate follow default (a): hand-off only, no caching.",
+      "id": "C12",
+      "positions": [
+        {
+          "claim": "Default (a) accepts no results; (b) a request-scoped upload of class D; (c) accept and cache.",
+          "source": {
+            "date_read": "2026-12-23",
+            "file": "plan/tracker/owner_decisions.tsv",
+            "note": null,
+            "row": "OD-022"
+          }
+        }
+      ],
+      "topic": "AlphaFold Server results"
+    }
+  ],
+  "core_rows": [
+    {
+      "cells": {
+        "access_route": {
+          "correction": {
+            "correction": "Local GPU and Colab are confirmed; AI Studio hosting is UNVERIFIED (a secondary outlet asserts it; the model card says no inference provider deploys it).",
+            "owner_wording": "Local GPU, Colab, AI Studio",
+            "placement_note": null,
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, Errors in the owner's matrix, item 6"
+            },
+            "status": "partly_corrected"
+          },
+          "marked_corrected": null,
+          "text": "Open weights on the Hugging Face Hub, not gated; run on a local GPU with transformers, vLLM, SGLang or Docker. No first-party REST API; hosting through Google AI Studio is UNVERIFIED (A2 section 1; DS04-045; L02B-031)."
+        },
+        "auth": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "none: DS04-045 and L02B-031 read the repository as public and not gated, so no token is needed to download. A2 section 1 writes 'HF account to download; none at inference' and the DS02 CellGemma note says an account is only a convenience: the sources differ on whether an account is needed (UNVERIFIED in practice)."
+        },
+        "free": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Free. DS04-045 licence class; L02B-031 verdict OPEN. The Gemma 4 licence file itself was not read (L02B-032)."
+        },
+        "licence": {
+          "correction": {
+            "correction": "Confirmed; A2 calls it the strongest row in the matrix.",
+            "owner_wording": "Apache 2.0",
+            "placement_note": null,
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, Errors in the owner's matrix, item 7"
+            },
+            "status": "confirmed"
+          },
+          "marked_corrected": null,
+          "text": "Apache-2.0 (Hub tag); base model google/gemma-4-E4B-it [class OPEN_ATTRIBUTION_OTHER, platform class B; commercial use: YES]"
+        },
+        "may_call": {
+          "correction": null,
+          "marked_corrected": {
+            "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, corrected summary matrix (bold marks a correction)"
+            },
+            "status": "marked_corrected"
+          },
+          "text": "yes: Apache-2.0 weights, not gated, self-hosted by the platform: A2 section 1 answers Yes ('the only unencumbered generative bio model'). The card's intended-use limit (research only, not clinical) is a separate rule, no_clinical."
+        },
+        "primary_task": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Cellular response to perturbation (drug, cytokine, CRISPR): ranked residual differentially expressed genes (A2 section 1)"
+        },
+        "quota": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "None (own GPU) [stated]"
+        }
+      },
+      "entry_id": "cellgemma_e4b",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, CellGemma row"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.2"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-031"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-045"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "vault/Datasets/Model inputs - CellGemma.md",
+          "row": "whole note"
+        }
+      ],
+      "name": "CellGemma (google/cellgemma-e4b)",
+      "related_entries": []
+    },
+    {
+      "cells": {
+        "access_route": {
+          "correction": {
+            "correction": "A keyed programmatic API (Python and REST) plus downloadable gated weights; the Antigravity skill is a client of that API and needs its key.",
+            "owner_wording": "Web portal & Antigravity skills",
+            "placement_note": null,
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, Errors in the owner's matrix, item 1"
+            },
+            "status": "wrong"
+          },
+          "marked_corrected": null,
+          "text": "Keyed programmatic API (Python and REST), not a web portal; the Atlas holds precomputed variant scores; the Antigravity skills are a client of the same API (A2 section 1; L02B-008)."
+        },
+        "auth": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "api_key: An API key the user creates under their own account; the key is never the platform's. Key-sharing rules are not stated on the FAQ read (L02B-008); SL06 section 4.9: own key only."
+        },
+        "free": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Free for academic use. DS02-022 classes the API and Atlas as NONCOMMERCIAL_ONLY, FREE_ACADEMIC, NEEDS_LICENCE; the commercial route is Google Cloud (L02B-008)."
+        },
+        "licence": {
+          "correction": {
+            "correction": "The restriction is on the organisation (non-commercial organisations only), not on the use; journalism is the only carve-out.",
+            "owner_wording": "Non-commercial/Academic",
+            "placement_note": "A2 does not name the matrix column of the owner's wording; it is placed on the licence cell because the correction concerns the licence.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, Errors in the owner's matrix, item 2"
+            },
+            "status": "understated"
+          },
+          "marked_corrected": null,
+          "text": "AlphaGenome API terms (text unreadable); FAQ summary: non-commercial research use only; separate Output Terms (A2 section 1) [class NONCOMMERCIAL_ONLY, platform class D; commercial use: NEEDS_LICENCE]"
+        },
+        "may_call": {
+          "correction": null,
+          "marked_corrected": {
+            "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, corrected summary matrix (bold marks a correction)"
+            },
+            "status": "marked_corrected"
+          },
+          "text": "conditional: A2 section 1: No on the free API unless the operator is itself a non-commercial organisation. SL06 section 4.9: own key only, attested, free credits; off when billing is on and off for a commercial operator. The API terms text could not be read (L02B-008), so a person must read it before any call."
+        },
+        "primary_task": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Non-coding and coding variant effect; Atlas of precomputed scores (A2 section 1)"
+        },
+        "quota": {
+          "correction": null,
+          "marked_corrected": {
+            "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, corrected summary matrix (bold marks a correction)"
+            },
+            "status": "marked_corrected"
+          },
+          "text": "\"Query rates vary with demand\"; Atlas allows higher rates than live prediction. No published numbers. [no numbers published]"
+        }
+      },
+      "entry_id": "alphagenome2_api",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, AlphaGenome 2 row"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.1"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B4"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-008"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS02_register.tsv",
+          "row": "DS02-022"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "vault/Datasets/Model inputs - AlphaGenome.md",
+          "row": "whole note"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/stages/SL06 - Identity accounts and metering.md",
+          "row": "section 4.9"
+        }
+      ],
+      "name": "AlphaGenome 2 API and Atlas (keyed)",
+      "related_entries": [
+        {
+          "entry_id": "alphagenome2_weights",
+          "may_call": "conditional",
+          "name": "AlphaGenome 2 gated weights (Kaggle or Hugging Face)"
+        },
+        {
+          "entry_id": "alphagenome2_maas",
+          "may_call": "UNVERIFIED",
+          "name": "AlphaGenome 2 on Google Cloud (MaaS preview and self-deployed)"
+        }
+      ]
+    },
+    {
+      "cells": {
+        "access_route": {
+          "correction": {
+            "correction": "Server access and weights access are different tracks: the weights carry a confidentiality duty and may not leave the organisation that received them.",
+            "owner_wording": "Academic weights requestable",
+            "placement_note": "A2 does not name the matrix column of the owner's wording; it is placed on the access-route cell because the correction separates server access from weights access.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, Errors in the owner's matrix, item 3"
+            },
+            "status": "conflated"
+          },
+          "marked_corrected": null,
+          "text": "Web UI only; no public API found (A2 section 1; A13 section C). The platform may prepare a job input and link out; the researcher submits it in their own account (A13 section C; OD-022 default a)."
+        },
+        "auth": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "web_account: A Google account (A2 section 1); the sign-in method is UNVERIFIED in the primary text (DS02 AlphaFold Server note)."
+        },
+        "free": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Free for academic use. The DeepMind page offers free access for non-commercial research (L02B-018)."
+        },
+        "licence": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "AlphaFold Server Terms of Service (not retrieved, L02B-018) with the AlphaFold 3 Output Terms of Use (last modified 2024-11-09) [class NONCOMMERCIAL_ONLY, platform class D; commercial use: NO]"
+        },
+        "may_call": {
+          "correction": null,
+          "marked_corrected": {
+            "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, corrected summary matrix (bold marks a correction)"
+            },
+            "status": "marked_corrected"
+          },
+          "text": "no: A2 section 1: No, because there is no API at all (a platform could only drive the web UI with a user's own Google credentials, which is an account-sharing problem). A2 adds a docking and screening ban attributed to the Output Terms; L02B-017 finds no such clause, so that reason is UNVERIFIED and the platform keeps a conservative taint because the server terms are unread (DS02 C13)."
+        },
+        "primary_task": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Protein, nucleic-acid and ligand complexes (A2 section 1)"
+        },
+        "quota": {
+          "correction": null,
+          "marked_corrected": {
+            "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, corrected summary matrix (bold marks a correction)"
+            },
+            "status": "marked_corrected"
+          },
+          "text": "30 jobs/day/user; 5,000 tokens/job; resets midnight BST [UNVERIFIED]"
+        }
+      },
+      "entry_id": "alphafold_server",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, AlphaFold Server row"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.1"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B5 and B7"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-017"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-018"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS02_corrections.tsv",
+          "row": "C13"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS02_corrections.tsv",
+          "row": "C20"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "vault/Datasets/Model inputs - AlphaFold Server.md",
+          "row": "whole note"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A13_platform_sources_review.md",
+          "row": "section C"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/tracker/owner_decisions.tsv",
+          "row": "OD-022"
+        }
+      ],
+      "name": "AlphaFold Server (web UI, AlphaFold 3 for non-commercial research)",
+      "related_entries": [
+        {
+          "entry_id": "alphafold3_weights",
+          "may_call": "no",
+          "name": "AlphaFold 3 model parameters (weights)"
+        }
+      ]
+    },
+    {
+      "cells": {
+        "access_route": {
+          "correction": null,
+          "marked_corrected": {
+            "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, corrected summary matrix (bold marks a correction)"
+            },
+            "status": "marked_corrected"
+          },
+          "text": "Open weights on the Hugging Face Hub (gated=auto) and Google Cloud Model Garden; community runtimes Ollama, llama.cpp, MLX and Unsloth (A2 section 1; DS04-050, DS04-051)."
+        },
+        "auth": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "hf_token_gated: A Hugging Face account whose owner accepts the terms in the Hub UI (gated=auto), and a Google Cloud project for Model Garden (A2 section 1; DS04-050, DS04-051)."
+        },
+        "free": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Free with registration. A2 section 1 corrects the owner's 'Open weights': HAI-DEF is bespoke and not Apache 2.0 and not the Gemma licence. The terms page is silent on commercial use; the FAQ answers yes to its commercial-products question (L02B-034)."
+        },
+        "licence": {
+          "correction": {
+            "correction": "The weights are open, but the licence is the bespoke HAI-DEF terms with an indemnity, not Apache 2.0 and not the Gemma licence.",
+            "owner_wording": "Open weights",
+            "placement_note": "A2 does not name the matrix column of the owner's wording; it is placed on the licence cell because the correction concerns the licence.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, Errors in the owner's matrix, item 4"
+            },
+            "status": "right_in_spirit_wrong_on_licence"
+          },
+          "marked_corrected": null,
+          "text": "Hub licence tag other; governed by the HAI-DEF Terms of Use (last modified 2024-11-15) and Prohibited Use Policy; code Apache-2.0 (L02B-034, L02B-035) [class RESTRICTED_DUA, platform class D; commercial use: UNKNOWN]"
+        },
+        "may_call": {
+          "correction": null,
+          "marked_corrected": {
+            "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, corrected summary matrix (bold marks a correction)"
+            },
+            "status": "marked_corrected"
+          },
+          "text": "conditional: A2 section 1: Yes, with conditions. HAI-DEF counts API or web access as permitted Distribution, but the platform passes the restrictions on, indemnifies Google, and medical-device framing is barred (L02B-034)."
+        },
+        "primary_task": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Clinical text, 2D imaging, FHIR, audio; tool calling; grounded citations (A2 section 1). Here: suggestions a human or a rule checks (DS02 MedGemma note)"
+        },
+        "quota": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "None self-hosted [stated]"
+        }
+      },
+      "entry_id": "medgemma2",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, MedGemma 2 row"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.2"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-034"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-035"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-050"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-051"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/tracker/owner_decisions.tsv",
+          "row": "OD-039"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "vault/Datasets/Model inputs - MedGemma.md",
+          "row": "whole note"
+        }
+      ],
+      "name": "MedGemma 2 (26B A4B MoE, E4B, E4B LiteRT)",
+      "related_entries": []
+    },
+    {
+      "cells": {
+        "access_route": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Desktop IDE, CLI and SDK on a Google account (Free, AI Plus, Pro, Ultra); a Science plugin wraps the open-source skills pack (A2 section 1, section 2.4)."
+        },
+        "auth": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "web_account: A Google account on one of the plans; BYOK and custom organisational tiers are not supported (A2 section 2.4)."
+        },
+        "free": {
+          "correction": {
+            "correction": "No such programme was found and the plans page lists no academic tier.",
+            "owner_wording": "Free academic access program",
+            "placement_note": null,
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, Errors in the owner's matrix, item 5"
+            },
+            "status": "wrong"
+          },
+          "marked_corrected": null,
+          "text": "Free with registration. Commercial use is not stated; no academic programme was found (L02B-062)."
+        },
+        "licence": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Google Antigravity Additional Terms of Service; plans under terms derived from Google's Terms of Service (L02B-062) [class RESTRICTED_DUA, platform class D; commercial use: UNKNOWN]"
+        },
+        "may_call": {
+          "correction": null,
+          "marked_corrected": {
+            "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, corrected summary matrix (bold marks a correction)"
+            },
+            "status": "marked_corrected"
+          },
+          "text": "no: A2 section 1: No. The terms bar using Antigravity credentials outside the official runtime, repurposing the harness as a raw model proxy (inference proxying) and sharing, pooling or reselling entitlements across users (L02B-062). ENG01 section 12 lists it as a hard exclusion."
+        },
+        "primary_task": {
+          "correction": null,
+          "marked_corrected": {
+            "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, corrected summary matrix (bold marks a correction)"
+            },
+            "status": "marked_corrected"
+          },
+          "text": "Agentic coding environment, not a bioinformatics product (A2 section 1)"
+        },
+        "quota": {
+          "correction": null,
+          "marked_corrected": {
+            "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, corrected summary matrix (bold marks a correction)"
+            },
+            "status": "marked_corrected"
+          },
+          "text": "Weekly quota + 5-hourly refresh on paid plans; no published numbers [no numbers published]"
+        }
+      },
+      "entry_id": "antigravity_runtime",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, Antigravity row"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.4"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B2"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-062"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/eng/ENG01_engineering_blueprint.md",
+          "row": "section 12"
+        }
+      ],
+      "name": "Google Antigravity (IDE, CLI and SDK runtime)",
+      "related_entries": []
+    },
+    {
+      "cells": {
+        "access_route": {
+          "correction": {
+            "correction": "Science is a plugin that wraps DeepMind's open-source science skills, not an edition of the product.",
+            "owner_wording": "Free academic access program",
+            "placement_note": "Item 5 makes two corrections for one owner entry; the second (plugin, not edition) is placed on the skills-pack row.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, Errors in the owner's matrix, item 5"
+            },
+            "status": "partly_corrected"
+          },
+          "marked_corrected": null,
+          "text": "Open-source SKILL.md definitions with optional scripts and references, installed through the Antigravity Science plugin or portably with the npx skills command (A2 section 2.4). 'Science' is a plugin inside Antigravity, not an edition (A2 section 1)."
+        },
+        "auth": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "none: The pack needs no account itself; each skill calls a live public service, and the AlphaGenome skills need the user's own API key (A2 section 2.4; DS02 Antigravity note)."
+        },
+        "free": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Free. The README says it is not an official Google product; the skill code licences permit commercial use (DS02 Antigravity note)."
+        },
+        "licence": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Software Apache-2.0; other materials CC BY 4.0; third-party data terms in the pack's licence table (A2 section 2.4) [class OPEN_ATTRIBUTION_OTHER, platform class B; commercial use: YES]"
+        },
+        "may_call": {
+          "correction": null,
+          "marked_corrected": {
+            "note": "A2 marks this cell as a correction; the owner's original wording is not in the files read.",
+            "source": {
+              "date_read": "2026-12-23",
+              "file": "plan/A2_model_api_inventory.md",
+              "note": null,
+              "row": "section 1, corrected summary matrix (bold marks a correction)"
+            },
+            "status": "marked_corrected"
+          },
+          "text": "yes: The skill definitions are Apache 2.0 and not locked to Antigravity: the platform can adopt them for its own agents without touching the prohibited inference path (A2 section 2.4, section 4 stage 11). The pack is adopted, not called; each skill's own backend is gated by its own entry."
+        },
+        "primary_task": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "Agent skill definitions for genomics, structural biology and literature search (A2 section 2.4); 40 skill folders (DS02 Antigravity note)"
+        },
+        "quota": {
+          "correction": null,
+          "marked_corrected": null,
+          "text": "The pack has no quota of its own; each skill inherits the limits of the service it calls (the ClinVar script uses NCBI's 3 and 10 requests per second, DS02 Antigravity note). [not metered]"
+        }
+      },
+      "entry_id": "antigravity_science_skills",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, Antigravity row"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.4"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 11"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "vault/Datasets/Model inputs - Antigravity Science.md",
+          "row": "whole note"
+        }
+      ],
+      "name": "Antigravity (Science) skills pack (google-deepmind/science-skills)",
+      "related_entries": []
+    }
+  ],
+  "generated_from": {
+    "corrections_as_of": "2026-12-23",
+    "corrections_digest": "sha256:726560a3b11ea81e28cdd73355baaa3a8f6b7dfda940c5a3dcc9928475502d7c",
+    "registry_as_of": "2026-12-23",
+    "registry_digest": "sha256:8c35980228d207f433a4bf45abc713877f488d1d61deea3e960003c306cab82d"
+  },
+  "other_rows": [
+    {
+      "commercial_use": "NO",
+      "entry_id": "alphagenome2_weights",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-007"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.1"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 5"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "vault/Datasets/Model inputs - AlphaGenome.md",
+          "row": "Terms table"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS02_register.tsv",
+          "row": "DS02-022"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "NONCOMMERCIAL_ONLY",
+      "may_call": "conditional",
+      "name": "AlphaGenome 2 gated weights (Kaggle or Hugging Face)",
+      "part_of_core_row": true,
+      "platform_class": "D",
+      "quota_state": "not_applicable",
+      "rules": [
+        "nc_org_only",
+        "gate_owner_accept",
+        "terms_review",
+        "no_ml_training_on_output"
+      ]
+    },
+    {
+      "commercial_use": "UNKNOWN",
+      "entry_id": "alphagenome2_maas",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.1"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B4"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 5"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-008"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/stages/SL06 - Identity accounts and metering.md",
+          "row": "section 4.9"
+        }
+      ],
+      "kind": "keyed_api",
+      "licence_class": "UNKNOWN",
+      "may_call": "UNVERIFIED",
+      "name": "AlphaGenome 2 on Google Cloud (MaaS preview and self-deployed)",
+      "part_of_core_row": true,
+      "platform_class": "U",
+      "quota_state": "not_published",
+      "rules": [
+        "terms_review"
+      ]
+    },
+    {
+      "commercial_use": "NO",
+      "entry_id": "alphafold3_weights",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-016"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-017"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.1"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B6 and B7"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/stages/SL06 - Identity accounts and metering.md",
+          "row": "section 4.9"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/eng/ENG01_engineering_blueprint.md",
+          "row": "section 12"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "NONCOMMERCIAL_ONLY",
+      "may_call": "no",
+      "name": "AlphaFold 3 model parameters (weights)",
+      "part_of_core_row": true,
+      "platform_class": "D",
+      "quota_state": "not_applicable",
+      "rules": [
+        "blocked_as_backend",
+        "nc_org_only",
+        "no_cache_output",
+        "no_docking_feed",
+        "no_ml_training_on_output"
+      ]
+    },
+    {
+      "commercial_use": "UNKNOWN",
+      "entry_id": "txgemma",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.2"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 9"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-036"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-053"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/tracker/owner_decisions.tsv",
+          "row": "OD-076"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "RESTRICTED_DUA",
+      "may_call": "conditional",
+      "name": "TxGemma (2B, 9B, 27B; predict and chat)",
+      "part_of_core_row": false,
+      "platform_class": "D",
+      "quota_state": "not_applicable",
+      "rules": [
+        "gate_owner_accept",
+        "hai_def_flow_down",
+        "per_user_terms",
+        "no_clinical"
+      ]
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "alphamissense_v3",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.1"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 3"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-001"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS02_register.tsv",
+          "row": "DS02-020"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS02_register.tsv",
+          "row": "DS02-021"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS02_corrections.tsv",
+          "row": "C04"
+        }
+      ],
+      "kind": "precomputed_table",
+      "licence_class": "OPEN_CC_BY",
+      "may_call": "yes",
+      "name": "AlphaMissense precomputed predictions (Zenodo v3 record)",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": [
+        "no_clinical"
+      ]
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "boltz2",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.5"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 6"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-021"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-061"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/data/registry_snapshot.json, step 12"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "may_call": "yes",
+      "name": "Boltz-2 (self-hosted weights)",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": []
+    },
+    {
+      "commercial_use": "UNKNOWN",
+      "entry_id": "boltz2_nvidia_nim",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-022"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.5"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B11"
+        }
+      ],
+      "kind": "hosted_gateway",
+      "licence_class": "UNKNOWN",
+      "may_call": "UNVERIFIED",
+      "name": "Boltz-2 on an NVIDIA hosted trial endpoint",
+      "part_of_core_row": false,
+      "platform_class": "U",
+      "quota_state": "unverified",
+      "rules": [
+        "terms_review"
+      ]
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "diffdock_l",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 7"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-025"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9, not verified"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "may_call": "yes",
+      "name": "DiffDock and DiffDock-L (self-hosted)",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": []
+    },
+    {
+      "commercial_use": "UNKNOWN",
+      "entry_id": "diffdock_nvidia_nim",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-026"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.5"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B11"
+        }
+      ],
+      "kind": "hosted_gateway",
+      "licence_class": "UNKNOWN",
+      "may_call": "UNVERIFIED",
+      "name": "DiffDock on an NVIDIA hosted NIM endpoint",
+      "part_of_core_row": false,
+      "platform_class": "U",
+      "quota_state": "unverified",
+      "rules": [
+        "terms_review"
+      ]
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "openfold3",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 6"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-019"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "may_call": "conditional",
+      "name": "OpenFold3 (preview weights)",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": [
+        "gate_owner_accept"
+      ]
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "esm2_650m",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-054"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-010"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "may_call": "yes",
+      "name": "ESM-2 650M (biohub/esm2_t33_650M_UR50D)",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": []
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "esmfold_v1",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-059"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-060"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-012"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-014"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "may_call": "yes",
+      "name": "ESMFold v1 (biohub/esmfold_v1)",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": []
+    },
+    {
+      "commercial_use": "UNKNOWN",
+      "entry_id": "esmc_300m",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-056"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-011"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "UNKNOWN",
+      "may_call": "UNVERIFIED",
+      "name": "ESM C 300M (biohub/ESMC-300M)",
+      "part_of_core_row": false,
+      "platform_class": "U",
+      "quota_state": "not_applicable",
+      "rules": [
+        "terms_review"
+      ]
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "sapbert",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-069"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "may_call": "yes",
+      "name": "SapBERT (cambridgeltl/SapBERT-from-PubMedBERT-fulltext)",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": []
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "pubmedbert_embeddings",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-070"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "may_call": "yes",
+      "name": "PubMedBERT base embeddings (NeuML/pubmedbert-base-embeddings)",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": []
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "geneformer",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-047"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-029"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "may_call": "yes",
+      "name": "Geneformer (ctheodoris/Geneformer)",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": []
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "scgpt",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-048"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-030"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "may_call": "yes",
+      "name": "scGPT (tdc/scGPT copy)",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": []
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "borzoi",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-067"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-053"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 5"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_CC_BY",
+      "may_call": "yes",
+      "name": "Borzoi replicate 0 (johahi/borzoi-replicate-0, PyTorch port)",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": []
+    },
+    {
+      "commercial_use": "NO",
+      "entry_id": "spliceai2",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-005"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/stages/SL06 - Identity accounts and metering.md",
+          "row": "section 4.9"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "NONCOMMERCIAL_ONLY",
+      "may_call": "no",
+      "name": "SpliceAI2 (illumina-ai/SpliceAI2, gated weights)",
+      "part_of_core_row": false,
+      "platform_class": "D",
+      "quota_state": "not_applicable",
+      "rules": [
+        "blocked_as_backend",
+        "nc_org_only",
+        "gate_owner_accept"
+      ]
+    },
+    {
+      "commercial_use": "NO",
+      "entry_id": "spliceai_v1",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-004"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/stages/SL06 - Identity accounts and metering.md",
+          "row": "section 4.9"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "NONCOMMERCIAL_ONLY",
+      "may_call": "conditional",
+      "name": "SpliceAI v1 (public GitHub release and precomputed scores)",
+      "part_of_core_row": false,
+      "platform_class": "D",
+      "quota_state": "not_applicable",
+      "rules": [
+        "nc_org_only",
+        "terms_review"
+      ]
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "deepvariant",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.2"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 4"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "may_call": "yes",
+      "name": "DeepVariant r1.10",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": [
+        "no_clinical"
+      ]
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "deepsomatic",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.2"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 4"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "may_call": "yes",
+      "name": "DeepSomatic r1.10",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": [
+        "no_clinical"
+      ]
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "gemini_api",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.3"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B8 and B9"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 12"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-060"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-061"
+        }
+      ],
+      "kind": "keyed_api",
+      "licence_class": "RESTRICTED_DUA",
+      "may_call": "conditional",
+      "name": "Gemini API (paid tier)",
+      "part_of_core_row": false,
+      "platform_class": "D",
+      "quota_state": "unverified",
+      "rules": [
+        "paid_tier_required",
+        "no_clinical"
+      ]
+    },
+    {
+      "commercial_use": "UNKNOWN",
+      "entry_id": "hf_inference_providers",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.5"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 1"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 7"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-054"
+        }
+      ],
+      "kind": "hosted_gateway",
+      "licence_class": "UNKNOWN",
+      "may_call": "UNVERIFIED",
+      "name": "Hugging Face Inference Providers",
+      "part_of_core_row": false,
+      "platform_class": "U",
+      "quota_state": "not_published",
+      "rules": [
+        "terms_review"
+      ]
+    },
+    {
+      "commercial_use": "UNKNOWN",
+      "entry_id": "hf_zerogpu",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.5"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B10"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 1"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-056"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/docs/HF_MAPPING.md, statements 9 and 10"
+        }
+      ],
+      "kind": "hosted_gateway",
+      "licence_class": "UNKNOWN",
+      "may_call": "conditional",
+      "name": "Hugging Face ZeroGPU Spaces",
+      "part_of_core_row": false,
+      "platform_class": "U",
+      "quota_state": "stated",
+      "rules": [
+        "byok_required",
+        "terms_review"
+      ]
+    },
+    {
+      "commercial_use": "UNKNOWN",
+      "entry_id": "google_colab",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.3"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B3"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-059"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/eng/ENG01_engineering_blueprint.md",
+          "row": "section 12"
+        }
+      ],
+      "kind": "web_ui_only",
+      "licence_class": "RESTRICTED_DUA",
+      "may_call": "no",
+      "name": "Google Colab",
+      "part_of_core_row": false,
+      "platform_class": "D",
+      "quota_state": "not_published",
+      "rules": [
+        "blocked_as_backend"
+      ]
+    },
+    {
+      "commercial_use": "YES",
+      "entry_id": "phenotagger",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-037"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/data/registry_snapshot.json, step 1a"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/tracker/owner_decisions.tsv",
+          "row": "OD-039"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "may_call": "yes",
+      "name": "PhenoTagger",
+      "part_of_core_row": false,
+      "platform_class": "B",
+      "quota_state": "not_applicable",
+      "rules": [
+        "no_clinical"
+      ]
+    },
+    {
+      "commercial_use": "NO",
+      "entry_id": "state_se_600m",
+      "evidence": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-049"
+        }
+      ],
+      "kind": "open_weights",
+      "licence_class": "NONCOMMERCIAL_ONLY",
+      "may_call": "conditional",
+      "name": "State Embedding 600M (arcinstitute/SE-600M)",
+      "part_of_core_row": false,
+      "platform_class": "D",
+      "quota_state": "not_applicable",
+      "rules": [
+        "nc_org_only",
+        "gate_owner_accept",
+        "terms_review"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "title": "Model matrix (research use only)"
+}

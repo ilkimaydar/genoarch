@@ -2,7 +2,7 @@
 
 The interface is a tool page, not a product page: the analysis workspace is the home route and nothing sits between
 the visitor and it. This file records the rules that `web/css/app.css`, `web/index.html` and `web/js/app.js` follow,
-so that later changes stay consistent.
+so that later changes stay consistent. The case intake page (`web/intake.html`, `web/css/intake.css`) builds on the same tokens and rules.
 
 ## Principles
 
@@ -23,14 +23,14 @@ Defined once in `:root`. The only colour literal in the stylesheet outside it is
 | --- | --- | --- |
 | `--bg` | `#ffffff` | page, inputs, text on filled controls |
 | `--surface` | `#f6f7f8` | input panel, table headers, notices |
-| `--ink`, `--ink-2`, `--ink-3` | `#14171a`, `#4a5159`, `#6b727b` | text, secondary text, placeholders and control borders |
+| `--ink`, `--ink-2`, `--ink-3` | `#14171a`, `#4a5159`, `#5f666f` | text, secondary text, placeholders and control borders |
 | `--rule`, `--rule-strong` | `#d9dde1`, `#b7bec6` | dividers; table header rule, neutral button borders |
 | `--accent`, `--accent-tint` | `#1f4e79`, `#e8eef5` | links, focus ring, Present; selected row, hover |
 | `--warn`, `--warn-tint` | `#8a4b00`, `#fbf1e3` | abstain note and errors only |
 
 Contrast (WCAG 2.x, computed from these values): ink 17.99:1 on bg, ink-2 8.04:1, accent 8.66:1, warn 6.09:1 on
-warn-tint, ink-3 4.86:1 on bg. ink-3 is used for text on bg only (4.16:1 on accent-tint). Control borders use ink-3
-because rule-strong is 1.88:1 against bg. Light theme only.
+warn-tint, ink-3 5.81:1 on bg, 5.41:1 on surface, 4.97:1 on accent-tint and 5.20:1 on warn-tint (tests/core/test_a11y_contrast.py).
+Control borders use ink-3 because rule-strong is 1.88:1 against bg. Light theme only.
 
 ## Type
 
@@ -43,11 +43,13 @@ SIL Open Font License 1.1 (`web/fonts/OFL.txt`). `dist/genoarch.html` embeds the
 - Page width at most 1360px; side padding 24px, 16px at 560px and below.
 - Analyze: input panel 320px on the left, results to its right, 32px gap. At 1100px and below the panel stacks above
   the results (two columns inside it from 721px); the summary list becomes one column at 860px and below.
-- Results order: summary list, Genes, Diseases, Phenotypes to examine next, Gene hypotheses, Evidence, copy as JSON.
+- Results order: summary list, Genes, Diseases, Terms that would most change the ranking, Gene hypotheses, Evidence, copy as JSON.
 - Tables scroll inside their own container so the page itself does not scroll sideways (checked at 390, 768, 1024
   and 1440px). The Evidence table is height-bounded with a sticky header.
 - Routes, in nav order: Analyze (default), Method, Literature, About, Legal. Unknown hashes open Analyze. The hash holds the route
-  only; filter and sort state stays in memory.
+  only; filter and sort state stays in memory. The navigation also carries a plain link to the Roadmap page (`roadmap.html`, between
+  Literature and About). It is a page of its own, not a route: the link has no `data-route`, and the page repeats the masthead with
+  its own link marked `aria-current="page"`.
 - Method, About, Legal and the text above the Literature table use a 44rem text column. Corner radius is 0 to 2px.
 - Keyboard: skip link first; rows and toggles are real buttons (`aria-pressed`); 2px accent focus ring with a 2px
   offset; focus stays on the control after keyboard activation. `prefers-reduced-motion` is honoured.
@@ -71,6 +73,21 @@ and nothing else.
   check; plain anchors in the same tab with `rel="noopener noreferrer"` and `referrerpolicy="no-referrer"`. They are anchors to
   other hosts, which the resource rule allows; every resource stays relative.
 - Copy shown records as CSV or RIS: clipboard only, no download.
+
+## Roadmap page
+
+`roadmap.html` shows the status of every foundation, step and layer from `web/data/roadmap.json`, the data file that also produces the
+README tables (`make roadmap`). It follows the same grammar as the Literature page and adds no new component.
+
+- Order: page head (h1 and the research-use-only banner in the `ruo-strong` style), a 44rem text column (scope statement, what
+  exists today, one count line), two filters, one table, then the legend of the labels and the source line.
+- Status is words only: Built, Specified or Planned. No pills, badges or icons. The single built row is set in the accent colour
+  and weight 600, and the word says the same, so colour is never the only cue.
+- Filters: Phase and Status selects with counts in the option text and a Reset button, each with a visible label. The count line
+  ("Showing X of N items.") is a polite live region and the table caption states the filter in words. Everything works from the
+  keyboard: native selects and buttons, a focusable scroll container for the table (minimum width 62rem), a skip link first.
+- No script means no table: the page then says so and points to the README. The data request is one same-origin fetch of
+  `data/roadmap.json`; the page loads nothing from other hosts, which `tests/core/test_web_static.py` checks.
 
 ## Deliberately avoided
 

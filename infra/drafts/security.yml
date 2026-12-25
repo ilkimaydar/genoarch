@@ -1,0 +1,124 @@
+# Workflow draft (ENG-006). GitHub runs a workflow only from .github/workflows/; in infra/drafts/ this file does nothing. Adding it as .github/workflows/security.yml is an owner step
+# (review tier 0); see infra/drafts/ACTIVATION.md.
+#
+# The security baseline of ENG-006: code scanning (CodeQL), a vulnerability audit of the locked Python packages, a dependency
+# review of pull requests, and a scan of the tree and the git history for credential-shaped strings. Whether every action is
+# pinned is checked by tests/guards/test_guard_workflows.py, which runs inside the normal test job, so there is no separate job.
+#
+# Notes for the owner:
+#  * CodeQL on a public repository is free according to GitHub's pricing pages; that was not re-read for this draft (UNVERIFIED).
+#    On a private repository it needs GitHub Code Security, and the codeql job then also needs "actions: read".
+#  * Dependency review needs the dependency graph, which is on for public repositories. It reads manifests by file name, so it
+#    may not see the .lock files (UNVERIFIED); the pip-audit job audits them directly.
+#  * Scheduled runs happen on the default branch only, can be delayed, and stop after 60 days without repository activity.
+#  * On a pull request from a fork the token is read-only, so the CodeQL upload step cannot write results there.
+name: Security baseline
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  codeql:
+    name: codeql (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language:
+          - python
+          - javascript-typescript
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: "/language:${{ matrix.language }}"
+  pip-audit:
+    name: pip-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Install the audit tool from its own hash-pinned lock, in its own environment
+        run: |
+          python -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/python" -m pip install --require-hashes --no-deps -r infra/requirements-ci-tools.lock
+      - name: Audit the locked packages against the vulnerability database
+        run: |
+          set +e
+          "$RUNNER_TEMP/tools/bin/pip-audit" --requirement requirements.lock --requirement requirements-dev.lock --disable-pip --no-deps --progress-spinner off --format json --output "$RUNNER_TEMP/pip-audit.json"
+          set -e
+          test -s "$RUNNER_TEMP/pip-audit.json"
+          python - "$RUNNER_TEMP/pip-audit.json" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as handle:
+              report = json.load(handle)
+          fixable, unfixed = [], []
+          for dep in report["dependencies"]:
+              for vuln in dep.get("vulns", []):
+                  fixes = ", ".join(vuln.get("fix_versions") or []) or "no fix released yet"
+                  row = f"{dep['name']} {dep['version']}: {vuln['id']} (fixed in: {fixes})"
+                  (fixable if vuln.get("fix_versions") else unfixed).append(row)
+          for row in unfixed:
+              print("::warning::" + row)
+          for row in fixable:
+              print("::error::" + row)
+          print(f"{len(report['dependencies'])} packages audited, {len(fixable)} with a fix available, {len(unfixed)} without")
+          sys.exit(1 if fixable else 0)
+          PY
+  dependency-review:
+    name: dependency-review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+  secret-scan:
+    name: secret-scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan the tracked files (standard library only; output is redacted)
+        run: python3 tests/guards/secret_scan.py --tree
+      - name: Scan every line added in the history
+        run: python3 tests/guards/secret_scan.py --history

@@ -30,6 +30,20 @@ def test_health(client):
     assert body["status"] == "ok" and body["counts"]["diseases"] == 6 and body["default_universe"] == "all"
 
 
+def test_settings_and_health_carry_fitted_values_and_the_deprecated_calibrated_key_with_the_same_value(client):
+    # SCOPE02-009: the field is fitted_values; the old name stays for one documented release (docs/DATA_CARD.md, "Deprecated key")
+    health = client.get("/health").json()
+    assert isinstance(health["fitted_values"], bool) and health["calibrated"] is health["fitted_values"]
+    settings = client.post("/rank", json={"present": ["HP:0001166"], "null_samples": 0}).json()["settings"]
+    assert isinstance(settings["fitted_values"], bool) and settings["calibrated"] is settings["fitted_values"]
+    overridden = client.post("/rank", json={"present": ["HP:0001166"], "null_samples": 0, "T": 2.0}).json()["settings"]
+    assert overridden["fitted_values"] is False and overridden["calibrated"] is False
+    schema = client.get("/openapi.json").json()["components"]["schemas"]
+    for name in ("Settings", "Health"):
+        props = schema[name]["properties"]
+        assert "fitted_values" in props and props["calibrated"].get("deprecated") is True and "Deprecated" in props["calibrated"]["description"]
+
+
 def test_search(client):
     r = client.get("/hpo/search", params={"q": "arachno"})
     assert r.status_code == 200 and r.json()["results"][0]["id"] == "HP:0001166"
@@ -62,3 +76,12 @@ def test_method_card_and_static(client):
     assert client.get("/openapi.json").status_code == 200
     page = client.get("/")
     assert page.status_code == 200 and "Research use only" in page.text
+
+
+def test_method_card_serves_the_labelled_strict_block(client):
+    m = client.get("/method").json()
+    block = m["strict_leave_publication_out"]
+    assert "case's own source paper is withheld" in block["label"] and "not peer reviewed" in block["status"]
+    # the test client's calibration has no evaluation block, so the card has no labels here
+    assert len(block["default_config"]) == 13 and block["source"]["file"] == "E0b_results.tsv"
+    assert "evaluation_labels" not in m

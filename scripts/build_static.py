@@ -3,8 +3,10 @@
 
 * web/data/method_card.json  method card for the Method page (same content as GET /method)
 * dist/site/                 multi-file static site (GitHub Pages, any static host)
-* dist/hf-space/             dist/site plus the Hugging Face Space README (sdk: static)
-* dist/genoarch.html         single self-contained page (index, calibration, method card, literature records and typefaces embedded)
+* dist/hf-space/             legacy: dist/site plus the Hugging Face Space README (sdk: static). Nothing publishes it any more: the
+                             Space is to become the compute, model and data layer, not a second copy of the site (docs/ARCHITECTURE-HF.md)
+* dist/genoarch.html         single self-contained page (index, calibration, method card, literature records and typefaces embedded);
+                             its Roadmap links point to the public site because roadmap.html is not part of the single file
 
 Usage: python scripts/build_static.py [--eval-summary <log-dir>/summary.json]
 
@@ -22,6 +24,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 import re
 import shutil
 import sys
@@ -34,6 +37,11 @@ from genoarch_core.engine import Engine  # noqa: E402
 from genoarch_core.index_io import read_index  # noqa: E402
 from genoarch_core.method_card import method_card  # noqa: E402
 
+# Public address of the website, with the trailing slash. The single-file page has no neighbouring roadmap.html, so its Roadmap links are
+# rewritten to this address. When the site moves to a custom domain, change this line together with README.md, docs/DEPLOY.md,
+# web/sitemap.xml and pyproject.toml (docs/RELEASING.md lists them).
+SITE_URL = "https://ilkimaydar.github.io/genoarch/"
+
 HF_README = """---
 title: Genoarch
 colorFrom: gray
@@ -41,19 +49,19 @@ colorTo: gray
 sdk: static
 app_file: index.html
 pinned: false
-license: mit
-short_description: HPO gene and disease ranking with calibrated uncertainty
+short_description: HPO gene and disease ranking with a model confidence
 ---
 
 # Genoarch
 
-Rank candidate diseases and genes for undiagnosed cases from HPO phenotype terms, with calibrated confidence, an
+Rank candidate diseases and genes for undiagnosed cases from HPO phenotype terms, with a model confidence, an
 open-world (abstain) test, next-phenotype suggestions and gene-association hypotheses. The analysis runs entirely
 in the browser on a compact index built from the HPO release {hpo}.
 
 Research use only. Not a medical device. Not for diagnosis or treatment decisions.
 
-Source: https://github.com/ilkimaydar/genoarch (MIT).
+Source: https://github.com/ilkimaydar/genoarch (the code is under the MIT licence; the data files are outside it,
+and the terms of each source are in the NOTICE file there).
 """
 
 
@@ -91,7 +99,8 @@ def main() -> int:
     data = web / "data"
     cal = json.loads((data / "calibration.json").read_text())
     kb = read_index(data / "index.json.gz")
-    card = method_card(Engine(kb, cal))
+    strict_path = data / "strict_evaluation.json"  # optional; written by scripts/build_strict_evaluation.py from the E0b file
+    card = method_card(Engine(kb, cal), strict=json.loads(strict_path.read_text()) if strict_path.exists() else None)
     key = f"{cal['default_mode']}/{cal['default_universe']}"
     saved = data / "eval_reliability.json"
     reliability = None
@@ -120,16 +129,27 @@ def main() -> int:
     (hf / "README.md").write_text(HF_README.format(hpo=kb.meta.get("ontology_version")))
 
     html = (web / "index.html").read_text()
+    html, n_roadmap = re.subn(r'href="roadmap\.html"', f'href="{SITE_URL}roadmap.html"', html)
+    if n_roadmap < 1:
+        raise SystemExit("no link to roadmap.html found in index.html")
+    html = html.replace('      <a href="structure.html">Structure viewer</a>\n', "")  # IMP20: the viewer is a separate page, not part of the single file
+    html = html.replace('      <a href="models.html">Models and services</a>\n', "")  # IMP21: separate page, not in the single file
     css, n_fonts = embed_fonts((web / "css" / "app.css").read_text(), web / "fonts")
     eng_js = (web / "js" / "engine.js").read_text().replace("</script", "<\\/script")
     app_js = (web / "js" / "app.js").read_text().replace("</script", "<\\/script")
     b64 = base64.b64encode((data / "index.json.gz").read_bytes()).decode("ascii")
     b64 = "\n".join(b64[i:i + 4096] for i in range(0, len(b64), 4096))
     lit_js = (web / "js" / "literature.js").read_text().replace("</script", "<\\/script")
+    fu_js = (web / "js" / "firstuse.js").read_text().replace("</script", "<\\/script")
+    a11y_js = (web / "js" / "a11y.js").read_text().replace("</script", "<\\/script")  # IMP13: failure states and keyboard help
+    prog_js = (web / "js" / "progress.js").read_text().replace("</script", "<\\/script")  # IMP19: progress, build id, small screens
     html = html.replace('<link rel="stylesheet" href="css/app.css">', f"<style>\n{css}</style>")
     payload = (f'<script type="application/octet-stream" id="ga-index">\n{b64}\n</script>\n'
                f'<script type="application/json" id="ga-calibration">{inline_json(cal)}</script>\n'
                f'<script type="application/json" id="ga-method">{inline_json(card)}</script>\n')
+    build = os.environ.get("GENOARCH_BUILD_COMMIT", "").strip().lower()  # IMP19 F36: set by the deploy workflow (github.sha); absent for a local build
+    if re.fullmatch(r"[0-9a-f]{7,40}", build):
+        payload += f'<script type="application/json" id="ga-build">{inline_json({"format": "genoarch-build", "commit": build})}</script>\n'
     lit_file = data / "literature.json"
     lit_text = lit_file.read_text(encoding="utf-8") if lit_file.exists() else ""
     if lit_text.strip():  # an empty file is treated like a missing one; invalid JSON stops the build
@@ -137,7 +157,10 @@ def main() -> int:
     html, n1 = re.subn(r'<script src="js/engine\.js"></script>', lambda m: payload + f"<script>\n{eng_js}</script>", html)
     html, n2 = re.subn(r'<script src="js/app\.js"></script>', lambda m: f"<script>\n{app_js}</script>", html)
     html, n3 = re.subn(r'<script src="js/literature\.js"></script>', lambda m: f"<script>\n{lit_js}</script>", html)
-    if n1 != 1 or n2 != 1 or n3 != 1:
+    html, n4 = re.subn(r'<script src="js/firstuse\.js"></script>', lambda m: f"<script>\n{fu_js}</script>", html)
+    html, n5 = re.subn(r'<script src="js/a11y\.js"></script>', lambda m: f"<script>\n{a11y_js}</script>", html)
+    html, n6 = re.subn(r'<script src="js/progress\.js"></script>', lambda m: f"<script>\n{prog_js}</script>", html)
+    if n1 != 1 or n2 != 1 or n3 != 1 or n4 != 1 or n5 != 1 or n6 != 1:
         raise SystemExit("script tags not found in index.html")
     single = out / "genoarch.html"
     single.write_text(html)

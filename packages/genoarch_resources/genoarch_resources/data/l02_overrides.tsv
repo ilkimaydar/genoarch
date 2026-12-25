@@ -1,0 +1,57 @@
+resource_id	verdict_when_written	licence_class	commercial_use	kind	status	cost	basis
+L02A-04	RESTRICTED	UNKNOWN					HPO terms apply to the ontology, but annotation rows derived from OMIM need OMIM's permission, so one class cannot cover the file; SF5 4.2 seeds the HPO annotation files as unresolved.
+L02A-06	RESTRICTED	RESTRICTED_DUA					Access conditions depend on the user's status and intended use; academia needs at least a data transfer agreement and others contract with the publisher.
+L02A-07	UNVERIFIED	RESTRICTED_DUA			RESTRICTED_OWNER_ACTION		Terms page was unreadable (grade C) but the row cites indirect evidence of licensing limits; SF5 4.2 seeds OMIM as restricted and the datasets brief (rule 4) lists it as controlled, so the owner decides.
+L02A-09	RESTRICTED	UNKNOWN					Integrated sources keep their own licences, so no single class applies.
+L02A-12	BLOCKER	RESTRICTED_DUA					Bulk access is under a Data Access Agreement or a Data Display Agreement.
+L02A-13	BLOCKER	NONCOMMERCIAL_ONLY					Terms of Use are non-commercial; commercial, diagnostic or healthcare use needs a separate written agreement.
+L02A-19	RESTRICTED	UNKNOWN					Composite resource: some sources allow non-profit use only, so the class depends on the filter applied.
+L02A-31	BLOCKER	NONCOMMERCIAL_ONLY					The licence is CC BY-NC.
+L02A-33	RESTRICTED	UNKNOWN					No blanket licence; each integrated source keeps its own.
+L02A-36	RESTRICTED	UNKNOWN					Results are released through a request form with conditions on use; no licence class is stated.
+L02A-37	RESTRICTED	UNKNOWN					NCBI states no restriction but depositor rights may apply per record; row is grade B.
+L02A-40	BLOCKER	NONCOMMERCIAL_ONLY					Non-commercial research use only; commercial use needs a licence from the provider.
+L02A-41	RESTRICTED	UNKNOWN					Each of the aggregated sources keeps its own licence.
+L02A-47	BLOCKER	RESTRICTED_DUA					Download is under conditions of use accepted at download, which bar copying, republishing and modification.
+L02A-49	BLOCKER	ACADEMIC_ONLY					Terms limit use to academic users in not-for-profit institutions, with single-user access keys.
+L02A-50	RESTRICTED	UNKNOWN					Each article carries its own licence.
+L02A-52	RESTRICTED	UNKNOWN					Each article carries its own licence.
+L02A-56	BLOCKER	NONCOMMERCIAL_ONLY					Chain files are non-commercial only.
+L02A-61	BLOCKER	ACADEMIC_ONLY					Non-academic use needs a commercial licence and academic service providers need a service-provider licence.
+L02B-001	ATTRIBUTION	OPEN_CC_BY		data			The v3 predictions are CC BY 4.0; the older v1 record is CC BY-NC-SA and is a different release.
+L02B-002	RESTRICTED	NONCOMMERCIAL_ONLY	NEEDS_LICENCE	data		FREE_ACADEMIC	Free for non-commercial use with a commercial licence on request (cost recorded as FREE_ACADEMIC, the nearest value).
+L02B-003	RESTRICTED	NONCOMMERCIAL_ONLY	NO	data		FREE_ACADEMIC	The site says free for non-commercial use; the Zenodo label (ODbL) conflicts, so it is treated as non-commercial until the authors confirm.
+L02B-004	RESTRICTED	NONCOMMERCIAL_ONLY	NEEDS_LICENCE			FREE_ACADEMIC	Code is PolyForm Strict and models are CC BY-NC; precomputed scores are free for academic and not-for-profit use; commercial licence from the publisher.
+L02B-005	BLOCKER	RESTRICTED_DUA	NO				Gated weights under model terms that define commercial use broadly (tools relying on the model, bundling, paid services).
+L02B-006	SHARE_ALIKE		UNKNOWN				Code is GPL-3.0 and the weights licence is not stated, so commercial use is not settled.
+L02B-007	BLOCKER	RESTRICTED_DUA	NO				Weights are gated behind acceptance of non-commercial model terms; other materials are CC BY-NC.
+L02B-008	BLOCKER	NONCOMMERCIAL_ONLY	NO				API outputs and Atlas scores are non-commercial per the FAQ; the API terms text was unreadable.
+L02B-013	ATTRIBUTION			data			Row describes downloadable precomputed structures, not a model.
+L02B-016	BLOCKER	RESTRICTED_DUA	NO				Weights are obtained by request under terms that bar commercial use and research done for commercial organisations.
+L02B-017	BLOCKER	NONCOMMERCIAL_ONLY	NO				Output terms limit use to non-commercial organisations.
+L02B-032	OPEN		UNKNOWN		CANDIDATE		Only a blog post was read; the licence file itself was not, so the row is not verified.
+L02B-033	RESTRICTED	RESTRICTED_DUA	UNKNOWN				Terms are accepted for access and restrictions flow down to users; commercial use is not stated on the page read.
+L02B-034	RESTRICTED	RESTRICTED_DUA	UNKNOWN				Gated weights under terms that are silent on commercial use; the FAQ answer is not the binding text.
+L02B-035	RESTRICTED	RESTRICTED_DUA	UNKNOWN				Governed by the HAI-DEF terms (see L02B-034).
+L02B-036	RESTRICTED	RESTRICTED_DUA	UNKNOWN				Gated and governed by the HAI-DEF terms (see L02B-034).
+L02B-039	SHARE_ALIKE		UNKNOWN				Code is AGPL-3.0 and the licences of the data bundles are unverified.
+L02B-040	RESTRICTED	NONCOMMERCIAL_ONLY	NO				Non-commercial software licence agreement; non-commercial purposes only.
+L02B-044	SHARE_ALIKE		UNKNOWN				Copyleft applies to distributed builds and the licence text was not read.
+L02B-048	RESTRICTED	UNKNOWN	UNKNOWN				Release-dependent: CC BY-NC on the development branch, MIT on some releases; the pinned release decides.
+L02B-049	RESTRICTED	UNKNOWN	UNKNOWN				Release-dependent: CC BY-NC on the development branch, MIT on some releases; the pinned release decides.
+L02B-050	RESTRICTED	UNKNOWN	UNKNOWN				The licence file and the README disagree about whether non-commercial terms apply.
+L02B-051	OPEN		UNKNOWN				Code is MIT but the licences of the knowledge graph and pretrained weights are not stated.
+L02B-054	RESTRICTED	RESTRICTED_DUA	UNKNOWN				Platform terms accepted by account holders; supplemental terms may govern fees of some services.
+L02B-055	RESTRICTED	RESTRICTED_DUA	UNKNOWN				Platform terms apply; no product-specific terms were found.
+L02B-056	RESTRICTED	RESTRICTED_DUA	UNKNOWN				Platform terms apply; no product-specific terms were found.
+L02B-057	RESTRICTED	RESTRICTED_DUA	UNKNOWN				No product-specific terms were found.
+L02B-058	RESTRICTED	RESTRICTED_DUA	UNKNOWN				No product-specific terms were found.
+L02B-059	BLOCKER	RESTRICTED_DUA	UNKNOWN				Additional terms of service apply and commercial use is not stated.
+L02B-060	RESTRICTED	RESTRICTED_DUA	NEEDS_LICENCE				Business use runs through paid services; data from unpaid services is used to improve products with human review.
+L02B-061	RESTRICTED	RESTRICTED_DUA	UNKNOWN				API terms apply; commercial use is not addressed in the lines read.
+L02B-062	BLOCKER	RESTRICTED_DUA	UNKNOWN				Additional terms apply and commercial use is not stated.
+L02B-063	RESTRICTED	RESTRICTED_DUA	UNKNOWN				Platform terms apply; commercial use is not addressed in the lines read.
+L02B-064	RESTRICTED	UNKNOWN	UNKNOWN				Row records plan limits, not terms, so no class can be assigned.
+L02B-065	RESTRICTED	RESTRICTED_DUA	UNKNOWN				Subscription agreement applies; product-specific terms sit on a separate page.
+L02B-066	RESTRICTED	NONCOMMERCIAL_ONLY	NO				Usage limits bar online business, e-commerce and commercial SaaS.
+L02B-067	RESTRICTED	UNKNOWN	UNKNOWN				Each record carries its own licence.

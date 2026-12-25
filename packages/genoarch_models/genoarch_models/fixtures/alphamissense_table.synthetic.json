@@ -1,0 +1,34 @@
+{
+  "adapter": "alphamissense",
+  "description": "SYNTHETIC: invented for tests of the adapter contract. It is not the output of any model and carries no real data.",
+  "rows": [
+    {
+      "alt": "C",
+      "assembly": "example_assembly",
+      "chromosome": "chr1",
+      "class_label": "synthetic_class_a",
+      "position": 1000,
+      "ref": "A",
+      "score": 0.25
+    },
+    {
+      "alt": "T",
+      "assembly": "example_assembly",
+      "chromosome": "chr1",
+      "class_label": "synthetic_class_b",
+      "position": 2000,
+      "ref": "G",
+      "score": 0.75
+    },
+    {
+      "alt": "G",
+      "assembly": "example_assembly",
+      "chromosome": "chr2",
+      "class_label": "synthetic_class_c",
+      "position": 3000,
+      "ref": "C",
+      "score": 0.5
+    }
+  ],
+  "synthetic": true
+}

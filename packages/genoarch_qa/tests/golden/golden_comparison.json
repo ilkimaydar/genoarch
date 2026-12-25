@@ -1,0 +1,67 @@
+{
+  "golden_diff": {
+    "changed_attributed": 1,
+    "changed_unattributed": 1,
+    "identical": 2
+  },
+  "results": [
+    {
+      "case_id": "SYN-A",
+      "fields": [],
+      "hash_match": true,
+      "identical": true,
+      "note": "",
+      "within_tolerance_only": false
+    },
+    {
+      "case_id": "SYN-B",
+      "fields": [
+        {
+          "ok": true,
+          "path": "genes[0:3]",
+          "reason": "",
+          "rule": "rank_set"
+        },
+        {
+          "ok": true,
+          "path": "score",
+          "reason": "",
+          "rule": "abs_tol"
+        }
+      ],
+      "hash_match": false,
+      "identical": true,
+      "note": "",
+      "within_tolerance_only": true
+    },
+    {
+      "case_id": "SYN-C",
+      "fields": [
+        {
+          "ok": false,
+          "path": "genes[0:3]",
+          "reason": "the set of items differs",
+          "rule": "rank_set"
+        },
+        {
+          "ok": false,
+          "path": "score",
+          "reason": "outside the tolerance",
+          "rule": "abs_tol"
+        }
+      ],
+      "hash_match": false,
+      "identical": false,
+      "note": "",
+      "within_tolerance_only": false
+    },
+    {
+      "case_id": "SYN-D",
+      "fields": [],
+      "hash_match": null,
+      "identical": false,
+      "note": "no actual output for this case",
+      "within_tolerance_only": false
+    }
+  ]
+}

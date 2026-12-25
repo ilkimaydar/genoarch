@@ -1,0 +1,48 @@
+{
+  "envelope_version": 1,
+  "kind": "response",
+  "status": "BLOCKED_BY_LICENCE",
+  "model_id": "alphagenome2_api",
+  "adapter": "alphagenome",
+  "model_revision": "0000000000000000000000000000000000000000",
+  "licence_class": "NONCOMMERCIAL_ONLY",
+  "platform_class": "D",
+  "retrieval_date": "2026-12-23",
+  "call_mode": "platform_call",
+  "input_hash": "sha256:b298fdf0752bdbc66d2cd696f325027964519b7ddc237536f44d0c801f4dbb69",
+  "provenance": {
+    "stamp": "sha256:60246badf8d08e65ea0981833dead97f2bd6fd1f9a9d4fc4fd7bd67507380fdc",
+    "adapter": "alphagenome",
+    "adapter_version": "0.1.0",
+    "model_id": "alphagenome2_api",
+    "model_revision": "0000000000000000000000000000000000000000",
+    "licence_class": "NONCOMMERCIAL_ONLY",
+    "registry_digest": "sha256:8c35980228d207f433a4bf45abc713877f488d1d61deea3e960003c306cab82d",
+    "input_hash": "sha256:b298fdf0752bdbc66d2cd696f325027964519b7ddc237536f44d0c801f4dbb69",
+    "retrieval_date": "2026-12-23",
+    "licence_read_date": "2026-12-23",
+    "synthetic": true
+  },
+  "result": null,
+  "reason_code": "licence_forbids",
+  "reason": "AlphaGenome 2 API and Atlas (keyed) is for non-commercial organisations only and the operator profile is commercial.",
+  "reason_tags": [
+    "licence_forbids:alphagenome2_api:NC",
+    "terms_unread:alphagenome2_api"
+  ],
+  "resolves_with": [],
+  "labels": [],
+  "taint": [
+    "no_ml_training",
+    "non_commercial_only",
+    "research_use_only"
+  ],
+  "obligations": [],
+  "unverified_keys": [
+    "request.payload.* (this package's own key names; the API's request format was not read)",
+    "request.payload.assembly (the supported assemblies were not stated in the text read)",
+    "request.payload.condition (the join format of the two ontology terms was not read)",
+    "response.body.tracks, response.body.variant_impact (own names; the API's response format was not read)"
+  ],
+  "synthetic": true
+}

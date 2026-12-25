@@ -1,0 +1,22 @@
+rows loaded: 10
+free, commercial-use rows, newest release as of 2026-12-31
+  SYN-004 SYNTHETIC phenotype ontology released 2025-05-06
+with unverified rows included, the newest release is chosen first and nothing older replaces it:
+  SYN-003 CANDIDATE
+conflicts for a charging service that uses SYN-002, SYN-005, SYN-006, SYN-008, SYN-099
+  BLOCK SYN-006 COMMERCIAL_USE_BARRED
+  BLOCK SYN-008 COMMERCIAL_USE_UNCLEARED
+  BLOCK SYN-008 TERMS_NOT_VERIFIED
+  BLOCK SYN-099 UNREGISTERED_RESOURCE
+  OWNER_DECISION SYN-005 SHARE_ALIKE_DUTY
+rows that wait for a person (this code accepts no terms):
+  SYN-007 DECIDE_OR_AGREE
+  SYN-008 READ_AND_RECORD_TERMS
+interrupted after 13 bytes; the partial file is kept
+resumed from offset 13; stored 37c5cbf4dcdf verified
+fetcher calls so far: 2 (the second fetch came from the cache)
+as of 2025-06-01 the pinned release is SYN-002, 92 days older; same file: True
+as of 2026-12-31 the newest release is unverified, so nothing was fetched and no older one was substituted
+offline replay returns the same file: True
+offline with nothing held: REPLAY_IMPOSSIBLE
+download refused, the pin and the received digest differ: True

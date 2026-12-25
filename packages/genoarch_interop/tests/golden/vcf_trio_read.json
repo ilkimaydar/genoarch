@@ -1,0 +1,223 @@
+{
+ "build": "GRCh38",
+ "build_evidence": "lengths",
+ "code": null,
+ "counts": {
+  "distinct_keys": 10,
+  "gt_unreadable": 0,
+  "keyed_alleles": 10,
+  "notes": {
+   "ALLELES_UPPERCASED": 1,
+   "CHR_PREFIX_STRIPPED": 10,
+   "MITO_ALIAS_TO_MT": 1,
+   "TRIMMED_COMMON_BASES": 1
+  },
+  "placeholder_alleles": 1,
+  "ploidy_unsupported": 0,
+  "records": 14,
+  "reference_blocks": 1,
+  "unresolved:E_ALLELE_AMBIGUOUS_BASE": 1,
+  "unresolved:E_CONTIG_UNKNOWN": 1,
+  "unresolved:E_RECORD_MALFORMED": 1,
+  "unresolved:E_SYMBOLIC_ALLELE": 1,
+  "unresolved_total": 4
+ },
+ "fileformat": "VCFv4.2",
+ "genotype_columns_dropped": 0,
+ "header_dropped": {
+  "command_line": 1,
+  "contig_noncanonical": 1,
+  "date": 1,
+  "other": 1,
+  "path_like": 1,
+  "sample_meta": 2,
+  "source": 1
+ },
+ "ok": true,
+ "samples": [
+  "V1",
+  "V2",
+  "V3"
+ ],
+ "sanitised_header": [
+  "##fileformat=VCFv4.2",
+  "##contig=<ID=chr1,length=248956422>",
+  "##contig=<ID=chr7,length=159345973>",
+  "##contig=<ID=chrX,length=156040895>",
+  "##contig=<ID=chrM,length=16569>",
+  "##INFO=<ID=DP,Number=1,Type=Integer>",
+  "##INFO=<ID=END,Number=1,Type=Integer>",
+  "##FORMAT=<ID=GT,Number=1,Type=String>",
+  "##FORMAT=<ID=DP,Number=1,Type=Integer>",
+  "##FILTER=<ID=LowQual>",
+  "##ALT=<ID=DEL>",
+  "##ALT=<ID=NON_REF>"
+ ],
+ "unresolved": [
+  {
+   "allele": 1,
+   "code": "E_SYMBOLIC_ALLELE",
+   "record": 8
+  },
+  {
+   "allele": 1,
+   "code": "E_ALLELE_AMBIGUOUS_BASE",
+   "record": 9
+  },
+  {
+   "allele": 1,
+   "code": "E_CONTIG_UNKNOWN",
+   "record": 10
+  },
+  {
+   "allele": 0,
+   "code": "E_RECORD_MALFORMED",
+   "record": 13
+  }
+ ],
+ "variants": [
+  {
+   "alignment": "not_needed",
+   "allele": 1,
+   "calls": {
+    "V1": "het",
+    "V2": "het",
+    "V3": "ref"
+   },
+   "key": "7-100000100-C-T",
+   "notes": [
+    "CHR_PREFIX_STRIPPED"
+   ],
+   "record": 1
+  },
+  {
+   "alignment": "not_needed",
+   "allele": 1,
+   "calls": {
+    "V1": "het",
+    "V2": "het",
+    "V3": "ref"
+   },
+   "key": "7-100000200-C-T",
+   "notes": [
+    "CHR_PREFIX_STRIPPED"
+   ],
+   "record": 2
+  },
+  {
+   "alignment": "not_needed",
+   "allele": 2,
+   "calls": {
+    "V1": "het",
+    "V2": "ref",
+    "V3": "het"
+   },
+   "key": "7-100000200-C-G",
+   "notes": [
+    "CHR_PREFIX_STRIPPED"
+   ],
+   "record": 2
+  },
+  {
+   "alignment": "not_needed",
+   "allele": 1,
+   "calls": {
+    "V1": "het",
+    "V2": "ref",
+    "V3": "ref"
+   },
+   "key": "7-100000300-CA-C",
+   "notes": [
+    "CHR_PREFIX_STRIPPED"
+   ],
+   "record": 3
+  },
+  {
+   "alignment": "asserted",
+   "allele": 1,
+   "calls": {
+    "V1": "hom",
+    "V2": "het",
+    "V3": "het"
+   },
+   "key": "7-100000400-A-AA",
+   "notes": [
+    "CHR_PREFIX_STRIPPED"
+   ],
+   "record": 4
+  },
+  {
+   "alignment": "not_needed",
+   "allele": 1,
+   "calls": {
+    "V1": "het",
+    "V2": "ref",
+    "V3": "ref"
+   },
+   "key": "7-100000501-C-T",
+   "notes": [
+    "CHR_PREFIX_STRIPPED",
+    "TRIMMED_COMMON_BASES"
+   ],
+   "record": 5
+  },
+  {
+   "alignment": "not_needed",
+   "allele": 1,
+   "calls": {
+    "V1": "hemi",
+    "V2": "ref",
+    "V3": "ref"
+   },
+   "key": "X-2000000-G-A",
+   "notes": [
+    "CHR_PREFIX_STRIPPED"
+   ],
+   "record": 6
+  },
+  {
+   "alignment": "not_needed",
+   "allele": 1,
+   "calls": {
+    "V1": "hemi",
+    "V2": "hemi",
+    "V3": "hemi"
+   },
+   "key": "MT-5000-A-G",
+   "notes": [
+    "CHR_PREFIX_STRIPPED",
+    "MITO_ALIAS_TO_MT"
+   ],
+   "record": 7
+  },
+  {
+   "alignment": "not_needed",
+   "allele": 1,
+   "calls": {
+    "V1": "het",
+    "V2": "ref",
+    "V3": "ref"
+   },
+   "key": "1-1000101-T-G",
+   "notes": [
+    "CHR_PREFIX_STRIPPED"
+   ],
+   "record": 12
+  },
+  {
+   "alignment": "not_needed",
+   "allele": 1,
+   "calls": {
+    "V1": "nocall",
+    "V2": "ref",
+    "V3": "ref"
+   },
+   "key": "7-100000800-G-A",
+   "notes": [
+    "ALLELES_UPPERCASED",
+    "CHR_PREFIX_STRIPPED"
+   ],
+   "record": 14
+  }
+ ]
+}

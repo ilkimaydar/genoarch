@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below and also cite the Human Phenotype Ontology paper listed under references (the index in this software is derived from HPO ontology release 2026-09-01 and annotation release 2026-09-02). The author list is a placeholder until the project owner completes it; no DOI has been issued. Research use only; not a medical device."
+title: "Genoarch"
+type: software
+version: 0.1.0
+# date-released: "YYYY-MM-DD"   (set when the release is tagged; see docs/RELEASING.md)
+authors:
+  - name: "[AUTHORS: to be completed by the project owner]"
+  # Replace the entry above with one entry per author, for example:
+  # - family-names: "[FAMILY NAME]"
+  #   given-names: "[GIVEN NAMES]"
+  #   orcid: "https://orcid.org/[ORCID iD]"
+# doi: "[DOI, only after a release has been archived]"
+# The two lines below are the owner's steps. No release tag or archive exists yet, so nothing is invented here.
+# ARCHIVE_DOI_TO_BE_ADDED
+# RELEASE_TAG_TO_BE_ADDED
+repository-code: "https://github.com/ilkimaydar/genoarch"
+url: "https://ilkimaydar.github.io/genoarch/"
+license: MIT
+abstract: "Genoarch is a research-use-only platform that is being built to walk a case from a clinical description to a provenance-stamped research dossier. This version contains only part of Step 1: ranking of candidate diseases and genes from Human Phenotype Ontology terms, running in the browser. Not a medical device; not for diagnosis or treatment decisions."
+keywords:
+  - human phenotype ontology
+  - undiagnosed disease
+  - rare disease
+  - gene prioritization
+  - phenotype-driven ranking
+  - research software
+references:
+  - type: article
+    title: "The Human Phenotype Ontology in 2024: phenotypes around the world"
+    authors:
+      - name: "Gargano MA"
+      - name: "Matentzoglu N"
+      - name: "Coleman B"
+    journal: "Nucleic Acids Research"
+    year: 2024
+    volume: 52
+    issue: "D1"
+    start: "D1333"
+    end: "D1346"
+    doi: "10.1093/nar/gkad1005"
+    notes: "Author list shortened as in the NOTICE file (Gargano MA, Matentzoglu N, Coleman B, et al.); PubMed 37953324, record read 2026-11-29."

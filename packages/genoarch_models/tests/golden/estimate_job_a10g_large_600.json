@@ -1,0 +1,41 @@
+{
+  "billed_minutes_high": 10,
+  "flavor_id": "a10g-large",
+  "high_usd": null,
+  "hourly_usd": null,
+  "low_usd": null,
+  "run_seconds": 600,
+  "sources": [
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/A6_huggingface_backend.md",
+      "note": null,
+      "row": "section 4, Flavors (live tool): the id is listed, no price is given for it"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/ops/HF01_compute_skeleton.zip",
+      "note": null,
+      "row": "genoarch-compute/docs/HF_MAPPING.md, statement 11"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/A6_huggingface_backend.md",
+      "note": null,
+      "row": "section 1 capability table, HF Jobs row; section 4 first paragraph"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/licences/L02B_models_services.tsv",
+      "note": null,
+      "row": "L02B-058"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/eng/ENG01_engineering_blueprint.md",
+      "note": null,
+      "row": "line 117"
+    }
+  ],
+  "unknown_reason": "no file gives an hourly price for a10g-large"
+}

@@ -1,0 +1,536 @@
+{
+  "fixture_format": 1,
+  "kind": "RECORDED",
+  "synthetic": false,
+  "fixture_id": "ncbi_esummary_clinvar_3",
+  "adapter": "ncbi.esummary",
+  "recorded_on": "2026-12-23",
+  "note": "ClinVar esummary (JSON) for the ids returned by the esearch fixture.",
+  "redactions": [],
+  "plan_sections": [
+    "A4 2.2",
+    "CE-024"
+  ],
+  "request_key": "rk1:bcf3cc95f4b5b91b3945a82b06f866fe695a1c08b83c9daf86b0b70fed7897b2",
+  "request": {
+    "method": "GET",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+    "params": [
+      [
+        "db",
+        "clinvar"
+      ],
+      [
+        "id",
+        "5049046,5048645,5048528"
+      ],
+      [
+        "retmode",
+        "json"
+      ],
+      [
+        "tool",
+        "udp-research"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json; charset=UTF-8"
+      ],
+      [
+        "x-ratelimit-limit",
+        "3"
+      ],
+      [
+        "x-ratelimit-remaining",
+        "1"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "header": {
+          "type": "esummary",
+          "version": "0.3"
+        },
+        "result": {
+          "uids": [
+            "5049046",
+            "5048645",
+            "5048528"
+          ],
+          "5049046": {
+            "uid": "5049046",
+            "obj_type": "Deletion",
+            "accession": "VCV005049046",
+            "accession_version": "VCV005049046.1",
+            "title": "NM_000138.5(FBN1):c.6564del (p.Phe2188fs)",
+            "variation_set": [
+              {
+                "measure_id": "5159415",
+                "variation_xrefs": [],
+                "variation_name": "NM_000138.5(FBN1):c.6564del (p.Phe2188fs)",
+                "cdna_change": "c.6564del",
+                "aliases": [],
+                "variation_loc": [
+                  {
+                    "status": "current",
+                    "assembly_name": "GRCh38",
+                    "chr": "15",
+                    "band": "15q21.1",
+                    "start": "48434646",
+                    "stop": "48434646",
+                    "inner_start": "",
+                    "inner_stop": "",
+                    "outer_start": "",
+                    "outer_stop": "",
+                    "display_start": "48434646",
+                    "display_stop": "48434646",
+                    "assembly_acc_ver": "GCF_000001405.38",
+                    "annotation_release": "",
+                    "alt": "",
+                    "ref": ""
+                  },
+                  {
+                    "status": "previous",
+                    "assembly_name": "GRCh37",
+                    "chr": "15",
+                    "band": "15q21.1",
+                    "start": "48726843",
+                    "stop": "48726843",
+                    "inner_start": "",
+                    "inner_stop": "",
+                    "outer_start": "",
+                    "outer_stop": "",
+                    "display_start": "48726843",
+                    "display_stop": "48726843",
+                    "assembly_acc_ver": "GCF_000001405.25",
+                    "annotation_release": "",
+                    "alt": "",
+                    "ref": ""
+                  }
+                ],
+                "allele_freq_set": [],
+                "variant_type": "Deletion",
+                "canonical_spdi": "NC_000015.10:48434645:AAAA:AAA",
+                "common_name": ""
+              }
+            ],
+            "supporting_submissions": {
+              "scv": [
+                "SCV008161835"
+              ],
+              "rcv": [
+                "RCV007142569"
+              ]
+            },
+            "germline_classification": {
+              "description": "Likely pathogenic",
+              "last_evaluated": "2023/01/23 00:00",
+              "review_status": "no assertion criteria provided",
+              "fda_recognized_database": "",
+              "trait_set": [
+                {
+                  "trait_xrefs": [
+                    {
+                      "db_source": "MedGen",
+                      "db_id": "C3714756"
+                    },
+                    {
+                      "db_source": "MeSH",
+                      "db_id": "D008607"
+                    },
+                    {
+                      "db_source": "MONDO",
+                      "db_id": "MONDO:0001071"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0001249"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0000730"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0001261"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0001267"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0001286"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0002122"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0002192"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0002316"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0002382"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0002386"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0002402"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0002458"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0002482"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0002499"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0002543"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0003767"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0006833"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0006887"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0006924"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0007025"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0007044"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0007154"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0007176"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0007180"
+                    },
+                    {
+                      "db_source": "Human Phenotype Ontology",
+                      "db_id": "HP:0007243"
+                    }
+                  ],
+                  "trait_name": "Intellectual disability"
+                }
+              ]
+            },
+            "clinical_impact_classification": {
+              "description": "",
+              "last_evaluated": "1/01/01 00:00",
+              "review_status": "",
+              "fda_recognized_database": "",
+              "trait_set": []
+            },
+            "oncogenicity_classification": {
+              "description": "",
+              "last_evaluated": "1/01/01 00:00",
+              "review_status": "",
+              "fda_recognized_database": "",
+              "trait_set": []
+            },
+            "record_status": "",
+            "gene_sort": "FBN1",
+            "chr_sort": "15",
+            "location_sort": "00000000000048434646",
+            "variation_set_name": "",
+            "variation_set_id": "",
+            "genes": [
+              {
+                "symbol": "FBN1",
+                "geneid": "2200",
+                "strand": "-",
+                "source": "submitted"
+              }
+            ],
+            "molecular_consequence_list": [
+              "frameshift variant"
+            ],
+            "protein_change": "F2188fs",
+            "fda_recognized_database": ""
+          },
+          "5048645": {
+            "uid": "5048645",
+            "obj_type": "single nucleotide variant",
+            "accession": "VCV005048645",
+            "accession_version": "VCV005048645.1",
+            "title": "NM_000138.5(FBN1):c.1589-1014G>A",
+            "variation_set": [
+              {
+                "measure_id": "5159015",
+                "variation_xrefs": [],
+                "variation_name": "NM_000138.5(FBN1):c.1589-1014G>A",
+                "cdna_change": "NM_000138.5(FBN1):c.1589-1014G>A",
+                "aliases": [],
+                "variation_loc": [
+                  {
+                    "status": "current",
+                    "assembly_name": "GRCh38",
+                    "chr": "15",
+                    "band": "15q21.1",
+                    "start": "48511183",
+                    "stop": "48511183",
+                    "inner_start": "",
+                    "inner_stop": "",
+                    "outer_start": "",
+                    "outer_stop": "",
+                    "display_start": "48511183",
+                    "display_stop": "48511183",
+                    "assembly_acc_ver": "GCF_000001405.38",
+                    "annotation_release": "",
+                    "alt": "",
+                    "ref": ""
+                  },
+                  {
+                    "status": "previous",
+                    "assembly_name": "GRCh37",
+                    "chr": "15",
+                    "band": "15q21.1",
+                    "start": "48803380",
+                    "stop": "48803380",
+                    "inner_start": "",
+                    "inner_stop": "",
+                    "outer_start": "",
+                    "outer_stop": "",
+                    "display_start": "48803380",
+                    "display_stop": "48803380",
+                    "assembly_acc_ver": "GCF_000001405.25",
+                    "annotation_release": "",
+                    "alt": "",
+                    "ref": ""
+                  }
+                ],
+                "allele_freq_set": [],
+                "variant_type": "single nucleotide variant",
+                "canonical_spdi": "NC_000015.10:48511182:C:T",
+                "common_name": ""
+              }
+            ],
+            "supporting_submissions": {
+              "scv": [
+                "SCV008163017"
+              ],
+              "rcv": [
+                "RCV007142173"
+              ]
+            },
+            "germline_classification": {
+              "description": "Likely pathogenic",
+              "last_evaluated": "2024/10/22 00:00",
+              "review_status": "no assertion criteria provided",
+              "fda_recognized_database": "",
+              "trait_set": [
+                {
+                  "trait_xrefs": [
+                    {
+                      "db_source": "Orphanet",
+                      "db_id": "284993"
+                    },
+                    {
+                      "db_source": "MedGen",
+                      "db_id": "C5681015"
+                    },
+                    {
+                      "db_source": "MONDO",
+                      "db_id": "MONDO:0017310"
+                    }
+                  ],
+                  "trait_name": "Marfan and Marfan-related disorder"
+                }
+              ]
+            },
+            "clinical_impact_classification": {
+              "description": "",
+              "last_evaluated": "1/01/01 00:00",
+              "review_status": "",
+              "fda_recognized_database": "",
+              "trait_set": []
+            },
+            "oncogenicity_classification": {
+              "description": "",
+              "last_evaluated": "1/01/01 00:00",
+              "review_status": "",
+              "fda_recognized_database": "",
+              "trait_set": []
+            },
+            "record_status": "",
+            "gene_sort": "FBN1",
+            "chr_sort": "15",
+            "location_sort": "00000000000048511183",
+            "variation_set_name": "",
+            "variation_set_id": "",
+            "genes": [
+              {
+                "symbol": "FBN1",
+                "geneid": "2200",
+                "strand": "-",
+                "source": "submitted"
+              }
+            ],
+            "molecular_consequence_list": [
+              "intron variant"
+            ],
+            "protein_change": "",
+            "fda_recognized_database": ""
+          },
+          "5048528": {
+            "uid": "5048528",
+            "obj_type": "single nucleotide variant",
+            "accession": "VCV005048528",
+            "accession_version": "VCV005048528.1",
+            "title": "NM_000138.5(FBN1):c.4780G>C (p.Gly1594Arg)",
+            "variation_set": [
+              {
+                "measure_id": "5158898",
+                "variation_xrefs": [],
+                "variation_name": "NM_000138.5(FBN1):c.4780G>C (p.Gly1594Arg)",
+                "cdna_change": "c.4780G>C",
+                "aliases": [],
+                "variation_loc": [
+                  {
+                    "status": "current",
+                    "assembly_name": "GRCh38",
+                    "chr": "15",
+                    "band": "15q21.1",
+                    "start": "48465826",
+                    "stop": "48465826",
+                    "inner_start": "",
+                    "inner_stop": "",
+                    "outer_start": "",
+                    "outer_stop": "",
+                    "display_start": "48465826",
+                    "display_stop": "48465826",
+                    "assembly_acc_ver": "GCF_000001405.38",
+                    "annotation_release": "",
+                    "alt": "",
+                    "ref": ""
+                  },
+                  {
+                    "status": "previous",
+                    "assembly_name": "GRCh37",
+                    "chr": "15",
+                    "band": "15q21.1",
+                    "start": "48758023",
+                    "stop": "48758023",
+                    "inner_start": "",
+                    "inner_stop": "",
+                    "outer_start": "",
+                    "outer_stop": "",
+                    "display_start": "48758023",
+                    "display_stop": "48758023",
+                    "assembly_acc_ver": "GCF_000001405.25",
+                    "annotation_release": "",
+                    "alt": "",
+                    "ref": ""
+                  }
+                ],
+                "allele_freq_set": [],
+                "variant_type": "single nucleotide variant",
+                "canonical_spdi": "NC_000015.10:48465825:C:G",
+                "common_name": ""
+              }
+            ],
+            "supporting_submissions": {
+              "scv": [
+                "SCV008161603"
+              ],
+              "rcv": [
+                "RCV007140681"
+              ]
+            },
+            "germline_classification": {
+              "description": "Likely pathogenic",
+              "last_evaluated": "2025/01/29 00:00",
+              "review_status": "no assertion criteria provided",
+              "fda_recognized_database": "",
+              "trait_set": [
+                {
+                  "trait_xrefs": [],
+                  "trait_name": "Early-onset hearing loss"
+                }
+              ]
+            },
+            "clinical_impact_classification": {
+              "description": "",
+              "last_evaluated": "1/01/01 00:00",
+              "review_status": "",
+              "fda_recognized_database": "",
+              "trait_set": []
+            },
+            "oncogenicity_classification": {
+              "description": "",
+              "last_evaluated": "1/01/01 00:00",
+              "review_status": "",
+              "fda_recognized_database": "",
+              "trait_set": []
+            },
+            "record_status": "",
+            "gene_sort": "FBN1",
+            "chr_sort": "15",
+            "location_sort": "00000000000048465826",
+            "variation_set_name": "",
+            "variation_set_id": "",
+            "genes": [
+              {
+                "symbol": "FBN1",
+                "geneid": "2200",
+                "strand": "-",
+                "source": "submitted"
+              }
+            ],
+            "molecular_consequence_list": [
+              "missense variant"
+            ],
+            "protein_change": "G1594R",
+            "fda_recognized_database": ""
+          }
+        }
+      }
+    }
+  }
+}

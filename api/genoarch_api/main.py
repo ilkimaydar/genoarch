@@ -3,6 +3,7 @@
 Environment variables:
   GENOARCH_INDEX        compact index (default: <repo>/web/data/index.json.gz)
   GENOARCH_CALIBRATION  calibration JSON (default: <repo>/web/data/calibration.json)
+  GENOARCH_STRICT_EVALUATION  strict leave-publication-out values for the method card (default: <repo>/web/data/strict_evaluation.json; optional)
   GENOARCH_WEB_DIR      static web app directory served at / (default: <repo>/web)
 """
 from __future__ import annotations
@@ -56,7 +57,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Genoarch API",
     version=ENGINE_VERSION,
-    description="HPO-based disease and gene ranking with calibrated uncertainty, next-best-phenotype suggestions and "
+    description="HPO-based disease and gene ranking with a model confidence, next-best-phenotype suggestions and "
                 "gene-association hypotheses. " + RESEARCH_USE_ONLY,
     lifespan=lifespan,
     docs_url="/docs",
@@ -84,7 +85,7 @@ def health() -> dict:
     return {"status": "ok", "engine": f"genoarch-engine {eng.version}", "ontology_version": meta.get("ontology_version"),
             "annotation_version": (meta.get("annotation_header") or {}).get("version"),
             "counts": meta.get("counts") or {"terms": eng.kb.n_terms, "diseases": eng.kb.n_diseases, "genes": eng.kb.n_genes},
-            "default_mode": s["mode"], "default_universe": s["universe"], "calibrated": s["calibrated"],
+            "default_mode": s["mode"], "default_universe": s["universe"], "fitted_values": s["fitted_values"], "calibrated": s["calibrated"],
             "research_use_only": RESEARCH_USE_ONLY}
 
 
@@ -96,13 +97,13 @@ def hpo_search(q: str = Query(..., min_length=1, max_length=200, description="la
 
 @app.post("/rank", response_model=RankResponse, tags=["analysis"])
 def rank(req: AnalyzeRequest) -> dict:
-    """Ranked diseases and genes with calibrated posteriors, uncertainty, open-world test and evidence."""
+    """Ranked diseases and genes with posteriors (model confidence), uncertainty, open-world test and evidence."""
     return _run(req, ("rank",))
 
 
 @app.post("/next-phenotypes", response_model=NextResponse, tags=["analysis"])
 def next_phenotypes(req: NextRequest) -> dict:
-    """Phenotypes to examine next, ranked by expected information gain over the current posterior."""
+    """Terms that would most change the ranking, by expected information gain over the current posterior (a research hypothesis, not an examination order)."""
     return _run(req, ("next",), n_next=req.n)
 
 
@@ -121,7 +122,8 @@ def analyze(req: AnalyzeRequest) -> dict:
 @app.get("/method", tags=["meta"])
 def method() -> dict:
     """Method card: definitions, fitted parameters, data versions, evaluation summary and limits."""
-    return method_card(get_engine())
+    strict_path = _path("GENOARCH_STRICT_EVALUATION", REPO / "web" / "data" / "strict_evaluation.json")  # optional
+    return method_card(get_engine(), strict=json.loads(strict_path.read_text()) if strict_path.exists() else None)
 
 
 _web = _path("GENOARCH_WEB_DIR", REPO / "web")

@@ -4,8 +4,12 @@ body:
   - type: markdown
     attributes:
       value: |
+        Genoarch is for research use only. It is not a medical device and gives no clinical advice, so this tracker cannot
+        answer clinical questions.
+
         Use this form for a wrong or unsupported number, a record in the literature library with a wrong field, a missing
-        source, or a statement that disagrees with another file. No patient data, please.
+        source, or a statement that disagrees with another file, including the status table in the README (built, specified
+        or planned). No patient data, names or identifiers, please.
   - type: input
     id: where
     attributes:

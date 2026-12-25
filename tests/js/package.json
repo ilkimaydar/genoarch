@@ -1,0 +1,9 @@
+{
+  "name": "genoarch-dom-tests",
+  "private": true,
+  "description": "Development dependencies of the DOM tests in this folder. Nothing in web/ or the Python code loads them.",
+  "devDependencies": {
+    "jsdom": "31.3.0",
+    "axe-core": "4.14.1"
+  }
+}

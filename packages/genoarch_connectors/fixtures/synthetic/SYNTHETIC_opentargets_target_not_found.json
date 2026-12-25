@@ -1,0 +1,56 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "opentargets_target_not_found",
+  "adapter": "opentargets.associations",
+  "note": "Open Targets GraphQL for a gene the Platform does not know. That the service answers HTTP 200 with a null target is the author's knowledge of GraphQL practice, not in the plan (UNVERIFIED).",
+  "plan_sections": [
+    "A4 2.5"
+  ],
+  "unverified_fields": [
+    "data.target is null for an unknown gene"
+  ],
+  "request_key": "rk1:d8614a6191986d8b4d06d6a0544677f494ecc6501435d9fc42dbd0f07bc0d32d",
+  "request": {
+    "method": "POST",
+    "url": "https://api.platform.opentargets.org/api/v4/graphql",
+    "params": [],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ],
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "query": "query($g:String!){ target(ensemblId:$g){ approvedSymbol associatedDiseases(page:{index:0,size:25}){ rows{ score disease{ id name } } } } }",
+        "variables": {
+          "g": "ENSG00000999902"
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "data": {
+          "target": null
+        }
+      }
+    }
+  }
+}

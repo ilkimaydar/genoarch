@@ -1,0 +1,41 @@
+{
+ "marker": "SYNTHETIC_NOT_REAL_DATA",
+ "note": "SYNTHETIC: invented strings for tests of a detector. They are not derived from any list of real people, patients, clinicians, places or organisations; any resemblance to a real name is coincidental. Do not use as a real name list. This file is read by the test-note generator only, never by a detector: its entries are deliberately absent from the detector dictionaries so that the recall harness can show what happens to a name nobody listed.",
+ "given_names": [
+  "Vexley",
+  "Orinth",
+  "Dacian",
+  "Elowen",
+  "Fyrel",
+  "Garrow",
+  "Hesper",
+  "Ismeri",
+  "Jorvik",
+  "Kalder",
+  "Lunara",
+  "Medric"
+ ],
+ "surnames": [
+  "Thornquist",
+  "Larkenfold",
+  "Wexcombe",
+  "Brandlewick",
+  "Ostermere",
+  "Dunwithy",
+  "Pellmoor",
+  "Quillfeather",
+  "Ravenscott",
+  "Sundermoor"
+ ],
+ "places": [
+  "Samplebrook",
+  "Dummyshire",
+  "Examplewick",
+  "Mockmere",
+  "Testhallow"
+ ],
+ "orgs": [
+  "Notional Pediatric Institute",
+  "Mockmere Medical Centre"
+ ]
+}

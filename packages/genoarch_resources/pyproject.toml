@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-resources"
+version = "0.1.0"
+description = "Resource register, licence conflicts, version pins and a content-addressed cache for the Genoarch platform (research use only)."
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.5",
+    "httpx>=0.25",
+]
+
+[tool.setuptools]
+packages = ["genoarch_resources", "genoarch_resources.data"]
+
+[tool.setuptools.package-data]
+"genoarch_resources.data" = ["*.tsv"]

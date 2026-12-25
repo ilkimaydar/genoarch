@@ -1,0 +1,125 @@
+{
+  "headline_bad": [
+    {
+      "code": "HEADLINE_WITHOUT_STRICT",
+      "detail": "disease top-1: no strict figure (0.232, 23.2%, 0.23) within 400 characters",
+      "line": 2,
+      "match": "0.613"
+    },
+    {
+      "code": "HEADLINE_WITHOUT_STRICT",
+      "detail": "gene top-1: no strict figure (0.305, 30.5%, 0.31) within 400 characters",
+      "line": 4,
+      "match": "65.8%"
+    }
+  ],
+  "headline_good": [],
+  "headline_unlabelled": [
+    {
+      "code": "HEADLINE_UNLABELLED",
+      "detail": "disease top-1: no label (own paper, overlap, strict, as-of) within 400 characters",
+      "line": 2,
+      "match": "0.613"
+    }
+  ],
+  "release_lint": [
+    {
+      "code": "HEADING_MISSING",
+      "detail": "a required heading is missing",
+      "line": 0,
+      "match": "Deprecated"
+    },
+    {
+      "code": "HEADING_MISSING",
+      "detail": "a required heading is missing",
+      "line": 0,
+      "match": "Fixed"
+    },
+    {
+      "code": "HEADING_MISSING",
+      "detail": "a required heading is missing",
+      "line": 0,
+      "match": "Numbers that moved"
+    },
+    {
+      "code": "HEADING_MISSING",
+      "detail": "a required heading is missing",
+      "line": 0,
+      "match": "Removed"
+    },
+    {
+      "code": "HEADING_MISSING",
+      "detail": "a required heading is missing",
+      "line": 0,
+      "match": "Security"
+    },
+    {
+      "code": "RUO_MISSING",
+      "detail": "the approved research-use-only notice does not appear verbatim",
+      "line": 0,
+      "match": ""
+    },
+    {
+      "code": "RUO_VARIANT",
+      "detail": "research-use-only wording outside the approved notice",
+      "line": 9,
+      "match": "Research use only"
+    },
+    {
+      "code": "HPO_ALTERED",
+      "detail": "a date in an HPO line differs from the pinned HPO date",
+      "line": 11,
+      "match": "2025-12-31"
+    }
+  ],
+  "release_lint_notice_unset": [
+    {
+      "code": "HEADING_MISSING",
+      "detail": "a required heading is missing",
+      "line": 0,
+      "match": "Deprecated"
+    },
+    {
+      "code": "HEADING_MISSING",
+      "detail": "a required heading is missing",
+      "line": 0,
+      "match": "Fixed"
+    },
+    {
+      "code": "HEADING_MISSING",
+      "detail": "a required heading is missing",
+      "line": 0,
+      "match": "Numbers that moved"
+    },
+    {
+      "code": "HEADING_MISSING",
+      "detail": "a required heading is missing",
+      "line": 0,
+      "match": "Removed"
+    },
+    {
+      "code": "HEADING_MISSING",
+      "detail": "a required heading is missing",
+      "line": 0,
+      "match": "Security"
+    },
+    {
+      "code": "HPO_PIN_UNSET",
+      "detail": "the HPO version or date to compare with was not supplied",
+      "line": 0,
+      "match": ""
+    },
+    {
+      "code": "RUO_NOTICE_UNSET",
+      "detail": "the approved research-use-only notice was not supplied",
+      "line": 0,
+      "match": ""
+    },
+    {
+      "code": "RUO_VARIANT",
+      "detail": "research-use-only wording outside the approved notice",
+      "line": 9,
+      "match": "Research use only"
+    }
+  ]
+}
