@@ -102,7 +102,7 @@ def s11_target(s09_out: Any, identity: Optional[GeneIdentity] = None) -> c11.S11
             disease=c11.DiseaseRef(id=disease["id"]),
             target_assessment=shim,
         )
-    except (KeyError, ValidationError, ValueError) as exc:
+    except (KeyError, TypeError, ValidationError, ValueError) as exc:
         raise refuse("HO_BAD_SHAPE", f"S11 rejected the projected S09 object: {type(exc).__name__}", rows=("IFC03-L022",)) from exc
 
 
@@ -154,7 +154,7 @@ def s14_subject(s09_out: Any, identity: Optional[GeneIdentity] = None) -> s14m.S
             direction=direction if direction in ("increase", "decrease", "undetermined") else "undetermined",
             modality_rows=list(modalities.get("supported") or []),
         )
-    except ValidationError as exc:
+    except (TypeError, ValidationError) as exc:
         raise refuse("HO_BAD_SHAPE", f"S14 rejected the subject: {type(exc).__name__}", rows=("IFC03-L032",)) from exc
 
 
@@ -167,7 +167,7 @@ def s21_decision(s09_out: Any) -> S09Decision:
             mechanism_set=list((out.get("mechanism") or {}).get("set") or []),
             modalities_supported=list((out.get("modalities") or {}).get("supported") or []),
         )
-    except (KeyError, ValidationError) as exc:
+    except (KeyError, TypeError, ValidationError) as exc:
         raise refuse("HO_BAD_SHAPE", f"S21 rejected the flat S09 view: {type(exc).__name__}", rows=("IFC03-L052",)) from exc
 
 
