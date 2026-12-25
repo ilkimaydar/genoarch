@@ -1,0 +1,34 @@
+{
+ "_label": "SYNTHETIC placeholder for the RD-CDM subset layout. The real element names of the rare-disease common data model (Graefe 2025, UDL-04813) were NOT read for this file (UNVERIFIED); the three element ids below are invented.",
+ "schema_version": "rdcdm-subset-SYNTHETIC-0",
+ "columns": [
+  "element",
+  "category",
+  "n"
+ ],
+ "elements": [
+  "element_a",
+  "element_b",
+  "element_c"
+ ],
+ "min_count": 5,
+ "category_max_len": 40,
+ "denied_columns": [
+  "patientid",
+  "subjectid",
+  "participantid",
+  "mrn",
+  "recordid",
+  "name",
+  "firstname",
+  "lastname",
+  "dob",
+  "dateofbirth",
+  "birthdate",
+  "address",
+  "postcode",
+  "zip",
+  "phone",
+  "email"
+ ]
+}

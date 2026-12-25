@@ -1,0 +1,159 @@
+{
+ "_label": "DRAFT reviewer-owned document register for 15h (task SB13-03). Every title, status, date and ask text below is a SYNTHETIC placeholder: I did not read the FDA pages and wrote no claim about what any document asks. Only reg_id values refer to real S15 table rows. A reviewer replaces the placeholders; until then asks_state is not_entered.",
+ "version": "docreg-SYNTH-0.1",
+ "pin_id": 121,
+ "documents": [
+  {
+   "doc_id": "ind_sponsor_investigator_page",
+   "reg_id": null,
+   "kind": "program_page",
+   "title": "SYNTHETIC placeholder for the sponsor-investigator IND page",
+   "status_on_page": "SYNTHETIC status text",
+   "date_on_page": null,
+   "url": "https://example.org/synthetic/ind-page",
+   "read_on": "2026-12-23",
+   "recorded_at": "2026-12-23",
+   "signed_off": false,
+   "modalities_listed": [],
+   "asks": [],
+   "pathway": "sponsor_investigator_ind"
+  },
+  {
+   "doc_id": "fda_plausible_mechanism_draft",
+   "reg_id": "US-PLAUSIBLE-MECHANISM-DRAFT",
+   "kind": "guidance",
+   "title": "SYNTHETIC placeholder title for the plausible-mechanism draft",
+   "status_on_page": "SYNTHETIC status text: draft",
+   "date_on_page": "SYNTHETIC date text",
+   "modalities_listed": [
+    "allele_selective_reduction",
+    "total_reduction",
+    "redirect_splicing"
+   ],
+   "asks": [
+    {
+     "ask_id": "el_abnormality",
+     "text": "SYNTHETIC reviewer text: a named molecular abnormality is described",
+     "locator": "section A (placeholder)",
+     "maps_to": "s15i_element",
+     "element": "abnormality"
+    },
+    {
+     "ask_id": "el_targeted_alteration",
+     "text": "SYNTHETIC reviewer text: the therapy is aimed at that abnormality",
+     "locator": "section A (placeholder)",
+     "maps_to": "s15i_element",
+     "element": "targeted_alteration"
+    },
+    {
+     "ask_id": "el_natural_history",
+     "text": "SYNTHETIC reviewer text: natural history of the condition is described",
+     "locator": "section B (placeholder)",
+     "maps_to": "s15i_element",
+     "element": "natural_history"
+    },
+    {
+     "ask_id": "el_target_engagement",
+     "text": "SYNTHETIC reviewer text: a readout shows the target was reached",
+     "locator": "section B (placeholder)",
+     "maps_to": "s15i_element",
+     "element": "target_engagement"
+    },
+    {
+     "ask_id": "el_clinical_outcome",
+     "text": "SYNTHETIC reviewer text: a clinical outcome measure is named",
+     "locator": "section B (placeholder)",
+     "maps_to": "s15i_element",
+     "element": "clinical_outcome"
+    },
+    {
+     "ask_id": "manufacturing_info",
+     "text": "SYNTHETIC reviewer text: manufacturing and quality information",
+     "locator": "section C (placeholder)",
+     "maps_to": "outside_platform",
+     "element": null
+    }
+   ],
+   "pathway": "plausible_mechanism_framework"
+  },
+  {
+   "doc_id": "fda_individualized_aso_draft",
+   "reg_id": "US-INDIVIDUALIZED-ASO-DRAFT",
+   "kind": "guidance",
+   "title": "SYNTHETIC placeholder title for the individualized antisense draft",
+   "status_on_page": "SYNTHETIC status text: draft",
+   "date_on_page": "SYNTHETIC date text",
+   "modalities_listed": [
+    "allele_selective_reduction",
+    "total_reduction",
+    "redirect_splicing"
+   ],
+   "asks": [
+    {
+     "ask_id": "variant_call",
+     "text": "SYNTHETIC reviewer text: how the variant was classified",
+     "locator": "section 1 (placeholder)",
+     "maps_to": "s04_variant_call",
+     "element": null
+    },
+    {
+     "ask_id": "mechanism_basis",
+     "text": "SYNTHETIC reviewer text: the basis for the expected effect",
+     "locator": "section 1 (placeholder)",
+     "maps_to": "s09_mechanism",
+     "element": null
+    },
+    {
+     "ask_id": "functional_data",
+     "text": "SYNTHETIC reviewer text: any functional data on the variant",
+     "locator": "section 2 (placeholder)",
+     "maps_to": "s06_functional_evidence",
+     "element": null
+    },
+    {
+     "ask_id": "chemistry_quality",
+     "text": "SYNTHETIC reviewer text: chemistry and quality information",
+     "locator": "section 3 (placeholder)",
+     "maps_to": "outside_platform",
+     "element": null
+    }
+   ],
+   "pathway": "individualized_aso_guidance"
+  },
+  {
+   "doc_id": "fda_genome_editing_draft",
+   "reg_id": "US-GENOME-EDITING-BLA-DRAFT",
+   "kind": "guidance",
+   "title": "SYNTHETIC placeholder title for the genome-editing draft",
+   "status_on_page": "SYNTHETIC status text",
+   "date_on_page": null,
+   "modalities_listed": [
+    "augment_or_replace"
+   ],
+   "asks": [],
+   "pathway": "genome_editing_draft"
+  },
+  {
+   "doc_id": "fda_expanded_access_page",
+   "reg_id": "US-EXPANDED-ACCESS",
+   "kind": "program_page",
+   "title": "SYNTHETIC placeholder title for the expanded access page",
+   "status_on_page": "SYNTHETIC status text",
+   "date_on_page": null,
+   "modalities_listed": [],
+   "asks": [],
+   "pathway": "expanded_access"
+  },
+  {
+   "doc_id": "fda_right_to_try_page",
+   "reg_id": "US-RIGHT-TO-TRY",
+   "kind": "program_page",
+   "title": "SYNTHETIC placeholder title for the Right to Try page",
+   "status_on_page": "SYNTHETIC status text",
+   "date_on_page": null,
+   "modalities_listed": [],
+   "asks": [],
+   "pathway": "right_to_try"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "_label": "SYNTHETIC wording corpus for the SB13 additions to the shared lint (task SB13-01). Written by one author; V04-05 asks for second-author positives before release (UNVERIFIED coverage).",
+ "positives": [
+  [
+   "adequacy_claim",
+   "The evidence for this element is adequate."
+  ],
+  [
+   "adequacy_claim",
+   "The framework requirements are satisfied by the cited evidence."
+  ],
+  [
+   "adequacy_claim",
+   "Sufficient evidence exists for the element."
+  ],
+  [
+   "absence_claim",
+   "No trials exist for this gene."
+  ],
+  [
+   "absence_claim",
+   "This approach has never been tried."
+  ],
+  [
+   "route_directive",
+   "The best route for this person is expanded access."
+  ],
+  [
+   "route_directive",
+   "The family should file an application now."
+  ],
+  [
+   "failure_word",
+   "The failed trials show the approach does not work."
+  ],
+  [
+   "eligibility_determination",
+   "This person meets the criteria for the programme."
+  ]
+ ],
+ "negatives": [
+  "None found here does not mean none exist.",
+  "Each document is listed with the date it was read.",
+  "No source is cited for this element.",
+  "The table lists sources and the evidence still missing.",
+  "A pass does not mean the source supports the sentence.",
+  "Six trial records were returned by the registry searched."
+ ]
+}
