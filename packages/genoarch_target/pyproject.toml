@@ -7,9 +7,8 @@ name = "genoarch-target"
 version = "0.1.0"
 description = "Genoarch Step 9: target assessment (S09) and sub-steps 9a to 9d (SB9): calibrated mechanism-class sets, an auditable modality-fit table and typed evidence slots (research use only)"
 requires-python = ">=3.10"
-# genoarch-schema, genoarch-prov and genoarch-resources are sibling packages in this repository; they are found through conftest.py in the tests
-# and must be installed or on the path elsewhere
-dependencies = ["pydantic>=2.5"]  # the repository's own floor; the package was tested with the pydantic of the shared test environments only (UNVERIFIED for older versions)
+# the three sibling packages are in-repository packages (packages/genoarch_schema, genoarch_prov, genoarch_resources); the tests find them through conftest.py
+dependencies = ["genoarch-schema>=0.1.0", "genoarch-prov>=0.1.0", "genoarch-resources>=0.1.0", "pydantic>=2.5"]  # pydantic floor is the repository's own (older versions UNVERIFIED)
 
 [project.optional-dependencies]
 # tests and tooling only; jsonschema validates the outputs against the copied S09 schemas, hypothesis adds property tests
