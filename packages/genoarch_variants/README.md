@@ -99,7 +99,7 @@ partial [('SYN_GENE_A', 'assessed_with_gaps', 0.6536), ('SYN_GENE_B', 'assessed_
 ['GENE_NOT_RESOLVED', 'COVERAGE_UNKNOWN']
 ```
 
-The four lenses equal the `RUN` lenses of the SYNTHETIC expected report `example_2c_report.json` field by field (tests in `tests/test_var_coverage.py`). Gene A exon 2 has 80 of 102
+The SB1 data files carry their own synthetic marker (`##SYNTHETIC=true` in the gVCF, `SYNTHETIC` on the first line of the exon table), not the S02 marker line, so this example tells the reader not to demand the S02 one; the exon table reader still refuses a table that does not say SYNTHETIC. The four lenses equal the `RUN` lenses of the SYNTHETIC expected report `example_2c_report.json` field by field (tests in `tests/test_var_coverage.py`). Gene A exon 2 has 80 of 102
 assessed bases callable; gene D lies on a contig with no record, so its coverage is unknown, never zero.
 
 ## Public API
