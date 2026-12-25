@@ -290,7 +290,7 @@ the owner activates them) are listed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE
 
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Deployment, including Cloudflare in front of genoarch.ai:
 [docs/DEPLOY.md](docs/DEPLOY.md). Data: [docs/DATA_CARD.md](docs/DATA_CARD.md). Model and evaluation:
-[docs/MODEL_CARD.md](docs/MODEL_CARD.md). Literature: [docs/LITERATURE.md](docs/LITERATURE.md). Interface rules: [docs/DESIGN.md](docs/DESIGN.md).
+[docs/MODEL_CARD.md](docs/MODEL_CARD.md). Literature: [docs/LITERATURE.md](docs/LITERATURE.md). Interface rules: [docs/DESIGN.md](docs/DESIGN.md). Model and service matrix: [docs/impl/MODEL01/model_matrix.md](docs/impl/MODEL01/model_matrix.md).
 
 ## Accounts, subscriptions and payments
 
