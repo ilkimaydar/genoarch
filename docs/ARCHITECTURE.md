@@ -33,6 +33,7 @@
 | `packages/genoarch_annotate_ext/` | Step 3 leftovers (annotation, HGVS validation, gene-panel tiering), built on `genoarch_annotate` by import; also imports `genoarch_connectors`, `genoarch_gov` and `genoarch_interop`; research use only (IMP61) |
 | `packages/genoarch_dossier_blocks_ext/` | Leftover tasks of the translation sub-block (SB12, blocks 15b to 15g): imports `genoarch_translation` and `genoarch_connectors`, declares `genoarch_schema` and `genoarch_prov`; no other package imports it (IMP72) |
 | `packages/genoarch_gov/` | Case-governance gate library (gov.check, DUO gate table, signed operator profile, append-only governance log, egress-call guard); imports `genoarch_schema`, third-party imports are pydantic and jsonschema; no network module and no database module is imported (IMP14) |
+| `packages/genoarch_governance_ext/` | Offline governance and access policy (store classes, retention timers and purge, attestation and withdrawal, audit wrapper rules, access matrix, red-team set, acceptance harness); imports `genoarch_gov`, `genoarch_schema` and `genoarch_resources` (IMP55) |
 | `tests/guards/`, `infra/drafts/` | Guard tests (secret scan, workflows, lock files, identifiers, no network) and inert workflow drafts with `infra/drafts/ACTIVATION.md`; nothing in `infra/drafts/` runs (IMP09) |
 | `requirements.lock`, `requirements-dev.lock` | Hash-pinned installs for Python 3.12 on Linux (`make install-locked`); regenerate when a requirements file changes |
 
