@@ -78,7 +78,7 @@ def test_the_library_parses_as_python_3_10():
     paths = sorted(LIBRARY.glob("*.py")) + sorted((PACKAGE_DIR / "tests").glob("*.py"))
     modules = [parse_as_3_10(path.read_text(encoding="utf-8")) for path in paths]
     assert len(modules) == len(paths)
-    assert len(list(LIBRARY.glob("*.py"))) >= 15  # the library modules were really found (15 when this test was written)
+    assert sum(1 for path in paths if path.parent == LIBRARY) >= 15  # the library modules are inside the list that was parsed (15 when this test was written)
     assert all(isinstance(module, ast.Module) for module in modules)
 
 
