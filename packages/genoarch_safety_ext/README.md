@@ -49,12 +49,14 @@ covers); a table that changes afterwards makes it stale and the default applies 
 
 The input `examples/s14_ext_input.synthetic.json` holds four invented subjects: GENE_C and GENE_E (targets with a direction), SYNTHAMIDE (a compound), and
 GENE_D (a target with an undetermined direction). Every identifier is invented; the replay fixtures under `examples/fixtures/` are SYNTHETIC, and so are
-`examples/clingen_table.synthetic.tsv` and `examples/organ_table.synthetic.json`. From the package directory, with the sibling packages on the path
-(the test setup in `conftest.py` shows which), run:
+`examples/clingen_table.synthetic.tsv` and `examples/organ_table.synthetic.json`. The packages are not installed, so the command sets `PYTHONPATH` to the package directory
+and its five sibling packages (the list that `conftest.py` sets for the tests). From the package directory (`packages/genoarch_safety_ext` of the repository), run:
 
 ```
-python -m genoarch_safety_ext examples/s14_ext_input.synthetic.json --fixtures examples/fixtures --clingen-table examples/clingen_table.synthetic.tsv --organ-table examples/organ_table.synthetic.json
+PYTHONPATH=.:../genoarch_schema:../genoarch_connectors:../genoarch_resources:../genoarch_prov:../genoarch_safety python -m genoarch_safety_ext examples/s14_ext_input.synthetic.json --fixtures examples/fixtures --clingen-table examples/clingen_table.synthetic.tsv --organ-table examples/organ_table.synthetic.json
 ```
+
+The installed `pydantic` package is the only other requirement. A test runs this command line as written and compares the whole output with the golden file.
 
 The first lines of the output (the full text is `examples/golden/ext_default.golden.txt`):
 
