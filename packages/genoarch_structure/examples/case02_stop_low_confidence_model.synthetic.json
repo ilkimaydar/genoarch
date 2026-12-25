@@ -1,0 +1,72 @@
+{
+  "calibrators": [
+    "calibrators/SYN-CAL-PLDDT-0.synthetic.json"
+  ],
+  "evidence": {
+    "afdb_candidates": [
+      {
+        "accession": "P0SYN2",
+        "all_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "coordinates_file": "coords/AF-P0SYN2-F1.ca.tsv",
+        "entry_id": "AF-P0SYN2-F1@v6",
+        "latest_version": 6,
+        "method": "AlphaFold Monomer v2.0 pipeline",
+        "model_created": "2025-08-01",
+        "uniprot_range": [
+          1,
+          410
+        ],
+        "version": 6
+      }
+    ],
+    "pdb_candidates": [],
+    "pdb_snapshot": "2026-06-24",
+    "pockets": [
+      {
+        "detector": "p2rank",
+        "native_score": 9.9,
+        "pocket_id": "p2r-9",
+        "residues": [
+          84,
+          88,
+          90
+        ]
+      }
+    ],
+    "sifts_snapshot": "2026-06-24",
+    "uniprot": {
+      "accession": "P0SYN2",
+      "gene_symbol": "SYNG2",
+      "retrieved": "2026-06-24",
+      "sequence": "KKWRGQYRVNRQHVSDVFYKKWVHESPKKFTKCLDHFQCNIKIKDTAHNKFYADKPKQYLHWNYRSDKIRKVCHKVQMWHRKSNEMEGTEAQDFCCMELIVNPWYLQSVWRELKHEFWFPDLRGLVQSMGLDRWLRVERYCGGENEWTSATIVWPEYWANATSEEDKCHSCAPSCRAMTCDNFATDAIYYMYEALVILRCMNECITKDLNPEWMWVMMAQNATFPPCELWNTLTVCPTHMGIIKTPGLCFLKVFKTQSFTQNPKGEICHAGDCHINYRNTECYRRINQFPYLQNNYINCPDNWDFFQFHQMYRYWNIKKHNGSWKTTFIPFQQNWDQPEMLRVTYQSTFTMCNFCNIAQPMRHCFQDDRTQVSTNRKGSNKQRFNLTWRDNLPEGRSGSKYLCNSGDPLN"
+    }
+  },
+  "header": "SYNTHETIC, not a real person",
+  "input": {
+    "allow_prediction": true,
+    "alpha": 0.1,
+    "case_id": "SYN-S10-0002",
+    "knowledge_asof": "2026-06-30",
+    "max_prediction_credits": 240,
+    "residues": [
+      {
+        "alt_aa": "D",
+        "position": 88,
+        "ref_aa": "G"
+      }
+    ],
+    "target": {
+      "taxid": 9606,
+      "uniprot": "P0SYN2"
+    }
+  },
+  "note": "SYNTHETIC. No experimental entry maps residue 88 with coordinates; the model is low confidence there, so the gate stops at the structure and no detector runs.",
+  "synthetic": true
+}

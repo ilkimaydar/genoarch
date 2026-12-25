@@ -1,0 +1,46 @@
+{
+  "output": {
+    "gate": {
+      "answered": false,
+      "detail_code": "variant_residue_mismatch",
+      "message": "Structure-based analysis stopped for SYNG3 p.Ala40Val. The amino acid at residue 40 in the reference sequence or in the mapped structure does not match the query, so the numbering cannot be trusted. What would resolve it: a check of the residue numbering against the UniProt reference sequence. This does not mean the region has no structure or no binding site. Research use only; not clinical advice.",
+      "next_evidence": [
+        {
+          "detail": "confirm the position and the amino acid at residue 40 against P0SYN3",
+          "kind": "numbering_check"
+        }
+      ],
+      "reason": "ambiguous_mapping",
+      "stopped_at": "structure"
+    },
+    "provenance": {
+      "afdb_model_created": null,
+      "afdb_version": null,
+      "asof_exact": true,
+      "contamination_flags": [],
+      "knowledge_asof": "2026-06-30",
+      "licence_class": "B",
+      "pdb_snapshot": "2026-06-24",
+      "predictor": null,
+      "predictor_rev": null,
+      "predictor_training_cutoff": null,
+      "sifts_snapshot": "2026-06-24",
+      "uniprot_seq_sha256": "1645fb98b1e4b47e3ffcc3e4183da3caf76ddb6d45708b2094ec849d25094d52",
+      "use_restrictions": []
+    },
+    "sites": [],
+    "structure": null
+  },
+  "trace": {
+    "calibrators": [],
+    "notes": [
+      "reference sequence disagrees with the query at [40]"
+    ],
+    "rejected": [],
+    "residues_of_interest": [
+      40
+    ],
+    "spec": "S10 - Structure and binding site (draft-spec-v0.1)",
+    "subject": "SYNG3 p.Ala40Val"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "output": {
+    "gate": {
+      "answered": true,
+      "detail_code": null,
+      "message": null,
+      "next_evidence": [],
+      "reason": null,
+      "stopped_at": null
+    },
+    "provenance": {
+      "afdb_model_created": "2026-08-15",
+      "afdb_version": 6,
+      "asof_exact": false,
+      "contamination_flags": [
+        "detectors_not_run"
+      ],
+      "knowledge_asof": "2026-06-30",
+      "licence_class": "B",
+      "pdb_snapshot": "2026-06-24",
+      "predictor": null,
+      "predictor_rev": null,
+      "predictor_training_cutoff": "2018-04-30",
+      "sifts_snapshot": "2026-06-24",
+      "uniprot_seq_sha256": "d53ca18c769adae52ff85a239a6912a08c1e7ac61b445ad8fcbbaec05690d06f",
+      "use_restrictions": []
+    },
+    "sites": [
+      {
+        "basis": "uniprot_curated",
+        "calibration_id": null,
+        "contains_query": [
+          50
+        ],
+        "detectors": {},
+        "ligands_seen": [],
+        "p_site": null,
+        "p_site_lower": null,
+        "rank": 1,
+        "residues": [
+          48,
+          50,
+          51
+        ]
+      }
+    ],
+    "structure": {
+      "confidence": {
+        "calibration_id": "SYN-CAL-PLDDT-0",
+        "estimand": "p_local_lddt_ge_tau",
+        "flags": [
+          "no_ligands_modelled",
+          "asof_approximate"
+        ],
+        "p": 0.966,
+        "p_lower": 0.946,
+        "tau": 0.7
+      },
+      "entry_id": "AF-P0SYN7-F1@v6",
+      "method": "AlphaFold DB model",
+      "observed_fraction": null,
+      "rejected": [
+        "0SYZ:A: released 2026-09-01, after knowledge_asof 2026-06-30"
+      ],
+      "released": "2026-08-15",
+      "residues": [
+        {
+          "in_site_ranks": [
+            1
+          ],
+          "model_aa": "L",
+          "observed": null,
+          "plddt": 96.0,
+          "position": 50,
+          "ref_aa": "L",
+          "ref_matches": true
+        }
+      ],
+      "resolution_A": null,
+      "source": "afdb",
+      "tier": "M",
+      "uniprot_range": [
+        1,
+        100
+      ]
+    }
+  },
+  "trace": {
+    "c1": [
+      {
+        "band": "very_high",
+        "p": 0.966,
+        "p_lower": 0.946,
+        "position": 50,
+        "window_end": 56,
+        "window_plddt": 96.0,
+        "window_size": 13,
+        "window_start": 44
+      }
+    ],
+    "calibrators": [
+      "SYN-CAL-PLDDT-0"
+    ],
+    "notes": [
+      "no pocket records were supplied: the detectors did not run, so detector sites are unresolved (never read this as no site)"
+    ],
+    "ranked": [
+      {
+        "entry_id": "AF-P0SYN7-F1@v6",
+        "notes": [],
+        "tier": "M"
+      }
+    ],
+    "rejected": [
+      "0SYZ:A: released 2026-09-01, after knowledge_asof 2026-06-30"
+    ],
+    "residues_of_interest": [
+      50
+    ],
+    "spec": "S10 - Structure and binding site (draft-spec-v0.1)",
+    "subject": "SYNG7 p.Leu50Pro"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "calibrators": [],
+  "evidence": {
+    "pdb_snapshot": "2026-06-24",
+    "sifts_snapshot": "2026-06-24",
+    "uniprot": {
+      "accession": "P0SYN3",
+      "gene_symbol": "SYNG3",
+      "retrieved": "2026-06-24",
+      "sequence": "CREIELTSIDLMTGVREEDIMQCLMTYDENGPCTAYYKGLCSKNDLHCMPHWDVSRKSMWYFANWTQQFPSTPAPEDHHG"
+    }
+  },
+  "header": "SYNTHETIC, not a real person",
+  "input": {
+    "allow_prediction": true,
+    "alpha": 0.1,
+    "case_id": "SYN-S10-0003",
+    "knowledge_asof": "2026-06-30",
+    "max_prediction_credits": 240,
+    "residues": [
+      {
+        "alt_aa": "V",
+        "position": 40,
+        "ref_aa": "A"
+      }
+    ],
+    "target": {
+      "taxid": 9606,
+      "uniprot": "P0SYN3"
+    }
+  },
+  "note": "SYNTHETIC. The query says alanine at position 40; the reference sequence has leucine there, so the numbering cannot be trusted and nothing is selected.",
+  "synthetic": true
+}
