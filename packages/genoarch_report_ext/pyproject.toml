@@ -5,12 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "genoarch-report-ext"
 version = "0.1.0"
-description = "Genoarch report and pedigree leftovers (S16 and S17 tasks excluded in R12): S03, S04 and S05 hand-offs for S16, a worker route, a deferred pedigree mapping, a report core adapter, wording checks, a Phenopacket fragment gate, checklists and a release package builder (research use only)"
+description = "Genoarch report and pedigree leftovers (S16 and S17 tasks excluded in R12): S03, S04 and S05 hand-offs for S16, a worker route, a deferred pedigree mapping, a pin adapter, a status hand-off, an outside-use gate, a Phenopacket fragment gate, checklists and a release package builder (research use only)"
 requires-python = ">=3.10"
 dependencies = [
-  "genoarch-schema>=0.1.0", "genoarch-interop>=0.1.0", "genoarch-prov>=0.1.0", "genoarch-pedigree>=0.1.0", "genoarch-report>=0.1.0",
-  "genoarch-dossier>=0.1.0", "genoarch-translation>=0.1.0", "genoarch-runpolicy>=0.1.0", "genoarch-annotate>=0.1.0", "genoarch-evidence>=0.1.0",
-  "genoarch-reconcile>=0.1.0", "genoarch-phenotyping>=0.1.0", "genoarch-dag>=0.1.0", "genoarch-resources>=0.1.0", "pydantic>=2.5", "numpy>=1.24",
+  "genoarch-schema>=0.1.0", "genoarch-prov>=0.1.0", "genoarch-pedigree>=0.1.0", "genoarch-annotate>=0.1.0", "genoarch-evidence>=0.1.0",
+  "genoarch-reconcile>=0.1.0", "genoarch-report>=0.1.0", "genoarch-dossier>=0.1.0", "pydantic>=2.5",
 ]  # the siblings are in this repository (packages/); conftest.py puts them on the path for the tests
 
 [project.optional-dependencies]
