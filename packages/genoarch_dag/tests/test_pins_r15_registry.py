@@ -4,8 +4,11 @@ Each test says what the value decides and where a source states it. "Source: reg
 printed by its refusal message, with no README sentence behind it: a change of such a value is a spec or owner decision, not a bug. Every stage here is
 SYNTHETIC (invented names, no real data, no network).
 """
+import dataclasses
+
 import pytest
-from genoarch_dag import Placement, RegistryError, StageResult, StageSpec
+from dag_helpers import add, make_runner, req
+from genoarch_dag import Placement, RegistryError, RunStatus, StageRegistry, StageResult, StageSpec, StageStatus
 
 
 def ok(ctx):
@@ -110,3 +113,24 @@ def test_a_declaration_value_that_is_not_text_is_a_registry_error_and_not_a_type
     refused bad text only (removing any one of those four checks stayed green)."""
     with pytest.raises(RegistryError):
         spec(**overrides)
+
+
+# ---- the declaration object ---------------------------------------------------------------------------------------------------------------------
+def test_a_validated_declaration_cannot_be_assigned_to_afterwards():
+    """StageSpec is a frozen dataclass: its fields are checked once, in __post_init__, so a later assignment would skip every check. Source: registry.py
+    (frozen=True); the README does not say so, so this pins the current behaviour. The old suite never assigned to a spec (frozen=False stayed green)."""
+    declared = spec()
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        declared.timeout_s = 0
+    assert declared.timeout_s == 60
+
+
+def test_a_stage_that_declares_no_credit_estimate_reserves_nothing():
+    """estimated_credits defaults to 0, so a stage with no estimate runs under a ceiling of 0 credits and spends nothing. Source: the StageSpec field
+    default only; the README says that each try reserves the stage's estimated_credits, so this pins the current value. No old test asserted the default
+    (a default of 1 stayed green)."""
+    assert spec().estimated_credits == 0
+    reg = StageRegistry()
+    add(reg, "free")
+    record = make_runner(reg).run(req(["free"], ceiling=0))
+    assert record.stage("free").status is StageStatus.SUCCEEDED and record.status is RunStatus.COMPLETE and record.ledger["spent"] == 0
