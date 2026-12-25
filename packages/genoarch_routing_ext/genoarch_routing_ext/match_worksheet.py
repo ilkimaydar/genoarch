@@ -106,7 +106,8 @@ def _null_too_small(size: int, unreadable: Sequence[Mapping[str, str]], policy: 
     """The abstention for a null below `MIN_NULL_SIZE`: a percentile against so few profiles is a coarse rank, so no reply is ranked (VER22-032)."""
     stop = ext_abstention(
         "null_too_small",
-        "The null of random disease profiles holds fewer profiles than the worksheet needs, so a percentile against it would be a coarse rank. No reply is ranked.",
+        "The null of random disease profiles holds fewer profiles than the worksheet needs, so a percentile against it would be a coarse rank. "
+        "No reply is ranked.",
         "Supply the pinned null of random disease profiles with at least the minimum number of profiles, then build the worksheet again.",
         "larger_null",
         {"null_size": size, "minimum": MIN_NULL_SIZE},

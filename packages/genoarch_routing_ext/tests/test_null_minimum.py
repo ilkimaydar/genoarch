@@ -1,4 +1,4 @@
-"""VER22-032: a null with too few profiles gives no percentile. The worksheet abstains, because against a one-profile null most replies sit at percentile 100."""
+"""VER22-032: a null with too few profiles gives no percentile. The worksheet abstains: against a one-profile null most replies sit at percentile 100."""
 
 from __future__ import annotations
 
