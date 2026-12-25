@@ -1,0 +1,174 @@
+{
+  "abstained": false,
+  "annotation_release": "v2026-09-01",
+  "checklist": [
+    {
+      "by_record_term": "HP:0000517",
+      "calibrated_p": null,
+      "evidence_codes": [
+        "PCS",
+        "TAS"
+      ],
+      "frequency_basis": "max_mixed",
+      "hpo_id": "HP:0001083",
+      "label": "Ectopia lentis",
+      "n_obs": 20,
+      "n_rows": 2,
+      "onset_note": null,
+      "p_recorded": 0.55,
+      "sources": [
+        "OMIM",
+        "ORPHA"
+      ],
+      "status": "refinement"
+    },
+    {
+      "by_record_term": null,
+      "calibrated_p": null,
+      "evidence_codes": [
+        "TAS"
+      ],
+      "frequency_basis": "class_or_percent",
+      "hpo_id": "HP:0000767",
+      "label": "Pectus excavatum",
+      "n_obs": null,
+      "n_rows": 1,
+      "onset_note": null,
+      "p_recorded": 0.545,
+      "sources": [
+        "ORPHA"
+      ],
+      "status": "unexamined"
+    },
+    {
+      "by_record_term": null,
+      "calibrated_p": null,
+      "evidence_codes": [
+        "IEA"
+      ],
+      "frequency_basis": "unknown_half",
+      "hpo_id": "HP:0002616",
+      "label": "Aortic root aneurysm",
+      "n_obs": null,
+      "n_rows": 1,
+      "onset_note": null,
+      "p_recorded": 0.5,
+      "sources": [
+        "OMIM"
+      ],
+      "status": "unexamined"
+    },
+    {
+      "by_record_term": null,
+      "calibrated_p": null,
+      "evidence_codes": [
+        "TAS"
+      ],
+      "frequency_basis": "class_or_percent",
+      "hpo_id": "HP:0001634",
+      "label": "Mitral valve prolapse",
+      "n_obs": null,
+      "n_rows": 1,
+      "onset_note": null,
+      "p_recorded": 0.17,
+      "sources": [
+        "ORPHA"
+      ],
+      "status": "unexamined"
+    },
+    {
+      "by_record_term": "HP:0002650",
+      "calibrated_p": null,
+      "evidence_codes": [
+        "PCS"
+      ],
+      "frequency_basis": "class_or_percent",
+      "hpo_id": "HP:0002650",
+      "label": "Scoliosis",
+      "n_obs": null,
+      "n_rows": 1,
+      "onset_note": null,
+      "p_recorded": 0.545,
+      "sources": [
+        "OMIM"
+      ],
+      "status": "contradicted"
+    },
+    {
+      "by_record_term": null,
+      "calibrated_p": null,
+      "evidence_codes": [
+        "PCS"
+      ],
+      "frequency_basis": "ratio_laplace",
+      "hpo_id": "HP:0100775",
+      "label": "Dural ectasia",
+      "n_obs": 9,
+      "n_rows": 1,
+      "onset_note": "annotated onset Adult onset (from 16 y); recorded age 6 y",
+      "p_recorded": 0.3636,
+      "sources": [
+        "OMIM"
+      ],
+      "status": "not_yet_expected"
+    },
+    {
+      "by_record_term": "HP:0001166",
+      "calibrated_p": null,
+      "evidence_codes": [
+        "PCS"
+      ],
+      "frequency_basis": "class_or_percent",
+      "hpo_id": "HP:0001166",
+      "label": "Arachnodactyly",
+      "n_obs": null,
+      "n_rows": 1,
+      "onset_note": null,
+      "p_recorded": 0.895,
+      "sources": [
+        "OMIM"
+      ],
+      "status": "matched"
+    },
+    {
+      "by_record_term": "HP:0000098",
+      "calibrated_p": null,
+      "evidence_codes": [
+        "TAS"
+      ],
+      "frequency_basis": "unknown_half",
+      "hpo_id": "HP:0000098",
+      "label": "Tall stature",
+      "n_obs": null,
+      "n_rows": 1,
+      "onset_note": null,
+      "p_recorded": 0.5,
+      "sources": [
+        "OMIM"
+      ],
+      "status": "matched"
+    }
+  ],
+  "code": null,
+  "consistency": {
+    "hi": 0.8529,
+    "lo": 0.3765
+  },
+  "disease_id": "SYNTH:0002",
+  "hypothesis_rank": 2,
+  "knowledge_asof": "2026-12-23",
+  "message": null,
+  "n_annotated_terms": 8,
+  "n_iea_rows_dropped": 0,
+  "n_terms_dropped": 0,
+  "recorded_not_annotated": [
+    "HP:0001250"
+  ],
+  "research_use_only": true,
+  "resolves_with": [],
+  "weights": {
+    "contradicted": 0.545,
+    "matched": 1.395,
+    "unexamined": 1.765
+  }
+}

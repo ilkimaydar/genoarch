@@ -1,0 +1,47 @@
+{
+  "_label": "SYNTHETIC, not a real person. Invented numbers, placeholder coordinates and identifiers (prefix SYNTH / SYNTHG). Not a calibrated result.",
+  "evidence_refs": {
+    "1-2000300-T-C": "prov_event:1044",
+    "15-1000100-C-T": "prov_event:1043",
+    "15-1000200-G-A": "prov_event:1043",
+    "2-2000200-G-A": "prov_event:2044",
+    "7-1000100-C-T": "prov_event:2043",
+    "phenotype": "prov_event:1042"
+  },
+  "gene_disease": [
+    {
+      "disease_id": "OMIM:154700",
+      "gencc_tier": null,
+      "gene": "FBN1"
+    },
+    {
+      "disease_id": "ORPHA:558",
+      "gencc_tier": null,
+      "gene": "FBN1"
+    },
+    {
+      "disease_id": "SYNTH:0002",
+      "gencc_tier": null,
+      "gene": "SYNTHG2"
+    },
+    {
+      "disease_id": "SYNTH:0101",
+      "gencc_tier": null,
+      "gene": "SYNTHG101"
+    },
+    {
+      "disease_id": "SYNTH:0102",
+      "gencc_tier": null,
+      "gene": "SYNTHG102"
+    }
+  ],
+  "mondo_crosswalk": {
+    "OMIM:154700": "MONDO:0007947",
+    "ORPHA:558": "MONDO:0007947"
+  },
+  "pins": {
+    "gencc_download": "SYNTH-2026-12-01",
+    "hpo_release": "v2026-09-01",
+    "mondo_release": "SYNTH-2026-11-01"
+  }
+}

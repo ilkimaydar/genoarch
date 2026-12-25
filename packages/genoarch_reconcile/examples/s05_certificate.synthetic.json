@@ -1,0 +1,56 @@
+{
+  "_label": "SYNTHETIC, not a real person. Invented numbers, placeholder coordinates and identifiers (prefix SYNTH / SYNTHG). Not a calibrated result.",
+  "age_buckets": [
+    {
+      "label": "0-90d",
+      "max_days": 90
+    },
+    {
+      "label": "91-365d",
+      "max_days": 365
+    }
+  ],
+  "calibration_id": "SYNTH-CAL-0001",
+  "guarantee": "marginal",
+  "n_cal": 500,
+  "nota_offset": 0.0,
+  "pins": {
+    "gencc_download": "SYNTH-2026-12-01",
+    "hpo_release": "v2026-09-01",
+    "mondo_release": "SYNTH-2026-11-01"
+  },
+  "status": "SYNTHETIC",
+  "stratum": "SYNTH-stratum",
+  "tau": [
+    {
+      "age_bucket": "0-90d",
+      "alpha": 0.1,
+      "mode": "phenotype_and_genotype",
+      "stratum": "standard",
+      "tau": 0.78
+    },
+    {
+      "age_bucket": "0-90d",
+      "alpha": 0.1,
+      "mode": "phenotype_and_genotype",
+      "stratum": "unresolved_ancestry",
+      "tau": 0.9
+    },
+    {
+      "age_bucket": "0-90d",
+      "alpha": 0.1,
+      "mode": "genotype_led",
+      "stratum": "standard",
+      "tau": 0.85
+    },
+    {
+      "age_bucket": "0-90d",
+      "alpha": 0.1,
+      "mode": "phenotype_only",
+      "stratum": "standard",
+      "tau": 0.9
+    }
+  ],
+  "temperature": 2.0,
+  "training_cutoff": "2026-11-01"
+}

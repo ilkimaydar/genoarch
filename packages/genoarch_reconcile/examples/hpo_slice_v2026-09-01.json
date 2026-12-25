@@ -1,0 +1,390 @@
+{
+"_label": "Slice of the public HPO ontology (is_a closure of the terms used by the SB5 synthetic examples). Vocabulary only; no patient data. Source: hp.json of release v2026-09-01.",
+"hp_json_sha256": "a7b3a012e7b4007a35a7cf8da35f2373b54cc16907f80d13d62470d31f833501",
+"terms": {
+"HP:0000001": [
+"All",
+[]
+],
+"HP:0000002": [
+"Abnormality of body height",
+[
+"HP:0001507"
+]
+],
+"HP:0000098": [
+"Tall stature",
+[
+"HP:0000002"
+]
+],
+"HP:0000118": [
+"Phenotypic abnormality",
+[
+"HP:0000001"
+]
+],
+"HP:0000478": [
+"Abnormality of the eye",
+[
+"HP:0000118"
+]
+],
+"HP:0000517": [
+"Abnormal lens morphology",
+[
+"HP:0004328"
+]
+],
+"HP:0000707": [
+"Abnormality of the nervous system",
+[
+"HP:0000118"
+]
+],
+"HP:0000765": [
+"Abnormal thorax morphology",
+[
+"HP:0009121"
+]
+],
+"HP:0000766": [
+"Abnormal sternum morphology",
+[
+"HP:0000765"
+]
+],
+"HP:0000767": [
+"Pectus excavatum",
+[
+"HP:0000766"
+]
+],
+"HP:0000924": [
+"Abnormality of the skeletal system",
+[
+"HP:0033127"
+]
+],
+"HP:0000925": [
+"Abnormality of the vertebral column",
+[
+"HP:0009121"
+]
+],
+"HP:0001083": [
+"Ectopia lentis",
+[
+"HP:0000517"
+]
+],
+"HP:0001155": [
+"Abnormality of the hand",
+[
+"HP:0002817"
+]
+],
+"HP:0001166": [
+"Arachnodactyly",
+[
+"HP:0001238",
+"HP:0100807"
+]
+],
+"HP:0001167": [
+"Abnormal finger morphology",
+[
+"HP:0001155",
+"HP:0011297"
+]
+],
+"HP:0001238": [
+"Slender finger",
+[
+"HP:0001167"
+]
+],
+"HP:0001250": [
+"Seizure",
+[
+"HP:0012638"
+]
+],
+"HP:0001507": [
+"Growth abnormality",
+[
+"HP:0000118"
+]
+],
+"HP:0001626": [
+"Abnormality of the cardiovascular system",
+[
+"HP:0000118"
+]
+],
+"HP:0001627": [
+"Abnormal heart morphology",
+[
+"HP:0030680"
+]
+],
+"HP:0001633": [
+"Abnormal mitral valve morphology",
+[
+"HP:0006705"
+]
+],
+"HP:0001634": [
+"Mitral valve prolapse",
+[
+"HP:0001633"
+]
+],
+"HP:0001654": [
+"Abnormal heart valve morphology",
+[
+"HP:0001627"
+]
+],
+"HP:0001679": [
+"Abnormal aortic morphology",
+[
+"HP:0011004",
+"HP:0030962"
+]
+],
+"HP:0002011": [
+"Morphological central nervous system abnormality",
+[
+"HP:0012639"
+]
+],
+"HP:0002143": [
+"Abnormal spinal cord morphology",
+[
+"HP:0002011"
+]
+],
+"HP:0002597": [
+"Abnormality of the vasculature",
+[
+"HP:0001626"
+]
+],
+"HP:0002616": [
+"Aortic root aneurysm",
+[
+"HP:0012727"
+]
+],
+"HP:0002617": [
+"Vascular dilatation",
+[
+"HP:0033353"
+]
+],
+"HP:0002650": [
+"Scoliosis",
+[
+"HP:0010674"
+]
+],
+"HP:0002813": [
+"Abnormal limb bone morphology",
+[
+"HP:0011844",
+"HP:0040068"
+]
+],
+"HP:0002817": [
+"Abnormality of the upper limb",
+[
+"HP:0040064"
+]
+],
+"HP:0003581": [
+"Adult onset",
+[
+"HP:0003674"
+]
+],
+"HP:0003674": [
+"Onset",
+[
+"HP:0031797"
+]
+],
+"HP:0004328": [
+"Abnormal anterior eye segment morphology",
+[
+"HP:0012372"
+]
+],
+"HP:0004942": [
+"Aortic aneurysm",
+[
+"HP:0001679",
+"HP:0002617"
+]
+],
+"HP:0006705": [
+"Abnormal atrioventricular valve morphology",
+[
+"HP:0001654"
+]
+],
+"HP:0009121": [
+"Abnormal axial skeleton morphology",
+[
+"HP:0011842"
+]
+],
+"HP:0010303": [
+"Abnormal spinal meningeal morphology",
+[
+"HP:0002143",
+"HP:0010651"
+]
+],
+"HP:0010651": [
+"Abnormal meningeal morphology",
+[
+"HP:0002011"
+]
+],
+"HP:0010674": [
+"Abnormal curvature of the vertebral column",
+[
+"HP:0000925"
+]
+],
+"HP:0011004": [
+"Abnormal systemic arterial morphology",
+[
+"HP:0033353"
+]
+],
+"HP:0011297": [
+"Abnormal digit morphology",
+[
+"HP:0002813"
+]
+],
+"HP:0011463": [
+"Childhood onset",
+[
+"HP:0410280"
+]
+],
+"HP:0011842": [
+"Abnormal skeletal morphology",
+[
+"HP:0000924"
+]
+],
+"HP:0011844": [
+"Abnormal appendicular skeleton morphology",
+[
+"HP:0011842"
+]
+],
+"HP:0012372": [
+"Abnormal eye morphology",
+[
+"HP:0000478"
+]
+],
+"HP:0012638": [
+"Abnormal nervous system physiology",
+[
+"HP:0000707"
+]
+],
+"HP:0012639": [
+"Abnormal nervous system morphology",
+[
+"HP:0000707"
+]
+],
+"HP:0012727": [
+"Thoracic aortic aneurysm",
+[
+"HP:0004942"
+]
+],
+"HP:0012823": [
+"Clinical modifier",
+[
+"HP:0000001"
+]
+],
+"HP:0025015": [
+"Abnormal vascular morphology",
+[
+"HP:0002597",
+"HP:0030680"
+]
+],
+"HP:0030680": [
+"Abnormal cardiovascular system morphology",
+[
+"HP:0001626"
+]
+],
+"HP:0030962": [
+"Abnormal morphology of the great vessels",
+[
+"HP:0033353"
+]
+],
+"HP:0031797": [
+"Clinical course",
+[
+"HP:0012823"
+]
+],
+"HP:0033127": [
+"Abnormality of the musculoskeletal system",
+[
+"HP:0000118"
+]
+],
+"HP:0033353": [
+"Abnormal blood vessel morphology",
+[
+"HP:0025015"
+]
+],
+"HP:0040064": [
+"Abnormality of limbs",
+[
+"HP:0000118"
+]
+],
+"HP:0040068": [
+"Abnormality of limb bone",
+[
+"HP:0000924",
+"HP:0040064"
+]
+],
+"HP:0100775": [
+"Dural ectasia",
+[
+"HP:0010303"
+]
+],
+"HP:0100807": [
+"Long fingers",
+[
+"HP:0001167"
+]
+],
+"HP:0410280": [
+"Pediatric onset",
+[
+"HP:0003674"
+]
+]
+}
+}

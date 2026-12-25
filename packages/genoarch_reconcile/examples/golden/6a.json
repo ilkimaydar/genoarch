@@ -1,0 +1,64 @@
+{
+  "assessments": [
+    {
+      "abstained": false,
+      "assay_id": "SYNTH-A1",
+      "code": null,
+      "concordance": 0.9333,
+      "direction": "PS3",
+      "flags": [],
+      "message": null,
+      "oddspath": {
+        "band_conservative": "PS3 Moderate",
+        "band_plain": "PS3 Moderate",
+        "conservative": 8.25,
+        "plain": 16.5
+      },
+      "route": "oddspath",
+      "strength": "Moderate"
+    },
+    {
+      "abstained": true,
+      "assay_id": "SYNTH-A2",
+      "code": "VARIANT_NOT_MAPPABLE",
+      "concordance": null,
+      "direction": null,
+      "flags": [],
+      "message": "The patient variant could not be mapped to the assay's coordinate frame (score set is keyed to another transcript and amino-acid reference), so the result was not attached to it.",
+      "oddspath": null,
+      "route": null,
+      "strength": "none"
+    },
+    {
+      "abstained": true,
+      "assay_id": "SYNTH-A3",
+      "code": "NO_VALIDATED_CONTROLS",
+      "concordance": null,
+      "direction": null,
+      "flags": [],
+      "message": "This assay result cannot be turned into an evidence strength: it lacks replicates. Without validated controls it is shown as context only. Evidence that could resolve it: variant controls classified independently of this assay, with replicates.",
+      "oddspath": null,
+      "route": null,
+      "strength": "none"
+    }
+  ],
+  "drafts": [
+    {
+      "citation": "SYNTH in-house results, 2026-11 (unpublished)",
+      "code": "PS3",
+      "confirmed": false,
+      "label": "user-supplied, not recomputed",
+      "strength": "Moderate",
+      "variant": "1-2000300-T-C"
+    }
+  ],
+  "research_use_only": true,
+  "stacked": {
+    "assay_ids": [
+      "SYNTH-A1"
+    ],
+    "direction": "PS3",
+    "flags": [],
+    "strength": "Moderate"
+  }
+}

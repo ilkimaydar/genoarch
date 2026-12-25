@@ -1,0 +1,171 @@
+{
+  "_label": "SYNTHETIC EXAMPLE for the SB5 spec. Invented numbers, placeholder coordinates, placeholder identifiers (prefix SYNTH / SYNTHG). Not a real case and not a calibrated result.",
+  "case_id": "SYNTH-CASE-0001",
+  "knowledge_asof": "2026-12-23",
+  "s05": {
+    "hypotheses": [
+      {
+        "rank": 1,
+        "score": 0.3
+      },
+      {
+        "rank": 2,
+        "score": -0.3
+      }
+    ],
+    "nota_score": 0.0,
+    "temperature": 2.0
+  },
+  "candidates": [
+    {
+      "id": "C-A",
+      "kind": "extra_hpo_terms",
+      "source": "5a",
+      "cost_class": "C1",
+      "target_ranks": [
+        1,
+        2
+      ],
+      "detail": "Whether HP:0001083 (Ectopia lentis) is present; separates rank 2 from rank 1.",
+      "likelihood": {
+        "outcomes": [
+          "present",
+          "absent"
+        ],
+        "p": [
+          [
+            0.05,
+            0.55,
+            0.03
+          ],
+          [
+            0.95,
+            0.45,
+            0.97
+          ]
+        ],
+        "n_eff": 20
+      },
+      "source_value": null,
+      "tests_done_key": null
+    },
+    {
+      "id": "C-B",
+      "kind": "extra_hpo_terms",
+      "source": "5a",
+      "cost_class": "C1",
+      "target_ranks": [
+        1,
+        2
+      ],
+      "detail": "Whether HP:0100775 (Dural ectasia) is present; recorded equally often under every hypothesis.",
+      "likelihood": {
+        "outcomes": [
+          "present",
+          "absent"
+        ],
+        "p": [
+          [
+            0.3,
+            0.3,
+            0.3
+          ],
+          [
+            0.7,
+            0.7,
+            0.7
+          ]
+        ],
+        "n_eff": 9
+      },
+      "source_value": null,
+      "tests_done_key": null
+    },
+    {
+      "id": "C-C",
+      "kind": "parental_genotypes",
+      "source": "S04",
+      "cost_class": "C2",
+      "target_ranks": [
+        1
+      ],
+      "detail": "S04 resolving test for the rank-1 variant (v0 rule, no outcome table).",
+      "likelihood": null,
+      "source_value": {
+        "name": "gain_per_cost",
+        "value": 0.22,
+        "unit": "S04 units, not bits"
+      },
+      "tests_done_key": null
+    },
+    {
+      "id": "C-D",
+      "kind": "rna_or_sv_analysis",
+      "source": "S05",
+      "cost_class": "C1",
+      "target_ranks": [
+        1,
+        2
+      ],
+      "detail": "Structural-variant calling on data already held (S05 section 5, third trigger row).",
+      "likelihood": null,
+      "source_value": null,
+      "tests_done_key": "sv_calling:short_read"
+    },
+    {
+      "id": "C-E",
+      "kind": "functional_assay",
+      "source": "6a",
+      "cost_class": "C3",
+      "target_ranks": [
+        2
+      ],
+      "detail": "A variant-level functional result for the rank-2 variant; outcome table from a 6a control profile.",
+      "likelihood": {
+        "outcomes": [
+          "abnormal",
+          "normal"
+        ],
+        "p": [
+          [
+            0.1,
+            0.8571,
+            0.1
+          ],
+          [
+            0.9,
+            0.1429,
+            0.9
+          ]
+        ],
+        "n_eff": 30
+      },
+      "source_value": null,
+      "tests_done_key": null
+    },
+    {
+      "id": "C-F",
+      "kind": "rna_or_sv_analysis",
+      "source": "S05",
+      "cost_class": "C3",
+      "target_ranks": [
+        2
+      ],
+      "detail": "RNA sequencing of blood.",
+      "likelihood": null,
+      "source_value": null,
+      "tests_done_key": "rna_seq:blood"
+    }
+  ],
+  "ledger": {
+    "tests_done": [
+      "rna_seq:blood",
+      "exome_sequencing"
+    ]
+  },
+  "null_draws": 2000,
+  "null_quantile": 0.95,
+  "seed": 20261223,
+  "ordering": "cost_class_then_gain",
+  "cost_weights": null
+}

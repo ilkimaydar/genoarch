@@ -1,0 +1,119 @@
+{
+  "abstained": false,
+  "below_noise": [
+    {
+      "above_noise": false,
+      "cost_class": "C1",
+      "detail": "Whether HP:0100775 (Dural ectasia) is present; recorded equally often under every hypothesis.",
+      "eig_bits_bayes": 0.0,
+      "eig_bits_s05": 0.0,
+      "eps_null_bits": 0.0273,
+      "flags": [],
+      "gain_per_cost": null,
+      "id": "C-B",
+      "kind": "extra_hpo_terms",
+      "order": 0,
+      "source": "5a",
+      "target_ranks": [
+        1,
+        2
+      ]
+    }
+  ],
+  "code": null,
+  "flags": [],
+  "message": null,
+  "ordering": "cost_class_then_gain",
+  "prior": [
+    0.3844,
+    0.2848,
+    0.3308
+  ],
+  "prior_entropy_bits": 1.5742,
+  "ranked": [
+    {
+      "above_noise": true,
+      "cost_class": "C1",
+      "detail": "Whether HP:0001083 (Ectopia lentis) is present; separates rank 2 from rank 1.",
+      "eig_bits_bayes": 0.2354,
+      "eig_bits_s05": 0.0726,
+      "eps_null_bits": 0.0158,
+      "flags": [
+        "TEMPERATURE_SENSITIVE"
+      ],
+      "gain_per_cost": null,
+      "id": "C-A",
+      "kind": "extra_hpo_terms",
+      "order": 1,
+      "source": "5a",
+      "target_ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "above_noise": true,
+      "cost_class": "C3",
+      "detail": "A variant-level functional result for the rank-2 variant; outcome table from a 6a control profile.",
+      "eig_bits_bayes": 0.3956,
+      "eig_bits_s05": 0.1322,
+      "eps_null_bits": 0.0117,
+      "flags": [
+        "TEMPERATURE_SENSITIVE"
+      ],
+      "gain_per_cost": null,
+      "id": "C-E",
+      "kind": "functional_assay",
+      "order": 2,
+      "source": "6a",
+      "target_ranks": [
+        2
+      ]
+    }
+  ],
+  "removed": [
+    {
+      "id": "C-F",
+      "reason": "ALREADY_DONE"
+    }
+  ],
+  "research_use_only": true,
+  "resolves_with": [],
+  "rule_items": [
+    {
+      "basis": "rule",
+      "cost_class": "C1",
+      "detail": "Structural-variant calling on data already held (S05 section 5, third trigger row).",
+      "flags": [],
+      "gain": null,
+      "id": "C-D",
+      "kind": "rna_or_sv_analysis",
+      "source": "S05",
+      "source_value": null,
+      "target_ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "basis": "rule",
+      "cost_class": "C2",
+      "detail": "S04 resolving test for the rank-1 variant (v0 rule, no outcome table).",
+      "flags": [],
+      "gain": null,
+      "id": "C-C",
+      "kind": "parental_genotypes",
+      "source": "S04",
+      "source_value": {
+        "name": "gain_per_cost",
+        "unit": "S04 units, not bits",
+        "value": 0.22
+      },
+      "target_ranks": [
+        1
+      ]
+    }
+  ],
+  "temperature": 2.0,
+  "unranked": []
+}

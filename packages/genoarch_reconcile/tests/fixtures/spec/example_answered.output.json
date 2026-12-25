@@ -1,0 +1,84 @@
+{
+  "_label": "SYNTHETIC EXAMPLE for the S05 spec. Invented numbers, placeholder coordinates, placeholder identifiers (prefix SYNTH / SYNTHG). Not a real case and not a calibrated result.",
+  "mode": "phenotype_and_genotype",
+  "hypotheses": [
+    {
+      "rank": 1,
+      "disease_id": "MONDO:0007947",
+      "source_ids": [
+        "OMIM:154700",
+        "ORPHA:558"
+      ],
+      "gene_symbol": "FBN1",
+      "variants": [
+        "15-1000100-C-T"
+      ],
+      "posterior": 0.871,
+      "log_lr_phenotype": 1.9,
+      "log_lr_genotype": 3.4,
+      "evidence_ids": [
+        "prov_event:1042",
+        "prov_event:1043"
+      ]
+    },
+    {
+      "rank": 2,
+      "disease_id": "SYNTH:0002",
+      "source_ids": [
+        "SYNTH:0002"
+      ],
+      "gene_symbol": "SYNTHG2",
+      "variants": [
+        "1-2000300-T-C"
+      ],
+      "posterior": 0.068,
+      "log_lr_phenotype": 0.6,
+      "log_lr_genotype": -0.4,
+      "evidence_ids": [
+        "prov_event:1042",
+        "prov_event:1044"
+      ]
+    }
+  ],
+  "nota_mass": 0.061,
+  "temperature": 2.0,
+  "gate": {
+    "answered": true,
+    "confidence": 0.871,
+    "margin": 0.803,
+    "threshold": 0.78,
+    "target_risk": 0.1,
+    "calibration_id": "SYNTH-CAL-0001",
+    "withheld_because": null
+  },
+  "next_evidence": [],
+  "carry_forward": [
+    1
+  ],
+  "risk_ledger": {
+    "stage": "S05",
+    "alpha_spent": 0.1,
+    "guarantee": "marginal",
+    "stratum": "SYNTH-stratum",
+    "n_cal": 500
+  },
+  "graph_edges": [
+    {
+      "from": "15-1000100-C-T",
+      "to": "FBN1",
+      "type": "variant_in_gene",
+      "source": "S03",
+      "date": "2026-12-23"
+    },
+    {
+      "from": "FBN1",
+      "to": "MONDO:0007947",
+      "type": "hypothesis_support",
+      "source": "S05",
+      "date": "2026-12-23"
+    }
+  ],
+  "model_version": "reconcile 0.1.0-spec (no trained weights)",
+  "knowledge_asof": "2026-12-23",
+  "research_use_only": true
+}
