@@ -153,13 +153,19 @@ def test_verdict_rejects(kw):
 
 
 def test_verdict_accepts_the_legal_shapes():
-    M.VerdictOut.model_validate(plausible())
-    M.VerdictOut.model_validate(plausible(abstentions=[abst("LICENCE_GATE")]))
-    M.VerdictOut.model_validate(verdict())
-    M.VerdictOut.model_validate({**verdict(), "abstentions": [abst("FAMILY_COVERAGE_LOW"), abst("LICENCE_GATE")]})
-    M.VerdictOut.model_validate(
-        {"gene": "G", "verdict": "implausible", "llr": -1.4, "llr_ci80": [-2.3, -0.4], "families": [fam(llr=-1.0, ci80=[-1.5, -0.5])], "abstentions": []}
-    )
+    """Each legal shape is built and keeps its verdict, its abstention codes and its LLR (VER13-026: the test used to assert nothing)."""
+    built = [
+        M.VerdictOut.model_validate(plausible()),
+        M.VerdictOut.model_validate(plausible(abstentions=[abst("LICENCE_GATE")])),
+        M.VerdictOut.model_validate(verdict()),
+        M.VerdictOut.model_validate({**verdict(), "abstentions": [abst("FAMILY_COVERAGE_LOW"), abst("LICENCE_GATE")]}),
+        M.VerdictOut.model_validate(
+            {"gene": "G", "verdict": "implausible", "llr": -1.4, "llr_ci80": [-2.3, -0.4], "families": [fam(llr=-1.0, ci80=[-1.5, -0.5])], "abstentions": []}
+        ),
+    ]
+    assert [v.verdict for v in built] == ["plausible", "plausible", "unassessable", "unassessable", "implausible"]
+    assert [[a.code for a in v.abstentions] for v in built] == [[], ["LICENCE_GATE"], ["INCONCLUSIVE"], ["FAMILY_COVERAGE_LOW", "LICENCE_GATE"], []]
+    assert [v.llr for v in built] == [3.0, 3.0, None, None, -1.4]
 
 
 def test_ledger_rules():

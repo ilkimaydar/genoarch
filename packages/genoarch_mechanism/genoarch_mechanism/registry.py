@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Optional
 
-from genoarch_resources import LicenceClass, Resource, Status
+from genoarch_resources import LicenceClass, Register, Resource, Status
 from genoarch_resources.asof import select_release
 from genoarch_resources.errors import NoSnapshotError
 
@@ -266,7 +266,7 @@ def render_attribution(strings: Mapping[str, str], used: Iterable[str]) -> tuple
     return out, missing
 
 
-def register_crosscheck(register) -> list[tuple[str, str, str, str]]:
+def register_crosscheck(register: Register) -> list[tuple[str, str, str, str]]:
     """Rows where a module's class here differs from the platform letter of its `genoarch_resources` rows: (module, row id, class here, class there).
 
     The two readings are made from different evidence (S06 section 3 against the single-row verdicts of L02A and L02B), so a difference is a prompt for

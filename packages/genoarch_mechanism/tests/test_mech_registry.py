@@ -129,3 +129,12 @@ def test_crosscheck_against_the_seed_register_lists_the_differences():
     for module, row_id, here, there in rows:
         assert here in "ABCD" and there != here
         assert row_id.startswith("L02")
+
+
+def test_register_crosscheck_names_the_type_of_its_parameter():
+    """VER13-026: the parameter carries an annotation (the Register of genoarch_resources), so a caller and a type checker can see what it takes."""
+    import inspect
+
+    parameter = inspect.signature(R.register_crosscheck).parameters["register"]
+    assert parameter.annotation is not inspect.Parameter.empty
+    assert "Register" in str(parameter.annotation)
