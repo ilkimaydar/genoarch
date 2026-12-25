@@ -101,7 +101,7 @@ To regenerate the golden files: `python -m genoarch_casebook demo --out <an empt
 
 ## Integration shims
 
-No package exists for the stages below, so each is a small local model built from the spec's section 2 and the synthetic example. Replace them when the stage ships.
+A package now exists under `packages/` for some of the stages and layers below (`genoarch_report` for S17, `genoarch_training` for SL11, `genoarch_phenotyping` for S01 and `genoarch_dossier` for the dossier store), but this package imports none of them (it imports `genoarch_dag`, `genoarch_prov` and `genoarch_schema`), so each is still a small local model built from the spec's section 2 and the synthetic example. Replace them when the stage package is wired in.
 
 | Shim | Stands in for | Where | Notes |
 | --- | --- | --- | --- |
