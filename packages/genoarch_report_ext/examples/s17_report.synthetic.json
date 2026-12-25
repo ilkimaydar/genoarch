@@ -1,0 +1,1106 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for the S17 spec. Invented genes (GENE_A to GENE_C), placeholder coordinates and accessions, invented numbers, hashes and reviewers. Not a real case. No validator, database or person was involved.",
+ "abstention_ledger": [
+  {
+   "code": "below_threshold",
+   "kind": "abstention",
+   "message": "c1 allelic lane: 8 reads at the variant site; calibrated power below gate",
+   "resolves_with": "deeper_rna_coverage",
+   "source_pointer": "S07/abstentions/0",
+   "stage": "S07",
+   "subject": null
+  },
+  {
+   "code": "unassessable",
+   "kind": "verdict",
+   "message": "S06 verdict unassessable for GENE_B.",
+   "resolves_with": null,
+   "source_pointer": "S06/payload/verdicts/1",
+   "stage": "S06",
+   "subject": "GENE_B"
+  },
+  {
+   "code": "no_evidence_found",
+   "kind": "abstention",
+   "message": "No consulted dataset covers the tissue implied by the phenotype (synthetic).",
+   "resolves_with": "supply_tissue_expression",
+   "source_pointer": "S06/payload/verdicts/1/abstentions/0",
+   "stage": "S06",
+   "subject": "GENE_B"
+  },
+  {
+   "code": "not_testable",
+   "kind": "lane",
+   "message": "S07 allelic lane not testable: calibrated power below gate 0.5.",
+   "resolves_with": null,
+   "source_pointer": "S07/payload/candidates/0/lanes/1",
+   "stage": "S07",
+   "subject": "c1"
+  },
+  {
+   "code": "not_testable",
+   "kind": "lane",
+   "message": "S07 all lane not testable: mechanism has no expected RNA or protein signature; absence cannot contradict.",
+   "resolves_with": null,
+   "source_pointer": "S07/payload/candidates/1/lanes/0",
+   "stage": "S07",
+   "subject": "c2"
+  },
+  {
+   "code": "stale_signoff",
+   "kind": "limit",
+   "message": "The investigator review of 2-2000200-C-T was recorded on evidence that has since changed.",
+   "resolves_with": "investigator_review",
+   "source_pointer": "S17/signoffs/so-0002",
+   "stage": "S17",
+   "subject": "2-2000200-C-T"
+  },
+  {
+   "code": "hgvs_unvalidated",
+   "kind": "limit",
+   "message": "Nomenclature for 1-1000900-T-C has no passing validation record; coordinates are shown instead.",
+   "resolves_with": "hgvs_validation",
+   "source_pointer": "S17/variants/1-1000900-T-C/nomenclature",
+   "stage": "S17",
+   "subject": "1-1000900-T-C"
+  },
+  {
+   "code": "no_review",
+   "kind": "limit",
+   "message": "No investigator review is recorded for 1-1000900-T-C.",
+   "resolves_with": "investigator_review",
+   "source_pointer": "S17/variants/1-1000900-T-C/investigator_review",
+   "stage": "S17",
+   "subject": "1-1000900-T-C"
+  },
+  {
+   "code": "coverage_unknown",
+   "kind": "limit",
+   "message": "GENE_A: coverage state coverage_unknown.",
+   "resolves_with": "coverage_report",
+   "source_pointer": "S17/coverage/GENE_A",
+   "stage": "S17",
+   "subject": "GENE_A"
+  },
+  {
+   "code": "coverage_unknown",
+   "kind": "limit",
+   "message": "GENE_B: coverage state coverage_unknown.",
+   "resolves_with": "coverage_report",
+   "source_pointer": "S17/coverage/GENE_B",
+   "stage": "S17",
+   "subject": "GENE_B"
+  },
+  {
+   "code": "assessed_with_gaps",
+   "kind": "limit",
+   "message": "GENE_C: coverage state assessed_with_gaps.",
+   "resolves_with": "coverage_report",
+   "source_pointer": "S17/coverage/GENE_C",
+   "stage": "S17",
+   "subject": "GENE_C"
+  },
+  {
+   "code": "not_assessed",
+   "kind": "limit",
+   "message": "structural_and_copy_number was not assessed: no owning stage sent a successful result record.",
+   "resolves_with": null,
+   "source_pointer": "S17/modalities/structural_and_copy_number",
+   "stage": "S17",
+   "subject": "structural_and_copy_number"
+  },
+  {
+   "code": "not_assessed",
+   "kind": "limit",
+   "message": "repeat_expansion was not assessed: no owning stage sent a successful result record.",
+   "resolves_with": null,
+   "source_pointer": "S17/modalities/repeat_expansion",
+   "stage": "S17",
+   "subject": "repeat_expansion"
+  },
+  {
+   "code": "not_assessed",
+   "kind": "limit",
+   "message": "mitochondrial_genome was not assessed: no owning stage sent a successful result record.",
+   "resolves_with": null,
+   "source_pointer": "S17/modalities/mitochondrial_genome",
+   "stage": "S17",
+   "subject": "mitochondrial_genome"
+  },
+  {
+   "code": "not_assessed",
+   "kind": "limit",
+   "message": "mosaic_variants was not assessed: no owning stage sent a successful result record.",
+   "resolves_with": null,
+   "source_pointer": "S17/modalities/mosaic_variants",
+   "stage": "S17",
+   "subject": "mosaic_variants"
+  },
+  {
+   "code": "card_incomplete",
+   "kind": "limit",
+   "message": "Method card not built: SYN2 lacks a failure class or an applicability limit.",
+   "resolves_with": "method_card",
+   "source_pointer": "S17/method_cards/SYN2",
+   "stage": "S17",
+   "subject": "SYN2"
+  },
+  {
+   "code": "answer_withheld",
+   "kind": "limit",
+   "message": "The composed status withholds an answer.",
+   "resolves_with": null,
+   "source_pointer": "S17/verdict",
+   "stage": "S17",
+   "subject": null
+  },
+  {
+   "code": "s08_reads_s05_only",
+   "kind": "limit",
+   "message": "S08 reports ANSWERED because it reads the S05 gate only; the composed status here is lower.",
+   "resolves_with": null,
+   "source_pointer": "S17/verdict",
+   "stage": "S17",
+   "subject": null
+  }
+ ],
+ "cascade": {
+  "end_to_end_guarantee": "none_claimed",
+  "stage_ledger": [
+   {
+    "guarantee": "none",
+    "n_cal": null,
+    "stage": "S01",
+    "stratum": null
+   },
+   {
+    "guarantee": "none",
+    "n_cal": null,
+    "stage": "S02",
+    "stratum": null
+   },
+   {
+    "guarantee": "none",
+    "n_cal": null,
+    "stage": "S03",
+    "stratum": null
+   },
+   {
+    "guarantee": "none",
+    "n_cal": null,
+    "stage": "S04",
+    "stratum": null
+   },
+   {
+    "guarantee": "marginal",
+    "n_cal": 500,
+    "stage": "S05",
+    "stratum": "SYNTH-stratum"
+   },
+   {
+    "guarantee": "none",
+    "n_cal": null,
+    "stage": "S06",
+    "stratum": null
+   },
+   {
+    "guarantee": "cell",
+    "n_cal": 40,
+    "stage": "S07",
+    "stratum": "expr|LoF_NMD|cultured_fibroblast"
+   },
+   {
+    "guarantee": "none",
+    "n_cal": null,
+    "stage": "S08",
+    "stratum": null
+   }
+  ]
+ },
+ "coverage": {
+  "default_state": "coverage_unknown",
+  "genes": [
+   {
+    "detail": null,
+    "gene": "GENE_A",
+    "ref": null,
+    "state": "coverage_unknown",
+    "statement": null
+   },
+   {
+    "detail": null,
+    "gene": "GENE_B",
+    "ref": null,
+    "state": "coverage_unknown",
+    "statement": null
+   },
+   {
+    "detail": "exons 2 and 5 below the run's depth threshold (synthetic)",
+    "gene": "GENE_C",
+    "ref": "S02c:synthetic-0009",
+    "state": "assessed_with_gaps",
+    "statement": "No candidate variant passed the platform filters in GENE_C. Coverage had gaps (exons 2 and 5 below the run's depth threshold (synthetic); S02c:synthetic-0009), so variants in those regions could not be seen. This is not an exclusion of any variant."
+   }
+  ],
+  "modalities": [
+   {
+    "modality": "snv_indel",
+    "owner_stages": [
+     "S02",
+     "S03",
+     "S04"
+    ],
+    "state": "assessed_see_gene_coverage"
+   },
+   {
+    "modality": "structural_and_copy_number",
+    "owner_stages": [
+     "S20"
+    ],
+    "state": "not_assessed"
+   },
+   {
+    "modality": "repeat_expansion",
+    "owner_stages": [],
+    "state": "not_assessed"
+   },
+   {
+    "modality": "mitochondrial_genome",
+    "owner_stages": [],
+    "state": "not_assessed"
+   },
+   {
+    "modality": "mosaic_variants",
+    "owner_stages": [],
+    "state": "not_assessed"
+   }
+  ]
+ },
+ "exports": {
+  "phenopacket_interpretations": [
+   {
+    "interpretationStatus": "CANDIDATE",
+    "subjectOrBiosampleId": "SYNTH-CASE-0001",
+    "variantInterpretation": {
+     "acmgPathogenicityClassification": "UNCERTAIN_SIGNIFICANCE",
+     "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+     "variationDescriptor": {
+      "id": "1-1000100-G-A"
+     }
+    }
+   },
+   {
+    "interpretationStatus": "UNKNOWN_STATUS",
+    "subjectOrBiosampleId": "SYNTH-CASE-0001",
+    "variantInterpretation": {
+     "acmgPathogenicityClassification": "NOT_PROVIDED",
+     "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+     "variationDescriptor": {
+      "id": "2-2000200-C-T"
+     }
+    }
+   },
+   {
+    "interpretationStatus": "UNKNOWN_STATUS",
+    "subjectOrBiosampleId": "SYNTH-CASE-0001",
+    "variantInterpretation": {
+     "acmgPathogenicityClassification": "NOT_PROVIDED",
+     "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+     "variationDescriptor": {
+      "id": "1-1000900-T-C"
+     }
+    }
+   }
+  ],
+  "progressStatus": "IN_PROGRESS"
+ },
+ "header": {
+  "assembled_at": "2026-12-23T12:00:00Z",
+  "assembler_version": "0.1.0",
+  "case_id": "SYNTH-CASE-0001",
+  "content_sha256": "sha256:2f199980f0d413a8ba119c6240efd94fad45a83924cccbae67744c4bd51a0b70",
+  "fixed": [
+   {
+    "id": "research_report",
+    "text": "This is a research findings report. It is not a clinical or laboratory report and must not be used for any decision about care."
+   },
+   {
+    "id": "no_dx",
+    "text": "No diagnosis is asserted by this document."
+   },
+   {
+    "id": "no_e2e",
+    "text": "No end-to-end error guarantee is claimed. Stage guarantees are listed as reported and were not composed."
+   },
+   {
+    "id": "reading_negative",
+    "text": "A gene or variant type missing from this report was not found, not covered or not assessed; the coverage table says which. Absence here is not evidence of absence in the person."
+   },
+   {
+    "id": "reading_positive",
+    "text": "A listed candidate is a hypothesis shown with its evidence. Its points tier is computed by the platform; it becomes a classification only if a named investigator records one."
+   },
+   {
+    "id": "reading_abstain",
+    "text": "Abstained means the platform declined to answer at its stated error target. It does not mean that nothing is wrong."
+   },
+   {
+    "id": "signoff_note",
+    "text": "Investigator review is a research decision recorded by the named person. It is not a clinical sign-out, laboratory classification or signature on a clinical document."
+   },
+   {
+    "id": "secondary_not_sought",
+    "text": "Secondary findings were not sought and no pharmacogenomic result is produced. This report says nothing about either."
+   }
+  ],
+  "knowledge_asof": "2026-12-23",
+  "layout": [
+   "Run status",
+   "Abstentions and limits",
+   "Coverage and what was not tested",
+   "Candidate variants",
+   "Investigator review",
+   "How to read this report",
+   "Data and model versions",
+   "Provenance"
+  ],
+  "report_kind": "research_findings_report",
+  "run_id": "SYNTH-RUN-0001",
+  "ruo_notice": "RESEARCH USE ONLY \u2014 NOT FOR CLINICAL USE\n\nGenoarch is a research tool for generating hypotheses about biological mechanism in rare and undiagnosed disease. It is intended for use by researchers. It is not intended to diagnose, cure, mitigate, treat or prevent any disease in any individual, and not for use in clinical care or in any time-critical decision.\n\nGenoarch is not a medical device. It has not been reviewed, cleared or approved by the US Food and Drug Administration or any other regulator, and has not been clinically validated.\n\nOutputs are ranked hypotheses generated from public databases and statistical models. They are frequently incomplete and may be wrong. Each is shown with the evidence and sources that produced it so you can review that basis yourself. No output should be used to make a decision about any patient.\n\nDo not enter protected health information, personally identifiable information, or any data you are not authorised to disclose to a third party. See the Data Handling Statement."
+ },
+ "hypotheses": [
+  {
+   "disease_id": "SYNTH:0001",
+   "gene_symbol": "GENE_A",
+   "posterior": {
+    "label": "calibrated_marginal",
+    "prov": [
+     "prov_event:3001",
+     "prov_event:3002"
+    ],
+    "unit": "probability",
+    "value": 0.86
+   },
+   "rank": 1,
+   "s06": "plausible",
+   "s07": "contradicted",
+   "variants": [
+    "1-1000100-G-A",
+    "1-1000900-T-C"
+   ]
+  },
+  {
+   "disease_id": "SYNTH:0002",
+   "gene_symbol": "GENE_B",
+   "posterior": {
+    "label": "reported_by_source",
+    "prov": [
+     "prov_event:3001",
+     "prov_event:3003"
+    ],
+    "unit": "probability",
+    "value": 0.08
+   },
+   "rank": 2,
+   "s06": "unassessable",
+   "s07": "uninformative",
+   "variants": [
+    "2-2000200-C-T"
+   ]
+  },
+  {
+   "disease_id": "SYNTH:0003",
+   "gene_symbol": "GENE_C",
+   "posterior": {
+    "label": "reported_by_source",
+    "prov": [
+     "prov_event:3001"
+    ],
+    "unit": "probability",
+    "value": 0.03
+   },
+   "rank": 3,
+   "s06": "plausible",
+   "s07": null,
+   "variants": []
+  }
+ ],
+ "investigator_review_summary": {
+  "n_not_reviewed": 1,
+  "n_reviewed": 1,
+  "n_stale": 1,
+  "n_total": 3
+ },
+ "methods": {
+  "assembler": "genoarch_report 0.1.0",
+  "author_only_items": [
+   "study design and participants",
+   "ethics and consent statement",
+   "funding and conflicts",
+   "AI-use declaration",
+   "conclusions"
+  ],
+  "method_cards": [
+   {
+    "card_id": "SYN1@0.3.0",
+    "card_sha256": "329695f92f75ac8e05eaf9f0b76fcf2eefcf39de5650a5317f867a5d6a0dc2fa"
+   },
+   {
+    "card_id": "SYN3@0.1.0",
+    "card_sha256": "e0547f7c33d25b1d22251f5b60d2f447672d9fba7dd98d16768fe784f7fc7a31"
+   }
+  ],
+  "rule": "monotone_downgrade_v1",
+  "stages": [
+   {
+    "model_version": "phenotype-ranker 0.1.0-spec (synthetic)",
+    "stage": "S01",
+    "status": "SUCCEEDED"
+   },
+   {
+    "model_version": null,
+    "stage": "S02",
+    "status": "SUCCEEDED"
+   },
+   {
+    "model_version": null,
+    "stage": "S03",
+    "status": "SUCCEEDED"
+   },
+   {
+    "model_version": "points ruleset tavtigian2020_points v1 (synthetic)",
+    "stage": "S04",
+    "status": "SUCCEEDED"
+   },
+   {
+    "model_version": "reconcile 0.1.0-spec (no trained weights)",
+    "stage": "S05",
+    "status": "SUCCEEDED"
+   },
+   {
+    "model_version": null,
+    "stage": "S06",
+    "status": "SUCCEEDED"
+   },
+   {
+    "model_version": null,
+    "stage": "S07",
+    "status": "SUCCEEDED"
+   },
+   {
+    "model_version": null,
+    "stage": "S08",
+    "status": "SUCCEEDED"
+   }
+  ],
+  "template_set": {
+   "digest": "sha256:a0da6e85d90bdf8d68458dad32a38a97fc9abc3382081d6d4628e44f31b4bbfb",
+   "id": "genoarch.report.templates",
+   "version": "1"
+  },
+  "validators": [
+   {
+    "name": "SYNTHETIC-validator",
+    "run_on": "2026-12-23",
+    "version": "0.0"
+   }
+  ]
+ },
+ "pins": [
+  {
+   "age_days_at_asof": {
+    "label": "derived",
+    "prov": [
+     "pin:41"
+    ],
+    "unit": "days",
+    "value": 113
+   },
+   "attribution": "Human Phenotype Ontology, release v2026-09-01 (synthetic attribution string)",
+   "licence_class": "B",
+   "pin_id": 41,
+   "published_at": "2026-09-01",
+   "resource": "hpo",
+   "version_label": "v2026-09-01"
+  },
+  {
+   "age_days_at_asof": {
+    "label": "derived",
+    "prov": [
+     "pin:52"
+    ],
+    "unit": "days",
+    "value": 51
+   },
+   "attribution": "ClinVar, NCBI (synthetic attribution string)",
+   "licence_class": "B",
+   "pin_id": 52,
+   "published_at": "2026-11-02",
+   "resource": "clinvar",
+   "version_label": "2026-11 monthly release (synthetic label)"
+  }
+ ],
+ "secondary_findings": {
+  "list_version": null,
+  "policy": "not_sought",
+  "statement": "Secondary findings were not sought and no pharmacogenomic result is produced. This report says nothing about either."
+ },
+ "signoff_log": [
+  {
+   "acmg_class": "uncertain_significance",
+   "decided_at": "2026-12-22T15:04:00Z",
+   "decision": "candidate",
+   "reason_code": "evidence_reviewed",
+   "reviewer": {
+    "account_id": "acct-synth-01",
+    "display_name": "Synthetic Reviewer A"
+   },
+   "signoff_id": "so-0001",
+   "state": "live",
+   "subject": {
+    "id": "1-1000100-G-A",
+    "kind": "variant"
+   },
+   "supersedes": null
+  },
+  {
+   "acmg_class": "not_provided",
+   "decided_at": "2026-12-10T09:30:00Z",
+   "decision": "candidate",
+   "reason_code": "segregation_pending",
+   "reviewer": {
+    "account_id": "acct-synth-02",
+    "display_name": "Synthetic Reviewer B"
+   },
+   "signoff_id": "so-0002",
+   "state": "stale",
+   "subject": {
+    "id": "2-2000200-C-T",
+    "kind": "variant"
+   },
+   "supersedes": null
+  }
+ ],
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "trace": {
+  "claims": [
+   {
+    "claim_id": "clm-0001",
+    "evidence_ids": [
+     "prov_event:1101",
+     "prov_event:2001",
+     "prov_event:2002",
+     "prov_event:2003",
+     "ledger:S17"
+    ],
+    "kind": "coverage",
+    "pointer": "/coverage/genes/2"
+   },
+   {
+    "claim_id": "clm-0002",
+    "evidence_ids": [
+     "prov_event:3001",
+     "prov_event:3002"
+    ],
+    "kind": "hypothesis",
+    "pointer": "/hypotheses/0"
+   },
+   {
+    "claim_id": "clm-0003",
+    "evidence_ids": [
+     "prov_event:3001",
+     "prov_event:3002"
+    ],
+    "kind": "number",
+    "pointer": "/hypotheses/0/posterior"
+   },
+   {
+    "claim_id": "clm-0004",
+    "evidence_ids": [
+     "prov_event:3001",
+     "prov_event:3003"
+    ],
+    "kind": "hypothesis",
+    "pointer": "/hypotheses/1"
+   },
+   {
+    "claim_id": "clm-0005",
+    "evidence_ids": [
+     "prov_event:3001",
+     "prov_event:3003"
+    ],
+    "kind": "number",
+    "pointer": "/hypotheses/1/posterior"
+   },
+   {
+    "claim_id": "clm-0006",
+    "evidence_ids": [
+     "prov_event:3001"
+    ],
+    "kind": "hypothesis",
+    "pointer": "/hypotheses/2"
+   },
+   {
+    "claim_id": "clm-0007",
+    "evidence_ids": [
+     "prov_event:3001"
+    ],
+    "kind": "number",
+    "pointer": "/hypotheses/2/posterior"
+   },
+   {
+    "claim_id": "clm-0008",
+    "evidence_ids": [
+     "pin:41"
+    ],
+    "kind": "number",
+    "pointer": "/pins/0/age_days_at_asof"
+   },
+   {
+    "claim_id": "clm-0009",
+    "evidence_ids": [
+     "pin:52"
+    ],
+    "kind": "number",
+    "pointer": "/pins/1/age_days_at_asof"
+   },
+   {
+    "claim_id": "clm-0010",
+    "evidence_ids": [
+     "prov_event:2001",
+     "prov_event:2002",
+     "prov_event:2003"
+    ],
+    "kind": "review",
+    "pointer": "/variants/0/investigator_review"
+   },
+   {
+    "claim_id": "clm-0011",
+    "evidence_ids": [
+     "prov_event:2001",
+     "prov_event:2002",
+     "prov_event:2003"
+    ],
+    "kind": "nomenclature",
+    "pointer": "/variants/0/nomenclature"
+   },
+   {
+    "claim_id": "clm-0012",
+    "evidence_ids": [
+     "prov_event:2001",
+     "prov_event:2002",
+     "prov_event:2003"
+    ],
+    "kind": "assessment",
+    "pointer": "/variants/0/platform_assessment"
+   },
+   {
+    "claim_id": "clm-0013",
+    "evidence_ids": [
+     "prov_event:2001",
+     "prov_event:2002",
+     "prov_event:2003"
+    ],
+    "kind": "number",
+    "pointer": "/variants/0/platform_assessment/points_total"
+   },
+   {
+    "claim_id": "clm-0014",
+    "evidence_ids": [
+     "prov_event:2001",
+     "prov_event:2002",
+     "prov_event:2003"
+    ],
+    "kind": "nomenclature",
+    "pointer": "/variants/1/nomenclature"
+   },
+   {
+    "claim_id": "clm-0015",
+    "evidence_ids": [
+     "prov_event:2001",
+     "prov_event:2002",
+     "prov_event:2003"
+    ],
+    "kind": "assessment",
+    "pointer": "/variants/1/platform_assessment"
+   },
+   {
+    "claim_id": "clm-0016",
+    "evidence_ids": [
+     "prov_event:2001",
+     "prov_event:2002",
+     "prov_event:2003"
+    ],
+    "kind": "number",
+    "pointer": "/variants/1/platform_assessment/points_total"
+   },
+   {
+    "claim_id": "clm-0017",
+    "evidence_ids": [
+     "prov_event:2001",
+     "prov_event:2002",
+     "prov_event:2003"
+    ],
+    "kind": "assessment",
+    "pointer": "/variants/2/platform_assessment"
+   },
+   {
+    "claim_id": "clm-0018",
+    "evidence_ids": [
+     "prov_event:2001",
+     "prov_event:2002",
+     "prov_event:2003"
+    ],
+    "kind": "number",
+    "pointer": "/variants/2/platform_assessment/points_total"
+   },
+   {
+    "claim_id": "clm-0019",
+    "evidence_ids": [
+     "prov_event:3001",
+     "prov_event:3002",
+     "prov_event:3003",
+     "prov_event:5001",
+     "prov_event:5002",
+     "ledger:S05"
+    ],
+    "kind": "verdict",
+    "pointer": "/verdict"
+   },
+   {
+    "claim_id": "clm-0020",
+    "evidence_ids": [
+     "prov_event:3001",
+     "prov_event:3002",
+     "prov_event:3003"
+    ],
+    "kind": "number",
+    "pointer": "/verdict/resolving_evidence/0/gain"
+   },
+   {
+    "claim_id": "clm-0021",
+    "evidence_ids": [
+     "prov_event:5001",
+     "prov_event:5002"
+    ],
+    "kind": "number",
+    "pointer": "/verdict/resolving_evidence/1/eig_bits"
+   },
+   {
+    "claim_id": "clm-0022",
+    "evidence_ids": [
+     "prov_event:5001",
+     "prov_event:5002"
+    ],
+    "kind": "number",
+    "pointer": "/verdict/resolving_evidence/1/power_model"
+   },
+   {
+    "claim_id": "clm-0023",
+    "evidence_ids": [
+     "prov_event:4001"
+    ],
+    "kind": "verdict",
+    "pointer": "/verdict/supports/0"
+   }
+  ],
+  "evidence_index": [
+   {
+    "digest": null,
+    "evidence_id": "prov_event:1101",
+    "kind": "prov_event",
+    "source": "input_envelope",
+    "stage": "S02"
+   },
+   {
+    "digest": null,
+    "evidence_id": "prov_event:2001",
+    "kind": "prov_event",
+    "source": "input_envelope",
+    "stage": "S04"
+   },
+   {
+    "digest": null,
+    "evidence_id": "prov_event:2002",
+    "kind": "prov_event",
+    "source": "input_envelope",
+    "stage": "S04"
+   },
+   {
+    "digest": null,
+    "evidence_id": "prov_event:2003",
+    "kind": "prov_event",
+    "source": "input_envelope",
+    "stage": "S04"
+   },
+   {
+    "digest": null,
+    "evidence_id": "prov_event:3001",
+    "kind": "prov_event",
+    "source": "input_envelope",
+    "stage": "S05"
+   },
+   {
+    "digest": null,
+    "evidence_id": "prov_event:3002",
+    "kind": "prov_event",
+    "source": "input_envelope",
+    "stage": "S05"
+   },
+   {
+    "digest": null,
+    "evidence_id": "prov_event:3003",
+    "kind": "prov_event",
+    "source": "input_envelope",
+    "stage": "S05"
+   },
+   {
+    "digest": null,
+    "evidence_id": "prov_event:4001",
+    "kind": "prov_event",
+    "source": "input_envelope",
+    "stage": "S06"
+   },
+   {
+    "digest": null,
+    "evidence_id": "prov_event:5001",
+    "kind": "prov_event",
+    "source": "input_envelope",
+    "stage": "S07"
+   },
+   {
+    "digest": null,
+    "evidence_id": "prov_event:5002",
+    "kind": "prov_event",
+    "source": "input_envelope",
+    "stage": "S07"
+   },
+   {
+    "digest": null,
+    "evidence_id": "pin:41",
+    "kind": "pin",
+    "source": "pin_table",
+    "stage": null
+   },
+   {
+    "digest": null,
+    "evidence_id": "pin:52",
+    "kind": "pin",
+    "source": "pin_table",
+    "stage": null
+   },
+   {
+    "digest": null,
+    "evidence_id": "ledger:S05",
+    "kind": "ledger",
+    "source": "stage_ledger",
+    "stage": "S05"
+   },
+   {
+    "digest": null,
+    "evidence_id": "ledger:S17",
+    "kind": "ledger",
+    "source": "own_ledger",
+    "stage": "S17"
+   }
+  ]
+ },
+ "unverified_register": [
+  {
+   "pointer": "S17/hgvs_checks",
+   "reason": "validator records are synthetic; no validator was run"
+  },
+  {
+   "pointer": "S07/payload/candidates",
+   "reason": "S07 candidate-to-S05 rank link is not in the S07 spec; S17 requires an explicit rank"
+  }
+ ],
+ "variants": [
+  {
+   "coordinates": "1-1000100-G-A",
+   "evidence_sha256": "sha256:0fcfb8a777c4cb7b6f75949e25d4806cd31b8423760c636875cc2424b30c8b4c",
+   "gene": "GENE_A",
+   "investigator_review": {
+    "acmg_class": "uncertain_significance",
+    "decided_at": "2026-12-22T15:04:00Z",
+    "decision": "candidate",
+    "reason_code": "evidence_reviewed",
+    "reviewer_display": "Synthetic Reviewer A",
+    "signoff_id": "so-0001",
+    "state": "live",
+    "statement": "Investigator review is a research decision recorded by the named person. It is not a clinical sign-out, laboratory classification or signature on a clinical document."
+   },
+   "nomenclature": {
+    "printed": [
+     "NM_SYNTH0001.1:c.100G>A",
+     "NM_SYNTH0001.1:p.Gly34Arg"
+    ],
+    "status": "validated"
+   },
+   "platform_assessment": {
+    "call_status": "issued",
+    "label": "Points tier computed by the platform; not a classification.",
+    "points_tier": "VUS",
+    "points_total": {
+     "label": "derived",
+     "prov": [
+      "prov_event:2001",
+      "prov_event:2002",
+      "prov_event:2003"
+     ],
+     "unit": "points",
+     "value": 4
+    }
+   },
+   "variant_id": "1-1000100-G-A"
+  },
+  {
+   "coordinates": "2-2000200-C-T",
+   "evidence_sha256": "sha256:9a3fdc96a2a5430b4519bae425907d3d5378462809d409604e589de8eeb5d860",
+   "gene": "GENE_B",
+   "investigator_review": {
+    "acmg_class": null,
+    "decided_at": null,
+    "decision": null,
+    "reason_code": null,
+    "reviewer_display": null,
+    "signoff_id": null,
+    "state": "stale",
+    "statement": "Investigator review is a research decision recorded by the named person. It is not a clinical sign-out, laboratory classification or signature on a clinical document."
+   },
+   "nomenclature": {
+    "printed": [
+     "NM_SYNTH0002.1:c.250C>T",
+     "NM_SYNTH0002.1:p.Arg84Cys"
+    ],
+    "status": "validated"
+   },
+   "platform_assessment": {
+    "call_status": "issued",
+    "label": "Points tier computed by the platform; not a classification.",
+    "points_tier": "LP",
+    "points_total": {
+     "label": "derived",
+     "prov": [
+      "prov_event:2001",
+      "prov_event:2002",
+      "prov_event:2003"
+     ],
+     "unit": "points",
+     "value": 7
+    }
+   },
+   "variant_id": "2-2000200-C-T"
+  },
+  {
+   "coordinates": "1-1000900-T-C",
+   "evidence_sha256": "sha256:31ad952f6f5031dcbed4a992c8e354904e089532ac3b24fd9f7f9c2cf680a92d",
+   "gene": "GENE_A",
+   "investigator_review": {
+    "acmg_class": null,
+    "decided_at": null,
+    "decision": null,
+    "reason_code": null,
+    "reviewer_display": null,
+    "signoff_id": null,
+    "state": "not_reviewed",
+    "statement": "Investigator review is a research decision recorded by the named person. It is not a clinical sign-out, laboratory classification or signature on a clinical document."
+   },
+   "nomenclature": {
+    "printed": [],
+    "status": "not_printed_unvalidated"
+   },
+   "platform_assessment": {
+    "call_status": "issued",
+    "label": "Points tier computed by the platform; not a classification.",
+    "points_tier": "VUS",
+    "points_total": {
+     "label": "derived",
+     "prov": [
+      "prov_event:2001",
+      "prov_event:2002",
+      "prov_event:2003"
+     ],
+     "unit": "points",
+     "value": 2
+    }
+   },
+   "variant_id": "1-1000900-T-C"
+  }
+ ],
+ "verdict": {
+  "answer_withheld": true,
+  "carry_forward": [
+   1,
+   2
+  ],
+  "caveats": [],
+  "composed_guarantee": "none_claimed",
+  "downgraded_by": {
+   "label": "contradicted",
+   "stage": "S07"
+  },
+  "message": "The reconciliation stage answered for GENE_A (SYNTH:0001), but S07 reports contradicted. This report therefore lists GENE_A as a candidate and states no answer. This is a research-use-only result, not a diagnosis or clinical advice.",
+  "resolving_evidence": [
+   {
+    "detail": "Parental genotypes would show whether the rank-1 variant is de novo (S04 resolving test).",
+    "gain": {
+     "label": "reported_by_source",
+     "prov": [
+      "prov_event:3001",
+      "prov_event:3002",
+      "prov_event:3003"
+     ],
+     "unit": "as_reported",
+     "value": 0.22
+    },
+    "kind": "parental_genotypes",
+    "source": "S05",
+    "target_ranks": [
+     1
+    ]
+   },
+   {
+    "detail": "c1 allelic lane: at least 40 reads at the variant site",
+    "eig_bits": {
+     "label": "reported_by_source",
+     "prov": [
+      "prov_event:5001",
+      "prov_event:5002"
+     ],
+     "unit": "bits",
+     "value": 0.1722
+    },
+    "kind": "deeper_rna_coverage",
+    "power_model": {
+     "label": "reported_by_source",
+     "prov": [
+      "prov_event:5001",
+      "prov_event:5002"
+     ],
+     "unit": "probability",
+     "value": 0.9568
+    },
+    "source": "S07",
+    "target_ranks": [
+     1
+    ]
+   },
+   {
+    "detail": "1 variants have no investigator review and 1 have a stale one.",
+    "gain": null,
+    "kind": "investigator_review",
+    "source": "S17"
+   }
+  ],
+  "rule": "monotone_downgrade_v1",
+  "s08_routing_status": "ANSWERED",
+  "status": "candidate",
+  "supports": [
+   {
+    "label": "plausible",
+    "stage": "S06"
+   }
+  ]
+ }
+}
