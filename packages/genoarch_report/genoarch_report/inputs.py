@@ -17,6 +17,7 @@ from pydantic import BaseModel, ValidationError
 from .constants import PROFILES
 from .errors import Refusal, refusal
 from .hashing import sha_obj
+from .lint import is_forbidden_key
 from .model import Envelope, S04Payload, S05Payload, S06Payload, S07Payload, S08Payload, S17Input
 
 
@@ -72,10 +73,39 @@ def validate_input(raw: Any) -> tuple[Optional[S17Input], list[Refusal]]:
         return None, [_input_refusal(ptr) for ptr in error_pointers(error)[:20]]
 
 
+VIEWED_STAGES = ("S04", "S05", "S06", "S07", "S08")  # the stages whose payload S17 reads through a view that ignores keys it does not use
+
+
+def forbidden_keys_in(payload: Any) -> list[str]:
+    """The forbidden keys (S17 section 2), as the lower-case words of the closed list, found anywhere inside a payload. Never a caller's own key text."""
+    found: set[str] = set()
+    pending = [payload]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, Mapping):
+            found.update(key.lower() for key in node if isinstance(key, str) and is_forbidden_key(key))
+            pending.extend(node.values())
+        elif isinstance(node, (list, tuple)):
+            pending.extend(node)
+    return sorted(found)
+
+
 def parse_views(by: Mapping[str, Envelope]) -> tuple[Optional[Views], list[Refusal]]:
-    """Read each stage payload through its view. A payload that does not have the shape S17 reads is refused, not guessed."""
+    """Read each stage payload through its view. A payload that does not have the shape S17 reads is refused, not guessed. A forbidden key anywhere inside a
+    viewed payload is refused first, because the views drop keys they do not use and would hide it (VER14-F22)."""
     found: dict[str, BaseModel] = {}
-    problems: list[Refusal] = []
+    problems: list[Refusal] = [
+        refusal(
+            "FORBIDDEN",
+            f"stage {stage} sent a payload with the key {word}. This report states no diagnosis, dose, eligibility or recommendation, so the payload is refused.",
+            f"{stage}/payload",
+        )
+        for stage in VIEWED_STAGES
+        if stage in by
+        for word in forbidden_keys_in(by[stage].payload)
+    ]
+    if problems:
+        return None, problems
     for stage, view in (("S04", S04Payload), ("S05", S05Payload), ("S06", S06Payload), ("S07", S07Payload), ("S08", S08Payload)):
         try:
             found[stage] = view.model_validate(by[stage].payload)
