@@ -254,11 +254,12 @@ class S03Variant(Base):
 
 
 class GeneContext(Base):
-    """`gene_context[gene]` (S04 section 2: moi, mechanism). `pvs1_allowed` and `pp3_cap` are the two fields S04's sub-step 4e adds (SB4 section 2); they
-    are accepted here as the extension point and the producer is not built."""
+    """`gene_context[gene]` (S04 section 2: moi, mechanism). `mechanism_set`, `pvs1_allowed` and `pp3_cap` are the fields S04's sub-step 4e adds (SB4
+    section 2); `mechanism_set` is informational here (the engine reads `mechanism`, `pvs1_allowed` and `pp3_cap`)."""
 
     moi: Optional[str] = None
     mechanism: Literal["LoF", "GoF", "DN", "unknown"] = "unknown"
+    mechanism_set: Optional[tuple[Literal["LoF", "GoF", "DN"], ...]] = None
     pvs1_allowed: Optional[bool] = None
     pp3_cap: Optional[Literal["supporting"]] = None
     loeuf: Optional[float] = Field(default=None, ge=0.0, le=10.0)

@@ -26,7 +26,7 @@ from typing import Any, Optional
 
 from genoarch_resources import Register
 from genoarch_variants import ExonTable, PinError, load_pinned_asset, make_abstention
-from genoarch_variants.coverage import _gene_state, assessed_region  # the sibling's rule, imported and not copied (VER20-21; the name is private there)
+from genoarch_variants.coverage import assessed_region, gene_state  # the sibling's rule, imported and not copied (VER20-21)
 from genoarch_variants.intervals import length
 
 from ._common import IngestError, has_marker, norm_contig
@@ -180,7 +180,7 @@ def lens_from_named_counts(
             state = "FULL" if usable and callable_len / size >= min_fraction else "NONE" if usable and callable_len == 0 else "PARTIAL" if usable else "UNKNOWN"
             rows.append({"callable_fraction": round(callable_len / size, 4), "rank": e.rank, "state": state, "unknown_fraction": round(unknown_len / size, 4)})
             c_total, u_total, a_total = c_total + callable_len, u_total + unknown_len, a_total + size
-        state = _gene_state([r["state"] for r in rows], c_total, u_total)
+        state = gene_state([r["state"] for r in rows], c_total, u_total)
         flags = set(mismatch_flags) if any(e.exon_id in bad for e in mine) else set()
         if skipped.get(gene):
             flags.add("NONCODING_EXONS_SKIPPED")

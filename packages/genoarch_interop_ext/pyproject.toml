@@ -7,8 +7,15 @@ name = "genoarch-interop-ext"
 version = "0.1.0"
 description = "Genoarch interoperability leftovers (SF4 R2 slice): CaseSpec upgrade, crosswalk, RO-Crate, MME and tabular serialisers, notebook export, webhooks, OpenAPI document and diff gate (research use only)"
 requires-python = ">=3.10"
-# sibling packages in this repository (genoarch-schema, genoarch-interop, genoarch-prov, genoarch-resources, genoarch-routing) are found through conftest.py in the tests
-dependencies = ["pydantic>=2.5"]
+# sibling packages of this repository (packages/), found through conftest.py in the tests; the source imports each of them (VER19-008)
+dependencies = [
+    "pydantic>=2.5",
+    "genoarch-schema>=0.1.0",
+    "genoarch-interop>=0.1.0",
+    "genoarch-prov>=0.1.0",
+    "genoarch-resources>=0.1.0",
+    "genoarch-routing>=0.1.0",
+]
 
 [project.optional-dependencies]
 # tests and tooling only

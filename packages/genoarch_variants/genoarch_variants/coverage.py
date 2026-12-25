@@ -176,7 +176,7 @@ def _exon_state(callable_len: int, unknown_len: int, total: int, min_fraction: f
     return "PARTIAL"
 
 
-def _gene_state(states: list[str], callable_total: int, unknown_total: int) -> str:
+def gene_state(states: list[str], callable_total: int, unknown_total: int) -> str:
     if states and all(s == "FULL" for s in states):
         return "assessed_adequately"
     if states and all(s == "NONE" for s in states):
@@ -184,6 +184,9 @@ def _gene_state(states: list[str], callable_total: int, unknown_total: int) -> s
     if callable_total == 0 and unknown_total > 0:
         return "coverage_unknown"
     return "assessed_with_gaps"
+
+
+_gene_state = gene_state  # the old private name, kept for one release
 
 
 def coverage_for_run(parsed: ParsedVcf, table: ExonTable, genes: list[str], *, th: Optional[QcThresholds] = None, test_id: str = "RUN") -> CoverageRunResult:
@@ -242,7 +245,7 @@ def coverage_for_run(parsed: ParsedVcf, table: ExonTable, genes: list[str], *, t
                 )
         if not rows:
             continue
-        state = _gene_state([r["state"] for r in rows], totals["callable"], totals["unknown"])
+        state = gene_state([r["state"] for r in rows], totals["callable"], totals["unknown"])
         unknown_gene = state == "coverage_unknown"
         lens = {
             "test_id": test_id,
