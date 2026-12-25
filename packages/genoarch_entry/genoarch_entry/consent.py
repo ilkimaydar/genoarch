@@ -178,7 +178,10 @@ class ConsentResult(BaseModel):
 
 def build_notice(kind: str, when: str, n_acted: int, n_sent: int) -> str:
     """The automated, content-free notice: counts and a closed kind label (SX1 section 4 F1c). `when` is a date, not a time."""
-    text = f1c_text("NOTICE", kind_label=KIND_LABELS[kind], date=when, n_acted=n_acted)
+    label = KIND_LABELS.get(kind) if isinstance(kind, str) else None
+    if label is None:
+        raise KeyError("the notice kind is not a consent event kind")  # fixed text: the caller's value is not repeated (VER15-26)
+    text = f1c_text("NOTICE", kind_label=label, date=when, n_acted=n_acted)
     if n_sent:
         text += " " + f1c_text("NOTICE_SENT", n_sent=n_sent)
     return text
