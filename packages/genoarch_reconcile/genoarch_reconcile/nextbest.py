@@ -16,7 +16,7 @@ import numpy as np
 
 from . import constants as C
 from .models_sb5 import Candidate, Ledger, RankedItem, Removed, RuleItem, S5bInput, S5bOutput
-from .reconcile import entropy_bits, softmax
+from .reconcile import _slot, entropy_bits, softmax
 
 MSG_NOISE = ("No candidate evidence is expected to change the ranking by more than noise. The best candidate, {id}, has an expected gain of {g} bits "
              "against a noise level of {eps} bits. Reanalysis after new knowledge is the remaining option. "
@@ -116,7 +116,7 @@ def rank_candidates(inp: S5bInput) -> S5bOutput:
             continue
         why = table_problem(c.likelihood.p, len(scores), len(c.likelihood.outcomes))
         if why is not None:
-            rules.append(_rule_item(c, ["TABLE_REJECTED"], f"{c.detail} (outcome table from {c.source} rejected: {why})"))
+            rules.append(_rule_item(c, ["TABLE_REJECTED"], f"{c.detail} (outcome table from {_slot(c.source, 'source from the input')} rejected: {why})"))
             continue
         table = np.asarray(c.likelihood.p, float)
         item_flags: list[str] = []
@@ -163,7 +163,7 @@ def rank_candidates(inp: S5bInput) -> S5bOutput:
             message = MSG_EMPTY
         else:
             eps_text = "n/a" if best.eps_null_bits is None else f"{best.eps_null_bits:.3f}"
-            message = MSG_NOISE.format(id=best.id, g=f"{best.eig_bits_s05:.3f}", eps=eps_text)
+            message = MSG_NOISE.format(id=_slot(best.id, "candidate id from the input"), g=f"{best.eig_bits_s05:.3f}", eps=eps_text)
         return S5bOutput(abstained=True, code="NO_ITEM_ABOVE_NOISE", message=message,
                          resolves_with=[{"action": "reanalysis_later", "source": "S08"}], **base)
     return S5bOutput(abstained=False, **base)
@@ -177,7 +177,7 @@ def second_allele_candidates(rows: Sequence[object], ledger: Optional[Ledger] = 
         if "SECOND_ALLELE_NOT_SEEN" in getattr(row, "flags", ()):
             gene = getattr(row, "gene_symbol")
             out.append(Candidate(id=f"second-allele-{gene}", kind="second_allele_search", source="5b", cost_class="C1", target_ranks=[rank],
-                                 detail=f"One qualifying allele in recessive gene {gene}: look for a second allele in data already held.",
+                                 detail=f"One qualifying allele in recessive gene {_slot(gene, 'gene from the input')}: look for a second allele in data already held.",
                                  tests_done_key=f"second_allele_search:{gene}"))
     return out
 
