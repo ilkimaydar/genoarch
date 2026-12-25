@@ -65,6 +65,25 @@ const MUTATIONS = [
   ["a status without a reason", (d) => { d.messages[0].status_reason = ""; }, /status_reason missing/],
   ["register counts that do not match the rows", (d) => { d.register.rows = 173; }, /register\.rows/],
   ["status counts that do not match the rows", (d) => { d.register.by_status.LIVE += 1; }, /by_status/],
+  // V17-IMP35-002: every lookup table that the page indexes while drawing must exist and hold what is looked up in it.
+  ["a status id that messages use missing from the statuses table", (d) => { d.statuses = d.statuses.filter((s) => s.id !== "HELD"); }, /statuses must be/],
+  ["a status without its meaning", (d) => { d.statuses[0].meaning = ""; }, /statuses\[0\]/],
+  ["no statuses table", (d) => { delete d.statuses; }, /statuses must be/],
+  ["a part of the card without its label", (d) => { delete d.part_labels.evidence; }, /part_labels must name every part/],
+  ["no part labels", (d) => { delete d.part_labels; }, /part_labels must name every part/],
+  ["a state without its labels", (d) => { delete d.states[1].labels; }, /states\[1\]: labels, border, from and shows/],
+  ["a state with an empty border word", (d) => { d.states[2].border = ""; }, /states\[2\]/],
+  ["a message without its step", (d) => { delete d.messages[3].step; }, /messages\[3\]: step, audience, code, note and tags/],
+  ["a message whose tags are not a list", (d) => { d.messages[4].tags = "x"; }, /messages\[4\]: step, audience, code, note and tags/],
+  ["no run controls", (d) => { delete d.run_controls; }, /run_controls: announce, hint and buttons/],
+  ["a run button without a label", (d) => { delete d.run_controls.buttons[0].label; }, /run_controls: announce, hint and buttons/],
+  ["no list of roadmap steps", (d) => { delete d.steps; }, /roadmap and steps/],
+  ["a roadmap step without its release", (d) => { delete d.steps[2].release; }, /roadmap and steps/],
+  ["no roadmap caveat", (d) => { delete d.roadmap.caveat; }, /roadmap and steps/],
+  ["no state note", (d) => { delete d.state_note; }, /state_note missing/],
+  ["no summary list", (d) => { delete d.summary; }, /summary missing/],
+  ["no cards list", (d) => { delete d.cards; }, /cards missing/],
+  ["a card without an id", (d) => { delete d.cards[0].id; }, /cards\[0\]: id is required/],
 ];
 for (const [name, mutate, expect] of MUTATIONS) {
   test(`mutation: ${name} is refused`, () => {

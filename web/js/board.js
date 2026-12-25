@@ -105,6 +105,7 @@
       if (STATUS_IDS.indexOf(m.status) < 0) errors.push(p + ": status is not one of " + STATUS_IDS.join(", "));
       if ((m.status === "NO_TEXT") !== (m.text === "")) errors.push(p + ": NO_TEXT must be exactly the rows with no text");
       if (!isStr(m.status_reason)) errors.push(p + ": status_reason missing");
+      if (!isStr(m.step) || !isStr(m.audience) || !isStr(m.code) || typeof m.note !== "string" || !Array.isArray(m.tags)) errors.push(p + ": step, audience, code, note and tags are required");
       counts[m.status] = (counts[m.status] || 0) + 1;
     });
     if (isObj(data.register)) {
@@ -112,7 +113,21 @@
       if (JSON.stringify(data.register.by_status) !== JSON.stringify(counts)) errors.push("register.by_status does not equal the counts of the messages");
     } else errors.push("register missing");
     if (!Array.isArray(data.states) || data.states.map(function (s) { return s && s.id; }).join() !== STATE_IDS.join()) errors.push("states must be " + STATE_IDS.join(", ") + " in this order");
+    (Array.isArray(data.states) ? data.states : []).forEach(function (s, i) {
+      if (!isObj(s) || !Array.isArray(s.labels) || !s.labels.length || !s.labels.every(isStr) || !isStr(s.border) || !isStr(s.from) || !isStr(s.shows)) errors.push("states[" + i + "]: labels, border, from and shows are required");
+    });
     if (JSON.stringify(data.part_order) !== JSON.stringify(PART_ORDER)) errors.push("part_order must be " + PART_ORDER.join(", "));
+    // The tables that the page indexes while it draws (V17-IMP35-002): each must be there and hold every id that is looked up in it, or the page refuses to start.
+    const statuses = Array.isArray(data.statuses) ? data.statuses : [];
+    if (statuses.map(function (s) { return s && s.id; }).join() !== STATUS_IDS.join()) errors.push("statuses must be " + STATUS_IDS.join(", ") + " in this order");
+    statuses.forEach(function (s, i) { if (!isObj(s) || !isStr(s.label) || !isStr(s.meaning)) errors.push("statuses[" + i + "]: label and meaning are required"); });
+    if (!isObj(data.part_labels) || PART_ORDER.some(function (name) { return !isStr(data.part_labels[name]); })) errors.push("part_labels must name every part of the card: " + PART_ORDER.join(", "));
+    const rc = data.run_controls;
+    if (!isObj(rc) || !isStr(rc.announce) || !isObj(rc.hint) || !isStr(rc.hint.text) || !Array.isArray(rc.buttons) || !rc.buttons.every(function (b) { return isObj(b) && isStr(b.id) && isStr(b.label); })) errors.push("run_controls: announce, hint and buttons (id and label) are required");
+    if (!isStr(data.state_note)) errors.push("state_note missing");
+    if (!isObj(data.roadmap) || !isStr(data.roadmap.caveat) || !isStr(data.roadmap.as_of) || !Array.isArray(data.steps) || !data.steps.every(function (s) { return isObj(s) && isStr(s.id) && isStr(s.name) && isStr(s.status) && isStr(s.release); })) errors.push("roadmap and steps: caveat, as_of and, for each step, id, name, status and release are required");
+    if (!Array.isArray(data.summary)) errors.push("summary missing");
+    if (!Array.isArray(data.cards)) errors.push("cards missing");
     (Array.isArray(data.not_connected) ? data.not_connected : []).forEach(function (r, i) {
       if (!isObj(r) || !isStr(r.item) || r.state !== NOT_CONNECTED || !isStr(r.detail) || !isStr(r.source)) errors.push("not_connected[" + i + "]: item, state 'Not connected', detail and source are required");
     });
@@ -125,6 +140,7 @@
       if (!isObj(c)) { errors.push(p + ": not an object"); return; }
       if (STATE_IDS.indexOf(c.state) < 0) errors.push(p + ": state is not one of the eight");
       if (!isStr(c.heading) || !isStr(c.label)) errors.push(p + ": heading and label are required");
+      if (!isStr(c.id)) errors.push(p + ": id is required");
       checkText(c.where, p + ".where", errors);
       if (!isObj(c.parts)) { errors.push(p + ".parts missing"); return; }
       Object.keys(c.parts).forEach(function (part) {

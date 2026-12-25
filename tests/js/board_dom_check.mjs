@@ -433,3 +433,23 @@ test("when the data script is gone, did not parse or left no data, the auto star
   }
 });
 
+test("data whose lookup tables lack what the page looks up in them is refused before anything is drawn, and never throws (V17-IMP35-002)", () => {
+  const cuts = [
+    ["a status id that messages use", (d) => { d.statuses = d.statuses.filter((s) => s.id !== "HELD"); }],
+    ["a part of the card without its label", (d) => { delete d.part_labels.evidence; }],
+    ["a state without its labels", (d) => { delete d.states[1].labels; }],
+    ["no list of roadmap steps", (d) => { delete d.steps; }],
+    ["a message without its step", (d) => { delete d.messages[3].step; }],
+    ["no run controls", (d) => { delete d.run_controls; }],
+  ];
+  for (const [name, cut] of cuts) {
+    const bad = JSON.parse(JSON.stringify(DATA));
+    cut(bad);
+    const p = boot({ data: bad });
+    assert.equal(p.page.ok, false, name);
+    assert.match(p.$("#bd-body").textContent, /could not start: its embedded data failed its own check/, name);
+    assert.equal(p.$$(".bd-card").length, 0, name);
+    assert.equal(p.$$("tr[data-id]").length, 0, name);
+    assert.equal(p.$("#bd-body").children.length, 1, name);
+  }
+});
