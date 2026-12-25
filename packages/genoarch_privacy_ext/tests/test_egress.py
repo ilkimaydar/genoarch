@@ -251,6 +251,7 @@ def test_kind_step_and_payload_must_agree_and_the_request_must_be_valid():
 
 
 def test_the_default_transport_refuses_and_a_set_switch_alone_does_not_send(monkeypatch):
+    monkeypatch.delenv("GENOARCH_ALLOW_NETWORK", raising=False)  # the first call needs the switch unset whatever the caller's shell holds (VER19-011)
     rec = record("cgr_c1_deidentified")
     r = req(rec, step="E1", payload="hpo+gene", service="gnomad")
     refused = egress_send(r, kind="gene", lookup="SCN1A", deps=EgressDeps(gate=allow_all))
