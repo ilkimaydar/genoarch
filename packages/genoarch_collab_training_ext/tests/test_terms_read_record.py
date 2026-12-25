@@ -54,7 +54,7 @@ def test_every_statement_is_a_row_and_the_later_one_decides_the_release():
     ("over", "code"),
     [
         ({"role": "analyst", "actor": ANALYST}, "ROLE_NOT_ALLOWED"),
-        ({"session": API}, "ROLE_NOT_ALLOWED"),
+        ({"session": API}, "SESSION_NOT_INTERACTIVE"),
         ({"panel_id": "panel_zz"}, "UNKNOWN_PANEL"),
         ({"licence_class": "not a class"}, "BAD_LICENCE_CLASS"),
     ],

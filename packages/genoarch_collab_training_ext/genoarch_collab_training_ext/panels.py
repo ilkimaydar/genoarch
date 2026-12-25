@@ -319,8 +319,10 @@ class PanelStore:
             return Outcome(False, "UNKNOWN_PANEL", "No such panel version.")
         if version.source.type != "imported":
             return Outcome(False, "NOT_IMPORTED", "Only an imported panel has terms to read.")
-        if role != "owner" or not session.interactive:
-            return Outcome(False, "ROLE_NOT_ALLOWED", "Only the owner, in an interactive session, can record that the terms were read.")
+        if role != "owner":
+            return Outcome(False, "ROLE_NOT_ALLOWED", "Only the owner can record that the terms were read.")
+        if not session.interactive:
+            return Outcome(False, "SESSION_NOT_INTERACTIVE", "Recording that the terms were read is a human action; an API key or automation cannot do it.")
         try:
             parsed = LicenceClass.parse(licence_class)
             record = TermsReadRecord(panel_id=panel_id, n=n, licence_class=parsed.value, recorded_by=actor, session_id=session.session_id, at=at)
