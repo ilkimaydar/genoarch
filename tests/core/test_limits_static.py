@@ -492,7 +492,28 @@ def test_no_page_test_file_names_a_temporary_folder_for_jsdom():
     assert 'process.env.GENOARCH_JSDOM_PREFIX, path.join(root, "tests", "js")' in dom, "the jsdom test must search the variable and the repository folder"
 
 
+def test_the_print_test_starts_chrome_with_every_name_lookup_refused_except_loopback_and_no_proxy():
+    """VER24-IMP78-004: the print test serves the page on loopback; the browser itself must not be able to reach any other host
+    (in one run it tried a component host)."""
+    cmd = chrome_print_command("chrome-binary", Path("profile-dir"), Path("out.pdf"), "http://127.0.0.1:1/limits.html")
+    assert cmd[0] == "chrome-binary" and cmd[-1] == "http://127.0.0.1:1/limits.html"
+    assert "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1" in cmd
+    assert "--no-proxy-server" in cmd and "--proxy-bypass-list=*" in cmd
+    assert "--disable-component-update" in cmd and "--disable-background-networking" in cmd
+    assert "--user-data-dir=profile-dir" in cmd and "--print-to-pdf=out.pdf" in cmd
+    assert not any(arg.startswith("--proxy-server") for arg in cmd), "no proxy may be named"
+
+
 # ------------------------------------------------------------------ opt-in: print to PDF in headless Chrome
+def chrome_print_command(chrome: str, profile: Path, pdf: Path, url: str) -> list[str]:
+    """The headless Chrome command of the opt-in print test. Every name lookup is refused except loopback (where the page is served) and the environment proxy
+    is ignored, so the browser cannot reach another host on its own (VER24-IMP78-004). The flags are those of tests/browser; no Chrome was available when this
+    was written (UNVERIFIED)."""
+    return [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-component-update", "--disable-background-networking", "--no-first-run",
+            "--no-proxy-server", "--proxy-bypass-list=*", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+            f"--user-data-dir={profile}", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", url]
+
+
 @pytest.mark.skipif(os.environ.get("GENOARCH_BROWSER_TESTS") != "1", reason="set GENOARCH_BROWSER_TESTS=1 to print the page in headless Chrome")
 def test_every_printed_page_carries_the_research_use_only_line(tmp_path):
     chrome = os.environ.get("GENOARCH_CHROME") or shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
@@ -512,9 +533,7 @@ def test_every_printed_page_carries_the_research_use_only_line(tmp_path):
     try:
         for attempt in range(2):  # a loaded machine can make the first run miss the end of the page load; one more try is allowed
             pdf = tmp_path / f"limits{attempt}.pdf"
-            cmd = [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-component-update", "--disable-background-networking", "--no-first-run",
-                   f"--user-data-dir={tmp_path / f'profile{attempt}'}", "--no-pdf-header-footer", f"--print-to-pdf={pdf}",
-                   f"http://127.0.0.1:{server.server_address[1]}/limits.html"]
+            cmd = chrome_print_command(chrome, tmp_path / f"profile{attempt}", pdf, f"http://127.0.0.1:{server.server_address[1]}/limits.html")
             run = subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=False)
             note = f"attempt {attempt + 1}: exit {run.returncode}, pdf written {pdf.is_file()}, stderr tail {run.stderr[-300:]!r}"
             if not pdf.is_file():
