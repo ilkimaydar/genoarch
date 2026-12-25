@@ -13,6 +13,7 @@ is class D under OD-031 option A, blocked under B and excluded under C. Nothing 
 from __future__ import annotations
 
 import functools
+import inspect
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date
@@ -179,21 +180,27 @@ def check_reference(
 
 
 def reference_resource(*resource_ids: str) -> Callable[[F], F]:
-    """Declare (through `genoarch_resources.resource`) and enforce the registry rows a function uses. The function must take `reference` (a
-    `genoarch_omics.Reference`) as a keyword argument; each call runs `check_reference` for the first id before the body, with `as_of` and `settings`
-    if given."""
+    """Declare (through `genoarch_resources.resource`) and enforce the registry rows a function uses. The function must have a `reference` parameter (a
+    `genoarch_omics.Reference`), else TypeError when it is decorated. Each call, with the reference given by keyword or by position, runs `check_reference`
+    for the first id before the body, with `as_of` and `settings` if given; a call with no `Reference` is refused (REFERENCE_MISSING), never run unchecked
+    (review VER21)."""
     unknown = [rid for rid in resource_ids if rid not in REGISTRY]
     if unknown:
         raise KeyError("unknown resource id")
 
     def decorate(func: F) -> F:
+        signature = inspect.signature(func)
+        if "reference" not in signature.parameters:
+            raise TypeError("a function declared with reference_resource has a `reference` parameter")
         declared = resource(*resource_ids, declarations=DECLARATIONS)(func)
 
         @functools.wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
-            reference = kwargs.get("reference")
-            if isinstance(reference, Reference):
-                check_reference(resource_ids[0], reference, kwargs.get("as_of"), kwargs.get("settings", ASSUMED))
+            bound = signature.bind_partial(*args, **kwargs).arguments
+            reference = bound.get("reference")
+            if not isinstance(reference, Reference):
+                raise ResourceRefused("REFERENCE_MISSING", "the registry gate needs the call's reference (a genoarch_omics.Reference), so the call was not run")
+            check_reference(resource_ids[0], reference, bound.get("as_of"), bound.get("settings", ASSUMED))
             return declared(*args, **kwargs)
 
         setattr(wrapper, "__genoarch_resources__", tuple(sorted(resource_ids)))
