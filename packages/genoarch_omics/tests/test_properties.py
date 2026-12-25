@@ -104,3 +104,49 @@ def test_negative_binomial_cdf_is_monotone_in_k(k, mu, phi):
 def test_incomplete_beta_is_monotone_in_x(a, b, x, y):
     low, high = sorted((x, y))
     assert betainc(a, b, low) <= betainc(a, b, high) + 1e-10
+
+
+LANES = ("expression", "splicing", "allelic", "protein", "metabolite")
+MECHANISMS = ("LoF_NMD", "LoF_other", "splice", "dosage", "GoF_DN", "unknown")
+
+
+@st.composite
+def any_lane_case(draw):
+    lane = draw(st.sampled_from(LANES))
+    mechanism = draw(st.sampled_from(MECHANISMS))
+    depth = draw(st.integers(0, 400))
+    row = {"candidate_id": "c1", "p": draw(st.floats(0.0, 1.0)), "effect": draw(st.floats(-3.0, 3.0))}
+    if draw(st.booleans()):
+        row.update(mu=draw(st.floats(0.0, 3000.0)), phi=draw(st.floats(0.01, 1.0)))
+    if draw(st.booleans()):
+        row.update(depth=depth, alt=draw(st.integers(0, depth)))
+    raw = single_lane_input(
+        lane=lane, mechanism=mechanism, row=row, qc={"dna_rna_concordance": draw(st.floats(0.0, 1.0)), "outlier_sample": draw(st.booleans())}
+    )
+    raw["candidates"][0]["expected_fc"] = draw(st.sampled_from([None, 0.25, 0.5, 0.9]))
+    raw["candidates"][0]["s04_bin"] = draw(st.sampled_from([None, "low", "mid", "high"]))
+    power = draw(st.floats(0.0, 1.0))
+    cells = [
+        {"cell_id": cell_id, "xs": 35, "ns": 40, "xf": 1, "nf": 200, "sources_published_at": "2022-06-01"}
+        for cell_id in ("expr|LoF_NMD|cultured_fibroblast", "allelic|LoF_NMD|cultured_fibroblast", "splice|splice|cultured_fibroblast|s04_high")
+    ]
+    cal = flat_calibration(power)
+    cal["cells"] = cells if draw(st.booleans()) else []
+    return raw, cal
+
+
+@given(any_lane_case())
+def test_no_lane_and_mechanism_combination_breaks_the_invariants(case):
+    raw, cal = case
+    out = run_s07(load_bundle(raw), load_calibration(cal))
+    assert out.verdict in ("complete", "partial", "abstained", "skipped")
+    for candidate in out.candidates:
+        assert 1 / 18.7 - 1e-3 <= candidate.lr <= 18.7 + 1e-9
+        if candidate.mechanism in ("GoF_DN", "unknown"):
+            assert candidate.lr == 1.0
+        for lane in candidate.lanes:
+            assert lane.lr >= 1.0 or (lane.outcome == "no_hit" and lane.calibrated)  # only a calibrated clean result can lower an LR
+    assert sum(c.posterior for c in out.candidates) + out.nota_posterior == pytest.approx(1.0, abs=5e-3)
+    assert lint_tree(out.to_json_dict()) == []
+    for abstention in out.abstentions:
+        assert abstention.reason in ("below_threshold", "no_evidence_found", "input_out_of_domain") and abstention.code.startswith("S07-ABSTAIN-")
