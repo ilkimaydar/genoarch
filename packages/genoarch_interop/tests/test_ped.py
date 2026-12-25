@@ -1,5 +1,6 @@
 """PED intake: one family, at most 12 people, pseudonymised, proband named or unique."""
 import json
+import re
 
 import pytest
 from genoarch_interop import PED_CODES, read_ped
@@ -68,6 +69,12 @@ def test_a_named_proband_that_is_not_in_the_file_is_a_pedigree_error():
 def test_refusals(text, code, reason):
     r = read_ped(text)
     assert not r.ok and r.code == code and r.reason == reason and r.members == () and code in PED_CODES
+
+
+def test_no_ped_refusal_text_asks_anyone_to_send_anything():
+    # VER24-IMP77-004: the pedigree page says that nothing is sent, so the package texts that it mirrors must not ask for sending.
+    assert PED_CODES["E_PED_MULTIPLE_FAMILIES"][0] == "the rows name more than one family; give one family per case"
+    assert [code for code, (text, _) in PED_CODES.items() if re.search(r"\bsend", text, re.I)] == []
 
 
 def test_twelve_people_are_accepted_and_thirteen_refused():
