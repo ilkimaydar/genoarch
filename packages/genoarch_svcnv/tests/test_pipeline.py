@@ -13,6 +13,7 @@ from genoarch_svcnv.constants import RUBRIC_SENTENCE
 from genoarch_svcnv.dosage import load_dosage_snapshot
 from genoarch_svcnv.envelope import to_stage_result
 from genoarch_svcnv.example import run_example
+from genoarch_svcnv.licence import licence_gate
 
 from ._helpers import EXAMPLES, bundle, row, spec_example, vcf
 
@@ -182,6 +183,20 @@ def test_licence_gate_refuses_an_uncleared_resource_and_accepts_a_recorded_decis
     assert denied["abstentions"][0]["reason"] == "licence_forbids" and denied["events"] == []
     allowed = analyse(replace(b.inp, decisions={"clingen_dosage": "D-S20-1"}), b.files, genes=b.genes, dosage=real)
     assert allowed["verdict"] == "partial" and allowed["events"] and allowed["resources"][0]["name"] == "dosage snapshot"
+
+
+@pytest.mark.parametrize("label", ["refused", "no", "denied by counsel", "false", "D-S20-2"])
+def test_only_the_decision_named_in_the_policy_opens_the_gate(label):
+    """A label that is not the policy row's own decision (a refusal, or another resource's decision) leaves the gate shut."""
+    assert licence_gate("clingen_dosage", {"clingen_dosage": label}).allowed is False
+    assert licence_gate("clingen_dosage", {"clingen_dosage": "D-S20-1"}).allowed is True
+    assert licence_gate("clingen_dosage", {}).allowed is False and licence_gate("clingen_dosage", None).allowed is False
+
+
+def test_a_resource_whose_policy_row_names_no_decision_cannot_be_opened_by_a_label():
+    assert licence_gate("mane_genes", {"mane_genes": "D-S20-1"}).allowed is False and licence_gate("dgv", {"dgv": "anything"}).allowed is False
+    assert licence_gate("strchive", None).allowed is True  # usable without a decision (data CC BY 4.0)
+    assert licence_gate("synthetic_dosage", None).allowed is True
 
 
 def test_a_refused_frequency_table_is_skipped_and_reported():
