@@ -1,5 +1,6 @@
 """Vocabularies, exact texts and the validation rules of the contract models (SB12 sections 2 and 5, S15 section 2)."""
 
+import json
 from datetime import datetime, timezone
 
 import pytest
@@ -153,3 +154,26 @@ def test_digest_and_keys_are_stable_and_normalised():
 
 def test_block_models_registry_covers_the_six_blocks():
     assert set(models.BLOCK_MODELS) == set(vocab.BLOCK_STAGES)
+
+
+def test_generated_schemas_describe_the_golden_output_and_the_example_input(example_input):
+    jsonschema = pytest.importorskip("jsonschema")
+    from pathlib import Path
+
+    from genoarch_translation import schemas
+
+    golden = json.loads((Path(__file__).resolve().parents[1] / "examples" / "golden" / "dossier.golden.json").read_text(encoding="utf-8"))
+    jsonschema.validate(golden, schemas.dossier_schema())
+    jsonschema.validate(example_input, schemas.input_schema())
+    for block in example_input["sub_blocks"]:
+        jsonschema.validate(block, schemas.block_schema(block["stage"]))
+    assert schemas.dossier_schema()["additionalProperties"] is False
+
+
+def test_a_generated_schema_rejects_a_forbidden_extra_field():
+    jsonschema = pytest.importorskip("jsonschema")
+    from genoarch_translation import schemas
+
+    bad = {"value": 1, "unit": "u", "prov": ["pin:1"], "label": "derived", "dose": 5}
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(bad, schemas.dossier_schema()["$defs"]["Measured"])

@@ -52,6 +52,7 @@ To see a refusal, change `retrieval[0].direction_match` in a copy of the input t
 | `build_s15b` ... `build_s15g` | The six blocks from a `BlockCase` and a snapshot or table the runner step fetched |
 | `issue_plan(block)`, `handoff_block(...)`, `route_person_question(text)` | 15g release gate, the hand-off brief, the router for a question about a named person |
 | `Egress(transport=None).send(payload, dest)` | The outbound guard: ten closed keys, value shapes, no variant or sequence, a digest for each query |
+| `schemas.dossier_schema()`, `input_schema()`, `block_schema(stage)` | JSON Schemas generated from the models; a test validates the golden output and the example input against them |
 | `lint_tree(doc, scope=None, blocks=False)` | The wording and field-name lint (stand-in, see below) |
 | `build_abstention_ledger(envelopes)`, `check_ledger(envelopes, ledger)` | The two-pass ledger and its equality check |
 | `run_checks`, `check_sources_and_dates` | The twelve checks and the source-and-date check on a dossier document |
@@ -59,7 +60,7 @@ To see a refusal, change `retrieval[0].direction_match` in a copy of the input t
 
 Modules: `vocab` (closed vocabularies), `texts` (every fixed text, copied by script from the specification files), `models` (the block contracts),
 `inputs` (input shims), `builders`, `landscape`, `ledger`, `questions` and `questions_data`, `dossier` (intake and output models), `checks`, `assemble`,
-`render`, `audit`, `egress`, `lint`, `keys`.
+`render`, `audit`, `schemas`, `egress`, `lint`, `keys`.
 
 ## Integration shims
 
