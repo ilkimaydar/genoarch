@@ -160,6 +160,7 @@ def test_as_of_picks_the_newest_snapshot_not_later_and_refuses_before_the_first(
         text.replace("GENE_A\t9000001\t3p26.1\tchr3:1050001-1070000\t3", "GENE_A\t9000001\t3p26.1\tchr3:1050001-1070000\t0"),
         version="v-later",
         released="2026-12-20",
+        synthetic=True,
     )
     inp = b.inp
     pick_old = analyse(replace(inp, as_of="2026-12-10"), b.files, genes=b.genes, dosage=[b.dosage[0], later])
@@ -205,7 +206,7 @@ def test_an_empty_gene_table_is_an_input_error_not_a_score():
     b = bundle()
     assert analyse(b.inp, b.files, genes=b.genes, dosage=b.dosage)["events"]
     with pytest.raises(InputError, match="gene table"):
-        analyse(b.inp, b.files, genes=GeneTable([]), dosage=b.dosage)
+        analyse(b.inp, b.files, genes=GeneTable([], resource_id="synthetic_genes"), dosage=b.dosage)
 
 
 def test_a_refused_frequency_table_is_skipped_and_reported():
@@ -244,8 +245,10 @@ def test_dropped_records_and_unbuilt_kinds_make_the_verdict_partial_and_are_repo
 
 
 def test_nothing_usable_is_partial_not_complete():
+    # VER11-013: nothing usable used to return "partial" with no reason; it now abstains with a reason (still never "complete"; see test_no_calls_abstains.py)
     out = variant(files={"synthetic_sv.vcf": vcf(row(filt="q10"))})
-    assert out["events"] == [] and out["verdict"] == "partial" and out["shortlist"] == []
+    assert out["events"] == [] and out["verdict"] == "abstained" and out["verdict"] != "complete" and out["shortlist"] == []
+    assert [a["code"] for a in out["abstentions"]] == ["NO_CALLS"]
 
 
 def test_breakend_pair_becomes_one_complex_event():

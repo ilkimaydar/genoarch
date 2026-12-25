@@ -10,11 +10,14 @@ loudly instead of passing as free text. An abstention is never turned into a res
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Any, Optional
+from typing import TYPE_CHECKING, Any, Optional
 
 from genoarch_interop import ConversionError, convert_to_abstention
 
 from .constants import CODE_REASONS, MESSAGES, RESOLVES
+
+if TYPE_CHECKING:  # the result type of `convert_to_abstention`; it is not exported at the top of the interop package
+    from genoarch_interop.abstention import Converted
 
 
 def _points(hundredths: int) -> str:
@@ -44,7 +47,7 @@ def make_abstention(code: str, *, event: Optional[str] = None, extra_resolves: S
     return out
 
 
-def to_platform(item: dict[str, Any]):
+def to_platform(item: dict[str, Any]) -> "Converted":
     """The platform `Abstention` (or `Denial` for LICENCE_DENIED) for an S20 abstention, through `genoarch_interop.convert_to_abstention`.
 
     The S20 codes are passed as the code table, so they convert; `UNKNOWN_FIELDS_IGNORED` in the notes only reports the S20 fields (`event`, `text`) the

@@ -42,20 +42,29 @@ def load_example(path: Path) -> ExampleBundle:
     inp = S20Input.from_dict(wrapper["input"])
     files = {name: (folder / name).read_text(encoding="utf-8") for _kind, name in inp.files}
     tables = wrapper["tables"]
-    genes = GeneTable.from_text((folder / tables["genes"]).read_text(encoding="utf-8"), source="SYNTHETIC toy table")
+    genes = GeneTable.from_text((folder / tables["genes"]).read_text(encoding="utf-8"), source="SYNTHETIC toy table", resource_id="synthetic_genes")
     dosage = [
         load_dosage_snapshot(
             (folder / item["file"]).read_text(encoding="utf-8"),
             version=item["version"],
             released=item["released"],
             region_text=(folder / item["regions"]).read_text(encoding="utf-8") if item.get("regions") else None,
+            synthetic=True,
         )
         for item in tables["dosage"]
     ]
     freq_spec = tables.get("frequency")
-    frequency = ReplayFrequencySource.from_text((folder / freq_spec["file"]).read_text(encoding="utf-8"), freq_spec["dataset"]) if freq_spec else None
+    frequency = (
+        ReplayFrequencySource.from_text((folder / freq_spec["file"]).read_text(encoding="utf-8"), freq_spec["dataset"], resource_id="synthetic_gnomad_sv")
+        if freq_spec
+        else None
+    )
     rec_spec = tables.get("recurrent")
-    recurrent = RecurrentTable.from_text((folder / rec_spec["file"]).read_text(encoding="utf-8"), rec_spec["version"]) if rec_spec else None
+    recurrent = (
+        RecurrentTable.from_text((folder / rec_spec["file"]).read_text(encoding="utf-8"), rec_spec["version"], resource_id="synthetic_recurrent_regions")
+        if rec_spec
+        else None
+    )
     return ExampleBundle(inp, files, genes, dosage, frequency, recurrent, wrapper["input"])
 
 

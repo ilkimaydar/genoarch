@@ -1,0 +1,180 @@
+{
+  "$comment": "Written for JSON Schema draft 2020-12. No $schema URL is kept here because the package scan refuses URL-shaped text: pass Draft202012Validator explicitly.",
+  "title": "S20Output",
+  "description": "The S20 output record (S20 section 2) as the package emits it, with the stage fields the spec's list leaves out (stage, label, notice, case_id, as_of, unranked_events, limits). The top level names the required fields and stays open to later additions; the event, abstention and ledger items are typed where the spec fixes them. tests/test_json_schemas.py checks both shipped golden outputs and every verdict against it.",
+  "type": "object",
+  "required": ["stage", "label", "notice", "case_id", "as_of", "verdict", "abstentions", "resources", "qc", "events", "repeats", "gene_alleles", "handoffs", "shortlist", "unranked_events", "risk_ledger", "graph_edges", "limits"],
+  "properties": {
+    "stage": {"const": "S20"},
+    "label": {"const": "research triage"},
+    "notice": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "as_of": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "verdict": {"enum": ["complete", "partial", "abstained"]},
+    "abstentions": {"type": "array", "items": {"$ref": "#/$defs/abstention"}},
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "version"],
+        "properties": {
+          "name": {"type": "string"},
+          "version": {"type": "string"},
+          "released": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "qc": {
+      "type": "object",
+      "required": ["build", "counts", "checks"],
+      "properties": {
+        "build": {
+          "type": "object",
+          "required": ["determined", "source", "verified", "tier_cap"],
+          "properties": {
+            "declared": {"type": ["string", "null"]},
+            "determined": {"type": ["string", "null"]},
+            "source": {"type": "string"},
+            "verified": {"type": "boolean"},
+            "tier_cap": {"type": ["string", "null"]}
+          }
+        },
+        "counts": {
+          "type": "object",
+          "required": ["records", "sv", "cnv", "dropped"],
+          "properties": {
+            "records": {"type": "integer", "minimum": 0},
+            "sv": {"type": "integer", "minimum": 0},
+            "cnv": {"type": "integer", "minimum": 0},
+            "dropped": {"type": "integer", "minimum": 0}
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {"type": "object", "required": ["metric", "value", "state"], "properties": {"metric": {"type": "string"}, "state": {"type": "string"}}}
+        }
+      }
+    },
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "repeats": {"type": "array", "items": {"type": "object"}},
+    "gene_alleles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gene", "event", "effect", "zygosity"],
+        "properties": {"gene": {"type": "string"}, "event": {"$ref": "#/$defs/event_id"}, "effect": {"type": "string"}, "zygosity": {"type": "string"}}
+      }
+    },
+    "handoffs": {
+      "type": "object",
+      "required": ["to_S03", "to_step4"],
+      "properties": {
+        "to_S03": {"type": "array", "items": {"type": "object", "required": ["event", "gene", "variant"], "properties": {"event": {"$ref": "#/$defs/event_id"}}}},
+        "to_step4": {"type": "array", "items": {"$ref": "#/$defs/event_id"}}
+      }
+    },
+    "shortlist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["event", "rank", "score", "why"],
+        "properties": {"event": {"$ref": "#/$defs/event_id"}, "rank": {"type": "integer", "minimum": 1}, "score": {"type": "number"}, "why": {"type": "string"}}
+      }
+    },
+    "unranked_events": {"type": "array"},
+    "risk_ledger": {
+      "type": "object",
+      "required": ["stage", "alpha_spent", "guarantee", "n_cal", "strata"],
+      "properties": {
+        "stage": {"const": "S20"},
+        "alpha_spent": {"type": "number"},
+        "guarantee": {"type": "string"},
+        "n_cal": {"type": "integer", "minimum": 0},
+        "strata": {"type": "array", "items": {"type": "object", "required": ["stratum", "events"], "properties": {"stratum": {"type": "string"}, "events": {"type": "integer", "minimum": 1}}}}
+      }
+    },
+    "graph_edges": {
+      "type": "array",
+      "items": {"type": "object", "required": ["from", "to", "type", "stage", "source", "date"], "properties": {"stage": {"const": "S20"}}}
+    },
+    "limits": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "event_id": {"type": "string", "pattern": "^sv-(?:[0-9]{1,2}|X|Y|MT)-[0-9]+-[0-9]+-[A-Z]{3}$"},
+    "resolves_with_item": {"type": "object", "required": ["action", "text"], "properties": {"action": {"type": "string"}, "text": {"type": "string"}}},
+    "abstention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "reason", "message", "resolves_with"],
+      "properties": {
+        "event": {"$ref": "#/$defs/event_id"},
+        "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+        "reason": {"type": "string"},
+        "message": {"type": "string", "minLength": 1},
+        "resolves_with": {"type": "array", "items": {"$ref": "#/$defs/resolves_with_item"}}
+      }
+    },
+    "interval": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+    "event": {
+      "type": "object",
+      "required": ["id", "type", "size", "ci", "genes", "origin", "freq", "dosage", "cnv"],
+      "properties": {
+        "id": {"$ref": "#/$defs/event_id"},
+        "type": {"enum": ["DEL", "DUP", "INV", "INS", "BND", "CNV"]},
+        "size": {"type": "integer", "minimum": 0},
+        "ci": {"type": "object", "required": ["pos", "end"], "properties": {"pos": {"$ref": "#/$defs/interval"}, "end": {"$ref": "#/$defs/interval"}}},
+        "genes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["symbol", "part"],
+            "properties": {"symbol": {"type": "string"}, "part": {"enum": ["whole", "5p", "3p", "intragenic", "breakpoint_intragenic"]}}
+          }
+        },
+        "origin": {"type": "string"},
+        "freq": {
+          "type": "object",
+          "required": ["dataset", "state", "matches"],
+          "properties": {
+            "dataset": {"type": ["string", "null"]},
+            "state": {"enum": ["COMMON", "RARE_OBSERVED", "ABSENT_NOT_CERTIFIED", "NOT_QUERIED"]},
+            "matches": {"type": ["integer", "null"], "minimum": 0}
+          }
+        },
+        "dosage": {"type": "object"},
+        "cnv": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["ruleset", "table_version", "reconciled_with_2021_correction", "codes", "flags", "sections", "points", "tier_rubric", "tier_stable", "call", "points_to"],
+              "properties": {
+                "ruleset": {"const": "clingen_cnv2020"},
+                "table_version": {"type": "string", "minLength": 1},
+                "reconciled_with_2021_correction": {"type": "boolean"},
+                "codes": {"type": "array", "items": {"type": "string"}},
+                "flags": {"type": "array", "items": {"type": "string"}},
+                "sections": {"type": "object"},
+                "points": {
+                  "type": "object",
+                  "required": ["auto", "user", "total", "range"],
+                  "properties": {"auto": {"type": "integer"}, "user": {"type": "integer"}, "total": {"type": "integer"}, "range": {"$ref": "#/$defs/interval"}}
+                },
+                "tier_rubric": {"enum": ["B", "LB", "VUS", "LP", "P", null]},
+                "tier_stable": {"type": "boolean"},
+                "call": {
+                  "type": "object",
+                  "required": ["status", "p_calibrated"],
+                  "properties": {"status": {"enum": ["rubric_only", "withheld"]}, "p_calibrated": {"type": "null"}}
+                },
+                "points_to": {"type": "object"},
+                "suggested_evidence": {"type": "array"}
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

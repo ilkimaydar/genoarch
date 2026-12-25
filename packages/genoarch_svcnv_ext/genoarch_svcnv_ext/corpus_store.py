@@ -57,14 +57,42 @@ class StoreRead:
     source_digest: str
 
 
+def _text(value: Any) -> bool:
+    return isinstance(value, str) and bool(value)
+
+
+def _check_case(case: Any) -> None:
+    """The keys and types the reader relies on in one case (VER23-026); a refusal names the rule, never the data."""
+    if not isinstance(case, Mapping):
+        raise StoreError("every case is an object")
+    publication, features, genes = case.get("publication"), case.get("phenotypic_features", []), case.get("genes", [])
+    if not _text(case.get("store_case_id")):
+        raise StoreError("every case has a store_case_id text")
+    if not (isinstance(publication, Mapping) and _text(publication.get("id_type")) and _text(publication.get("id"))):
+        raise StoreError("every case names its publication with an id_type text and an id text")
+    if not isinstance(case.get("disease"), Mapping):
+        raise StoreError("every case has a disease object")
+    if not isinstance(features, list) or not all(isinstance(f, Mapping) and (f.get("excluded") is True or _text(f.get("term"))) for f in features):
+        raise StoreError("phenotypic_features is a list of objects, each with a term unless it is excluded")
+    if not isinstance(genes, list) or not all(_text(g) for g in genes):
+        raise StoreError("genes is a list of texts")
+
+
 def read_store_cases(data: Mapping[str, Any]) -> StoreRead:
     """Read a SYNTHETIC store fixture (`synthetic_notice`, `release_tag`, `released_at`, `date_quality`, `cases`). Excluded features are dropped and
-    counted; so are `subject` and `notes`."""
+    counted; so are `subject` and `notes`. A missing key or a wrong type is a `StoreError` that names the rule."""
+    if not isinstance(data, Mapping):
+        raise StoreError("a store fixture is an object")
     if data.get("synthetic_notice") != SYNTHETIC_NOTICE:
         raise StoreError("a store fixture carries the synthetic_notice field")
+    for key in ("release_tag", "released_at", "date_quality"):
+        if not _text(data.get(key)):
+            raise StoreError(f"a store fixture carries {key} as a text")
     cases = data.get("cases")
     if not isinstance(cases, list) or not cases:
         raise StoreError("a store fixture holds a non-empty list of cases")
+    for case in cases:
+        _check_case(case)
     rows: list[dict[str, Any]] = []
     excluded = 0
     dropped: dict[str, int] = {}
@@ -140,6 +168,8 @@ def build_corpus(
         floor=floor,
         pub_id_type=store.pub_id_type,
     )
+    if report.n_cases == 0:  # an index with no case has no use; the pin of an empty corpus would look like a result (VER23-026)
+        raise StoreError("no case of the store has a usable term, so no corpus was built")
     return CorpusBuild(report, report.index.pin(), store, PLACEMENT[settings.corpus_handling], tuple(settings.stamp("SX3-D3")))
 
 

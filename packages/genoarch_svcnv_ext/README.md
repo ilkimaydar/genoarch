@@ -56,6 +56,8 @@ and the corpus pin (two of three cases kept; the excluded feature, age, sex and 
 - It does not call a variant class from a repeat length: a size inside a bound is a status word with `needs_confirmation`, and absence from a table is never reported as rarity or as safety.
 - The S02 to S06 and A10 packages are not edited; the changes they need are proposed diffs in `docs/impl/IMP75/PATCH_NOTES.md`.
 - Physical erasure after a consent withdrawal is not done; `retained_view` says what a purge job would keep.
+- `read_store_cases` refuses a store with a missing key or a wrong type with a `StoreError` that names the rule (never the data), and `build_corpus` refuses a build in which no case keeps a usable term (VER23-026).
+- `withdrawal_plan`, `retained_view` and `apply_withdrawal` refuse an empty case reference, and the first two refuse entries that are not ledger entries, with a `WithdrawalError` whose `code` is one of `WITHDRAWAL_CODES` (VER23-022); the message never repeats a value.
 - Outside this package's pool and not touched: S20-11 (UI), S20-15 and S20-16 (model run on the owner's compute), and the SX3 tasks other than 01, 03, 19 and 21 beyond what `genoarch_casebook` holds.
 
 ## UNVERIFIED and PICK values

@@ -19,6 +19,8 @@ PYTHONPATH=.:../genoarch_schema:../genoarch_interop:../genoarch_prov python -m g
 PYTHONPATH=.:../genoarch_schema:../genoarch_interop:../genoarch_prov python -m pytest -q -p no:cacheprovider tests
 ```
 
+`--oracle` runs the named file as Python code, so only a file inside `examples/` is accepted; `--trust-oracle` accepts another file that you trust (VER11-028).
+
 `conftest.py` also puts the sibling packages on the path, so `pytest` alone works from this folder. The test run refuses sockets (`GENOARCH_ALLOW_NETWORK=1` lifts that for a person who wants it; nothing here needs it).
 
 ## Worked example (SYNTHETIC)
@@ -64,7 +66,7 @@ a second caller's BED-like table (`synthetic_caller2.cnv.bed`, merged at recipro
 | `parse_sv_vcf`, `parse_cnv_table`, `ParseResult`, `SvCall` | VCF-SV-like and BED-like or TSV call parsers; dropped records carry a code and are counted |
 | `merge_calls`, `event_id`, `Event` | merge and de-duplicate calls at reciprocal overlap 0.8; event id `sv-<chrom>-<start>-<end>-<type>` |
 | `GeneTable`, `GeneTableError`, `gene_part` | toy gene and exon table; part vocabulary of S20 §2 (`whole`, `5p`, `3p`, `internal`, `breakpoint_intragenic`, ...) |
-| `DosageSnapshot`, `RecurrentTable`, `load_dosage_snapshot`, `dosage_flags`, `TableError` | injected dosage and recurrent-region replay tables; flags |
+| `DosageSnapshot`, `RecurrentTable`, `load_dosage_snapshot`, `dosage_flags`, `TableError` | injected dosage and recurrent-region replay tables; flags. The `synthetic` flag of `load_dosage_snapshot` and the `resource_id` of every table (`GeneTable`, `ReplayFrequencySource`, `RecurrentTable`) have no default (VER11-012): a fixture says that it is one, and any id that does not start with `synthetic` goes through the licence gate |
 | `SnapshotRef`, `resolve_snapshot`, `AsOfRefused` | as-of resolver: newest snapshot not later than the date; refuses before the first |
 | `ReplayFrequencySource`, `frequency_state` | frequency states `COMMON`, `RARE_OBSERVED`, `ABSENT_NOT_CERTIFIED` from an injected table |
 | `score`, `score_event`, `tier`, `points_to` | rubric engine in integer hundredths, interval scoring at the nominal call and four breakpoint corners |
@@ -108,7 +110,7 @@ normalisation, `convert_to_abstention`), `genoarch_prov` (`ProvenanceLog`, `veri
 
 | Task | Status | Reason |
 | --- | --- | --- |
-| S20-01 | PARTIAL | event id, typed models, strict input validation and fixtures from `S20_examples/`; no JSON Schema files are shipped |
+| S20-01 | BUILT | event id, typed models, strict input validation, fixtures from `S20_examples/` and two JSON Schema files in `schemas/` (IMP88; edited, unverified): `s20_input.schema.json` restates `S20Input.from_dict`, `s20_output.schema.json` names the required output fields and types the event, abstention and ledger items; `tests/test_json_schemas.py` pins both to the code constants and needs `jsonschema` (skipped when it is absent). An identifier-shaped case id or citation and a repeated file name are not expressible in a schema and stay checks of `from_dict`; the output schema stays open at the top level and inside `dosage`, `sections` and `points_to` |
 | S20-02 | PARTIAL | build from header lengths only (`verified: false`, `tier_cap: B`) and a local `S02Sex`; no S02 routing, `counts.sv` or `permits` edit |
 | S20-03 | NOT BUILT | contract edits to S03 to S06 are owner decision D-S20-6; those step packages do not exist here |
 | S20-04 | BUILT | VCF and BED or TSV parsers, intervals, breakend pairing, seeded fuzz tests |
@@ -130,8 +132,9 @@ normalisation, `convert_to_abstention`), `genoarch_prov` (`ProvenanceLog`, `veri
 | Where | Spec wording | Here |
 | --- | --- | --- |
 | `S20_worked_example.synthetic.json`, `output.handoffs.to_S03` vs S20 §2 | a single sentence string | a list of objects (`event`, `variant`, `gene`, `from_model`, `relabel`, `flag`) |
-| same file, `input.pedigree` vs S20 §2 `pedigree?: PED` | prose: "trio; proband affected, ..." | a roles map to sample names (shim) |
+| same file, `input.pedigree` vs S20 §2 `pedigree?: PED` | prose: "trio; proband affected, ..." | a roles map to sample names (shim); the input schema and `from_dict` both refuse the prose form (`tests/test_json_schemas.py`) |
 | same file, `abstentions[].resolves_with[].action` vs `genoarch_schema.ResolveWith` | free text | a lower-case token plus `text`; the platform's closed token list was not read (UNVERIFIED) |
+| S20 §5 abstention table vs a file set that yields no call | four codes, none for an empty result | `NO_CALLS` with the A10 reason `no_evidence_found` (a PICK, UNVERIFIED as a decision, VER11-013): header-only, all-dropped or only unbuilt kinds give verdict `abstained`, not `partial` |
 | same file, `risk_ledger.stratum` | one string | `strata`, a list with an event count each, because a run holds several strata |
 | S20 §4.1 "Merging callers is upstream" vs the task brief | merging is upstream of S20 | callers are merged here at overlap 0.8 (the task asks for it); if upstream also merges, the second pass finds nothing to merge |
 

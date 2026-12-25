@@ -65,7 +65,9 @@ def test_case_files_carry_the_header_and_a_synthetic_case_label(name):
 @pytest.mark.parametrize("folder, name, original", COPIES, ids=[c[1] for c in COPIES])
 def test_copies_of_the_spec_files_are_byte_identical(folder, name, original):
     if SPEC_DIR is None or not SPEC_DIR.is_dir():
-        pytest.skip("GENOARCH_SPEC_DIR is not set, or it holds no S20_examples folder")
+        pytest.skip("GENOARCH_SPEC_DIR is not set, or it holds no S20_examples folder; it must name the planning `stages` folder, which contains S20_examples/")
+    if not (SPEC_DIR / original).is_file():
+        pytest.skip(f"GENOARCH_SPEC_DIR must name the planning `stages` folder, whose S20_examples/ folder holds {original}; this folder does not (VER26-002)")
     assert (folder / name).read_bytes() == (SPEC_DIR / original).read_bytes()
 
 

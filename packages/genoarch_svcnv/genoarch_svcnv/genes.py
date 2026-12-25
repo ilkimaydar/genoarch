@@ -63,7 +63,7 @@ def _int(text: str, line_no: int, what: str) -> int:
 class GeneTable:
     """Genes by contig with an interval index. Build with `GeneTable.from_text`."""
 
-    def __init__(self, genes: list[Gene], source: str = "injected", resource_id: str = "synthetic_genes", digest: Optional[str] = None):
+    def __init__(self, genes: list[Gene], source: str = "injected", *, resource_id: str, digest: Optional[str] = None):
         self.genes = sorted(genes, key=lambda g: (g.chrom, g.start, g.end, g.symbol))
         self.source = source
         self.resource_id = resource_id
@@ -75,8 +75,11 @@ class GeneTable:
         self.by_symbol = {gene.symbol: gene for gene in self.genes}
 
     @classmethod
-    def from_text(cls, text: str, source: str = "injected", resource_id: str = "synthetic_genes") -> "GeneTable":
-        """Read tab-separated rows: symbol, gene_id, chrom, start, end, strand, cds_start, cds_end, biotype, pathogenic_in_last_exon, exons (`a-b;c-d`)."""
+    def from_text(cls, text: str, source: str = "injected", *, resource_id: str) -> "GeneTable":
+        """Read tab-separated rows: symbol, gene_id, chrom, start, end, strand, cds_start, cds_end, biotype, pathogenic_in_last_exon, exons (`a-b;c-d`).
+
+        `resource_id` has no default (VER11-012): an id that starts with `synthetic` marks a fixture and passes the licence gate, any other id is checked.
+        """
         genes: list[Gene] = []
         for line_no, raw in enumerate(text.split("\n"), 1):
             line = raw.rstrip("\r")
@@ -100,7 +103,7 @@ class GeneTable:
             genes.append(Gene(symbol, gene_id, chrom, gs, ge, strand, cds[0], cds[1], biotype, last_exon == "true", tuple(exons)))
         if len({g.symbol for g in genes}) != len(genes):
             raise GeneTableError("duplicate gene symbol")
-        return cls(genes, source, resource_id, hashlib.sha256(text.encode("utf-8")).hexdigest())
+        return cls(genes, source, resource_id=resource_id, digest=hashlib.sha256(text.encode("utf-8")).hexdigest())
 
     def overlapping(self, chrom: str, start: int, end: int) -> list[Gene]:
         """Genes whose span shares at least one base with the closed interval, sorted by (start, symbol)."""
