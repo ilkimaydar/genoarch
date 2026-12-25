@@ -1,0 +1,41 @@
+{
+  "columns": [
+    {
+      "name": "row",
+      "source": "row_number"
+    },
+    {
+      "name": "gene_symbol",
+      "source": "item.gene_symbol"
+    },
+    {
+      "name": "variant_hgvsg",
+      "source": "item.variant"
+    },
+    {
+      "name": "condition_mondo",
+      "source": "item.condition.mondo"
+    },
+    {
+      "name": "allele_origin",
+      "source": "item.allele_origin"
+    },
+    {
+      "name": "classification_as_signed",
+      "source": "signoff.acmg_class"
+    }
+  ],
+  "hash": "sha256:1f0a239b1f0898a30060b07c48bf2dfc6ba604b60c59a11c0dc205b2ff7ec891",
+  "header_comment": "# SYNTHETIC. Column names are placeholders, NOT any archive's template (template UNVERIFIED).",
+  "name": "ext_clinvar_draft.synthetic.tsv",
+  "pin": {
+    "date_quality": "observed",
+    "pin_id": 91,
+    "published_at": "2026-12-25",
+    "resource": "archive_template_placeholder",
+    "version_label": "UNVERIFIED"
+  },
+  "retrieved_on": "2026-12-25",
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "terms_recorded_by_person": false
+}
