@@ -105,7 +105,7 @@ Not without help. Five direct hand-offs between steps are refused, and small ada
 It marks a choice that a specification left to the project owner and that nobody has confirmed. The package builds the recommended default and labels its output. A default is not a result and not a tested choice.
 
 ### What do ABSTAINED and SKIPPED mean?
-ABSTAINED means that a step gave no answer on purpose, and SKIPPED means that it was not run. The hand-off package uses ABSTAINED by default for steps 12 and 13, which have no package, and the specification text says SKIPPED. The owner has not confirmed either word.
+ABSTAINED means that a step gave no answer on purpose, and SKIPPED means that it was not run. The hand-off package uses ABSTAINED by default for steps 12 and 13, which its README says have no package, and the specification text says SKIPPED. The owner has not confirmed either word.
 
 ### What does NOT_CALIBRATED_V0 mean?
 It is a fixed word in the output of the intake triage. It means that the triage rules have not been fitted to data or checked against outcomes. It is separate from the Step 1 confidence, which has a fitted temperature and the strict figures beside it.

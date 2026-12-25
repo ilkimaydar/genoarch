@@ -83,7 +83,7 @@ Files that show it: `packages/genoarch_schema/genoarch_schema/intake.py` (the fi
 
 ### Two steps have no package
 
-Steps 12 and 13 have no package. The hand-off package marks them with a stub status. The default stub status is ABSTAINED, and the specification text says SKIPPED. Both are choices that the owner has not confirmed. Files that show it: `packages/genoarch_handoff_target/genoarch_handoff_target/settings.py` and `packages/genoarch_handoff_target/README.md`.
+The README of the hand-off package says that steps 12 and 13 have no package. That package marks them with a stub status. The default stub status is ABSTAINED, and the specification text says SKIPPED. Both are choices that the owner has not confirmed. Files that show it: `packages/genoarch_handoff_target/genoarch_handoff_target/settings.py` and `packages/genoarch_handoff_target/README.md`.
 
 ## Nothing reproduced by a person yet
 
