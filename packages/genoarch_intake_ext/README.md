@@ -131,7 +131,7 @@ All five sit in `AdapterPolicy` (`policy.py`), are stamped into every assessment
 - It does not write the Phenopacket exporter or importer (task 7), the browser form (task 12), the compliance review (task 13), the field help (task 16) or
   the panel-masking simulation (task 17).
 - It does not edit S05, the CI workflows, the Makefile or the tracker. Those are proposed diffs in `docs/impl/IMP54/PATCH_NOTES.md`.
-- It is not calibrated: `calibration` stays `NOT_CALIBRATED_V0`.
+- It is not calibrated: `calibration` stays `NOT_CALIBRATED_V0`, and `IntakeAssessment.calibration` carries that label in every assessment (copied from the shipped triage result; no other value is accepted).
 
 ## UNVERIFIED and owner decisions
 

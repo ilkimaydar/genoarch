@@ -42,6 +42,7 @@ class IntakeAssessment(StrictModel):
 
     format: Literal["genoarch-intake-assessment/1"] = FORMAT
     notice: str = NOTICE
+    calibration: Literal["NOT_CALIBRATED_V0"] = "NOT_CALIBRATED_V0"  # S19 sections 2 and 5: the stage is not calibrated (VER19-002)
     synthetic_notice: Optional[str] = None  # set by `assess_document`, which reads only forms that carry it
     verdict: Literal["READY", "READY_WITH_LIMITS", "HOLD"]
     abstention: Optional[TriageAbstention]
@@ -76,6 +77,7 @@ def assess(
     else:
         open_requests, suppressed = partition_requests(result, build_ledger(case, intake, result, list(declines)))
     return IntakeAssessment(
+        calibration=result.calibration,
         verdict=result.verdict,
         abstention=result.abstention,
         intake_supplied=result.intake_supplied,
