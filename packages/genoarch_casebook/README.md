@@ -144,6 +144,6 @@ The audit event kinds used for lookup, render, append and refusal (`stage_succee
 
 ## Tests
 
-`python -m pytest -q packages/genoarch_casebook` runs on Python 3.12 and 3.13 in well under a minute with no network, browser, GPU or environment variable. Every public function has a unit test,
+`python -m pytest -q packages/genoarch_casebook` runs on Python 3.12 and 3.13 with no network, browser, GPU or environment variable; it took about 20 seconds on a quiet machine and 50 to 70 seconds on a heavily loaded one. Every public function has a unit test,
 every rule has a negative test, the three rows have golden-file tests, and `tests/test_properties.py` holds the hypothesis tests (skipped when hypothesis is absent). Set `GENOARCH_SPEC_DIR` to the
 specification's `SX3_examples` folder to compare the example copies with the originals.

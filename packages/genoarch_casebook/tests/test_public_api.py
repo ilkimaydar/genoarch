@@ -96,3 +96,15 @@ def test_a_status_source_is_any_callable_that_takes_one_reference():
     assert callable(StatusSource) or inspect.isclass(StatusSource)
     parameters = list(inspect.signature(StatusSource.__call__).parameters)
     assert parameters == ["self", "source"]  # one public identifier and nothing from the case
+
+
+def test_helper_functions_sha256_text_hex_entry_to_body_and_normalise():
+    import hashlib
+
+    from genoarch_casebook.entries import entry_to_body, parse_entry, sha256_text_hex
+    from genoarch_casebook.lint import normalise
+
+    assert sha256_text_hex("ab") == hashlib.sha256(b"ab").hexdigest()
+    entry = add_hypothesis(new_ledger())
+    assert entry_to_body(parse_entry(entry)) == entry and "supersedes" not in entry_to_body(parse_entry(entry))  # optional nulls are left out
+    assert normalise("\uff21\uff22\u200bC d") == "abc d"  # full-width letters fold to ASCII, zero-width characters go, case is lowered
