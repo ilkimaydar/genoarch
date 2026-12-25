@@ -1,0 +1,2 @@
+dataset_id	name	kind	series	release_or_version	release_date	licence	licence_class	cost	commercial_use	status	verified_on	verified_by	genome_build	pins
+SYN-E01	SYNTHETIC exon table	data	syn-exons	syn-0	2026-12-25	SYNTHETIC test asset	OPEN_CC0	FREE	YES	VERIFIED_OPEN	2026-12-25	SYNTHETIC	GRCh38	exons.tsv|f12a0d7f12ffc3120b9c2f9124d4843f1dc852f325a9e04a43e0ef9cc8dd9db6|631

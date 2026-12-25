@@ -1,0 +1,15 @@
+{
+ "rows": [
+  {
+   "gene": "SYN_GENE_A",
+   "stated_min_depth": 10,
+   "status": "adequate"
+  },
+  {
+   "gene": "SYN_GENE_C",
+   "stated_min_depth": null,
+   "status": "not_covered"
+  }
+ ],
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}
