@@ -13,12 +13,12 @@ no cut-off of its own). A stated level always wins, a banded level is marked as 
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from datetime import date
 from typing import Any, Mapping, Optional, Sequence
 
 from genoarch_curation import BridgeInput, PointTables, bridge
 from genoarch_curation.shims import TOKEN
 
+from .cspec import _day
 from .settings import DEFAULT_SETTINGS, ExtSettings
 from .wording import RUO_NOTICE, abstention
 
@@ -39,10 +39,8 @@ class Transcription:
     pm3: Mapping[int, float] = field(default_factory=dict)
 
     def complete(self) -> bool:
-        """True when the person, the source and the day are all stated in their allowed forms."""
-        try:
-            date.fromisoformat(self.transcribed_on)
-        except (TypeError, ValueError):
+        """True when the person, the source and the day are all stated in their allowed forms (the day as YYYY-MM-DD, on every interpreter)."""
+        if _day(self.transcribed_on) is None:
             return False
         return all(isinstance(v, str) and TOKEN.match(v) for v in (self.transcriber_ref, self.citation_ref))
 

@@ -11,17 +11,23 @@ import subprocess
 import sys
 
 import pytest
-from genoarch_connectors import ReplayTransport
+from genoarch_connectors import ReplayTransport, fetch
+from genoarch_connectors.errors import ParseError
+from genoarch_connectors.fixtures_io import SYNTHETIC, Fixture
+from genoarch_connectors.wire import Response
 from genoarch_curation import BridgeInput, PointTables, S03Variant, bridge, score_variants
 from genoarch_evidence_ext import (
     ConstraintRow,
+    CspecSpecifications,
     HaploRow,
     ReleaseInfo,
+    Transcription,
     choose_release,
     draft_case_evidence,
     gene_context,
     retrieve_splice_scores,
     review_output,
+    synthetic_response_body,
 )
 
 from .helpers import AS_OF, PACKAGE, accepted_workspace, clock, example_doc, splice_transport
@@ -118,3 +124,40 @@ def test_ver21_021_the_readme_command_runs_as_written_from_the_repository_root_a
     )
     assert done.returncode == 0 and done.stderr == b""
     assert done.stdout == (PACKAGE / "examples" / "example_output.golden.txt").read_bytes()
+
+
+# ---- IMP84-N01: the day of a transcription and the date of a listed specification are read only as YYYY-MM-DD (same class as VER21-001 and VER21-012) ----
+NOT_A_YYYY_MM_DD_DAY = ["20261201", "2026-W49-1", "2026-12-1", " 2026-12-01", "2026-12-01T00:00", "not a day", ""]
+
+
+@pytest.mark.parametrize("day", NOT_A_YYYY_MM_DD_DAY)
+def test_imp84_n01_a_transcription_day_must_be_written_yyyy_mm_dd(day):
+    assert Transcription("rev_A", "SYN-CITE-1", day, {"L_high": 4}, {}, {}).complete() is False
+
+
+def test_imp84_n01_a_transcription_written_yyyy_mm_dd_is_complete():
+    assert Transcription("rev_A", "SYN-CITE-1", "2026-12-01", {"L_high": 4}, {}, {}).complete() is True
+
+
+def _listed_with_date(published):
+    spec = [{"spec_id": "SYN-SPEC-1", "gene": "GENE_A", "version": "1.0", "published": published, "status": "released"}]
+    fixture = Fixture(
+        kind=SYNTHETIC,
+        fixture_id="syn_cspec_n01",
+        adapter=CspecSpecifications.name,
+        request=CspecSpecifications().build_request(gene="GENE_A"),
+        response=Response(200, (("content-type", "application/json"),), synthetic_response_body(spec)),
+        header={},
+    )
+    return fetch(CspecSpecifications(), ReplayTransport([fixture]), clock=clock, gene="GENE_A")
+
+
+@pytest.mark.parametrize("published", ["20260301", "2026-W10-1", "2026-3-1", " 2026-03-01", "2026-03-01T00:00", "not a day"])
+def test_imp84_n01_a_listed_specification_date_must_be_written_yyyy_mm_dd(published):
+    with pytest.raises(ParseError) as caught:
+        _listed_with_date(published)
+    assert str(caught.value) == "a specification date is not a day"
+
+
+def test_imp84_n01_a_listed_specification_date_written_yyyy_mm_dd_is_read():
+    assert [s.published for s in _listed_with_date("2026-03-01").specifications] == ["2026-03-01"]
