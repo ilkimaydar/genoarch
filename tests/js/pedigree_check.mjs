@@ -389,6 +389,16 @@ test("buildCaseSpecMembers names what the member has no slot for, and refuses wi
   assert.deepEqual([P.buildCaseSpecMembers(big).code, P.buildCaseSpecMembers(big).reason], ["E_CAP_PEDIGREE", "too_many_people"]);
 });
 
+// VER24-IMP77-005: the package builder (genoarch_interop) let through a loop that runs only through mothers whose father slot is empty; the page must keep refusing it
+test("a loop that runs only through mothers, every father slot empty, is an E_CYCLE and no CaseSpec members are built", () => {
+  const f = family([person("S3", null, "S1", "F", "A"), person("S1", null, "S2", "F", "N"), person("S2", null, "S1", "F", "N")], "S3");
+  const looped = P.validate(f).filter((c) => c.code === "E_CYCLE").map((c) => c.ids[0]).sort();
+  assert.deepEqual(looped, ["S1", "S2"]);
+  const r = P.buildCaseSpecMembers(f);
+  assert.deepEqual([r.ok, r.code, r.reason], [false, "E_PEDIGREE", "parent_loop"]);
+  assert.equal(r.members, undefined);
+});
+
 // ------------------------------------------------------------------ intake suggestion
 test("the intake suggestion counts affected relatives other than the proband and never guesses availability of parents", () => {
   const s = P.intakeSuggestion(demo(), P.validate(demo()));
