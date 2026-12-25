@@ -22,7 +22,7 @@ this folder. No golden file was regenerated.
    named by `GENOARCH_SPEC_DIR` lacks the file (INT09-010). Two folder layouts exist: the stages folder and the SX3 examples folder; the variable has to name the one the test reads.
 6. **Spec conflict kept as found (VER15-15).** SX3 section 2 types `reported_disease.label` as `Quoted`; the spec's own stored example holds a plain string. The package follows
    the example and says so in its README; a test pins that a label is data only. Wrapping the label would change a hashed output and is left to the owner.
-7. **Limits that remain** (see the closure table): the 0.2 Jaccard bound of the overlap check is hit by none of the three regenerated demo cases; DC-07 cannot see a name or
+7. **Limits that remain** (see the closure table): DC-07 cannot see a name or
    advice; no spec states a minimum `n` for a reliability bin; `Inbox.mark_read` sets `read_at` without the time check; `forbidden_hits` does not see a look-alike letter of
    another script or a hyphen inside a word (the accessibility claim inputs refuse non-ASCII letters for that reason).
 
