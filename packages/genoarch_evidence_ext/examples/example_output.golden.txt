@@ -1,0 +1,48 @@
+SYNTHETIC, not a real person (case SYN-0620)
+Research use only. This is research triage of evidence items. It is not a result for any person's care and gives no advice about any person.
+
+S4-04 licence gate (predictors, by licence mode)
+  open_only   used: alphamissense; denied: alphagenome, revel, spliceai
+  academic_nc used: alphamissense, revel, spliceai; denied: alphagenome
+  byo         used: alphagenome, alphamissense, revel, spliceai; denied: none
+  academic_nc dated 2026-12-11: used alphamissense; reasons NO_VERSION_BY_ASOF
+  decision S04:O1 DEFAULT_ASSUMED = no_credits_on_academic_nc
+
+S4-09 gene context (adds no points)
+  HGNC:1001: release v4.1.1 reading below_cutoff; haploinsufficiency archive 2026-06-01 score 3; adds_points false
+  HGNC:1002: release v4.1.1 reading at_or_above_cutoff; haploinsufficiency archive 2026-06-01 score 0; adds_points false
+  gnomad licence class C (share_alike); decision S04:O3 DEFAULT_ASSUMED
+
+S4-11 gene-specific specification banner (replayed list, no threshold changes)
+  found true: A gene-specific specification (SYN-SPEC-0001, version 1.0.0) is listed for GENE_A; this release shows a banner only and changes no threshold.
+  as of 2026-01-01: SPEC_NOT_YET_PUBLISHED
+
+S4-12 evidence forms (wording DRAFT_PENDING_REVIEW)
+  accepted 2, refused 0
+  conflict OPPOSED_STRONG: Strong evidence in opposite directions was entered (BS2, PS3); a reviewer decides which one stands.
+  decision S04:WORDING_REVIEW DEFAULT_ASSUMED = pending_owner_review
+
+SB4-03 splice scores through the replay transport
+  retrieval OK origin replay:SYNTHETIC pin size 293
+  1-200000100-C-T route splice_scoring evidence PP3 +1
+  open_only: SOURCE_NOT_ADMITTED
+  decision SB4:D2 DEFAULT_ASSUMED = both_enums
+
+SB4-07 G2P snapshot reader (fixture only, licence UNVERIFIED; snapshot 2026-06-01 exact)
+  HGNC:1001: moi AD, mechanism set DN,LoF
+  HGNC:1002: moi AR, mechanism set LoF
+  as of 2025-01-01: snapshot refused
+  decision SB4:D4 DEFAULT_ASSUMED = pinned_g2p_panel_files
+
+SB4-11 point tables from two transcriptions: confirmed (TRANSCRIBED_TWICE:SYN-CITE-1)
+  draft PS2 points 2 status draft level source person
+  decision SB4:D5 DEFAULT_ASSUMED = person_states_level
+
+SB4-15 curation workspace (policy single, audit rows 1)
+  hand-off to S04: 1 item, refused 0; evidence screen accepted 1
+  reviewed_by edges 1, each with an audit row hash: True
+  decisions SB4:D6 DEFAULT_ASSUMED, SB4:D7 DEFAULT_ASSUMED
+
+SB4-18 sidecar (shape only)
+  statements 1, vrs_id None, score files 0
+  seqr export: refused (EXPORT_FORMAT_NOT_READ); decision SB4:D8 DEFAULT_ASSUMED
