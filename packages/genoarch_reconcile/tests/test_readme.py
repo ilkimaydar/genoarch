@@ -13,7 +13,7 @@ MODULES = ["reconcile", "models_s05", "models_sb5", "reverse", "ontology", "next
 
 
 def test_the_readme_command_reproduces_the_golden_file(monkeypatch, capsys):
-    block = re.search(r"```\npython -m genoarch_reconcile (reconcile [^\n]+)\n```", README)
+    block = re.search(r"```\nPYTHONPATH=\S+ python -m genoarch_reconcile (reconcile [^\n]+)\n```", README)
     assert block, "the worked-example command is missing"
     monkeypatch.chdir(PACKAGE)
     assert main(shlex.split(block.group(1))) == 0

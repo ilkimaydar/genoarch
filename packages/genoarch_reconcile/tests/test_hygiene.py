@@ -185,3 +185,15 @@ def test_the_cli_runs_each_step_and_prints_sorted_json(capsys):
     printed = capsys.readouterr().out
     assert json.loads(printed) and printed == json.dumps(json.loads(printed), sort_keys=True, indent=2, ensure_ascii=False) + "\n"
     assert main(["check-examples"]) == 0
+
+
+def test_no_string_in_a_shipped_json_file_looks_like_a_personal_identifier():
+    """Uses the schema package's own detector (email, government id, record number, nine or more digits in a row); the phone test is off because
+    it also matches ISO dates."""
+    from genoarch_schema import identifier_shape
+
+    strings = []
+    for path in [*EXAMPLES.rglob("*.json"), *(PACKAGE / "tests" / "fixtures").rglob("*.json")]:
+        walk(json.loads(path.read_text(encoding="utf-8")), set(), strings)
+    assert len(strings) > 500
+    assert [s[:40] for s in strings if identifier_shape(s, phone=False)] == []

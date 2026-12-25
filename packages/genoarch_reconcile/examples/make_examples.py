@@ -50,7 +50,7 @@ RESOURCES = {
     "mondo_crosswalk": {"OMIM:154700": "MONDO:0007947", "ORPHA:558": "MONDO:0007947"},
     "pins": PINS,
     "evidence_refs": {"phenotype": "prov_event:1042", "15-1000100-C-T": "prov_event:1043", "15-1000200-G-A": "prov_event:1043",
-                      "1-2000300-T-C": "prov_event:1044", "7-100000100-C-T": "prov_event:2043", "2-200000200-G-A": "prov_event:2044"},
+                      "1-2000300-T-C": "prov_event:1044", "7-1000100-C-T": "prov_event:2043", "2-2000200-G-A": "prov_event:2044"},
 }
 CERTIFICATE = {
     "_label": LABEL, "calibration_id": "SYNTH-CAL-0001", "status": "SYNTHETIC", "training_cutoff": "2026-11-01", "temperature": 2.0, "nota_offset": 0.0,
@@ -68,9 +68,9 @@ WORKED = {
                   "diseases": [{"id": "SYNTH:0101", "name": "Synthetic recessive disease A", "posterior": 0.3},
                                {"id": "SYNTH:0102", "name": "Synthetic dominant disease B", "posterior": 0.16},
                                {"id": "SYNTH:0103", "name": "Synthetic disease C", "posterior": 0.08}]},
-    "variants": [{"id": "7-100000100-C-T", "gene": "SYNTHG101", "tier": "LP", "p_bayes": 0.9, "p_calibrated": None, "freq_state": "RARE_RESOLVED",
+    "variants": [{"id": "7-1000100-C-T", "gene": "SYNTHG101", "tier": "LP", "p_bayes": 0.9, "p_calibrated": None, "freq_state": "RARE_RESOLVED",
                   "clinvar_stars": 2, "vus_resolution": []},
-                 {"id": "2-200000200-G-A", "gene": "SYNTHG102", "tier": "VUS", "p_bayes": 0.35, "p_calibrated": None, "freq_state": "UNRESOLVED_ANCESTRY",
+                 {"id": "2-2000200-G-A", "gene": "SYNTHG102", "tier": "VUS", "p_bayes": 0.35, "p_calibrated": None, "freq_state": "UNRESOLVED_ANCESTRY",
                   "clinvar_stars": None, "vus_resolution": [{"evidence_code": "PS2/PM6", "info_gain_bits": 0.18, "p_reach_lp": 0.2}]}],
     "models": {}, "gene_moi": {"SYNTHG101": ["AR"], "SYNTHG102": ["AD"]},
 }

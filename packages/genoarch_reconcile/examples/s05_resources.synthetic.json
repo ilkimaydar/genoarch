@@ -4,8 +4,8 @@
     "1-2000300-T-C": "prov_event:1044",
     "15-1000100-C-T": "prov_event:1043",
     "15-1000200-G-A": "prov_event:1043",
-    "2-200000200-G-A": "prov_event:2044",
-    "7-100000100-C-T": "prov_event:2043",
+    "2-2000200-G-A": "prov_event:2044",
+    "7-1000100-C-T": "prov_event:2043",
     "phenotype": "prov_event:1042"
   },
   "gene_disease": [

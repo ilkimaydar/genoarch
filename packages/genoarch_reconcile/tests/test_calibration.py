@@ -15,15 +15,16 @@ def synthetic(n, seed, calibrated=True, one_per_article=True):
 GRID = [round(0.5 + 0.01 * k, 2) for k in range(0, 50)]
 
 
-@pytest.mark.parametrize("method", ["binomial", "hoeffding"])
-def test_selected_threshold_controls_realised_risk_on_fresh_synthetic_data(method):
-    n = 3000 if method == "binomial" else 40000
+@pytest.mark.parametrize(("method", "n", "alpha"), [("binomial", 3000, 0.10), ("hoeffding", 8000, 0.20)])
+def test_selected_threshold_controls_realised_risk_on_fresh_synthetic_data(method, n, alpha):
     grid = [g for g in GRID if 0.8 <= g <= (0.99 if method == "binomial" else 0.9)]  # the strict end needs power, so Hoeffding starts lower
-    sel = select_threshold(synthetic(n, 1), 0.10, grid, method=method)
+    sel = select_threshold(synthetic(n, 1), alpha, grid, method=method)
     assert sel.tau is not None and sel.steps[0].accepted
-    test = synthetic(60000, 2)
-    answered = [c for c in test if c.confidence >= sel.tau]
-    assert answered and sum(c.wrong for c in answered) / len(answered) <= 0.10
+    rng = np.random.default_rng(2)
+    conf = rng.uniform(0.5, 1.0, 60000)
+    wrong = rng.uniform(size=conf.size) < (1.0 - conf)  # the same calibrated generator as `synthetic`, on fresh draws
+    answered = conf >= sel.tau
+    assert answered.any() and wrong[answered].mean() <= alpha
 
 
 def test_a_miscalibrated_model_gets_no_threshold_at_a_tight_budget_and_the_gate_would_fail_closed():

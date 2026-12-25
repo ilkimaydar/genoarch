@@ -17,10 +17,10 @@ Specs: the platform plan's stage specs "S05 - Phenotype-genotype reconciliation"
 
 ## Run the worked example
 
-The input `examples/worked_case.input.json` is a synthetic case: one recessive gene with a single likely-pathogenic allele, a variant of uncertain significance with unresolved ancestry in a dominant gene, and a third disease with no variant. Run from the package directory with the sibling packages on `PYTHONPATH` (the repository's `conftest.py` does the same for the tests):
+The input `examples/worked_case.input.json` is a synthetic case: one recessive gene with a single likely-pathogenic allele, a variant of uncertain significance with unresolved ancestry in a dominant gene, and a third disease with no variant. Run from the package directory with `core/` and the four sibling packages on `PYTHONPATH` (`genoarch_phenotyping` imports `genoarch_core`; the package's `conftest.py` sets the same path for the tests):
 
 ```
-python -m genoarch_reconcile reconcile examples/worked_case.input.json --resources examples/s05_resources.synthetic.json --certificate examples/s05_certificate.synthetic.json
+PYTHONPATH=../../core:../genoarch_schema:../genoarch_phenotyping:../genoarch_interop:../genoarch_dag python -m genoarch_reconcile reconcile examples/worked_case.input.json --resources examples/s05_resources.synthetic.json --certificate examples/s05_certificate.synthetic.json
 ```
 
 The output equals `examples/golden/worked_case.json`. In short:
@@ -56,7 +56,7 @@ All models are closed (`extra="forbid"`, frozen). Python 3.10 syntax.
 | `genoarch_interop` | the canonical variant key check |
 | `genoarch_dag` | stage registry, runner and gate for `stages.py` |
 | `genoarch_prov` | the hash-chained provenance log; used by the tests as the runner's sink |
-| `core` ontology | optional: `OntologyView.from_core` wraps a `genoarch_core` ontology the caller passes in |
+| `genoarch_core` (`core/`) | reached through `genoarch_phenotyping`; `OntologyView.from_core` also wraps a `genoarch_core` ontology the caller passes in |
 
 Not used, with reasons: `genoarch_resources` and `genoarch_connectors` (fetching releases and files is outside this package; resources arrive as local files), `genoarch_gov` and `genoarch_privacy` (the governance gate and the egress guard sit in the workflow engine, and this package reads no network), `genoarch_qa` (its cases are not needed by these steps).
 

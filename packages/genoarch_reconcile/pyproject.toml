@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Genoarch Step 5 (S05 phenotype-genotype reconciliation) with sub-steps 5a reverse phenotyping, 5b next-best-test selection and 6a functional assay intake; research use only"
 requires-python = ">=3.10"
 # genoarch-schema, genoarch-phenotyping, genoarch-interop and genoarch-dag are the repository's own packages (packages/...), not on an index; genoarch-prov is
-# used by the tests only, and genoarch-core only through an object the caller passes in (OntologyView.from_core).
+# used by the tests only; genoarch-core (core/) is needed too, because genoarch-phenotyping imports it.
 dependencies = ["genoarch-schema>=0.1.0", "genoarch-phenotyping>=0.1.0", "genoarch-interop>=0.1.0", "genoarch-dag>=0.1.0", "pydantic>=2.5", "numpy>=1.24"]
 
 [project.optional-dependencies]
