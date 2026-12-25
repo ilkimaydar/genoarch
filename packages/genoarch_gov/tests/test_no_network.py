@@ -4,6 +4,7 @@ imports are listed, and a fresh interpreter that ran the gate has loaded no netw
 from __future__ import annotations
 
 import ast
+import json
 import socket
 import subprocess
 import sys
@@ -45,6 +46,18 @@ FORBIDDEN_MODULES = {
     "shlex",
 }
 ALLOWED_THIRD_PARTY = {"pydantic", "genoarch_schema", "jsonschema"}  # jsonschema only inside acceptance.run, and only when installed
+
+
+def imported_module_paths(path: Path) -> set[str]:
+    """Full dotted names of every absolute import in one file (``from genoarch_schema.governance import X`` gives ``genoarch_schema.governance``)."""
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    found: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            found.update(item.name for item in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+            found.add(node.module)
+    return found
 
 
 def imported_modules(path: Path) -> set[str]:
@@ -129,11 +142,22 @@ def test_the_other_entry_points_make_no_connection_attempt_either(counted, tmp_p
     assert counted.calls == 0
 
 
-def test_a_fresh_interpreter_that_ran_the_gate_has_loaded_no_network_module():
+def _fresh_interpreter_added_modules(extra_line: str = "") -> list[str]:
+    """Forbidden modules that the library added in a fresh interpreter, beyond what its own dependencies had already loaded.
+
+    Python 3.12 loads socket, select, selectors and urllib as a side effect of importing pydantic (importlib.metadata, then email.utils) and pathlib; Python 3.13
+    does not. A plain "no forbidden module is loaded" check therefore passes on 3.13 and fails on 3.12 for reasons that are not this library's. The proof is a
+    difference: import every module the library names (dependencies and standard modules), take the module list, then import the library, run the gate, and list
+    what the library itself added. A direct import anywhere in the library is still caught by the import-list test above.
+    """
+    dependencies = sorted({name for path in LIBRARY.glob("*.py") for name in imported_module_paths(path) if not name.startswith("genoarch_gov")})
     code = textwrap.dedent(
         """
-        import json, sys
+        import importlib, json, sys
         sys.path[:0] = [%r, %r]
+        for name in %r:
+            importlib.import_module(name)
+        before = set(sys.modules)
         import genoarch_gov as gov
         rec = json.load(open(%r))
         for action, ctx in (("egress", {"level": "E1"}), ("persistence", {"where": "server"}), ("model_call", {"kind": "local_only"}),
@@ -141,18 +165,30 @@ def test_a_fresh_interpreter_that_ran_the_gate_has_loaded_no_network_module():
             gov.check(rec, action, ctx)
         gov.project(rec)
         gov.verify_chain([rec])
-        bad = sorted(set(sys.modules) & %r)
-        print(json.dumps(bad))
+        %s
+        added = sorted((set(sys.modules) - before) & %r)
+        print(json.dumps(added))
         """
     ) % (
         str(PACKAGE_DIR),
         str(PACKAGE_DIR.parent / "genoarch_schema"),
+        dependencies,
         str(PACKAGE_DIR / "examples" / "sf1_cgr" / "cgr_c1_deidentified.synthetic.json"),
+        extra_line or "pass",
         FORBIDDEN_MODULES,
     )
     run = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=120)
     assert run.returncode == 0, run.stderr[-2000:]
-    assert run.stdout.strip() == "[]", run.stdout
+    return json.loads(run.stdout.strip().splitlines()[-1])
+
+
+def test_a_fresh_interpreter_that_ran_the_gate_has_loaded_no_network_module():
+    assert _fresh_interpreter_added_modules() == []
+
+
+def test_the_fresh_interpreter_check_can_fail():
+    """Negative control: a network module imported after the baseline (ftplib is on the forbidden list and is not loaded by any dependency) is reported."""
+    assert "ftplib" in _fresh_interpreter_added_modules("import ftplib")
 
 
 def test_the_clock_is_the_only_place_that_can_read_the_wall_clock_and_a_passed_value_is_used_as_given(monkeypatch):
