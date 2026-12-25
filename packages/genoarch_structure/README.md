@@ -143,5 +143,7 @@ the C1 and C2 calibration data and the tolerance targets; the tie-break and mult
 ## Tests and lint
 
 From the clone root, with a Python that has pydantic (and optionally hypothesis, jsonschema):
-`python -m pytest -q -p no:cacheprovider packages/genoarch_structure`. The sibling packages are put on the path by `conftest.py`. Python 3.10-compatible
+`python -m pytest -q -p no:cacheprovider packages/genoarch_structure`. The sibling packages are put on the path by `conftest.py`. The command line needs the four package directories on `PYTHONPATH` unless the packages are installed (from the repository root:
+`PYTHONPATH=packages/genoarch_structure:packages/genoarch_schema:packages/genoarch_prov:packages/genoarch_resources python -m genoarch_structure selfcheck`,
+which was run and prints `SUMMARY pass=53 fail=0`). Python 3.10-compatible
 syntax; ruff line length 160, rules E, F, W, I. No test needs the network.
