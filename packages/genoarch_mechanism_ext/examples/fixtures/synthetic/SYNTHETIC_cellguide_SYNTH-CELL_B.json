@@ -1,0 +1,49 @@
+{
+  "adapter": "cellguide.computational_marker_genes",
+  "fixture_format": 1,
+  "fixture_id": "synthetic-cellguide-SYNTH-CELL_B",
+  "kind": "SYNTHETIC",
+  "label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not output on real data.",
+  "plan_sections": [
+    "S06 3"
+  ],
+  "request": {
+    "body": null,
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "method": "GET",
+    "params": [],
+    "url": "https://cellguide.cellxgene.cziscience.com/SYNTH-SNAP-1/computational_marker_genes/SYNTH:CELL_B.json"
+  },
+  "request_key": "rk1:bd87934b4d8c41fe3bf3b97b7905b64b637423f8f5b451869ad0cd8af39bd6b1",
+  "response": {
+    "body": {
+      "encoding": "json",
+      "value": {
+        "marker_genes": [
+          {
+            "marker_score": 0.72,
+            "symbol": "GENE_B"
+          }
+        ]
+      }
+    },
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "status": 200
+  },
+  "synthetic": true,
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "title": "cellguide-SYNTH-CELL_B",
+  "unverified_fields": [
+    "the whole response shape: written for this package's parser, not read from the service"
+  ]
+}

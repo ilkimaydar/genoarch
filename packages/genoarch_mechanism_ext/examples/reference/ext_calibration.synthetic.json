@@ -1,0 +1,107 @@
+{
+  "_label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not output on real data.",
+  "family_residual_correlation": 0.12,
+  "label": "SYNTHETIC score-to-LLR tables for the genoarch_mechanism_ext examples",
+  "modules": {
+    "pangolin": {
+      "bins": [
+        {
+          "ci80": [
+            -0.9,
+            0.3
+          ],
+          "hi": 0.2,
+          "id": "V1",
+          "llr": -0.3,
+          "lo": null
+        },
+        {
+          "ci80": [
+            -0.2,
+            1.0
+          ],
+          "hi": 0.5,
+          "id": "V2",
+          "llr": 0.4,
+          "lo": 0.2
+        },
+        {
+          "ci80": [
+            0.8,
+            2.2
+          ],
+          "hi": 0.8,
+          "id": "V3",
+          "llr": 1.5,
+          "lo": 0.5
+        },
+        {
+          "ci80": [
+            1.8,
+            3.4
+          ],
+          "hi": null,
+          "id": "V4",
+          "llr": 2.6,
+          "lo": 0.8
+        }
+      ],
+      "family": "variant_effect",
+      "label": "SYNTHETIC hand-set table: not calibrated on any real data",
+      "module": "pangolin",
+      "n_cal": 150,
+      "unit": "largest of the four delta scores, 0 to 1"
+    },
+    "spliceai": {
+      "bins": [
+        {
+          "ci80": [
+            -0.9,
+            0.3
+          ],
+          "hi": 0.2,
+          "id": "V1",
+          "llr": -0.3,
+          "lo": null
+        },
+        {
+          "ci80": [
+            -0.2,
+            1.0
+          ],
+          "hi": 0.5,
+          "id": "V2",
+          "llr": 0.4,
+          "lo": 0.2
+        },
+        {
+          "ci80": [
+            0.8,
+            2.2
+          ],
+          "hi": 0.8,
+          "id": "V3",
+          "llr": 1.5,
+          "lo": 0.5
+        },
+        {
+          "ci80": [
+            1.8,
+            3.4
+          ],
+          "hi": null,
+          "id": "V4",
+          "llr": 2.6,
+          "lo": 0.8
+        }
+      ],
+      "family": "variant_effect",
+      "label": "SYNTHETIC hand-set table: not calibrated on any real data",
+      "module": "spliceai",
+      "n_cal": 150,
+      "unit": "largest of the four delta scores, 0 to 1"
+    }
+  },
+  "strata": {},
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

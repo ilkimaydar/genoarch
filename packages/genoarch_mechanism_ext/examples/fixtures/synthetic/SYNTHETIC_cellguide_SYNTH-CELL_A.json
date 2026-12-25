@@ -1,0 +1,53 @@
+{
+  "adapter": "cellguide.computational_marker_genes",
+  "fixture_format": 1,
+  "fixture_id": "synthetic-cellguide-SYNTH-CELL_A",
+  "kind": "SYNTHETIC",
+  "label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not output on real data.",
+  "plan_sections": [
+    "S06 3"
+  ],
+  "request": {
+    "body": null,
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "method": "GET",
+    "params": [],
+    "url": "https://cellguide.cellxgene.cziscience.com/SYNTH-SNAP-1/computational_marker_genes/SYNTH:CELL_A.json"
+  },
+  "request_key": "rk1:9f30c94786aa6320669ce97a2efe12fe3bedff3eb6de4ce99e07868f16915d4f",
+  "response": {
+    "body": {
+      "encoding": "json",
+      "value": {
+        "marker_genes": [
+          {
+            "marker_score": 0.91,
+            "symbol": "GENE_A"
+          },
+          {
+            "marker_score": 0.55,
+            "symbol": "GENE_X"
+          }
+        ]
+      }
+    },
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "status": 200
+  },
+  "synthetic": true,
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "title": "cellguide-SYNTH-CELL_A",
+  "unverified_fields": [
+    "the whole response shape: written for this package's parser, not read from the service"
+  ]
+}
