@@ -18,7 +18,7 @@ from .longread import load_case as load_long_read_case
 from .longread import run_7e
 from .methylation import load_case as load_methylation_case
 from .methylation import load_registry, run_7d
-from .models import S07Input, parse_model
+from .models import BundleInvalid, S07Input, parse_model
 
 DEFAULT_EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 
@@ -100,8 +100,12 @@ def main(argv: Optional[list[str]] = None) -> int:
         text, output = worked_example(args.examples)
         sys.stdout.write(pretty(output) if args.json else text)
         return 0
-    bundle = parse_model(S07Input, _read(args.input), allow_synthetic_header=args.synthetic_header)
-    calibration = parse_model(CalibrationTable, _read(args.calibration), allow_synthetic_header=args.synthetic_header) if args.calibration else None
+    try:
+        bundle = parse_model(S07Input, _read(args.input), allow_synthetic_header=args.synthetic_header)
+        calibration = parse_model(CalibrationTable, _read(args.calibration), allow_synthetic_header=args.synthetic_header) if args.calibration else None
+    except BundleInvalid as error:  # the message names places only, never values
+        sys.stderr.write(f"{error}\n")
+        return 2
     sys.stdout.write(pretty(run_s07(bundle, calibration).to_json_dict()))
     return 0
 

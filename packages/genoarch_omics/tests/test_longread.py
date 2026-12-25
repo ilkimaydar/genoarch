@@ -3,10 +3,10 @@
 import copy
 
 import pytest
-from genoarch_omics import BundleInvalid, LongReadCase, lint_tree, load_long_read_case, phase_call, run_7e
+from genoarch_omics import BundleInvalid, LongReadCase, lint_tree, load_long_read_case, phase_call, run_7e, run_s07
 from genoarch_omics.longread import LRCall
 from genoarch_omics.messages import CAUSES_7E, COST_CLASS, ENUM_7E, FRAME_7E, RESOLVES_7E
-from helpers import EXAMPLES, FIXTURES, read_json
+from helpers import EXAMPLES, FIXTURES, example_calibration_raw, load_bundle, load_calibration, read_json
 
 
 def case_raw():
@@ -119,3 +119,14 @@ def test_a_chrM_deletion_is_handed_to_the_mitochondrial_step():
     raw["genes_of_interest"] = list(raw.get("genes_of_interest", [])) + ["MTGENE"]  # only calls in candidate genes or genes of interest are reported
     record = next(r for r in run_7e(load(raw)) if r["set_id"] == "LR-1")
     assert any(item["call_id"] == "m1" and item["hand_off"] == "4a" for item in record["long_read_only"])
+
+
+def test_the_evidence_slot_of_the_s07_output_holds_the_records_and_changes_no_rank():
+    records = run_7e(load())
+    bundle, calibration = load_bundle(), load_calibration(example_calibration_raw())
+    without, with_slot = run_s07(bundle, calibration), run_s07(bundle, calibration, long_read_evidence=records)
+    assert without.long_read_evidence == [] and with_slot.long_read_evidence == records
+    assert [(c.lr, c.posterior, c.posterior_rank) for c in with_slot.candidates] == [(c.lr, c.posterior, c.posterior_rank) for c in without.candidates]
+    assert with_slot.risk_ledger == without.risk_ledger and with_slot.nota_posterior == without.nota_posterior
+    assert all(item["p_calibrated"] is None and item["guarantee"] == "none" for item in with_slot.long_read_evidence)
+    assert lint_tree(with_slot.to_json_dict()) == []

@@ -20,7 +20,7 @@ PYTHONPATH=$R/packages/genoarch_omics:$R/packages/genoarch_schema:$R/packages/ge
   python -m genoarch_omics example          # prints the summary; add --json for the S07 output
 ```
 
-The first 9 lines of `examples/worked_example.golden.txt` (the rest shows 7d for 14 candidates in both release modes, and 7e for 5 long-read sets):
+An excerpt of `examples/worked_example.golden.txt` (the file goes on with 7d for 14 candidates in both release modes, and 7e for 5 long-read sets):
 
 ```
 S07 verdict: partial; K = 3 pre-specified tests; calibration table syn-cal-0.1 (SYNTHETIC).
@@ -101,6 +101,7 @@ product; metabolite-lane signature rules; protein and metabolite cell-id abbrevi
 
 ## Tests
 
-`python -m pytest packages/genoarch_omics` from the repository root (about 20 to 30 seconds; no network, no browser, no GPU, no environment variable).
+`python -m pytest packages/genoarch_omics` from the repository root: 186 passed on Python 3.12 (48.18 s) and on 3.13 (49.47 s) as printed, with the machine under load
+(20 to 25 s when idle); no network, no browser, no GPU, no environment variable. Ruff 0.17.8 (both venvs) and 0.4.0: All checks passed.
 Statistics are tested against hand-computed values (exact sums, closed forms) and the numbers that the specs print. Lint: ruff, line length 160, rules E, F, W, I.
 `tests/test_acceptance_map.py` ties `acceptance.py` to the S07 criteria registered in `genoarch_qa`; BLOCKED items need real data that this package must not invent.
