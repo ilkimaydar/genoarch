@@ -135,7 +135,10 @@ SIFTS, RCSB, AlphaFold DB, P2Rank and fpocket outputs were not read; predictor c
 has no day; the resource ids in pins are slugs of this package. The spec gives exact message text only for the structure stop (`low_structural_confidence`,
 `disordered_region`) and the site stop (`no_site_above_threshold`); the wording of the other stops (`no_structure`, `coverage_gap_unpredictable`,
 `variant_residue_mismatch`, `input_out_of_domain`, `use_restricted_input`) is this package's, and so is the stand-in wording lint (`lint.py`), which is
-not the production scope guard.
+not the production scope guard. One sentence of the structure stop is also package wording: when the conservative bound already meets the error budget
+and only the pLDDT floor stops the run (for example alpha 0.99), the clause "and your error budget needs at least 0.01" is replaced by "which meets your
+error budget (at least 0.01), but the window-mean pLDDT is under the floor of 50 that this step applies at any error budget" (VER16-24; the floor value is
+the configured one). The stop code and every other word of the message stay as the spec has them.
 
 ## Decisions for the owner
 

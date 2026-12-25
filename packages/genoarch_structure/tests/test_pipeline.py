@@ -5,6 +5,7 @@ from datetime import date
 
 import pytest
 from genoarch_structure.calibration import CalibratorRegistry
+from genoarch_structure.config import S10Config
 from genoarch_structure.contract import S10Output
 from genoarch_structure.evidence import CuratedFeature, LigandContact, PocketRecord, UniProtRecord
 from genoarch_structure.harness import case_files, golden_text, load_case, run_case
@@ -185,6 +186,32 @@ def test_every_window_under_fifty_stops_whatever_the_calibrator_says(plddt):
     out = run(evidence_kw={"afdb_candidates": [afdb(plddt=lambda i: plddt)]}).output
     assert out.gate.answered is False and out.gate.stopped_at == "structure" and out.sites == []
     assert "disordered_region" in out.structure.confidence.flags and out.gate.detail_code in ("low_structural_confidence", "disordered_region")
+
+
+def test_a_stop_from_the_plddt_floor_alone_says_so_instead_of_asking_for_more_than_the_bound_has():
+    """VER16-24: at alpha 0.99 the budget needs 0.01 and the bound is 0.10, so the budget is met and the floor is what stops the run."""
+    out = run(evidence_kw={"afdb_candidates": [afdb(plddt=lambda i: 30.0)]}, input_kw={"alpha": 0.99}).output
+    conf = out.structure.confidence
+    assert conf.p_lower is not None and conf.p_lower >= 0.01 and "disordered_region" in conf.flags
+    assert out.gate.detail_code == "low_structural_confidence" and out.gate.stopped_at == "structure" and out.sites == []  # the stop itself is unchanged
+    assert "needs at least 0.01" not in out.gate.message
+    assert "which meets your error budget (at least 0.01), but the window-mean pLDDT" in out.gate.message
+    assert "under the floor of 50 that this step applies at any error budget. No binding-site ranking" in out.gate.message
+    assert out.gate.message.endswith("Research use only; not clinical advice.") and "What would resolve it:" in out.gate.message
+
+
+def test_the_floor_named_in_the_message_is_the_configured_floor():
+    out = run_s10(
+        make_input([query(75)], alpha=0.99), evidence(afdb_candidates=[afdb(plddt=lambda i: 55.0)]), registry(), cfg=S10Config(disorder_plddt=60.0)
+    ).output
+    assert "disordered_region" in out.structure.confidence.flags and "under the floor of 60 that this step applies" in out.gate.message
+
+
+def test_a_stop_that_the_error_budget_also_causes_keeps_the_exact_spec_sentence():
+    out = run(evidence_kw={"afdb_candidates": [afdb(plddt=lambda i: 30.0)]}).output  # alpha 0.10: the bound is 0.02 and the budget needs 0.90
+    assert out.structure.confidence.p_lower < 0.90 and "disordered_region" in out.structure.confidence.flags
+    assert "(conservative bound 0.02), and your error budget needs at least 0.90. No binding-site ranking" in out.gate.message
+    assert "floor" not in out.gate.message
 
 
 def test_the_gate_compares_the_lower_bound_not_the_point_estimate():

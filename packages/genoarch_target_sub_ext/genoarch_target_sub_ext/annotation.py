@@ -43,7 +43,7 @@ def parse_mane_tsv(text: str, pin: Mapping[str, str] | None) -> ManeTable:
     lines = [line for line in text.splitlines() if line.strip()]
     if not lines or lines[0].strip() != SYNTHETIC_NOTICE:
         raise ValueError("the annotation file starts with the synthetic notice")
-    if tuple(lines[1].split("\t")) != COLUMNS:
+    if len(lines) < 2 or tuple(lines[1].split("\t")) != COLUMNS:  # a file of the notice line alone has no header (VER22-029)
         raise ValueError("the annotation header is not the expected one")
     rows = []
     for number, line in enumerate(lines[2:], start=3):

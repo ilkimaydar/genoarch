@@ -112,18 +112,71 @@ def test_the_stage_ten_spec_inputs_are_accepted_by_the_sibling_input_model():
         assert S10Input.model_validate(doc["input"]).target.uniprot.startswith("P0SYN")
 
 
+SPEC_COPIES = (
+    ("S09_examples", "S09_worked_example.synthetic.json"),
+    ("S10_examples", "example_answered.synthetic.json"),
+    ("S10_examples", "example_abstained.synthetic.json"),
+)
+
+
+def spec_copy_states(root):
+    """For each spec example copy, in order: ("same" | "differs" | "missing", file name). The originals sit in `<root>/stages/<folder>/`."""
+    states = []
+    for sub, name in SPEC_COPIES:
+        original = Path(root) / "stages" / sub / name
+        if not original.is_file():
+            states.append(("missing", name))
+        elif original.read_bytes() == (HERE / "fixtures" / name).read_bytes():
+            states.append(("same", name))
+        else:
+            states.append(("differs", name))
+    return states
+
+
 def test_the_copies_equal_the_originals_when_the_spec_folder_is_given():
     root = os.environ.get("GENOARCH_SPEC_DIR")
     if not root:
         pytest.skip("GENOARCH_SPEC_DIR is not set")
-    for sub, name in (
-        ("S09_examples", "S09_worked_example.synthetic.json"),
-        ("S10_examples", "example_answered.synthetic.json"),
-        ("S10_examples", "example_abstained.synthetic.json"),
-    ):
-        original = Path(root) / "stages" / sub / name
-        if original.exists():
-            assert original.read_bytes() == (HERE / "fixtures" / name).read_bytes()
+    states = spec_copy_states(root)
+    assert [name for state, name in states if state == "differs"] == []
+    missing = sum(state == "missing" for state, _ in states)
+    if missing:  # a folder without the originals compared nothing before this check: say so instead of passing (VER26-002)
+        pytest.skip(
+            "GENOARCH_SPEC_DIR must name the planning folder that holds stages/ with S09_examples and S10_examples; "
+            f"{missing} of {len(states)} originals are not there"
+        )
+
+
+def _write_originals(root, changed=()):
+    """A planning folder that holds the three originals: byte for byte the copies, except the named ones."""
+    for sub, name in SPEC_COPIES:
+        (root / "stages" / sub).mkdir(parents=True, exist_ok=True)
+        (root / "stages" / sub / name).write_bytes(b"changed" if name in changed else (HERE / "fixtures" / name).read_bytes())
+
+
+def test_the_spec_copy_check_tells_same_from_differs_from_missing(tmp_path):
+    first, second, third = SPEC_COPIES
+    _write_originals(tmp_path, changed=(second[1],))
+    (tmp_path / "stages" / third[0] / third[1]).unlink()
+    assert spec_copy_states(tmp_path) == [("same", first[1]), ("differs", second[1]), ("missing", third[1])]
+
+
+def test_a_spec_folder_without_the_originals_is_skipped_with_the_expected_folder_named_and_never_echoed(tmp_path, monkeypatch):
+    monkeypatch.setenv("GENOARCH_SPEC_DIR", str(tmp_path))
+    with pytest.raises(pytest.skip.Exception, match="the planning folder that holds stages/") as caught:
+        test_the_copies_equal_the_originals_when_the_spec_folder_is_given()
+    assert "3 of 3" in str(caught.value) and str(tmp_path) not in str(caught.value)
+
+
+def test_a_spec_folder_with_equal_originals_passes_and_one_with_a_differing_original_fails(tmp_path, monkeypatch):
+    equal, differing = tmp_path / "equal", tmp_path / "differing"
+    _write_originals(equal)
+    _write_originals(differing, changed=(SPEC_COPIES[1][1],))
+    monkeypatch.setenv("GENOARCH_SPEC_DIR", str(equal))
+    test_the_copies_equal_the_originals_when_the_spec_folder_is_given()
+    monkeypatch.setenv("GENOARCH_SPEC_DIR", str(differing))
+    with pytest.raises(AssertionError):
+        test_the_copies_equal_the_originals_when_the_spec_folder_is_given()
 
 
 # ---- wording (scope guard) ------------------------------------------------------------------------------------------------------------------------

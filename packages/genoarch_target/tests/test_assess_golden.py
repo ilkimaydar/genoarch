@@ -202,7 +202,7 @@ def sb9_extended(name):
 
 
 def test_every_example_output_obeys_the_executable_contract_and_the_json_schema():
-    jsonschema = pytest.importorskip("jsonschema")
+    jsonschema = pytest.importorskip("jsonschema", reason="the dev dependency jsonschema is not installed; the schema checks need it")
     validator = jsonschema.Draft202012Validator(sb9_extended("s09_output.schema.json"))
     for out in outputs():
         assert check_output(out) == [], out["target"]
@@ -212,7 +212,7 @@ def test_every_example_output_obeys_the_executable_contract_and_the_json_schema(
 
 
 def test_every_example_input_validates_against_the_json_schema_of_the_spec_with_the_sb9_additions():
-    jsonschema = pytest.importorskip("jsonschema")
+    jsonschema = pytest.importorskip("jsonschema", reason="the dev dependency jsonschema is not installed; the schema checks need it")
     jsonschema.Draft202012Validator(sb9_extended("s09_input.schema.json")).validate(bundle_dict()["input"])
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.Draft202012Validator(load("s09/s09_input.schema.json")).validate(bundle_dict()["input"])

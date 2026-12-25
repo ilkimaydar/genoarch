@@ -42,12 +42,19 @@ def test_the_example_annotation_file_has_the_notice_the_header_and_synthetic_ids
         SYNTHETIC_NOTICE + "\n" + "\t".join(COLUMNS) + "\nG\tE\tT\tabc\n",
         SYNTHETIC_NOTICE + "\n" + "\t".join(COLUMNS) + "\nG\tE\tT\t0\n",
         SYNTHETIC_NOTICE + "\n" + "\t".join(COLUMNS) + "\nG\tE\tT\n",
+        SYNTHETIC_NOTICE + "\n",  # the notice line alone: no header (VER22-029; this used to raise IndexError)
+        SYNTHETIC_NOTICE,
         "",
     ],
 )
 def test_a_malformed_annotation_file_is_refused(text):
-    with pytest.raises((ValueError, IndexError)):
+    with pytest.raises(ValueError):  # always the documented error, never an IndexError from the line count
         parse_mane_tsv(text, PIN)
+
+
+def test_a_file_with_only_the_notice_line_is_refused_for_its_missing_header():
+    with pytest.raises(ValueError, match="header"):
+        parse_mane_tsv(SYNTHETIC_NOTICE + "\n", PIN)
 
 
 def test_a_refusal_names_the_line_number_and_never_the_line():

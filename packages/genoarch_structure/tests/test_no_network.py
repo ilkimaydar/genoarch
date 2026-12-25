@@ -53,6 +53,26 @@ def test_no_library_module_imports_a_network_or_process_module_except_the_socket
         assert not found, (path.name, found)
 
 
+def module_level_imports(path: Path) -> set[str]:
+    """Top-level module names that run when the module is imported: the statements of the module body, not those inside a function."""
+    found: set[str] = set()
+    for node in ast.parse(path.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Import):
+            found.update(item.name.split(".")[0] for item in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+            found.add(node.module.split(".")[0])
+    return found
+
+
+def test_no_library_module_loads_a_network_module_when_it_is_imported_not_even_the_socket_trap():
+    """VER16-25: the self-check needs socket only while it runs, so harness.py imports it inside the function and importing the library loads nothing."""
+    for path in sorted(LIBRARY.glob("*.py")):
+        assert not module_level_imports(path) & FORBIDDEN_MODULES, path.name
+    tree = ast.parse((LIBRARY / SOCKET_TRAP_FILE).read_text(encoding="utf-8"))
+    trap = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "_no_socket_opened")
+    assert any(isinstance(m, ast.Import) and any(a.name == "socket" for a in m.names) for m in ast.walk(trap))
+
+
 def test_the_socket_is_only_replaced_by_a_function_that_raises_never_called():
     tree = ast.parse((LIBRARY / SOCKET_TRAP_FILE).read_text(encoding="utf-8"))
     calls = [

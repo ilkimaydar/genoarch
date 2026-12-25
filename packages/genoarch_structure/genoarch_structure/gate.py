@@ -136,12 +136,26 @@ def _num(value: float | None) -> str:
     return "not available" if value is None else f"{value:.2f}"
 
 
-def structure_stop_message(subject: str, structure: str, positions: str, p: float | None, p_lower: float | None, alpha: float, evidence: str) -> str:
-    """The exact structure-stop message of spec section 5; a missing `p` or `p_lower` is written `not available`."""
+def structure_stop_message(
+    subject: str, structure: str, positions: str, p: float | None, p_lower: float | None, alpha: float, evidence: str, floor: float | None = None
+) -> str:
+    """The exact structure-stop message of spec section 5; a missing `p` or `p_lower` is written `not available`.
+
+    `floor` is the window-mean pLDDT floor and is given only for a stop that the floor alone causes, because the conservative bound already meets the
+    error budget (VER16-24: at alpha 0.99 the budget needs 0.01, so the sentence "your error budget needs at least 0.01" does not explain the stop).
+    That one sentence is then replaced by wording of the package's own (UNVERIFIED: the spec gives no text for it); every other stop keeps the spec text.
+    """
+    if floor is None:
+        budget = f"and your error budget needs at least {1 - alpha:.2f}"
+    else:
+        budget = (
+            f"which meets your error budget (at least {1 - alpha:.2f}), "
+            f"but the window-mean pLDDT is under the floor of {floor:g} that this step applies at any error budget"
+        )
     return (
         f"Structure-based analysis stopped for {subject}. The best available model ({structure}) is not reliable enough at {positions} to support a pocket "
-        f"or contact call: the calibrated chance that the local backbone is correct is {_num(p)} (conservative bound {_num(p_lower)}), and your error budget "
-        f"needs at least {1 - alpha:.2f}. No binding-site ranking, docking or screening step was run. This does not mean the region has no binding site. "
+        f"or contact call: the calibrated chance that the local backbone is correct is {_num(p)} (conservative bound {_num(p_lower)}), {budget}. "
+        f"No binding-site ranking, docking or screening step was run. This does not mean the region has no binding site. "
         f"What would resolve it: {evidence}. {NOTICE}"
     )
 
@@ -188,13 +202,15 @@ def make_gate(
     p_lower: float | None,
     alpha: float,
     window: tuple[int | None, int | None],
+    floor: float | None = None,
 ) -> Gate:
-    """A stopped gate for `code` (a detail code of the section 5 table or `input_out_of_domain`), with message and next evidence."""
+    """A stopped gate for `code` (a detail code of the section 5 table or `input_out_of_domain`), with message and next evidence.
+    `floor` is passed on to the structure-stop message (see `structure_stop_message`)."""
     rows, evidence = next_evidence(code, accession, query, window)
     evidence = evidence or FIXED_EVIDENCE.get(code, "")
     positions = positions_label(query)
     if code in ("low_structural_confidence", "disordered_region"):
-        message = structure_stop_message(subject, structure, positions, p, p_lower, alpha, evidence)
+        message = structure_stop_message(subject, structure, positions, p, p_lower, alpha, evidence, floor)
     elif code == "no_site_above_threshold":
         message = site_stop_message(alpha, evidence)
     else:

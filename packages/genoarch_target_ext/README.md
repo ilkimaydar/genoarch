@@ -84,8 +84,11 @@ No network request, no live query, no signing of any review, no model training, 
 
 Input: `examples/worked_example.synthetic.json` (top-level `synthetic_notice`). Golden output: `examples/golden_output.json`, byte-stable.
 
+Run both commands from this package folder (`packages/genoarch_target_ext`). The first imports the six sibling packages that it composes, so their folders go on `PYTHONPATH` unless the packages are installed; the second puts them on the path itself. A test (`tests/test_readme_commands.py`) runs both lines as written and compares the first one's output with the golden file.
+
 ```
-python -m genoarch_target_ext run examples/worked_example.synthetic.json
+PYTHONPATH=../genoarch_schema:../genoarch_prov:../genoarch_resources:../genoarch_connectors:../genoarch_target:../genoarch_structure:. \
+  python -m genoarch_target_ext run examples/worked_example.synthetic.json
 python examples/build_examples.py --check
 ```
 
@@ -104,4 +107,4 @@ The embedded `s09_bundle` is a copy of the SYNTHETIC bundle shipped with `genoar
 
 ## Tests
 
-`python -m pytest -q -p no:cacheprovider packages/genoarch_target_ext` from the repository root. The conftest refuses every outgoing connection. A test that needs the plan folder reads `GENOARCH_SPEC_DIR` (the folder that holds `stages/`) and skips when it is unset: with it set, the three spec example copies are compared byte for byte with their originals. Task statuses with test names, the decision table and the notes for the integration step are in `docs/impl/IMP67/`.
+`python -m pytest -q -p no:cacheprovider packages/genoarch_target_ext` from the repository root. The conftest refuses every outgoing connection. A test that needs the plan folder reads `GENOARCH_SPEC_DIR` (the folder that holds `stages/`) and skips when it is unset: with it set, the three spec example copies are compared byte for byte with their originals. A folder that lacks some of the originals also gives a skip, which names the folder the test expects and how many originals are not there (the test used to pass without comparing them). Task statuses with test names, the decision table and the notes for the integration step are in `docs/impl/IMP67/`.
