@@ -68,7 +68,14 @@ def intake_extract(text: str, schema: ExtractSchema, *, pin_id: int, run_date: d
     if any(k not in meta for k in ("registry_name", "extract_date", "schema_version")) or meta.get("schema_version") != schema.schema_version:
         detail.append(("SCHEMA_MISMATCH", "metadata"))
     extract_date = meta.get("extract_date")
-    extract_day = date.fromisoformat(extract_date) if extract_date and DATE_LIKE.match(extract_date) else None
+    extract_day = None
+    if extract_date:
+        try:
+            extract_day = date.fromisoformat(extract_date) if DATE_LIKE.match(extract_date) else None
+        except ValueError:  # a date-shaped string that is not a date (month 13): a refusal, never an exception
+            extract_day = None
+        if extract_day is None:
+            detail.append(("SCHEMA_MISMATCH", "extract_date"))
     if extract_day is not None and extract_day > case.knowledge_asof:
         detail.append(("SCHEMA_MISMATCH", "extract_date_after_asof"))
     if [h.casefold() for h in head] != schema.columns:
@@ -84,12 +91,14 @@ def intake_extract(text: str, schema: ExtractSchema, *, pin_id: int, run_date: d
             element, category, count = (cell.strip() for cell in row)
             if len(category) > schema.category_max_len or ID_LIKE.match(category) or DATE_LIKE.match(category):
                 detail.append(("ROW_LEVEL", where))
-            elif element not in schema.elements or not count.isdigit():
+            elif element not in schema.elements or not (count.isascii() and count.isdigit()):  # str.isdigit() also accepts superscripts, which int() rejects
                 detail.append(("SCHEMA_MISMATCH", where))
             elif int(count) < schema.min_count:
                 detail.append(("SMALL_CELL", where))
             else:
                 kept.append((element, category, int(count)))
+        if len(rows) < 2:  # a header and no counts: nothing to accept, so say so rather than build an empty accepted block
+            detail.append(("SCHEMA_MISMATCH", "no_rows"))
     reasons = [r for r in V.EXTRACT_REASONS if any(d[0] == r for d in detail)]
     stamp = f"{run_date.isoformat()}T00:00:00Z"
     registry = quoted(meta.get("registry_name", "unknown"), "user_file", stamp)

@@ -119,3 +119,22 @@ def test_the_extract_module_reads_no_file_no_clock_and_no_network():
 @pytest.mark.parametrize("bad_text", ["", "\n\n", "# registry_name: x\n"])
 def test_degenerate_files_are_refused_not_crashed(bad_text):
     assert run(bad_text)["status"] == "ABSTAINED"
+
+
+# VER14 review fixes: malformed extracts are refused with codes and positions, never an uncaught exception that could carry a cell value.
+@pytest.mark.parametrize("cell", ["\u00b2", "\u2460"])
+def test_a_count_cell_that_isdigit_accepts_but_int_rejects_is_refused_without_echoing_the_cell(cell):
+    block = run(table([f"element_a,male,{cell}"]))
+    assert block["status"] == "ABSTAINED" and block["rows"] == [] and block["refusal"]["reasons"] == ["SCHEMA_MISMATCH"]
+    assert cell not in dumps(block)
+
+
+def test_a_date_shaped_but_impossible_extract_date_is_refused_as_a_schema_mismatch():
+    block = run(table(["element_a,male,41"], extract_date="2026-13-45"))
+    assert block["status"] == "ABSTAINED" and block["rows"] == [] and block["refusal"]["reasons"] == ["SCHEMA_MISMATCH"]
+    assert "2026-13-45" not in dumps(block)
+
+
+def test_a_header_with_no_count_rows_abstains_instead_of_raising():
+    block = run(table([]))
+    assert block["status"] == "ABSTAINED" and block["rows"] == [] and block["refusal"]["detail"] == [{"reason": "SCHEMA_MISMATCH", "locator": "no_rows"}]
