@@ -10,6 +10,7 @@ import textwrap
 from pathlib import Path
 
 import genoarch_annotate
+import pytest
 
 PACKAGE = Path(__file__).resolve().parent.parent
 LIBRARY = PACKAGE / "genoarch_annotate"
@@ -86,14 +87,19 @@ def test_a_fresh_interpreter_loads_no_network_module_while_running_the_three_exa
     assert not loaded & FORBIDDEN_MODULES, loaded & FORBIDDEN_MODULES
 
 
-def test_the_tests_run_with_connections_refused():
+def test_the_tests_run_with_connections_refused(network_refused_type):
     import socket
 
-    try:
+    with pytest.raises(network_refused_type):  # not a bare OSError: a timeout or an unreachable host would also be one (VER11-014)
         socket.create_connection(("192.0.2.1", 9), timeout=0.2)
-    except OSError:
-        return
-    raise AssertionError("the autouse fixture should have refused the connection")
+    with pytest.raises(network_refused_type):
+        socket.getaddrinfo("example.invalid", 80)
+    sock = socket.socket()
+    try:
+        with pytest.raises(network_refused_type):
+            sock.connect(("127.0.0.1", 9))
+    finally:
+        sock.close()
 
 
 # --- labels and identifiers -------------------------------------------------------------------------------------------------------
