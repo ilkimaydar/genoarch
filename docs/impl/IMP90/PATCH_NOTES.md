@@ -43,27 +43,17 @@ the artifact names are fixed (the two names here are placeholders, UNVERIFIED).
 ```diff
 --- a/packages/genoarch_dag/genoarch_dag/registry.py
 +++ b/packages/genoarch_dag/genoarch_dag/registry.py
-@@ -51,6 +51,7 @@
-     version: str
-     fn: StageFn
+@@ -53,2 +53,3 @@
      requires: tuple[str, ...] = ()
 +    optional_requires: tuple[str, ...] = ()
      produces: tuple[str, ...] = ()
-     determinism_class: DeterminismClass = DeterminismClass.EXACT
-     placement: Placement = Placement.T1_API
-@@ -74,6 +75,7 @@
-         if not callable(self.fn):
-             raise RegistryError(f"{owner}: fn must be callable")
+@@ -76,2 +77,3 @@
          object.__setattr__(self, "requires", _names("requires", owner, self.requires, NAME))
 +        object.__setattr__(self, "optional_requires", _names("optional_requires", owner, self.optional_requires, NAME))
          object.__setattr__(self, "produces", _names("produces", owner, self.produces, NAME))
-         if not self.produces:
-             raise RegistryError(f"{owner}: a stage must produce at least one artifact")
 --- a/packages/genoarch_dag/genoarch_dag/planner.py
 +++ b/packages/genoarch_dag/genoarch_dag/planner.py
-@@ -93,6 +93,12 @@
-             else:
-                 edges[name].append(Edge(artifact, producer))
+@@ -95,2 +95,8 @@
                  stack.append(producer)
 +    for name in list(edges):  # optional edges: they order the stages and never pull a producer into the plan, and a missing one is not an error
 +        for artifact in registry.get(name).optional_requires:
@@ -72,8 +62,6 @@ the artifact names are fixed (the two names here are placeholders, UNVERIFIED).
 +            elif registry.producer_of(artifact) in edges:
 +                edges[name].append(Edge(artifact, registry.producer_of(artifact)))
      return edges, missing
- 
- 
 ```
 
 ### 2.2 S14/B17, `graph_edges` for L4
