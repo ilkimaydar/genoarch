@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import re
 import unicodedata
-from typing import Any, Iterator, Optional
+from typing import Any, Iterator, Optional, Sequence
 
 from genoarch_interop import gate_hgvs, is_canonical_key
 from genoarch_prov import ProvenanceLog
@@ -37,9 +37,17 @@ def sha_bytes(data: bytes) -> str:
     return "sha256:" + hashlib.sha256(data).hexdigest()
 
 
-def item_key(stage: str, subject: str, predicate: str, obj: str, source: str) -> str:
-    """SL08 item key: sha256 of `stage|subject|predicate|object|source`. No pin, value or label enters it, so a re-run keeps its key."""
-    return sha_text("|".join([stage, subject, predicate, obj, source]))
+def _escape_part(part: str) -> str:
+    """The part with the separator and the escape character each preceded by a backslash, so that two different part lists never join to one string."""
+    return part.replace("\\", "\\\\").replace("|", "\\|")
+
+
+def item_key(stage: str, subject: str, predicate: str, obj: str | Sequence[str], source: str) -> str:
+    """SL08 item key: sha256 of `stage|subject|predicate|object|source`. No pin, value or label enters it, so a re-run keeps its key. A part that holds a
+    pipe or a backslash is escaped first (VER14-F21); `obj` may be a sequence of parts that the recipe joins itself. The copy in genoarch_translation
+    uses the same recipe."""
+    object_part = _escape_part(obj) if isinstance(obj, str) else "|".join(_escape_part(part) for part in obj)
+    return sha_text("|".join([_escape_part(stage), _escape_part(subject), _escape_part(predicate), object_part, _escape_part(source)]))
 
 
 # ------------------------------------------------------------------ text normalisation

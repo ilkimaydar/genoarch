@@ -295,3 +295,19 @@ def test_the_outbound_guard_accepts_identifiers_and_refuses_everything_else():
     with pytest.raises(T.Refused) as caught:
         T.build_outbound("x", {"gene_symbol": "NM_000492.4:c.1234C>T"})
     assert str(caught.value) == T.refusal("SB12-REFUSE-OUTBOUND", key="gene_symbol") and caught.value.event["pointer"] == "/gene_symbol"
+
+
+def test_item_keys_of_two_different_part_lists_never_meet_even_when_a_part_holds_the_separator():
+    # VER14-F21: the same collision as in genoarch_translation, whose copy of the recipe this one must equal for every input.
+    import hashlib
+
+    assert T.item_key("S15n", "reg", "a|b", "c", "d") != T.item_key("S15n", "reg", "a", "b|c", "d")
+    alphabet = ["", "a", "|", "\\", "a|", "|a", "\\|", "|\\"]
+    keys = {T.item_key("S15n", "reg", second, third, "d") for second in alphabet for third in alphabet}
+    assert len(keys) == len(alphabet) ** 2
+    assert T.item_key("S15f", "SYNTH:D1", "funding:opportunity", "RFA-XX-25-001", "grants.gov") == (
+        "sha256:" + hashlib.sha256(b"S15f|SYNTH:D1|funding:opportunity|RFA-XX-25-001|grants.gov").hexdigest()
+    )
+    assert T.item_key("S15n", "reg", "a|b", "c\\d", "e") == "sha256:" + hashlib.sha256(b"S15n|reg|a\\|b|c\\\\d|e").hexdigest()
+    assert T.item_key("S15b", "N1", "outcome:primary", ("m", "t"), "ctgov") == "sha256:" + hashlib.sha256(b"S15b|N1|outcome:primary|m|t|ctgov").hexdigest()
+    assert T.item_key("S15b", "N1", "outcome:primary", ("m", "t"), "ctgov") != T.item_key("S15b", "N1", "outcome:primary", "m|t", "ctgov")

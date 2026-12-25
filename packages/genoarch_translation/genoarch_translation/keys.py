@@ -14,7 +14,7 @@ from __future__ import annotations
 import hashlib
 import re
 import unicodedata
-from typing import Any
+from typing import Any, Sequence, Union
 
 from genoarch_schema import sha256_hex
 
@@ -41,9 +41,17 @@ def digest(obj: Any) -> str:
     return "sha256:" + sha256_hex(obj)
 
 
-def item_key(stage: str, subject: str, predicate: str, obj: str, source: str) -> str:
-    """The SL08 item key: a digest of ``stage|subject|predicate|object|source`` (no pin, value or label)."""
-    return digest("|".join([stage, subject, predicate, obj, source]))
+def _escape_part(part: str) -> str:
+    """The part with the separator and the escape character each preceded by a backslash, so that two different part lists never join to one string."""
+    return part.replace("\\", "\\\\").replace("|", "\\|")
+
+
+def item_key(stage: str, subject: str, predicate: str, obj: Union[str, Sequence[str]], source: str) -> str:
+    """The SL08 item key: a digest of ``stage|subject|predicate|object|source`` (no pin, value or label). A part that holds a pipe or a backslash is
+    escaped first (VER14-F21), so every part list has its own key; a part without either gives the plain join. ``obj`` may be a sequence of parts that the
+    recipe joins itself (15b: normalised measure, then time frame). The sibling copy in genoarch_translation_ext must use the same recipe."""
+    object_part = _escape_part(obj) if isinstance(obj, str) else "|".join(_escape_part(part) for part in obj)
+    return digest("|".join([_escape_part(stage), _escape_part(subject), _escape_part(predicate), object_part, _escape_part(source)]))
 
 
 def item_hash(item: Any) -> str:
