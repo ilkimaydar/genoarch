@@ -121,7 +121,11 @@ test("the wording lint names each family, lets the two fixed sentences through a
   assert.deepEqual(Core.lintText("Unknown is allowed and is treated as not permitted."), []);  // ordinary use of the word is not a treatment claim
   assert.ok(Core.lintText("to treat the patient").includes("treatment"));
   assert.ok(Core.lintText("The treatments listed").includes("treatment"));
-  assert.deepEqual(Core.ALLOWED_SENTENCES.length <= 3, true);
+  // the third fixed sentence is the dossier refusal that denies the words (register row SI1-M073); an altered sentence is still caught
+  assert.deepEqual(Core.lintText("This dossier states no efficacy, dosing, eligibility or treatment recommendation."), []);
+  assert.ok(Core.lintText("This dossier states a dosing recommendation.").includes("dose"));
+  assert.ok(Core.lintText("This dossier states no efficacy, dosing, eligibility or treatment recommendation. The treatment plan follows.").includes("treatment"));
+  assert.deepEqual(Core.ALLOWED_SENTENCES.length, 3);
 });
 
 test("templates: filled values are marked, unfilled placeholders stay visible, a choice token can be filled", () => {

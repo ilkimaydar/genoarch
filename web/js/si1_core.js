@@ -45,7 +45,7 @@
     ["patient-ready", /\bpatient[- ]ready\b/i], ["clinical", /\bclinical(?:ly)?\b/i], ["safe", /\bsafe(?:ly|ty)?\b/i],
     ["advice", /\b(?:you should|we recommend|advice|advise)\b/i], ["cure", /\bcure[sd]?\b/i], ["pathogenic", /\bpathogenic\b/i]
   ];
-  const ALLOWED_SENTENCES = [RUO_LINE, "clinical diagnosis or treatment decisions"];
+  const ALLOWED_SENTENCES = [RUO_LINE, "clinical diagnosis or treatment decisions", "This dossier states no efficacy, dosing, eligibility or treatment recommendation."];
 
   function isObj(x) { return x !== null && typeof x === "object" && !Array.isArray(x); }
   function isStr(x) { return typeof x === "string" && x.trim().length > 0; }
