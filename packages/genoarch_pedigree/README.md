@@ -92,7 +92,7 @@ No package exists yet for Steps 2 to 5, so `shims.py` holds small local models n
 
 | Shim | Stage | What it holds |
 |---|---|---|
-| `S02Report` | S02 | `permits` (segregation true, false or "n/a") and `relatedness` rows `{a, b, kinship, mendel_error_rate, state}`. |
+| `S02Report` | S02 | `permits` (segregation true, false or "n/a") and `relatedness` rows `{a, b, kinship, mendel_error_rate, state}`. A segregation permit that is present and is not `true` (false or "n/a") withholds the run with `PEDIGREE_INCONSISTENT`, as the Step 4 bridge does (VER12-008); a permits block without the key does not block. |
 | `S03Handoff` / `s03_handoff` | S03 | The pedigree block, the origin label and whether de novo and segregation calls are withheld. |
 | `S04Prefill` / `s04_prefill` | S04 | A `PP1` or `BS4` item to pre-fill under mandatory human confirmation. The `status` value `prefilled_unconfirmed` is UNVERIFIED. |
 | `S05NextEvidence` / `s05_next_evidence` | S05 | `NextEvidence` rows from `next_best_tests`. |

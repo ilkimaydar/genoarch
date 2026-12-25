@@ -193,7 +193,9 @@ def run(request: Mapping[str, Any], *, default_as_of: Optional[str] = None, max_
         rows = [dict(r) for r in s02.relatedness]
     relatedness = check_relatedness(pedigree, rows)
     consistency = [c for c in genotype_checks(pedigree, geno, mode) if c.severity != "info"] + list(relatedness.checks)
-    s02_blocks = s02 is not None and s02.permits.get("segregation") is False
+    # VER12-008: a permit that is present and is not True (False, or the S02 word "n/a") withholds segregation, as the Step 4 bridge and SB4 section 7 do;
+    # a permits block that does not mention segregation holds no value to read, so it does not block.
+    s02_blocks = s02 is not None and s02.permits.get("segregation", True) is not True
     out["pedigree"] = _pedigree_block(pedigree, geno, checks + consistency, relatedness.identity_checked)
     if relatedness.rows:
         out["relatedness"] = {"identity_checked": relatedness.identity_checked, "rows": [dict(r) for r in relatedness.rows]}
