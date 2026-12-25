@@ -334,7 +334,7 @@ test("a refused import lists codes and row numbers, loads nothing, and never sho
   p.$("#pd-import-text").value = "FAM1 Anna 0 0 2 2\nFAM1 S1 Anna 0 1 2\n";
   p.click("#pd-import-go");
   assert.equal(rowsOf(p).length, 0);
-  assert.match(p.text("#pd-import-msg"), /^Nothing was loaded\. 1 reason: E_ID_SHAPE: an id is not a short pseudonymous token .* \(rows 1\)\.$/);
+  assert.match(p.text("#pd-import-msg"), /^Nothing was loaded\. 1 reason: E_ID_SHAPE: an id is not a short pseudonymous token .* \(rows 1\)\. Rename each person to P, F, M or S1 to S99, and the family to a short code such as FAM1\.$/);
   assert.ok(!p.doc.body.textContent.includes("Anna"), "the typed name is not on the page except in the text box value");
   assert.equal(p.text("#pd-live"), "Nothing was loaded. 1 reason are listed.".replace("reason are", "reason is").replace("is listed", "are listed"));
 });
@@ -347,6 +347,16 @@ test("the two-family refusal asks for one family per case and does not suggest t
   assert.equal(rowsOf(p).length, 0);
   assert.match(p.text("#pd-import-msg"), /E_PED_MULTIPLE_FAMILIES: the rows name more than one family; give one family per case\./);
   assert.ok(!/send/i.test(p.text("#pd-import-msg")));
+});
+
+test("coded ids of the platform's own PED samples are refused with the allowed form in words and no id (VER24-IMP77-002)", () => {
+  const p = boot();
+  p.$("#pd-attest").checked = true;
+  p.$("#pd-import-text").value = "FAM1 SYN-P SYN-F SYN-M 2 2\nFAM1 SYN-F 0 0 1 1\nFAM1 SYN-M 0 0 2 1\n";
+  p.click("#pd-import-go");
+  assert.equal(rowsOf(p).length, 0);
+  assert.match(p.text("#pd-import-msg"), /E_ID_SHAPE: .* \(rows 1, 2, 3\)\. Rename each person to P, F, M or S1 to S99, and the family to a short code such as FAM1\.$/);
+  assert.ok(!p.text("#pd-import-msg").includes("SYN-P"));
 });
 
 test("markup typed into the PED box is never turned into elements", () => {

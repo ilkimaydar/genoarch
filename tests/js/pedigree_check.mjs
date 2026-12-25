@@ -240,7 +240,7 @@ test("importPed refuses what the form cannot hold, by code and row number, and n
   const got = Object.fromEntries(r.errors.map((e) => [e.code, e.where]));
   assert.deepEqual(got, { E_ID_SHAPE: "rows 2", E_DUPLICATE_ID: "rows 1, 3", E_MISSING_PARENT: "rows 4", E_SELF_PARENT: "rows 4" });
   assert.ok(!JSON.stringify(r).includes(secret), "no id in the refusal");
-  assert.ok(!JSON.stringify(r).includes("S9"), "no missing-parent id in the refusal");
+  assert.ok(!JSON.stringify(r).split(P.ID_FORM_HINT).join("").includes("S9"), "no missing-parent id in the refusal (the fixed hint sentence, which names S1 to S99, is set aside)");
 });
 
 test("importPed refuses a family above the cap, and a different cap changes the answer", () => {
@@ -289,6 +289,17 @@ test("the refusal for two families asks for one family per case in words that su
   const r = P.parsePed("FAM1 S1 0 0 1 2\nFAM2 S2 0 0 2 2\n");
   assert.equal(r.errors[0].message, "the rows name more than one family; give one family per case");
   for (const text of Object.values(P.PED_CODES)) assert.ok(!/\bsend/i.test(text), text);
+});
+
+// VER24-IMP77-002: the id refusal names the allowed form. The form holds coded member ids only (IFC04 TH03 option a), so an id such as SYN-P is refused; the hint is a fixed sentence and never repeats an id.
+test("an import refused for the shape of its ids names the allowed form in words, without any id, and only on that refusal (VER24-IMP77-002)", () => {
+  const r = P.importPed("FAM1 SYN-P SYN-F SYN-M 2 2\nFAM1 SYN-F 0 0 1 1\nFAM1 SYN-M 0 0 2 1\n");
+  assert.equal(r.ok, false);
+  const e = r.errors.find((x) => x.code === "E_ID_SHAPE");
+  assert.equal(e.importHint, P.ID_FORM_HINT);
+  assert.equal(P.ID_FORM_HINT, "Rename each person to P, F, M or S1 to S99, and the family to a short code such as FAM1.");
+  assert.ok(!JSON.stringify(r).includes("SYN-P"), "no id comes back");
+  assert.deepEqual(P.importPed("FAM1 S1 0 0 1 2\nFAM1 S1 0 0 1 2\n").errors.map((x) => [x.code, x.importHint]), [["E_DUPLICATE_ID", undefined]]);
 });
 
 test("PED text that looks like markup is only ever text: it is refused as an id shape and nothing of it comes back", () => {

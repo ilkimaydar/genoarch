@@ -68,6 +68,8 @@
     E_PED_COLUMNS: "a person row has fewer than six columns",
     E_PED_MULTIPLE_FAMILIES: "the rows name more than one family; give one family per case",
   };
+  // What an import refused for the shape of its ids says about the form (VER24-IMP77-002): a fixed sentence, never an id. The form holds coded member ids only (IFC04 TH03 option a).
+  const ID_FORM_HINT = "Rename each person to P, F, M or S1 to S99, and the family to a short code such as FAM1.";
   const CASESPEC_CODES = {
     E_PEDIGREE: "the pedigree cannot be placed (the proband is missing, an id repeats, a parent is not a listed person, or the parents form a loop)",
     E_CAP_PEDIGREE: "the pedigree has more than 12 people",
@@ -373,6 +375,7 @@
       if (shape) shape.where = "family column" + (shape.where ? ", " + shape.where : "");
       else errors.unshift({ code: "E_ID_SHAPE", message: CHECK_TABLE.E_ID_SHAPE[1], hint: CHECK_TABLE.E_ID_SHAPE[2], where: "family column" });
     }
+    errors.forEach(function (e) { if (e.code === "E_ID_SHAPE") e.importHint = ID_FORM_HINT; });
     if (errors.length) return { ok: false, errors: errors };
     return { ok: true, family: fam, folded: parsed.folded, checks: checks };
   }
@@ -793,7 +796,7 @@
       const res = importPed($("pd-import-text").value, settings);
       if (!res.ok) {
         replaceKids(msg, [el("span", { text: "Nothing was loaded. " + res.errors.length + (res.errors.length === 1 ? " reason: " : " reasons: ") }), el("ul", { class: "pd-problems" }, res.errors.map(function (e) {
-          return el("li", {}, [el("code", { text: e.code }), ": " + e.message + (e.where ? " (" + e.where + ")" : "") + "."]);
+          return el("li", {}, [el("code", { text: e.code }), ": " + e.message + (e.where ? " (" + e.where + ")" : "") + "." + (e.importHint ? " " + e.importHint : "")]);
         }))]);
         msg.setAttribute("data-state", "refused");
         say("Nothing was loaded. " + res.errors.length + (res.errors.length === 1 ? " reason" : " reasons") + " are listed.");
@@ -823,7 +826,7 @@
 
   return {
     SYNTHETIC_NOTICE: SYNTHETIC_NOTICE, DEFAULT_SETTINGS: DEFAULT_SETTINGS, DEFAULT_ASSUMED: DEFAULT_ASSUMED, CASESPEC_CAP: CASESPEC_CAP, MEMBER_ID: MEMBER_ID, PACKAGE_ID: PACKAGE_ID,
-    CHECK_TABLE: CHECK_TABLE, PED_CODES: PED_CODES, FORM_BLOCKING: FORM_BLOCKING, DEMO: DEMO, identifierShape: identifierShape, newFamily: newFamily, cloneFamily: cloneFamily,
+    ID_FORM_HINT: ID_FORM_HINT, CHECK_TABLE: CHECK_TABLE, PED_CODES: PED_CODES, FORM_BLOCKING: FORM_BLOCKING, DEMO: DEMO, identifierShape: identifierShape, newFamily: newFamily, cloneFamily: cloneFamily,
     addPerson: addPerson, removePerson: removePerson, nextId: nextId, parsePed: parsePed, toPed: toPed, importPed: importPed, validate: validate, summarize: summarize,
     countBySeverity: countBySeverity, hasLoop: hasLoop, buildCaseSpecMembers: buildCaseSpecMembers, intakeSuggestion: intakeSuggestion, drawingLayout: drawingLayout, initPage: initPage,
   };
