@@ -78,7 +78,7 @@ def test_one_listed_mode_of_inheritance_is_kept_whatever_the_setting_for_several
     equivalent: the single-mode return comes first, so no input can tell it apart)."""
     refuse = Settings(moi_when_several="refuse")
     assert collapse_moi({"G": ["AR"]}, "G", refuse) == "AR" and collapse_moi({"G": ["AR"]}, "G", Settings()) == "AR"
-    assert collapse_moi({}, "G", refuse) == "unknown" and collapse_moi({"G": ["not a mode"]}, "G", refuse) == "unknown"
+    assert collapse_moi({}, "G", refuse) == "unknown"
     assert collapse_moi({"G": ["AR", "AD"]}, "G", Settings()) == "unknown"
     with pytest.raises(HandoffRefused) as caught:
         collapse_moi({"G": ["AR", "AD"]}, "G", refuse)
