@@ -67,7 +67,7 @@ with the evidence per task and the proposed edits to shared files are in `docs/i
 |---|---|
 | `profile.build_profile(inp, working_set, settings=, as_of=, retrieved=, mad_min_documents=, panel=)` | the 12b output as a validated dictionary |
 | `profile.validate_input`, `profile.ProfileInput` | the integration shim for activity, target and document tables |
-| `exposure.build_14a(inp, working_set, pins=, asof=, settings=)`, `exposure.build_12a(...)` | the 14a and 12a outputs |
+| `exposure.build_14a(inp, working_set, pins=, asof=, settings=)`, `exposure.build_12a(...)` | the 14a and 12a outputs; a compound of the working set that the input does not hold gets four NOT_ASSESSABLE rows with the reason `compound_not_in_input` in 14a, and `ExposureError` with the code `COMPOUND_NOT_IN_INPUT` in 12a (the id is not repeated) |
 | `exposure.ExposureInput`, `exposure.lay_view_14a`, `exposure.lay_digest` | the exposure input shim and the plain-text view |
 | `admission.admit`, `admission.run_case`, `admission.AdmissionConfig` | the gate of SB10-02 |
 | `guard.validate_output`, `guard.run_known_bad`, `guard.lint_hits` | the stand-in output-class guard |
