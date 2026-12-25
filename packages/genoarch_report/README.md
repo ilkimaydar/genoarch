@@ -84,6 +84,7 @@ The status is `candidate`, not `answered`: S05 answered, but S07 reports `contra
 | `surface_step_view`, `surface_report_appendix`, `surface_methods_text`, `extract_block`, `verify_surface` | the three card surfaces and the check that they agree |
 | `card_refs`, `card_gaps`, `built_cards` | what to pass to the assembler and the renderers for the cards |
 | `leakage_summary_from_qa(record, unit)` | read a card's leakage summary from a `genoarch_qa.LeakageRecord` |
+| `replay(cases, solved=None)`, `replay_case(case_id, raw, solved_gene=None)` | assemble each case twice and count: built, refused, one hash (metric 6), status never above S05's ceiling (metric 7), verified; with a solved gene, the answered reports whose top gene is or is not that gene. Counts only: no interval, no threshold, no solved cases are shipped |
 | `report_schema()`, `input_schema()` | the JSON Schema documents, generated from the typed models |
 | `get_template_set(version)`, `template_digest(version)` | the released wording |
 | `scan_text(text)` | the report's wording lint |
@@ -116,6 +117,11 @@ The eight section titles are fixed (`SECTION_ORDER`); no heading called a result
 `S17-REFUSE-` plus: `INPUT`, `ASOF`, `RUO`, `FORBIDDEN`, `LEDGER`, `PROVENANCE`, `LABEL`, `LICENCE`, `HYPOTHESES`, `SIGNOFF`, `STALE`, `NEGATIVE`, `HGVS`, `VERDICT`
 (S17 section 5), and two of this package's own, `TEMPLATE` (the template set named is not the released one) and `HASH` (the content hash does not match, or a stored
 report is not what its input produces). The names `TEMPLATE` and `HASH` are my picks. A refusal names the field and never repeats the value.
+
+Three input rules were added in the R14 hardening wave (IMP93): a gate that says answered while its own confidence is below its own threshold is refused as
+`INPUT` (S05 section 5); a key of the closed forbidden list anywhere inside an S04 to S08 payload is refused as `FORBIDDEN`, one refusal per stage and word, because
+the payload views drop keys they do not use; and when the gate was withheld for `calibration_void` the top posterior is labelled `uncalibrated` even where the stage's
+risk ledger still names a guarantee.
 
 ## Worked example
 

@@ -42,7 +42,11 @@ def measured(value: Any, unit: str, prov: Sequence[str], label: str = "reported_
     return {"value": value, "unit": unit, "prov": sorted(set(prov), key=evidence_sort_key), "label": label}
 
 
-def _calibration_label(guarantee: Any) -> str:
+def _calibration_label(guarantee: Any, withheld_because: Optional[str] = None) -> str:
+    """The label of the top posterior. A gate withheld for `calibration_void` means the certificate no longer matches the run's pins (S05 sections 5 and 7,
+    fail closed), so the number is `uncalibrated` even where the stage's risk ledger still names a guarantee (VER14-F08)."""
+    if withheld_because == "calibration_void":
+        return "uncalibrated"
     return {"marginal": "calibrated_marginal", "stratum": "calibrated_stratum"}.get(str(guarantee), "reported_by_source")
 
 
@@ -91,10 +95,11 @@ def assemble_or_refuse(
         own.append({"stage": "S17", "kind": kind, "code": code, "message": message, "resolves_with": resolves, "source_pointer": pointer, "subject": subject})
 
     guarantee = by["S05"].risk_ledger.get("guarantee")
+    withheld_because = views.s05.gate.withheld_because if views.s05.gate is not None else None
     top = top_hypothesis(views)
     hypotheses = []
     for hyp in sorted(views.s05.hypotheses, key=lambda h: h.rank):
-        label = _calibration_label(guarantee) if top is not None and hyp.rank == top.rank else "reported_by_source"
+        label = _calibration_label(guarantee, withheld_because) if top is not None and hyp.rank == top.rank else "reported_by_source"
         hypotheses.append(
             {
                 "rank": hyp.rank,

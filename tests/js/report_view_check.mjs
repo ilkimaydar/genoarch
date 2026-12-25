@@ -305,3 +305,16 @@ test("the trace part must be an object, a coverage statement must be text or nul
   extra.notes_from_the_assembler = { x: 1 };
   assert.ok(codes(extra).includes("SHAPE"));
 });
+
+test("the viewer accepts the label uncalibrated on the top posterior, which the S17 package writes when S05's certificate is void (VER14-F08), and refuses an unknown label", () => {
+  const real = JSON.parse(fs.readFileSync(PACKAGE_REPORT, "utf8"));
+  assert.equal(real.hypotheses[0].posterior.label, "calibrated_marginal", "the package example has an answered gate, so its top posterior is calibrated");
+  const voided = clone(real);
+  voided.hypotheses[0].posterior.label = "uncalibrated";
+  const v = V.validateReport(voided);
+  assert.deepEqual(v.errors, []);
+  assert.equal(v.ok, true);
+  const unknown = clone(real);
+  unknown.hypotheses[0].posterior.label = "calibrated_everywhere";
+  assert.ok(codes(unknown).includes("MEASURED"));
+});
