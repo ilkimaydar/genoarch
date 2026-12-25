@@ -21,8 +21,11 @@ CAUSAL_STATUSES = ("SOLVED", "CONTRIBUTORY", "CAUSATIVE")
 
 
 def interpretation_status(decision: str) -> str:
-    """The Phenopacket interpretation status for a decision (`KeyError` for anything that is not retain, reject or unresolved)."""
-    return STATUS_MAP[decision]
+    """The Phenopacket interpretation status for a decision (`KeyError` with fixed text for anything that is not retain, reject or unresolved)."""
+    try:
+        return STATUS_MAP[decision]
+    except KeyError:
+        raise KeyError("a decision is retain, reject or unresolved") from None
 
 
 def assert_no_causal_status(value: Any) -> None:

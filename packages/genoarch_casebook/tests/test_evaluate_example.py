@@ -210,6 +210,9 @@ def test_example_inputs_equal_the_specification_originals_apart_from_the_two_doc
     folder = os.environ.get(SPEC_DIR_VARIABLE)
     if not folder:
         pytest.skip(f"set {SPEC_DIR_VARIABLE} to the specification's SX3_examples folder to compare the copies with the originals")
+    absent = [name for name in (FILES_5C, FILES_17F, FILES_8I) if not (Path(folder) / name).is_file()]
+    if absent:
+        pytest.skip(f"{SPEC_DIR_VARIABLE} must name the specification's SX3_examples folder, which holds the originals; this folder lacks {absent[0]}")
     for name in (FILES_5C, FILES_17F, FILES_8I):
         mine = {key: value for key, value in read_json(EXAMPLES_DIR / name).items() if key not in ("_header", "_changes")}
         original = read_json(Path(folder) / name)

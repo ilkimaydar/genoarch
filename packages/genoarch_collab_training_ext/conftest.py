@@ -2,7 +2,6 @@
 
 * Puts this package directory and the sibling packages it imports on sys.path, so every import works without installing anything.
 * Every test runs with outgoing connections refused, unless the environment sets GENOARCH_ALLOW_NETWORK=1 (no test here needs it).
-* Tests that read the spec-owned example files skip unless GENOARCH_SPEC_DIR names the `plan/stages` directory.
 """
 
 import os

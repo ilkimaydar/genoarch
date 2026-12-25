@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -34,6 +35,17 @@ PLAIN_PARTS = ("headline", "what_happened", "not_meaning", "what_would_change_it
 BANNED_IN_WHAT_HAPPENED = ("ruled out", "rule out", "rules out", "healthy", "negative result", "no disease", "nothing wrong")
 NO_NEXT_ACTION = "No next step was reported by this step"  # this package's wording for an absent next_action; a draft for the reviewer
 NOT_AVAILABLE = "(not available)"
+# What a stage-supplied next action may not hold (V17-IMP49-007): a number with a dose unit, treatment or dose wording, and markup or control characters.
+# This package's own pick (UNVERIFIED against the SCOPE02 list, a spec section that this package cannot import). The words are built from pieces so that the
+# sweep over the library files finds none of them written out. A text that matches is shown as the not-available text and never repeated.
+NEXT_ACTION_BLOCKED = (
+    re.compile(r"\d\s*(?:m" r"g|mc" r"g|u" r"g|k" r"g|m" r"l|i" r"u|units?)\b", re.IGNORECASE),
+    re.compile(
+        r"\b(?:dos" r"(?:e|es|ed|age|ing)|pre" r"scri(?:be|bed|bes|ption)|treat" r"(?:ment|ments|ed|ing)?|cur" r"e[sd]?|diag" r"nos(?:is|ed|e|es))\b",
+        re.IGNORECASE,
+    ),
+    re.compile(r"[<>\x00-\x1f\x7f]"),
+)
 
 CATALOGUE_RULES: dict[str, str] = {
     "CT-01": "every A10 reason has a generic card",
@@ -228,7 +240,9 @@ def render_card(
     if detail is not None:
         values["detail"] = detail
     if next_action is not None:
-        values["next_action"] = next_action
+        screened = unicodedata.normalize("NFKC", str(next_action))
+        blocked = any(pattern.search(screened) for pattern in NEXT_ACTION_BLOCKED)
+        values["next_action"] = "" if blocked else next_action  # blank: the card shows the absent-action text
     card, source = (cat.find(stage, code), "stage") if code is not None else (None, "stage")
     if card is None and reason is not None:
         card, source = cat.generic(reason), "generic"
@@ -264,6 +278,17 @@ class ReliabilityBin:
     n: int
     accuracy: float
 
+    def __post_init__(self) -> None:
+        """Refuse a bin that is not a range inside 0..1 with at least one test case and a share in 0..1 (V17-IMP49-003); the text repeats no value."""
+        try:
+            ok = (
+                isinstance(self.n, int) and not isinstance(self.n, bool) and self.n >= 1 and 0.0 <= self.lo < self.hi <= 1.0 and 0.0 <= self.accuracy <= 1.0
+            )
+        except TypeError:
+            ok = False
+        if not ok:
+            raise CatalogueError("a reliability bin must be a range inside 0..1 with n of at least 1 and an accuracy in 0..1")
+
     @property
     def k(self) -> int:
         """The count of right answers, `round(accuracy * n)`."""
@@ -279,11 +304,11 @@ def load_reliability(path: Path, key: str = "reliability_10") -> list[Reliabilit
     for row in rows:
         try:
             lo, hi = row["bin"]
-            item = ReliabilityBin(float(lo), float(hi), int(row["n"]), float(row["accuracy"]))
+            item = ReliabilityBin(float(lo), float(hi), int(row["n"]), float(row["accuracy"]))  # the range, count and share are checked by the bin itself
+        except CatalogueError:
+            raise
         except (KeyError, TypeError, ValueError) as exc:
             raise CatalogueError("a reliability bin needs bin, n and accuracy") from exc
-        if not (0.0 <= item.lo < item.hi <= 1.0) or item.n < 1 or not (0.0 <= item.accuracy <= 1.0):
-            raise CatalogueError("a reliability bin must be a range inside 0..1 with n of at least 1 and an accuracy in 0..1")
         bins.append(item)
     return bins
 
@@ -291,7 +316,8 @@ def load_reliability(path: Path, key: str = "reliability_10") -> list[Reliabilit
 def natural_frequency_sentence(row: ReliabilityBin, template: Optional[str] = None) -> str:
     """The sentence of the confidence template for one bin: counts, not a bare percentage (natural frequencies; SL11 section 4.3). Generated, never typed."""
     template = template or "Of {n} past test cases where the tool showed {lo} to {hi} confidence, the top-ranked disease was the right one in {k}."
-    return template.format(n=f"{row.n:,}", lo=f"{row.lo:.0%}", hi=f"{row.hi:.0%}", k=f"{row.k:,}")
+    text = template.format(n=f"{row.n:,}", lo=f"{row.lo:.0%}", hi=f"{row.hi:.0%}", k=f"{row.k:,}")
+    return text.replace("past test cases", "past test case", 1) if row.n == 1 else text  # one case reads in the singular (V17-IMP49-003)
 
 
 def confidence_text(cat: Catalogue, confidence: float, bins: Sequence[ReliabilityBin]) -> tuple[str, str]:

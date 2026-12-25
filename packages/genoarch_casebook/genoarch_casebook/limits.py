@@ -304,11 +304,12 @@ def catalogue_lint(cards: Sequence[Card]) -> dict[str, list[str]]:
 def reading_gate(page_text: str, cards: Sequence[Card], *, max_grade: float = MAX_FK_GRADE) -> dict[str, Any]:
     """The reading-grade gate of spec section 8: the joined page and each card must be at grade 9 or below.
 
-    Returns `{passed, page_grade, failing}`; `failing` lists `page` and the `stage/code` of each card above the limit. Short strings score
-    unreliably (spec section 8); the grade formula itself is UNVERIFIED (see `flesch_kincaid_grade`).
+    Returns `{passed, page_grade, failing}`; `failing` lists `page` and the `stage/code` of each card above the limit. An empty or blank page fails (it scores
+    grade 0.0, which is not a reading result). Short strings score unreliably (spec section 8); the grade formula itself is UNVERIFIED
+    (see `flesch_kincaid_grade`).
     """
     page_grade = flesch_kincaid_grade(page_text)
-    failing = ["page"] if page_grade > max_grade else []
+    failing = ["page"] if (not page_text.strip() or page_grade > max_grade) else []
     failing += [f"{card.key.stage}/{card.key.code}" for card in cards if flesch_kincaid_grade(card.prose()) > max_grade]
     return {"passed": not failing, "page_grade": round(page_grade, 1), "failing": failing}
 

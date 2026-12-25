@@ -1,8 +1,8 @@
 """Worked example (README): one synthetic session through the panels, the matching file, an inbound reply, the inbox and a kind C case.
 
-Run from the package directory: `python -m genoarch_collab_training_ext.example examples/session.synthetic.json`. The output is plain text and is the same on
-every run:
-no clock is read, every time is a fixed string. Nothing is sent and no service is contacted.
+Run from the repository root with the package and its sibling packages on PYTHONPATH (the exact line is in the README):
+`python -m genoarch_collab_training_ext.example FILE`. The output is plain text and is the same on every run: no clock is read, every time is a fixed string.
+Nothing is sent and no service is contacted.
 """
 
 from __future__ import annotations

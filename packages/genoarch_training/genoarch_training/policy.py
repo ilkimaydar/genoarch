@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -30,7 +31,10 @@ LINT_RULES: dict[str, str] = {
     "DC-04": "no forbidden key anywhere in the tree, lists included",
     "DC-05": "case_spec has only CaseSpec fields",
     "DC-06": "every HPO id is HP: plus seven digits",
-    "DC-07": "no date-like or email-like value in case_spec or known_answer",
+    "DC-07": (
+        "no date-like, email-like, phone-like or long-number value in case_spec or known_answer "
+        "(a name or an advice sentence has no pattern: the human review step covers those)"
+    ),
     "DC-08": "kind A: circularity.step1 is circular, use is workflow_demo_only and accuracy_claims_allowed is false",
     "DC-09": "spec_hash equals the hash of case_spec",
     "DC-10": "the overlap check passed",
@@ -42,6 +46,30 @@ LINT_RULES: dict[str, str] = {
 HPO_RE = re.compile(r"^HP:\d{7}$")
 DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 EMAIL_RE = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
+_MONTH = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+_DAY = r"(?:0?[1-9]|[12]\d|3[01])"
+# Date forms beyond the ISO one (V17-IMP49-002): year first with slashes or dots, day or month first with a four-digit year (either order reads the same here),
+# a two-digit year after slashes only (so a version such as 1.2.10 is left alone), and a month name with a day and a year in either order.
+DATE_PATTERNS = (
+    DATE_RE,
+    re.compile(r"\b\d{4}[/.]\d{1,2}[/.]\d{1,2}\b"),
+    re.compile(rf"\b{_DAY}[/.-]{_DAY}[/.-]\d{{4}}\b"),
+    re.compile(rf"\b{_DAY}/{_DAY}/\d{{2}}\b"),
+    re.compile(rf"\b{_MONTH}\.?\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+\d{{4}}\b", re.IGNORECASE),
+    re.compile(rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+(?:of\s+)?{_MONTH}\.?,?\s+\d{{4}}\b", re.IGNORECASE),
+)
+# Address forms beyond the plain one: a spelled-out "at" and "dot" (bracketed or as words). A full-width at-sign and zero-width splits are removed by `folded`.
+EMAIL_PATTERNS = (
+    EMAIL_RE,
+    re.compile(r"[\w.+-]+\s*[\[(]\s*at\s*[\])]\s*[\w-]+(?:\s*(?:\.|[\[(]\s*dot\s*[\])]|\bdot\b)\s*[\w-]+)+", re.IGNORECASE),
+    re.compile(r"\b[\w.+-]+\s+at\s+[\w-]+(?:\s+dot\s+[\w-]+)+\b", re.IGNORECASE),
+)
+# A telephone number (three, three, four digits; a country code and brackets allowed) and any run of eight or more digits (a record-number-like id). Term ids
+# have seven digits and disease ids six or fewer, so neither is touched.
+NUMBER_PATTERNS = (
+    re.compile(r"(?<!\d)(?:\+\d{1,3}[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]\d{4}(?!\d)"),
+    re.compile(r"(?<!\d)\d{8,}(?!\d)"),
+)
 
 
 @dataclass(frozen=True)
@@ -73,6 +101,29 @@ def walk(obj: Any, path: str = "") -> Iterator[tuple[str, Optional[str], Any]]:
             here = f"{path}[{i}]"
             yield here, None, value
             yield from walk(value, here)
+
+
+def folded(value: str) -> str:
+    """NFKC-folded text without format characters (zero-width and soft-hyphen characters), so full-width forms and zero-width splits match like plain text."""
+    return "".join(ch for ch in unicodedata.normalize("NFKC", value) if unicodedata.category(ch) != "Cf")
+
+
+def date_like(value: str) -> bool:
+    """True when the text holds a date in one of the forms of `DATE_PATTERNS`."""
+    text = folded(value)
+    return any(pattern.search(text) for pattern in DATE_PATTERNS)
+
+
+def email_like(value: str) -> bool:
+    """True when the text holds an address in one of the forms of `EMAIL_PATTERNS`."""
+    text = folded(value)
+    return any(pattern.search(text) for pattern in EMAIL_PATTERNS)
+
+
+def number_like(value: str) -> bool:
+    """True when the text holds a telephone number or a run of eight or more digits."""
+    text = folded(value)
+    return any(pattern.search(text) for pattern in NUMBER_PATTERNS)
 
 
 def spec_hash_of(case_spec: Mapping[str, Any]) -> str:
@@ -116,10 +167,10 @@ def lint_envelope(env: Any, policy: Optional[Mapping[str, Any]] = None) -> list[
                 add("DC-06", f"/case_spec/{fld}[{i}]")
     for section in ("case_spec", "known_answer"):
         for path, _, value in walk({section: env.get(section, {})}):
-            if isinstance(value, str) and (DATE_RE.search(value) or EMAIL_RE.search(value)):
+            if isinstance(value, str) and (date_like(value) or email_like(value) or number_like(value)):
                 add("DC-07", path)
     for path, _, value in walk(env):
-        if isinstance(value, str) and EMAIL_RE.search(value):
+        if isinstance(value, str) and email_like(value):
             add("DC-11", path)
     kind = env.get("kind")
     if kind != "A_profile_sample":

@@ -167,9 +167,24 @@ def test_package_files_are_python_3_10_syntax():
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path), feature_version=(3, 10))
 
 
-def test_pyproject_names_the_package_version_and_dependencies_only():
+def sibling_imports():
+    """The genoarch_* packages (other than this one) that the library imports, found from the syntax trees."""
+    found = set()
+    for path in SOURCE_FILES:
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            names = [alias.name for alias in node.names] if isinstance(node, ast.Import) else [node.module or ""] if isinstance(node, ast.ImportFrom) else []
+            found.update(name.split(".")[0] for name in names if name.startswith("genoarch_") and name.split(".")[0] != "genoarch_casebook")
+    return found
+
+
+def test_pyproject_names_the_package_version_and_declares_every_package_the_library_imports():
     text = (PACKAGE_DIR / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'name = "genoarch-casebook"' in text and 'version = "0.1.0"' in text and 'dependencies = ["pydantic>=2.5"]' in text
+    assert 'name = "genoarch-casebook"' in text and 'version = "0.1.0"' in text
+    declared = re.search(r"^dependencies = \[(.*?)\]", text, flags=re.S | re.M).group(1)
+    names = {re.match(r"[A-Za-z0-9_.-]+", item.strip().strip('"')).group(0) for item in declared.split(",") if item.strip().strip('"')}
+    assert sibling_imports() == {"genoarch_dag", "genoarch_prov", "genoarch_schema"}  # the three siblings the library composes (README, install)
+    assert names == {"pydantic"} | {name.replace("_", "-") for name in sibling_imports()}
+    assert "pydantic>=2.5" in declared  # the repository's own floor, kept
     from genoarch_casebook import __version__
 
     assert __version__ == "0.1.0"

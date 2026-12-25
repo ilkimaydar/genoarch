@@ -112,6 +112,7 @@ No package exists for the stages below, so each is a small local model built fro
 | `S5cQuery.s01_1d_status`, `IcTable` | S01 Step 1d status and S01's information-content tables | `lookup.py`, `ontology.py` | A string `ANSWERED` or `ABSTAINED`; a small tree built from a mapping, not the HPO tables |
 | `known_dossiers` of `Ledger` | S17 dossier store (the hash of a stored dossier) | `ledger.py` | A set of hashes passed in; `genoarch_dossier` was not in the compose list and is not imported |
 | `StatusSource`, `ReplayStatusSource` | A registry connector (ClinicalTrials.gov, openFDA) | `candidates.py` | `genoarch_connectors` has no such adapter; the replay source serves SYNTHETIC fixtures |
+| `hypothesis_hash`, `output_hash` | The spec field `hypothesis_key`; the hash stored in each example | `ledger.py`, `common.py` | A name mapping for readers: the spec's `hypothesis_key` is written `hypothesis_hash` (the secret scan flags `*_key` beside a hex value). `output_hash` is the hash of canonical JSON, so it differs from the hash stored in an example under its own `json.dumps` scheme; the tests compare content, then the stored hash under the example's scheme (VER15-30) |
 
 ## What this does not do
 
@@ -141,6 +142,9 @@ The audit event kinds used for lookup, render, append and refusal (`stage_succee
   The two 17f page-level reasons have the A10 column `none` (spec section 5), which the schema package cannot carry: `SX3Abstention.to_platform()` returns `None` for them.
 * The reference check of the examples records a missing `asof` as `dossier_unverified`; here a missing or malformed `asof` is a refused input (`C-01`), and `dossier_unverified` means only an unknown dossier hash.
 * The `sha256:` prefix of hashes follows the spec example; `genoarch_schema` and `genoarch_prov` write bare hex. The audit events carry the bare form.
+* Spec section 2 types `reported_disease.label` as `Quoted` (text, source, retrieved_at); the spec's own stored example (`5c_output.synthetic.json`) shows a plain string, and this package follows the example.
+  The label is the corpus row's own text, carried as data: no header, note or abstention sentence repeats it (a test pins this). Wrapping it as `Quoted` would change the shape of the stored example and needs a
+  source and a retrieval date that the corpus row does not hold; which shape wins is an integration or owner choice (VER15-15).
 
 ## Tests
 

@@ -7,8 +7,8 @@ name = "genoarch-casebook"
 version = "0.1.0"
 description = "Genoarch SX3 slice: similar-published-cases lookup (5c), plain-language limits view (17f) and the append-only hypothesis ledger (8i), offline and deterministic (research use only)"
 requires-python = ">=3.10"
-# genoarch-schema, genoarch-prov and genoarch-dag are sibling packages in this repository; conftest.py puts them on the path for the tests
-dependencies = ["pydantic>=2.5"]  # the repository's own floor; the package was tested with the pydantic version of the shared environments only (UNVERIFIED for older versions)
+# genoarch-schema, genoarch-prov and genoarch-dag are sibling packages in this repository that the library imports; conftest.py puts them on the path for the tests
+dependencies = ["genoarch-schema>=0.1.0", "genoarch-prov>=0.1.0", "genoarch-dag>=0.1.0", "pydantic>=2.5"]  # the repository's own floor; the package was tested with the pydantic version of the shared environments only (UNVERIFIED for older versions)
 
 [project.optional-dependencies]
 # tests and tooling only; hypothesis is optional (the property tests are skipped when it is absent)

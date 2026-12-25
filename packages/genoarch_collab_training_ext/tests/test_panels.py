@@ -103,7 +103,7 @@ def test_terms_read_needs_the_owner_in_an_interactive_session_and_a_register_cla
     imported(panels)
     ask = dict(panel_id="panel_a", n=1, licence_class="OPEN_CC_BY", actor=OWNER, at=T)
     assert panels.record_terms_read(role="analyst", session=HUMAN, **ask).code == "ROLE_NOT_ALLOWED"
-    assert panels.record_terms_read(role="owner", session=Session(session_id="sess_api", kind="api_key"), **ask).code == "ROLE_NOT_ALLOWED"
+    assert panels.record_terms_read(role="owner", session=Session(session_id="sess_api", kind="api_key"), **ask).code == "SESSION_NOT_INTERACTIVE"
     assert panels.record_terms_read(role="owner", session=HUMAN, **{**ask, "licence_class": "made up"}).code == "BAD_LICENCE_CLASS"
     assert panels.record_terms_read(role="owner", session=HUMAN, **{**ask, "n": 9}).code == "UNKNOWN_PANEL"
 

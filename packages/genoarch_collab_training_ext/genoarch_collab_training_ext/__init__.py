@@ -10,7 +10,7 @@ It sends nothing, contacts no service and holds no real person's data.
 
 from ._version import __version__
 from .gallery import COMPOSITION_KINDS, ROLES, TARGET_CASES, Admission, admit, gallery_gaps
-from .inbox import DRAFT_KINDS, FORBIDDEN_IMPORTS, DraftLog, DraftLogEntry, Inbox, InboxMessage, build_digest, egress_findings, prepare_mailto
+from .inbox import DRAFT_KINDS, FORBIDDEN_CALLS, FORBIDDEN_IMPORTS, DraftLog, DraftLogEntry, Inbox, InboxMessage, build_digest, egress_findings, prepare_mailto
 from .kinds import (
     TOY_CONTIG,
     TOY_GENE,
@@ -61,6 +61,7 @@ __all__ = [
     "DECISIONS",
     "DEFAULT_ASSUMED",
     "DRAFT_KINDS",
+    "FORBIDDEN_CALLS",
     "FORBIDDEN_IMPORTS",
     "INBOX_LABELS",
     "LICENCE_STATUSES",

@@ -79,6 +79,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 print("  " + str(problem))
             return 1 if problems else 0
         if args.command == "check":
+            problems = verify_manifest(Path(args.dir) if args.dir else None)  # an expected file edited after the manifest was written is not compared silently
+            if problems:
+                print(f"check: the folder fails its manifest ({len(problems)} finding(s)); nothing was compared")
+                for problem in problems:
+                    print("  " + str(problem))
+                return 1
             outputs = _read_labelled(args.outputs)
             reports = check_outputs(outputs, Path(args.dir) if args.dir else None)
             sys.stdout.write(render_report(reports))

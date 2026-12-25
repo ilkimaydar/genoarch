@@ -94,8 +94,12 @@ class ShareRegistry:
         link = token is not None
         if link and not self._link_sharing:
             return Outcome(False, "LINK_SHARING_OFF", "Bearer-link sharing is off in this workspace (D-SL08-2).")
-        span = seconds_between(at, expires_at)
         limit_days = LINK_GRANT_MAX_DAYS if link else SHARE_MAX_DAYS
+        try:
+            span = seconds_between(at, expires_at)
+        except (TypeError, ValueError):  # not a real UTC time: refused with a code, and the text does not repeat the value (VER15-37)
+            text = f"A share needs an expiry written as a UTC time (YYYY-MM-DDTHH:MM:SSZ), after today and within {limit_days} days."
+            return Outcome(False, "EXPIRY_OUT_OF_RANGE", text)
         if span <= 0 or span > limit_days * 86400:
             return Outcome(False, "EXPIRY_OUT_OF_RANGE", f"A share needs an expiry after today and within {limit_days} days.")
         if record_case_id(record) != version.case_id:

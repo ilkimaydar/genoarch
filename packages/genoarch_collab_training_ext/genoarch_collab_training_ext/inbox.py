@@ -9,8 +9,9 @@ needs
 a verified address, is labelled automated and holds counts only.
 
 `egress_findings` is the no-egress guard: it reads Python source and names any import of a module that can open a connection, send mail, start a process or
-open a
-browser. A test runs it over every source file of this package.
+open a browser, and any call that imports by a string, runs a string as code or starts a process (`FORBIDDEN_CALLS`). It is a lint over source text: a name
+built at run time or an object handed in from elsewhere is outside it. The barrier that holds is the connect-refusing fixture of `conftest.py`. A test runs the
+guard over every source file of this package.
 """
 
 from __future__ import annotations
@@ -24,11 +25,13 @@ from urllib.parse import quote
 from genoarch_review import Outcome
 
 from ._base import Id, StrictModel
+from .panels import UtcTime
 from .settings import DefaultLabel, ExtSettings
 from .text import INBOX_LABELS, WORDING, render
 
 __all__ = [
     "DRAFT_KINDS",
+    "FORBIDDEN_CALLS",
     "FORBIDDEN_IMPORTS",
     "DraftLog",
     "DraftLogEntry",
@@ -44,9 +47,14 @@ DRAFT_KINDS = ("invitation", "nudge")  # SL08 4.8 N5: "invitations and nudges"
 FORBIDDEN_IMPORTS = frozenset(
     {
         "socket", "ssl", "http", "urllib.request", "urllib3", "requests", "httpx", "aiohttp", "ftplib", "smtplib", "telnetlib", "imaplib", "poplib",
-        "xmlrpc", "subprocess", "multiprocessing", "webbrowser", "socketserver", "asyncio", "ctypes", "os.system",
+        "xmlrpc", "subprocess", "multiprocessing", "webbrowser", "socketserver", "asyncio", "ctypes", "os.system", "pty",
     }
 )  # fmt: skip
+# Calls (and bare references) that import by a string, run a string as code or start a process, whatever the argument. A name ending in `*` stands for every
+# name that starts with the text before it. The names are read after the file's own `import ... as ...` aliases are resolved (VER24-IMP81-005).
+FORBIDDEN_CALLS = frozenset(
+    {"__import__", "eval", "exec", "importlib.import_module", "importlib.__import__", "os.system", "os.popen", "os.exec*", "os.spawn*", "os.posix_spawn*"}
+)
 _ADDRESS = re.compile(r"^[^\s@,;?&=<>\"'\\\x00-\x1f]{1,64}@[^\s@,;?&=<>\"'\\\x00-\x1f]{1,255}$")  # a shape check for a typed address, not a deliverability test
 
 
@@ -57,7 +65,7 @@ class InboxMessage(StrictModel):
     recipient: Id
     kind: str
     ref: Id
-    at: str
+    at: UtcTime
     body: str
     channel: Literal["in_app"] = "in_app"
     read_at: Optional[str] = None
@@ -85,7 +93,7 @@ class Inbox:
                 body=render("inbox.body", label=INBOX_LABELS[kind], ref=ref),
             )
         except ValueError:
-            return Outcome(False, "BAD_MESSAGE", "A reference or an id is not in the allowed form.")
+            return Outcome(False, "BAD_MESSAGE", "A reference, an id or a time is not in the allowed form.")
         self._messages[message.message_id] = message
         return Outcome(True, "OK", "Message added to the in-app inbox. Nothing was sent anywhere else.", record=message)
 
@@ -111,7 +119,7 @@ class DraftLogEntry(StrictModel):
     draft_id: Id
     kind: Literal["invitation", "nudge"]
     ref: Id
-    at: str
+    at: UtcTime
     state: Literal["draft_prepared"] = "draft_prepared"
 
 
@@ -169,16 +177,59 @@ def build_digest(
     return Outcome(True, "OK", "Digest body prepared. Nothing was sent.", record="\n".join(lines) + "\n")
 
 
+def _dotted(node: ast.AST) -> Optional[str]:
+    """`a.b.c` for a chain of attribute reads that starts at a plain name, else None."""
+    parts: list[str] = []
+    while isinstance(node, ast.Attribute):
+        parts.append(node.attr)
+        node = node.value
+    if isinstance(node, ast.Name):
+        parts.append(node.id)
+        return ".".join(reversed(parts))
+    return None
+
+
+def _forbidden(name: str) -> bool:
+    if any(name == bad or name.startswith(bad + ".") for bad in FORBIDDEN_IMPORTS):
+        return True
+    return any(name == bad or (bad.endswith("*") and name.startswith(bad[:-1])) for bad in FORBIDDEN_CALLS)
+
+
 def egress_findings(source: str) -> list[str]:
-    """Imports of a module that can reach outside the process, found in Python source: a sorted list of `module (line n)`. Empty means none found."""
+    """Imports and calls that can reach outside the process, found in Python source: a sorted list of `name (line n)`. Empty means none found.
+
+    It reads imports (`FORBIDDEN_IMPORTS`) and every name or attribute chain that the file reads, after the file's own `import x as y` and
+    `from m import n as k` aliases are resolved, against both lists (`FORBIDDEN_CALLS`). Source that does not parse gives `unparsable source (line n)` and input
+    that is not text gives `source is not text`: neither raises. It is a lint, not a sandbox: a name built at run time or an object passed in from elsewhere is
+    not seen.
+    """
+    if not isinstance(source, str):
+        return ["source is not text"]
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError, RecursionError) as exc:
+        return ["unparsable source (line %d)" % (getattr(exc, "lineno", None) or 1)]
+    aliases: dict[str, str] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            aliases.update({a.asname: a.name for a in node.names if a.asname})
+        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+            aliases.update({a.asname or a.name: f"{node.module}.{a.name}" for a in node.names})
+    inner = {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Attribute)}  # only the whole chain is read: `u.request.urlopen`, not `u.request`
     found: set[str] = set()
-    for node in ast.walk(ast.parse(source)):
+    for node in ast.walk(tree):
         names: list[str] = []
         if isinstance(node, ast.Import):
             names = [a.name for a in node.names]
         elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
             names = [node.module] + [f"{node.module}.{a.name}" for a in node.names]
+        elif isinstance(node, (ast.Name, ast.Attribute)) and isinstance(node.ctx, ast.Load) and id(node) not in inner:
+            chain = _dotted(node)
+            if chain:
+                head, _, rest = chain.partition(".")
+                full = aliases.get(head, head) + ("." + rest if rest else "")
+                names = [full[len("builtins.") :] if full.startswith("builtins.") else full]
         for name in names:
-            if any(name == bad or name.startswith(bad + ".") for bad in FORBIDDEN_IMPORTS):
+            if _forbidden(name):
                 found.add(f"{name} (line {node.lineno})")
     return sorted(found)

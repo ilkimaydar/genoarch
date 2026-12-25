@@ -367,6 +367,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     path = Path(args[0])
     data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or data.get("header") != HEADER:  # the shipped input carries the header; any other file is refused (VER15-31)
+        print(f"refused: the input file must be a JSON object whose header is: {HEADER}", file=sys.stderr)
+        return 2
     record = json.loads((path.parent / data["governance_record"]).read_text(encoding="utf-8"))
     print("\n".join(run(data, record)))
     return 0
