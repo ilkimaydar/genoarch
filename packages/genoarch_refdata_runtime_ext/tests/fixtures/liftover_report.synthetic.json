@@ -1,0 +1,28 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "_synthetic": "SYNTHETIC FIXTURE (SF5). Digests hash label strings, not real files; placeholders are marked. Counts are invented to exercise the checks.",
+  "route": "ucsc_chain",
+  "src_build": "GRCh37",
+  "dst_build": "GRCh38",
+  "chain_sha256": "f4f3aad93f8496945ecdcd2e65d89c2860d743504f5f9b57f78b84646b8cce99",
+  "tool_version": "synthetic",
+  "n_in": 10000,
+  "outcome": {
+    "mapped": 9731,
+    "mapped_ref_swapped": 41,
+    "unmapped": 112,
+    "multi_hit": 17,
+    "partial": 23,
+    "ref_mismatch_unrecovered": 52,
+    "contig_not_in_target": 24
+  },
+  "strand_flipped": 3,
+  "failure_rate": 0.0228,
+  "oracle": {
+    "name": "clinvar_dual_build",
+    "n": 500,
+    "agree": 497
+  },
+  "abstain": true,
+  "note": "per-locus failures stay in the local variant-level report; this aggregate carries counts only"
+}

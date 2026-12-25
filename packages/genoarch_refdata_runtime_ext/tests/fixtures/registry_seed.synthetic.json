@@ -1,0 +1,611 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "_synthetic": "SYNTHETIC FIXTURE (SF5). Digests hash label strings, not real files; placeholders are marked.",
+  "resources": [
+    {
+      "resource_id": "gnomad.release",
+      "kind": "database",
+      "history": "archived_release",
+      "releases": [
+        {
+          "release_id": "v3.1",
+          "released_at": "2020-10-29",
+          "date_quality": "release",
+          "basis": "S03",
+          "sha256": "45fb806f0a5b8b497f5f353ec9950348d315735e537bc89c0c6854d6581ff522",
+          "source_url": "https://example.invalid/udp-synthetic/gnomad.release/v3.1"
+        },
+        {
+          "release_id": "v3.1.1",
+          "released_at": "2021-03-20",
+          "date_quality": "release",
+          "basis": "E1 inventory",
+          "sha256": "71f1b9434131d6f226cf18dc70dc952f4ecdf01117fa2aa936b3f2bd75962d92",
+          "source_url": "https://example.invalid/udp-synthetic/gnomad.release/v3.1.1"
+        },
+        {
+          "release_id": "v3.1.2",
+          "released_at": "2021-10-22",
+          "date_quality": "release",
+          "basis": "E1 inventory",
+          "sha256": "b13d2a6d5726fddc7034500154b45b6258223bb69512dffb06f9e96c2c4e1583",
+          "source_url": "https://example.invalid/udp-synthetic/gnomad.release/v3.1.2"
+        },
+        {
+          "release_id": "v4.0",
+          "released_at": "2023-11-01",
+          "date_quality": "release",
+          "basis": "S03",
+          "sha256": "86c9348669b2ade15c68dcd6e618ed0a0a9ecc759f801111dd8ad3f8fe8a9fe7",
+          "source_url": "https://example.invalid/udp-synthetic/gnomad.release/v4.0"
+        },
+        {
+          "release_id": "v4.1",
+          "released_at": "2024-04-19",
+          "date_quality": "release",
+          "basis": "S03, E1 inventory",
+          "sha256": "ae37613a4057978f7ce8813c414ea02cf924a65095262be2b4dc7f619c28b04e",
+          "source_url": "https://example.invalid/udp-synthetic/gnomad.release/v4.1"
+        }
+      ],
+      "licence": {
+        "reported": [
+          {
+            "source": "L02A-01 terms page",
+            "class": "C",
+            "reading": "ODbL, share-alike"
+          },
+          {
+            "source": "L02A-01 AWS registry entry",
+            "class": "B",
+            "reading": "labelled MIT; link points to a code licence"
+          },
+          {
+            "source": "A4, A8, S14",
+            "class": "A",
+            "reading": "open or CC0; policies page not read"
+          }
+        ],
+        "class": "U"
+      }
+    },
+    {
+      "resource_id": "hpo.ontology",
+      "kind": "ontology",
+      "history": "archived_release",
+      "releases": [
+        {
+          "release_id": "v2022-10-05",
+          "released_at": "2022-10-05",
+          "date_quality": "release",
+          "basis": "E1 inventory (first hp.json tag)",
+          "sha256": "a268269d5db8dd4a343da1d381ef3822c4bb3d8e84dd1e3da7af86dee4959da2",
+          "source_url": "https://example.invalid/udp-synthetic/hpo.ontology/v2022-10-05"
+        },
+        {
+          "release_id": "v2024-04-26",
+          "released_at": "2024-04-26",
+          "date_quality": "release",
+          "basis": "illustrative: hp.json presence not checked",
+          "sha256": "0c22cd9b5363c953ca87baa4a8eb7cb05b5f580b401547ad03cc535f5fee2a74",
+          "source_url": "https://example.invalid/udp-synthetic/hpo.ontology/v2024-04-26"
+        },
+        {
+          "release_id": "v2026-12-09",
+          "released_at": "2026-12-09",
+          "date_quality": "release",
+          "basis": "illustrative: hp.json presence not checked",
+          "sha256": "36e609f7423b5e911211f32b9b67cbc49d88c964a01fb54159ef5b6f8c7bdccd",
+          "source_url": "https://example.invalid/udp-synthetic/hpo.ontology/v2026-12-09"
+        }
+      ],
+      "licence": {
+        "reported": [
+          {
+            "source": "L02A-03",
+            "class": "B",
+            "reading": "custom terms: cite, show version and date, no alteration; commercial use not stated"
+          },
+          {
+            "source": "A10",
+            "class": "B",
+            "reading": "class B-prime, same conditions"
+          },
+          {
+            "source": "A8",
+            "class": "A",
+            "reading": "CC0"
+          }
+        ],
+        "class": "B"
+      },
+      "constraints": [
+        "no_alteration",
+        "show_version_date",
+        "cite_consortium"
+      ]
+    },
+    {
+      "resource_id": "hpo.annotations",
+      "kind": "database",
+      "history": "archived_release",
+      "releases": [
+        {
+          "release_id": "v2022-02-14",
+          "released_at": "2022-02-14",
+          "date_quality": "release",
+          "basis": "E1 inventory",
+          "sha256": "4acc287afef3579db14e493a7e067fd62ef54a33a424f0a612858bd949ab25d8",
+          "source_url": "https://example.invalid/udp-synthetic/hpo.annotations/v2022-02-14"
+        },
+        {
+          "release_id": "v2023-06-06",
+          "released_at": "2023-06-06",
+          "date_quality": "release",
+          "basis": "E1 inventory",
+          "sha256": "38b587c689b13314576b0f46ea32e5b5a526d6a1d2018326b55588b253edcd04",
+          "source_url": "https://example.invalid/udp-synthetic/hpo.annotations/v2023-06-06"
+        },
+        {
+          "release_id": "v2024-04-26",
+          "released_at": "2024-04-26",
+          "date_quality": "release",
+          "basis": "E1 inventory",
+          "sha256": "e61c0d12941569f90ee6c555ea2896dce914915abaf1fb39895f1fef33af85f6",
+          "source_url": "https://example.invalid/udp-synthetic/hpo.annotations/v2024-04-26"
+        },
+        {
+          "release_id": "v2026-12-09",
+          "released_at": "2026-12-09",
+          "date_quality": "release",
+          "basis": "S01",
+          "sha256": "56b4b4f3e45519f5d1338081b80525fa447ba74c5551de3d19dcefaa99eefb8b",
+          "source_url": "https://example.invalid/udp-synthetic/hpo.annotations/v2026-12-09"
+        }
+      ],
+      "licence": {
+        "reported": [
+          {
+            "source": "L02A-04",
+            "class": "D",
+            "reading": "OMIM-derived IEA rows need OMIM permission"
+          },
+          {
+            "source": "A4",
+            "class": "A",
+            "reading": "annotations described as permissive"
+          }
+        ],
+        "class": "U"
+      },
+      "date_fields": [
+        {
+          "file": "phenotype.hpoa",
+          "column": 12,
+          "meaning": "curation",
+          "mutable": false
+        }
+      ],
+      "row_date_asof": {
+        "admitted": false,
+        "source": "E1 data inventory",
+        "tests": [
+          {
+            "against": "v2022-02-14",
+            "recall": 0.356,
+            "precision": 0.744
+          },
+          {
+            "against": "v2024-04-26",
+            "recall": 0.556,
+            "precision": 0.982
+          }
+        ]
+      }
+    },
+    {
+      "resource_id": "hpa.release",
+      "kind": "database",
+      "history": "archived_release",
+      "releases": [
+        {
+          "release_id": "24.0",
+          "released_at": "2024-10-22",
+          "date_quality": "release",
+          "basis": "S06",
+          "sha256": "b04040fd18df619de6d16a8a5e04da5c65eee157186b65b96151095fd00a28b8",
+          "source_url": "https://example.invalid/udp-synthetic/hpa.release/24.0"
+        },
+        {
+          "release_id": "26.0",
+          "released_at": "2026-11-11",
+          "date_quality": "release",
+          "basis": "S06",
+          "sha256": "327ff9d5db968f6c332d8daa4f398181f30d8d4c103dfc77b6631f2e0abaed07",
+          "source_url": "https://example.invalid/udp-synthetic/hpa.release/26.0"
+        }
+      ],
+      "licence": {
+        "reported": [
+          {
+            "source": "L02A-15",
+            "class": "B",
+            "reading": "CC BY 4.0"
+          },
+          {
+            "source": "A10",
+            "class": "C",
+            "reading": "CC BY-SA 3.0 via the Open Targets table"
+          }
+        ],
+        "class": "U"
+      }
+    },
+    {
+      "resource_id": "clinvar.monthly",
+      "kind": "database",
+      "history": "archived_release",
+      "releases": [
+        {
+          "release_id": "2026-09",
+          "released_at": "2026-09-03",
+          "date_quality": "release",
+          "basis": "illustrative: first-Thursday rule; header dates can differ",
+          "sha256": "8150b7e7e2fee2fe9770f9dadfc93058c13d4dd9eea92b94a68fab9afd5e195a",
+          "source_url": "https://example.invalid/udp-synthetic/clinvar.monthly/2026-09"
+        },
+        {
+          "release_id": "2026-10",
+          "released_at": "2026-10-01",
+          "date_quality": "release",
+          "basis": "illustrative: first-Thursday rule; header dates can differ",
+          "sha256": "2f00f92910e63658e3b8c8352705fb826a734455303368d5180748c494757816",
+          "source_url": "https://example.invalid/udp-synthetic/clinvar.monthly/2026-10"
+        },
+        {
+          "release_id": "2026-11",
+          "released_at": "2026-11-05",
+          "date_quality": "release",
+          "basis": "illustrative: first-Thursday rule; header dates can differ",
+          "sha256": "77097b95d763943c4676f5a2111e29370ef359be0cd3199396c330d356a51152",
+          "source_url": "https://example.invalid/udp-synthetic/clinvar.monthly/2026-11"
+        },
+        {
+          "release_id": "2026-12",
+          "released_at": "2026-12-03",
+          "date_quality": "release",
+          "basis": "illustrative: first-Thursday rule; header dates can differ",
+          "sha256": "c09ed0e5909b567975591792e0cbf44c011d5b1cd6cad0115e410422c61d7fa0",
+          "source_url": "https://example.invalid/udp-synthetic/clinvar.monthly/2026-12"
+        }
+      ],
+      "licence": {
+        "reported": [
+          {
+            "source": "L02A-02",
+            "class": "B",
+            "reading": "attribution requested; not for direct diagnostic use"
+          },
+          {
+            "source": "A10",
+            "class": "B",
+            "reading": "same"
+          }
+        ],
+        "class": "B"
+      },
+      "date_fields": [
+        {
+          "field": "last_evaluated",
+          "meaning": "event",
+          "mutable": true
+        }
+      ],
+      "row_date_asof": {
+        "admitted": null,
+        "note": "not yet tested (T-05)"
+      }
+    },
+    {
+      "resource_id": "gencc.submissions",
+      "kind": "database",
+      "history": "snapshot_from_now",
+      "releases": [
+        {
+          "release_id": "first-pin",
+          "released_at": "2026-12-23",
+          "date_quality": "observed",
+          "basis": "illustrative first archive pin",
+          "sha256": "4829f7f88c82665188bd08f0d67ca3b908426152fa0d945b8ccaad67f12cc130",
+          "source_url": "https://example.invalid/udp-synthetic/gencc.submissions/first-pin"
+        }
+      ],
+      "licence": {
+        "reported": [
+          {
+            "source": "L02A-10",
+            "class": "A",
+            "reading": "CC0 1.0; attribution requested"
+          }
+        ],
+        "class": "A"
+      },
+      "date_fields": [
+        {
+          "field": "evaluation date",
+          "meaning": "event",
+          "mutable": false
+        }
+      ]
+    },
+    {
+      "resource_id": "panelapp.panels",
+      "kind": "database",
+      "history": "none",
+      "releases": [],
+      "licence": {
+        "reported": [
+          {
+            "source": "L02A-13",
+            "class": "D",
+            "reading": "non-commercial; written agreement for commercial use"
+          },
+          {
+            "source": "A4",
+            "class": "B",
+            "reading": "described as probably clearable"
+          }
+        ],
+        "class": "U"
+      },
+      "archive_hold": true
+    },
+    {
+      "resource_id": "ucsc.chain.hg19ToHg38",
+      "kind": "chain",
+      "history": "snapshot_from_now",
+      "releases": [
+        {
+          "release_id": "replaced-file",
+          "released_at": "2013-12-31",
+          "date_quality": "release",
+          "basis": "UCSC listing read 2026-12-23",
+          "sha256": "06a3d57afb2f13a69af28140045361336c5202f224434ba57188e7a8d04ea00e",
+          "source_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz.replaced"
+        },
+        {
+          "release_id": "current",
+          "released_at": "2026-12-15",
+          "date_quality": "release",
+          "basis": "UCSC listing read 2026-12-23",
+          "sha256": "f4f3aad93f8496945ecdcd2e65d89c2860d743504f5f9b57f78b84646b8cce99",
+          "source_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz"
+        }
+      ],
+      "licence": {
+        "reported": [
+          {
+            "source": "L02A-56",
+            "class": "D",
+            "reading": "non-commercial only"
+          },
+          {
+            "source": "S02",
+            "class": "D",
+            "reading": "non-commercial"
+          },
+          {
+            "source": "A4",
+            "class": "A",
+            "reading": "UCSC data described as free"
+          }
+        ],
+        "class": "U"
+      },
+      "operator_gate": {
+        "requires": "noncommercial",
+        "decision": "D-SF5-1"
+      },
+      "retirement": {
+        "state": "replaced_in_place",
+        "bytes_available": true,
+        "note": "older file still listed beside the current one"
+      }
+    },
+    {
+      "resource_id": "t2t.chain.grch38_to_chm13v2",
+      "kind": "chain",
+      "history": "none",
+      "releases": [
+        {
+          "release_id": "v1_nflo",
+          "released_at": null,
+          "date_quality": "none",
+          "basis": "no date found",
+          "sha256": "099dec5c4ef9a9c01c28a9e376ed1d7a9fc85bcab34f5a5c0595de715ba3e597",
+          "source_url": "https://example.invalid/udp-synthetic/t2t.chain.grch38_to_chm13v2/v1_nflo"
+        }
+      ],
+      "licence": {
+        "reported": [
+          {
+            "source": "marbl/CHM13 README",
+            "class": "A",
+            "reading": "all data public domain (CC0); chain-specific terms not stated"
+          }
+        ],
+        "class": "A"
+      }
+    },
+    {
+      "resource_id": "ensembl.rest.map",
+      "kind": "service",
+      "history": "none",
+      "releases": [],
+      "licence": {
+        "reported": [
+          {
+            "source": "L02A-53",
+            "class": "A",
+            "reading": "no restrictions on data"
+          }
+        ],
+        "class": "A"
+      },
+      "access_terms_read": false
+    },
+    {
+      "resource_id": "clingen.allele_registry",
+      "kind": "service",
+      "history": "none",
+      "releases": [],
+      "licence": {
+        "reported": [
+          {
+            "source": "L02A-11",
+            "class": "?",
+            "reading": "terms page blocked to the fetch tool"
+          },
+          {
+            "source": "A4",
+            "class": "A",
+            "reading": "CC0 via the Open Targets table"
+          }
+        ],
+        "class": "U"
+      }
+    },
+    {
+      "resource_id": "omim",
+      "kind": "database",
+      "history": "none",
+      "releases": [],
+      "licence": {
+        "reported": [
+          {
+            "source": "L02A-07",
+            "class": "?",
+            "reading": "terms pages blocked to the fetch tool"
+          },
+          {
+            "source": "A10",
+            "class": "D",
+            "reading": "restricted"
+          }
+        ],
+        "class": "D"
+      }
+    },
+    {
+      "resource_id": "alphamissense.scores",
+      "kind": "model",
+      "history": "archived_release",
+      "releases": [
+        {
+          "release_id": "v1",
+          "released_at": "2023-09-19",
+          "date_quality": "release",
+          "basis": "S04 (Zenodo record date)",
+          "sha256": "a737164587a3c98b4eb45cb2d2b6a15c408bb273be3edcc7c9281713c7023183",
+          "source_url": "https://example.invalid/udp-synthetic/alphamissense.scores/v1",
+          "licence_class": "D"
+        },
+        {
+          "release_id": "v3",
+          "released_at": null,
+          "date_quality": "none",
+          "basis": "S04: Zenodo shows the same date as v1, so v3 is treated as undated",
+          "sha256": "e33f90beace2d607b9ceb622e88e515084bf17e555fda075aa0c7134e09abfbb",
+          "source_url": "https://example.invalid/udp-synthetic/alphamissense.scores/v3",
+          "licence_class": "B"
+        }
+      ],
+      "licence": {
+        "reported": [],
+        "class": "per_release"
+      }
+    },
+    {
+      "resource_id": "ncbi.remap",
+      "kind": "service",
+      "history": "none",
+      "releases": [],
+      "licence": {
+        "reported": [
+          {
+            "source": "n/a",
+            "class": "A",
+            "reading": "retired service, nothing stored"
+          }
+        ],
+        "class": "A"
+      },
+      "retirement": {
+        "state": "retired",
+        "conflicting_notices": true,
+        "notices": [
+          "Remap docs page: retired",
+          "NCBI Insights post: retired as of November 2023",
+          "NCBI variation tools page: still listed"
+        ]
+      }
+    },
+    {
+      "resource_id": "genome_build.GRCh37",
+      "kind": "genome_build",
+      "history": "none",
+      "releases": [],
+      "licence": {
+        "reported": [
+          {
+            "source": "identifiers only; no sequence stored",
+            "class": "A",
+            "reading": "n/a"
+          }
+        ],
+        "class": "A"
+      },
+      "accession": "GCF_000001405.25",
+      "chr1_length": 249250621,
+      "seqcol_digest": "TO_COMPUTE_IN_T-08"
+    },
+    {
+      "resource_id": "genome_build.GRCh38",
+      "kind": "genome_build",
+      "history": "none",
+      "releases": [],
+      "licence": {
+        "reported": [
+          {
+            "source": "identifiers only; no sequence stored",
+            "class": "A",
+            "reading": "n/a"
+          }
+        ],
+        "class": "A"
+      },
+      "accession": "GCF_000001405.38",
+      "chr1_length": 248956422,
+      "seqcol_digest": "TO_COMPUTE_IN_T-08"
+    },
+    {
+      "resource_id": "genome_build.CHM13v2.0",
+      "kind": "genome_build",
+      "history": "none",
+      "releases": [],
+      "licence": {
+        "reported": [
+          {
+            "source": "identifiers only; no sequence stored",
+            "class": "A",
+            "reading": "n/a"
+          }
+        ],
+        "class": "A"
+      },
+      "accession": "GCA_009914755.4 / GCF_009914755.1",
+      "chr1_length": 248387328,
+      "seqcol_digest": "TO_COMPUTE_IN_T-08"
+    }
+  ]
+}
