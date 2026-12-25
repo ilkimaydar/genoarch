@@ -25,7 +25,10 @@ MARKER = "STANDIN-GENE-VALUE-0001"  # SYNTHETIC stand-in for a gene or variant s
 BAD_BUILDS = {
     "ConsentEvent": ("genoarch_entry.consent", {"event_id": "ev_1", "kind": "withdrawn", "record_version": MARKER, "effective_at": "2026-12-23T12:00:00Z"}),
     "Actor": ("genoarch_entry.consent", {"type": [MARKER]}),
-    "Receipt": ("genoarch_entry.consent", {"receipt_id": "r1", "event_id": "ev_1", "artefact_kind": "cgr", "artefact_ref": "a", "action": "x", "outcome": "y", "audit_seq": MARKER}),
+    "Receipt": (
+        "genoarch_entry.consent",
+        {"receipt_id": "r1", "event_id": "ev_1", "artefact_kind": "cgr", "artefact_ref": "a", "action": "x", "outcome": "y", "audit_seq": MARKER},
+    ),
     "ConsentResult": ("genoarch_entry.consent", {"ok": MARKER}),
     "QuestionAttestation": ("genoarch_entry.qrecord", {"scope": MARKER}),
     "QuestionLegalBasis": ("genoarch_entry.qrecord", {"basis": MARKER}),

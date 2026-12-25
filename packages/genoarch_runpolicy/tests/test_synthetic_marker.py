@@ -32,7 +32,10 @@ def test_each_example_input_carries_its_exact_marker_under_its_named_key(name):
     assert data.get(key) == value
 
 
-@pytest.mark.parametrize("data", [{}, {"label": "a real-looking label"}, {"label": 5}, {"label": "synthetic, not a real person"}, {"example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA"}])
+@pytest.mark.parametrize(
+    "data",
+    [{}, {"label": "a real-looking label"}, {"label": 5}, {"label": "synthetic, not a real person"}, {"example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA"}],
+)
 def test_the_runner_refuses_an_input_without_the_exact_header_with_a_clear_message(data):
     with pytest.raises(ValueError, match="must carry the label") as caught:
         build_report(data)

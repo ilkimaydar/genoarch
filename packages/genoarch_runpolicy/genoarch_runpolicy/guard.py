@@ -229,7 +229,8 @@ class GuardResult:
 
 
 def _holds_nothing(obj: Any) -> bool:
-    """True for a top-level value with no key, no item and no text to read: None, a number or boolean, an empty or blank string, an empty list, tuple or mapping."""
+    """True for a top-level value with no key, no item and no text to read: None, a number or boolean, an empty or blank string, an empty list, tuple
+    or mapping."""
     if obj is None or isinstance(obj, (bool, int, float)):
         return True
     if isinstance(obj, str):

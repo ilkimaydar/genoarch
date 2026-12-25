@@ -15,7 +15,15 @@ MARKER = "STANDIN-ROW-0001"
 
 @pytest.mark.parametrize(
     "corpus",
-    [{}, None, [], "x", {"positives": []}, {"positives": [{"id": "P1", "text": "t"}], "heldout_paraphrases": [], "neutrals": None}, {"positives": [], "heldout_paraphrases": [], "neutrals": []}],
+    [
+        {},
+        None,
+        [],
+        "x",
+        {"positives": []},
+        {"positives": [{"id": "P1", "text": "t"}], "heldout_paraphrases": [], "neutrals": None},
+        {"positives": [], "heldout_paraphrases": [], "neutrals": []},
+    ],
 )
 def test_an_incomplete_corpus_is_a_closed_value_error(corpus):
     with pytest.raises(ValueError, match="the corpus must hold") as caught:
