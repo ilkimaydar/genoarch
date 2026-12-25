@@ -1,0 +1,1036 @@
+{
+  "4a": {
+    "abstentions": [
+      {
+        "code": "MT_HET_BELOW_FLOOR",
+        "message": "This variant is below 10 percent heteroplasmy, where gnomAD v3.1 lists no heteroplasmic frequency; the frequency criterion was not applied and the call needs confirmation.",
+        "resolves_with": [
+          {
+            "action": "deeper_sequencing",
+            "quantity": null
+          },
+          {
+            "action": "other_tissue",
+            "quantity": null
+          },
+          {
+            "action": "orthogonal_assay",
+            "quantity": null
+          }
+        ],
+        "subject": "MT-5300-C-T"
+      }
+    ],
+    "modality": {
+      "name": "mitochondrial",
+      "status": "SUCCEEDED"
+    },
+    "notice": "Research use only. Not a clinical report and not medical advice. Research triage for a person to review; evidence candidates are labels and carry no points.",
+    "output_digest": "1f3a49cf3a8d2c47b2d7ddbbbf443b686106784afebb7f1378cebb34f0156f97",
+    "qc": {
+      "contamination": "none",
+      "haplogroup": {
+        "name": "SYN_H1",
+        "quality": 0.9,
+        "tool": "synthetic_importer"
+      },
+      "ignored_filters": [
+        "possible_numt"
+      ],
+      "limits": [],
+      "reference": {
+        "length": 16569,
+        "name": "rCRS",
+        "state": "OK"
+      },
+      "unmatched_user_evidence": []
+    },
+    "resources": {
+      "frequency": {
+        "complete": false,
+        "n": 56434,
+        "released": null,
+        "source": "gnomad_v3.1",
+        "table_digest": "b56e64b4e277b6b3575e3cc903f1a5a94783b6956ab229dcb5c400e675ac5392"
+      },
+      "genes": {
+        "count": 3,
+        "digest": "9fbc4d35c0543a9a0efe8bf0700742653be4aee19ea3ac69679e3de04d54d62f"
+      },
+      "ruleset": {
+        "combining": "acmg2015_combining",
+        "digest": "86033c7901e505997462db36b2ac6e7a396742883c477d654ddb8cc9d804d369",
+        "spec_id": "mtdna_mseqdr_2020"
+      }
+    },
+    "variants": [
+      {
+        "deviations": [
+          "FREQ_SOURCE_DEVIATION"
+        ],
+        "entry_forms": [
+          "BP4",
+          "BS2",
+          "BS3",
+          "BS4",
+          "PM6",
+          "PP1",
+          "PP3",
+          "PP4",
+          "PS2",
+          "PS3",
+          "PS4"
+        ],
+        "evidence": [
+          {
+            "code": "PM2",
+            "points": null,
+            "reasons": [],
+            "source": "mt_evidence",
+            "status": "automated",
+            "strength": "supporting"
+          },
+          {
+            "code": "PP4",
+            "points": null,
+            "reasons": [],
+            "source": "SYN:2002",
+            "status": "person_entered",
+            "strength": "supporting"
+          },
+          {
+            "code": "PS3",
+            "points": null,
+            "reasons": [],
+            "source": "SYN:2001",
+            "status": "person_entered",
+            "strength": "strong"
+          }
+        ],
+        "flags": [
+          "FREQ_SOURCE_DEVIATION"
+        ],
+        "freq": {
+          "ac": 1,
+          "n": 56434,
+          "source": "gnomad_v3.1",
+          "state": "observed"
+        },
+        "gene": "SYN_G1",
+        "hf": {
+          "class": "homoplasmic",
+          "tissue": "blood",
+          "value": 0.99
+        },
+        "hgvs_m": "NC_012920.1:m.3500A>G",
+        "id": "MT-3500-A-G",
+        "locus": "protein",
+        "to_S04": {
+          "ruleset": "acmg2015_combining",
+          "spec_id": "mtdna_mseqdr_2020"
+        }
+      },
+      {
+        "deviations": [
+          "PM2_WITHHELD_BELOW_FLOOR"
+        ],
+        "entry_forms": [
+          "BP4",
+          "BS2",
+          "BS3",
+          "BS4",
+          "PM6",
+          "PP1",
+          "PP3",
+          "PP4",
+          "PS2",
+          "PS3",
+          "PS4"
+        ],
+        "evidence": [
+          {
+            "code": "PM2",
+            "points": null,
+            "reasons": [
+              "withheld_below_floor"
+            ],
+            "source": "mt_evidence",
+            "status": "withheld",
+            "strength": "supporting"
+          }
+        ],
+        "flags": [
+          "MT_HET_BELOW_FLOOR"
+        ],
+        "freq": {
+          "ac": 0,
+          "n": 56434,
+          "source": "gnomad_v3.1",
+          "state": "withheld_below_floor"
+        },
+        "gene": "SYN_G2",
+        "hf": {
+          "class": "below_floor",
+          "tissue": "muscle",
+          "value": 0.06
+        },
+        "hgvs_m": "NC_012920.1:m.5300C>T",
+        "id": "MT-5300-C-T",
+        "locus": "protein",
+        "to_S04": {
+          "ruleset": "acmg2015_combining",
+          "spec_id": "mtdna_mseqdr_2020"
+        }
+      },
+      {
+        "deviations": [
+          "FREQ_SOURCE_DEVIATION"
+        ],
+        "entry_forms": [
+          "BS2",
+          "BS3",
+          "BS4",
+          "PM6",
+          "PP1",
+          "PP4",
+          "PS2",
+          "PS3",
+          "PS4"
+        ],
+        "evidence": [
+          {
+            "code": "BA1",
+            "points": null,
+            "reasons": [],
+            "source": "mt_evidence",
+            "status": "automated",
+            "strength": "stand_alone"
+          },
+          {
+            "code": "BP4",
+            "points": null,
+            "reasons": [
+              "no predictor is recommended for locus unknown (BP4 stays unscored)"
+            ],
+            "source": "SYN:2003",
+            "status": "rejected",
+            "strength": "supporting"
+          }
+        ],
+        "flags": [
+          "FREQ_SOURCE_DEVIATION",
+          "npg"
+        ],
+        "freq": {
+          "ac": 700,
+          "n": 56434,
+          "source": "gnomad_v3.1",
+          "state": "observed"
+        },
+        "gene": null,
+        "hf": {
+          "class": "homoplasmic",
+          "tissue": "blood",
+          "value": 0.97
+        },
+        "hgvs_m": "NC_012920.1:m.4100T>C",
+        "id": "MT-4100-T-C",
+        "locus": null,
+        "to_S04": {
+          "ruleset": "acmg2015_combining",
+          "spec_id": "mtdna_mseqdr_2020"
+        }
+      },
+      {
+        "deviations": [],
+        "entry_forms": [
+          "BS2",
+          "BS3",
+          "BS4",
+          "PM6",
+          "PP1",
+          "PP4",
+          "PS2",
+          "PS3",
+          "PS4"
+        ],
+        "evidence": [
+          {
+            "code": "PVS1",
+            "points": null,
+            "reasons": [],
+            "source": "mt_evidence",
+            "status": "automated",
+            "strength": "very_strong"
+          }
+        ],
+        "flags": [],
+        "freq": {
+          "ac": null,
+          "n": null,
+          "source": "none",
+          "state": "not_applicable"
+        },
+        "gene": null,
+        "hf": {
+          "class": "heteroplasmic",
+          "tissue": "muscle",
+          "value": 0.4
+        },
+        "hgvs_m": "NC_012920.1:m.5100_6200del",
+        "id": "DEL-5100-6200",
+        "locus": "deletion",
+        "to_S04": {
+          "ruleset": "acmg2015_combining",
+          "spec_id": "mtdna_mseqdr_2020"
+        }
+      },
+      {
+        "deviations": [],
+        "entry_forms": [
+          "BS2",
+          "BS3",
+          "BS4",
+          "PM6",
+          "PP1",
+          "PP4",
+          "PS2",
+          "PS3",
+          "PS4"
+        ],
+        "evidence": [
+          {
+            "code": "PVS1",
+            "points": null,
+            "reasons": [],
+            "source": "mt_evidence",
+            "status": "automated",
+            "strength": "very_strong"
+          }
+        ],
+        "flags": [],
+        "freq": {
+          "ac": null,
+          "n": null,
+          "source": "none",
+          "state": "not_applicable"
+        },
+        "gene": null,
+        "hf": {
+          "class": "heteroplasmic",
+          "tissue": "muscle",
+          "value": 0.3
+        },
+        "hgvs_m": null,
+        "id": "DEL-15900-300",
+        "locus": "deletion",
+        "to_S04": {
+          "ruleset": "acmg2015_combining",
+          "spec_id": "mtdna_mseqdr_2020"
+        }
+      },
+      {
+        "deviations": [],
+        "entry_forms": [
+          "BS2",
+          "BS3",
+          "BS4",
+          "PM6",
+          "PP1",
+          "PP4",
+          "PS2",
+          "PS3",
+          "PS4"
+        ],
+        "evidence": [],
+        "flags": [],
+        "freq": {
+          "ac": null,
+          "n": null,
+          "source": "none",
+          "state": "not_applicable"
+        },
+        "gene": null,
+        "hf": {
+          "class": "heteroplasmic",
+          "tissue": "muscle",
+          "value": 0.35
+        },
+        "hgvs_m": "NC_012920.1:m.3100_3300del",
+        "id": "DEL-3100-3300",
+        "locus": "deletion",
+        "to_S04": {
+          "ruleset": "acmg2015_combining",
+          "spec_id": "mtdna_mseqdr_2020"
+        }
+      }
+    ],
+    "verdict": "partial"
+  },
+  "4c": {
+    "abstentions": [],
+    "genes": [
+      {
+        "dosage": null,
+        "gate_hint": "HOLD",
+        "gene_levels": [
+          true,
+          true,
+          true
+        ],
+        "hgnc": "GENE_A",
+        "pairs": [
+          {
+            "asof": "current",
+            "assertions": [
+              {
+                "evaluated": "2023-03-01",
+                "pmids": [],
+                "submitted": null,
+                "submitter": "S1",
+                "term": "Strong"
+              },
+              {
+                "evaluated": "2024-05-20",
+                "pmids": [],
+                "submitted": null,
+                "submitter": "S2",
+                "term": "Limited"
+              }
+            ],
+            "disease_mondo": "DIS_1",
+            "headline": "Limited",
+            "levels": [
+              true,
+              true,
+              true
+            ],
+            "moi": "AD",
+            "state": "CONFLICT"
+          }
+        ],
+        "s04_flag": {
+          "headline": "Limited",
+          "message": "Submitters disagree about GENE_A and DIS_1 (Limited, Strong); no single tier is shown.",
+          "pair_count": 1,
+          "state": "CONFLICT",
+          "worst_pair": [
+            "DIS_1",
+            "AD"
+          ]
+        }
+      },
+      {
+        "dosage": {
+          "date_last_evaluated": "2024-02-02",
+          "hi": "3",
+          "ts": "0"
+        },
+        "gate_hint": "PASS",
+        "gene_levels": [
+          false,
+          false,
+          false
+        ],
+        "hgnc": "GENE_B",
+        "pairs": [
+          {
+            "asof": "current",
+            "assertions": [
+              {
+                "evaluated": "2022-06-10",
+                "pmids": [],
+                "submitted": null,
+                "submitter": "S1",
+                "term": "Moderate"
+              }
+            ],
+            "disease_mondo": "DIS_2",
+            "headline": "Moderate",
+            "levels": [
+              false,
+              false,
+              false
+            ],
+            "moi": "AR",
+            "state": "OK"
+          }
+        ],
+        "s04_flag": {
+          "headline": "Moderate",
+          "message": "Lowest curated tier for GENE_B and DIS_2: Moderate (GenCC release 2025-01-15).",
+          "pair_count": 1,
+          "state": "OK",
+          "worst_pair": [
+            "DIS_2",
+            "AR"
+          ]
+        }
+      },
+      {
+        "dosage": null,
+        "gate_hint": "PASS_WITH_NOTICE",
+        "gene_levels": [
+          false,
+          false,
+          false
+        ],
+        "hgnc": "GENE_C",
+        "pairs": [],
+        "s04_flag": {
+          "headline": null,
+          "message": "No curated gene-disease assertion was found in GenCC (release 2025-01-15). The gene may be uncurated or novel; this is not a refutation.",
+          "pair_count": 0,
+          "state": "UNKNOWN",
+          "worst_pair": null
+        }
+      },
+      {
+        "dosage": null,
+        "gate_hint": "PASS_WITH_NOTICE",
+        "gene_levels": [
+          false,
+          false,
+          false
+        ],
+        "hgnc": "GENE_D",
+        "pairs": [
+          {
+            "asof": "current",
+            "assertions": [
+              {
+                "evaluated": "2021-02-01",
+                "pmids": [],
+                "submitted": null,
+                "submitter": "S1",
+                "term": "Supportive"
+              }
+            ],
+            "disease_mondo": "DIS_4",
+            "headline": null,
+            "levels": [
+              false,
+              false,
+              false
+            ],
+            "moi": "AD",
+            "state": "UNGRADED"
+          }
+        ],
+        "s04_flag": {
+          "headline": null,
+          "message": "Only Supportive or Animal Model Only assertions exist for GENE_D and DIS_4, so no tier was graded.",
+          "pair_count": 1,
+          "state": "UNGRADED",
+          "worst_pair": [
+            "DIS_4",
+            "AD"
+          ]
+        }
+      },
+      {
+        "dosage": null,
+        "gate_hint": "HOLD",
+        "gene_levels": [
+          true,
+          false,
+          false
+        ],
+        "hgnc": "GENE_X1",
+        "pairs": [
+          {
+            "asof": "current",
+            "assertions": [
+              {
+                "evaluated": "2022-01-01",
+                "pmids": [],
+                "submitted": null,
+                "submitter": "S1",
+                "term": "Moderate"
+              }
+            ],
+            "disease_mondo": "DIS_5",
+            "headline": "Moderate",
+            "levels": [
+              true,
+              false,
+              false
+            ],
+            "moi": "AD",
+            "state": "OK"
+          },
+          {
+            "asof": "current",
+            "assertions": [
+              {
+                "evaluated": "2022-01-01",
+                "pmids": [],
+                "submitted": null,
+                "submitter": "S2",
+                "term": "Limited"
+              }
+            ],
+            "disease_mondo": "DIS_6",
+            "headline": "Limited",
+            "levels": [
+              true,
+              false,
+              false
+            ],
+            "moi": "AR",
+            "state": "LIMITED_OR_BELOW"
+          }
+        ],
+        "s04_flag": {
+          "headline": "Limited",
+          "message": "The lowest curated tier for GENE_X1 and DIS_6 is Limited (GenCC release 2025-01-15). The pair is weakly supported; read the assertions.",
+          "pair_count": 2,
+          "state": "LIMITED_OR_BELOW",
+          "worst_pair": [
+            "DIS_6",
+            "AR"
+          ]
+        }
+      },
+      {
+        "dosage": null,
+        "gate_hint": "HOLD",
+        "gene_levels": [
+          true,
+          true,
+          false
+        ],
+        "hgnc": "GENE_X2",
+        "pairs": [
+          {
+            "asof": "current",
+            "assertions": [
+              {
+                "evaluated": "2022-01-01",
+                "pmids": [],
+                "submitted": null,
+                "submitter": "S1",
+                "term": "Strong"
+              }
+            ],
+            "disease_mondo": "DIS_7",
+            "headline": "Strong",
+            "levels": [
+              true,
+              true,
+              false
+            ],
+            "moi": "AR",
+            "state": "OK"
+          },
+          {
+            "asof": "current",
+            "assertions": [
+              {
+                "evaluated": "2022-01-01",
+                "pmids": [],
+                "submitted": null,
+                "submitter": "S2",
+                "term": "Limited"
+              }
+            ],
+            "disease_mondo": "DIS_8",
+            "headline": "Limited",
+            "levels": [
+              true,
+              true,
+              false
+            ],
+            "moi": "AR",
+            "state": "LIMITED_OR_BELOW"
+          }
+        ],
+        "s04_flag": {
+          "headline": "Limited",
+          "message": "The lowest curated tier for GENE_X2 and DIS_8 is Limited (GenCC release 2025-01-15). The pair is weakly supported; read the assertions.",
+          "pair_count": 2,
+          "state": "LIMITED_OR_BELOW",
+          "worst_pair": [
+            "DIS_8",
+            "AR"
+          ]
+        }
+      },
+      {
+        "dosage": null,
+        "gate_hint": "PASS_WITH_NOTICE",
+        "gene_levels": [
+          false,
+          false,
+          false
+        ],
+        "hgnc": "MT-SYN1",
+        "pairs": [],
+        "s04_flag": {
+          "headline": null,
+          "message": "No curated gene-disease assertion was found in GenCC (release 2025-01-15). The gene may be uncurated or novel; this is not a refutation. A missing row says nothing about a mitochondrial gene: GenCC coverage of MT genes is UNVERIFIED.",
+          "pair_count": 0,
+          "state": "UNKNOWN",
+          "worst_pair": null
+        }
+      }
+    ],
+    "graph_edges": [
+      {
+        "from": "gene:GENE_A",
+        "headline": "Limited",
+        "relation": "gencc_assertion",
+        "state": "CONFLICT",
+        "to": "disease:DIS_1"
+      },
+      {
+        "from": "gene:GENE_B",
+        "headline": "Moderate",
+        "relation": "gencc_assertion",
+        "state": "OK",
+        "to": "disease:DIS_2"
+      },
+      {
+        "from": "gene:GENE_D",
+        "headline": "none",
+        "relation": "gencc_assertion",
+        "state": "UNGRADED",
+        "to": "disease:DIS_4"
+      },
+      {
+        "from": "gene:GENE_X1",
+        "headline": "Moderate",
+        "relation": "gencc_assertion",
+        "state": "OK",
+        "to": "disease:DIS_5"
+      },
+      {
+        "from": "gene:GENE_X1",
+        "headline": "Limited",
+        "relation": "gencc_assertion",
+        "state": "LIMITED_OR_BELOW",
+        "to": "disease:DIS_6"
+      },
+      {
+        "from": "gene:GENE_X2",
+        "headline": "Strong",
+        "relation": "gencc_assertion",
+        "state": "OK",
+        "to": "disease:DIS_7"
+      },
+      {
+        "from": "gene:GENE_X2",
+        "headline": "Limited",
+        "relation": "gencc_assertion",
+        "state": "LIMITED_OR_BELOW",
+        "to": "disease:DIS_8"
+      }
+    ],
+    "notice": "Research use only. Not a clinical report and not medical advice. Research triage for a person to review; evidence candidates are labels and carry no points.",
+    "notices": [],
+    "output_digest": "ffd850aa8a42167d5ed38228c673866e123cf3798bc71dda2ee1452e17e456f1",
+    "resources": {
+      "dosage": {
+        "pin": "synthetic_dosage_pin_2025_01",
+        "sha256": "6e21c942f65d3af90513294d5e9befdc7dd38b6e1e942579599f0b87378ce9b6"
+      },
+      "gencc": {
+        "excluded_submitters": [],
+        "last_modified": "2025-01-15",
+        "mode": "current",
+        "pin": "synthetic_gencc_pin_2025_01",
+        "sha256": "4841ba6002337ed66ef91e810435f68effa9b43d3a920974a5638086d79ddb54"
+      }
+    },
+    "verdict": "complete"
+  },
+  "4d": {
+    "abstentions": [],
+    "groups": [
+      {
+        "count": 5,
+        "group": "G1",
+        "members": [
+          "SYN:1002",
+          "SYN:1003"
+        ]
+      }
+    ],
+    "handoffs": {
+      "to_4g": {
+        "candidates": [
+          {
+            "codes": [
+              "PM3",
+              "PS4"
+            ],
+            "counts_status": "unconfirmed",
+            "id": "SYN:1001"
+          },
+          {
+            "codes": [
+              "PS4"
+            ],
+            "counts_status": "unconfirmed",
+            "id": "SYN:1002"
+          },
+          {
+            "codes": [
+              "PS4"
+            ],
+            "counts_status": "unconfirmed",
+            "id": "SYN:1003"
+          },
+          {
+            "codes": [
+              "PP1",
+              "PS4"
+            ],
+            "counts_status": "unconfirmed",
+            "id": "SYN:1004"
+          }
+        ]
+      },
+      "to_S08": {
+        "accepted": [],
+        "note": "candidates enter S08 only after a person accepts them in 4g"
+      }
+    },
+    "notice": "Research use only. Not a clinical report and not medical advice. Research triage for a person to review; evidence candidates are labels and carry no points.",
+    "output_digest": "1927b61725430c630e31a99ba18b27612923a0bd278599bc097ba7e540661146",
+    "queries": [
+      {
+        "egress": "E2",
+        "ledger_id": "led_syn_0001",
+        "source": "synthetic_replay",
+        "text_sha256": "2f62b1f1f7a9122339a486f72a93799bd61c12e2616714430834e017cfa183d5"
+      }
+    ],
+    "reading_list": [
+      {
+        "id": "SYN:1003",
+        "rank": 1,
+        "reasons": [
+          "status:clear",
+          "match:fulltext_results",
+          "design:cohort",
+          "open_access",
+          "overlap:0.90",
+          "first_index:2021-01-10"
+        ]
+      },
+      {
+        "id": "SYN:1001",
+        "rank": 2,
+        "reasons": [
+          "status:clear",
+          "match:fulltext_results",
+          "design:case_report",
+          "open_access",
+          "overlap:0.40",
+          "first_index:2019-05-01"
+        ]
+      },
+      {
+        "id": "SYN:1002",
+        "rank": 3,
+        "reasons": [
+          "status:clear",
+          "match:abstract",
+          "design:cohort",
+          "open_access",
+          "overlap:0.90",
+          "first_index:2020-02-01"
+        ]
+      },
+      {
+        "id": "SYN:1004",
+        "rank": 4,
+        "reasons": [
+          "status:clear",
+          "match:abstract",
+          "design:case_report",
+          "not_open_access",
+          "overlap:0.10",
+          "first_index:2018-01-01"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "asof": "eligible",
+        "candidates": [
+          {
+            "code": "PM3",
+            "status": "candidate"
+          },
+          {
+            "code": "PS4",
+            "status": "candidate"
+          }
+        ],
+        "counts": [
+          {
+            "n": 3,
+            "offset": 12,
+            "status": "unconfirmed",
+            "unit": "probands"
+          }
+        ],
+        "design": "case_report",
+        "doi": null,
+        "first_index": "2019-05-01",
+        "first_pub": "2019-05-01",
+        "group": null,
+        "id": "SYN:1001",
+        "match": {
+          "basis": "fulltext_results",
+          "forms": [
+            "p.Arg34Gly"
+          ]
+        },
+        "oa": true,
+        "overlap": 0.4,
+        "status": "clear"
+      },
+      {
+        "asof": "eligible",
+        "candidates": [
+          {
+            "code": "PS4",
+            "status": "candidate"
+          }
+        ],
+        "counts": [
+          {
+            "n": 5,
+            "offset": 0,
+            "status": "unconfirmed",
+            "unit": "patients"
+          }
+        ],
+        "design": "cohort",
+        "doi": null,
+        "first_index": "2020-02-01",
+        "first_pub": "2020-02-01",
+        "group": "G1",
+        "id": "SYN:1002",
+        "match": {
+          "basis": "abstract",
+          "forms": [
+            "p.R34G"
+          ]
+        },
+        "oa": true,
+        "overlap": 0.9,
+        "status": "clear"
+      },
+      {
+        "asof": "eligible",
+        "candidates": [
+          {
+            "code": "PS4",
+            "status": "candidate"
+          }
+        ],
+        "counts": [
+          {
+            "n": 5,
+            "offset": 0,
+            "status": "unconfirmed",
+            "unit": "patients"
+          }
+        ],
+        "design": "cohort",
+        "doi": null,
+        "first_index": "2021-01-10",
+        "first_pub": "2021-01-10",
+        "group": "G1",
+        "id": "SYN:1003",
+        "match": {
+          "basis": "fulltext_results",
+          "forms": [
+            "p.Arg34Gly"
+          ]
+        },
+        "oa": true,
+        "overlap": 0.9,
+        "status": "clear"
+      },
+      {
+        "asof": "eligible",
+        "candidates": [
+          {
+            "code": "PP1",
+            "status": "candidate"
+          },
+          {
+            "code": "PS4",
+            "status": "candidate"
+          }
+        ],
+        "counts": [
+          {
+            "n": 2,
+            "offset": 0,
+            "status": "unconfirmed",
+            "unit": "families"
+          }
+        ],
+        "design": "case_report",
+        "doi": null,
+        "first_index": "2018-01-01",
+        "first_pub": "2018-01-01",
+        "group": null,
+        "id": "SYN:1004",
+        "match": {
+          "basis": "abstract",
+          "forms": [
+            "p.Arg34Gly"
+          ]
+        },
+        "oa": false,
+        "overlap": 0.1,
+        "status": "clear"
+      },
+      {
+        "asof": "excluded:FUTURE_INDEX",
+        "candidates": [],
+        "counts": [],
+        "design": null,
+        "doi": null,
+        "first_index": null,
+        "first_pub": null,
+        "group": null,
+        "id": "SYN:1005",
+        "match": null,
+        "oa": null,
+        "overlap": null,
+        "status": null
+      },
+      {
+        "asof": "excluded:FUTURE_PUBLICATION",
+        "candidates": [],
+        "counts": [],
+        "design": null,
+        "doi": null,
+        "first_index": null,
+        "first_pub": null,
+        "group": null,
+        "id": "SYN:1006",
+        "match": null,
+        "oa": null,
+        "overlap": null,
+        "status": null
+      }
+    ],
+    "resources": {
+      "retrieval": "injected",
+      "source": "synthetic_replay",
+      "status_checks": "record"
+    },
+    "truncation": null,
+    "verdict": "complete"
+  },
+  "_header": "SYNTHETIC, not a real person"
+}
