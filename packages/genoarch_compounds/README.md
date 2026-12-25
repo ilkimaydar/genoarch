@@ -191,14 +191,14 @@ S11 backlog (BUILT = built and tested here; PARTIAL = the offline part; NOT BUIL
 | B3 | PARTIAL | Row models and the M1 filters; the ChEMBL clients and the field contract test need a live service |
 | B4 | PARTIAL | Qualifier handling in the row model and filter; the client needs a live service |
 | B5 | BUILT | Document key, union-find merge, collapse of copies |
-| B6 | PARTIAL | Parent ids are taken as given; no salt normaliser, no UniChem |
-| B7 | BUILT | Mechanism and Drugs@FDA join from supplied rows (no client) |
+| B6 | NOT BUILT | Parent ids are taken as given; no salt normaliser and no UniChem read (the UniChem terms re-read is open) |
+| B7 | PARTIAL | Mechanism and Drugs@FDA join from supplied rows; no client, and an Open Targets stage is only a stored cross-check |
 | B8 | BUILT | Direction table and tests; the pharmacologist review is the owner's |
-| B9 | BUILT | Tiering, order, assembly, abstention codes and messages, events; L3 edges NOT BUILT |
+| B9 | PARTIAL | Tiering, order, assembly, abstention codes and messages, events built; L3 edges NOT BUILT |
 | B10 | PARTIAL | Noise-floor baseline only; `p_repro` calibration needs release archives |
 | B11 | PARTIAL | Ledger and the B/(n+1) term only; no list floor fitting |
 | B12 | PARTIAL | Approximate as-of (year filter); the local ChEMBL mirror is NOT BUILT |
-| B13 | BUILT | Licence lanes, taint, watermark, typed negatives |
+| B13 | PARTIAL | Licence lanes, taint, watermark, typed negatives built; not composed with the `genoarch_resources` register |
 | B14 | PARTIAL | Display-only models and lane logic; no live import or adapter |
 | B15 | PARTIAL | Fixtures and invariants; the nightly contract tests need a live service |
 
@@ -209,7 +209,7 @@ SB10 backlog (11e only; 12a, 12b and 14a are other steps).
 | SB10-01 | PARTIAL | Typed models, closed enums, forbidden-key list, template registry with digests for 11e; A10 entries NOT BUILT |
 | SB10-02 | PARTIAL | Same-run names, CHEMBL pattern, SYN refusal, no structure fields, purpose gate; deny-list and hazard rule from S11 only as inputs |
 | SB10-03 | PARTIAL | Refusal events and registry rendering; quotas and the 200-compound cap NOT BUILT |
-| SB10-04 | BUILT | Stand-in lint and forbidden-key tests on every output; the shared production module (SG-1) is not here |
+| SB10-04 | PARTIAL | Stand-in lint and forbidden-key tests on every output of 11e and S11; the SG-1 module and the gate rows for the four steps are not here |
 | SB10-05 | BUILT | Query builder (offline), E1 terms only, connectors screen; the live client is not built |
 | SB10-06 | BUILT | Deterministic extractor with offsets and dose-span drop |
 | SB10-07 | BUILT | Groups, order, withheld count, statement, abstentions, S15 hand-off |
