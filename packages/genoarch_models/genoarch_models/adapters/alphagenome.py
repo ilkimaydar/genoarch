@@ -109,7 +109,7 @@ class AlphaGenomeAdapter(ModelAdapter):
             require_keys(track, ("output_type", "ref_value", "alt_value"))
             reject_unknown_keys(track, ("output_type", "ref_value", "alt_value"))
             kind, ref_value, alt_value = track["output_type"], track["ref_value"], track["alt_value"]
-            if not isinstance(kind, str) or not re.match(OUTPUT_TYPE, kind):
+            if not isinstance(kind, str) or not re.fullmatch(OUTPUT_TYPE, kind):
                 raise ResponseParseError(f"tracks[{index}].output_type is not a plain label")
             for name, value in (("ref_value", ref_value), ("alt_value", alt_value)):
                 if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
