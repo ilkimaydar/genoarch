@@ -157,6 +157,10 @@ Not imported, and why: `genoarch_dag`, `genoarch_resources`, `genoarch_interop`,
 5. SX1 `cgr/1.1` against the shipped `GovernanceRecord` (const `cgr/1.0`, `case_id` required): see the shim above and `docs/impl/IMP31/PATCH_NOTES.md`.
 6. Replay order: the reference replays first; this package runs the actor gate first so that a script learns nothing about event ids.
 
+## Differences from the reference file
+
+`tests/test_differential_reference.py` compares `check_question` with the specification's own `sx1_ref.py` on the valid question, the 15 invalid questions and 400 seeded mutations, for both audiences and both gate states. It needs `GENOARCH_SPEC_DIR` to name the folder that holds `SX1_examples/` and skips otherwise (the reference is not copied). Three differences are deliberate and are pinned by name in that file: this package checks identifier syntax before size (SX1 section 4), refuses an identifier with a trailing newline, and refuses a bare string in `stages` where the reference reads it as a list of one-character steps.
+
 ## UNVERIFIED
 
 - Live HGNC, MONDO and ORPHA identifier syntax (the reference patterns are used; the registries were not read).
