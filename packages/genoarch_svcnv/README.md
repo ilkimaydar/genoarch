@@ -40,7 +40,7 @@ sv-MT-9000-12000-DEL  SV|mt|handoff  routed to step4_mtdna
 Points are integer hundredths (100 is 1.00), so the first event scores 1.00 and the second 0.30. How to read it:
 
 1. **Event 1** is a 180 kb loss over GENE_A, GENE_B and GENE_C. The dosage snapshot lists GENE_A as established haploinsufficient, so Section 2 scores 2A (100); the rubric class is
-   Pathogenic at every breakpoint corner, so the class is stable and issued. The case also has an `ar_hom` small variant in GENE_C inside the deletion, so S03 gets a hand-off to
+   Pathogenic at every breakpoint corner, so the class is stable and issued (it carries the spec's fixed sentence about the missing probability in `cnv.call.statement`). The case also has an `ar_hom` small variant in GENE_C inside the deletion, so S03 gets a hand-off to
    relabel it `ar_comp_het` with the flag `hemizygous_in_deletion`, and the event carries the suggested user evidence `5A` and `PM3` (suggestions, never applied).
 2. **Event 2** has CIPOS of plus or minus 5000: at the nominal start the call reaches only part of GENE_D (code 2D-3), and at the corner 5000 bases earlier it reaches more of the
    gene (2D-4). The class changes within the uncertainty (VUS to Likely pathogenic), so **no class is issued**: the abstention `TIER_UNSTABLE` carries the points range 0.30 to 0.90

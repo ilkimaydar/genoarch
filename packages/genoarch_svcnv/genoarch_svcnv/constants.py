@@ -34,7 +34,6 @@ SEXCHROMS = ("X", "Y")
 
 # Size bins and class bins. Only the 50 bp floor is from S20 §2; the other edges are a PICK (UNVERIFIED). No decision in this package depends on a bin.
 SIZE_BIN_EDGES = (MIN_SV_LEN, 1_000, 10_000, 100_000, 1_000_000)
-CLASS_BINS = ("CNV", "SV")  # PICK: copy-number loss or gain (DEL, DUP) versus other SV types; the spec's S06 edit names SV, CNV and REPEAT as variant classes
 
 # --- the rubric tables (S20 ref, in integer hundredths) --------------------------------------------------------------------------------------------
 LOSS_S2 = {
@@ -136,9 +135,6 @@ RESOLVES = {
     BUILD_UNDETERMINED: ({"action": "declare_build", "text": "declare the build (tier capped at B)"},),  # S02 §7 table
     ASOF_UNSATISFIABLE: ({"action": "choose_later_asof", "text": "choose a later as-of date"},),  # token appears in genoarch_schema KNOWN_RESOLVE_ACTIONS
 }
-CONFIRM_MESSAGE = (  # S20 §4.5 and ex repeats[0].message; the figures are [IB22] as read in the spec
-    "Caller estimate only. Confirm with an orthogonal assay: in 11,631 patients, 68 of 81 expansion calls were confirmed as full pathogenic (Ibanez 2022)."
-)
 
 # --- licence policy (S20 §3), used by the gate in licence.py -------------------------------------------------------------------------------------
 # id -> (class, where it may run as read, owner decision that would change it, usable without a recorded decision)

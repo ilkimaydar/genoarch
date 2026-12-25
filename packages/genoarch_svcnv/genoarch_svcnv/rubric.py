@@ -25,6 +25,7 @@ from .constants import (
     COMMON_4O,
     GAIN_S2,
     LOSS_S2,
+    RUBRIC_SENTENCE,
     RULESET,
     SECTION1_NO_CODING,
     SECTION3_POINTS,
@@ -206,7 +207,9 @@ def score_event(
         "tier_range": tiers,
         "tier_stable": stable,
         "tier_nominal": nominal.scored["tier"],
-        "call": {"status": "rubric_only" if stable else "withheld", "p_calibrated": None},
+        "call": {"status": "rubric_only", "p_calibrated": None, "statement": RUBRIC_SENTENCE}
+        if stable
+        else {"status": "withheld", "p_calibrated": None},  # S20 §5: every shown class carries the sentence
         "points_to": points_to(int(nominal.scored["total"]), section4=not skipped4),  # type: ignore[call-overload]
         "corners_evaluated": [r.label for r in results],
         "gene_count": nominal.k,

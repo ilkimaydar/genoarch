@@ -9,6 +9,7 @@ from dataclasses import replace
 import pytest
 from genoarch_schema import StageResult, canonical_json
 from genoarch_svcnv import InputError, S20Input, analyse, to_platform
+from genoarch_svcnv.constants import RUBRIC_SENTENCE
 from genoarch_svcnv.dosage import load_dosage_snapshot
 from genoarch_svcnv.envelope import to_stage_result
 from genoarch_svcnv.example import run_example
@@ -53,7 +54,11 @@ def test_the_worked_example_matches_the_spec_example_file():
     e1, e2, inv, mt = mine["events"]
     s1, s2, sinv, smt = spec["events"]
     assert e1["cnv"]["points"] == s1["cnv"]["points"] and e1["cnv"]["tier_rubric"] == "P" and e1["cnv"]["codes"] == s1["cnv"]["codes"]
-    assert e1["cnv"]["flags"] == s1["cnv"]["flags"] and e1["cnv"]["sections"] == s1["cnv"]["sections"] and e1["cnv"]["call"] == s1["cnv"]["call"]
+    assert (
+        e1["cnv"]["flags"] == s1["cnv"]["flags"]
+        and e1["cnv"]["sections"] == s1["cnv"]["sections"]
+        and {k: e1["cnv"]["call"][k] for k in s1["cnv"]["call"]} == s1["cnv"]["call"]
+    )
     assert e1["cnv"]["points_to"]["need"] == s1["cnv"]["points_to"]["need"] and [x["code"] for x in e1["cnv"]["suggested_evidence"]] == ["5A", "PM3"]
     assert (e1["type"], e1["size"], e1["ci"], e1["origin"]) == (s1["type"], s1["size"], s1["ci"], s1["origin"])
     assert [(g["symbol"], g["part"]) for g in e1["genes"]] == [(g["symbol"], g["part"]) for g in s1["genes"]]
@@ -109,6 +114,10 @@ def test_label_notice_and_limits_are_always_present():
     out = run_example(bundle())
     assert out["label"] == "research triage" and "Research use only" in out["notice"] and out["limits"]
     assert all(e["cnv"]["call"]["p_calibrated"] is None for e in out["events"] if e["cnv"])
+    shown = [e["cnv"]["call"] for e in out["events"] if e["cnv"] and e["cnv"]["tier_rubric"]]
+    held = [e["cnv"]["call"] for e in out["events"] if e["cnv"] and not e["cnv"]["tier_rubric"]]
+    assert shown and held and all(c["statement"] == RUBRIC_SENTENCE and c["status"] == "rubric_only" for c in shown)
+    assert all("statement" not in c and c["status"] == "withheld" for c in held)
     assert "diagnos" not in json.dumps({k: v for k, v in out.items() if k != "notice"}).lower().replace("not a diagnosis", "")
 
 

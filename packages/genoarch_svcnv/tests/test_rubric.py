@@ -2,7 +2,7 @@
 
 import pytest
 from genoarch_svcnv import rubric
-from genoarch_svcnv.constants import GAIN_S2, LOSS_S2, USER_RANGE
+from genoarch_svcnv.constants import GAIN_S2, LOSS_S2, RUBRIC_SENTENCE, USER_RANGE
 from genoarch_svcnv.dosage import load_dosage_snapshot
 from genoarch_svcnv.genes import GeneTable
 from genoarch_svcnv.merge import merge_calls
@@ -71,7 +71,7 @@ def test_worked_example_events_match_the_spec_numbers():
     one = rubric.score_event(e1, b.genes, snap)
     assert one["points"] == {"auto": 100, "user": 0, "total": 100, "range": [100, 100]} and one["tier_rubric"] == "P" and one["tier_stable"] is True
     assert one["codes"] == ["1A", "2A", "3A"] and one["flags"] == ["2H_unassessable", "section4_skipped_established_HI"]
-    assert one["call"] == {"status": "rubric_only", "p_calibrated": None} and one["points_to"]["need"] == {"LP": 0, "P": 0}
+    assert one["call"] == {"status": "rubric_only", "p_calibrated": None, "statement": RUBRIC_SENTENCE} and one["points_to"]["need"] == {"LP": 0, "P": 0}
     two = rubric.score_event(e2, b.genes, snap)
     assert (
         two["points"]["auto"] == 30

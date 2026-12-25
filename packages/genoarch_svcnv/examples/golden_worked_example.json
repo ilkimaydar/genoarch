@@ -50,6 +50,7 @@
       "cnv": {
         "call": {
           "p_calibrated": null,
+          "statement": "This is the published rubric class. No validated probability exists for CNV points, so none is shown.",
           "status": "rubric_only"
         },
         "clipped_user_codes": [],
