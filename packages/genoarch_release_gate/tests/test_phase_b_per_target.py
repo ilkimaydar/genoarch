@@ -70,6 +70,17 @@ def test_no_target_recorded_cannot_be_assessed_and_the_notes_never_repeat_a_targ
     assert all(secret_name not in note for note in short_notes)
 
 
+def test_events_with_no_target_beside_targeted_ones_cannot_be_assessed_and_do_not_hide_behind_a_passing_group():
+    untargeted = [r.model_copy(update={"target_id": None}) for r in group("X", 150, 150, prefix="U")]
+    records = group("T01", 150, 150) + untargeted
+    assert build_corpus(records).rows[0].observable == 600
+    state, notes = status(records)
+    assert state == "STRATA_UNSET" and notes == ("some events record no target, so the per-target gate cannot be assessed",)
+    one_left_out = group("T01", 150, 150) + untargeted[:1]
+    assert status(one_left_out)[0] == "STRATA_UNSET"  # a single event without a target is enough: it belongs to some target group nobody can see
+    assert status(group("T01", 150, 150))[0] == "MEETS_MINIMUM"
+
+
 def test_other_rows_do_not_read_a_target_and_the_flag_is_only_on_the_three_s12_minimums():
     flagged = {(r.row_id, m.unit_label) for r in PHASE_B_ROWS for m in r.minimums if m.per_target}
     assert flagged == {("PB-S12", "compounds"), ("PB-S12", "actives"), ("PB-S12", "inactives")}

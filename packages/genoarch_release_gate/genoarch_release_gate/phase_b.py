@@ -202,7 +202,7 @@ class RowCorpus:
     negatives: int
     units: int
     by_stratum: tuple[tuple[str, int, int], ...]  # (stratum, observable events, units)
-    by_target: tuple[tuple[str, int, int, int], ...] = ()  # (target, observable events, positives, negatives); events with no target are left out
+    by_target: tuple[tuple[str, int, int, int], ...] = ()  # (target, observable events, positives, negatives); events with no target sit in one UNSET group
 
     @property
     def coverage(self) -> Optional[float]:
@@ -246,8 +246,7 @@ def build_corpus(records: Sequence[EventRecord], rows: Sequence[PhaseBRow] = PHA
             strata.setdefault(r.knowledge_maturity or UNSET, []).append(r)
         targets: dict[str, list[EventRecord]] = {}
         for r in seen_labels:
-            if r.target_id is not None:
-                targets.setdefault(r.target_id, []).append(r)
+            targets.setdefault(r.target_id or UNSET, []).append(r)
         by_target = tuple(
             (name, len(rs), sum(1 for r in rs if r.label_observed), sum(1 for r in rs if not r.label_observed)) for name, rs in sorted(targets.items())
         )
@@ -283,19 +282,22 @@ def _count(block: RowCorpus, basis: str) -> int:
 
 def _target_gate(row: PhaseBRow, block: RowCorpus, notes: list[str]) -> Optional[str]:
     """VER20-15: the per-target minimums of a row (PB-S12's 300 compounds, 50 actives and 50 inactives) hold for every target group at once, not for the
-    corpus totals. No target recorded on the events cannot be assessed (STRATA_UNSET); a group under any minimum gives STRATA_BELOW_MINIMUM, as a stratum does.
-    The note counts the groups and never repeats a target id. None when the row has no per-target minimum or every group meets it."""
+    corpus totals. An event with no target belongs to a group nobody can see, so one such event, or none recorded at all, cannot be assessed (STRATA_UNSET);
+    a group under any minimum gives STRATA_BELOW_MINIMUM, as a stratum does. The note counts the groups and never repeats a target id. None when the row has no
+    per-target minimum or every group meets it."""
     gates = [m for m in row.minimums if m.per_target and m.count is not None]
     if not gates:
         return None
-    if not block.by_target:
-        notes.append("no target is recorded on the events, so the per-target gate cannot be assessed")
+    named = [t for t in block.by_target if t[0] != UNSET]
+    if len(named) < len(block.by_target) or not named:
+        what = "some events record no target" if named else "no target is recorded on the events"
+        notes.append(f"{what}, so the per-target gate cannot be assessed")
         return "STRATA_UNSET"
-    short = [t for t in block.by_target if any(t[_TARGET_BASIS[m.basis]] < (m.count or 0) for m in gates)]
+    short = [t for t in named if any(t[_TARGET_BASIS[m.basis]] < (m.count or 0) for m in gates)]
     if not short:
         return None
     wording = ", ".join(f"{m.count} {m.unit_label}" for m in gates)
-    notes.append(f"{len(short)} of {len(block.by_target)} target group(s) are under the per-target gate: {wording}")
+    notes.append(f"{len(short)} of {len(named)} target group(s) are under the per-target gate: {wording}")
     return "STRATA_BELOW_MINIMUM"
 
 
