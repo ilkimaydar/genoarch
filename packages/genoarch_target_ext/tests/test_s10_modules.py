@@ -249,3 +249,16 @@ def test_the_alternative_admits_it_as_class_d_with_the_taint_and_the_downstream_
 def test_an_origin_the_spec_names_no_taint_for_is_not_refused_by_this_switch():
     result = admission.admit_user_structure("unknown")
     assert result.admitted and result.use_restrictions == () and result.persist is False
+
+
+@pytest.mark.parametrize("origin", ["", None, "mystery", "AlphaFold_Server", "alphafold server"])
+def test_an_origin_outside_the_known_list_is_rejected_and_never_admitted_by_the_default_switch(origin):
+    """VER22-011: the refusal keys on the origin name, so a blank or misspelt origin must not slip through as an untainted upload."""
+    with pytest.raises(ValueError) as caught:
+        admission.admit_user_structure(origin)
+    assert "origin" in str(caught.value) and (not origin or origin not in str(caught.value))
+
+
+def test_every_origin_on_the_known_list_is_still_decided_not_rejected():
+    for origin in sorted(admission.KNOWN_ORIGINS):
+        assert admission.admit_user_structure(origin).licence_class == "D"

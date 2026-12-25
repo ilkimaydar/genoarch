@@ -10,15 +10,17 @@ downstream refusals listed. No request is ever sent from here; there is no trans
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, get_args
 
 from genoarch_schema import ResolveWith
 from genoarch_schema.runs import Denial
 from genoarch_structure import licence as s10_licence
 from genoarch_structure.config import ORIGIN_TAINTS
+from genoarch_structure.contract import Origin
 
 from .defaults import DEFAULT_SETTINGS, Settings
 
+KNOWN_ORIGINS = frozenset(get_args(Origin))
 DOWNSTREAM_STEPS = ("docking", "screening", "s11_retrieval", "s12_screening", "healthcare_decision")
 
 
@@ -49,7 +51,11 @@ class Admission:
 
 
 def admit_user_structure(origin: str, settings: Settings = DEFAULT_SETTINGS) -> Admission:
-    """Decide on one user-supplied structure by its declared origin."""
+    """Decide on one user-supplied structure by its declared origin. A value outside the `Origin` list (an empty, missing or misspelt origin) is
+    rejected before the switch is read, because a refusal that keys on the origin name would otherwise admit the upload (VER22-011); the message
+    never repeats the value."""
+    if origin not in KNOWN_ORIGINS:
+        raise ValueError("origin is not one of the known origin values")
     taints = tuple(s10_licence.taints_for(origin))
     assumptions = tuple(settings.assumptions(["user_prediction_upload"]))
     if origin in ORIGIN_TAINTS and settings.user_prediction_upload == "refuse":
