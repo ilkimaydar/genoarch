@@ -1,0 +1,54 @@
+"""SB12-04: the 23 text cards and their gates."""
+
+import pytest
+from genoarch_dossier_blocks_ext import cards
+from genoarch_translation import texts
+
+
+def test_there_are_23_cards_with_unique_codes_and_no_gate_finding():
+    result = cards.all_cards()
+    assert len(result) == 23 and len({c.code for c in result}) == 23
+    assert cards.card_findings(result) == []
+
+
+def test_every_abstention_ends_with_the_research_use_line_and_absence_cards_say_what_they_do_not_show():
+    for card in cards.all_cards():
+        if card.kind == "abstention":
+            assert card.ends_with_research_use_line and card.text.rstrip().endswith("Research use only.")
+        if card.code in cards.ABSENCE_CODES:
+            assert card.has_does_not_show_line
+
+
+def test_the_gates_catch_a_tampered_card():
+    card = next(c for c in cards.all_cards() if c.kind == "abstention")
+    assert any(f.startswith("C23") for f in cards.card_findings([card.model_copy(update={"ends_with_research_use_line": False})]))
+    assert any(f.startswith("C24") for f in cards.card_findings([card.model_copy(update={"resolves_with": ["not_in_the_list"]})]))
+
+
+def test_an_unknown_code_and_a_missing_slot_raise():
+    with pytest.raises(KeyError):
+        cards.build_card("NO-SUCH-CODE")
+    code = next(c for c, slots in cards.SAMPLE_SLOTS.items() if slots)
+    with pytest.raises(KeyError):
+        cards.build_card(code)
+
+
+def test_every_code_is_in_the_sibling_text_tables():
+    known = {*texts.SB12_ABSTENTIONS, *texts.SB12_REFUSALS, *texts.SB12_FIXED}
+    assert {c.code for c in cards.all_cards()} == known
+
+
+def test_reading_grade_is_measured_for_cards_of_25_words_or_more_only_and_the_bound_is_reported():
+    result = cards.all_cards()
+    assert all((c.reading_grade is not None) == (c.words >= cards.MIN_WORDS_FOR_GRADE) for c in result)
+    above = {c.code for c in result if c.within_reference_bound is False}
+    # UNVERIFIED: the stage specification reports every text within 8.9 with its own heuristic; this package's heuristic differs
+    assert above == {"S15-REFUSE-UNSIGNED", "S15B-NO_COMPARABLE_STUDIES"}
+
+
+def test_the_credit_line_names_source_date_and_modifications():
+    from datetime import date
+
+    line = cards.credit_line("ClinicalTrials.gov", date(2026, 12, 23), ["b change", "a change"])
+    assert line == "Source: ClinicalTrials.gov. Processed on 2026-12-23. Modifications: a change; b change."
+    assert cards.credit_line("X", date(2026, 12, 23), []).endswith("Modifications: none.")
