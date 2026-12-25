@@ -27,6 +27,7 @@ LIBRARY_ID = "guard-lib-0.1"  # the id the SX1 reference model stamps on each re
 QUOTED_MAX_CHARS = 500  # SX1 section 2: Quoted = { text<=500, source, retrieved_at }
 QUOTED_KEYS = frozenset({"text", "source", "retrieved_at"})
 MAX_DEPTH = 64
+NOTHING_CHECKED = "NOTHING_CHECKED"  # the rule id of an output that holds nothing to read (VER15-14)
 
 _ZERO_WIDTH = {ord(c): None for c in "\u200b\u200c\u200d\u2060\ufeff\u00ad\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"}
 _CONFUSABLES = {ord(a): b for a, b in zip("\u0430\u0435\u043e\u0440\u0441\u0445\u0443\u0456\u03bf\u03b1", "aeopcxyioa")}
@@ -227,12 +228,24 @@ class GuardResult:
         return {"pass": self.passed, "hits": [{"rule_id": h.rule_id, "path": h.path} for h in self.hits], "library_id": self.library_id}
 
 
+def _holds_nothing(obj: Any) -> bool:
+    """True for a top-level value with no key, no item and no text to read: None, a number or boolean, an empty or blank string, an empty list, tuple or mapping."""
+    if obj is None or isinstance(obj, (bool, int, float)):
+        return True
+    if isinstance(obj, str):
+        return not obj.strip()
+    return isinstance(obj, (Mapping, list, tuple)) and len(obj) == 0
+
+
 def check_output(obj: Any) -> GuardResult:
     """Check a JSON-like output. Strings are our own prose unless they sit in a `Quoted` object (exactly the keys text, source, retrieved_at).
 
     The whole tree is walked, so a blocked key or a phrase nested in a list is found. A value of a type that is not JSON (bytes, a set, a custom object)
-    fails closed as `TYPE_UNSUPPORTED`, and nesting beyond 64 levels as `DEPTH_EXCEEDED`: nothing is passed unread.
+    fails closed as `TYPE_UNSUPPORTED`, and nesting beyond 64 levels as `DEPTH_EXCEEDED`: nothing is passed unread. A top-level value that holds nothing to
+    read (see `_holds_nothing`) fails closed as `NOTHING_CHECKED`, so an empty pass is never taken for a checked one.
     """
+    if _holds_nothing(obj):
+        return GuardResult(passed=False, hits=(GuardHit(NOTHING_CHECKED, ""),), library_id=LIBRARY_ID)
     hits: List[GuardHit] = []
 
     def walk(node: Any, path: str, depth: int) -> None:

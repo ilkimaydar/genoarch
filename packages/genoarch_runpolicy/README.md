@@ -62,7 +62,9 @@ compares the two byte for byte on Python 3.12 and 3.13, and runs the module as a
   run records cannot lower it. A rename adds none; a retry writes no row.
 * **Guard.** NFKC, zero-width and bidi characters removed, ten look-alike letters folded, case folded; eleven rules; a negator within three tokens with no clause
   break exempts the negatable rules (never the dose rules, never eligibility). A `Quoted{text<=500, source, retrieved_at}` value skips the phrase rules only, and
-  it is a `Quoted` only when it has exactly those three keys. Blocked keys are refused whatever the value. A value that is not JSON fails closed.
+  it is a `Quoted` only when it has exactly those three keys. Blocked keys are refused whatever the value. A value that is not JSON fails closed, and so does a top-level value with nothing to read (None, a number,
+  an empty or blank string, an empty list or mapping): rule `NOTHING_CHECKED`. `verify_chain` refuses an input that is not a list of rows (`NOT_A_LIST`) or a row
+  that is not a mapping (`BAD_ROW`); an empty chain verifies with `checked == 0` (`nothing_checked`), so an empty pass is never read as a verified one (VER15-14).
 * **Refusals.** One event per refusal with `stage`, `rule`, `target`, `library` (short tokens, never the text). A failed audit write is not swallowed, so nothing
   is released. `review_required`: 3 `scope_guard.deny` in 24 hours or 5 `lint.refuse` in 7 days (V04 picks, SX1-D7 option a). Only an operator in a human session at
   assurance level 2 reinstates, which writes `scope_guard.reinstate` and restarts the count.
