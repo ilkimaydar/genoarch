@@ -25,6 +25,7 @@ from urllib.parse import quote
 from genoarch_review import Outcome
 
 from ._base import Id, StrictModel
+from .panels import UtcTime
 from .settings import DefaultLabel, ExtSettings
 from .text import INBOX_LABELS, WORDING, render
 
@@ -64,7 +65,7 @@ class InboxMessage(StrictModel):
     recipient: Id
     kind: str
     ref: Id
-    at: str
+    at: UtcTime
     body: str
     channel: Literal["in_app"] = "in_app"
     read_at: Optional[str] = None
@@ -92,7 +93,7 @@ class Inbox:
                 body=render("inbox.body", label=INBOX_LABELS[kind], ref=ref),
             )
         except ValueError:
-            return Outcome(False, "BAD_MESSAGE", "A reference or an id is not in the allowed form.")
+            return Outcome(False, "BAD_MESSAGE", "A reference, an id or a time is not in the allowed form.")
         self._messages[message.message_id] = message
         return Outcome(True, "OK", "Message added to the in-app inbox. Nothing was sent anywhere else.", record=message)
 
@@ -118,7 +119,7 @@ class DraftLogEntry(StrictModel):
     draft_id: Id
     kind: Literal["invitation", "nudge"]
     ref: Id
-    at: str
+    at: UtcTime
     state: Literal["draft_prepared"] = "draft_prepared"
 
 
