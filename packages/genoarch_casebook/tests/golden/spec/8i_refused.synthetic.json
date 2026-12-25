@@ -1,0 +1,22 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SX3 row 8i. An attempt to record a hypothesis whose dossier hash matches no stored dossier.",
+ "status": "ABSTAINED",
+ "abstention": {
+  "reason": "dossier_unverified",
+  "detail": "The dossier hash does not match a stored dossier, so no hypothesis was recorded.",
+  "statistic": {},
+  "next_action": "Open the dossier and record again. Research use only; not a treatment recommendation.",
+  "resolves_with": "dossier_hash"
+ },
+ "entry": null,
+ "pins": [
+  {
+   "resource_id": "synthetic_ledger",
+   "release_id": "SYN-8I-0.0.1",
+   "released_at": "2026-12-23",
+   "date_quality": "release"
+  }
+ ],
+ "knowledge_asof": "2026-12-23",
+ "output_hash": "sha256:4a3190366295c9d1e61a77f8028badbed5b3dd945ff5d3a43b49cdf641595567"
+}

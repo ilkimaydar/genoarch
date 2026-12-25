@@ -1,0 +1,36 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SX3 row 17f. A template sentence failed the shared lint, so no page was built.",
+ "profile": "limits_view",
+ "knowledge_asof": "2026-12-23",
+ "pins": [
+  {
+   "resource_id": "synthetic_card_catalogue",
+   "release_id": "SYN-CARDS-0.0.1",
+   "released_at": "2026-12-23",
+   "date_quality": "release",
+   "sha256": "sha256:0e22a588416fd03cac090dacb583dfa0147ce94530c041561c6d17643063a613"
+  }
+ ],
+ "status": "ABSTAINED",
+ "abstention": {
+  "reason": "lint_refused",
+  "detail": "A sentence failed the wording check, so this page was not built.",
+  "statistic": {
+   "families": 1.0
+  },
+  "next_action": "A person must fix the template. Research use only.",
+  "resolves_with": "report_template_issue"
+ },
+ "view": null,
+ "refusal_events": [
+  {
+   "action": "refusal",
+   "stage": "S17",
+   "rule_id": "S17F-LINT",
+   "ids": [
+    "ruled_out"
+   ]
+  }
+ ],
+ "output_hash": "sha256:29a134e8da5e15c8247ce06d2d2511e2581b902baa1c9a6b7a9075665f3fcd79"
+}
