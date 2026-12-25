@@ -51,9 +51,13 @@ SB7-10 (the evidence ledger) was already built in `genoarch_routing` and is not 
 
 `examples/walkthrough_ext.synthetic.json` holds invented inputs (it starts with `synthetic_notice`). Run it from this directory:
 
-```text
-python -m genoarch_routing_ext.walkthrough examples/walkthrough_ext.synthetic.json
+```bash
+PYTHONPATH=.:../genoarch_routing:../genoarch_schema:../genoarch_interop:../genoarch_gov:../genoarch_prov:../genoarch_privacy:../genoarch_report:../genoarch_qa:../genoarch_dossier:../genoarch_pedigree \
+  python -m genoarch_routing_ext.walkthrough examples/walkthrough_ext.synthetic.json
 ```
+
+(The sibling packages are in this repository; the `PYTHONPATH` above puts them on the path without installing anything, and the tests add the same folders through
+`conftest.py`. Needs pydantic and numpy. A test runs this command as written.)
 
 The output is byte-identical to `examples/walkthrough_ext.golden.txt` (a test holds this, and holds the block below equal to the golden file):
 
@@ -153,5 +157,5 @@ python -m pytest -q -p no:cacheprovider packages/genoarch_routing_ext
 ```
 
 The suite runs in a few seconds, holds hypothesis at 50 examples with a fixed derivation, refuses connections inside every test, and needs nothing installed
-beyond `pydantic` and `pytest` (`hypothesis` is optional; its tests are skipped without it). More detail and the proposed changes to shared files are in
+beyond `pydantic`, `numpy` (through `genoarch_routing`) and `pytest` (`hypothesis` is optional; its tests are skipped without it). More detail and the proposed changes to shared files are in
 `docs/impl/IMP66/`.
