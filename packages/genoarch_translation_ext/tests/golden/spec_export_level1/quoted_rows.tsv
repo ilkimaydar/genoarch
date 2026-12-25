@@ -1,0 +1,50 @@
+# udp_header_lines: 7
+# udp_ruo: RESEARCH USE ONLY — NOT FOR CLINICAL USE Genoarch is a research tool for generating hypotheses about biological mechanism in rare and undiagnosed disease. It is intended for use by researchers. It is not intended to diagnose, cure, mitigate, treat or prevent any disease in any individual, and not for use in clinical care or in any time-critical decision. Genoarch is not a medical device. It has not been reviewed, cleared or approved by the US Food and Drug Administration or any other regulator, and has not been clinically validated. Outputs are ranked hypotheses generated from public databases and statistical models. They are frequently incomplete and may be wrong. Each is shown with the evidence and sources that produced it so you can review that basis yourself. No output should be used to make a decision about any patient. Do not enter protected health information, personally identifiable information, or any data you are not authorised to disclose to a third party. See the Data Handling Statement.
+# udp_as_of: 2026-12-23
+# udp_dossier_sha256: sha256:51b6bf5d89137901f31e4d9f6d901ce9a83d222204f265469809bb4d1abde558
+# udp_dictionary_version: sb13-dict-1
+# udp_level: 1
+# udp_formula_guard: a text cell that starts with = + - or @ carries a leading apostrophe
+block	pointer	text	source	retrieved_at	truncated
+S15h	/pathways/0/documents/0/title	SYNTHETIC placeholder for the sponsor-investigator IND page	docreg:ind_sponsor_investigator_page#title	2026-12-23T00:00:00Z	false
+S15h	/pathways/0/documents/0/status_on_page	SYNTHETIC status text	docreg:ind_sponsor_investigator_page#status	2026-12-23T00:00:00Z	false
+S15h	/pathways/1/documents/0/title	SYNTHETIC placeholder title for the plausible-mechanism draft	docreg:fda_plausible_mechanism_draft#title	2026-12-23T00:00:00Z	false
+S15h	/pathways/1/documents/0/status_on_page	SYNTHETIC status text: draft	docreg:fda_plausible_mechanism_draft#status	2026-12-23T00:00:00Z	false
+S15h	/pathways/1/documents/0/date_on_page	SYNTHETIC date text	docreg:fda_plausible_mechanism_draft#date	2026-12-23T00:00:00Z	false
+S15h	/pathways/2/documents/0/title	SYNTHETIC placeholder title for the individualized antisense draft	docreg:fda_individualized_aso_draft#title	2026-12-23T00:00:00Z	false
+S15h	/pathways/2/documents/0/status_on_page	SYNTHETIC status text: draft	docreg:fda_individualized_aso_draft#status	2026-12-23T00:00:00Z	false
+S15h	/pathways/2/documents/0/date_on_page	SYNTHETIC date text	docreg:fda_individualized_aso_draft#date	2026-12-23T00:00:00Z	false
+S15h	/pathways/3/documents/0/title	SYNTHETIC placeholder title for the genome-editing draft	docreg:fda_genome_editing_draft#title	2026-12-23T00:00:00Z	false
+S15h	/pathways/3/documents/0/status_on_page	SYNTHETIC status text	docreg:fda_genome_editing_draft#status	2026-12-23T00:00:00Z	false
+S15h	/pathways/4/documents/0/title	SYNTHETIC placeholder title for the expanded access page	docreg:fda_expanded_access_page#title	2026-12-23T00:00:00Z	false
+S15h	/pathways/4/documents/0/status_on_page	SYNTHETIC status text	docreg:fda_expanded_access_page#status	2026-12-23T00:00:00Z	false
+S15h	/pathways/5/documents/0/title	SYNTHETIC placeholder title for the Right to Try page	docreg:fda_right_to_try_page#title	2026-12-23T00:00:00Z	false
+S15h	/pathways/5/documents/0/status_on_page	SYNTHETIC status text	docreg:fda_right_to_try_page#status	2026-12-23T00:00:00Z	false
+S15j	/rows/0/title	Individualized antisense therapy for GENE_A related syndrome, one participant	clinicaltrials.gov:SYNTH-NCT00000011#title	2026-12-23T11:58:00Z	false
+S15j	/rows/0/conditions/0	Genetic Disease	clinicaltrials.gov:SYNTH-NCT00000011#condition	2026-12-23T11:58:00Z	false
+S15j	/rows/0/interventions/0/name	synth-ASO-001	clinicaltrials.gov:SYNTH-NCT00000011#intervention	2026-12-23T11:58:00Z	false
+S15j	/rows/1/title	Phase 2 study of a GENE_A reducing drug in SYNTH syndrome 1	clinicaltrials.gov:SYNTH-NCT00000012#title	2026-12-23T11:58:00Z	false
+S15j	/rows/1/conditions/0	SYNTH syndrome 1	clinicaltrials.gov:SYNTH-NCT00000012#condition	2026-12-23T11:58:00Z	false
+S15j	/rows/1/interventions/0/name	synth-drug-002	clinicaltrials.gov:SYNTH-NCT00000012#intervention	2026-12-23T11:58:00Z	false
+S15j	/rows/2/title	Open-label study in SYNTH syndrome 1	clinicaltrials.gov:SYNTH-NCT00000013#title	2026-12-23T11:58:00Z	false
+S15j	/rows/2/conditions/0	SYNTH syndrome 1	clinicaltrials.gov:SYNTH-NCT00000013#condition	2026-12-23T11:58:00Z	false
+S15j	/rows/2/interventions/0/name	synth-drug-003	clinicaltrials.gov:SYNTH-NCT00000013#intervention	2026-12-23T11:58:00Z	false
+S15j	/rows/3/title	GENE_A inhibitor trial in SYNTH syndrome type 1	clinicaltrials.gov:SYNTH-NCT00000014#title	2026-12-23T11:58:00Z	false
+S15j	/rows/3/conditions/0	SYNTH syndrome type 1	clinicaltrials.gov:SYNTH-NCT00000014#condition	2026-12-23T11:58:00Z	false
+S15j	/rows/3/interventions/0/name	synth-drug-004	clinicaltrials.gov:SYNTH-NCT00000014#intervention	2026-12-23T11:58:00Z	false
+S15j	/rows/4/title	GENE_A gene therapy dose finding	clinicaltrials.gov:SYNTH-NCT00000015#title	2026-12-23T11:58:00Z	false
+S15j	/rows/4/conditions/0	SYNTH syndrome 1	clinicaltrials.gov:SYNTH-NCT00000015#condition	2026-12-23T11:58:00Z	false
+S15j	/rows/4/interventions/0/name	synth-gene-005	clinicaltrials.gov:SYNTH-NCT00000015#intervention	2026-12-23T11:58:00Z	false
+S15j	/rows/5/title	Natural history of GENE_A related syndrome	clinicaltrials.gov:SYNTH-NCT00000016#title	2026-12-23T11:58:00Z	false
+S15j	/rows/5/conditions/0	SYNTH syndrome 1	clinicaltrials.gov:SYNTH-NCT00000016#condition	2026-12-23T11:58:00Z	false
+S15j	/rows/6/title	A study of supportive care in children	clinicaltrials.gov:SYNTH-NCT00000017#title	2026-12-23T11:58:00Z	false
+S15j	/rows/6/conditions/0	SYNTH syndrome type 1	clinicaltrials.gov:SYNTH-NCT00000017#condition	2026-12-23T11:58:00Z	false
+S15j	/rows/6/interventions/0/name	synth-care-006	clinicaltrials.gov:SYNTH-NCT00000017#intervention	2026-12-23T11:58:00Z	false
+S15j	/rows/7/title	Text withheld at level 1 because it contains a variant string	clinicaltrials.gov:SYNTH-NCT00000019#title	2026-12-23T11:58:00Z	false
+S15j	/rows/7/conditions/0	SYNTH syndrome 1	clinicaltrials.gov:SYNTH-NCT00000019#condition	2026-12-23T11:58:00Z	false
+S15j	/rows/7/interventions/0/name	synth-drug-008	clinicaltrials.gov:SYNTH-NCT00000019#intervention	2026-12-23T11:58:00Z	false
+S15k	/rows/0/stop_reason	Sponsor decision to focus resources on another programme	clinicaltrials.gov:SYNTH-NCT00000012#why_stopped	2026-12-23T11:58:00Z	false
+S15k	/rows/1/stop_reason	No participants were enrolled because of slow recruitment	clinicaltrials.gov:SYNTH-NCT00000013#why_stopped	2026-12-23T11:58:00Z	false
+S15k	/rows/2/stop_reason	Lack of efficacy at interim analysis and safety concerns	clinicaltrials.gov:SYNTH-NCT00000014#why_stopped	2026-12-23T11:58:00Z	false
+S15k	/rows/4/stop_reason	Funding ended; no safety concerns, slow accrual	clinicaltrials.gov:SYNTH-NCT00000019#why_stopped	2026-12-23T11:58:00Z	false
+S15n	/registry_name	SYNTHETIC REGISTRY X	user_file	2026-12-23T00:00:00Z	false

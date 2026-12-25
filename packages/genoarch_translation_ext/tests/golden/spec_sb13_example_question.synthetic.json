@@ -1,0 +1,1393 @@
+{
+ "_label": "SYNTHETIC question-profile variant: no patient case was analysed; no S04 output. Blocks 15h to 15k only. Not a real case. Research use only.",
+ "case": {
+  "profile": "question",
+  "case_id": null,
+  "question_id": "SYNTH-Q-001",
+  "run_id": "run_SYNTH_0017",
+  "knowledge_asof": "2026-12-23",
+  "run_at": "2026-12-23T13:30:00Z",
+  "country": "US",
+  "disease": {
+   "id": "SYNTH:DIS_1",
+   "label": "SYNTH syndrome 1",
+   "mapping": "exact"
+  },
+  "genes": [
+   {
+    "hgnc": "GENE_A"
+   }
+  ]
+ },
+ "s15h": {
+  "status": "SUCCEEDED",
+  "research_use_only": true,
+  "profile": "question",
+  "knowledge_asof": "2026-12-23",
+  "abstentions": [
+   {
+    "code": "S15H-NO_DOCUMENT_CONTENT",
+    "message": "For sponsor investigator ind, the documents are listed with their dates, but no reviewer has entered what each one asks for, so no gaps are shown for it. A reviewer can add this from the documents themselves. Research use only.",
+    "resolves_with": [
+     "reviewer_enter_document_content"
+    ]
+   },
+   {
+    "code": "S15H-NO_DOCUMENT_CONTENT",
+    "message": "For genome editing draft, the documents are listed with their dates, but no reviewer has entered what each one asks for, so no gaps are shown for it. A reviewer can add this from the documents themselves. Research use only.",
+    "resolves_with": [
+     "reviewer_enter_document_content"
+    ]
+   },
+   {
+    "code": "S15H-NO_DOCUMENT_CONTENT",
+    "message": "For expanded access, the documents are listed with their dates, but no reviewer has entered what each one asks for, so no gaps are shown for it. A reviewer can add this from the documents themselves. Research use only.",
+    "resolves_with": [
+     "reviewer_enter_document_content"
+    ]
+   },
+   {
+    "code": "S15H-NO_DOCUMENT_CONTENT",
+    "message": "For right to try, the documents are listed with their dates, but no reviewer has entered what each one asks for, so no gaps are shown for it. A reviewer can add this from the documents themselves. Research use only.",
+    "resolves_with": [
+     "reviewer_enter_document_content"
+    ]
+   }
+  ],
+  "unverified": [
+   "UNVERIFIED:fixed_text:lay_review_pending",
+   "UNVERIFIED:uk_eu_documents:none read",
+   "UNVERIFIED:fda_documents:content not read by the author",
+   "UNVERIFIED:regulatory_table:no_row_for_ind_sponsor_investigator_page",
+   "UNVERIFIED:regulatory_table:us-genome-editing-bla-draft_not_verified",
+   "UNVERIFIED:document_register:unsigned documents present"
+  ],
+  "pins": [
+   84,
+   121
+  ],
+  "fixed": [
+   "pathway_note"
+  ],
+  "outbound_queries": [],
+  "risk_ledger": {
+   "guarantee": "none"
+  },
+  "skipped_reason": null,
+  "stage": "S15h",
+  "scope": "US_only",
+  "carrier_band": "individualized",
+  "document_register_version": "docreg-SYNTH-0.1",
+  "pathways": [
+   {
+    "item_key": "sha256:732a7e6836acbe891749512b4c5fb27ec354481802845a714f998c6a7a9bf5d8",
+    "pathway": "sponsor_investigator_ind",
+    "jurisdiction": "US",
+    "modality_match": "not_assessable",
+    "documents": [
+     {
+      "doc_id": "ind_sponsor_investigator_page",
+      "reg_id": null,
+      "title": {
+       "text": "SYNTHETIC placeholder for the sponsor-investigator IND page",
+       "source": "docreg:ind_sponsor_investigator_page#title",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "kind": "program_page",
+      "status_on_page": {
+       "text": "SYNTHETIC status text",
+       "source": "docreg:ind_sponsor_investigator_page#status",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "date_on_page": null,
+      "url": "https://example.org/synthetic/ind-page",
+      "read_on": "2026-12-23",
+      "recorded_at": "2026-12-23",
+      "signed_off": false,
+      "modalities_listed": [],
+      "asks_state": "not_entered",
+      "asks": []
+     }
+    ],
+    "n_asks": {
+     "value": 0,
+     "unit": "asks",
+     "prov": [
+      "pin:121"
+     ],
+     "label": "derived",
+     "ledger_ref": null
+    },
+    "n_gaps": {
+     "value": 0,
+     "unit": "asks",
+     "prov": [
+      "pin:121"
+     ],
+     "label": "derived",
+     "ledger_ref": null
+    }
+   },
+   {
+    "item_key": "sha256:b8cbe05448a25a2322e149130c0d2e9f3048a16521fa949f85f6732cdc13ea01",
+    "pathway": "plausible_mechanism_framework",
+    "jurisdiction": "US",
+    "modality_match": "listed",
+    "documents": [
+     {
+      "doc_id": "fda_plausible_mechanism_draft",
+      "reg_id": "US-PLAUSIBLE-MECHANISM-DRAFT",
+      "title": {
+       "text": "SYNTHETIC placeholder title for the plausible-mechanism draft",
+       "source": "docreg:fda_plausible_mechanism_draft#title",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "kind": "guidance",
+      "status_on_page": {
+       "text": "SYNTHETIC status text: draft",
+       "source": "docreg:fda_plausible_mechanism_draft#status",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "date_on_page": {
+       "text": "SYNTHETIC date text",
+       "source": "docreg:fda_plausible_mechanism_draft#date",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "url": "https://www.federalregister.gov/documents/2026/02/25/2026-03713/considerations-for-the-use-of-the-plausible-mechanism-framework-to-develop-individualized-therapies",
+      "read_on": "2026-12-23",
+      "recorded_at": "2026-12-23",
+      "signed_off": false,
+      "modalities_listed": [
+       "allele_selective_reduction",
+       "total_reduction",
+       "redirect_splicing"
+      ],
+      "asks_state": "reviewer_entered",
+      "asks": [
+       {
+        "ask_id": "el_abnormality",
+        "text": "SYNTHETIC reviewer text: a named molecular abnormality is described",
+        "locator": "section A (placeholder)",
+        "maps_to": "s15i_element",
+        "element": "abnormality",
+        "case_state": "cited",
+        "sources": [
+         "pin:84"
+        ]
+       },
+       {
+        "ask_id": "el_targeted_alteration",
+        "text": "SYNTHETIC reviewer text: the therapy is aimed at that abnormality",
+        "locator": "section A (placeholder)",
+        "maps_to": "s15i_element",
+        "element": "targeted_alteration",
+        "case_state": "cited",
+        "sources": [
+         "pin:84"
+        ]
+       },
+       {
+        "ask_id": "el_natural_history",
+        "text": "SYNTHETIC reviewer text: natural history of the condition is described",
+        "locator": "section B (placeholder)",
+        "maps_to": "s15i_element",
+        "element": "natural_history",
+        "case_state": "gap",
+        "sources": []
+       },
+       {
+        "ask_id": "el_target_engagement",
+        "text": "SYNTHETIC reviewer text: a readout shows the target was reached",
+        "locator": "section B (placeholder)",
+        "maps_to": "s15i_element",
+        "element": "target_engagement",
+        "case_state": "gap",
+        "sources": []
+       },
+       {
+        "ask_id": "el_clinical_outcome",
+        "text": "SYNTHETIC reviewer text: a clinical outcome measure is named",
+        "locator": "section B (placeholder)",
+        "maps_to": "s15i_element",
+        "element": "clinical_outcome",
+        "case_state": "gap",
+        "sources": []
+       },
+       {
+        "ask_id": "manufacturing_info",
+        "text": "SYNTHETIC reviewer text: manufacturing and quality information",
+        "locator": "section C (placeholder)",
+        "maps_to": "outside_platform",
+        "element": null,
+        "case_state": "outside_platform_scope",
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "n_asks": {
+     "value": 6,
+     "unit": "asks",
+     "prov": [
+      "pin:121"
+     ],
+     "label": "derived",
+     "ledger_ref": null
+    },
+    "n_gaps": {
+     "value": 3,
+     "unit": "asks",
+     "prov": [
+      "pin:121"
+     ],
+     "label": "derived",
+     "ledger_ref": null
+    }
+   },
+   {
+    "item_key": "sha256:933da528104dd7955b889b1c67233855d4c4b18c3b9ca81503b6ee7e161245d8",
+    "pathway": "individualized_aso_guidance",
+    "jurisdiction": "US",
+    "modality_match": "listed",
+    "documents": [
+     {
+      "doc_id": "fda_individualized_aso_draft",
+      "reg_id": "US-INDIVIDUALIZED-ASO-DRAFT",
+      "title": {
+       "text": "SYNTHETIC placeholder title for the individualized antisense draft",
+       "source": "docreg:fda_individualized_aso_draft#title",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "kind": "guidance",
+      "status_on_page": {
+       "text": "SYNTHETIC status text: draft",
+       "source": "docreg:fda_individualized_aso_draft#status",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "date_on_page": {
+       "text": "SYNTHETIC date text",
+       "source": "docreg:fda_individualized_aso_draft#date",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigational-new-drug-application-submissions-individualized-antisense-oligonucleotide-drug-0",
+      "read_on": "2026-12-23",
+      "recorded_at": "2026-12-23",
+      "signed_off": false,
+      "modalities_listed": [
+       "allele_selective_reduction",
+       "total_reduction",
+       "redirect_splicing"
+      ],
+      "asks_state": "reviewer_entered",
+      "asks": [
+       {
+        "ask_id": "variant_call",
+        "text": "SYNTHETIC reviewer text: how the variant was classified",
+        "locator": "section 1 (placeholder)",
+        "maps_to": "s04_variant_call",
+        "element": null,
+        "case_state": "not_assessable",
+        "sources": []
+       },
+       {
+        "ask_id": "mechanism_basis",
+        "text": "SYNTHETIC reviewer text: the basis for the expected effect",
+        "locator": "section 1 (placeholder)",
+        "maps_to": "s09_mechanism",
+        "element": null,
+        "case_state": "cited",
+        "sources": [
+         "pin:84"
+        ]
+       },
+       {
+        "ask_id": "functional_data",
+        "text": "SYNTHETIC reviewer text: any functional data on the variant",
+        "locator": "section 2 (placeholder)",
+        "maps_to": "s06_functional_evidence",
+        "element": null,
+        "case_state": "gap",
+        "sources": []
+       },
+       {
+        "ask_id": "chemistry_quality",
+        "text": "SYNTHETIC reviewer text: chemistry and quality information",
+        "locator": "section 3 (placeholder)",
+        "maps_to": "outside_platform",
+        "element": null,
+        "case_state": "outside_platform_scope",
+        "sources": []
+       }
+      ]
+     }
+    ],
+    "n_asks": {
+     "value": 4,
+     "unit": "asks",
+     "prov": [
+      "pin:121"
+     ],
+     "label": "derived",
+     "ledger_ref": null
+    },
+    "n_gaps": {
+     "value": 1,
+     "unit": "asks",
+     "prov": [
+      "pin:121"
+     ],
+     "label": "derived",
+     "ledger_ref": null
+    }
+   },
+   {
+    "item_key": "sha256:03fa9836ef44b5669f18f0f7a873f45f7622084480dac7a8f781e56bf8ca1c58",
+    "pathway": "genome_editing_draft",
+    "jurisdiction": "US",
+    "modality_match": "not_listed",
+    "documents": [
+     {
+      "doc_id": "fda_genome_editing_draft",
+      "reg_id": "US-GENOME-EDITING-BLA-DRAFT",
+      "title": {
+       "text": "SYNTHETIC placeholder title for the genome-editing draft",
+       "source": "docreg:fda_genome_editing_draft#title",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "kind": "guidance",
+      "status_on_page": {
+       "text": "SYNTHETIC status text",
+       "source": "docreg:fda_genome_editing_draft#status",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "date_on_page": null,
+      "url": "https://www.federalregister.gov/documents/2026/10/28/2026-21954/individualized-human-genome-editing-products-considerations-for-bla-submission-and-postapproval",
+      "read_on": "2026-12-23",
+      "recorded_at": "2026-12-23",
+      "signed_off": false,
+      "modalities_listed": [
+       "augment_or_replace"
+      ],
+      "asks_state": "not_entered",
+      "asks": []
+     }
+    ],
+    "n_asks": {
+     "value": 0,
+     "unit": "asks",
+     "prov": [
+      "pin:121"
+     ],
+     "label": "derived",
+     "ledger_ref": null
+    },
+    "n_gaps": {
+     "value": 0,
+     "unit": "asks",
+     "prov": [
+      "pin:121"
+     ],
+     "label": "derived",
+     "ledger_ref": null
+    }
+   },
+   {
+    "item_key": "sha256:02d643f66fb72e541ba2b092f672ac0ddcbad8bca427dd74f9b8d479e699b9fe",
+    "pathway": "expanded_access",
+    "jurisdiction": "US",
+    "modality_match": "not_assessable",
+    "documents": [
+     {
+      "doc_id": "fda_expanded_access_page",
+      "reg_id": "US-EXPANDED-ACCESS",
+      "title": {
+       "text": "SYNTHETIC placeholder title for the expanded access page",
+       "source": "docreg:fda_expanded_access_page#title",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "kind": "program_page",
+      "status_on_page": {
+       "text": "SYNTHETIC status text",
+       "source": "docreg:fda_expanded_access_page#status",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "date_on_page": null,
+      "url": "https://www.fda.gov/news-events/expanded-access/expanded-access-how-submit-request-forms",
+      "read_on": "2026-12-23",
+      "recorded_at": "2026-12-23",
+      "signed_off": false,
+      "modalities_listed": [],
+      "asks_state": "not_entered",
+      "asks": []
+     }
+    ],
+    "n_asks": {
+     "value": 0,
+     "unit": "asks",
+     "prov": [
+      "pin:121"
+     ],
+     "label": "derived",
+     "ledger_ref": null
+    },
+    "n_gaps": {
+     "value": 0,
+     "unit": "asks",
+     "prov": [
+      "pin:121"
+     ],
+     "label": "derived",
+     "ledger_ref": null
+    }
+   },
+   {
+    "item_key": "sha256:4b96e258b59ada3a7256d957f38603af54f055e37c8091125010b464dc9b5b30",
+    "pathway": "right_to_try",
+    "jurisdiction": "US",
+    "modality_match": "not_assessable",
+    "documents": [
+     {
+      "doc_id": "fda_right_to_try_page",
+      "reg_id": "US-RIGHT-TO-TRY",
+      "title": {
+       "text": "SYNTHETIC placeholder title for the Right to Try page",
+       "source": "docreg:fda_right_to_try_page#title",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "kind": "program_page",
+      "status_on_page": {
+       "text": "SYNTHETIC status text",
+       "source": "docreg:fda_right_to_try_page#status",
+       "retrieved_at": "2026-12-23T00:00:00Z",
+       "truncated": false
+      },
+      "date_on_page": null,
+      "url": "https://www.fda.gov/patients/learn-about-expanded-access-and-other-treatment-options/right-try",
+      "read_on": "2026-12-23",
+      "recorded_at": "2026-12-23",
+      "signed_off": false,
+      "modalities_listed": [],
+      "asks_state": "not_entered",
+      "asks": []
+     }
+    ],
+    "n_asks": {
+     "value": 0,
+     "unit": "asks",
+     "prov": [
+      "pin:121"
+     ],
+     "label": "derived",
+     "ledger_ref": null
+    },
+    "n_gaps": {
+     "value": 0,
+     "unit": "asks",
+     "prov": [
+      "pin:121"
+     ],
+     "label": "derived",
+     "ledger_ref": null
+    }
+   }
+  ]
+ },
+ "s15i": {
+  "status": "SUCCEEDED",
+  "research_use_only": true,
+  "profile": "question",
+  "knowledge_asof": "2026-12-23",
+  "abstentions": [],
+  "unverified": [
+   "UNVERIFIED:plausible_mechanism_draft:text_not_read",
+   "UNVERIFIED:element_names:from_register_row_and_audit_only",
+   "UNVERIFIED:fixed_text:lay_review_pending"
+  ],
+  "pins": [
+   84
+  ],
+  "fixed": [
+   "mechanism_gap_note"
+  ],
+  "outbound_queries": [],
+  "risk_ledger": {
+   "guarantee": "none"
+  },
+  "skipped_reason": null,
+  "stage": "S15i",
+  "elements": [
+   {
+    "element": "abnormality",
+    "status": "source_cited",
+    "prefilled": true,
+    "sources": [
+     {
+      "kind": "s09",
+      "ref": "pin:84"
+     }
+    ],
+    "resolves_with": [],
+    "plan_refs": [],
+    "reason": null
+   },
+   {
+    "element": "targeted_alteration",
+    "status": "source_cited",
+    "prefilled": true,
+    "sources": [
+     {
+      "kind": "s09",
+      "ref": "pin:84"
+     }
+    ],
+    "resolves_with": [],
+    "plan_refs": [],
+    "reason": null
+   },
+   {
+    "element": "natural_history",
+    "status": "no_source_cited",
+    "prefilled": false,
+    "sources": [],
+    "resolves_with": [
+     {
+      "action": "natural_history_data",
+      "quantity": null
+     }
+    ],
+    "plan_refs": [
+     "sha256:91126512081337b1506dfdab029c4591bdd66c0c6d5414a2fd08d8dd723afd85"
+    ],
+    "reason": null
+   },
+   {
+    "element": "target_engagement",
+    "status": "no_source_cited",
+    "prefilled": false,
+    "sources": [],
+    "resolves_with": [
+     {
+      "action": "target_engagement_readout",
+      "quantity": null
+     }
+    ],
+    "plan_refs": [
+     "sha256:e98db718538d11c96ad5a3aced8ea7aaffe85b7d84ef5fb47528287011b4bd31"
+    ],
+    "reason": null
+   },
+   {
+    "element": "clinical_outcome",
+    "status": "no_source_cited",
+    "prefilled": false,
+    "sources": [],
+    "resolves_with": [
+     {
+      "action": "clinical_outcome_measure",
+      "quantity": null
+     }
+    ],
+    "plan_refs": [
+     "sha256:657b81463a19bde79d23cd554784767c4c64110392358ef314f28e8183fe13b2",
+     "sha256:9676a9f85b8e631e3a2ea168effcee74bbdd6eb31d1e3ddd0478cb2677cf38e6"
+    ],
+    "reason": null
+   }
+  ]
+ },
+ "s15j": {
+  "status": "SUCCEEDED",
+  "research_use_only": true,
+  "profile": "question",
+  "knowledge_asof": "2026-12-23",
+  "abstentions": [],
+  "unverified": [
+   "UNVERIFIED:ctgov_endpoint:first_posted_field_name_and_rate_limit",
+   "UNVERIFIED:match_rules:no gold set yet",
+   "UNVERIFIED:open_targets_precedence:not used"
+  ],
+  "pins": [
+   90
+  ],
+  "fixed": [
+   "trial_coverage_note"
+  ],
+  "outbound_queries": [],
+  "risk_ledger": {
+   "guarantee": "none"
+  },
+  "skipped_reason": null,
+  "stage": "S15j",
+  "coverage": {
+   "registry": "ClinicalTrials.gov",
+   "scope": "us_registry_only",
+   "other_registries": "not_searched",
+   "searched_on": "2026-12-23"
+  },
+  "as_of_exactness": "current",
+  "rows": [
+   {
+    "item_key": "sha256:b5b1b25cb5a9275d3681598462f5e315ae870c2b3ffa8aa3a38967f8930134a9",
+    "nct_id": "SYNTH-NCT00000011",
+    "title": {
+     "text": "Individualized antisense therapy for GENE_A related syndrome, one participant",
+     "source": "clinicaltrials.gov:SYNTH-NCT00000011#title",
+     "retrieved_at": "2026-12-23T11:58:00Z",
+     "truncated": false
+    },
+    "study_type": "interventional",
+    "phases": [
+     "PHASE1",
+     "PHASE2"
+    ],
+    "status": "active_not_recruiting",
+    "status_verified": "2025-03",
+    "enrollment": {
+     "value": 1,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "enrollment_type": "actual",
+    "start_date": "2024-02",
+    "primary_completion": "2026-02",
+    "completion": "2026-02",
+    "first_posted": null,
+    "conditions": [
+     {
+      "text": "Genetic Disease",
+      "source": "clinicaltrials.gov:SYNTH-NCT00000011#condition",
+      "retrieved_at": "2026-12-23T11:58:00Z",
+      "truncated": false
+     }
+    ],
+    "interventions": [
+     {
+      "type": "drug",
+      "name": {
+       "text": "synth-ASO-001",
+       "source": "clinicaltrials.gov:SYNTH-NCT00000011#intervention",
+       "retrieved_at": "2026-12-23T11:58:00Z",
+       "truncated": false
+      }
+     }
+    ],
+    "match": {
+     "basis": [
+      "gene_in_title",
+      "listed_by_s21"
+     ],
+     "confidence": "high",
+     "rule_id": "M-HIGH-1"
+    },
+    "generic_condition": true,
+    "n_of_1": "both",
+    "variant_mention": "not_stated",
+    "flags": [
+     "status_may_be_stale"
+    ],
+    "has_results": false,
+    "pin_id": 90
+   },
+   {
+    "item_key": "sha256:38cfb7b521461909f4d10f2ac080ceabda439a96556ea170e683c689364575da",
+    "nct_id": "SYNTH-NCT00000012",
+    "title": {
+     "text": "Phase 2 study of a GENE_A reducing drug in SYNTH syndrome 1",
+     "source": "clinicaltrials.gov:SYNTH-NCT00000012#title",
+     "retrieved_at": "2026-12-23T11:58:00Z",
+     "truncated": false
+    },
+    "study_type": "interventional",
+    "phases": [
+     "PHASE2"
+    ],
+    "status": "terminated",
+    "status_verified": "2026-06",
+    "enrollment": {
+     "value": 12,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "enrollment_type": "actual",
+    "start_date": "2025-01",
+    "primary_completion": "2025-06",
+    "completion": "2025-06",
+    "first_posted": "2024-09-01",
+    "conditions": [
+     {
+      "text": "SYNTH syndrome 1",
+      "source": "clinicaltrials.gov:SYNTH-NCT00000012#condition",
+      "retrieved_at": "2026-12-23T11:58:00Z",
+      "truncated": false
+     }
+    ],
+    "interventions": [
+     {
+      "type": "drug",
+      "name": {
+       "text": "synth-drug-002",
+       "source": "clinicaltrials.gov:SYNTH-NCT00000012#intervention",
+       "retrieved_at": "2026-12-23T11:58:00Z",
+       "truncated": false
+      }
+     }
+    ],
+    "match": {
+     "basis": [
+      "gene_in_title",
+      "condition_term",
+      "listed_by_s21"
+     ],
+     "confidence": "high",
+     "rule_id": "M-HIGH-1"
+    },
+    "generic_condition": false,
+    "n_of_1": "none",
+    "variant_mention": "not_stated",
+    "flags": [],
+    "has_results": true,
+    "pin_id": 90
+   },
+   {
+    "item_key": "sha256:613b667f342a1473edaff8b5dcb1a7fafc30dc8db05677a4fbc028f99c0ddac1",
+    "nct_id": "SYNTH-NCT00000013",
+    "title": {
+     "text": "Open-label study in SYNTH syndrome 1",
+     "source": "clinicaltrials.gov:SYNTH-NCT00000013#title",
+     "retrieved_at": "2026-12-23T11:58:00Z",
+     "truncated": false
+    },
+    "study_type": "interventional",
+    "phases": [
+     "PHASE1"
+    ],
+    "status": "withdrawn",
+    "status_verified": "2026-06",
+    "enrollment": {
+     "value": 0,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "enrollment_type": "actual",
+    "start_date": "2025-01",
+    "primary_completion": null,
+    "completion": null,
+    "first_posted": null,
+    "conditions": [
+     {
+      "text": "SYNTH syndrome 1",
+      "source": "clinicaltrials.gov:SYNTH-NCT00000013#condition",
+      "retrieved_at": "2026-12-23T11:58:00Z",
+      "truncated": false
+     }
+    ],
+    "interventions": [
+     {
+      "type": "drug",
+      "name": {
+       "text": "synth-drug-003",
+       "source": "clinicaltrials.gov:SYNTH-NCT00000013#intervention",
+       "retrieved_at": "2026-12-23T11:58:00Z",
+       "truncated": false
+      }
+     }
+    ],
+    "match": {
+     "basis": [
+      "gene_in_summary",
+      "condition_term"
+     ],
+     "confidence": "medium",
+     "rule_id": "M-MED-1"
+    },
+    "generic_condition": false,
+    "n_of_1": "none",
+    "variant_mention": "not_stated",
+    "flags": [],
+    "has_results": false,
+    "pin_id": 90
+   },
+   {
+    "item_key": "sha256:10be1525975460aeeaf991f51097c65be295e7d9a3fffca16ea7a6ad661fd532",
+    "nct_id": "SYNTH-NCT00000014",
+    "title": {
+     "text": "GENE_A inhibitor trial in SYNTH syndrome type 1",
+     "source": "clinicaltrials.gov:SYNTH-NCT00000014#title",
+     "retrieved_at": "2026-12-23T11:58:00Z",
+     "truncated": false
+    },
+    "study_type": "interventional",
+    "phases": [
+     "PHASE2"
+    ],
+    "status": "terminated",
+    "status_verified": "2026-06",
+    "enrollment": {
+     "value": 30,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "enrollment_type": "actual",
+    "start_date": "2025-01",
+    "primary_completion": "2024-11",
+    "completion": "2024-11",
+    "first_posted": "2023-02-10",
+    "conditions": [
+     {
+      "text": "SYNTH syndrome type 1",
+      "source": "clinicaltrials.gov:SYNTH-NCT00000014#condition",
+      "retrieved_at": "2026-12-23T11:58:00Z",
+      "truncated": false
+     }
+    ],
+    "interventions": [
+     {
+      "type": "drug",
+      "name": {
+       "text": "synth-drug-004",
+       "source": "clinicaltrials.gov:SYNTH-NCT00000014#intervention",
+       "retrieved_at": "2026-12-23T11:58:00Z",
+       "truncated": false
+      }
+     }
+    ],
+    "match": {
+     "basis": [
+      "gene_in_title",
+      "condition_term"
+     ],
+     "confidence": "high",
+     "rule_id": "M-HIGH-1"
+    },
+    "generic_condition": false,
+    "n_of_1": "none",
+    "variant_mention": "not_stated",
+    "flags": [],
+    "has_results": false,
+    "pin_id": 90
+   },
+   {
+    "item_key": "sha256:144065bd4bccc7a3e00f08b2b103777abeab60206a052a0a0d9df9e46f4fc000",
+    "nct_id": "SYNTH-NCT00000015",
+    "title": {
+     "text": "GENE_A gene therapy dose finding",
+     "source": "clinicaltrials.gov:SYNTH-NCT00000015#title",
+     "retrieved_at": "2026-12-23T11:58:00Z",
+     "truncated": false
+    },
+    "study_type": "interventional",
+    "phases": [
+     "PHASE1"
+    ],
+    "status": "suspended",
+    "status_verified": "2026-06",
+    "enrollment": {
+     "value": 6,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "enrollment_type": "estimated",
+    "start_date": "2025-01",
+    "primary_completion": null,
+    "completion": null,
+    "first_posted": null,
+    "conditions": [
+     {
+      "text": "SYNTH syndrome 1",
+      "source": "clinicaltrials.gov:SYNTH-NCT00000015#condition",
+      "retrieved_at": "2026-12-23T11:58:00Z",
+      "truncated": false
+     }
+    ],
+    "interventions": [
+     {
+      "type": "genetic",
+      "name": {
+       "text": "synth-gene-005",
+       "source": "clinicaltrials.gov:SYNTH-NCT00000015#intervention",
+       "retrieved_at": "2026-12-23T11:58:00Z",
+       "truncated": false
+      }
+     }
+    ],
+    "match": {
+     "basis": [
+      "gene_in_title",
+      "condition_term"
+     ],
+     "confidence": "high",
+     "rule_id": "M-HIGH-1"
+    },
+    "generic_condition": false,
+    "n_of_1": "none",
+    "variant_mention": "not_stated",
+    "flags": [],
+    "has_results": false,
+    "pin_id": 90
+   },
+   {
+    "item_key": "sha256:da6ac40c0743a395d1836e64e3a8c2eac8d96ca8ab1416c0c48b8ee138b88da8",
+    "nct_id": "SYNTH-NCT00000016",
+    "title": {
+     "text": "Natural history of GENE_A related syndrome",
+     "source": "clinicaltrials.gov:SYNTH-NCT00000016#title",
+     "retrieved_at": "2026-12-23T11:58:00Z",
+     "truncated": false
+    },
+    "study_type": "observational",
+    "phases": [],
+    "status": "completed",
+    "status_verified": "2026-06",
+    "enrollment": {
+     "value": 80,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "enrollment_type": "actual",
+    "start_date": "2025-01",
+    "primary_completion": "2025-12",
+    "completion": "2025-12",
+    "first_posted": null,
+    "conditions": [
+     {
+      "text": "SYNTH syndrome 1",
+      "source": "clinicaltrials.gov:SYNTH-NCT00000016#condition",
+      "retrieved_at": "2026-12-23T11:58:00Z",
+      "truncated": false
+     }
+    ],
+    "interventions": [],
+    "match": {
+     "basis": [
+      "gene_in_title",
+      "condition_term"
+     ],
+     "confidence": "medium",
+     "rule_id": "M-MED-1"
+    },
+    "generic_condition": false,
+    "n_of_1": "none",
+    "variant_mention": "not_stated",
+    "flags": [],
+    "has_results": false,
+    "pin_id": 90
+   },
+   {
+    "item_key": "sha256:efa61cd4091f71c323a6815286a614525846532968827155a171065509579270",
+    "nct_id": "SYNTH-NCT00000017",
+    "title": {
+     "text": "A study of supportive care in children",
+     "source": "clinicaltrials.gov:SYNTH-NCT00000017#title",
+     "retrieved_at": "2026-12-23T11:58:00Z",
+     "truncated": false
+    },
+    "study_type": "interventional",
+    "phases": [
+     "NA"
+    ],
+    "status": "recruiting",
+    "status_verified": "2026-06",
+    "enrollment": {
+     "value": 40,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "enrollment_type": "estimated",
+    "start_date": "2025-01",
+    "primary_completion": null,
+    "completion": null,
+    "first_posted": null,
+    "conditions": [
+     {
+      "text": "SYNTH syndrome type 1",
+      "source": "clinicaltrials.gov:SYNTH-NCT00000017#condition",
+      "retrieved_at": "2026-12-23T11:58:00Z",
+      "truncated": false
+     }
+    ],
+    "interventions": [
+     {
+      "type": "behavioral",
+      "name": {
+       "text": "synth-care-006",
+       "source": "clinicaltrials.gov:SYNTH-NCT00000017#intervention",
+       "retrieved_at": "2026-12-23T11:58:00Z",
+       "truncated": false
+      }
+     }
+    ],
+    "match": {
+     "basis": [
+      "condition_term"
+     ],
+     "confidence": "low",
+     "rule_id": "M-LOW-1"
+    },
+    "generic_condition": false,
+    "n_of_1": "none",
+    "variant_mention": "not_stated",
+    "flags": [],
+    "has_results": false,
+    "pin_id": 90
+   },
+   {
+    "item_key": "sha256:8ac26956f294897a4dc5430e50e5b2d85100d4438b8f50fc39c1f487e304588d",
+    "nct_id": "SYNTH-NCT00000019",
+    "title": {
+     "text": "Trial of a drug for a condition caused by c.1234C>T in GENE_A",
+     "source": "clinicaltrials.gov:SYNTH-NCT00000019#title",
+     "retrieved_at": "2026-12-23T11:58:00Z",
+     "truncated": false
+    },
+    "study_type": "interventional",
+    "phases": [
+     "PHASE2"
+    ],
+    "status": "terminated",
+    "status_verified": "2026-06",
+    "enrollment": {
+     "value": 9,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "enrollment_type": "actual",
+    "start_date": "2025-01",
+    "primary_completion": "2025-09",
+    "completion": "2025-09",
+    "first_posted": null,
+    "conditions": [
+     {
+      "text": "SYNTH syndrome 1",
+      "source": "clinicaltrials.gov:SYNTH-NCT00000019#condition",
+      "retrieved_at": "2026-12-23T11:58:00Z",
+      "truncated": false
+     }
+    ],
+    "interventions": [
+     {
+      "type": "drug",
+      "name": {
+       "text": "synth-drug-008",
+       "source": "clinicaltrials.gov:SYNTH-NCT00000019#intervention",
+       "retrieved_at": "2026-12-23T11:58:00Z",
+       "truncated": false
+      }
+     }
+    ],
+    "match": {
+     "basis": [
+      "gene_in_title",
+      "condition_term"
+     ],
+     "confidence": "high",
+     "rule_id": "M-HIGH-1"
+    },
+    "generic_condition": false,
+    "n_of_1": "none",
+    "variant_mention": "stated",
+    "flags": [],
+    "has_results": false,
+    "pin_id": 90
+   }
+  ],
+  "n_returned": {
+   "value": 8,
+   "unit": "trials",
+   "prov": [
+    "pin:90"
+   ],
+   "label": "derived",
+   "ledger_ref": null
+  },
+  "n_generic_condition": {
+   "value": 1,
+   "unit": "trials",
+   "prov": [
+    "pin:90"
+   ],
+   "label": "derived",
+   "ledger_ref": null
+  },
+  "n_n_of_1": {
+   "value": 1,
+   "unit": "trials",
+   "prov": [
+    "pin:90"
+   ],
+   "label": "derived",
+   "ledger_ref": null
+  },
+  "excluded_by_asof": {
+   "value": 0,
+   "unit": "trials",
+   "prov": [
+    "pin:90"
+   ],
+   "label": "derived",
+   "ledger_ref": null
+  }
+ },
+ "s15k": {
+  "status": "SUCCEEDED",
+  "research_use_only": true,
+  "profile": "question",
+  "knowledge_asof": "2026-12-23",
+  "abstentions": [],
+  "unverified": [
+   "UNVERIFIED:ctgov_endpoint:stop reason field name seen in the wrapper record on 2026-12-23",
+   "UNVERIFIED:stop_rules:no gold set yet"
+  ],
+  "pins": [
+   90
+  ],
+  "fixed": [
+   "trial_coverage_note",
+   "stop_reason_note"
+  ],
+  "outbound_queries": [],
+  "risk_ledger": {
+   "guarantee": "none"
+  },
+  "skipped_reason": null,
+  "stage": "S15k",
+  "coverage": {
+   "registry": "ClinicalTrials.gov",
+   "scope": "us_registry_only",
+   "other_registries": "not_searched",
+   "searched_on": "2026-12-23"
+  },
+  "as_of_exactness": "current",
+  "rows": [
+   {
+    "item_key": "sha256:0b0eefe5d6f7e7133f273c97f452d24ad2b43769497b892fe1106959898bbbae",
+    "nct_id": "SYNTH-NCT00000012",
+    "phases": [
+     "PHASE2"
+    ],
+    "status": "terminated",
+    "status_verified": "2026-06",
+    "enrollment": {
+     "value": 12,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "stop_reason": {
+     "text": "Sponsor decision to focus resources on another programme",
+     "source": "clinicaltrials.gov:SYNTH-NCT00000012#why_stopped",
+     "retrieved_at": "2026-12-23T11:58:00Z",
+     "truncated": false
+    },
+    "stop_classes": [
+     "business"
+    ],
+    "classified_by": "rule",
+    "rule_ids": [
+     "SR-D1"
+    ],
+    "match_confidence": "high",
+    "has_results": true,
+    "pin_id": 90
+   },
+   {
+    "item_key": "sha256:c0b4bd5b5bc376bf792d5893dcdde34d46321a3996192c1eb0f7f2bc0e9eabcd",
+    "nct_id": "SYNTH-NCT00000013",
+    "phases": [
+     "PHASE1"
+    ],
+    "status": "withdrawn",
+    "status_verified": "2026-06",
+    "enrollment": {
+     "value": 0,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "stop_reason": {
+     "text": "No participants were enrolled because of slow recruitment",
+     "source": "clinicaltrials.gov:SYNTH-NCT00000013#why_stopped",
+     "retrieved_at": "2026-12-23T11:58:00Z",
+     "truncated": false
+    },
+    "stop_classes": [
+     "enrollment"
+    ],
+    "classified_by": "rule",
+    "rule_ids": [
+     "SR-C1"
+    ],
+    "match_confidence": "medium",
+    "has_results": false,
+    "pin_id": 90
+   },
+   {
+    "item_key": "sha256:a996ffc146dea7851f14520b5c1f000cd42ae52351ba2d09cd5983008928029d",
+    "nct_id": "SYNTH-NCT00000014",
+    "phases": [
+     "PHASE2"
+    ],
+    "status": "terminated",
+    "status_verified": "2026-06",
+    "enrollment": {
+     "value": 30,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "stop_reason": {
+     "text": "Lack of efficacy at interim analysis and safety concerns",
+     "source": "clinicaltrials.gov:SYNTH-NCT00000014#why_stopped",
+     "retrieved_at": "2026-12-23T11:58:00Z",
+     "truncated": false
+    },
+    "stop_classes": [
+     "efficacy",
+     "safety"
+    ],
+    "classified_by": "rule",
+    "rule_ids": [
+     "SR-A1",
+     "SR-B1"
+    ],
+    "match_confidence": "high",
+    "has_results": false,
+    "pin_id": 90
+   },
+   {
+    "item_key": "sha256:04daf8d5ca44c94afd7a1b5ecc2072866d6e0127aced65bc8cc17bd9c5109157",
+    "nct_id": "SYNTH-NCT00000015",
+    "phases": [
+     "PHASE1"
+    ],
+    "status": "suspended",
+    "status_verified": "2026-06",
+    "enrollment": {
+     "value": 6,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "stop_reason": null,
+    "stop_classes": [
+     "unknown"
+    ],
+    "classified_by": "none",
+    "rule_ids": [],
+    "match_confidence": "high",
+    "has_results": false,
+    "pin_id": 90
+   },
+   {
+    "item_key": "sha256:5b45028ad7194a8ad49ba0ce4c54b5f848c656bdea0c133c28d308a5f9d922cf",
+    "nct_id": "SYNTH-NCT00000019",
+    "phases": [
+     "PHASE2"
+    ],
+    "status": "terminated",
+    "status_verified": "2026-06",
+    "enrollment": {
+     "value": 9,
+     "unit": "participants",
+     "prov": [
+      "pin:90"
+     ],
+     "label": "reported_by_source",
+     "ledger_ref": null
+    },
+    "stop_reason": {
+     "text": "Funding ended; no safety concerns, slow accrual",
+     "source": "clinicaltrials.gov:SYNTH-NCT00000019#why_stopped",
+     "retrieved_at": "2026-12-23T11:58:00Z",
+     "truncated": false
+    },
+    "stop_classes": [
+     "business",
+     "enrollment"
+    ],
+    "classified_by": "rule",
+    "rule_ids": [
+     "SR-C1",
+     "SR-D1"
+    ],
+    "match_confidence": "high",
+    "has_results": false,
+    "pin_id": 90
+   }
+  ],
+  "n_stopped": {
+   "value": 5,
+   "unit": "trials",
+   "prov": [
+    "pin:90"
+   ],
+   "label": "derived",
+   "ledger_ref": null
+  },
+  "n_unknown_reason": {
+   "value": 1,
+   "unit": "trials",
+   "prov": [
+    "pin:90"
+   ],
+   "label": "derived",
+   "ledger_ref": null
+  }
+ }
+}

@@ -1,0 +1,49 @@
+# udp_header_lines: 7
+# udp_ruo: RESEARCH USE ONLY — NOT FOR CLINICAL USE Genoarch is a research tool for generating hypotheses about biological mechanism in rare and undiagnosed disease. It is intended for use by researchers. It is not intended to diagnose, cure, mitigate, treat or prevent any disease in any individual, and not for use in clinical care or in any time-critical decision. Genoarch is not a medical device. It has not been reviewed, cleared or approved by the US Food and Drug Administration or any other regulator, and has not been clinically validated. Outputs are ranked hypotheses generated from public databases and statistical models. They are frequently incomplete and may be wrong. Each is shown with the evidence and sources that produced it so you can review that basis yourself. No output should be used to make a decision about any patient. Do not enter protected health information, personally identifiable information, or any data you are not authorised to disclose to a third party. See the Data Handling Statement.
+# udp_as_of: 2026-12-23
+# udp_dossier_sha256: sha256:51b6bf5d89137901f31e4d9f6d901ce9a83d222204f265469809bb4d1abde558
+# udp_dictionary_version: sb13-dict-1
+# udp_level: 1
+# udp_formula_guard: a text cell that starts with = + - or @ carries a leading apostrophe
+block	pointer	value	unit	label	prov
+S15h	/pathways/0/n_asks	0	asks	derived	pin:121
+S15h	/pathways/0/n_gaps	0	asks	derived	pin:121
+S15h	/pathways/1/n_asks	6	asks	derived	pin:121
+S15h	/pathways/1/n_gaps	3	asks	derived	pin:121
+S15h	/pathways/2/n_asks	4	asks	derived	pin:121
+S15h	/pathways/2/n_gaps	1	asks	derived	pin:121
+S15h	/pathways/3/n_asks	0	asks	derived	pin:121
+S15h	/pathways/3/n_gaps	0	asks	derived	pin:121
+S15h	/pathways/4/n_asks	0	asks	derived	pin:121
+S15h	/pathways/4/n_gaps	0	asks	derived	pin:121
+S15h	/pathways/5/n_asks	0	asks	derived	pin:121
+S15h	/pathways/5/n_gaps	0	asks	derived	pin:121
+S15j	/rows/0/enrollment	1	participants	reported_by_source	pin:90
+S15j	/rows/1/enrollment	12	participants	reported_by_source	pin:90
+S15j	/rows/2/enrollment	0	participants	reported_by_source	pin:90
+S15j	/rows/3/enrollment	30	participants	reported_by_source	pin:90
+S15j	/rows/4/enrollment	6	participants	reported_by_source	pin:90
+S15j	/rows/5/enrollment	80	participants	reported_by_source	pin:90
+S15j	/rows/6/enrollment	40	participants	reported_by_source	pin:90
+S15j	/rows/7/enrollment	9	participants	reported_by_source	pin:90
+S15j	/n_returned	8	trials	derived	pin:90
+S15j	/n_generic_condition	1	trials	derived	pin:90
+S15j	/n_n_of_1	1	trials	derived	pin:90
+S15j	/excluded_by_asof	0	trials	derived	pin:90
+S15k	/rows/0/enrollment	12	participants	reported_by_source	pin:90
+S15k	/rows/1/enrollment	0	participants	reported_by_source	pin:90
+S15k	/rows/2/enrollment	30	participants	reported_by_source	pin:90
+S15k	/rows/3/enrollment	6	participants	reported_by_source	pin:90
+S15k	/rows/4/enrollment	9	participants	reported_by_source	pin:90
+S15k	/n_stopped	5	trials	derived	pin:90
+S15k	/n_unknown_reason	1	trials	derived	pin:90
+S15l	/n_claims	13	claims	derived	pin:140
+S15l	/n_fail	6	claims	derived	pin:140
+S15l	/n_unsupported	1	claims	derived	pin:140
+S15l	/n_preprint	1	claims	derived	pin:140
+S15n	/rows/0/n	37	persons	reported_by_source	pin:131
+S15n	/rows/1/n	41	persons	reported_by_source	pin:131
+S15n	/rows/2/n	12	persons	reported_by_source	pin:131
+S15n	/rows/3/n	29	persons	reported_by_source	pin:131
+S15n	/rows/4/n	60	persons	reported_by_source	pin:131
+S15n	/rows/5/n	18	persons	reported_by_source	pin:131

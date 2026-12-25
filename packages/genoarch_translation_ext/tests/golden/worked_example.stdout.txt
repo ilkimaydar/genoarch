@@ -1,0 +1,21 @@
+genoarch_translation_ext worked example (SYNTHETIC, not a real person; research use only)
+case SYNTH-S15-001  as-of 2026-12-23  profile internal
+
+block  status     abstentions unverified  rows  lint  digest
+s15h   SUCCEEDED            4          6     6     0  06ae59560486
+s15i   SUCCEEDED            0          3     5     0  5cbc6b1d0c7c
+s15j   SUCCEEDED            0          3     8     0  c59b9638a899
+s15k   SUCCEEDED            0          2     5     0  c40aa3fbb494
+s15l   SUCCEEDED            0          1    13     0  8faaa64bfdb2
+s15n   SUCCEEDED            0          3     6     0  9ea59c7deb26
+
+level-1 TSV export: 6 files, content digest 3dcda5522c31
+  cohort_rows.tsv        bbd91ddeb104
+  element_rows.tsv       0f74b7747b9e
+  evidence_rows.tsv      1fad582acbb8
+  pathway_rows.tsv       6779dda6f30f
+  quoted_rows.tsv        e2fbf5ef1ae7
+  trial_rows.tsv         c797d43559ae
+
+stop classes: 12=business, 13=enrollment, 14=efficacy+safety, 15=unknown, 19=business+enrollment
+claim audit: 6 of 13 claims failed; export gate banner
