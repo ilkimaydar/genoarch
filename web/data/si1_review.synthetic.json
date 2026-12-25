@@ -1,0 +1,62 @@
+{
+ "schema": "genoarch-si1-screen",
+ "schema_version": "1.0",
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "screen": "review",
+ "spec_screens": [
+  "SC15"
+ ],
+ "tasks": [
+  "SI1-T12"
+ ],
+ "page": {
+  "title": {
+   "text": "Review",
+   "source": "SI1 2"
+  },
+  "ruo": {
+   "text": "Research use only. Not a medical device. Not for diagnosis.",
+   "source": "SI1 wireframe case_board"
+  },
+  "lede": {
+   "text": "Each binding act (accept terms, attest, confirm a release, sign off, approximate as-of run) is its own human click; nothing is preset, bundled or scripted.",
+   "source": "SI1 2"
+  },
+  "case": {
+   "text": "Invented example.",
+   "source": "SI1 wireframe asof_control"
+  }
+ },
+ "messages_used": [
+  "SI1-M144",
+  "SI1-M145",
+  "SI1-M147"
+ ],
+ "sections": [
+  {
+   "id": "items",
+   "heading": {
+    "text": "items, second read, lock",
+    "source": "SI1 2"
+   },
+   "blocks": [
+    {
+     "type": "message",
+     "message": "SI1-M144",
+     "values": {
+      "a": "5c1e0a7b93d4",
+      "b": "9e02f6a1c3b8"
+     }
+    },
+    {
+     "type": "message",
+     "message": "SI1-M145"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M147"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,412 @@
+{
+ "schema": "genoarch-si1-screen",
+ "schema_version": "1.0",
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "screen": "runs",
+ "spec_screens": [
+  "SC14"
+ ],
+ "tasks": [
+  "SI1-T11"
+ ],
+ "page": {
+  "title": {
+   "text": "Runs of case SYN-0001",
+   "source": "SI1 wireframe run_replay_diff"
+  },
+  "ruo": {
+   "text": "Research use only. Not a medical device. Not for diagnosis.",
+   "source": "SI1 wireframe run_replay_diff"
+  },
+  "lede": {
+   "text": "Every run is kept as a record. A run is never edited; a newer run replaces it on the board and the older one stays readable. Two different actions are offered, and they are not the same thing.",
+   "source": "SI1 wireframe run_replay_diff"
+  },
+  "case": {
+   "text": "The replay verdicts follow the five classes in the workflow spec (SF6) and its synthetic replay check.",
+   "source": "SI1 wireframe run_replay_diff"
+  }
+ },
+ "messages_used": [
+  "SI1-M133",
+  "SI1-M159"
+ ],
+ "extra": {
+  "source": "SI1 wireframe run_replay_diff",
+  "history_caption": "Newest first.",
+  "history_headers": [
+   "Select",
+   "Run",
+   "Started",
+   "Knowledge as of",
+   "Result",
+   "Credits settled",
+   "Board state"
+  ],
+  "runs": [
+   {
+    "id": "run_df3125029a50",
+    "started": "2026-12-23 10:41",
+    "asof": "latest releases",
+    "result": "Partly complete: 4 answered, 1 declined, 1 not allowed",
+    "credits": "12",
+    "state": "Current"
+   },
+   {
+    "id": "run_5b0c7e19a4d2",
+    "started": "2026-12-22 16:05",
+    "asof": "2024-06-01, approximate (stale)",
+    "result": "Complete: 6 answered",
+    "credits": "9",
+    "state": "Replaced by a newer run"
+   },
+   {
+    "id": "run_c8a1d3f6e072",
+    "started": "2026-12-20 09:12",
+    "asof": "latest releases",
+    "result": "Failed at step 9; 5 steps kept",
+    "credits": "7",
+    "state": "Replaced by a newer run"
+   }
+  ],
+  "compare_idle": "Compare",
+  "compare_label": "Compare the {n} selected runs",
+  "selected_status": "{n} runs selected. Nothing runs when you compare; it only reads the two records.",
+  "actions_caption": "Two different actions",
+  "actions_headers": [
+   "Action",
+   "Uses",
+   "Answers",
+   "Button"
+  ],
+  "actions": [
+   {
+    "action": "Replay",
+    "uses": "The same releases, code and settings the run recorded (its own pins).",
+    "answers": "Can this result be reproduced? Which steps repeat exactly?",
+    "button": "Replay run_df3125029a50"
+   },
+   {
+    "action": "Run again as of another day",
+    "uses": "The releases that were current on a day you choose.",
+    "answers": "What would the platform have said then?",
+    "button": "Choose a day"
+   }
+  ],
+  "replay": {
+   "summary": "Replay finished. {identical} identical, {tolerance} within tolerance, {reread} stored output re-read and not re-run, {differs} differs.",
+   "caption": "Replay of run_df3125029a50 on its own pins.",
+   "note": "Hashes are shortened to 12 characters; invented values.",
+   "headers": [
+    "Step",
+    "How it is checked",
+    "Original",
+    "Replay",
+    "Verdict"
+   ],
+   "verdicts": {
+    "identical": "Identical",
+    "tolerance": "Within tolerance. Largest relative difference {bound}.",
+    "reread": "Stored output re-read, not re-run",
+    "differs": "Differs. See the differences"
+   },
+   "rows": [
+    {
+     "step": "Step 3: Annotation and filtering",
+     "how": "Exact: the output hash must match.",
+     "original": "df23b7346a98",
+     "replay": "df23b7346a98",
+     "verdict": "identical"
+    },
+    {
+     "step": "Step 5: Reconciliation",
+     "how": "Tolerance: numbers must agree within 1e-12 (relative).",
+     "original": "0eb77abc988a",
+     "replay": "6ddf1d0ca83b",
+     "verdict": "tolerance",
+     "bound": "3.07e-15"
+    },
+    {
+     "step": "Step 6: Mechanism evidence",
+     "how": "Exact.",
+     "original": "9b8dbc965d00",
+     "replay": "9b8dbc965d00",
+     "verdict": "identical"
+    },
+    {
+     "step": "Step 8: Routing",
+     "how": "Exact; a declined answer is reproduced like any other.",
+     "original": "c3e4b2d7ce95",
+     "replay": "c3e4b2d7ce95",
+     "verdict": "identical"
+    },
+    {
+     "step": "Step 9: Target assessment",
+     "how": "Stored output: the retained answer is read again, not fetched again.",
+     "original": "f5f4891d63e0",
+     "replay": "f5f4891d63e0",
+     "verdict": "reread"
+    },
+    {
+     "step": "Step 4: Pathogenicity",
+     "how": "Exact.",
+     "original": "a75f567ba63f",
+     "replay": "1c9d02e4b7a8",
+     "verdict": "differs"
+    }
+   ]
+  },
+  "compare": {
+   "left": {
+    "run": "run_df3125029a50",
+    "as_of": "latest releases"
+   },
+   "right": {
+    "run": "run_5b0c7e19a4d2",
+    "as_of": "as of 2024-06-01, approximate"
+   },
+   "line": "Left: {a} ({a_asof}). Right: {b} ({b_asof}).",
+   "rule": "The comparison lists differences. It does not score them or say which run is better.",
+   "inputs": {
+    "caption": "What was different going in",
+    "note": "Inputs that differ are marked; everything else is identical.",
+    "headers": [
+     "Input",
+     "Run A",
+     "Run B",
+     "Same?"
+    ],
+    "same": "Same",
+    "different": "Different",
+    "rows": [
+     [
+      "Case record (hash)",
+      "7e41b0c9d3a2",
+      "7e41b0c9d3a2"
+     ],
+     [
+      "Run policy (hash)",
+      "b19f4a6c0e58",
+      "b19f4a6c0e58"
+     ],
+     [
+      "HPO annotations",
+      "v2026-09-02",
+      "v2024-04-26"
+     ],
+     [
+      "HPO ontology",
+      "v2026-09-01",
+      "v2024-04-26"
+     ],
+     [
+      "gnomAD",
+      "v4.1",
+      "v4.1"
+     ]
+    ]
+   },
+   "outputs": {
+    "caption": "What came out differently, by step",
+    "note": "Only items that differ are listed. The last column names the inputs that could explain each one; it does not claim they did.",
+    "headers": [
+     "Step",
+     "Item",
+     "Run A",
+     "Run B",
+     "Inputs that differ and feed it"
+    ],
+    "rows": [
+     [
+      "Step 1",
+      "Top-ranked disease",
+      "DISEASE_A",
+      "DISEASE_B",
+      "HPO annotations, HPO ontology"
+     ],
+     [
+      "Step 1",
+      "Confidence in top-ranked disease",
+      "0.91",
+      "0.62",
+      "HPO annotations, HPO ontology"
+     ],
+     [
+      "Step 6",
+      "Status",
+      "Answered",
+      "Declined to answer: calibration gate",
+      "HPO annotations"
+     ]
+    ],
+    "status_note": "A declined answer in one run and an answer in the other is shown as a difference of status, never as \"missing\". If a step is only in one run (for example it was not allowed in the other), the row says \"not in this run\"."
+   }
+  }
+ },
+ "sections": [
+  {
+   "id": "history",
+   "heading": {
+    "text": "History",
+    "source": "SI1 wireframe run_replay_diff"
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Tick two runs to compare them.",
+     "source": "SI1 wireframe run_replay_diff"
+    },
+    {
+     "type": "slot",
+     "id": "history",
+     "label": {
+      "text": "Runs of case SYN-0001",
+      "source": "SI1 wireframe run_replay_diff"
+     }
+    },
+    {
+     "type": "slot",
+     "id": "compare-bar",
+     "label": {
+      "text": "Compare",
+      "source": "SI1 wireframe run_replay_diff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "actions",
+   "heading": {
+    "text": "Two different actions",
+    "source": "SI1 wireframe run_replay_diff"
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Replay checks that a result can be reproduced. As-of asks a different question.",
+     "source": "SI1 wireframe run_replay_diff"
+    },
+    {
+     "type": "slot",
+     "id": "actions",
+     "label": {
+      "text": "Action",
+      "source": "SI1 wireframe run_replay_diff"
+     }
+    },
+    {
+     "type": "text",
+     "text": "A replay is a new run linked to the first. It shows the plan preview and the credits first, and starts only when you confirm.",
+     "source": "SI1 wireframe run_replay_diff"
+    },
+    {
+     "type": "text",
+     "text": "Whether the free tier may replay its own runs within 30 days is an open owner decision in the workflow spec.",
+     "source": "SI1 wireframe run_replay_diff",
+     "cls": "note"
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "heading": {
+    "text": "Replay report",
+    "source": "SI1 wireframe run_replay_diff"
+   },
+   "blocks": [
+    {
+     "type": "slot",
+     "id": "report",
+     "label": {
+      "text": "Replay finished.",
+      "source": "SI1 wireframe run_replay_diff"
+     }
+    },
+    {
+     "type": "text",
+     "text": "Reproduced is not the same as valid. A replay shows that the same inputs gave the same output; it does not show that the output is right.",
+     "source": "SI1 wireframe run_replay_diff"
+    },
+    {
+     "type": "text",
+     "text": "Steps that run on a graphics card or a hosted model are not promised identical across software releases, so they are checked by their stored output and labelled so.",
+     "source": "SI1 wireframe run_replay_diff"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M133",
+     "values": {
+      "resource": "ExampleDB",
+      "release": "R12",
+      "12 characters": "0f3a9c51d2e7"
+     }
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "heading": {
+    "text": "Compare two runs",
+    "source": "SI1 wireframe run_replay_diff"
+   },
+   "blocks": [
+    {
+     "type": "slot",
+     "id": "compare-result",
+     "label": {
+      "text": "The comparison lists differences.",
+      "source": "SI1 wireframe run_replay_diff"
+     }
+    },
+    {
+     "type": "group",
+     "id": "older",
+     "heading": {
+      "text": "Older run banner",
+      "source": "SI1 wireframe run_replay_diff"
+     },
+     "blocks": [
+      {
+       "type": "text",
+       "text": "You are reading run_5b0c7e19a4d2. It was replaced by run_df3125029a50 on 2026-12-23 and is shown read-only.",
+       "source": "SI1 wireframe run_replay_diff"
+      },
+      {
+       "type": "control",
+       "kind": "button",
+       "id": "open-board",
+       "label": {
+        "text": "Open the current board",
+        "source": "SI1 wireframe run_replay_diff"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "others",
+   "heading": {
+    "text": "Check someone else's run without their case (planned for the second release)",
+    "source": "SI1 wireframe run_replay_diff"
+   },
+   "blocks": [
+    {
+     "type": "message",
+     "message": "SI1-M159"
+    },
+    {
+     "type": "text",
+     "text": "Verifying checks the record's hashes and its chain of steps without reading any case content. A step whose stored hash does not match its output is flagged.",
+     "source": "SI1 wireframe run_replay_diff"
+    },
+    {
+     "type": "text",
+     "text": "The text above is proposed in the persona-gap spec (SU1) and is not yet in a step spec.",
+     "source": "SI1 wireframe run_replay_diff",
+     "cls": "note"
+    }
+   ]
+  }
+ ]
+}
