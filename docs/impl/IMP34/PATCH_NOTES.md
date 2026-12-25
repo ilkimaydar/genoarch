@@ -26,4 +26,4 @@ nice -n 10 <python3.13> -m pytest -q -p no:cacheprovider packages/genoarch_caseb
 ruff check packages/genoarch_casebook      (0.17.8 in both environments, and 0.4.0)
 ```
 
-The counts are in `/home/claude/udp/plan/impl/IMP34/IMP34_report.md`.
+The counts are in the builder's report `IMP34_report.md` (planning folder, outside this repository).

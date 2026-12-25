@@ -4,6 +4,7 @@ abstention is never turned into a positive. Synthetic gene and disease pairs onl
 
 import copy
 import json
+import os
 import re
 import string
 from pathlib import Path
@@ -67,8 +68,9 @@ def test_the_s09_message_is_the_fixed_template_with_its_research_use_only_line()
     msg = s09_message("GENE_B", "synthetic syndrome 2", "conflicts (LoF, GoF)")
     assert msg.endswith("Research use only; not a treatment recommendation.") and "GENE_B" in msg and "synthetic syndrome 2" in msg
     assert {f for _, f, _, _ in string.Formatter().parse(ABSTENTION_TEMPLATE) if f} == {"sym", "dis", "why"} and lint_text(msg) == []
-    spec = Path("/home/claude/udp/plan/stages/S09 - Target assessment.md")
-    if spec.exists():  # the spec file is outside the package: compared when it is present
+    spec_root = os.environ.get("GENOARCH_SPEC_DIR", "")  # the planning `stages` folder; the spec file is outside the repository
+    spec = Path(spec_root) / "S09 - Target assessment.md" if spec_root else None
+    if spec is not None and spec.exists():  # compared only when GENOARCH_SPEC_DIR is set and the file is there
         text = (
             spec.read_text(encoding="utf-8").replace("{symbol}", "{sym}").replace("{disease}", "{dis}").replace("{is absent | conflicts ({classes})}", "{why}")
         )

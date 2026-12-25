@@ -2,6 +2,7 @@
 package."""
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -9,7 +10,9 @@ import pytest
 
 from ._helpers import EXAMPLES, ORACLE_DIR, PACKAGE_DIR
 
-SPEC_DIR = Path("/home/claude/udp/plan/stages/S20_examples")
+# The spec folder is outside the repository: GENOARCH_SPEC_DIR names the planning `stages` folder; without it the byte comparison is skipped with its reason.
+_SPEC_ROOT = os.environ.get("GENOARCH_SPEC_DIR", "")
+SPEC_DIR = Path(_SPEC_ROOT) / "S20_examples" if _SPEC_ROOT else None
 INPUT_TEXT = [
     "synthetic_sv.vcf",
     "synthetic_dosage_snapshot.tsv",
@@ -61,8 +64,8 @@ def test_case_files_carry_the_header_and_a_synthetic_case_label(name):
 
 @pytest.mark.parametrize("folder, name, original", COPIES, ids=[c[1] for c in COPIES])
 def test_copies_of_the_spec_files_are_byte_identical(folder, name, original):
-    if not SPEC_DIR.is_dir():
-        pytest.skip("the spec folder is not on this machine")
+    if SPEC_DIR is None or not SPEC_DIR.is_dir():
+        pytest.skip("GENOARCH_SPEC_DIR is not set, or it holds no S20_examples folder")
     assert (folder / name).read_bytes() == (SPEC_DIR / original).read_bytes()
 
 
