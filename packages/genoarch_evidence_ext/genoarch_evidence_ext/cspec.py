@@ -14,6 +14,7 @@ date is not shown (the dated-knowledge rule of S04 section 6).
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from datetime import date
 from typing import Any, Mapping, Optional
@@ -99,12 +100,30 @@ class CspecSpecifications(Adapter):
         return CspecResult(**self._envelope(request, response, retrieved_at, returned_count=len(specs), total_count=len(specs)), specifications=tuple(specs))
 
 
+_DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def _day(text: object) -> Optional[date]:
+    """The `date` of a text written YYYY-MM-DD, else None. `date.fromisoformat` of Python 3.11 and later also takes 20260101 and 2026-W01-1, which 3.10 refuses,
+    so the form is fixed here (the same answer on every supported interpreter) and dates are compared as dates, never as text."""
+    if isinstance(text, str) and _DAY.fullmatch(text):
+        try:
+            return date.fromisoformat(text)
+        except ValueError:
+            return None
+    return None
+
+
 def detect_specification(result: CspecResult, *, gene: str, as_of: Optional[str] = None) -> dict[str, Any]:
     """The detector (v0): the newest listed specification of `gene` published on or before `as_of` (any, without a date). Returns a banner, never a threshold.
 
-    `found` is False with a coded reason when nothing is listed or everything listed was published later."""
+    `found` is False with a coded reason when nothing is listed or everything listed was published later (or was listed with a publication date that is not
+    written YYYY-MM-DD). `as_of` must be written YYYY-MM-DD, else ValueError."""
+    as_of_day = None
     if as_of is not None:
-        date.fromisoformat(as_of)
+        as_of_day = _day(as_of)
+        if as_of_day is None:
+            raise ValueError("as_of must be a calendar date written YYYY-MM-DD")
     mine = [s for s in result.specifications if s.gene == gene]
     base: dict[str, Any] = {
         "gene": gene,
@@ -119,7 +138,7 @@ def detect_specification(result: CspecResult, *, gene: str, as_of: Optional[str]
     }
     if not mine:
         return dict(base, found=False, code="NO_SPEC_FOR_GENE", message=render("NO_SPEC_FOR_GENE", gene=gene))
-    usable = [s for s in mine if as_of is None or s.published <= as_of]
+    usable = [s for s in mine if as_of_day is None or ((day := _day(s.published)) is not None and day <= as_of_day)]
     if not usable:
         return dict(base, found=False, code="SPEC_NOT_YET_PUBLISHED", message=render("SPEC_NOT_YET_PUBLISHED", gene=gene, as_of=as_of or "none"))
     best = max(usable, key=lambda s: (s.published, s.version, s.spec_id))
