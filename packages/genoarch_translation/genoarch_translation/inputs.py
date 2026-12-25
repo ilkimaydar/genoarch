@@ -13,6 +13,8 @@ from typing import Dict, List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .models import CaseId
+
 
 class In(BaseModel):
     """Base of every input model: frozen, no extra fields, and the ``_label`` header the synthetic files carry."""
@@ -60,7 +62,7 @@ class BlockCase(Labelled):
     """One case as the six blocks see it. No phenotype, age, variant or free text is part of it (SB12 4.1.2)."""
 
     profile: Literal["internal", "partner_share", "question"]
-    case_id: str
+    case_id: CaseId
     run_id: str
     knowledge_asof: date
     run_at: datetime

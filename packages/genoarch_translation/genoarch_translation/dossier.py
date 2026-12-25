@@ -20,6 +20,7 @@ from pydantic import Field, model_validator
 from .inputs import CtgovSnapshot, Labelled, RegulatoryTable
 from .models import (
     BlockOutput,
+    CaseId,
     Measured,
     Quoted,
     S15bOutput,
@@ -188,7 +189,7 @@ class DossierInput(Labelled):
     """What the assembler reads. The six sub-blocks arrive already built by the runner step (``sub_blocks``); the assembler only copies them in
     (SB12 section 2), so S15 section 4.1 holds: no network, clock or language model at assembly."""
 
-    case_id: str
+    case_id: CaseId
     run_id: str
     knowledge_asof: date
     assembled_at: datetime

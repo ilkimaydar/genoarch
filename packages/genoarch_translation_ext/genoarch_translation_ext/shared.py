@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import re
 import unicodedata
-from typing import Any, Iterator, Optional
+from typing import Any, Iterator, Optional, Sequence
 
 from genoarch_interop import gate_hgvs, is_canonical_key
 from genoarch_prov import ProvenanceLog
@@ -37,9 +37,19 @@ def sha_bytes(data: bytes) -> str:
     return "sha256:" + hashlib.sha256(data).hexdigest()
 
 
-def item_key(stage: str, subject: str, predicate: str, obj: str, source: str) -> str:
-    """SL08 item key: sha256 of `stage|subject|predicate|object|source`. No pin, value or label enters it, so a re-run keeps its key."""
-    return sha_text("|".join([stage, subject, predicate, obj, source]))
+def _escape_part(part: str) -> str:
+    """The part with the separator and the escape character each preceded by a backslash, so that two different part lists never join to one string."""
+    return part.replace("\\", "\\\\").replace("|", "\\|")
+
+
+def item_key(stage: str, subject: str, predicate: str, obj: str | Sequence[str], source: str) -> str:
+    """SL08 item key: sha256 of `stage|subject|predicate|object|source`. No pin, value or label enters it, so a re-run keeps its key. Parts without a pipe
+    give the plain join, as they always did (a backslash alone changes nothing); when any part holds a pipe, every part is escaped first (VER14-F21).
+    `obj` may be a sequence of parts that the recipe joins itself. The copy in genoarch_translation uses the same recipe."""
+    parts = [stage, subject, predicate, *([obj] if isinstance(obj, str) else obj), source]
+    if any("|" in part for part in parts):
+        parts = [_escape_part(part) for part in parts]
+    return sha_text("|".join(parts))
 
 
 # ------------------------------------------------------------------ text normalisation
@@ -136,7 +146,10 @@ FORBIDDEN_KEYS = {
     "pi_name",
     "address",
     "orcid",
-}  # fmt: skip  (S15 reference key list, then SB12's additions)
+    "rank",
+    "score",
+    "recommended",
+}  # fmt: skip  (S15 reference key list, then SB12's additions, then the three ranking names that the S15 lint bans for blocks: VER14-F13)
 
 _PHRASES: list[tuple[str, re.Pattern[str], bool]] = [
     # (rule id, pattern, negatable). Dosing, eligibility and quantity rules are never exempted by a negator (S15 section 5).
@@ -301,6 +314,7 @@ def append_block_event(log: ProvenanceLog, block: dict, *, run_id: str, at: str)
 
 # ------------------------------------------------------------------ the outbound guard (SB12; 15j and 15k send nothing, the shared fetch step uses it)
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9:._/-]{0,63}$")
+ID_TOKEN = _ID  # the identifier shape, under a public name (the export gate checks an attestation id against it)
 _TERM = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ,;:()'./+-]{0,119}$")
 _TOKEN = re.compile(r"^[A-Za-z0-9_=-]{1,256}$")
 _SHAPES = {

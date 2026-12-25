@@ -210,6 +210,7 @@ S15_REFUSALS: Dict[str, str] = {
 }
 
 BANNER = RUO_NOTICE.split("\n", 1)[0]  # the one-line notice printed on every rendered page
+SLOT_WITHHELD = "[text withheld]"  # replaces a text slot that the wording lint flags (VER23-003-R12, VER26-012)
 
 
 def s15_refusal_text(code: str, **slots: object) -> str:
@@ -229,8 +230,16 @@ _S15_REFUSAL_RX = [_template_regex(S15_REFUSAL_PREFIX + text) for text in S15_RE
 
 
 def abstention_message(code: str, **slots: object) -> str:
-    """The exact text of an SB12 abstention code with its slots filled (KeyError for an unknown code)."""
-    return SB12_ABSTENTIONS[code][0].format(**slots)
+    """The exact text of an SB12 abstention code with its slots filled (KeyError for an unknown code).
+
+    A string that fills a slot is data from a source record or a case field, never platform wording, and ``is_reviewed_text`` exempts the whole sentence from
+    the lint. So a string that the stand-in wording lint flags is replaced by ``SLOT_WITHHELD`` before it enters the sentence; this covers every caller.
+    Numbers and clean strings pass unchanged.
+    """
+    from .lint import prose_findings  # imported here: the lint module imports this one for its reviewed-text exemption
+
+    clean = {name: (SLOT_WITHHELD if isinstance(value, str) and prose_findings(value) else value) for name, value in slots.items()}
+    return SB12_ABSTENTIONS[code][0].format(**clean)
 
 
 def abstention_resolves_with(code: str) -> Tuple[str, ...]:

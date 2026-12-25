@@ -106,3 +106,15 @@ def test_a_combining_mark_inside_a_word_does_not_hide_a_phrase(text):
 def test_stripping_marks_leaves_plain_text_and_the_item_key_normaliser_alone():
     assert S.strip_marks("plain text 41") == "plain text 41"
     assert S.norm_text("cafe\u0301") == "caf\u00e9"  # item keys are not changed by the lint fix
+
+
+@pytest.mark.parametrize("key", ["rank", "recommended", "score"])
+def test_a_ranking_key_at_any_depth_of_a_block_is_found_by_the_key_lint(key):
+    # VER14-F13: the sibling S15 lint bans these three names and this list did not, so lint_block returned no finding for them.
+    block = {"rows": [{"detail": {key: 1}}]}
+    assert S.lint_block(block) == [("S15-REFUSE-FORBIDDEN", f"/rows/0/detail/{key}", "field_not_allowed")]
+    assert S.lint_block({"rows": [{"detail": {key.upper(): 1}}]}) != []  # the key lint folds case
+
+
+def test_the_key_list_has_the_38_names_of_the_sibling_lint():
+    assert len(S.FORBIDDEN_KEYS) == 38 and {"rank", "recommended", "score"} <= S.FORBIDDEN_KEYS

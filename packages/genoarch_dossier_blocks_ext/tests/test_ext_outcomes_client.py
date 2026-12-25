@@ -121,3 +121,26 @@ def test_only_the_id_key_is_recorded_as_sent(data, case):
     egress = Egress()
     fetch_outcomes(ids_of(data), replay_transport_for(data.snapshot["studies"]), case=case, clock=CLOCK, sleep=lambda s: None, egress=egress)
     assert len(egress.sent) == 5 and all(item.keys == ["nct_id"] for item in egress.sent)
+
+
+@pytest.mark.parametrize("ids", [[], (), set(), iter(())])
+def test_no_identifiers_is_a_skipped_run_with_a_reason_and_nothing_is_sent(case, ids):
+    # VER23-017: fetch_outcomes([]) returned SUCCEEDED with an empty snapshot, as if the registry had been searched and nothing found.
+    egress, sleeps = Egress(), []
+    run = fetch_outcomes(ids, ReplayTransport([]), case=case, clock=CLOCK, sleep=sleeps.append, egress=egress)
+    assert (run.status, run.reason) == ("SKIPPED", "no_identifiers")
+    assert run.snapshot is None and run.failed == {} and run.attempts == {} and run.sleeps == sleeps == [] and egress.sent == []
+    assert run.credit == {} and run.default_assumed == [] and run.unverified == []  # nothing was read, so nothing is credited or flagged
+    assert (run.summary()["status"], run.summary()["reason"], run.summary()["n_studies"]) == ("SKIPPED", "no_identifiers", 0)
+
+
+def test_a_skipped_run_gives_a_skipped_block_not_a_failed_one_and_not_a_search_that_found_nothing(case):
+    run, block = outcome_block(case, [], ReplayTransport([]), clock=CLOCK, sleep=lambda s: None)
+    assert run.status == "SKIPPED" and block.status == "SKIPPED" and block.skipped_reason == "no_case"
+    assert block.rows == [] and block.groups == [] and block.abstentions == []
+    assert not any("lookup_failed" in flag for flag in block.unverified)
+
+
+def test_a_run_with_identifiers_has_no_reason_and_its_summary_keeps_its_shape(data, case):
+    run = fetch_outcomes(ids_of(data), replay_transport_for(data.snapshot["studies"]), case=case, clock=CLOCK, sleep=lambda s: None)
+    assert run.status == "SUCCEEDED" and run.reason is None and "reason" not in run.summary()

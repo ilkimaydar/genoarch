@@ -227,3 +227,24 @@ def test_15d_a_programme_row_is_stale_only_after_ninety_days(block_case, criteri
     assert {p.age_days.value for p in block.programmes} == {days_old}
     flagged = {a.code for a in block.abstentions}
     assert ("S15D-PROGRAMME_STATUS_UNVERIFIED" in flagged) is stale
+
+
+def _forecast_flags(block_case, days_before_run):
+    """The flags of one forecasted funding record whose open date lies the given number of days before the run date."""
+    from datetime import timedelta
+
+    doc = load_example("grants_response.synthetic.json")
+    opened = (block_case.run_date - timedelta(days=days_before_run)).strftime("%m/%d/%Y")
+    record = dict(id="1", number="FOR-XX-26-100", title="Rare disease natural history studies (invented)", agencyCode="XX", oppStatus="forecasted")
+    doc["records"] = [dict(record, openDate=opened, closeDate="")]
+    return build_s15f(block_case, GrantsResponse.model_validate(doc)).rows[0].flags
+
+
+def test_a_forecast_is_stale_after_365_days_and_not_before(block_case):
+    # VER14-F20: the limit changed to 366 left every test green. 365 days is the "my pick" of SB12 section 4.6: stale when older than 365 days.
+    from genoarch_translation import vocab
+
+    assert vocab.STALE_FORECAST_DAYS == 365
+    assert "stale_forecast" not in _forecast_flags(block_case, 0) and "stale_forecast" not in _forecast_flags(block_case, 365)
+    assert "stale_forecast" in _forecast_flags(block_case, 366)
+    assert "forecast_not_open" in _forecast_flags(block_case, 366)

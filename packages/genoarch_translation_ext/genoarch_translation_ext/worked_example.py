@@ -3,7 +3,7 @@
 Run from the package folder (the one that holds `genoarch_translation_ext/`):
 
     python -m genoarch_translation_ext.worked_example
-    python -m genoarch_translation_ext.worked_example --out /tmp/udp_sb13_example   # also writes the blocks and the level-1 TSV export
+    python -m genoarch_translation_ext.worked_example --out example_out   # also writes the blocks and the level-1 TSV export
 
 The input is `examples/worked_example_input.synthetic.json` (header "SYNTHETIC, not a real person") plus the other synthetic files beside it. The printed
 result is byte-stable: it is the golden file `tests/golden/worked_example.stdout.txt`. Research use only; nothing here recommends a treatment.

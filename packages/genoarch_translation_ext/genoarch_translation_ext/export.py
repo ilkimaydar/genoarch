@@ -21,12 +21,13 @@ from genoarch_interop import normalise_variant, parse_key
 from . import vocab as V
 from .contract import ExportRequest, S15mOutput, finish
 from .messages import FIXED, RUO_NOTICE, abstention, refusal
-from .shared import Refused, base, is_quoted, mentions_variant, sha_bytes, sha_json, walk
+from .shared import ID_TOKEN, Refused, base, is_quoted, mentions_variant, sha_bytes, sha_json, walk
 from .shims import CaseView
 
 DICT_VERSION = "sb13-dict-1"
 WITHHELD_TEXT = "Text withheld at level 1 because it contains a variant string"
 FORMULA_START = ("=", "+", "-", "@")
+_LEADING_BLANKS = re.compile(r"^[\s\x00-\x1f\x7f\u200b-\u200f\u2060\ufeff]+")  # white space, control and invisible characters before a formula character
 
 
 class ParquetUnavailable(RuntimeError):
@@ -171,13 +172,14 @@ def flatten(case: CaseView, blocks: dict[str, dict], level: int, s09_decision: s
 
 
 def _leading_formula(text: str) -> bool:
-    """True when the text, after any leading apostrophes, starts with a formula character."""
-    return text.lstrip("'")[:1] in FORMULA_START
+    """True when the text, after any leading apostrophes and then any white space, control or invisible characters, starts with a formula character."""
+    return _LEADING_BLANKS.sub("", text.lstrip("'"))[:1] in FORMULA_START
 
 
 def guard_cell(cell: Any) -> tuple[Any, int]:
-    """Spreadsheet formula guard: a text cell that starts with = + - or @ gets a leading apostrophe. A cell that already starts with apostrophes and
-    then a formula character gets one more, so that `unguard_cell` can undo the guard without ambiguity. Returns the cell and 1 when it was changed."""
+    """Spreadsheet formula guard: a text cell that starts with = + - or @ (after any white space or control characters, VER14-F30) gets a leading apostrophe.
+    A cell that already starts with apostrophes and then a formula character gets one more, so that `unguard_cell` can undo the guard without ambiguity.
+    Returns the cell and 1 when it was changed."""
     if isinstance(cell, str) and _leading_formula(cell):
         return "'" + cell, 1
     return cell, 0
@@ -304,8 +306,10 @@ def export(
 ) -> tuple[dict[str, bytes], dict]:
     """One export run: the files and the S15m block. Level 2 without an attestation is refused (`S15M-REFUSE-ATTESTATION`) and nothing is produced. An
     annotated VCF without a chosen file is an ABSTAINED block (`S15M-NO_LOCAL_VCF`)."""
-    if request.level == 2 and not request.attestation_id:
-        event = {"event": "refusal", "stage": "S15m", "code": "S15M-REFUSE-ATTESTATION", "rule_id": "no_attestation", "pointer": "/request/attestation_id"}
+    if request.level == 2 and not (request.attestation_id and ID_TOKEN.fullmatch(request.attestation_id)):
+        # presence and identifier shape only; matching the id against the S15 attestation record is the integration's step (VER14-F29)
+        rule = "no_attestation" if not request.attestation_id else "attestation_id_shape"
+        event = {"event": "refusal", "stage": "S15m", "code": "S15M-REFUSE-ATTESTATION", "rule_id": rule, "pointer": "/request/attestation_id"}
         raise Refused(refusal("S15M-REFUSE-ATTESTATION"), event)
     header = {
         "ruo_notice": RUO_NOTICE, "as_of": case.knowledge_asof.isoformat(), "dossier_sha256": sha_json({k: v for k, v in sorted(blocks.items())}),

@@ -5,6 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "genoarch-dossier-core-ext"
 version = "0.1.0"
+description = "Genoarch translation package, leftover Step 15 tasks 2, 4, 8, 10, 12, 13 and 14: stage-record adapters, UNVERIFIED flag grammar, replay-only registry readers, expert-centre options, question review labels, redaction profiles (research use only)"
 requires-python = ">=3.10"
 # sibling packages of this repository (conftest.py puts them on the path for the tests)
 dependencies = [

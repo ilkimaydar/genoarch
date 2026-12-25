@@ -10,10 +10,11 @@ Where this file follows a "my pick" of the spec the vocabulary module says so.
 
 from __future__ import annotations
 
+import re
 from datetime import date, datetime
 from typing import Annotated, Dict, List, Literal, Optional, Union
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StringConstraints, model_serializer, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StringConstraints, model_serializer, model_validator
 
 from . import texts
 from .keys import norm_text
@@ -43,6 +44,19 @@ Prov = Annotated[str, StringConstraints(pattern=r"^(?:prov_event:\d+|pin:\d+|led
 StageId = Annotated[str, StringConstraints(pattern=r"^S(?:0[1-9]|1[0-4])$")]
 UnverifiedFlag = Annotated[str, StringConstraints(pattern=r"^UNVERIFIED:[a-z0-9_]+:[a-z0-9_ ,.()-]+$")]
 NctId = Annotated[str, StringConstraints(pattern=r"^(?:NCT\d{8}|SYNTH-NCT\d{8})$")]
+_DATE_SHAPE = re.compile(r"\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{2,4}")
+
+
+def _not_a_date(value: str) -> str:
+    """A case id is an identifier, never a date (an ISO date or a day/month/year date inside it is refused; the message repeats nothing)."""
+    if _DATE_SHAPE.search(value):
+        raise ValueError("a case id may not hold a date")
+    return value
+
+
+# An identifier shape (up to 64 characters, no white space) without a date: a pattern cannot keep a name out of a free string, but it stops a sentence and a
+# date of birth in the usual shapes (VER14-F23). An eight-digit date such as 19800101 is not recognised and stays a limit.
+CaseId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9:._/-]{0,63}$"), AfterValidator(_not_a_date)]
 Number = Union[StrictInt, StrictFloat]
 
 

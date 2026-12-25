@@ -229,9 +229,8 @@ def build_s15b(case: BlockCase, snapshot: Optional[CtgovSnapshot], *, lookup_mod
     rows: List[EndpointRow] = []
     for study in kept:
         for outcome in study.outcomes:
-            key = item_key(
-                "S15b", study.id, f"outcome:{outcome.role}", normalise_measure(outcome.measure) + "|" + normalise_measure(outcome.time_frame or ""), "ctgov"
-            )
+            parts = (normalise_measure(outcome.measure), normalise_measure(outcome.time_frame or ""))
+            key = item_key("S15b", study.id, f"outcome:{outcome.role}", parts, "ctgov")
             rows.append(
                 EndpointRow(
                     item_key=key,

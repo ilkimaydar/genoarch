@@ -21,7 +21,7 @@ from .base import RUO_LINE, Ext
 from .lint_gate import LintGate
 
 REFERENCE_GRADE_BOUND = 8.9  # SB12 section 8.3
-SLOT_WITHHELD = "[text withheld]"  # replaces a text slot that the wording lint flags
+SLOT_WITHHELD = texts.SLOT_WITHHELD  # replaces a text slot that the wording lint flags (one constant, owned by the text module)
 MIN_WORDS_FOR_GRADE = 25
 # SB12 section 5: messages that report an absence and so say what the absence does not show (SL11)
 ABSENCE_CODES = (
@@ -131,10 +131,28 @@ def all_cards(slots: Optional[Dict[str, Dict[str, object]]] = None) -> List[Card
     return [build_card(c, **s) for c, s in codes]
 
 
+def _slot_texts(card: Card) -> List[str]:
+    """The parts of a card text that the card does not own: the text in its slots when the text is a reviewed template filled in, nothing for an exact
+    fixed statement, and the whole text when it is neither (wording that is not reviewed is all unreviewed)."""
+    if card.kind == "fixed" and card.text == texts.SB12_FIXED.get(card.code):
+        return []
+    template = texts.SB12_ABSTENTIONS[card.code][0] if card.code in texts.SB12_ABSTENTIONS else texts.SB12_REFUSALS.get(card.code)
+    if template is not None:
+        match = re.match("^" + "(.+?)".join(re.escape(part) for part in re.split(r"\{[A-Za-z_]+\}", template)) + "$", card.text, re.S)
+        if match:
+            return list(match.groups())
+    return [card.text]
+
+
 def card_findings(cards: Sequence[Card]) -> List[str]:
-    """Gate findings over a card set (SB12 section 8.1): one line per breach, empty when every gate holds."""
+    """Gate findings over a card set (SB12 section 8.1): one line per breach, empty when every gate holds. C25 runs the wording lint over what the card
+    does not own; a finding names the rules, never the text."""
     out: List[str] = []
+    gate = LintGate()
     for card in cards:
+        rules = sorted({rule for part in _slot_texts(card) for rule in gate.prose(part)})
+        if rules:
+            out.append(f"C25 {card.code}: text that the card does not own breaks the wording lint ({', '.join(rules)})")
         if card.kind == "abstention" and not card.ends_with_research_use_line:
             out.append(f"C23 {card.code}: an abstention must end with the research-use wording")
         if card.code in ABSENCE_CODES and not card.has_does_not_show_line:

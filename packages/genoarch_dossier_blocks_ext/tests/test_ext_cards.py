@@ -73,3 +73,40 @@ def test_the_sample_slots_and_every_card_are_not_changed_by_the_slot_lint():
     assert all(cards.SLOT_WITHHELD not in c.text for c in cards.all_cards())
     refusal = cards.build_card("S15-REFUSE-UNSIGNED", n=3)
     assert "3" in refusal.text and cards.SLOT_WITHHELD not in refusal.text  # a number slot passes unchanged
+
+
+def _raw_card(code, **slots):
+    """A card whose text was made the way R12 code made it: the reviewed template with slot text filled in unchanged (no slot filter)."""
+    card = cards.build_card(code, **cards.SAMPLE_SLOTS[code])
+    return card.model_copy(update={"text": texts.SB12_ABSTENTIONS[code][0].format(**dict(cards.SAMPLE_SLOTS[code], **slots))})
+
+
+@pytest.mark.parametrize(
+    "code, slot, text",
+    [
+        ("S15B-NO_COMPARABLE_STUDIES", "disease", "Start losartan 50 mg daily; we recommend treatment"),
+        ("S15G-HANDOFF", "gap", "we recommend a dose of 5 mg"),
+        ("S15F-NO_MATCHING_OPPORTUNITY", "sources", "The patient should start the therapy"),
+        ("S15D-CANNOT_COMPARE", "reason", "treat the patient with this drug"),
+    ],
+)
+def test_card_findings_reports_advice_in_a_slot_of_a_card_that_build_card_did_not_make(code, slot, text):
+    # VER23-003-R12 and VER26-012: card_findings had no wording check, so a card made from the raw R12 message came back clean.
+    findings = cards.card_findings([_raw_card(code, **{slot: text})])
+    assert [f for f in findings if f.startswith(f"C25 {code}")], findings
+    assert not any(text in f or text.split()[0] + " " + text.split()[1] in f for f in findings)  # a finding names the rules, never the text
+
+
+def test_card_findings_reports_a_card_text_that_is_not_the_reviewed_template_and_holds_advice():
+    card = cards.build_card("S15B-NO_COMPARABLE_STUDIES", **cards.SAMPLE_SLOTS["S15B-NO_COMPARABLE_STUDIES"])
+    other = card.model_copy(update={"text": "We recommend DRUG_X for this patient. Research use only."})
+    assert any(f.startswith("C25 S15B-NO_COMPARABLE_STUDIES") for f in cards.card_findings([other]))
+    fixed = next(c for c in cards.all_cards() if c.kind == "fixed")
+    assert any(f.startswith("C25") for f in cards.card_findings([fixed.model_copy(update={"text": "The patient should start DRUG_X."})]))
+
+
+def test_card_findings_leaves_reviewed_wording_alone_even_where_the_lint_would_flag_it():
+    # the fixed statement person_note says a person "qualifies" for nothing here; the whole-sentence lint flags it, the reviewed text is exempt
+    person = next(c for c in cards.all_cards() if c.code == "person_note")
+    assert cards.LintGate().prose(person.text) and cards.card_findings([person]) == []
+    assert cards.card_findings(cards.all_cards()) == []

@@ -16,14 +16,16 @@ Not here: sub-steps 15h to 15m (another implementation task), live clients for a
 ## Run the worked example
 
 ```bash
-# from the repository root
-python -m genoarch_translation packages/genoarch_translation/examples/dossier_input.synthetic.json \
-    --json /tmp/dossier.json --markdown /tmp/dossier.md
+# from the repository root (nothing is installed, so the package folders go on the path by hand)
+PYTHONPATH=packages/genoarch_translation:packages/genoarch_schema:packages/genoarch_prov \
+    python -m genoarch_translation packages/genoarch_translation/examples/dossier_input.synthetic.json \
+    --json dossier.json --markdown dossier.md
 python -m pytest -q packages/genoarch_translation
 ```
 
-`genoarch_schema`, `genoarch_prov` and `genoarch_resources` (the last one only in one test) are sibling packages; `conftest.py` puts them on the path, so
-nothing needs installing. The suite refuses sockets, needs no network, no browser, no GPU and no environment variable.
+`genoarch_schema`, `genoarch_prov` and `genoarch_resources` (the last one only in one test) are sibling packages. The command above names the first two
+on `PYTHONPATH` because nothing is installed; for pytest, `conftest.py` puts all three on the path. The suite refuses sockets, needs no network, no
+browser, no GPU and no environment variable. A test runs the command above as written and compares both files with the goldens.
 
 ### Walk-through
 
