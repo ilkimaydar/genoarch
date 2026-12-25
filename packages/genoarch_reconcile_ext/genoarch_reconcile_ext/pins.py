@@ -115,10 +115,15 @@ class Crosswalk(Strict):
     default_assumed: list[dict[str, Any]]
 
 
+def _ascii_digits(text: str) -> bool:
+    """True for a non-empty run of the ten ASCII digits; str.isdigit() alone also accepts superscripts and digits of other scripts (review VER21-026)."""
+    return text.isascii() and text.isdigit()
+
+
 def _normalise_xref(xref: str) -> Optional[str]:
     prefix, _, local = xref.partition(":")
     mapped = _PREFIX.get(prefix)
-    return f"{mapped}:{local}" if mapped and local.isdigit() else None
+    return f"{mapped}:{local}" if mapped and _ascii_digits(local) else None
 
 
 def build_crosswalk(terms: Sequence[Mapping[str, Any]]) -> Crosswalk:
@@ -129,7 +134,7 @@ def build_crosswalk(terms: Sequence[Mapping[str, Any]]) -> Crosswalk:
     claims: dict[str, set[str]] = {}
     for term in terms:
         mondo = str(term.get("mondo_id", ""))
-        if not mondo.startswith("MONDO:") or not mondo[6:].isdigit():
+        if not mondo.startswith("MONDO:") or not _ascii_digits(mondo[6:]):
             continue
         for xref in term.get("xrefs", []) or []:
             norm = _normalise_xref(str(xref))
