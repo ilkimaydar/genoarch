@@ -12,7 +12,7 @@ import itertools
 from dataclasses import dataclass
 from typing import Optional
 
-from .audit import ACTION_REGISTRY, ObjectRef, Principal
+from .audit import ACTION_REGISTRY, Authorise, ObjectRef, Principal
 
 FLAGS = ("see", "run", "export", "share", "review", "admin")
 
@@ -70,7 +70,15 @@ class Context:
 
 
 def decide(principal: str, action: str, ctx: Context = Context()) -> tuple[bool, str]:
-    """The rule evaluator: read the action's `needs`, `aal2` and `human_session` cells. Returns (allowed, code); a code is the reference's own word."""
+    """The rule evaluator: read the action's `needs`, `aal2` and `human_session` cells. Returns (allowed, code); a code is the reference's own word.
+
+    A principal or an action that the tables do not hold is a denial with the code `unknown_principal` or `unknown_action` (the principal is checked first); the
+    word itself is never repeated (VER19-012).
+    """
+    if not isinstance(principal, str) or principal not in PRINCIPALS:
+        return False, "unknown_principal"
+    if not isinstance(action, str) or action not in _BY_NAME:
+        return False, "unknown_action"
     caps, roles, authenticated = PRINCIPALS[principal]
     row = _BY_NAME[action]
     if not authenticated:
@@ -109,6 +117,8 @@ def decide(principal: str, action: str, ctx: Context = Context()) -> tuple[bool,
 
 def grant_allowed(principal: str, flags: frozenset, ctx: Context = Context()) -> bool:
     """May `principal` grant exactly `flags`? Two table rows plus the subset rule (a grant never exceeds the grantor's own flags)."""
+    if principal not in PRINCIPALS:
+        return False
     caps = PRINCIPALS[principal][0]
     if not decide(principal, "grant_basic", ctx)[0] or not flags <= caps:
         return False
@@ -211,7 +221,7 @@ def refine_code(principal: str, action: str, code: str) -> str:
 
     `unauthenticated` is not in SF2 section 2's code list; it becomes `no_grant`, whose text is the same for a missing and a forbidden case.
     """
-    caps = PRINCIPALS[principal][0]
+    caps = PRINCIPALS[principal][0] if principal in PRINCIPALS else frozenset()
     if code == "unauthenticated":
         return "no_grant"
     if code == "no_grant" and "see" in caps:
@@ -224,7 +234,7 @@ def refine_code(principal: str, action: str, code: str) -> str:
     return code
 
 
-def reference_authorise(principal_name: str, ctx: Optional[Context] = None):
+def reference_authorise(principal_name: str, ctx: Optional[Context] = None) -> Authorise:
     """An `Authorise` callable for the audit wrapper that evaluates the reference matrix for a fixed synthetic principal and context."""
     context = ctx or Context()
 
