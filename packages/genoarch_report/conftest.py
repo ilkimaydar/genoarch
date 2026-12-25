@@ -17,6 +17,7 @@ import pytest
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 SIBLINGS = ("genoarch_schema", "genoarch_prov", "genoarch_interop", "genoarch_qa", "genoarch_dossier")
+SIBLINGS += ("genoarch_translation",)  # imported by tests/test_case_id_shape.py only (the library never imports it)
 for entry in [PACKAGE_DIR] + [PACKAGE_DIR.parent / name for name in SIBLINGS]:
     if str(entry) not in sys.path:
         sys.path.insert(0, str(entry))
