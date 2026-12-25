@@ -25,13 +25,13 @@ adapter can lose its workaround; the tests named here then need a one-line chang
 
 ## 2. genoarch_dag (the runner and the planner)
 
-1. **Optional edges** (IFC03 rows 19, 21, 50, 55 and 76 to 82; IFC04 wave W7). The runner (genoarch_dag/runner.py, module note lines 6 to 8) turns every
+1. **Optional edges** (IFC03 rows 19, 21, 34, 50 and 124; IFC04 wave W7). The runner (genoarch_dag/runner.py, module note lines 6 to 8) turns every
    dependent of an ABSTAINED stage into ABSTAINED and of a SKIPPED stage into SKIPPED. S14 must still run when S09 abstains, S11 is skipped when S09 has
    no direction, and S15 must still run when S09, S11 or S14 abstained. The adapters therefore treat S09 to S14, S09 to S15 and S11 to S15 as inputs of
    the case, not as edges (`gate.UNDECLARED_EDGES`, `chain_inputs`). Change a later agent may make: an `optional` mark on an edge, read in the planner's
    ready test (planner.py, the Kahn pass at lines 115 to 133) and by the runner before it propagates an abstention. Alternative: leave the graph as it is
    and keep the orchestrator rule of this package.
-2. **Cycle** (IFC03 row 23 and the A05 sketch). S10 must run before S09 (S09 reads structure counts) while the spec wording draws S09 to S10. The planner
+2. **Cycle** (IFC03 rows 15 and 125; sketch A20). S10 must run before S09 (S09 reads structure counts) while the spec wording draws S09 to S10. The planner
    raises `CycleError` (planner.py line 133) if both edges are declared. This package takes the order S10 before S09 (`s09_s10.S10_BEFORE_S09`); only the
    edge S10 to S09 should be declared.
 3. **Unbuilt stages.** S12 and S13 have no package. The runner has no notion of a stage that is declared but not built; this package makes the two
@@ -40,14 +40,14 @@ adapter can lose its workaround; the tests named here then need a one-line chang
 ## 3. genoarch_schema
 
 1. **One result, payload or abstention** (genoarch_schema/stage.py, rule ST-03 at lines 30, 174 and 208). S09, S10 and S11 can answer for part of their
-   panels and abstain on the rest (IFC03 rows 14 and 98; TH14). Default here: keep the panels in `payload` with a `stage_flag` and report the
+   panels and abstain on the rest (IFC03 row 98; TH14). Default here: keep the panels in `payload` with a `stage_flag` and report the
    abstention beside the result (`gate.to_stage_result`, setting `partial_panels=payload_flag`, DEFAULT_ASSUMED). Setting `sidecar` returns the
    abstention as the result and the panels beside it. A schema change (a payload allowed beside an abstention) would remove the need for either.
-2. **Abstention limits.** `Abstention.detail` is at most 300 characters; the S09 messages are longer (the golden S09 abstention has over 300) and
+2. **Abstention limits** (IFC03 rows 100 and 101). `Abstention.detail` is at most 300 characters; the S09 messages are longer (the golden S09 abstention has over 300) and
    the action lists of S09 (`{action, separates, text}`), S10 (`next_evidence`) and S11 (strings) are not the `ResolveWith` token form. The adapter cuts
    with `...`, keeps the full text in `NormalisedAbstention.full_message`, and keeps an action only when it is already a token or a mapping is passed in
    (`dropped_actions` counts the rest). AM19 would put the same limits into the three stage specs.
-3. **Denial codes.** See VER16-07 above; `Denial` is in genoarch_schema/runs.py.
+3. **Denial codes** (IFC03 row 99). See VER16-07 above; `Denial` is in genoarch_schema/runs.py.
 4. **PinRef.resource_id** is a lower-case slug; the pins of S15 and S17 carry a display name. `s15_s17.resource_slug` lower-cases and replaces other
    characters with an underscore (this package's own rule, UNVERIFIED against any spec).
 
