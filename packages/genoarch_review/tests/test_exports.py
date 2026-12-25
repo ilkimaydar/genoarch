@@ -66,6 +66,17 @@ def test_the_obsidian_folder_has_valid_links_front_matter_and_block_ids():
     assert re.findall(r"\^[a-z0-9-]{6,}", "\n".join(files.values()))
 
 
+def test_the_front_matter_of_every_note_parses_as_yaml_when_a_parser_is_installed():
+    yaml = pytest.importorskip("yaml")
+    _, version = made()
+    files = export_obsidian(version, ITEMS, audit_seq=5, review_state="DRAFT")
+    for path, text in files.items():
+        head = text.split("\n---\n", 1)[0].removeprefix("---\n")
+        data = yaml.safe_load(head)
+        assert data["status"] == "draft" and str(data["created"]) == "2026-12-06" and data["tags"] == ["dossier", "research-use-only"], path
+        assert data["title"] and data["case"] == "case_synth00001" and data["review_state"] == "DRAFT", path
+
+
 def test_a_broken_link_is_found_by_the_checker():
     assert check_obsidian_links({"r/A.md": "see [[Missing]] and [[B#^zzz999]]", "r/B.md": "text ^abc123"}) == [
         "r/A.md: no note named Missing",
