@@ -32,12 +32,15 @@ link at the same place: keep every line. `tests/core/test_report_static.py` requ
       html = html.replace('      <a href="report.html">Report viewer</a>\n', "")  # IMP36: separate page, not in the single file
 
   Until then `dist/genoarch.html` keeps one dead link (`report.html` is not in the single file). The static test passes before and after this line.
-* **CI and Makefile.** `tests/core/test_release_hygiene.py::test_make_lint_and_ci_syntax_check_every_script_of_the_website` **fails on this branch until these two lines
-  are added** to both `Makefile` (target `lint`, tab-indented) and `.github/workflows/ci.yml` (the step that holds the other `node --check` lines). The task did not
-  allow editing either file, so the failure is expected and is the only one this branch adds:
+* **CI and Makefile (three files).** Two tests fail on this branch until these two lines are added to each of `Makefile` (target `lint`, tab-indented),
+  `.github/workflows/ci.yml` and `infra/drafts/ci.yml` (the steps that hold the other `node --check` lines):
+  `tests/core/test_release_hygiene.py::test_make_lint_and_ci_syntax_check_every_script_of_the_website` and
+  `tests/guards/test_guard_workflows.py::test_ci_draft_installs_from_the_hashed_lock_and_runs_every_gate`. The task did not allow editing those files, so the two failures
+  are expected; they are the only failures this branch adds (the root suite was run in parts, see the report).
 
       node --check web/js/report_view.js
       node --check web/js/report_data.js
+
 * **README.md / docs/ARCHITECTURE.md** (if kept): one sentence that the report viewer is a preview connected to nothing (see `docs/impl/IMP36/README.md`). No claim about
   accuracy or clinical use.
 * **`web/sitemap.xml`** lists only the site root and the roadmap; it is not updated.
