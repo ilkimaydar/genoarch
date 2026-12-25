@@ -1,0 +1,68 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "s14_clingen_gene_c",
+  "adapter": "s14.clingen",
+  "note": "SYNTHETIC, not a real person or a real record. Invented identifiers and numbers for contract testing; no live response was read.",
+  "plan_sections": [
+    "S14 3",
+    "S14 4",
+    "S14_examples/S14_worked_example.synthetic.json"
+  ],
+  "unverified_fields": [
+    "envelope: pin, released, release, total_rows, join, state, context",
+    "blocks: dosage (field names beyond the ones the specification names)"
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "request_key": "rk1:bd477e36593186215c2548734261067453afc6e7a1336f1de80f03adc837202e",
+  "request": {
+    "method": "GET",
+    "url": "https://ftp.clinicalgenome.org/ClinGen_gene_curation_list_GRCh38.tsv",
+    "params": [
+      [
+        "s14_source",
+        "clingen"
+      ],
+      [
+        "gene",
+        "SYNTH:GENE_C"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "pin": "ClinGen gene curation list dated 2026-12-23 (SYNTHETIC pin)",
+        "released": "2026-12-23",
+        "total_rows": 1,
+        "blocks": {
+          "dosage": [
+            {
+              "hgnc": "SYNTH:HGNC_C",
+              "hi_score": 3,
+              "ts_score": 2,
+              "hi_disease_label": "synthetic disease 1",
+              "ts_disease_id": "SYNTH:DIS_TS"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

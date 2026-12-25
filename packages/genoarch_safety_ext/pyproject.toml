@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-safety-ext"
+version = "0.1.0"
+description = "Genoarch Step 14 leftovers: assumed-default labels, licence wiring, label history and table readers around genoarch_safety (research use only; flags, not a verdict)"
+requires-python = ">=3.10"
+# the sibling genoarch-* packages are in-repository packages (packages/genoarch_schema and the others); conftest.py puts them on sys.path for the tests
+dependencies = ["genoarch-schema>=0.1.0", "genoarch-connectors>=0.1.0", "genoarch-resources>=0.1.0", "genoarch-safety>=0.1.0", "pydantic>=2.5"]
+
+[project.optional-dependencies]
+# tests and tooling only (genoarch-prov: the event-log test)
+test = ["pytest>=8", "hypothesis>=6", "genoarch-prov>=0.1.0"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_safety_ext*"]

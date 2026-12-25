@@ -1,0 +1,66 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "s14_dailymed_synth_set_1",
+  "adapter": "s14.dailymed",
+  "note": "SYNTHETIC, not a real person or a real record. Invented identifiers and numbers for contract testing; no live response was read.",
+  "plan_sections": [
+    "S14 3",
+    "S14 6"
+  ],
+  "unverified_fields": [
+    "envelope: pin, released, blocks",
+    "block: history rows of version and effective_time"
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "request_key": "rk1:6ea2de0e60367a35bc8020b79ae4b35efd2340f6e50d18ee98db41abc3565e02",
+  "request": {
+    "method": "GET",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/SYNTH:SET_1/history.json",
+    "params": [],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "pin": "DailyMed history read 2026-12-23 (SYNTHETIC pin)",
+        "released": "2026-12-23",
+        "blocks": {
+          "history": [
+            {
+              "version": 1,
+              "effective_time": "2019-06-01"
+            },
+            {
+              "version": 2,
+              "effective_time": "2021-02-15"
+            },
+            {
+              "version": 3,
+              "effective_time": "2023-09-30"
+            },
+            {
+              "version": 4,
+              "effective_time": "2026-03-30"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

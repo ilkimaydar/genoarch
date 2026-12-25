@@ -1,0 +1,53 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "case_id": "SYNTH-CASE-0070",
+  "as_of": null,
+  "params": {
+    "loeuf_tolerance_min": 0.6,
+    "expr_min_tpm": 1.0,
+    "phewas_mlogp_min": 7.3,
+    "faers_min_reports": 3,
+    "vital_panel": "v1",
+    "share_alike_panel": false,
+    "include_trials": true
+  },
+  "subjects": [
+    {
+      "kind": "target",
+      "gene": {
+        "ensembl": "SYNTH:GENE_C",
+        "symbol": "GENE_C"
+      },
+      "direction": "decrease"
+    },
+    {
+      "kind": "target",
+      "gene": {
+        "ensembl": "SYNTH:GENE_E",
+        "symbol": "GENE_E"
+      },
+      "direction": "decrease"
+    },
+    {
+      "kind": "compound",
+      "compound": {
+        "names": [
+          "SYNTHAMIDE"
+        ],
+        "chembl_id": "SYNTH:CMPD_X",
+        "application_numbers": [
+          "SYNTH:NDA000001"
+        ],
+        "role": "repurposing"
+      }
+    },
+    {
+      "kind": "target",
+      "gene": {
+        "ensembl": "SYNTH:GENE_D",
+        "symbol": "GENE_D"
+      },
+      "direction": "undetermined"
+    }
+  ]
+}
