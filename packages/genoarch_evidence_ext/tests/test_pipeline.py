@@ -182,7 +182,7 @@ def test_a_stated_level_always_beats_a_banded_one():
 def test_drafts_stay_drafts():
     inp = BridgeInput.from_dict(dict(example_doc()["svi"]["bridge"], as_of=AS_OF))
     out = draft_case_evidence(inp, confirm_tables(_copy(), _copy("rev_B"))["tables"])
-    assert {d["status"] for d in out["drafts"]} == {"draft"} and "risk_ledger" not in out
+    assert {d["status"] for d in out["drafts"]} == {"draft"}
 
 
 # ---- SB4-15 ----------------------------------------------------------------------------------------------------------------------------------------

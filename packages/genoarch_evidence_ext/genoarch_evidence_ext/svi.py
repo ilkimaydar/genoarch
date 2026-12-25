@@ -115,7 +115,6 @@ def draft_case_evidence(
             notes.append({"code": "LEVEL_FROM_UNCALIBRATED_BAND", "message": abstention("LEVEL_FROM_UNCALIBRATED_BAND", ["person_states_level"])["message"]})
     out = dict(bridge(inp, tables))
     out["notice"] = RUO_NOTICE
-    out.pop("risk_ledger", None)
     out["level_source"] = level_source
     out["level_notes"] = notes
     out["decisions"] = settings.stamps(D5)

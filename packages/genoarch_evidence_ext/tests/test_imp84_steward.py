@@ -6,7 +6,20 @@ SYNTHETIC data only: nothing here is a real person's data.
 from __future__ import annotations
 
 import pytest
-from genoarch_evidence_ext import ConstraintRow, HaploRow, ReleaseInfo, choose_release, gene_context
+from genoarch_connectors import ReplayTransport
+from genoarch_curation import BridgeInput, PointTables, S03Variant, bridge, score_variants
+from genoarch_evidence_ext import (
+    ConstraintRow,
+    HaploRow,
+    ReleaseInfo,
+    choose_release,
+    draft_case_evidence,
+    gene_context,
+    retrieve_splice_scores,
+    review_output,
+)
+
+from .helpers import AS_OF, accepted_workspace, clock, example_doc, splice_transport
 
 FIXED_AS_OF_MESSAGE = "as_of must be a calendar date written YYYY-MM-DD"
 BAD_AS_OF = ["20260101", "2026-W01-1", "2026-1-1", "2026-01-01T00:00", " 2026-01-01", "typed-by-the-caller-1", ""]
@@ -58,3 +71,30 @@ def test_ver21_012_gene_context_without_any_release_shows_the_abstention_for_eve
     for gene in context["genes"]:
         assert gene["constraint"]["reading"] == "no_value" and gene["constraint"]["notes"][0]["code"] == "NO_RELEASE_LISTED"
         assert gene["adds_points"] is False
+
+
+# ---- VER21-013: the risk-ledger entry of the sibling output stays in the output of this package -----------------------------------------------------
+def test_ver21_013_the_splice_retrieval_keeps_the_ledger_entry_of_the_4b_output_on_every_path():
+    variants = [S03Variant.from_dict(v) for v in example_doc()["variants"]]
+    kw = dict(clock=clock, release="SYN-REL-1", as_of=AS_OF)
+    paths = [
+        ("academic_nc", retrieve_splice_scores(variants, splice_transport(), licence_mode="academic_nc", egress_gate_passed=True, **kw)),  # scored
+        ("open_only", retrieve_splice_scores(variants, splice_transport(), licence_mode="open_only", egress_gate_passed=True, **kw)),  # source refused
+        ("academic_nc", retrieve_splice_scores(variants, splice_transport(), licence_mode="academic_nc", egress_gate_passed=False, **kw)),  # egress gate
+        ("academic_nc", retrieve_splice_scores(variants, ReplayTransport([]), licence_mode="academic_nc", egress_gate_passed=True, **kw)),  # no row
+    ]
+    for mode, out in paths:
+        sibling = score_variants(variants, [], licence_mode=mode, operator_profile="non_commercial_org", as_of=AS_OF)["risk_ledger"]
+        assert out["risk_ledger"] == sibling and sibling["stage"] == "4b" and sibling["guarantee"] == "none"
+
+
+def test_ver21_013_the_4f_draft_output_keeps_the_ledger_entry():
+    inp = BridgeInput.from_dict(dict(example_doc()["svi"]["bridge"], as_of=AS_OF))
+    tables = PointTables(ruleset="SYN", ps2={"L_mid": 2})
+    assert draft_case_evidence(inp, tables)["risk_ledger"] == bridge(inp, tables)["risk_ledger"] == {"stage": "4f", "guarantee": "none"}
+
+
+def test_ver21_013_the_4g_review_output_keeps_the_ledger_entry():
+    ws, _ = accepted_workspace()
+    at = "2026-12-11T00:00:00Z"
+    assert review_output(ws, at, {})["risk_ledger"] == ws.output(at)["risk_ledger"] == {"stage": "4g", "guarantee": "none"}

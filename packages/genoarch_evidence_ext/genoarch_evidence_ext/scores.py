@@ -133,9 +133,9 @@ def rows_from_result(result: SpliceResult, variant_keys: Sequence[str], *, relea
 
 
 def _finish(out: dict[str, Any], retrieval: dict[str, Any], stamp: list[dict[str, Any]]) -> dict[str, Any]:
-    """Add the retrieval block and the decision stamp, and replace the sibling's notice and risk ledger with this package's notice."""
+    """Add the retrieval block and the decision stamp, and replace the sibling's notice with this package's notice. The sibling's risk-ledger entry stays
+    (SB4 sections 2 and 5: the entry of each row says what is guaranteed; review VER21-013)."""
     out = dict(out)
-    out.pop("risk_ledger", None)
     out["retrieval"] = retrieval
     out["notice"] = RUO_NOTICE
     out["decisions"] = stamp

@@ -164,9 +164,9 @@ def s04_items(ws: Workspace, as_of: str, citation_map: Mapping[str, str]) -> dic
 
 
 def review_output(ws: ExtWorkspace, as_of: str, citation_map: Mapping[str, str]) -> dict[str, Any]:
-    """The sibling's 4g output with this package's notice, the SB4:D6 and SB4:D7 stamps, the audit chain head and the hand-off items for S04."""
+    """The sibling's 4g output (its risk-ledger entry stays) with this package's notice, the SB4:D6 and SB4:D7 stamps, the audit chain head and the hand-off
+    items for S04."""
     out = dict(ws.output(as_of))
-    out.pop("risk_ledger", None)
     out["notice"] = RUO_NOTICE
     out["decisions"] = ws.settings.stamps(D6, D7)
     out["audit"] = {"rows": len(ws.chain), "head_hash": ws.chain.head_hash, "links": len(ws.links)}
