@@ -137,3 +137,20 @@ def test_licence_statuses_never_reach_verified():
 def test_the_table_has_one_entry_per_row_in_row_order():
     table = readiness_table(build_corpus([rec("E1")]), LICENCES, {"PB-S11": ["SRC-A"]})
     assert [t.row_id for t in table] == [r.row_id for r in PHASE_B_ROWS] and table[3].count_status == "guarantee: none"
+
+
+@pytest.mark.parametrize("row_id", ["PB-S09", "PB-S10-C1", "PB-S10-C2"])
+def test_a_per_stratum_minimum_with_no_stratum_recorded_is_not_met(row_id):
+    # VER20-59-3: 120 events of 60 units with no stratum at all pooled into one "UNSET" stratum and read as MEETS_MINIMUM.
+    records = [rec(f"E{i:03d}", row=row_id, unit=f"U{i % 60:02d}") for i in range(120)]
+    corpus = build_corpus(records)
+    result = readiness(ROWS[row_id], corpus.rows[0], LICENCES, ["SRC-A"])
+    assert result.count_status == "STRATA_UNSET" and result.claims_allowed is False
+    staged = [rec(f"F{i:03d}", row=row_id, unit=f"U{i % 60:02d}", maturity="m1") for i in range(120)]
+    assert readiness(ROWS[row_id], build_corpus(staged).rows[0], LICENCES, ["SRC-A"]).count_status == "MEETS_MINIMUM"
+
+
+def test_a_per_stratum_row_with_no_labelled_event_is_not_met():
+    unobserved = [rec(f"E{i:03d}", row="PB-S10-C1", observed=None, evidence=None) for i in range(5)]
+    result = readiness(ROWS["PB-S10-C1"], build_corpus(unobserved).rows[0], LICENCES, ["SRC-A"])
+    assert result.count_status == "STRATA_UNSET"

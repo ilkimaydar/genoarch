@@ -281,9 +281,16 @@ def readiness(
     else:
         count_status = "MEETS_MINIMUM"
         unmet_words: list[str] = []
+        strata_unset = False
         for m in row.minimums:
             assert m.count is not None
             if m.per_stratum:
+                # VER20-59-3: strata come from `knowledge_maturity` alone. With no stratum recorded the per-stratum minimum cannot be assessed; one pooled
+                # "UNSET" stratum over the minimum used to read as MEETS_MINIMUM (a row with 60 units and no class at all, or no labelled event at all).
+                if not block.by_stratum or [name for name, _, _ in block.by_stratum] == [UNSET]:
+                    strata_unset = True
+                    notes.append("no stratum is recorded on the events, so the per-stratum minimum cannot be assessed")
+                    continue
                 below = [name for name, events, units in block.by_stratum if (events if m.basis == "events" else units) < m.count]
                 if below:
                     count_status = "STRATA_BELOW_MINIMUM"
@@ -293,6 +300,8 @@ def readiness(
                 notes.append(f"{_count(block, m.basis)} {m.unit_label} against a minimum of {m.count}")
         if unmet_words:  # the spec's word for the first unmet minimum that has one, else a plain BELOW_MINIMUM
             count_status = next((w for w in unmet_words if w != UNSET), "BELOW_MINIMUM")
+        if strata_unset and count_status == "MEETS_MINIMUM":
+            count_status = "STRATA_UNSET"
     if not label_source_ids:
         licence_status = "NO_LABEL_SOURCE"
     else:
