@@ -1,0 +1,478 @@
+{
+ "_label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not engine output on real data.",
+ "label": "SYNTHETIC calibration tables and strata for the genoarch_mechanism examples",
+ "modules": {
+  "gtex": {
+   "module": "gtex",
+   "family": "expression",
+   "unit": "weighted percentile of median TPM, 0 to 100",
+   "n_cal": 410,
+   "label": "SYNTHETIC hand-set table: not calibrated on any real data",
+   "bins": [
+    {
+     "id": "E1",
+     "lo": null,
+     "hi": 20,
+     "llr": -0.9,
+     "ci80": [
+      -1.6,
+      -0.2
+     ]
+    },
+    {
+     "id": "E2",
+     "lo": 20,
+     "hi": 40,
+     "llr": -0.4,
+     "ci80": [
+      -1.0,
+      0.2
+     ]
+    },
+    {
+     "id": "E3",
+     "lo": 40,
+     "hi": 60,
+     "llr": 0.3,
+     "ci80": [
+      -0.4,
+      1.0
+     ]
+    },
+    {
+     "id": "E4",
+     "lo": 60,
+     "hi": 80,
+     "llr": 0.7,
+     "ci80": [
+      0.1,
+      1.3
+     ]
+    },
+    {
+     "id": "E5",
+     "lo": 80,
+     "hi": null,
+     "llr": 1.1,
+     "ci80": [
+      0.5,
+      1.7
+     ]
+    }
+   ]
+  },
+  "hpa": {
+   "module": "hpa",
+   "family": "expression",
+   "unit": "weighted percentile of nTPM, 0 to 100",
+   "n_cal": 410,
+   "label": "SYNTHETIC hand-set table: not calibrated on any real data",
+   "bins": [
+    {
+     "id": "E1",
+     "lo": null,
+     "hi": 20,
+     "llr": -0.9,
+     "ci80": [
+      -1.6,
+      -0.2
+     ]
+    },
+    {
+     "id": "E2",
+     "lo": 20,
+     "hi": 40,
+     "llr": -0.4,
+     "ci80": [
+      -1.0,
+      0.2
+     ]
+    },
+    {
+     "id": "E3",
+     "lo": 40,
+     "hi": 60,
+     "llr": 0.3,
+     "ci80": [
+      -0.4,
+      1.0
+     ]
+    },
+    {
+     "id": "E4",
+     "lo": 60,
+     "hi": 80,
+     "llr": 0.7,
+     "ci80": [
+      0.1,
+      1.3
+     ]
+    },
+    {
+     "id": "E5",
+     "lo": 80,
+     "hi": null,
+     "llr": 1.1,
+     "ci80": [
+      0.5,
+      1.7
+     ]
+    }
+   ]
+  },
+  "string": {
+   "module": "string",
+   "family": "network",
+   "unit": "z of seed proximity against the matched null",
+   "n_cal": 388,
+   "label": "SYNTHETIC hand-set table: not calibrated on any real data",
+   "bins": [
+    {
+     "id": "N1",
+     "lo": null,
+     "hi": 0,
+     "llr": -0.4,
+     "ci80": [
+      -1.0,
+      0.2
+     ]
+    },
+    {
+     "id": "N2",
+     "lo": 0,
+     "hi": 1,
+     "llr": 0.1,
+     "ci80": [
+      -0.5,
+      0.7
+     ]
+    },
+    {
+     "id": "N3",
+     "lo": 1,
+     "hi": null,
+     "llr": 0.7,
+     "ci80": [
+      0.1,
+      1.3
+     ]
+    }
+   ]
+  },
+  "alliance": {
+   "module": "alliance",
+   "family": "organism",
+   "unit": "best ortholog model Jaccard, 0 to 1",
+   "n_cal": 297,
+   "label": "SYNTHETIC hand-set table: not calibrated on any real data",
+   "bins": [
+    {
+     "id": "O1",
+     "lo": null,
+     "hi": 0.05,
+     "llr": -0.5,
+     "ci80": [
+      -1.1,
+      0.1
+     ]
+    },
+    {
+     "id": "O2",
+     "lo": 0.05,
+     "hi": 0.2,
+     "llr": 0.2,
+     "ci80": [
+      -0.4,
+      0.8
+     ]
+    },
+    {
+     "id": "O3",
+     "lo": 0.2,
+     "hi": 0.5,
+     "llr": 0.8,
+     "ci80": [
+      0.2,
+      1.4
+     ]
+    },
+    {
+     "id": "O4",
+     "lo": 0.5,
+     "hi": null,
+     "llr": 1.3,
+     "ci80": [
+      0.6,
+      2.0
+     ]
+    }
+   ]
+  },
+  "spliceai": {
+   "module": "spliceai",
+   "family": "variant_effect",
+   "unit": "largest of the four delta scores, 0 to 1",
+   "n_cal": 150,
+   "label": "SYNTHETIC hand-set table: not calibrated on any real data",
+   "bins": [
+    {
+     "id": "V1",
+     "lo": null,
+     "hi": 0.2,
+     "llr": -0.3,
+     "ci80": [
+      -0.9,
+      0.3
+     ]
+    },
+    {
+     "id": "V2",
+     "lo": 0.2,
+     "hi": 0.5,
+     "llr": 0.4,
+     "ci80": [
+      -0.2,
+      1.0
+     ]
+    },
+    {
+     "id": "V3",
+     "lo": 0.5,
+     "hi": 0.8,
+     "llr": 1.5,
+     "ci80": [
+      0.8,
+      2.2
+     ]
+    },
+    {
+     "id": "V4",
+     "lo": 0.8,
+     "hi": null,
+     "llr": 2.6,
+     "ci80": [
+      1.8,
+      3.4
+     ]
+    }
+   ]
+  }
+ },
+ "strata": {
+  "nervous_system": {
+   "name": "nervous_system",
+   "n_cal": 62,
+   "causal_llrs": [
+    -0.82,
+    -0.39,
+    -0.23,
+    0.13,
+    0.14,
+    0.26,
+    0.52,
+    0.53,
+    0.67,
+    0.71,
+    0.71,
+    0.74,
+    0.8,
+    1.12,
+    1.13,
+    1.16,
+    1.17,
+    1.24,
+    1.37,
+    1.37,
+    1.4,
+    1.43,
+    1.44,
+    1.46,
+    1.51,
+    1.52,
+    1.58,
+    1.64,
+    1.68,
+    1.9,
+    1.94,
+    2.03,
+    2.09,
+    2.16,
+    2.17,
+    2.2,
+    2.23,
+    2.32,
+    2.33,
+    2.35,
+    2.44,
+    2.45,
+    2.47,
+    2.47,
+    2.47,
+    2.47,
+    2.51,
+    2.55,
+    2.67,
+    2.69,
+    2.91,
+    2.96,
+    3.0,
+    3.01,
+    3.04,
+    3.04,
+    3.06,
+    3.2,
+    3.27,
+    3.35,
+    3.52,
+    4.36
+   ]
+  },
+  "musculoskeletal": {
+   "name": "musculoskeletal",
+   "n_cal": 140,
+   "causal_llrs": [
+    -0.3,
+    -0.22,
+    -0.21,
+    -0.02,
+    -0.02,
+    0.03,
+    0.1,
+    0.1,
+    0.14,
+    0.16,
+    0.17,
+    0.2,
+    0.22,
+    0.35,
+    0.37,
+    0.37,
+    0.39,
+    0.46,
+    0.5,
+    0.55,
+    0.59,
+    0.71,
+    0.85,
+    0.88,
+    0.9,
+    0.95,
+    0.96,
+    0.96,
+    0.99,
+    1.0,
+    1.01,
+    1.01,
+    1.03,
+    1.09,
+    1.25,
+    1.25,
+    1.33,
+    1.35,
+    1.38,
+    1.39,
+    1.4,
+    1.41,
+    1.45,
+    1.46,
+    1.48,
+    1.5,
+    1.5,
+    1.5,
+    1.51,
+    1.51,
+    1.55,
+    1.59,
+    1.6,
+    1.6,
+    1.61,
+    1.61,
+    1.61,
+    1.61,
+    1.62,
+    1.63,
+    1.66,
+    1.67,
+    1.68,
+    1.71,
+    1.72,
+    1.76,
+    1.8,
+    1.81,
+    1.81,
+    1.84,
+    1.86,
+    1.88,
+    1.89,
+    1.91,
+    1.92,
+    1.95,
+    1.96,
+    1.96,
+    1.96,
+    1.97,
+    2.01,
+    2.02,
+    2.02,
+    2.03,
+    2.03,
+    2.06,
+    2.07,
+    2.1,
+    2.1,
+    2.11,
+    2.12,
+    2.15,
+    2.17,
+    2.18,
+    2.18,
+    2.21,
+    2.22,
+    2.25,
+    2.3,
+    2.3,
+    2.31,
+    2.31,
+    2.32,
+    2.33,
+    2.34,
+    2.37,
+    2.39,
+    2.4,
+    2.45,
+    2.45,
+    2.52,
+    2.53,
+    2.55,
+    2.57,
+    2.59,
+    2.59,
+    2.66,
+    2.68,
+    2.76,
+    2.8,
+    2.82,
+    2.86,
+    2.88,
+    2.88,
+    2.89,
+    2.9,
+    2.91,
+    2.94,
+    2.96,
+    3.04,
+    3.1,
+    3.12,
+    3.13,
+    3.13,
+    3.14,
+    3.24,
+    3.36,
+    3.58,
+    3.7,
+    3.7
+   ]
+  }
+ },
+ "family_residual_correlation": 0.12
+}

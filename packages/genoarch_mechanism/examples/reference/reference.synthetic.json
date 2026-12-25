@@ -1,0 +1,469 @@
+{
+ "_label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not engine output on real data.",
+ "label": "SYNTHETIC reference bundle for the genoarch_mechanism examples: the organ-system table is invented and has had no clinician review",
+ "organ_table": {
+  "HP:0001290": {
+   "uberon": [
+    "UBERON:0002037"
+   ],
+   "cell_types": [
+    "CL:0000540"
+   ],
+   "organ_system": "nervous_system"
+  },
+  "HP:0001263": {
+   "uberon": [
+    "UBERON:0000955",
+    "UBERON:0000956"
+   ],
+   "cell_types": [
+    "CL:0000540"
+   ],
+   "organ_system": "nervous_system"
+  },
+  "HP:0001250": {
+   "uberon": [
+    "UBERON:0000956"
+   ],
+   "cell_types": [
+    "CL:0000540",
+    "CL:0000127"
+   ],
+   "organ_system": "nervous_system"
+  },
+  "HP:0000252": {
+   "uberon": [
+    "UBERON:0000955"
+   ],
+   "cell_types": [
+    "CL:0000127"
+   ],
+   "organ_system": "nervous_system"
+  },
+  "HP:0001252": {
+   "uberon": [
+    "UBERON:0001134"
+   ],
+   "organ_system": "musculoskeletal"
+  }
+ },
+ "stage_table": {
+  "HP:0003623": "neonatal_onset",
+  "HP:0011463": "childhood_onset"
+ },
+ "stage_order": [
+  "prenatal_onset",
+  "neonatal_onset",
+  "infantile_onset",
+  "childhood_onset",
+  "adult_onset"
+ ],
+ "information_content": {},
+ "tissue_coverage": {
+  "GTEx": [
+   "UBERON:0000955",
+   "UBERON:0000956",
+   "UBERON:0001134",
+   "UBERON:0002037"
+  ],
+  "HPA": [
+   "UBERON:0000955",
+   "UBERON:0000956",
+   "UBERON:0001134",
+   "UBERON:0002037"
+  ]
+ },
+ "gencode_ids": {
+  "gtex_v8": {
+   "ENSG_SYNTH_A": "ENSG_SYNTH_A.1",
+   "ENSG_SYNTH_B": "ENSG_SYNTH_B.1",
+   "ENSG_SYNTH_D": "ENSG_SYNTH_D.1"
+  }
+ },
+ "hpa_tissue_names": {
+  "brain": "UBERON:0000955",
+  "cerebral cortex": "UBERON:0000956",
+  "cerebellum": "UBERON:0002037",
+  "skeletal muscle tissue": "UBERON:0001134"
+ },
+ "expression_background": {
+  "gtex": {
+   "UBERON:0000955": [
+    0.1,
+    0.4,
+    0.8,
+    1.2,
+    2.0,
+    3.0,
+    4.5,
+    6.0,
+    8.0,
+    10.0,
+    13.0,
+    17.0,
+    22.0,
+    30.0,
+    40.0,
+    55.0,
+    75.0,
+    100.0,
+    150.0,
+    250.0
+   ],
+   "UBERON:0000956": [
+    0.1,
+    0.4,
+    0.8,
+    1.2,
+    2.0,
+    3.0,
+    4.5,
+    6.0,
+    8.0,
+    10.0,
+    13.0,
+    17.0,
+    22.0,
+    30.0,
+    40.0,
+    55.0,
+    75.0,
+    100.0,
+    150.0,
+    250.0
+   ],
+   "UBERON:0002037": [
+    0.1,
+    0.4,
+    0.8,
+    1.2,
+    2.0,
+    3.0,
+    4.5,
+    6.0,
+    8.0,
+    10.0,
+    13.0,
+    17.0,
+    22.0,
+    30.0,
+    40.0,
+    55.0,
+    75.0,
+    100.0,
+    150.0,
+    250.0
+   ],
+   "UBERON:0001134": [
+    0.1,
+    0.4,
+    0.8,
+    1.2,
+    2.0,
+    3.0,
+    4.5,
+    6.0,
+    8.0,
+    10.0,
+    13.0,
+    17.0,
+    22.0,
+    30.0,
+    40.0,
+    55.0,
+    75.0,
+    100.0,
+    150.0,
+    250.0
+   ]
+  },
+  "hpa": {
+   "UBERON:0000955": [
+    0.1,
+    0.4,
+    0.8,
+    1.2,
+    2.0,
+    3.0,
+    4.5,
+    6.0,
+    8.0,
+    10.0,
+    13.0,
+    17.0,
+    22.0,
+    30.0,
+    40.0,
+    55.0,
+    75.0,
+    100.0,
+    150.0,
+    250.0
+   ],
+   "UBERON:0000956": [
+    0.1,
+    0.4,
+    0.8,
+    1.2,
+    2.0,
+    3.0,
+    4.5,
+    6.0,
+    8.0,
+    10.0,
+    13.0,
+    17.0,
+    22.0,
+    30.0,
+    40.0,
+    55.0,
+    75.0,
+    100.0,
+    150.0,
+    250.0
+   ],
+   "UBERON:0002037": [
+    0.1,
+    0.4,
+    0.8,
+    1.2,
+    2.0,
+    3.0,
+    4.5,
+    6.0,
+    8.0,
+    10.0,
+    13.0,
+    17.0,
+    22.0,
+    30.0,
+    40.0,
+    55.0,
+    75.0,
+    100.0,
+    150.0,
+    250.0
+   ],
+   "UBERON:0001134": [
+    0.1,
+    0.4,
+    0.8,
+    1.2,
+    2.0,
+    3.0,
+    4.5,
+    6.0,
+    8.0,
+    10.0,
+    13.0,
+    17.0,
+    22.0,
+    30.0,
+    40.0,
+    55.0,
+    75.0,
+    100.0,
+    150.0,
+    250.0
+   ]
+  }
+ },
+ "network_seeds": {
+  "HP:0001250": [
+   "SYNSEED1",
+   "SYNSEED2",
+   "SYNSEED3",
+   "SYNSEED4"
+  ],
+  "HP:0001263": [
+   "SYNSEED2",
+   "SYNSEED5"
+  ]
+ },
+ "network_null": {
+  "GENE_A": [
+   "SYNNULL00",
+   "SYNNULL01",
+   "SYNNULL02",
+   "SYNNULL03",
+   "SYNNULL04",
+   "SYNNULL05",
+   "SYNNULL06",
+   "SYNNULL07",
+   "SYNNULL08",
+   "SYNNULL09",
+   "SYNNULL10",
+   "SYNNULL11",
+   "SYNNULL12",
+   "SYNNULL13",
+   "SYNNULL14",
+   "SYNNULL15",
+   "SYNNULL16",
+   "SYNNULL17",
+   "SYNNULL18",
+   "SYNNULL19"
+  ],
+  "GENE_B": [
+   "SYNNULL00",
+   "SYNNULL01",
+   "SYNNULL02",
+   "SYNNULL03",
+   "SYNNULL04",
+   "SYNNULL05",
+   "SYNNULL06",
+   "SYNNULL07",
+   "SYNNULL08",
+   "SYNNULL09",
+   "SYNNULL10",
+   "SYNNULL11",
+   "SYNNULL12",
+   "SYNNULL13",
+   "SYNNULL14",
+   "SYNNULL15",
+   "SYNNULL16",
+   "SYNNULL17",
+   "SYNNULL18",
+   "SYNNULL19"
+  ],
+  "GENE_C": [
+   "SYNNULL00",
+   "SYNNULL01",
+   "SYNNULL02",
+   "SYNNULL03",
+   "SYNNULL04",
+   "SYNNULL05",
+   "SYNNULL06",
+   "SYNNULL07",
+   "SYNNULL08",
+   "SYNNULL09",
+   "SYNNULL10",
+   "SYNNULL11",
+   "SYNNULL12",
+   "SYNNULL13",
+   "SYNNULL14",
+   "SYNNULL15",
+   "SYNNULL16",
+   "SYNNULL17",
+   "SYNNULL18",
+   "SYNNULL19"
+  ],
+  "GENE_D": [
+   "SYNNULL00",
+   "SYNNULL01",
+   "SYNNULL02",
+   "SYNNULL03",
+   "SYNNULL04",
+   "SYNNULL05",
+   "SYNNULL06",
+   "SYNNULL07",
+   "SYNNULL08",
+   "SYNNULL09",
+   "SYNNULL10",
+   "SYNNULL11",
+   "SYNNULL12",
+   "SYNNULL13",
+   "SYNNULL14",
+   "SYNNULL15",
+   "SYNNULL16",
+   "SYNNULL17",
+   "SYNNULL18",
+   "SYNNULL19"
+  ]
+ },
+ "orthologs": {
+  "GENE_A": [
+   {
+    "id": "MGI:SYNTH_A1",
+    "species": "mouse",
+    "rank": 1
+   },
+   {
+    "id": "MGI:SYNTH_A2",
+    "species": "mouse",
+    "rank": 2
+   },
+   {
+    "id": "ZFIN:SYNTH_A1",
+    "species": "zebrafish",
+    "rank": 1
+   }
+  ],
+  "GENE_C": [
+   {
+    "id": "MGI:SYNTH_C1",
+    "species": "mouse",
+    "rank": 1
+   }
+  ],
+  "GENE_D": [
+   {
+    "id": "MGI:SYNTH_D1",
+    "species": "mouse",
+    "rank": 1
+   }
+  ]
+ },
+ "pins": {
+  "string": [
+   {
+    "version": "12.0",
+    "published_at": "2024-01-01"
+   }
+  ],
+  "alliance": [
+   {
+    "version": "SYNTH-RELEASE-1",
+    "published_at": "2026-12-01"
+   }
+  ],
+  "ucsc": [
+   {
+    "version": "hg38",
+    "published_at": "2020-01-01",
+    "pin_kind": "assembly"
+   }
+  ],
+  "spliceai": [
+   {
+    "version": "SYNTH-1",
+    "published_at": "2026-01-01"
+   }
+  ],
+  "pangolin": [
+   {
+    "version": "SYNTH-1",
+    "published_at": "2026-01-01"
+   }
+  ],
+  "splicevault": [
+   {
+    "version": "SYNTH-1",
+    "published_at": "2026-01-01"
+   }
+  ],
+  "alphagenome": [
+   {
+    "version": "SYNTH-1",
+    "published_at": "2026-01-01"
+   }
+  ]
+ },
+ "attribution": {
+  "HPA": "SYNTHETIC placeholder attribution text for HPA",
+  "STRING": "SYNTHETIC placeholder attribution text for STRING",
+  "Alliance": "SYNTHETIC placeholder attribution text for Alliance",
+  "UCSC": "SYNTHETIC placeholder attribution text for UCSC",
+  "SpliceAI": "SYNTHETIC placeholder attribution text for SpliceAI"
+ },
+ "splice": {
+  "spliceai": {
+   "5-500000500-A-G": {
+    "ds_ag": 0.02,
+    "ds_al": 0.05,
+    "ds_dg": 0.01,
+    "ds_dl": 0.71,
+    "mane_select_recomputed": true
+   }
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "synthetic-string-version",
+  "adapter": "string.version",
+  "plan_sections": [
+    "S06 3"
+  ],
+  "unverified_fields": [
+    "the whole response shape: written for this package's parser, not read from the service"
+  ],
+  "title": "string-version",
+  "label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not engine output on real data.",
+  "request_key": "rk1:cdd96223b55daeea1554b9df27e78010cd9dcfb37d9a100d1382596a7b405781",
+  "request": {
+    "method": "GET",
+    "url": "https://string-db.org/api/json/version",
+    "params": [
+      [
+        "caller_identity",
+        "udp-research"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": [
+        {
+          "string_version": "12.0"
+        }
+      ]
+    }
+  }
+}

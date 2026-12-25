@@ -1,0 +1,81 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "synthetic-gtex-GENE_D",
+  "adapter": "gtex.median_gene_expression",
+  "plan_sections": [
+    "S06 3"
+  ],
+  "unverified_fields": [
+    "the whole response shape: written for this package's parser, not read from the service"
+  ],
+  "title": "gtex-GENE_D",
+  "label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not engine output on real data.",
+  "request_key": "rk1:44f6981e4deece901c625739ed7e6d988c8e18c54c4d5784a84763df75315e5d",
+  "request": {
+    "method": "GET",
+    "url": "https://gtexportal.org/api/v2/expression/medianGeneExpression",
+    "params": [
+      [
+        "gencodeId",
+        "ENSG_SYNTH_D.1"
+      ],
+      [
+        "datasetId",
+        "gtex_v8"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "data": [
+          {
+            "tissueSiteDetailId": "SYNTH_brain",
+            "ontologyId": "UBERON:0000955",
+            "median": 1.0,
+            "unit": "TPM",
+            "datasetId": "gtex_v8"
+          },
+          {
+            "tissueSiteDetailId": "SYNTH_cerebral_cortex",
+            "ontologyId": "UBERON:0000956",
+            "median": 1.0,
+            "unit": "TPM",
+            "datasetId": "gtex_v8"
+          },
+          {
+            "tissueSiteDetailId": "SYNTH_cerebellum",
+            "ontologyId": "UBERON:0002037",
+            "median": 1.0,
+            "unit": "TPM",
+            "datasetId": "gtex_v8"
+          },
+          {
+            "tissueSiteDetailId": "SYNTH_skeletal_muscle_tissue",
+            "ontologyId": "UBERON:0001134",
+            "median": 1.0,
+            "unit": "TPM",
+            "datasetId": "gtex_v8"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-mechanism"
+version = "0.1.0"
+description = "Genoarch Step 6 (S06): mechanism and functional evidence, per-family likelihood ratios with abstention (research use only)"
+requires-python = ">=3.10"
+# Sibling packages in this repository (genoarch-schema, genoarch-prov, genoarch-resources, genoarch-connectors, genoarch-interop) are found through conftest.py in the tests.
+dependencies = ["pydantic>=2.5"]
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_mechanism*"]

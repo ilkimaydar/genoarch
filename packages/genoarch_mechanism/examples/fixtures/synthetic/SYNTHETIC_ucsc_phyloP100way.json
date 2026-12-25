@@ -1,0 +1,73 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "synthetic-ucsc-phyloP100way",
+  "adapter": "ucsc.get_data_track",
+  "plan_sections": [
+    "S06 3"
+  ],
+  "unverified_fields": [
+    "the whole response shape: written for this package's parser, not read from the service"
+  ],
+  "title": "ucsc-phyloP100way",
+  "label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not engine output on real data.",
+  "request_key": "rk1:983f5adf105e6136abb2f0eb022797d58b34ac24094018ee8c8a7c80f7257b74",
+  "request": {
+    "method": "GET",
+    "url": "https://api.genome.ucsc.edu/getData/track",
+    "params": [
+      [
+        "genome",
+        "hg38"
+      ],
+      [
+        "track",
+        "phyloP100way"
+      ],
+      [
+        "chrom",
+        "chr5"
+      ],
+      [
+        "start",
+        "500000499"
+      ],
+      [
+        "end",
+        "500000500"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "genome": "hg38",
+        "track": "phyloP100way",
+        "chrom": "chr5",
+        "phyloP100way": [
+          {
+            "start": 500000499,
+            "end": 500000500,
+            "value": 4.2
+          }
+        ]
+      }
+    }
+  }
+}

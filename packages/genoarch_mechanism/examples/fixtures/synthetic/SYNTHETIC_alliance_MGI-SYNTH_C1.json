@@ -1,0 +1,54 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "synthetic-alliance-MGI:SYNTH_C1",
+  "adapter": "alliance.gene_phenotypes",
+  "plan_sections": [
+    "S06 3"
+  ],
+  "unverified_fields": [
+    "the whole response shape: written for this package's parser, not read from the service"
+  ],
+  "title": "alliance-MGI:SYNTH_C1",
+  "label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not engine output on real data.",
+  "request_key": "rk1:4757ebd9d9ebf5688f691eb2903c1e518437b37dc3f5098efb53ef0be3e69d3c",
+  "request": {
+    "method": "GET",
+    "url": "https://www.alliancegenome.org/api/gene/MGI:SYNTH_C1/phenotypes",
+    "params": [],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "total": 1,
+        "results": [
+          {
+            "termIds": [
+              "HP:0000365"
+            ],
+            "negated": false,
+            "evidenceType": "experimental",
+            "genotypeGeneCount": 1
+          }
+        ],
+        "release": "SYNTH-RELEASE-1"
+      }
+    }
+  }
+}
