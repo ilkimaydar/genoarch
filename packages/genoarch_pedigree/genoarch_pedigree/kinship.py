@@ -88,7 +88,9 @@ class RelatednessReport:
         return sorted({i for c in self.checks if c.code == "E_RELATEDNESS_MISMATCH" for i in c.ids})
 
 
-def check_relatedness(pedigree: Pedigree, relatedness: Optional[Sequence[Mapping[str, Any]]], *, boundaries: Sequence[float] = DEFAULT_BOUNDARIES) -> RelatednessReport:
+def check_relatedness(
+    pedigree: Pedigree, relatedness: Optional[Sequence[Mapping[str, Any]]], *, boundaries: Sequence[float] = DEFAULT_BOUNDARIES
+) -> RelatednessReport:
     """Compare supplied rows with the pedigree. A row names two ids and a kinship number; a pair is consistent when its observed class equals the class
     of the expected value, else it is a mismatch (error level, which withholds segregation). A row naming an id that is not in the pedigree is skipped with a
     warning. Without any row the identity was not checked, and an info finding says so."""

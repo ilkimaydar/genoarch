@@ -7,28 +7,37 @@ from __future__ import annotations
 import json
 import sys
 from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
 from typing import Optional
 
 from genoarch_schema import sha256_hex
 
 from .drawing import pedigree_drawing
+from .genotype import clean_genotypes
 from .model import S16InputError
 from .parse import apply_ext, read_family
 from .run import run
+from .validate import validate
 
 USAGE = "usage: python -m genoarch_pedigree REQUEST.json [--json] [--draw]"
 
 
 def summary_lines(output: dict) -> list[str]:
     """Six or so plain lines: verdict, origin, the numbers and the notice."""
-    lines = [f"verdict: {output['verdict']}  family: {output['family_id']}  synthetic: {output['synthetic']}", f"people: {output['pedigree']['n_persons']}, typed: {output['pedigree']['n_typed']}"]
+    lines = [
+        f"verdict: {output['verdict']}  family: {output['family_id']}  synthetic: {output['synthetic']}",
+        f"people: {output['pedigree']['n_persons']}, typed: {output['pedigree']['n_typed']}",
+    ]
     if output.get("origin"):
         lines.append(f"origin: {output['origin']['proband_origin']}")
     seg = output.get("segregation")
     if seg and seg.get("status") == "OK":
-        lines.append(f"bayes factor {seg['bayes_factor']:.2f}, worst case over {seg['sensitivity']['n']} settings {seg['conservative_bf']:.2f}, points {seg['points']} ({seg['criterion']}, "
-                     f"{seg['strength_tavtigian']}), ruleset {seg['ruleset']}")
+        grid = seg["sensitivity"]["n"] if seg["sensitivity"] else 0
+        lines.append(
+            f"bayes factor {seg['bayes_factor']:.2f}, worst case over {grid} settings {seg['conservative_bf']:.2f}, "
+            f"points {seg['points']} ({seg['criterion']}, {seg['strength_tavtigian']}), ruleset {seg['ruleset']}"
+        )
         lines.append("research triage item: a human must confirm it before it is used")
     elif seg:
         lines.append(f"segregation: {seg['status']} ({seg['why']})")
@@ -36,6 +45,15 @@ def summary_lines(output: dict) -> list[str]:
         lines.append(f"abstained: {abstention['code']} ({abstention['reason']})")
     lines.append(output["notice"])
     return lines
+
+
+def _drawing_of(request: dict) -> dict:
+    """The drawing data of the request's family: its people, the cleaned genotype calls and the structural findings."""
+    pedigree, _ = apply_ext(read_family(request["family"]).pedigree, request.get("ext"))
+    pedigree = replace(pedigree, proband=request.get("proband_id") or pedigree.proband)
+    genotypes, _ = clean_genotypes(pedigree, request.get("genotypes"))
+    checks = validate(pedigree, mode=(request.get("candidate") or {}).get("inheritance"), require_proband=True)
+    return pedigree_drawing(pedigree, genotypes, checks=checks, synthetic=bool(request.get("synthetic", False)))
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -49,13 +67,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         request = json.loads(Path(files[0]).read_text(encoding="utf-8"))
         output = run(request, default_as_of=None)
+        if "--draw" in flags:
+            print(json.dumps(_drawing_of(request), indent=1, sort_keys=True, ensure_ascii=False))
+            return 0
     except (OSError, ValueError, S16InputError) as error:
         print(f"not an S16 request: {getattr(error, 'code', type(error).__name__)}")
         return 2
-    if "--draw" in flags:
-        pedigree, _ = apply_ext(read_family(request["family"]).pedigree, request.get("ext"))
-        print(json.dumps(pedigree_drawing(pedigree, synthetic=bool(request.get("synthetic", False))), indent=1, sort_keys=True))
-        return 0
     if "--json" in flags:
         print(json.dumps(output, indent=1, sort_keys=True, ensure_ascii=False))
         return 0

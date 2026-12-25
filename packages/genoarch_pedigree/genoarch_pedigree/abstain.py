@@ -16,7 +16,8 @@ from genoarch_schema import Abstention
 MESSAGES: dict[str, str] = {
     "TOO_FEW_INFORMATIVE_MEIOSES": (
         "This family is too small to say whether the variant travels with the condition: even if every tested relative fitted perfectly, the evidence "
-        "would stay below Supporting. No segregation points were assigned. Testing the relatives listed, or adding affected relatives, is the quickest way to change this."
+        "would stay below Supporting. No segregation points were assigned. Testing the relatives listed, or adding affected relatives, is the "
+        "quickest way to change this."
     ),
     "PHENOTYPE_UNCERTAIN": (
         "The segregation result changes direction when the penetrance or the affected and unaffected calls are varied within plausible ranges, so no "
@@ -48,8 +49,8 @@ def make_abstention(code: str, detail: str = "", resolves_with: Optional[Sequenc
 def to_stage_abstention(entry: Mapping[str, Any]) -> tuple[Abstention, tuple[str, ...]]:
     """Convert one entry to the platform's `Abstention` (reason, detail, code, resolves_with) with `genoarch_interop.convert_to_abstention`, and return
     what the conversion could not carry over. The record's `detail` holds at most 300 characters, so the long messages are cut (note DETAIL_TRUNCATED),
-    and `resolves_with` carries a numeric `quantity` only: the spec's `id`, `needs` and `value` fields have no slot (the schema says they have no agreed name yet),
-    so the gain value takes the place of the quantity and the rest stays in the S16 entry."""
+    and `resolves_with` carries a numeric `quantity` only: the spec's `id`, `needs` and `value` fields have no slot (the schema says they have no
+    agreed name yet), so the gain value takes the place of the quantity and the rest stays in the S16 entry."""
     adapted = {
         "code": entry["code"], "reason": entry["reason"], "message": entry["message"],
         "resolves_with": [{"action": item["action"], "quantity": item.get("value")} for item in entry.get("resolves_with", []) if "action" in item],

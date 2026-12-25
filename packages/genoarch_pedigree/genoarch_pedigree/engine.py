@@ -241,19 +241,19 @@ class LikelihoodEngine:
 def brute_force_likelihood(pedigree: Pedigree, model: Model, genotypes: Mapping[str, str], *, phenotypes: bool = True) -> float:
     """Test oracle: the same probability by summing over every assignment of every variable (feasible for about ten people)."""
     engine = LikelihoodEngine(pedigree, model)
-    factors: list[Factor] = list(engine._structure)  # noqa: SLF001 (the oracle shares the engine's own factors on purpose)
+    factors: list[Factor] = list(engine._structure)  # the oracle shares the engine's own factors on purpose
     for p in pedigree.persons:
         evidence = [1.0, 1.0, 1.0]
         if phenotypes and p.status in ("A", "N"):
-            triple = engine._penetrance(p)  # noqa: SLF001
+            triple = engine._penetrance(p)
             evidence = list(triple) if p.status == "A" else [1.0 - x for x in triple]
         call = genotypes.get(p.id)
         if call is not None:
             mask = [0.0, 0.0, 0.0]
             mask[STATE[call]] = 1.0
             evidence = [a * b for a, b in zip(evidence, mask)]
-        factors.append(((engine._var[engine._rep[p.id]],), evidence))  # noqa: SLF001
-    n_vars = len(engine._var)  # noqa: SLF001
+        factors.append(((engine._var[engine._rep[p.id]],), evidence))
+    n_vars = len(engine._var)
     total = 0.0
     for assign in itertools.product(range(3), repeat=n_vars):
         product = 1.0

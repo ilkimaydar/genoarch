@@ -1,7 +1,8 @@
 """Composition with the platform packages: CaseSpec in, `StageResult` and provenance events out (task S16-13, the part that needs no other stage).
 
 * `request_from_casespec` builds an S16 request from a `genoarch_schema.CaseSpec` (its pseudonymous `pedigree` members and the calls of one keyed variant).
-* `to_stage_result` wraps an S16 output in the platform's `StageResult` envelope (payload XOR abstention, hashes, pins) with `genoarch_schema.make_stage_result`.
+* `to_stage_result` wraps an S16 output in the platform's `StageResult` envelope (payload XOR abstention, hashes, pins) with
+  `genoarch_schema.make_stage_result`.
 * `record_provenance` appends the `stage_started` and `stage_succeeded` or `stage_abstained` events to a `genoarch_prov.ProvenanceLog` that the caller owns; the
   time and the run id come from the caller, since neither this package nor the log reads a clock.
 Nothing is edited or copied from those packages. Research use only.
@@ -32,8 +33,8 @@ PIN_IDS = {  # resource id and a version label that fits the PinRef pattern, for
 
 def request_from_casespec(case: CaseSpec, variant_key: str, *, synthetic: bool, model: Optional[Mapping[str, Any]] = None) -> dict[str, Any]:
     """An S16 request from a CaseSpec: its pedigree (proband `P`), the calls of the variant with this key, and the inheritance mode when `inheritance_models`
-    names exactly one that S16 models (AD, AR, or XLD and XLR as X-linked); otherwise the mode is "unknown" and S16 abstains (MODEL_UNSUPPORTED) instead of guessing.
-    `synthetic` must be stated by the caller."""
+    names exactly one that S16 models (AD, AR, or XLD and XLR as X-linked); otherwise the mode is "unknown" and S16 abstains (MODEL_UNSUPPORTED)
+    instead of guessing. `synthetic` must be stated by the caller."""
     entry = next((v for v in case.variants if v.key == variant_key), None)
     if entry is None:
         raise S16InputError("E_VARIANT_KEY", "variant_key")
@@ -41,7 +42,8 @@ def request_from_casespec(case: CaseSpec, variant_key: str, *, synthetic: bool, 
         raise S16InputError("E_NO_FAMILY", "pedigree")
     modes = {CASESPEC_MODES[m] for m in case.inheritance_models if m in CASESPEC_MODES}
     request: dict[str, Any] = {
-        "synthetic": synthetic, "family": {"format": "phenopacket-family", "body": to_family(members_to_pedigree(case.pedigree, family_id="CASESPEC").pedigree)},
+        "synthetic": synthetic,
+        "family": {"format": "phenopacket-family", "body": to_family(members_to_pedigree(case.pedigree, family_id="CASESPEC").pedigree)},
         "proband_id": "P", "candidate": {"variant_id": variant_key, "inheritance": next(iter(modes)) if len(modes) == 1 else "unknown"},
         "genotypes": dict(entry.calls),
     }
@@ -68,13 +70,14 @@ def to_stage_result(output: Mapping[str, Any], request: Mapping[str, Any], *, ke
     abstentions = output.get("abstentions") or []
     if abstentions:
         abstention, notes = to_stage_abstention(abstentions[0])
-        return make_stage_result(STAGE_NAME, __version__, request, DeterminismClass.TOLERANCE, abstention=abstention, provenance=pins_for(output), key=key), notes
+        envelope = make_stage_result(STAGE_NAME, __version__, request, DeterminismClass.TOLERANCE, abstention=abstention, provenance=pins_for(output), key=key)
+        return envelope, notes
     return make_stage_result(STAGE_NAME, __version__, request, DeterminismClass.TOLERANCE, payload=dict(output), provenance=pins_for(output), key=key), ()
 
 
 def record_provenance(log: ProvenanceLog, output: Mapping[str, Any], *, run_id: str, at: str) -> list[dict[str, Any]]:
-    """Append the stage events of one run to a provenance log the caller owns. `at` is a UTC time written YYYY-MM-DDTHH:MM:SS[.f]Z. The detail holds the verdict,
-    the abstention codes and counts, never an id or a genotype. Returns the two events."""
+    """Append the stage events of one run to a provenance log the caller owns. `at` is a UTC time written YYYY-MM-DDTHH:MM:SS[.f]Z. The detail holds
+    the verdict, the abstention codes and counts, never an id or a genotype. Returns the two events."""
     activity = f"stage:{STAGE_NAME}@{__version__}"
     started = log.append("stage_started", run_id=run_id, at=at, stage=STAGE_NAME, activity=activity)
     codes = [a["code"] for a in output.get("abstentions", [])]

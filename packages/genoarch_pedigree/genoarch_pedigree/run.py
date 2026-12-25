@@ -1,7 +1,9 @@
 """The Step 16 driver (S16 section 2): a request with a family block, genotypes and a candidate in, a research triage output out.
 
-`run(request)` follows the order of the S16 reference: parse and validate the pedigree (errors give PEDIGREE_INVALID), refuse an unsupported inheritance model or
-an as-of date before the published rules (MODEL_UNSUPPORTED), check identity and genotypes against the pedigree (PEDIGREE_INCONSISTENT), read the proband's origin
+`run(request)` follows the order of the S16 reference: parse and validate the pedigree (errors give PEDIGREE_INVALID), refuse an unsupported inheritance
+model or
+an as-of date before the published rules (MODEL_UNSUPPORTED), check identity and genotypes against the pedigree (PEDIGREE_INCONSISTENT), read the
+proband's origin
 (a de novo candidate is NOT_APPLICABLE for PP1, its evidence belongs to PS2 and PM6), compute the Bayes factor with its 36-setting grid, abstain when the family
 is too small or the result changes direction, and otherwise convert the worst case of the grid to fractional points. Every output carries the research-use-only
 notice, is labelled a research triage item and asks for human confirmation; no input yields a clinical classification. No clock, no network, no randomness
@@ -31,7 +33,17 @@ from .model import (
     S16InputError,
 )
 from .parse import apply_ext, read_family
-from .rules import RESOURCE_PINS, RULESETS, SUPPORTING_ODDS, criterion_for, jarvik_strength_single_family, parse_as_of, points_from_bf, ruleset_for, tavtigian_strength
+from .rules import (
+    RESOURCE_PINS,
+    RULESETS,
+    SUPPORTING_ODDS,
+    criterion_for,
+    jarvik_strength_single_family,
+    parse_as_of,
+    points_from_bf,
+    ruleset_for,
+    tavtigian_strength,
+)
 from .segregation import DEFAULT_SEED, MAX_EXACT_PATTERNS, attainable_evidence, bayes_factor, rank_tests, sensitivity
 from .shims import S02Report
 from .summary import family_summary
@@ -41,7 +53,9 @@ SCHEMA_IN = "udp.s16.in/1"  # the envelope names of the spec's example files
 SCHEMA_OUT = "udp.s16.out/1"
 NOTICE = "Research use only. This is a research triage item for a human reviewer: not a clinical result, and not advice for any person or family."
 ANALYTIC_BOUND = "P_null(BF>=c)<=1/c under the neutral transmission model"  # S16 section 5: nothing is calibrated empirically in v0
-REQUEST_KEYS = {"schema", "synthetic", "family", "proband_id", "ext", "candidate", "genotypes", "relatedness", "model", "as_of", "case_id", "parentage_confirmed"}
+REQUEST_KEYS = {
+    "schema", "synthetic", "family", "proband_id", "ext", "candidate", "genotypes", "relatedness", "model", "as_of", "case_id", "parentage_confirmed",
+}
 CANDIDATE_KEYS = {"variant_id", "gene", "inheritance"}
 MODEL_KEYS = {"q", "mu", "pen"}
 _LABEL = re.compile(r"^[A-Za-z0-9_-]{1,12}$")
@@ -110,10 +124,14 @@ def _detail(checks: list[Check]) -> str:
     return "; ".join(parts)
 
 
-def _pedigree_block(pedigree: Any, geno: Mapping[str, str], checks: list[Check]) -> dict[str, Any]:
-    return {"n_persons": len(pedigree.persons), "n_affected": sum(p.status == "A" for p in pedigree.persons), "n_typed": sum(1 for p in pedigree.persons if p.id in geno),
+def _pedigree_block(pedigree: Any, geno: Mapping[str, str], checks: list[Check], identity_checked: bool = False) -> dict[str, Any]:
+    """The `pedigree` block of the output; the info check "identity not checked" is shown as the flag `identity_checked`, so the list of checks is
+    empty for a clean family, as in the spec's example."""
+    shown = [c for c in checks if c.code != "I_IDENTITY_NOT_CHECKED"]
+    return {"n_persons": len(pedigree.persons), "n_affected": sum(p.status == "A" for p in pedigree.persons),
+            "n_typed": sum(1 for p in pedigree.persons if p.id in geno),
             "has_loop": has_loop(pedigree)[0], "consanguineous": any(c.code == "I_CONSANGUINEOUS_MATING" for c in checks),
-            "checks": [c.to_dict() for c in checks]}
+            "checks": [c.to_dict() for c in shown], "identity_checked": identity_checked}
 
 
 def run(request: Mapping[str, Any], *, default_as_of: Optional[str] = None, max_persons: Optional[int] = 12, s02: Optional[S02Report] = None,
@@ -123,7 +141,7 @@ def run(request: Mapping[str, Any], *, default_as_of: Optional[str] = None, max_
     (integration shim) whose `permits.segregation` and relatedness rows are used when the request carries no `relatedness`."""
     req = _request(request)
     mode_raw = req.get("candidate", {}).get("inheritance")
-    as_of = parse_as_of(req["as_of"]) if "as_of" in req else (parse_as_of(default_as_of) if default_as_of else None)
+    as_of = parse_as_of(req["as_of"]) if "as_of" in req else (parse_as_of(default_as_of, "default_as_of") if default_as_of else None)
     out: dict[str, Any] = {
         "schema": SCHEMA_OUT, "stage": "S16", "research_use_only": True, "notice": NOTICE, "synthetic": bool(req.get("synthetic", False)),
         "family_id": None, "knowledge_asof": as_of, "segregation": None, "resources": [dict(pin) for pin in RESOURCE_PINS],
@@ -142,7 +160,8 @@ def run(request: Mapping[str, Any], *, default_as_of: Optional[str] = None, max_
         parsed = read_family(req["family"])
     except PedigreeParseError as error:
         abstentions.append(make_abstention("PEDIGREE_INVALID", f"{error.code}{' ' + error.detail if error.detail else ''}"))
-        out["pedigree"] = {"n_persons": 0, "n_affected": 0, "n_typed": 0, "has_loop": False, "consanguineous": False, "checks": []}
+        out["pedigree"] = {"n_persons": 0, "n_affected": 0, "n_typed": 0, "has_loop": False, "consanguineous": False, "checks": [],
+                           "identity_checked": False}
         out["risk_ledger"] = _ledger(mode_raw, 0)
         return finish()
     pedigree = parsed.pedigree
@@ -175,7 +194,7 @@ def run(request: Mapping[str, Any], *, default_as_of: Optional[str] = None, max_
     relatedness = check_relatedness(pedigree, rows)
     consistency = [c for c in genotype_checks(pedigree, geno, mode) if c.severity != "info"] + list(relatedness.checks)
     s02_blocks = s02 is not None and s02.permits.get("segregation") is False
-    out["pedigree"] = _pedigree_block(pedigree, geno, checks + consistency)
+    out["pedigree"] = _pedigree_block(pedigree, geno, checks + consistency, relatedness.identity_checked)
     if relatedness.rows:
         out["relatedness"] = {"identity_checked": relatedness.identity_checked, "rows": [dict(r) for r in relatedness.rows]}
     hard = [c for c in consistency if c.severity == "error"]
@@ -191,7 +210,8 @@ def run(request: Mapping[str, Any], *, default_as_of: Optional[str] = None, max_
     out["family_summary"] = _safe_summary(pedigree, geno, proband, mode)
     if out["origin"]["proband_origin"] == "de_novo_candidate":
         out["segregation"] = {"status": "NOT_APPLICABLE", "why": "de novo candidate: origin evidence belongs to PS2/PM6, not PP1",
-                              "ps2_pm6_inputs": {"parents_typed_non_carrier": True, "parentage_confirmed": req.get("parentage_confirmed"), "mosaicism_caveat": True},
+                              "ps2_pm6_inputs": {"parents_typed_non_carrier": True, "parentage_confirmed": req.get("parentage_confirmed"),
+                                                 "mosaicism_caveat": True},
                               "research_triage": True, "notice": NOTICE}
         return finish()
     try:
@@ -208,7 +228,8 @@ def run(request: Mapping[str, Any], *, default_as_of: Optional[str] = None, max_
         out["pedigree"] = _pedigree_block(pedigree, geno, checks + consistency + [make_check("W_ENGINE_LIMIT")])
         return finish("partial")
     bf = result.bf
-    resolves = [{"action": "genotype_relative", "id": r["id"], "needs": r["needs"], "quantity": "expected_log10_bf_gain", "value": round(r["expected_log10_bf_gain"], 3)}
+    resolves = [{"action": "genotype_relative", "id": r["id"], "needs": r["needs"], "quantity": "expected_log10_bf_gain",
+                 "value": round(r["expected_log10_bf_gain"], 3)}
                 for r in ranked]
     if attain.method == "exact" and attain.bf_max is not None and 1.0 / SUPPORTING_ODDS < bf < SUPPORTING_ODDS and attain.bf_max < SUPPORTING_ODDS:
         abstentions.append(make_abstention("TOO_FEW_INFORMATIVE_MEIOSES", "", resolves))
@@ -219,7 +240,8 @@ def run(request: Mapping[str, Any], *, default_as_of: Optional[str] = None, max_
     if grid is not None:
         reported = grid["bf_min"] if direction == "PP1" else (grid["bf_max"] if direction == "BS4" else bf)
         if (direction == "PP1" and grid["bf_min"] < 1.0) or (direction == "BS4" and grid["bf_max"] > 1.0):
-            abstentions.append(make_abstention("PHENOTYPE_UNCERTAIN", "", [{"action": "confirm_phenotype_or_supply_penetrance", "ids": [p.id for p in pedigree.persons if p.id in geno]}]))
+            typed_ids = [p.id for p in pedigree.persons if p.id in geno]
+            abstentions.append(make_abstention("PHENOTYPE_UNCERTAIN", "", [{"action": "confirm_phenotype_or_supply_penetrance", "ids": typed_ids}]))
             out["segregation_attainable"] = {"bf_nominal": bf, "grid_bf_min": grid["bf_min"], "grid_bf_max": grid["bf_max"]}
             return finish()
     points = points_from_bf(reported, cap_pos=ruleset["cap_pos"])

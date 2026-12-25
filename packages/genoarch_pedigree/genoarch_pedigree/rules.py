@@ -9,9 +9,13 @@ are research triage labels, not a clinical classification. Dates are text; nothi
 from __future__ import annotations
 
 import math
+import re
 from datetime import date
 from typing import Any, Optional
 
+from .model import S16InputError
+
+_DATE_TEXT = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 LN350 = math.log(350.0)
 TAVTIGIAN_POINTS = {"Supporting": 1, "Moderate": 2, "Strong": 4, "VeryStrong": 8}
 SUPPORTING_ODDS = 350.0 ** (1.0 / 8.0)  # 2.0797: the Bayes factor worth one point
@@ -28,11 +32,14 @@ RESOURCE_PINS: tuple[dict[str, str], ...] = (  # dated-knowledge pins of S16 sec
 )
 
 
-def parse_as_of(text: Any) -> str:
-    """A real calendar date written YYYY-MM-DD, or ValueError."""
-    if not isinstance(text, str) or len(text) != 10:
-        raise ValueError("as_of must be a date written YYYY-MM-DD")
-    date.fromisoformat(text)
+def parse_as_of(text: Any, path: str = "as_of") -> str:
+    """A real calendar date written YYYY-MM-DD, or `S16InputError` (code E_AS_OF; it names the path, never the value)."""
+    if not isinstance(text, str) or not _DATE_TEXT.match(text):
+        raise S16InputError("E_AS_OF", path)
+    try:
+        date.fromisoformat(text)
+    except ValueError:
+        raise S16InputError("E_AS_OF", path) from None
     return text
 
 
@@ -63,7 +70,9 @@ def tavtigian_strength(points: float) -> str:
 
 
 def jarvik_strength_single_family(bf: float) -> str:
-    """Single-family tier of a Bayes factor (8, 16, 32 for Supporting, Moderate, Strong [JB16]); "None" below 8. Multi-family tiers are not implemented (UNVERIFIED)."""
+    """Single-family tier of a Bayes factor (8, 16, 32 for Supporting, Moderate, Strong [JB16]); "None" below 8.
+
+    Multi-family tiers are not implemented (UNVERIFIED)."""
     for label, threshold in JARVIK_SINGLE_FAMILY:
         if bf >= threshold * (1.0 - JARVIK_TOLERANCE):
             return label

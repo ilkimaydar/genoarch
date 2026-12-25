@@ -1,6 +1,7 @@
 """Test setup for the package.
 
-* Puts this package directory and the sibling packages it imports (`genoarch_schema`, `genoarch_interop`, `genoarch_prov`) on sys.path, so all of them import without being installed.
+* Puts this package directory and the sibling packages it imports (`genoarch_schema`, `genoarch_interop`, `genoarch_prov`) on sys.path, so all of them
+import without being installed.
 * The hypothesis property tests are skipped at collection time when hypothesis is not installed.
 * Every test runs with outgoing connections refused, unless the environment sets GENOARCH_ALLOW_NETWORK=1 (no test here needs it).
 """

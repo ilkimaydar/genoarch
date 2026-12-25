@@ -1,4 +1,5 @@
-"""Family-level segregation summaries: informative-meiosis counts, concordance and phase (lineage) consistency (spec section 4.3 vocabulary, package definitions).
+"""Family-level segregation summaries: informative-meiosis counts, concordance and phase (lineage) consistency (spec section 4.3 vocabulary, package
+definitions).
 
 Three descriptive blocks that need no penetrance model. They are this package's definitions (the spec uses the phrase "informative meiosis" in section 4.3
 and the identity BF = 2^m from [JB16] in section 8, and defines no summary block), so they are labelled package picks in the README.
@@ -64,8 +65,12 @@ def family_summary(pedigree: Pedigree, geno: Mapping[str, str], proband: str, mo
             else:
                 verdict = "concordant" if (child.status == "A") == carries else "discordant"
             transmissions.append({"parent": parent_id, "child": child.id, "child_carries": carries, "result": verdict})
-    count = lambda label: sum(1 for t in transmissions if t["result"] == label)  # noqa: E731
-    concordance: dict[str, list[str]] = {k: [] for k in ("affected_carrier", "affected_noncarrier", "unaffected_carrier", "unaffected_noncarrier", "unknown_status_carrier", "unknown_status_noncarrier")}
+
+    def count(label: str) -> int:
+        return sum(1 for t in transmissions if t["result"] == label)
+
+    groups = ("affected_carrier", "affected_noncarrier", "unaffected_carrier", "unaffected_noncarrier", "unknown_status_carrier", "unknown_status_noncarrier")
+    concordance: dict[str, list[str]] = {k: [] for k in groups}
     for p in pedigree.persons:
         if p.id == proband or p.id not in geno:
             continue

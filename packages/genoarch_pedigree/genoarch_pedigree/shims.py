@@ -77,7 +77,8 @@ class S05NextEvidence:
 def s03_handoff(output: Mapping[str, Any]) -> S03Handoff:
     """Build S03's hand-off from an S16 output."""
     codes = [a["code"] for a in output.get("abstentions", [])]
-    return S03Handoff(output.get("pedigree"), output.get("origin"), "PEDIGREE_INCONSISTENT" in codes or "PEDIGREE_INVALID" in codes, codes[0] if codes else None)
+    withheld = "PEDIGREE_INCONSISTENT" in codes or "PEDIGREE_INVALID" in codes
+    return S03Handoff(output.get("pedigree"), output.get("origin"), withheld, codes[0] if codes else None)
 
 
 def s04_prefill(output: Mapping[str, Any], variant_id: Optional[str] = None) -> Optional[S04Prefill]:
@@ -85,7 +86,8 @@ def s04_prefill(output: Mapping[str, Any], variant_id: Optional[str] = None) -> 
     seg = output.get("segregation")
     if not seg or seg.get("status") != "OK" or seg.get("criterion") not in ("PP1", "BS4"):
         return None
-    strength = {"VeryStrong": "very_strong", "Strong": "strong", "Moderate": "moderate", "Supporting": "supporting"}.get(seg["strength_tavtigian"], "supporting")
+    labels = {"VeryStrong": "very_strong", "Strong": "strong", "Moderate": "moderate", "Supporting": "supporting"}
+    strength = labels.get(seg["strength_tavtigian"], "supporting")
     return S04Prefill(variant_id, seg["criterion"], strength, float(seg["points"]), seg["ruleset"], bool(seg["pp4_coupled"]))
 
 
@@ -93,7 +95,8 @@ def s05_next_evidence(output: Mapping[str, Any], pedigree_parents: Optional[set[
     """`NextEvidence` rows from `next_best_tests` (or, for an abstention, from its `resolves_with` list): `parental_genotypes` for a parent of the proband,
     otherwise `segregation`. `pedigree_parents` is the set of ids of the proband's parents."""
     parents = pedigree_parents or set()
-    items = (output.get("segregation") or {}).get("next_best_tests") or [r for a in output.get("abstentions", []) for r in a.get("resolves_with", []) if "id" in r]
+    from_abstention = [r for a in output.get("abstentions", []) for r in a.get("resolves_with", []) if "id" in r]
+    items = (output.get("segregation") or {}).get("next_best_tests") or from_abstention
     rows = []
     for item in items:
         gain = item.get("expected_log10_bf_gain", item.get("value"))

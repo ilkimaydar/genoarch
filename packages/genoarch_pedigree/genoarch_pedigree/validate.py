@@ -26,9 +26,21 @@ CHECK_TABLE: dict[str, tuple[str, str, str]] = {
     "E_MOTHER_CODED_MALE": ("error", "a person listed as a mother is coded male", "correct the sex of the parent or the parent column of the child"),
     "E_CYCLE": ("error", "a person is their own ancestor", "correct the parent columns along the loop of ancestry"),
     "E_PROBAND_MISSING": ("error", "the proband id is not in the pedigree", "name a proband who has a row"),
-    "E_ID_SHAPE": ("error", "an id is not a short pseudonymous token (it looks like a name, a date or an identifier)", "rename the person to a pseudonym such as S1"),  # pick
-    "E_CAP_PEDIGREE": ("error", "the pedigree has more people than the size cap", "choose family members, or raise the cap with the owner's decision (D-S16-8)"),  # name from interop
-    "E_MZ_TWIN": ("error", "a monozygotic twin link is not possible (unknown person, themselves, other parents or different sex)", "correct mz_twin_of or the parents"),  # pick
+    "E_ID_SHAPE": (  # pick
+        "error",
+        "an id is not a short pseudonymous token (it looks like a name, a date or an identifier)",
+        "rename the person to a pseudonym such as S1",
+    ),
+    "E_CAP_PEDIGREE": (  # name from interop
+        "error",
+        "the pedigree has more people than the size cap",
+        "choose family members, or raise the cap with the owner's decision (D-S16-8)",
+    ),
+    "E_MZ_TWIN": (  # pick
+        "error",
+        "a monozygotic twin link is not possible (unknown person, themselves, other parents or different sex)",
+        "correct mz_twin_of or the parents",
+    ),
     "E_EXT_VALUE": ("error", "an age band or liability class is not a short token", "use a short band label; no dates or free text"),  # pick
     "E_SEX_REQUIRED_XL": ("error", "X-linked analysis needs the sex of every person", "code the sex of the listed people"),  # pick
     "W_PARENT_SEX_UNKNOWN": ("warn", "the sex of a parent is unknown; their role implies it", "code the sex of the parent"),
@@ -38,19 +50,55 @@ CHECK_TABLE: dict[str, tuple[str, str, str]] = {
     "W_PROBAND_NOT_AFFECTED": ("warn", "the proband is not coded affected", "check the affected status of the proband"),
     "W_EXT_UNKNOWN_ID": ("warn", "extension data names an id that is not in the pedigree; it was skipped", "check the ids in ext against the family block"),
     # genotype, ploidy and relatedness findings (genotype.py, kinship.py); the first two names come from the spec's example folder, the rest are picks
-    "E_MENDELIAN_ERROR": ("error", "a genotype is incompatible with the typed parent or parents", "check for a sample swap or a genotype error; do not edit the pedigree to fit"),
-    "W_DE_NOVO_CANDIDATE": ("warn", "a person carries the allele but every parent is typed a non-carrier; parentage must be confirmed", "confirm parentage with relatedness data"),
-    "E_PLOIDY_MISMATCH": ("error", "a genotype code does not fit the sex and the inheritance model (for example hemizygous at an autosomal site)", "check the sex coding and the genotype call"),  # pick
-    "E_MZ_TWIN_DISCORDANT": ("error", "two monozygotic twins carry different genotypes, which the one-node twin model cannot hold", "check the twin link and the genotype calls"),  # pick
-    "W_GENOTYPE_CODE_UNKNOWN": ("warn", "a genotype code is not one of ref, het, hom, hemi or nocall; the person is treated as untyped", "use the CaseSpec call vocabulary"),  # pick
+    "E_MENDELIAN_ERROR": (
+        "error",
+        "a genotype is incompatible with the typed parent or parents",
+        "check for a sample swap or a genotype error; do not edit the pedigree to fit",
+    ),
+    "W_DE_NOVO_CANDIDATE": (
+        "warn",
+        "a person carries the allele but every parent is typed a non-carrier; parentage must be confirmed",
+        "confirm parentage with relatedness data",
+    ),
+    "E_PLOIDY_MISMATCH": (  # pick
+        "error",
+        "a genotype code does not fit the sex and the inheritance model (for example hemizygous at an autosomal site)",
+        "check the sex coding and the genotype call",
+    ),
+    "E_MZ_TWIN_DISCORDANT": (  # pick
+        "error",
+        "two monozygotic twins carry different genotypes, which the one-node twin model cannot hold",
+        "check the twin link and the genotype calls",
+    ),
+    "W_GENOTYPE_CODE_UNKNOWN": (  # pick
+        "warn",
+        "a genotype code is not one of ref, het, hom, hemi or nocall; the person is treated as untyped",
+        "use the CaseSpec call vocabulary",
+    ),
     "W_GENOTYPE_UNKNOWN_PERSON": ("warn", "a genotype is given for an id that is not in the pedigree; it was skipped", "check the ids"),  # pick
-    "E_RELATEDNESS_MISMATCH": ("error", "the supplied kinship of a pair does not match the relationship the pedigree declares", "run the sample-swap check or correct the pedigree"),  # pick
+    "E_RELATEDNESS_MISMATCH": (  # pick
+        "error",
+        "the supplied kinship of a pair does not match the relationship the pedigree declares",
+        "run the sample-swap check or correct the pedigree",
+    ),
     "W_RELATEDNESS_UNKNOWN_SAMPLE": ("warn", "a relatedness row names an id that is not in the pedigree; the row was skipped", "check the sample ids"),  # pick
-    "I_IDENTITY_NOT_CHECKED": ("info", "no relatedness data was supplied, so identity and parentage were not checked against genotypes", "supply the relatedness output of Step 2"),  # pick
-    "W_ENGINE_LIMIT": ("warn", "the pedigree is too wide for the in-process likelihood engine; segregation was not computed", "use the worker fallback (S16-08) or a smaller pedigree"),  # pick
+    "I_IDENTITY_NOT_CHECKED": (  # pick
+        "info",
+        "no relatedness data was supplied, so identity and parentage were not checked against genotypes",
+        "supply the relatedness output of Step 2",
+    ),
+    "W_ENGINE_LIMIT": (  # pick
+        "warn",
+        "the pedigree is too wide for the in-process likelihood engine; segregation was not computed",
+        "use the worker fallback (S16-08) or a smaller pedigree",
+    ),
     "I_PEDIGREE_LOOP": ("info", "the pedigree contains a loop; the exact likelihood still applies but costs more", ""),
     "I_CONSANGUINEOUS_MATING": ("info", "the parents of a person share an ancestor", ""),
-    "I_CONSANGUINITY_DECLARED_MISMATCH": ("info", "the declared consanguinity flag does not match the pedigree for the proband's parents", "check the flag or add the missing ancestors"),  # pick
+    "I_CONSANGUINITY_DECLARED_MISMATCH": (  # pick
+        "info",
+        "the declared consanguinity flag does not match the pedigree for the proband's parents",
+        "check the flag or add the missing ancestors",
+    ),
 }
 
 
@@ -161,7 +209,8 @@ def validate(pedigree: Pedigree, *, mode: Optional[str] = None, max_persons: Opt
             add("E_EXT_VALUE", [p.id])
         if p.mz_twin_of is not None:
             twin = by.get(p.mz_twin_of)
-            if twin is None or twin.id == p.id or (twin.father, twin.mother) != (p.father, p.mother) or (twin.sex != "U" and p.sex != "U" and twin.sex != p.sex):
+            sexes_differ = twin is not None and twin.sex != "U" and p.sex != "U" and twin.sex != p.sex
+            if twin is None or twin.id == p.id or (twin.father, twin.mother) != (p.father, p.mother) or sexes_differ:
                 add("E_MZ_TWIN", [p.id])
     for p in persons:
         if p.id in ancestors(by, p.id):

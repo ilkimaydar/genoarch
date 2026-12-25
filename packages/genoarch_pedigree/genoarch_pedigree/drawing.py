@@ -1,8 +1,9 @@
 """Drawing data for the case board (no graphics): nodes, couples and edges as plain JSON that a front end can render.
 
-SI1 gives the case board a pedigree table (id, father, mother, sex, affected; states empty, rows, inconsistent) and no drawing format, so the shape below is this
-package's own (UNVERIFIED against any front end). Positions are integers: `generation` is the row (founders 0, partners aligned to the later of the two) and
-`order` the place within the row, so the front end decides pixels. Symbols follow the usual pedigree convention (square male, circle female, diamond unknown),
+SI1 gives the case board a pedigree table (id, father, mother, sex, affected; states empty, rows, inconsistent) and no drawing format, so the shape below
+is this package's own (UNVERIFIED against any front end). Positions are integers: `generation` is the row (founders 0, partners aligned to the later of
+the two) and `order` the place within the row, so the front end decides pixels. Symbols follow the usual pedigree convention (square male, circle
+female, diamond unknown),
 written from memory and UNVERIFIED against a nomenclature paper. Genotype labels are added only when the caller passes them, because they are relatives'
 genetic data (S16 section 12). Research use only.
 """
@@ -42,7 +43,9 @@ def _generations(pedigree: Pedigree) -> tuple[dict[str, int], bool]:
     return gen, False
 
 
-def pedigree_drawing(pedigree: Pedigree, genotypes: Optional[Mapping[str, str]] = None, *, checks: Sequence[Check] = (), synthetic: bool = False) -> dict[str, Any]:
+def pedigree_drawing(
+    pedigree: Pedigree, genotypes: Optional[Mapping[str, str]] = None, *, checks: Sequence[Check] = (), synthetic: bool = False
+) -> dict[str, Any]:
     """Nodes, couples and edges of one pedigree. `checks` (from the validator) decide the table state: empty, rows, or inconsistent when any is an error."""
     by = pedigree.by_id()
     gen, settled = _generations(pedigree)

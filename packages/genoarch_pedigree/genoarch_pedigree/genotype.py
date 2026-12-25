@@ -46,6 +46,14 @@ def clean_genotypes(pedigree: Pedigree, raw: Optional[Mapping[str, Any]]) -> tup
     return kept, checks
 
 
+def _is_carrier(call: Optional[str]) -> bool:
+    return call in CARRIER
+
+
+def _is_autosomal_carrier(call: Optional[str]) -> bool:
+    return call in ("het", "hom")
+
+
 def _transmit_range(state: Optional[int]) -> tuple[int, int]:
     """The fewest and most copies of the allele a parent can pass on, given the parent's copies (None: untyped)."""
     if state is None:
@@ -114,10 +122,11 @@ def origin(pedigree: Pedigree, geno: Mapping[str, str], proband: str, mode: str 
     person = pedigree.by_id()[proband]
     father = geno.get(person.father) if person.father else None
     mother = geno.get(person.mother) if person.mother else None
-    carries = lambda call: call in CARRIER  # noqa: E731
+    carries = _is_carrier
     if mode == "XL" and person.sex == "M":
         if mother == "ref":
-            return {"proband_origin": "de_novo_candidate", "note": "mother typed non-carrier; a son takes his X from her alone; needs confirmed parentage and a mosaicism caveat"}
+            note = "mother typed non-carrier; a son takes his X from her alone; needs confirmed parentage and a mosaicism caveat"
+            return {"proband_origin": "de_novo_candidate", "note": note}
         if carries(mother):
             return {"proband_origin": "inherited_maternal", "note": "X-linked, taken from the mother"}
         return {"proband_origin": "undetermined", "note": "mother untyped"}
@@ -145,11 +154,20 @@ def phase_in_trans(pedigree: Pedigree, geno_a: Mapping[str, str], geno_b: Mappin
     mother = (geno_a.get(person.mother), geno_b.get(person.mother))
     if None in father or None in mother:
         return "unknown"
-    carries = lambda call: call in ("het", "hom")  # noqa: E731
-    only_a = lambda pair: carries(pair[0]) and not carries(pair[1])  # noqa: E731
-    only_b = lambda pair: carries(pair[1]) and not carries(pair[0])  # noqa: E731
-    both = lambda pair: carries(pair[0]) and carries(pair[1])  # noqa: E731
-    neither = lambda pair: not carries(pair[0]) and not carries(pair[1])  # noqa: E731
+    carries = _is_autosomal_carrier
+
+    def only_a(pair: tuple) -> bool:
+        return carries(pair[0]) and not carries(pair[1])
+
+    def only_b(pair: tuple) -> bool:
+        return carries(pair[1]) and not carries(pair[0])
+
+    def both(pair: tuple) -> bool:
+        return carries(pair[0]) and carries(pair[1])
+
+    def neither(pair: tuple) -> bool:
+        return not carries(pair[0]) and not carries(pair[1])
+
     if (only_a(father) and only_b(mother)) or (only_b(father) and only_a(mother)):
         return "trans"
     if (both(father) and neither(mother)) or (both(mother) and neither(father)):
