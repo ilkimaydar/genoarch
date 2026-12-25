@@ -13,6 +13,7 @@ never uses the word for legal conformance (D-SL11-6 default).
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Optional
@@ -236,12 +237,13 @@ _PIECES = (
     ("pathogenic ", "call for ", "care"),
     ("com", "plian", r"(?:t|ce)"),
 )
+_ZERO_WIDTH = re.compile("[\u200b\u200c\u200d\u2060\ufeff\u00ad]")  # characters that hide a word from a plain pattern
 _FORBIDDEN = [re.compile(r"\b" + "".join(piece) + r"\b", re.I) for piece in _PIECES]
 
 
 def forbidden_hits(text: str) -> list[str]:
     """The forbidden words found in a text, after the shared notice is taken out (it is the one allowed place). Empty means clean."""
-    cleaned = text.replace(RUO_NOTICE, " ")
+    cleaned = _ZERO_WIDTH.sub("", unicodedata.normalize("NFKC", text.replace(RUO_NOTICE, " ")))
     return sorted({m.group(0).lower() for pattern in _FORBIDDEN for m in pattern.finditer(cleaned)})
 
 

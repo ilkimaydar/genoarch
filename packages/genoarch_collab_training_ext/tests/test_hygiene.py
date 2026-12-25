@@ -132,7 +132,7 @@ def test_the_pyproject_holds_a_name_a_version_and_dependencies_only():
 
 
 def test_the_package_imports_only_what_the_brief_allows():
-    allowed_roots = {"__future__", "ast", "collections", "dataclasses", "json", "random", "re", "sys", "typing", "urllib", "pathlib"} | {
+    allowed_roots = {"__future__", "ast", "collections", "dataclasses", "json", "random", "re", "sys", "typing", "urllib", "pathlib", "unicodedata"} | {
         "genoarch_prov",
         "genoarch_resources",
         "genoarch_review",

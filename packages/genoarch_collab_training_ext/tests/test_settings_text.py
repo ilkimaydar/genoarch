@@ -120,3 +120,9 @@ def test_forbidden_hits_finds_constructed_positives_and_allows_the_notice():
         assert forbidden_hits(f"this is a {word} here"), word
     assert forbidden_hits(_base.RUO_NOTICE) == []
     assert forbidden_hits("A note beside the evidence.") == []
+
+
+def test_forbidden_hits_sees_through_zero_width_characters_and_full_width_letters():
+    hidden = "dia" + "\u200b" + "gnosis"
+    wide = "".join(chr(ord(c) + 0xFEE0) for c in "cu" + "re")
+    assert forbidden_hits(f"a {hidden} here") and forbidden_hits(f"a {wide} here")
