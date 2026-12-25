@@ -1,0 +1,8 @@
+{"action":"cohort.create","detail":{"code":"COHORT_STAGE_NOT_BATCHABLE","stage":"screen_ligand"},"outcome":"denied","seq":1}
+{"action":"cohort.create","detail":{"n":"50","tier":"lab"},"outcome":"allowed","seq":2}
+{"action":"cohort.resume","detail":{"why":"lease_expired"},"outcome":"allowed","seq":3}
+{"action":"record.verify","detail":{"n_stage":"1","result":"flagged"},"outcome":"allowed","seq":4}
+{"action":"replay.start","detail":{"code":"REPLAY_CASE_UNAVAILABLE"},"outcome":"denied","seq":5}
+{"action":"usage.export","detail":{"period":"2026-12","rows":"18"},"outcome":"allowed","seq":6}
+{"action":"local.export","detail":{"files":"1","level":"1"},"outcome":"allowed","seq":7}
+{"action":"advisory.publish","detail":{"token":"ADV-0001"},"outcome":"allowed","seq":8}

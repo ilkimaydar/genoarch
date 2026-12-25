@@ -1,0 +1,27 @@
+# SYNTHETIC EXAMPLE. Invented cases, labels, keys and numbers; no real data.
+# counts and credits only; no case, run or member identifiers
+period,workspace,client_label,stage,runs,credits
+2026-12,lab-a,CL-01,clinical_assertion,4,12
+2026-12,lab-a,CL-01,expression_evidence,4,40
+2026-12,lab-a,CL-01,mechanism_context,4,40
+2026-12,lab-a,CL-01,repurposing_hypotheses,4,60
+2026-12,lab-a,CL-01,structure_resolve,4,20
+2026-12,lab-a,CL-01,target_assessment,4,40
+2026-12,lab-a,CL-01,variant_consequence,4,12
+2026-12,lab-a,CL-01,variant_frequency,4,12
+2026-12,lab-a,CL-02,clinical_assertion,3,9
+2026-12,lab-a,CL-02,expression_evidence,3,30
+2026-12,lab-a,CL-02,mechanism_context,3,30
+2026-12,lab-a,CL-02,repurposing_hypotheses,3,45
+2026-12,lab-a,CL-02,structure_resolve,3,15
+2026-12,lab-a,CL-02,target_assessment,3,26
+2026-12,lab-a,CL-02,variant_consequence,3,9
+2026-12,lab-a,CL-02,variant_frequency,3,9
+2026-12,lab-a,unlabelled,clinical_assertion,3,9
+2026-12,lab-a,unlabelled,expression_evidence,3,30
+2026-12,lab-a,unlabelled,mechanism_context,3,30
+2026-12,lab-a,unlabelled,repurposing_hypotheses,3,45
+2026-12,lab-a,unlabelled,structure_resolve,3,15
+2026-12,lab-a,unlabelled,target_assessment,3,30
+2026-12,lab-a,unlabelled,variant_consequence,3,9
+2026-12,lab-a,unlabelled,variant_frequency,3,9

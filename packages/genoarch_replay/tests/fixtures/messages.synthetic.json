@@ -1,0 +1,20 @@
+{
+ "footer": "Reproduced is not valid: a match shows the run can be repeated, not that its result is right.",
+ "label": "SYNTHETIC EXAMPLE. Invented cases, labels, keys and numbers; no real data.",
+ "templates": {
+  "COHORT_CASE_NOT_ALLOWED": "{k} cases need data handling this deployment does not allow. Nothing was started and nothing was charged. Remove them from the manifest or run them locally.",
+  "COHORT_COST_EXCEEDS_CAP": "This cohort will not start: about {credits_needed} credits needed, {cap_remaining} left under your monthly cap. Nothing was started and nothing was charged.",
+  "COHORT_COST_EXCEEDS_CREDITS": "This cohort will not start: about {credits_needed} credits needed, {credits_available} available. Nothing was started and nothing was charged.",
+  "COHORT_MANIFEST_INVALID": "The manifest was not accepted ({reason}). Nothing was started and nothing was charged.",
+  "COHORT_STAGE_NOT_BATCHABLE": "Stage {stage} is not available in a cohort batch. Remove it from the manifest. Nothing was started and nothing was charged.",
+  "COHORT_TIER_LIMIT": "This plan allows {limit} cases in one cohort and the manifest has {n}. Split the manifest. Nothing was started and nothing was charged.",
+  "LOCAL_BUNDLE_MISMATCH": "The reference bundle does not match its manifest (files that differ: {n}). Nothing was run. Rebuild or re-download the bundle.",
+  "LOCAL_EXPORT_BLOCKED": "Export stopped: a field that may hold genotype data was found. Nothing was written. The loss manifest lists what was left out.",
+  "LOCAL_NETWORK_REACHABLE": "This container can reach a network, so it will not start. Start it with networking turned off.",
+  "REPLAY_CASE_UNAVAILABLE": "This run used a case you do not have. Verify the record, or replay on a public or synthetic input.",
+  "REPLAY_IMPOSSIBLE": "This stored run cannot be re-run exactly. {resource} release {release} is no longer available from its publisher and no copy is held. The stored result is unchanged. Supply a file whose SHA-256 starts {prefix}, or accept a new run on the nearest release, labelled approximate.",
+  "REPLAY_QUOTA": "Replay limit reached for today ({limit} per day). Try again after {reset}.",
+  "USAGE_EMPTY": "No usage was recorded in {period}.",
+  "USAGE_NOT_ADMIN": "Usage reports are available to workspace admins only."
+ }
+}

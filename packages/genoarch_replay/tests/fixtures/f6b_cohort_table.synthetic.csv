@@ -1,0 +1,9 @@
+# SYNTHETIC EXAMPLE. Invented cases, labels, keys and numbers; no real data.
+# level 1: no variant string; rows for stages that ran; case_ref is a keyed one-way reference
+case_ref,gene,s09_decision,carrier_band,n_elements_cited,n_elements_open
+case_8b6554c305b0,SYN_GENE_A,proceed_with_flags,individualized,2,3
+case_8b6554c305b0,SYN_GENE_B,proceed_with_flags,cluster,1,4
+case_e180498d4d81,SYN_GENE_A,proceed_with_flags,individualized,2,3
+case_e180498d4d81,SYN_GENE_B,proceed_with_flags,cluster,1,4
+case_f13b69165639,SYN_GENE_A,proceed_with_flags,individualized,2,3
+case_f13b69165639,SYN_GENE_B,proceed_with_flags,cluster,1,4

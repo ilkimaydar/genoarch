@@ -1,0 +1,359 @@
+{
+ "asof_items": {
+  "2024-06-01": [
+   {
+    "n": "1",
+    "object": "SYN_COND_1",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_1"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_2",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_2"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_3",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_3"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_4",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_4"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_5",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_5"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_6",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_6"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_7",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_7"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_8",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_8"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_9",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_9"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_10",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_10"
+   }
+  ],
+  "2026-12-01": [
+   {
+    "n": "1",
+    "object": "SYN_COND_1",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_1"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_2",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_2"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_3",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_3"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_4",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_4"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_5",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_5"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_6",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_6"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_7",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_7"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_8",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_8"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_9",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "disputed",
+    "subject": "SYN_GENE_9"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_11",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_11"
+   },
+   {
+    "n": "1",
+    "object": "SYN_COND_12",
+    "predicate": "linked_to",
+    "source": "synth_clin_db",
+    "stage": "synthetic_evidence",
+    "status": "asserted",
+    "subject": "SYN_GENE_12"
+   }
+  ]
+ },
+ "derived_from": "SX2 example file f6c_replay_and_diff.synthetic.json. The diff changes are rewritten as rows of [change, item id, from hash, to hash]; every value is unchanged. SYNTHETIC.",
+ "diff": {
+  "changes_as_rows": [
+   [
+    "added",
+    "21f6e72d05bfed894740c6390e843bef96356b9236f60f6bc47bf7d6a2f978cf",
+    null,
+    "5e3b10e1a205077e02fea98cf7b8f2931088ebfb43b1a8a6713f6b828cb2a6cb"
+   ],
+   [
+    "changed",
+    "6422d72c93b00fb00d636998ab5bbbcdb75eb162987c9655cad8515bc79258dc",
+    "b043915c1a8c62663990558c13fe3b20a92af4d3e76c181df4858b469e8b313f",
+    "90c0387c54998156886af1b3f15c019146efa464fabb4b7c4818d7c0bdcbb31b"
+   ],
+   [
+    "removed",
+    "69c01c27aab53a4431e3a5fb785dca9111c87175d7e66172dd31ab8def6ed6ec",
+    "a7eb0955d0b03a90a8673d60fcf3e644a7af9dabfd87727511a08eb801a656bf",
+    null
+   ],
+   [
+    "added",
+    "e5f30eaa53a061b71e38ed41965fd1421c727246c4291becf6bf77f3ad1ec8e0",
+    null,
+    "d2e1ccd046f07ca5c01ff17cc4d744004ed89e498ce5818360b1a07fe2d094be"
+   ]
+  ],
+  "diff_hash": "7571d26be93099ad703a5b6f3976b2e8675b4801d50454f2b6ead361149f6f80",
+  "unchanged_n": 8
+ },
+ "inputs_first": [
+  {
+   "from": "v2024-04-26",
+   "kind": "pin",
+   "resource": "synth_release_db",
+   "to": "v2026-11-30"
+  },
+  {
+   "kind": "case_hash",
+   "same": true
+  },
+  {
+   "kind": "policy_hash",
+   "same": true
+  }
+ ],
+ "label": "SYNTHETIC EXAMPLE. Invented cases, labels, keys and numbers; no real data.",
+ "planted": {
+  "added": [
+   "e5f30eaa53a061b71e38ed41965fd1421c727246c4291becf6bf77f3ad1ec8e0",
+   "21f6e72d05bfed894740c6390e843bef96356b9236f60f6bc47bf7d6a2f978cf"
+  ],
+  "changed": [
+   "6422d72c93b00fb00d636998ab5bbbcdb75eb162987c9655cad8515bc79258dc"
+  ],
+  "removed": [
+   "69c01c27aab53a4431e3a5fb785dca9111c87175d7e66172dd31ab8def6ed6ec"
+  ],
+  "unchanged_n": 8
+ },
+ "replay_case_derived_refused": {
+  "code": "REPLAY_CASE_UNAVAILABLE",
+  "credits_charged": 0,
+  "message": "This run used a case you do not have. Verify the record, or replay on a public or synthetic input.",
+  "refused": true,
+  "stages_started": 0
+ },
+ "replay_case_derived_substitute": {
+  "determinism_check_only": true,
+  "footer": "Reproduced is not valid: a match shows the run can be repeated, not that its result is right.",
+  "outputs_comparable": false,
+  "refused": false,
+  "stages": [
+   {
+    "outcome": "not_comparable_input_differs",
+    "stage": "toy_exact_hash"
+   },
+   {
+    "outcome": "not_comparable_input_differs",
+    "stage": "toy_seeded_pick"
+   },
+   {
+    "outcome": "not_comparable_input_differs",
+    "stage": "toy_float_sum"
+   },
+   {
+    "outcome": "not_comparable_input_differs",
+    "stage": "toy_stored_lookup"
+   },
+   {
+    "outcome": "not_comparable_input_differs",
+    "stage": "toy_pinned_lookup"
+   },
+   {
+    "outcome": "not_comparable_input_differs",
+    "stage": "toy_case_filter"
+   }
+  ]
+ },
+ "replay_seed_changed": {
+  "determinism_check_only": false,
+  "footer": "Reproduced is not valid: a match shows the run can be repeated, not that its result is right.",
+  "outputs_comparable": true,
+  "refused": false,
+  "stages": [
+   {
+    "outcome": "identical",
+    "stage": "toy_exact_hash"
+   },
+   {
+    "outcome": "differs",
+    "stage": "toy_seeded_pick"
+   },
+   {
+    "bound": "1e-12",
+    "outcome": "within_tolerance",
+    "rel_diff": "1.12e-15",
+    "stage": "toy_float_sum"
+   },
+   {
+    "outcome": "stored_output_reread",
+    "stage": "toy_stored_lookup"
+   },
+   {
+    "code": "REPLAY_IMPOSSIBLE",
+    "outcome": "cannot_replay",
+    "stage": "toy_pinned_lookup"
+   }
+  ]
+ },
+ "replay_synthetic": {
+  "determinism_check_only": false,
+  "footer": "Reproduced is not valid: a match shows the run can be repeated, not that its result is right.",
+  "outputs_comparable": true,
+  "refused": false,
+  "stages": [
+   {
+    "outcome": "identical",
+    "stage": "toy_exact_hash"
+   },
+   {
+    "outcome": "identical",
+    "stage": "toy_seeded_pick"
+   },
+   {
+    "bound": "1e-12",
+    "outcome": "within_tolerance",
+    "rel_diff": "1.12e-15",
+    "stage": "toy_float_sum"
+   },
+   {
+    "outcome": "stored_output_reread",
+    "stage": "toy_stored_lookup"
+   },
+   {
+    "code": "REPLAY_IMPOSSIBLE",
+    "outcome": "cannot_replay",
+    "stage": "toy_pinned_lookup"
+   }
+  ]
+ }
+}
