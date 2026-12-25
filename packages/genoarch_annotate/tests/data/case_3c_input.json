@@ -1,0 +1,143 @@
+{
+ "synthetic": true,
+ "label": "SYNTHETIC: every sequence, accession, gene, panel and case is invented; no real person, sample, accession or file is used.",
+ "case_id": "SYN-0003",
+ "shortlist": [
+  {
+   "id": "91-100-G-A",
+   "vep": {
+    "gene": "SYNGENE1",
+    "consequence": "stop_gained",
+    "impact": "HIGH"
+   }
+  },
+  {
+   "id": "91-110-C-T",
+   "vep": {
+    "gene": "SYNGENE1",
+    "consequence": "missense_variant",
+    "impact": "MODERATE"
+   }
+  },
+  {
+   "id": "92-160-T-C",
+   "vep": {
+    "gene": "SYNGENE2",
+    "consequence": "missense_variant",
+    "impact": "MODERATE"
+   }
+  },
+  {
+   "id": "92-120-A-G",
+   "vep": {
+    "gene": "SYNGENE2",
+    "consequence": "synonymous_variant",
+    "impact": "LOW"
+   }
+  },
+  {
+   "id": "91-150-C-T",
+   "vep": {
+    "gene": "SYNGENE3",
+    "consequence": "stop_gained",
+    "impact": "HIGH"
+   }
+  },
+  {
+   "id": "91-170-G-T",
+   "vep": {
+    "gene": "SYNGENE5",
+    "consequence": "frameshift_variant",
+    "impact": "HIGH"
+   }
+  },
+  {
+   "id": "92-100-C-G",
+   "vep": {
+    "gene": "SYNGENE6",
+    "consequence": "missense_variant",
+    "impact": "MODERATE"
+   }
+  },
+  {
+   "id": "92-60-A-C",
+   "vep": {
+    "gene": null,
+    "consequence": "intergenic_variant",
+    "impact": "MODIFIER"
+   }
+  },
+  {
+   "id": "91-120-T-C",
+   "vep": {
+    "gene": "SYNGENE4",
+    "consequence": "missense_variant",
+    "impact": "MODERATE"
+   }
+  },
+  {
+   "id": "91-125-A-G",
+   "vep": {
+    "gene": "SYNGENE4",
+    "consequence": "missense_variant",
+    "impact": "MODERATE"
+   }
+  }
+ ],
+ "models": {
+  "de_novo": [
+   {
+    "variants": [
+     "92-160-T-C"
+    ],
+    "gene": "SYNGENE2"
+   }
+  ],
+  "ad_inherited": [
+   {
+    "variants": [
+     "91-100-G-A"
+    ],
+    "gene": "SYNGENE1"
+   }
+  ],
+  "ar_hom": [],
+  "xl": [],
+  "mt": [],
+  "ar_comp_het": [
+   {
+    "gene": "SYNGENE4",
+    "variants": [
+     "91-120-T-C",
+     "91-125-A-G"
+    ],
+    "phase": "unknown"
+   }
+  ]
+ },
+ "s01_genes": [
+  {
+   "hgnc_id": "SYN-HGNC:0001",
+   "rank": 1
+  },
+  {
+   "hgnc_id": "SYN-HGNC:0002",
+   "rank": 2
+  },
+  {
+   "hgnc_id": "SYN-HGNC:0003",
+   "rank": 3
+  },
+  {
+   "hgnc_id": "SYN-HGNC:0005",
+   "rank": 4
+  },
+  {
+   "hgnc_id": "SYN-HGNC:0006",
+   "rank": 5
+  }
+ ],
+ "coverage": {
+  "SYN-HGNC:0007": "assessed_with_gaps"
+ }
+}
