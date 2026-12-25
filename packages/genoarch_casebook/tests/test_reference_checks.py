@@ -146,7 +146,10 @@ def test_x4_the_section_5_table_of_the_specification_equals_the_abstention_templ
         }
     folder = os.environ.get(SPEC_DIR_VARIABLE)
     if folder:
-        assert section5_rows((Path(folder).parent / SPEC_FILE).read_text(encoding="utf-8")) == copied  # the copy equals the specification itself
+        spec_file = Path(folder).parent / SPEC_FILE
+        if not spec_file.is_file():
+            pytest.skip(f"{SPEC_DIR_VARIABLE} must name the SX3_examples folder, which sits next to the SX3 specification file (the parent lacks {SPEC_FILE})")
+        assert section5_rows(spec_file.read_text(encoding="utf-8")) == copied  # the copy equals the specification itself
 
 
 def test_x1_every_json_example_input_and_output_says_synthetic():
