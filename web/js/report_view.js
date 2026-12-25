@@ -25,6 +25,7 @@
   const FIXED_IDS = ["research_report", "no_dx", "no_e2e", "reading_negative", "reading_positive", "reading_abstain", "signoff_note", "secondary_not_sought"];
   const TOP_KEYS = ["header", "verdict", "hypotheses", "variants", "investigator_review_summary", "signoff_log", "coverage", "secondary_findings", "cascade",
     "abstention_ledger", "unverified_register", "methods", "pins", "exports"];
+  const OPTIONAL_TOP_KEYS = ["trace"]; // parts that the S17 package adds to the spec example and that may be absent
   const KEYS = {
     header: ["ruo_notice", "report_kind", "fixed", "case_id", "run_id", "knowledge_asof", "assembled_at", "assembler_version", "layout", "content_sha256"],
     verdict: ["status", "answer_withheld", "rule", "message", "downgraded_by", "supports", "caveats", "carry_forward", "s08_routing_status", "composed_guarantee",
@@ -143,8 +144,10 @@
           if (has(FORBIDDEN_KEYS, k.toLowerCase())) err("FORBIDDEN", ptr + "/" + k, "A part that the platform's no-recommendation rule forbids: the key names a signature, free text, diagnosis, dose or recommendation.");
         });
       }, 0);
-      only(rep, TOP_KEYS.concat(Object.keys(rep).filter(function (k) { return k.charAt(0) === "_"; })), "");
+      // `trace` is the one part that the S17 package (genoarch_report) adds to the spec's top level; it is optional and is not shown (INT09, VER14-F07).
+      only(rep, TOP_KEYS.concat(OPTIONAL_TOP_KEYS, Object.keys(rep).filter(function (k) { return k.charAt(0) === "_"; })), "");
       TOP_KEYS.forEach(function (k) { need(k in rep, "SHAPE", "/" + k, "A required part of the report is missing."); });
+      if ("trace" in rep) need(isObj(rep.trace), "SHAPE", "/trace", "The trace part is not an object.");
       if (errors.length) return finish();
 
       // header: notice, fixed statements, layout
@@ -285,7 +288,7 @@
         arr(cv.genes, "/coverage/genes").forEach(function (g, i) {
           const at = "/coverage/genes/" + i;
           need(isObj(g) && isStr(g.gene) && has(COVERAGE_STATES, g.state), "COVERAGE", at, "A gene coverage row needs a gene and a coverage state from the fixed list.");
-          need(!isObj(g) || g.statement === undefined || typeof g.statement === "string", "COVERAGE", at + "/statement", "A coverage statement is not text.");
+          need(!isObj(g) || g.statement === undefined || g.statement === null || typeof g.statement === "string", "COVERAGE", at + "/statement", "A coverage statement is not text.");
         });
         arr(cv.modalities, "/coverage/modalities").forEach(function (m, i) {
           need(isObj(m) && isStr(m.modality) && isStr(m.state) && Array.isArray(m.owner_stages), "COVERAGE", "/coverage/modalities/" + i, "A modality row needs a modality, a state and owning stages.");

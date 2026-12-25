@@ -280,3 +280,28 @@ test("a key named __proto__ in a file changes nothing about how the checks behav
   assert.ok(bad.errors.some((e) => e.code === "SHAPE"));
   assert.equal({}.polluted, undefined);
 });
+
+// ------------------------------------------------------------------ the report that the S17 package really writes (INT09, VER14-F07)
+const PACKAGE_REPORT = path.join(root, "packages", "genoarch_report", "examples", "s17_report.synthetic.json");
+
+test("the viewer accepts the report that the S17 package (genoarch_report) writes: a trace part and a null coverage statement are allowed", () => {
+  const real = JSON.parse(fs.readFileSync(PACKAGE_REPORT, "utf8"));
+  assert.ok("trace" in real, "the package example is expected to carry a trace part");
+  assert.ok(real.coverage.genes.some((g) => g.statement === null), "the package example is expected to carry a null coverage statement");
+  const v = V.validateReport(real);
+  assert.deepEqual(v.errors, []);
+  assert.equal(v.ok, true);
+});
+
+test("the trace part must be an object, a coverage statement must be text or null, and no other new top-level part is allowed", () => {
+  const real = JSON.parse(fs.readFileSync(PACKAGE_REPORT, "utf8"));
+  const withTrace = clone(real);
+  withTrace.trace = "not an object";
+  assert.ok(codes(withTrace).includes("SHAPE"));
+  const withNumber = clone(real);
+  withNumber.coverage.genes[0].statement = 7;
+  assert.ok(codes(withNumber).includes("COVERAGE"));
+  const extra = clone(real);
+  extra.notes_from_the_assembler = { x: 1 };
+  assert.ok(codes(extra).includes("SHAPE"));
+});
