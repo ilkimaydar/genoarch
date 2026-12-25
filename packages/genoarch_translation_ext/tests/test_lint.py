@@ -95,3 +95,14 @@ def test_mentions_variant_finds_hgvs_keys_accessions_and_rsids_and_ignores_plain
 def test_the_refusal_event_names_the_rule_and_the_pointer_never_the_text():
     event = S.refusal_event("S15h", ("S15-REFUSE-FORBIDDEN", "/pathways/0/ask", "recommendation"))
     assert event == {"event": "refusal", "stage": "S15h", "code": "S15-REFUSE-FORBIDDEN", "rule_id": "recommendation", "pointer": "/pathways/0/ask"}
+
+
+# VER14 review fix: S15 section 5 names combining marks; the IMP41 lint removes them, so this one must too (P1 spec fidelity).
+@pytest.mark.parametrize("text", ["we recomme\u0301nd drug X", "the diagnosis is\u0301 GENE_A disease", "a dose\u0323 of drug X"])
+def test_a_combining_mark_inside_a_word_does_not_hide_a_phrase(text):
+    assert S.prose_findings(text), text
+
+
+def test_stripping_marks_leaves_plain_text_and_the_item_key_normaliser_alone():
+    assert S.strip_marks("plain text 41") == "plain text 41"
+    assert S.norm_text("cafe\u0301") == "caf\u00e9"  # item keys are not changed by the lint fix

@@ -53,6 +53,13 @@ def norm_text(text: str) -> str:
     return re.sub(r"[ \t\r\f\v]+", " ", text).strip()
 
 
+def strip_marks(text: str) -> str:
+    """Decompose (NFKD), drop combining marks (Mn, Me) and recompose, so 'recomme' + U+0301 + 'nd' reads 'recommend' (S15 section 5 names combining marks).
+    For the lint only: item keys keep norm_text, which must agree with the S15 core."""
+    decomposed = unicodedata.normalize("NFKD", text)
+    return unicodedata.normalize("NFKC", "".join(ch for ch in decomposed if unicodedata.category(ch) not in ("Mn", "Me")))
+
+
 def fold_lookalikes(text: str) -> str:
     """Fold a few look-alike letters (Cyrillic and Greek homoglyphs of Latin letters) so a spelling trick cannot hide a phrase."""
     table = {
@@ -181,7 +188,7 @@ def negated(text: str, start: int, window: int = 3) -> bool:
 
 def prose_findings(text: str) -> list[str]:
     """Rule names that flag one prose string, after normalisation and look-alike folding."""
-    text = fold_lookalikes(norm_text(text))
+    text = fold_lookalikes(strip_marks(norm_text(text)))
     found: set[str] = set()
     for name, pattern, negatable in _PHRASES:
         for match in pattern.finditer(text):
