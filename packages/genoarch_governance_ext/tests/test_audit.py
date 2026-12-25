@@ -122,6 +122,20 @@ def test_tamper_is_found_where_it_happened(mutation, check):
     assert check in {f[1] for f in verify_rows(rows)}
 
 
+def test_a_relinked_row_with_a_matching_row_hash_is_reported_as_a_link_finding():
+    """SF2-5, VER19: row 3 is re-pointed at row 1 and its row_hash is recomputed over the new prev_hash, so the content check passes for it; only the
+    link check can report it. Without this case, deleting the link comparison in `verify_rows` left every test green."""
+    chain = make_chain()
+    for _ in range(5):
+        put(chain)
+    rows = copy.deepcopy(chain.rows())
+    rows[2]["prev_hash"] = rows[0]["row_hash"]
+    rows[2]["row_hash"] = row_hash(bytes.fromhex(rows[2]["prev_hash"]), rows[2]).hex()
+    found = {(f[0], f[1]) for f in verify_rows(rows)}
+    assert (3, "link") in found
+    assert (3, "content") not in found
+
+
 def test_a_rewrite_with_recomputed_hashes_is_caught_only_by_an_anchor():
     chain = make_chain()
     for _ in range(6):
