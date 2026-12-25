@@ -41,6 +41,9 @@ link at the same place: keep every line. `tests/core/test_report_static.py` requ
       node --check web/js/report_view.js
       node --check web/js/report_data.js
 
+* **`tests/browser/test_no_failed_requests.py`** (opt-in, needs Playwright): its `PAGES` list names the five existing pages. Add `"report.html"` to load the new page in a real
+  browser as well. The DevTools run of `docs/impl/IMP36/browser_check.mjs` (headless Chrome 159) found no failed request and no console message on it; the Playwright test
+  itself was not run because Playwright is not installed here.
 * **README.md / docs/ARCHITECTURE.md** (if kept): one sentence that the report viewer is a preview connected to nothing (see `docs/impl/IMP36/README.md`). No claim about
   accuracy or clinical use.
 * **`web/sitemap.xml`** lists only the site root and the roadmap; it is not updated.
