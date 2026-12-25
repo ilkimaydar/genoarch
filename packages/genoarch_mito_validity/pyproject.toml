@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-mito-validity"
+version = "0.1.0"
+description = "Genoarch SB3 sub-steps: mitochondrial criteria (4a), gene-disease validity and dosage resolver (4c), literature triage as a reading list (4d); research use only"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["genoarch-schema>=0.1.0", "genoarch-prov>=0.1.0", "genoarch-interop>=0.1.0", "pydantic>=2.5"]  # sibling packages from packages/ in this repository
+
+[tool.setuptools.packages.find]
+include = ["genoarch_mito_validity*"]
