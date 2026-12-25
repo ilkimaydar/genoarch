@@ -1,0 +1,7 @@
+1 SYNTH:DIS_A SUCCEEDED mapping=exact stratum=K4 stop=proceed_with_context
+2 SYNTH:DIS_B SUCCEEDED mapping=exact stratum=K3 stop=proceed
+3 SYNTH:DIS_C_GROUP ABSTAINED mapping=ambiguous stratum=none stop=stop_for_review
+GENE_B group=variant frame=cluster (F2.some_observations)
+GENE_D group=mechanism_group frame=broader (F3.many_observations)
+GENE_E group=variant frame=individualized (F1.few_observations)
+banner: US designations only

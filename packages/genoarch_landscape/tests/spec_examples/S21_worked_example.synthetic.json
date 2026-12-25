@@ -1,0 +1,998 @@
+{
+  "_label": "SYNTHETIC EXAMPLE. Invented diseases, genes, counts and identifiers; no real patient data; not for any clinical use. Research use only.",
+  "landscape": {
+    "input": {
+      "node": "indication_landscape",
+      "case_id": "SYNTH-CASE-0001",
+      "mode": "case",
+      "as_of": "2026-12-23",
+      "params": {
+        "max_candidates": 3,
+        "us_designations": true,
+        "eu_designations": false,
+        "treatable_seed": true,
+        "drugcentral": false
+      },
+      "candidates": [
+        {
+          "rank": 1,
+          "origin": "S05",
+          "disease": {
+            "id": "SYNTH:DIS_A",
+            "label": "Synthetic vitamin-responsive disorder A"
+          },
+          "genes": [
+            {
+              "ensembl": "SYNTH:GENE_A",
+              "symbol": "GENE_A"
+            }
+          ],
+          "moi": "AR"
+        },
+        {
+          "rank": 2,
+          "origin": "S05",
+          "disease": {
+            "id": "SYNTH:DIS_B",
+            "label": "Synthetic channelopathy B"
+          },
+          "genes": [
+            {
+              "ensembl": "SYNTH:GENE_B",
+              "symbol": "GENE_B"
+            }
+          ],
+          "moi": "AD"
+        },
+        {
+          "rank": 3,
+          "origin": "S08",
+          "disease": {
+            "id": "SYNTH:DIS_C_GROUP",
+            "label": "Synthetic syndrome group C"
+          },
+          "genes": [],
+          "moi": "unknown"
+        }
+      ]
+    },
+    "outputs": [
+      {
+        "node": "indication_landscape",
+        "status": "SUCCEEDED",
+        "as_of": "2026-12-23",
+        "asof_mode": "live",
+        "candidate": {
+          "rank": 1,
+          "disease": {
+            "id": "SYNTH:DIS_A",
+            "label": "Synthetic vitamin-responsive disorder A"
+          },
+          "genes": [
+            "GENE_A"
+          ]
+        },
+        "mapping": {
+          "status": "exact",
+          "orpha": [
+            "SYNTH:ORPHA_1001"
+          ],
+          "mondo": [
+            "SYNTH:MONDO_A"
+          ],
+          "via": [
+            "orphadata_alignment"
+          ]
+        },
+        "epidemiology": {
+          "status": "ASSESSED",
+          "release": "SYNTHETIC-2026-12",
+          "rows": [
+            {
+              "type": "Point prevalence",
+              "class": "1-9/100,000",
+              "geography": "Worldwide",
+              "avg_per_100k": null,
+              "validated": true
+            }
+          ],
+          "band_per_100k": {
+            "low": 1.0,
+            "high": 9.0
+          }
+        },
+        "literature": {
+          "status": "ASSESSED",
+          "n_pubmed_tiab": 640,
+          "n_open_targets": 700,
+          "discordant": false,
+          "query": "\"synthetic vitamin-responsive disorder a\"[tiab]"
+        },
+        "trials": {
+          "status": "ASSESSED",
+          "by_key": [
+            {
+              "kind": "disease_terms",
+              "query_area": "condition",
+              "query": "Synthetic vitamin-responsive disorder A",
+              "n_total": 0,
+              "n_interventional": 0
+            },
+            {
+              "kind": "gene_symbol",
+              "query_area": "all_fields",
+              "query": "GENE_A",
+              "n_total": 1,
+              "n_interventional": 0
+            }
+          ],
+          "union_n": 1,
+          "status_counts": {
+            "COMPLETED": 1
+          },
+          "phase_counts": {
+            "NA": 1
+          },
+          "lower_bound": true,
+          "existence_only": false,
+          "nct_ids": [
+            "SYNTH:NCT_0001"
+          ]
+        },
+        "designations": {
+          "us": {
+            "status": "ASSESSED",
+            "n_designations": 0,
+            "n_with_approved_product": 0,
+            "match_level_counts": {
+              "M1": 0,
+              "M2": 0,
+              "M3": 0
+            },
+            "snapshot": {
+              "exported": "2026-12-20",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          },
+          "eu": {
+            "status": "NOT_ASSESSED_LICENCE",
+            "n_designations": null,
+            "n_with_approved_product": null,
+            "match_level_counts": null
+          }
+        },
+        "therapy_triage": {
+          "status": "THERAPY_FOUND",
+          "rows": [
+            {
+              "match_level": "M1",
+              "kind": "treatable_list",
+              "source": "treatable_seed",
+              "pointer": "SYNTH:TID_ROW_07",
+              "source_level": "SYNTH-2",
+              "scope_text": "seed literature search ended 2021-01",
+              "source_date": "2021-01"
+            }
+          ],
+          "scope": {
+            "sources": [
+              "fda_oopd_approved_products",
+              "open_targets_drug_rows",
+              "treatable_seed"
+            ],
+            "searched_on": "2026-12-23"
+          },
+          "manifestation_directed": "NOT_ASSESSED"
+        },
+        "maturity": {
+          "inputs": {
+            "orphanet_gene_association": true
+          },
+          "stratum": "K4",
+          "rule_id": "K4.therapy_recorded",
+          "off_sequence": true,
+          "floor_only": false,
+          "rungs": {
+            "pub": true,
+            "trial": false,
+            "designation": false,
+            "therapy": true
+          }
+        },
+        "coverage": [
+          {
+            "component": "epidemiology",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "literature",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "trials",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "designations_us",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "therapy_triage",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "designations_eu",
+            "status": "NOT_ASSESSED_LICENCE"
+          }
+        ],
+        "abstentions": [],
+        "resources": [
+          {
+            "name": "orphadata_science",
+            "version": "SYNTHETIC-2026-12",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "B",
+            "asof_support": "exact",
+            "endpoint": "local index built from the release files",
+            "released": "2026-12"
+          },
+          {
+            "name": "clinicaltrials_gov_api_v2",
+            "version": "live",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "B",
+            "asof_support": "approximate",
+            "endpoint": "GET /api/v2/studies"
+          },
+          {
+            "name": "fda_oopd_snapshot",
+            "version": "SYNTHETIC-export-2026-12-20",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "D",
+            "asof_support": "approximate",
+            "endpoint": "periodic export of the search results"
+          },
+          {
+            "name": "pubmed_eutils",
+            "version": "live",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "B",
+            "asof_support": "approximate",
+            "endpoint": "esearch.fcgi db=pubmed"
+          },
+          {
+            "name": "open_targets_platform",
+            "version": "SYNTHETIC-26.09",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "A",
+            "asof_support": "exact",
+            "endpoint": "POST /api/v4/graphql"
+          },
+          {
+            "name": "treatable_seed",
+            "version": "SYNTHETIC-seed-2021-01",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "B",
+            "asof_support": "exact",
+            "endpoint": "versioned table in the repository",
+            "released": "2021-01"
+          }
+        ],
+        "outbound_queries": [
+          {
+            "resource": "pubmed_eutils",
+            "key_kind": "disease_term",
+            "value": "Synthetic vitamin-responsive disorder A"
+          },
+          {
+            "resource": "clinicaltrials_gov_api_v2",
+            "key_kind": "disease_term",
+            "value": "Synthetic vitamin-responsive disorder A"
+          },
+          {
+            "resource": "clinicaltrials_gov_api_v2",
+            "key_kind": "gene_symbol",
+            "value": "GENE_A"
+          },
+          {
+            "resource": "open_targets_platform",
+            "key_kind": "disease_id",
+            "value": "SYNTH:MONDO_A"
+          }
+        ],
+        "risk_ledger": {
+          "stage": "S21",
+          "guarantee": "none",
+          "stratum": "K4",
+          "n_cal": null,
+          "alpha_spent": null
+        },
+        "ruo": "Research use only; not a treatment recommendation.",
+        "unmet_need_statement": "1 record(s) naming a therapy for Synthetic vitamin-responsive disorder A were found in treatable_seed (match levels: M1). They are listed with sources and dates, not as advice; whether any applies to a person is outside this platform's scope. Research use only; not a treatment recommendation.",
+        "stop_rule": {
+          "outcome": "proceed_with_context",
+          "reasons": [
+            "THERAPY_RECORDED"
+          ]
+        },
+        "handoff": {
+          "s09": {
+            "stratum": "K4",
+            "stop_outcome": "proceed_with_context"
+          },
+          "s15": {
+            "snapshot_id": "SYNTH-SNAP-0001",
+            "therapy_rows": 1
+          },
+          "l1": {
+            "knowledge_maturity_stratum": "K4"
+          }
+        }
+      },
+      {
+        "node": "indication_landscape",
+        "status": "SUCCEEDED",
+        "as_of": "2026-12-23",
+        "asof_mode": "live",
+        "candidate": {
+          "rank": 2,
+          "disease": {
+            "id": "SYNTH:DIS_B",
+            "label": "Synthetic channelopathy B"
+          },
+          "genes": [
+            "GENE_B"
+          ]
+        },
+        "mapping": {
+          "status": "exact",
+          "orpha": [
+            "SYNTH:ORPHA_2001"
+          ],
+          "mondo": [
+            "SYNTH:MONDO_B"
+          ],
+          "via": [
+            "orphadata_alignment",
+            "open_targets_dbxref"
+          ]
+        },
+        "epidemiology": {
+          "status": "ASSESSED",
+          "release": "SYNTHETIC-2026-12",
+          "rows": [
+            {
+              "type": "Prevalence at birth",
+              "class": "1-9/1,000,000",
+              "geography": "Worldwide",
+              "avg_per_100k": null,
+              "validated": false
+            }
+          ],
+          "band_per_100k": {
+            "low": 0.1,
+            "high": 0.9
+          }
+        },
+        "literature": {
+          "status": "ASSESSED",
+          "n_pubmed_tiab": 310,
+          "n_open_targets": 330,
+          "discordant": false,
+          "query": "\"synthetic channelopathy b\"[tiab]"
+        },
+        "trials": {
+          "status": "ASSESSED",
+          "by_key": [
+            {
+              "kind": "disease_terms",
+              "query_area": "condition",
+              "query": "Synthetic channelopathy B",
+              "n_total": 3,
+              "n_interventional": 2
+            },
+            {
+              "kind": "gene_symbol",
+              "query_area": "all_fields",
+              "query": "GENE_B",
+              "n_total": 5,
+              "n_interventional": 2
+            }
+          ],
+          "union_n": 6,
+          "status_counts": {
+            "COMPLETED": 2,
+            "RECRUITING": 1,
+            "ACTIVE_NOT_RECRUITING": 2,
+            "TERMINATED": 1
+          },
+          "phase_counts": {
+            "PHASE1": 1,
+            "PHASE2": 1,
+            "NA": 4
+          },
+          "lower_bound": true,
+          "existence_only": false,
+          "nct_ids": [
+            "SYNTH:NCT_0101",
+            "SYNTH:NCT_0102",
+            "SYNTH:NCT_0103",
+            "SYNTH:NCT_0104",
+            "SYNTH:NCT_0105",
+            "SYNTH:NCT_0106"
+          ]
+        },
+        "designations": {
+          "us": {
+            "status": "ASSESSED",
+            "n_designations": 3,
+            "n_with_approved_product": 0,
+            "match_level_counts": {
+              "M1": 1,
+              "M2": 1,
+              "M3": 1
+            },
+            "snapshot": {
+              "exported": "2026-12-20",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          },
+          "eu": {
+            "status": "NOT_ASSESSED_LICENCE",
+            "n_designations": null,
+            "n_with_approved_product": null,
+            "match_level_counts": null
+          }
+        },
+        "therapy_triage": {
+          "status": "NO_THERAPY_FOUND_IN_SCOPE",
+          "rows": [],
+          "scope": {
+            "sources": [
+              "fda_oopd_approved_products",
+              "open_targets_drug_rows",
+              "treatable_seed"
+            ],
+            "searched_on": "2026-12-23"
+          },
+          "manifestation_directed": "NOT_ASSESSED"
+        },
+        "maturity": {
+          "inputs": {
+            "orphanet_gene_association": true
+          },
+          "stratum": "K3",
+          "rule_id": "K3.designated",
+          "off_sequence": false,
+          "floor_only": false,
+          "rungs": {
+            "pub": true,
+            "trial": true,
+            "designation": true,
+            "therapy": false
+          }
+        },
+        "coverage": [
+          {
+            "component": "epidemiology",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "literature",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "trials",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "designations_us",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "therapy_triage",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "designations_eu",
+            "status": "NOT_ASSESSED_LICENCE"
+          }
+        ],
+        "abstentions": [],
+        "resources": [
+          {
+            "name": "orphadata_science",
+            "version": "SYNTHETIC-2026-12",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "B",
+            "asof_support": "exact",
+            "endpoint": "local index built from the release files",
+            "released": "2026-12"
+          },
+          {
+            "name": "clinicaltrials_gov_api_v2",
+            "version": "live",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "B",
+            "asof_support": "approximate",
+            "endpoint": "GET /api/v2/studies"
+          },
+          {
+            "name": "fda_oopd_snapshot",
+            "version": "SYNTHETIC-export-2026-12-20",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "D",
+            "asof_support": "approximate",
+            "endpoint": "periodic export of the search results"
+          },
+          {
+            "name": "pubmed_eutils",
+            "version": "live",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "B",
+            "asof_support": "approximate",
+            "endpoint": "esearch.fcgi db=pubmed"
+          },
+          {
+            "name": "open_targets_platform",
+            "version": "SYNTHETIC-26.09",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "A",
+            "asof_support": "exact",
+            "endpoint": "POST /api/v4/graphql"
+          },
+          {
+            "name": "treatable_seed",
+            "version": "SYNTHETIC-seed-2021-01",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "B",
+            "asof_support": "exact",
+            "endpoint": "versioned table in the repository",
+            "released": "2021-01"
+          }
+        ],
+        "outbound_queries": [
+          {
+            "resource": "pubmed_eutils",
+            "key_kind": "disease_term",
+            "value": "Synthetic channelopathy B"
+          },
+          {
+            "resource": "clinicaltrials_gov_api_v2",
+            "key_kind": "disease_term",
+            "value": "Synthetic channelopathy B"
+          },
+          {
+            "resource": "clinicaltrials_gov_api_v2",
+            "key_kind": "gene_symbol",
+            "value": "GENE_B"
+          },
+          {
+            "resource": "open_targets_platform",
+            "key_kind": "disease_id",
+            "value": "SYNTH:MONDO_B"
+          }
+        ],
+        "risk_ledger": {
+          "stage": "S21",
+          "guarantee": "none",
+          "stratum": "K3",
+          "n_cal": null,
+          "alpha_spent": null
+        },
+        "ruo": "Research use only; not a treatment recommendation.",
+        "unmet_need_statement": "No disease-specific therapy was found for Synthetic channelopathy B in the sources searched on 2026-12-23 (fda_oopd_approved_products, open_targets_drug_rows, treatable_seed). This does not show that none exists: supportive care, off-label use, manifestation-directed treatments and therapies outside these sources are not covered. Research use only; not a treatment recommendation.",
+        "stop_rule": {
+          "outcome": "proceed",
+          "reasons": []
+        },
+        "handoff": {
+          "s09": {
+            "stratum": "K3",
+            "stop_outcome": "proceed"
+          },
+          "s15": {
+            "snapshot_id": "SYNTH-SNAP-0002",
+            "therapy_rows": 0
+          },
+          "l1": {
+            "knowledge_maturity_stratum": "K3"
+          }
+        }
+      },
+      {
+        "node": "indication_landscape",
+        "status": "ABSTAINED",
+        "as_of": "2026-12-23",
+        "asof_mode": "live",
+        "candidate": {
+          "rank": 3,
+          "disease": {
+            "id": "SYNTH:DIS_C_GROUP",
+            "label": "Synthetic syndrome group C"
+          },
+          "genes": []
+        },
+        "mapping": {
+          "status": "ambiguous",
+          "orpha": [
+            "SYNTH:ORPHA_3001",
+            "SYNTH:ORPHA_3002"
+          ],
+          "mondo": [],
+          "via": [
+            "orphadata_alignment",
+            "open_targets_dbxref"
+          ]
+        },
+        "stop_rule": {
+          "outcome": "stop_for_review",
+          "reasons": [
+            "AMBIGUOUS_MAPPING"
+          ]
+        },
+        "coverage": [
+          {
+            "component": "disease_mapping",
+            "status": "NOT_ASSESSABLE"
+          }
+        ],
+        "abstentions": [
+          {
+            "reason": "ambiguous_mapping",
+            "code": "MAPPING_AMBIGUOUS",
+            "message": "Disease mapping is ambiguous for Synthetic syndrome group C: 2 candidate identifiers fit (SYNTH:ORPHA_3001, SYNTH:ORPHA_3002). This platform has not chosen between them, so disease-level counts, designations and therapy lookup are not shown. Pick one identifier to continue; the evidence that would resolve this is listed below. Research use only; not a treatment recommendation.",
+            "resolves_with": [
+              {
+                "action": "researcher chooses one identifier from the candidate list"
+              },
+              {
+                "action": "subtype-defining evidence named by the source (gene-level or phenotype-level distinction)",
+                "quantity": "one confirmed subtype"
+              }
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "name": "orphadata_science",
+            "version": "SYNTHETIC-2026-12",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "B",
+            "asof_support": "exact",
+            "endpoint": "local index built from the release files",
+            "released": "2026-12"
+          },
+          {
+            "name": "open_targets_platform",
+            "version": "SYNTHETIC-26.09",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "A",
+            "asof_support": "exact",
+            "endpoint": "POST /api/v4/graphql"
+          }
+        ],
+        "outbound_queries": [
+          {
+            "resource": "open_targets_platform",
+            "key_kind": "disease_term",
+            "value": "Synthetic syndrome group C"
+          }
+        ],
+        "risk_ledger": {
+          "stage": "S21",
+          "guarantee": "none",
+          "stratum": null,
+          "n_cal": null,
+          "alpha_spent": null
+        },
+        "handoff": {
+          "s09": {
+            "stratum": null,
+            "stop_outcome": "stop_for_review"
+          }
+        },
+        "ruo": "Research use only; not a treatment recommendation."
+      }
+    ]
+  },
+  "population": {
+    "input": {
+      "node": "addressable_population",
+      "case_id": "SYNTH-CASE-0001",
+      "as_of": "2026-12-23",
+      "targets": [
+        {
+          "gene": {
+            "ensembl": "SYNTH:GENE_B",
+            "symbol": "GENE_B"
+          },
+          "disease": {
+            "id": "SYNTH:DIS_B",
+            "label": "Synthetic channelopathy B"
+          },
+          "s09": {
+            "decision": "proceed_with_flags",
+            "mechanism_set": [
+              "GoF"
+            ],
+            "modalities_supported": [
+              "allele_selective_reduction"
+            ]
+          },
+          "variants": [
+            {
+              "id": "SYNTH-VAR-1",
+              "consequence": "missense_variant"
+            }
+          ]
+        },
+        {
+          "gene": {
+            "ensembl": "SYNTH:GENE_D",
+            "symbol": "GENE_D"
+          },
+          "disease": {
+            "id": "SYNTH:DIS_D",
+            "label": "Synthetic disorder D"
+          },
+          "s09": {
+            "decision": "proceed",
+            "mechanism_set": [
+              "LoF"
+            ],
+            "modalities_supported": [
+              "augment_or_replace"
+            ]
+          },
+          "variants": [
+            {
+              "id": "SYNTH-VAR-2",
+              "consequence": "frameshift_variant"
+            }
+          ]
+        },
+        {
+          "gene": {
+            "ensembl": "SYNTH:GENE_E",
+            "symbol": "GENE_E"
+          },
+          "disease": {
+            "id": "SYNTH:DIS_E",
+            "label": "Synthetic disorder E"
+          },
+          "s09": {
+            "decision": "proceed_with_flags",
+            "mechanism_set": [
+              "GoF"
+            ],
+            "modalities_supported": [
+              "allele_selective_reduction"
+            ]
+          },
+          "variants": [
+            {
+              "id": "SYNTH-VAR-3",
+              "consequence": "missense_variant"
+            }
+          ]
+        }
+      ]
+    },
+    "outputs": [
+      {
+        "node": "addressable_population",
+        "status": "SUCCEEDED",
+        "as_of": "2026-12-23",
+        "target": {
+          "gene": "GENE_B",
+          "disease": "SYNTH:DIS_B"
+        },
+        "group_definition": "variant",
+        "counts": {
+          "status": "ASSESSED",
+          "unit": "independent_reported_observations",
+          "lower_bound": true,
+          "n_variant_observations": 4,
+          "n_group_variants": 11,
+          "sources": [
+            {
+              "name": "clinvar_gene_list",
+              "retrieved_utc": "2026-12-23T10:00:00Z"
+            }
+          ]
+        },
+        "frame": {
+          "label": "cluster",
+          "rule_id": "F2.some_observations",
+          "basis": "observed_count"
+        },
+        "message": "Frame label: cluster (rule F2.some_observations). Lower-bound count of independent reported observations for the exact variant: 4 in clinvar_gene_list on 2026-12-23. Absence from these sources does not show that no one else carries it. Research use only; not a treatment recommendation.",
+        "coverage": [
+          {
+            "component": "gene_level_list",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "local_join",
+            "status": "ASSESSED"
+          }
+        ],
+        "abstentions": [],
+        "resources": [
+          {
+            "name": "clinvar_eutils",
+            "version": "live",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "B",
+            "asof_support": "approximate",
+            "endpoint": "esearch and esummary, db=clinvar"
+          }
+        ],
+        "outbound_queries": [
+          {
+            "resource": "clinvar_eutils",
+            "key_kind": "gene_symbol",
+            "value": "GENE_B"
+          }
+        ],
+        "risk_ledger": {
+          "stage": "S21",
+          "guarantee": "none",
+          "stratum": null,
+          "n_cal": null,
+          "alpha_spent": null
+        },
+        "ruo": "Research use only; not a treatment recommendation.",
+        "hints": [
+          {
+            "code": "HAPLOSPECIFIC_MAY_WIDEN_POOL",
+            "refs": [
+              "UDL-04386",
+              "UDL-06276"
+            ]
+          }
+        ]
+      },
+      {
+        "node": "addressable_population",
+        "status": "SUCCEEDED",
+        "as_of": "2026-12-23",
+        "target": {
+          "gene": "GENE_D",
+          "disease": "SYNTH:DIS_D"
+        },
+        "group_definition": "mechanism_group",
+        "counts": {
+          "status": "ASSESSED",
+          "unit": "independent_reported_observations",
+          "lower_bound": true,
+          "n_variant_observations": 0,
+          "n_group_variants": 14,
+          "sources": [
+            {
+              "name": "clinvar_gene_list",
+              "retrieved_utc": "2026-12-23T10:00:00Z"
+            }
+          ]
+        },
+        "frame": {
+          "label": "broader",
+          "rule_id": "F3.many_observations",
+          "basis": "observed_count"
+        },
+        "message": "Frame label: broader (rule F3.many_observations). Lower-bound count of independent reported observations for the mechanism group (distinct pathogenic or likely pathogenic variants with the same predicted consequence): 14 in clinvar_gene_list on 2026-12-23. Absence from these sources does not show that no one else carries it. Research use only; not a treatment recommendation.",
+        "coverage": [
+          {
+            "component": "gene_level_list",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "local_join",
+            "status": "ASSESSED"
+          }
+        ],
+        "abstentions": [],
+        "resources": [
+          {
+            "name": "clinvar_eutils",
+            "version": "live",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "B",
+            "asof_support": "approximate",
+            "endpoint": "esearch and esummary, db=clinvar"
+          }
+        ],
+        "outbound_queries": [
+          {
+            "resource": "clinvar_eutils",
+            "key_kind": "gene_symbol",
+            "value": "GENE_D"
+          }
+        ],
+        "risk_ledger": {
+          "stage": "S21",
+          "guarantee": "none",
+          "stratum": null,
+          "n_cal": null,
+          "alpha_spent": null
+        },
+        "ruo": "Research use only; not a treatment recommendation."
+      },
+      {
+        "node": "addressable_population",
+        "status": "SUCCEEDED",
+        "as_of": "2026-12-23",
+        "target": {
+          "gene": "GENE_E",
+          "disease": "SYNTH:DIS_E"
+        },
+        "group_definition": "variant",
+        "counts": {
+          "status": "ASSESSED",
+          "unit": "independent_reported_observations",
+          "lower_bound": true,
+          "n_variant_observations": 0,
+          "n_group_variants": 3,
+          "sources": [
+            {
+              "name": "clinvar_gene_list",
+              "retrieved_utc": "2026-12-23T10:00:00Z"
+            }
+          ]
+        },
+        "frame": {
+          "label": "individualized",
+          "rule_id": "F1.few_observations",
+          "basis": "absence_in_scope"
+        },
+        "message": "Frame label: individualized (rule F1.few_observations). Lower-bound count of independent reported observations for the exact variant: 0 in clinvar_gene_list on 2026-12-23. Absence from these sources does not show that no one else carries it. Research use only; not a treatment recommendation.",
+        "coverage": [
+          {
+            "component": "gene_level_list",
+            "status": "ASSESSED"
+          },
+          {
+            "component": "local_join",
+            "status": "ASSESSED"
+          }
+        ],
+        "abstentions": [],
+        "resources": [
+          {
+            "name": "clinvar_eutils",
+            "version": "live",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "licence_class": "B",
+            "asof_support": "approximate",
+            "endpoint": "esearch and esummary, db=clinvar"
+          }
+        ],
+        "outbound_queries": [
+          {
+            "resource": "clinvar_eutils",
+            "key_kind": "gene_symbol",
+            "value": "GENE_E"
+          }
+        ],
+        "risk_ledger": {
+          "stage": "S21",
+          "guarantee": "none",
+          "stratum": null,
+          "n_cal": null,
+          "alpha_spent": null
+        },
+        "ruo": "Research use only; not a treatment recommendation.",
+        "hints": [
+          {
+            "code": "HAPLOSPECIFIC_MAY_WIDEN_POOL",
+            "refs": [
+              "UDL-04386",
+              "UDL-06276"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

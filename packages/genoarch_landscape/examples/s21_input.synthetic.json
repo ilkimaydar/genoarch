@@ -1,0 +1,140 @@
+{
+  "_label": "SYNTHETIC, not a real person. Invented diseases, genes, counts and identifiers; no real patient data; not for any clinical use. Research use only.",
+  "landscape": {
+    "as_of": "2026-12-23",
+    "candidates": [
+      {
+        "disease": {
+          "id": "SYNTH:DIS_A",
+          "label": "Synthetic vitamin-responsive disorder A"
+        },
+        "genes": [
+          {
+            "ensembl": "SYNTH:GENE_A",
+            "symbol": "GENE_A"
+          }
+        ],
+        "moi": "AR",
+        "origin": "S05",
+        "rank": 1
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_B",
+          "label": "Synthetic channelopathy B"
+        },
+        "genes": [
+          {
+            "ensembl": "SYNTH:GENE_B",
+            "symbol": "GENE_B"
+          }
+        ],
+        "moi": "AD",
+        "origin": "S05",
+        "rank": 2
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_C_GROUP",
+          "label": "Synthetic syndrome group C"
+        },
+        "genes": [],
+        "moi": "unknown",
+        "origin": "S08",
+        "rank": 3
+      }
+    ],
+    "case_id": "SYNTH-CASE-0001",
+    "mode": "case",
+    "node": "indication_landscape",
+    "params": {
+      "drugcentral": false,
+      "eu_designations": false,
+      "max_candidates": 3,
+      "treatable_seed": true,
+      "us_designations": true
+    }
+  },
+  "population": {
+    "as_of": "2026-12-23",
+    "case_id": "SYNTH-CASE-0001",
+    "node": "addressable_population",
+    "targets": [
+      {
+        "disease": {
+          "id": "SYNTH:DIS_B",
+          "label": "Synthetic channelopathy B"
+        },
+        "gene": {
+          "ensembl": "SYNTH:GENE_B",
+          "symbol": "GENE_B"
+        },
+        "s09": {
+          "decision": "proceed_with_flags",
+          "mechanism_set": [
+            "GoF"
+          ],
+          "modalities_supported": [
+            "allele_selective_reduction"
+          ]
+        },
+        "variants": [
+          {
+            "consequence": "missense_variant",
+            "id": "SYNTH-VAR-1"
+          }
+        ]
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_D",
+          "label": "Synthetic disorder D"
+        },
+        "gene": {
+          "ensembl": "SYNTH:GENE_D",
+          "symbol": "GENE_D"
+        },
+        "s09": {
+          "decision": "proceed",
+          "mechanism_set": [
+            "LoF"
+          ],
+          "modalities_supported": [
+            "augment_or_replace"
+          ]
+        },
+        "variants": [
+          {
+            "consequence": "frameshift_variant",
+            "id": "SYNTH-VAR-2"
+          }
+        ]
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_E",
+          "label": "Synthetic disorder E"
+        },
+        "gene": {
+          "ensembl": "SYNTH:GENE_E",
+          "symbol": "GENE_E"
+        },
+        "s09": {
+          "decision": "proceed_with_flags",
+          "mechanism_set": [
+            "GoF"
+          ],
+          "modalities_supported": [
+            "allele_selective_reduction"
+          ]
+        },
+        "variants": [
+          {
+            "consequence": "missense_variant",
+            "id": "SYNTH-VAR-3"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+# These five files are the spec SYNTHETIC reference examples, copied unchanged. They keep the spec author style and are not linted to the repository style.
+[lint]
+select = []

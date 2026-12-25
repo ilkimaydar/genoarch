@@ -1,0 +1,584 @@
+{
+  "_label": "SYNTHETIC replay fixture. Invented answers of invented sources, not read from any service; not a real person; research use only.",
+  "alignments": [
+    {
+      "from": "SYNTH:DIS_A",
+      "relation": "exact",
+      "to": "SYNTH:ORPHA_1001",
+      "via": "orphadata_alignment"
+    },
+    {
+      "from": "SYNTH:DIS_A",
+      "relation": "exact",
+      "to": "SYNTH:MONDO_A",
+      "via": "orphadata_alignment"
+    },
+    {
+      "from": "SYNTH:DIS_B",
+      "relation": "exact",
+      "to": "SYNTH:ORPHA_2001",
+      "via": "orphadata_alignment"
+    },
+    {
+      "from": "SYNTH:DIS_B",
+      "relation": "exact",
+      "to": "SYNTH:MONDO_B",
+      "via": "open_targets_dbxref"
+    },
+    {
+      "from": "SYNTH:DIS_C_GROUP",
+      "relation": "exact",
+      "to": "SYNTH:ORPHA_3001",
+      "via": "orphadata_alignment"
+    },
+    {
+      "from": "SYNTH:DIS_C_GROUP",
+      "relation": "exact",
+      "to": "SYNTH:ORPHA_3002",
+      "via": "open_targets_dbxref"
+    }
+  ],
+  "clinicaltrials": {
+    "all_fields|GENE_A": [
+      {
+        "first_posted": "2019-06-01",
+        "interventional": false,
+        "nct_id": "SYNTH:NCT_0001",
+        "phase": "NA",
+        "status": "COMPLETED"
+      }
+    ],
+    "all_fields|GENE_B": [
+      {
+        "first_posted": "2021-09-10",
+        "interventional": true,
+        "nct_id": "SYNTH:NCT_0102",
+        "phase": "PHASE1",
+        "status": "RECRUITING"
+      },
+      {
+        "first_posted": "2022-05-20",
+        "interventional": true,
+        "nct_id": "SYNTH:NCT_0103",
+        "phase": "PHASE2",
+        "status": "ACTIVE_NOT_RECRUITING"
+      },
+      {
+        "first_posted": "2018-01-15",
+        "interventional": false,
+        "nct_id": "SYNTH:NCT_0104",
+        "phase": "NA",
+        "status": "COMPLETED"
+      },
+      {
+        "first_posted": "2023-08-01",
+        "interventional": false,
+        "nct_id": "SYNTH:NCT_0105",
+        "phase": "NA",
+        "status": "ACTIVE_NOT_RECRUITING"
+      },
+      {
+        "first_posted": "2024-11-30",
+        "interventional": false,
+        "nct_id": "SYNTH:NCT_0106",
+        "phase": "NA",
+        "status": "TERMINATED"
+      }
+    ],
+    "condition|Synthetic channelopathy B": [
+      {
+        "first_posted": "2015-03-01",
+        "interventional": false,
+        "nct_id": "SYNTH:NCT_0101",
+        "phase": "NA",
+        "status": "COMPLETED"
+      },
+      {
+        "first_posted": "2021-09-10",
+        "interventional": true,
+        "nct_id": "SYNTH:NCT_0102",
+        "phase": "PHASE1",
+        "status": "RECRUITING"
+      },
+      {
+        "first_posted": "2022-05-20",
+        "interventional": true,
+        "nct_id": "SYNTH:NCT_0103",
+        "phase": "PHASE2",
+        "status": "ACTIVE_NOT_RECRUITING"
+      }
+    ],
+    "condition|Synthetic vitamin-responsive disorder A": []
+  },
+  "clinvar": {
+    "GENE_B": {
+      "rows": [
+        {
+          "classification": "pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_0",
+          "variant_id": "SYNTH-VAR-1"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_1",
+          "variant_id": "SYNTH-VAR-1"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_2",
+          "variant_id": "SYNTH-VAR-1"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_3",
+          "variant_id": "SYNTH-VAR-1"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_G01",
+          "variant_id": "SYNTH-CV-B-01"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_G02",
+          "variant_id": "SYNTH-CV-B-02"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_G03",
+          "variant_id": "SYNTH-CV-B-03"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_G04",
+          "variant_id": "SYNTH-CV-B-04"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_G05",
+          "variant_id": "SYNTH-CV-B-05"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_G06",
+          "variant_id": "SYNTH-CV-B-06"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_G07",
+          "variant_id": "SYNTH-CV-B-07"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_G08",
+          "variant_id": "SYNTH-CV-B-08"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_G09",
+          "variant_id": "SYNTH-CV-B-09"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_G10",
+          "variant_id": "SYNTH-CV-B-10"
+        },
+        {
+          "classification": "uncertain_significance",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_B_U1",
+          "variant_id": "SYNTH-CV-B-U1"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "stop_gained",
+          "record_id": "SYNTH:SCV_B_N1",
+          "variant_id": "SYNTH-CV-B-N1"
+        }
+      ],
+      "truncated": false
+    },
+    "GENE_D": {
+      "rows": [
+        {
+          "classification": "pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G01",
+          "variant_id": "SYNTH-CV-D-01"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G02",
+          "variant_id": "SYNTH-CV-D-02"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G03",
+          "variant_id": "SYNTH-CV-D-03"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G04",
+          "variant_id": "SYNTH-CV-D-04"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G05",
+          "variant_id": "SYNTH-CV-D-05"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G06",
+          "variant_id": "SYNTH-CV-D-06"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G07",
+          "variant_id": "SYNTH-CV-D-07"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G08",
+          "variant_id": "SYNTH-CV-D-08"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G09",
+          "variant_id": "SYNTH-CV-D-09"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G10",
+          "variant_id": "SYNTH-CV-D-10"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G11",
+          "variant_id": "SYNTH-CV-D-11"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G12",
+          "variant_id": "SYNTH-CV-D-12"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G13",
+          "variant_id": "SYNTH-CV-D-13"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_G14",
+          "variant_id": "SYNTH-CV-D-14"
+        },
+        {
+          "classification": "uncertain_significance",
+          "consequence": "frameshift_variant",
+          "record_id": "SYNTH:SCV_D_U1",
+          "variant_id": "SYNTH-CV-D-U1"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "stop_gained",
+          "record_id": "SYNTH:SCV_D_N1",
+          "variant_id": "SYNTH-CV-D-N1"
+        }
+      ],
+      "truncated": false
+    },
+    "GENE_E": {
+      "rows": [
+        {
+          "classification": "pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_E_G01",
+          "variant_id": "SYNTH-CV-E-01"
+        },
+        {
+          "classification": "likely_pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_E_G02",
+          "variant_id": "SYNTH-CV-E-02"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_E_G03",
+          "variant_id": "SYNTH-CV-E-03"
+        },
+        {
+          "classification": "uncertain_significance",
+          "consequence": "missense_variant",
+          "record_id": "SYNTH:SCV_E_U1",
+          "variant_id": "SYNTH-CV-E-U1"
+        },
+        {
+          "classification": "pathogenic",
+          "consequence": "stop_gained",
+          "record_id": "SYNTH:SCV_E_N1",
+          "variant_id": "SYNTH-CV-E-N1"
+        }
+      ],
+      "truncated": false
+    }
+  },
+  "fixture_id": "S21-REPLAY-SYNTH-0001",
+  "known_ids": [
+    "SYNTH:DIS_A",
+    "SYNTH:DIS_B",
+    "SYNTH:DIS_C_GROUP"
+  ],
+  "ontology": {
+    "manifestation_of": {
+      "SYNTH:ORPHA_M201": [
+        "SYNTH:ORPHA_2001"
+      ]
+    },
+    "parents": {
+      "SYNTH:ORPHA_2001": [
+        "SYNTH:ORPHA_G200"
+      ]
+    }
+  },
+  "oopd": {
+    "exported": "2026-12-20",
+    "rows": [
+      {
+        "approved": null,
+        "designated": "2019-03-01",
+        "row_id": "SYNTH:OOPD_1",
+        "text": "Synthetic channelopathy B"
+      },
+      {
+        "approved": null,
+        "designated": "2021-07-15",
+        "row_id": "SYNTH:OOPD_2",
+        "text": "Synthetic channelopathy group"
+      },
+      {
+        "approved": null,
+        "designated": "2024-02-10",
+        "row_id": "SYNTH:OOPD_3",
+        "text": "Cardiac complication of synthetic channelopathy B"
+      },
+      {
+        "approved": "2023-04-01",
+        "designated": "2020-01-05",
+        "row_id": "SYNTH:OOPD_4",
+        "text": "Synthetic disorder Z"
+      }
+    ],
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "synonyms": {
+      "cardiac complication of synthetic channelopathy b": [
+        "SYNTH:ORPHA_M201"
+      ],
+      "synthetic channelopathy b": [
+        "SYNTH:ORPHA_2001"
+      ],
+      "synthetic channelopathy group": [
+        "SYNTH:ORPHA_G200"
+      ],
+      "synthetic disorder z": [
+        "SYNTH:ORPHA_9001"
+      ]
+    }
+  },
+  "open_targets_drugs": {
+    "SYNTH:MONDO_A": [],
+    "SYNTH:MONDO_B": [
+      {
+        "disease_id": "SYNTH:MONDO_B",
+        "row_id": "SYNTH:OT_ROW_1",
+        "stage": "PHASE_2"
+      }
+    ]
+  },
+  "open_targets_literature": {
+    "SYNTH:MONDO_A": 700,
+    "SYNTH:MONDO_B": 330
+  },
+  "open_targets_xrefs": {
+    "Synthetic syndrome group C": []
+  },
+  "orphadata_releases": [
+    {
+      "epidemiology": {
+        "SYNTH:ORPHA_1001": [
+          {
+            "avg_per_100k": null,
+            "class": "1-9/100,000",
+            "geography": "Worldwide",
+            "type": "Point prevalence",
+            "validated": true
+          }
+        ],
+        "SYNTH:ORPHA_2001": [
+          {
+            "avg_per_100k": null,
+            "class": "Unknown",
+            "geography": "Worldwide",
+            "type": "Prevalence at birth",
+            "validated": false
+          }
+        ]
+      },
+      "gene_association": {
+        "SYNTH:ORPHA_1001": true,
+        "SYNTH:ORPHA_2001": true
+      },
+      "released": "2026-07",
+      "version": "SYNTHETIC-2026-07"
+    },
+    {
+      "epidemiology": {
+        "SYNTH:ORPHA_1001": [
+          {
+            "avg_per_100k": null,
+            "class": "1-9/100,000",
+            "geography": "Worldwide",
+            "type": "Point prevalence",
+            "validated": true
+          }
+        ],
+        "SYNTH:ORPHA_2001": [
+          {
+            "avg_per_100k": null,
+            "class": "1-9/1,000,000",
+            "geography": "Worldwide",
+            "type": "Prevalence at birth",
+            "validated": false
+          }
+        ]
+      },
+      "gene_association": {
+        "SYNTH:ORPHA_1001": true,
+        "SYNTH:ORPHA_2001": true
+      },
+      "released": "2026-12",
+      "version": "SYNTHETIC-2026-12"
+    }
+  ],
+  "pubmed": {
+    "\"synthetic channelopathy b\"[tiab]": {
+      "by_year": {
+        "2019": 60,
+        "2021": 80,
+        "2023": 90,
+        "2025": 60,
+        "2026": 20
+      },
+      "n": 310
+    },
+    "\"synthetic vitamin-responsive disorder a\"[tiab]": {
+      "by_year": {
+        "2018": 100,
+        "2020": 120,
+        "2022": 150,
+        "2024": 160,
+        "2026": 110
+      },
+      "n": 640
+    }
+  },
+  "resources": {
+    "clinicaltrials_gov_api_v2": {
+      "asof_support": "approximate",
+      "endpoint": "GET /api/v2/studies",
+      "licence_class": "B",
+      "retrieved_utc": "2026-12-23T10:00:00Z",
+      "version": "live"
+    },
+    "clinvar_eutils": {
+      "asof_support": "approximate",
+      "endpoint": "esearch and esummary, db=clinvar",
+      "licence_class": "B",
+      "retrieved_utc": "2026-12-23T10:00:00Z",
+      "version": "live"
+    },
+    "fda_oopd_snapshot": {
+      "asof_support": "approximate",
+      "endpoint": "periodic export of the search results",
+      "licence_class": "D",
+      "retrieved_utc": "2026-12-23T10:00:00Z",
+      "version": "SYNTHETIC-export-2026-12-20"
+    },
+    "open_targets_platform": {
+      "asof_support": "exact",
+      "endpoint": "POST /api/v4/graphql",
+      "licence_class": "A",
+      "retrieved_utc": "2026-12-23T10:00:00Z",
+      "version": "SYNTHETIC-26.09"
+    },
+    "orphadata_science": {
+      "asof_support": "exact",
+      "endpoint": "local index built from the release files",
+      "licence_class": "B",
+      "released": "2026-12",
+      "retrieved_utc": "2026-12-23T10:00:00Z",
+      "version": "SYNTHETIC-2026-12"
+    },
+    "pubmed_eutils": {
+      "asof_support": "approximate",
+      "endpoint": "esearch.fcgi db=pubmed",
+      "licence_class": "B",
+      "retrieved_utc": "2026-12-23T10:00:00Z",
+      "version": "live"
+    },
+    "treatable_seed": {
+      "asof_support": "exact",
+      "endpoint": "versioned table in the repository",
+      "licence_class": "B",
+      "released": "2021-01",
+      "retrieved_utc": "2026-12-23T10:00:00Z",
+      "version": "SYNTHETIC-seed-2021-01"
+    }
+  },
+  "retrieved_date": "2026-12-23",
+  "seed": {
+    "literature_end": "2021-01",
+    "rows": [
+      {
+        "orpha_id": "SYNTH:ORPHA_1001",
+        "row_id": "SYNTH:TID_ROW_07",
+        "source_level": "SYNTH-2"
+      },
+      {
+        "orpha_id": "SYNTH:ORPHA_9001",
+        "row_id": "SYNTH:TID_ROW_08",
+        "source_level": "SYNTH-1"
+      }
+    ]
+  },
+  "snapshot_ids": {
+    "SYNTH:DIS_A": "SYNTH-SNAP-0001",
+    "SYNTH:DIS_B": "SYNTH-SNAP-0002"
+  }
+}
