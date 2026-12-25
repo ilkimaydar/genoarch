@@ -12,7 +12,7 @@ Each package has its own `tests` package, so run one package per pytest process 
 python -m pytest -q -p no:cacheprovider packages/genoarch_refdata_runtime_ext
 ```
 
-The suite refuses sockets, writes no file, runs hypothesis with a fixed seed and 50 examples, and took under 10 seconds on a shared machine on Python 3.12 and 3.13.
+The suite refuses sockets, writes nothing inside the repository (one test uses the pytest temporary directory), runs hypothesis with a fixed seed and 50 examples, and took 5 to 35 seconds on a loaded shared machine on Python 3.12 and 3.13.
 
 ## 2. Check the worked example and the acceptance gates (CI step)
 

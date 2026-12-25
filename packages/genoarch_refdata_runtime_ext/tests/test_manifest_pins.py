@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import dataclasses
+import hashlib
 import json
 
 import pytest
@@ -168,7 +169,7 @@ def test_replay_readiness_states_and_the_spec_message():
     lost = next(p for p in result.pins if p.state == "lost")
     assert "no longer available from its publisher" in lost.message and "approximate" in lost.message
     bad = next(p for p in result.pins if p.state == "hash_mismatch")
-    assert bad.got_sha256 == digest("different bytes") or len(bad.got_sha256) == 64
+    assert bad.got_sha256 == digest("different bytes") and bad.got_sha256 != bad.sha256
 
 
 def test_replay_possible_when_everything_is_held_or_fetchable():
@@ -176,26 +177,19 @@ def test_replay_possible_when_everything_is_held_or_fetchable():
     assert replay_readiness(pins, registry, MemoryHoldings()).replay == "possible"
 
 
-def test_cache_holdings_wrap_a_content_cache():
-    class FakeCache:
-        def __init__(self):
-            self.store = {}
+def test_cache_holdings_over_the_real_content_cache(tmp_path):
+    """`CacheHoldings` over `genoarch_resources.CacheClient` (offline): a held object is read back, and an absent digest is not held."""
+    from genoarch_resources.cache import CacheClient
 
-        def get(self, sha):
-            class Entry:
-                def read_bytes(inner):
-                    return self.store[sha]
-
-            return Entry()
-
-        def has(self, sha):
-            return sha in self.store
-
-        def __contains__(self, sha):
-            return sha in self.store
-
-    holdings = CacheHoldings(FakeCache())
-    assert holdings is not None
+    cache = CacheClient(tmp_path / "cache", offline=True)
+    digest = cache.put_bytes(b"synthetic held bytes")
+    holdings = CacheHoldings(cache)
+    assert holdings.has(digest) and holdings.read(digest) == b"synthetic held bytes"
+    assert holdings.has(hashlib.sha256(b"other bytes").hexdigest()) is False
+    registry, pins = _pins(resource_dict("r.one"))
+    held = dataclasses.replace(pins[0], sha256=digest)
+    ready = replay_readiness([held, pins[0]], registry, holdings)
+    assert [p.state for p in ready.pins] == ["held", "fetch_needed"] and ready.replay == "possible"
 
 
 def test_compare_output_hashes_names_every_difference():
@@ -236,7 +230,7 @@ def test_coverage_classes_sum_to_the_pins():
         by["r.exact"] == EXACT_REPLAY
         and by["r.snap"] == ARCHIVE_BY_US
         and by["r.gone"] == NOT_REPLAYABLE
-        and by["r.row"] in (ROW_DATE_FILTER, EXACT_REPLAY, ARCHIVE_BY_US)
+        and by["r.row"] == ROW_DATE_FILTER
     )
 
 

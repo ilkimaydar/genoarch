@@ -16,6 +16,7 @@ from genoarch_refdata_runtime_ext import (
     local_key,
     lookup_caid,
     parse_chain,
+    record_decision,
     round_trip,
     seqcol_digest,
     sequence_digest,
@@ -253,9 +254,16 @@ def test_trim_and_vrs_identifier_properties():
     assert vrs_allele_id(seq, 4, "T", "C", vrs_version="other").vrs_version == "other"
 
 
-def test_caid_is_off_for_patient_variants_and_logs_names_only():
-    """DEFAULT_ASSUMED D-SF5-6 a; with another value the same call is allowed (one test shows another value changes the output)."""
-    registry = decided_registry()
+def _registry_with_open_allele_registry():
+    """The decided seed with the Allele Registry recorded as class A (a synthetic assumption, terms UNVERIFIED), so the gate depends on the setting alone."""
+    return record_decision(
+        decided_registry(), "clingen.allele_registry", "A", "D-SF5-2", "c", recorded_by="SYNTHETIC ASSUMPTION", on="2026-12-25", evidence="synthetic assumption"
+    )
+
+
+def test_caid_is_off_for_patient_variants_by_default_and_a_setting_changes_the_output():
+    """DEFAULT_ASSUMED D-SF5-6 a: no lookup for a patient-derived variant. With another value the same call is sent, and the egress check then flags it."""
+    registry = _registry_with_open_allele_registry()
     calls = []
 
     def transport(hgvs):
@@ -263,26 +271,30 @@ def test_caid_is_off_for_patient_variants_and_logs_names_only():
         return {"caid": "SYN-CA-1"}
 
     log = EgressLog()
-    lookup, decision = lookup_caid(registry, "GRCh38:1-100-A-T", "SYNTH:c.1A>T", "case_derived", transport=transport, log=log, today="2026-12-25")
-    assert lookup is None and decision.code == "CAID_LOOKUP_OFF" and calls == []
-    assert log.records[0].outcome == "refused" and log.records[0].fields_sent == ()
-    again, ok = lookup_caid(
-        registry,
-        "GRCh38:1-100-A-T",
-        "SYNTH:c.1A>T",
-        "case_derived",
-        transport=transport,
-        log=log,
-        today="2026-12-25",
-        settings=Settings(caid_lookup_patient_variants="allowed"),
+    args = (registry, "GRCh38:1-100-A-T", "SYNTH:c.1A>T", "case_derived")
+    lookup, decision = lookup_caid(*args, transport=transport, log=log, today="2026-12-25")
+    assert lookup is None and (decision.code, decision.reason) == ("CAID_LOOKUP_OFF", "caid_off_for_patient_derived_variants") and calls == []
+    assert [(r.outcome, r.fields_sent) for r in log.records] == [("refused", ())] and identity_issues(log) == []
+
+    other = Settings(caid_lookup_patient_variants="allowed")
+    sent, decision = lookup_caid(*args, transport=transport, log=log, today="2026-12-25", settings=other)
+    assert decision.allowed and sent is not None and sent.caid == "SYN-CA-1" and sent.lookup_date == "2026-12-25" and calls == ["SYNTH:c.1A>T"]
+    assert log.records[-1].fields_sent == ("hgvs",) and log.records[-1].patient_data is True
+    assert [i.code for i in identity_issues(log)] == ["EGRESS_PATIENT_SENT"]
+
+
+def test_public_clinvar_alleles_may_be_looked_up_when_the_route_is_open():
+    registry = _registry_with_open_allele_registry()
+    public, decision = lookup_caid(
+        registry, "GRCh38:1-100-A-T", "SYNTH:c.1A>T", "clinvar_public", transport=lambda hgvs: {"caid": "SYN-CA-2"}, log=EgressLog(), today="2026-12-25"
     )
-    assert ok.allowed or ok.reason  # the gate is evaluated under the other value
-    public, decision = lookup_caid(registry, "GRCh38:1-100-A-T", "SYNTH:c.1A>T", "clinvar_public", transport=transport, log=log, today="2026-12-25")
-    assert decision.allowed == caid_lookup_allowed(registry, "clinvar_public").allowed
-    assert all(r.fields_sent == () or r.fields_sent == ("hgvs",) for r in log.records)
-    assert identity_issues(log) == [] or all(i.code != "EGRESS_VALUE_LIKE" for i in identity_issues(log))
-    assert again is None or again.lookup_date == "2026-12-25"
-    assert public is None or public.lookup_date == "2026-12-25"
+    assert decision.allowed and public.caid == "SYN-CA-2"
+    assert caid_lookup_allowed(registry, "clinvar_public").allowed is True
+
+
+def test_class_u_allele_registry_closes_every_lookup():
+    closed = caid_lookup_allowed(decided_registry(), "clinvar_public")
+    assert (closed.allowed, closed.reason) == (False, "class_unresolved")
 
 
 def test_a_sent_patient_record_and_a_value_like_field_are_flagged():
