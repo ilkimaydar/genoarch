@@ -1,0 +1,111 @@
+{
+ "assumed": {
+  "decisions": [
+   "D-SF3-1",
+   "D-SF3-2",
+   "D-SF3-6"
+  ],
+  "label": "DEFAULT_ASSUMED"
+ },
+ "step_1_assess": {
+  "abstain_code": "PRIV_PROFILE_UNCOVERED",
+  "abstain_message": "No record in reference set SYNTH-CORPUS-0001 matches this profile, so its risk cannot be estimated and is treated as unique. Nothing was sent off your device.",
+  "label": "identifiable",
+  "spans": [
+   {
+    "action": "replace",
+    "cls": "NAME",
+    "detector": "dict"
+   },
+   {
+    "action": "offset",
+    "cls": "DATE",
+    "detector": "rule"
+   },
+   {
+    "action": "replace",
+    "cls": "CONTACT",
+    "detector": "rule"
+   }
+  ],
+  "verdict": "abstain"
+ },
+ "step_2_generalisation": {
+  "assumed": {
+   "decisions": [
+    "D-SF3-2"
+   ],
+   "label": "DEFAULT_ASSUMED"
+  },
+  "corpus_id": "SYNTH-CORPUS-0001",
+  "k_after": 412,
+  "k_before": 0,
+  "level": "g1",
+  "levels": [
+   {
+    "k_hat": 0,
+    "level": "g0"
+   },
+   {
+    "k_hat": 412,
+    "level": "g1"
+   },
+   {
+    "k_hat": 412,
+    "level": "g2"
+   },
+   {
+    "k_hat": 412,
+    "level": "g3"
+   }
+  ],
+  "need": 20,
+  "ops": [
+   {
+    "kind": "drop_gene",
+    "source": "KMT2D",
+    "targets": []
+   }
+  ],
+  "resolves_with": [],
+  "status": "proposed"
+ },
+ "step_3_egress_as_entered": {
+  "bodies_sent": 0,
+  "code": "PRIV_PROFILE_UNCOVERED",
+  "decision": "refused"
+ },
+ "step_4_egress_after_the_change": {
+  "bodies_sent": 1,
+  "body": {
+   "body": {
+    "genes": [],
+    "kind": "scored_view",
+    "level": "g0",
+    "sex": null,
+    "terms": [
+     "HP:0000252",
+     "HP:0001250",
+     "HP:0001263"
+    ]
+   },
+   "kind": "scored_view",
+   "service": "platform_worker",
+   "step": "E3"
+  },
+  "code": null,
+  "decision": "sent"
+ },
+ "step_5_tokens": {
+  "assumed": {
+   "decisions": [
+    "D-SF3-6"
+   ],
+   "label": "DEFAULT_ASSUMED"
+  },
+  "params_hash": "hmac-sha256:1cb1c59a40e25ce32931c8e062ff0a212f25fd609b3814aded352d0e4dd8908e",
+  "scope": "account",
+  "spec_hash": "hmac-sha256:6365b3995fc10ef14e96af0cf0a11afa0ccbdea14ff78ebeef05db3b417a978a"
+ },
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}
