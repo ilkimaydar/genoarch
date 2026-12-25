@@ -105,7 +105,8 @@ def test_worst_tier_over_samples():
 
 
 def test_two_technical_failures_abstain_and_pass_nothing_on():
-    run = run_s02(make_vcf(transversion_rows(), extra_header=CALLER_HEADER), at=AT, run_id="run_q1", declared=Declared(assay="WES", build="GRCh38"), bundle=bundle())
+    declared = Declared(assay="WES", build="GRCh38")
+    run = run_s02(make_vcf(transversion_rows(), extra_header=CALLER_HEADER), at=AT, run_id="run_q1", declared=declared, bundle=bundle())
     flagged = sorted(r.metric for r in run.report.qc if r.state == "flagged")
     assert run.report.verdict == "abstained" and run.variant_set is None
     assert run.report.abstentions[0].code == "QC_FAILED" and {"titv", "mean_dp"} <= set(flagged)
