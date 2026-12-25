@@ -186,23 +186,24 @@ imported: `genoarch_schema`, `genoarch_prov`, `genoarch_dag`, `genoarch_resource
 * Tolerances 0.0002 (posteriors, p-values) and 0.002 (information gain) are this package's pick: two units of the last stored digit. Licence class "B" for the golden cases
   is a reading of the HPO and Orphadata terms. Release target R1 for the gate rows. The wording of "No next step was reported by this step" and of the citation
   statements. The required key set of `CITATION.cff`. The Orphadata citation string. Whether a near-duplicate check against Phenopacket Store would pass (it was not run).
-* Decisions only the owner can take (SL11 section 11): D-SL11-1 (who reviews the five hand-reviewed cases), D-SL11-2 (the in-product demo), D-SL11-3 (the in-product cards),
-  D-SL11-4 (spiked-genotype cases), D-SL11-5 (the readability study), D-SL11-8 (platform name, version and DOI in the citation block).
+* Decisions only the owner can take (SL11 section 10): D-SL11-1 (gallery composition and review), D-SL11-2 (docs tooling), D-SL11-3 (edits to `web/`, in-product cards),
+  D-SL11-4 (background for kind C), D-SL11-5 (reader study), D-SL11-6 (accessibility claims), D-SL11-7 (Phenopacket Store pin), D-SL11-8 (citation and DOI timing; the
+  platform name, version and DOI in the block stay placeholders until then).
 * The cases and cards are unreviewed drafts: the shipped cases carry `human_review: none`, and the golden manifest says so in `approved_by`.
 
 ## Backlog status (SL11 section 10)
 
 | Task | Status | Note |
 |---|---|---|
-| B1 | NOT BUILT | in-browser demo (browser; D-SL11-2) |
+| B1 | NOT BUILT | docs tooling spike: three candidate tools, axe and keyboard checks in a browser (D-SL11-2) |
 | B2 | BUILT | policy, lint, typed record, JSON Schema |
 | B3 | PARTIAL | generator and three unreviewed cases; five reviewed cases need a person (D-SL11-1) |
-| B4 | PARTIAL | the Jaccard overlap function; the pinned Phenopacket Store was not fetched |
+| B4 | PARTIAL | the Jaccard overlap function and its threshold test; ancestor closure, the threshold study and the pinned Phenopacket Store (D-SL11-7) are not done |
 | B5 | NOT BUILT | kind B (real published individuals; download and clinical review) |
 | B6 | NOT BUILT | kind C (spiked genotype; external PhEval process, D-SL11-4, S02 and S05 absent) |
-| B7 | BUILT | expected-output store, digests, `GoldenManifest` (tier T1, `regression_only`) |
+| B7 | BUILT | expected-output store, digests, `GoldenManifest` (kind A as tier T1, `regression_only`); kind B (tier T2) has no cases |
 | B8 | BUILT | registry model, sync with the DAG registry, Markdown method cards; the real stage fields are empty by design |
-| B9 | BUILT | catalogue, coverage, sync, wording and map consistency |
+| B9 | BUILT | catalogue, coverage, sync, wording and map consistency; six spec-exact cards (S01, S08, S15) plus the eight generic reasons |
 | B10 | PARTIAL | card, status and natural-frequency text; the in-product UI is not built (D-SL11-3) |
 | B11 | PARTIAL | the replay runner; tutorials, glossary and FAQ are not written |
 | B12 | PARTIAL | the limitations page; the UNVERIFIED register and the abstention ledger inputs are absent; reading-grade smoke test present |
