@@ -79,13 +79,17 @@ VIEWED_STAGES = ("S04", "S05", "S06", "S07", "S08")  # the stages whose payload 
 def forbidden_keys_in(payload: Any) -> list[str]:
     """The forbidden keys (S17 section 2), as the lower-case words of the closed list, found anywhere inside a payload. Never a caller's own key text."""
     found: set[str] = set()
+    seen: set[int] = set()  # a payload that contains itself must end the walk, not feed it forever
     pending = [payload]
     while pending:
         node = pending.pop()
+        if not isinstance(node, (Mapping, list, tuple)) or id(node) in seen:
+            continue
+        seen.add(id(node))
         if isinstance(node, Mapping):
             found.update(key.lower() for key in node if isinstance(key, str) and is_forbidden_key(key))
             pending.extend(node.values())
-        elif isinstance(node, (list, tuple)):
+        else:
             pending.extend(node)
     return sorted(found)
 

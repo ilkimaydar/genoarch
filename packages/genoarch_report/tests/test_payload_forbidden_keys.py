@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+from genoarch_report import inputs
 
 from ._helpers import assemble, built, codes, envelope
 
@@ -51,3 +52,21 @@ def test_one_refusal_per_stage_and_key_and_the_example_is_untouched():
     _, refusals = assemble(twice)
     assert [r.code for r in refusals].count("S17-REFUSE-FORBIDDEN") == 1
     assert built().verdict.status == "candidate"
+
+
+def test_a_payload_that_contains_itself_ends_the_walk_and_each_key_is_read_once(monkeypatch):
+    calls: list[str] = []
+    real = inputs.is_forbidden_key
+
+    def counted(key):
+        calls.append(key)
+        if len(calls) > 100:
+            raise AssertionError("the walk reads a container it has already read")
+        return real(key)
+
+    monkeypatch.setattr(inputs, "is_forbidden_key", counted)
+    cyclic: dict = {"diagnosis": TYPED}
+    cyclic["again"] = cyclic
+    cyclic["more"] = [cyclic, {"dose": TYPED}]
+    assert inputs.forbidden_keys_in(cyclic) == ["diagnosis", "dose"]
+    assert len(calls) == 4
