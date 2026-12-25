@@ -258,6 +258,13 @@ def run_target(
     else:
         status = "CONFIRMED_ABSENT"
     negatives = [NegativeEvidence(claim="no_measured_actives", status=status, resources=[r.name for r in resources], as_of=as_of)]  # type: ignore[arg-type]
+    if kept and errored:
+        # S11 section 5: a lane error is never read as absence; with rows from other lanes the result is ranked_with_flags plus a NOT_ASSESSED_ERROR
+        # negative. The claim string is a pick (UNVERIFIED): the spec fixes the status, not the claim name.
+        negatives += [
+            NegativeEvidence(claim=f"no_measured_actives_{lane}", status="NOT_ASSESSED_ERROR", resources=[r.name for r in resources], as_of=as_of)  # type: ignore[arg-type]
+            for lane in errored
+        ]
     # 7. Hand-offs (S12 splits by document or assay; S14 identifies approved drugs; S15 gets trial ids as opaque pointers).
     shown = compounds + below
     doc_keys = sorted({e.doc_key for r in shown for e in r.evidence if e.doc_key})
