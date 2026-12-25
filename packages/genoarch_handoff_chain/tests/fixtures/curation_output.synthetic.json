@@ -1,0 +1,74 @@
+{
+ "graph_edges": [
+  {
+   "actor": "rev_a1",
+   "at": "2026-11-20T10:00:00Z",
+   "entry_hash": "h1",
+   "item_id": "item_001",
+   "type": "reviewed_by"
+  },
+  {
+   "actor": "rev_a1",
+   "at": "2026-11-20T10:05:00Z",
+   "entry_hash": "h2",
+   "item_id": "item_002",
+   "type": "reviewed_by"
+  },
+  {
+   "actor": "rev_a1",
+   "at": "2026-11-20T10:10:00Z",
+   "entry_hash": "h3",
+   "item_id": "item_004",
+   "type": "reviewed_by"
+  },
+  {
+   "actor": "rev_b2",
+   "at": "2026-11-21T09:00:00Z",
+   "entry_hash": "h4",
+   "item_id": "item_004",
+   "type": "reviewed_by"
+  }
+ ],
+ "replay": {
+  "as_of": "2026-12-01T00:00:00Z"
+ },
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "to_s04": [
+  {
+   "citation": "pmid:3456789",
+   "code": "PS3",
+   "item_id": "item_001",
+   "origin": "curated_draft",
+   "points": 4,
+   "strength": "strong",
+   "variant": "3-300000300-T-C"
+  },
+  {
+   "citation": "SYN-CASE-1",
+   "code": "PM3",
+   "item_id": "item_002",
+   "origin": "curated_draft",
+   "points": 2,
+   "strength": "moderate",
+   "variant": "3-300000300-T-C"
+  },
+  {
+   "citation": "pmid:4567890",
+   "code": "PS4",
+   "item_id": "item_003",
+   "origin": "curated_draft",
+   "points": 3.2,
+   "strength": null,
+   "variant": "3-300000900-G-A"
+  },
+  {
+   "citation": "doi:10.1000/syn.2026.1",
+   "code": "PM1",
+   "item_id": "item_004",
+   "origin": "curated_draft",
+   "points": 2,
+   "strength": "moderate",
+   "variant": "3-300000900-G-A"
+  }
+ ]
+}

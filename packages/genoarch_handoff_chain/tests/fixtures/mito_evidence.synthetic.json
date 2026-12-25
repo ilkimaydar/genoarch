@@ -1,0 +1,37 @@
+{
+ "entered": {
+  "SYN:2001": {
+   "as_of": "2026-11-15",
+   "asserted_by_ref": "rev_b2",
+   "citation": "pmid:2345678"
+  }
+ },
+ "evidence": [
+  {
+   "code": "PM2",
+   "points": null,
+   "reasons": [],
+   "source": "mt_evidence",
+   "status": "automated",
+   "strength": "supporting"
+  },
+  {
+   "code": "PP4",
+   "points": null,
+   "reasons": [],
+   "source": "SYN:2002",
+   "status": "person_entered",
+   "strength": "supporting"
+  },
+  {
+   "code": "PS3",
+   "points": null,
+   "reasons": [],
+   "source": "SYN:2001",
+   "status": "person_entered",
+   "strength": "strong"
+  }
+ ],
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "variant": "7-100000100-C-T"
+}
