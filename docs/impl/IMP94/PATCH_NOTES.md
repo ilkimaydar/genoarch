@@ -73,3 +73,16 @@ All four package suites and the suites of the four packages that name them (`gen
 | VER15-08 | `genoarch_entry/README.md` shows the `PYTHONPATH` line that its example and commands need. | Page text: none changed. |
 
 No visible sentence or status word of a page changed, so there is no `PAGE_TEXT_CHANGES.md`.
+
+## 3. Words that this branch coined without a spec value (UNVERIFIED)
+
+This section is not a diff. The three words below were picked for VER15-14 (a guard or a chain check that is given nothing to read). No stage specification or ops
+file names them, and the branch report's UNVERIFIED list left them out, so they are marked UNVERIFIED here (VER28D-006). The owner list should carry them with the
+other words and limits that the R14 stewards picked (draft register row OWN05-345, or a sibling row). The change of behaviour that comes with them (an empty
+release writes one `lint.refuse` row; five in seven days set `review_required`) is disclosed in section 2 and is not part of this list.
+
+| Word | Where | Use | Status |
+| --- | --- | --- | --- |
+| `NOTHING_CHECKED` | `genoarch_runpolicy/guard.py` lines 30 and 246 to 249 | the rule id of a guard result for a top-level output that holds nothing to read | UNVERIFIED: picked by the steward |
+| `NOT_A_LIST` | `genoarch_runpolicy/chain.py` lines 44, 45, 68 and 71 | the code of a chain check whose input is not a list or a tuple | UNVERIFIED: picked by the steward |
+| `BAD_ROW` | `genoarch_runpolicy/chain.py` lines 44, 45, 68 and 75 | the code of a chain check for a row that is not a mapping | UNVERIFIED: picked by the steward |
