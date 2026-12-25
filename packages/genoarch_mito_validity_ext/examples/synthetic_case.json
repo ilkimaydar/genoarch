@@ -1,0 +1,333 @@
+{
+  "case_id": "syn_ext_0001",
+  "combining_table": {
+    "rows": [
+      {
+        "all_of": [
+          {
+            "direction": "pathogenic",
+            "minimum": 1,
+            "strength": "strong"
+          }
+        ],
+        "side": "pathogenic",
+        "tier": "toy_upper"
+      },
+      {
+        "all_of": [
+          {
+            "direction": "benign",
+            "minimum": 1,
+            "strength": "supporting"
+          }
+        ],
+        "side": "benign",
+        "tier": "toy_lower"
+      }
+    ],
+    "ruleset": "toy_synthetic_table",
+    "source": "SYNTHETIC: a toy table for the example; it is not the published standard",
+    "status": "SYNTHETIC",
+    "uncertain_tier": "uncertain"
+  },
+  "frequency_n": 56434,
+  "note": "Invented genes, tables, records and notices. Research use only; nothing here is a result about a person.",
+  "s4a": {
+    "build": "rCRS",
+    "calls": [
+      {
+        "alt": "G",
+        "hf": 0.99,
+        "pos": 3500,
+        "ref": "A",
+        "tissue": "blood"
+      },
+      {
+        "alt": "T",
+        "hf": 0.06,
+        "pos": 5300,
+        "ref": "C",
+        "tissue": "muscle"
+      },
+      {
+        "alt": "C",
+        "filters": [
+          "npg",
+          "possible_numt"
+        ],
+        "hf": 0.97,
+        "pos": 4100,
+        "ref": "T",
+        "tissue": "blood"
+      }
+    ],
+    "case_id": "syn_ext_0001",
+    "events": [
+      {
+        "end": 6200,
+        "hf": 0.4,
+        "id": "DEL-5100-6200",
+        "start": 5100,
+        "tissue": "muscle"
+      },
+      {
+        "end": 300,
+        "hf": 0.3,
+        "id": "DEL-15900-300",
+        "start": 15900,
+        "tissue": "muscle"
+      },
+      {
+        "end": 3300,
+        "hf": 0.35,
+        "id": "DEL-3100-3300",
+        "start": 3100,
+        "tissue": "muscle"
+      }
+    ],
+    "genes": [
+      {
+        "end": 3900,
+        "kind": "protein",
+        "name": "SYN_G1",
+        "start": 3000
+      },
+      {
+        "end": 6100,
+        "kind": "protein",
+        "name": "SYN_G2",
+        "start": 5200
+      },
+      {
+        "end": 200,
+        "kind": "tRNA",
+        "name": "SYN_G3",
+        "start": 16000
+      }
+    ],
+    "haplogroup_markers": {
+      "SYN_H1": [
+        "MT-9999-A-G"
+      ]
+    },
+    "params": {
+      "spec_id": "mtdna_mseqdr_2020"
+    },
+    "qc_imports": {
+      "contamination": "none",
+      "haplogroup": {
+        "name": "SYN_H1",
+        "quality": 0.9,
+        "tool": "synthetic_importer"
+      }
+    },
+    "reference_length": 16569,
+    "user_evidence": [
+      {
+        "citation": "SYN:2001",
+        "code": "PS3",
+        "form": {
+          "assay": "cybrid"
+        },
+        "strength": "strong",
+        "variant": "MT-3500-A-G"
+      },
+      {
+        "citation": "SYN:2002",
+        "code": "PP4",
+        "form": {},
+        "strength": "supporting",
+        "variant": "MT-3500-A-G"
+      },
+      {
+        "citation": "SYN:2003",
+        "code": "BP4",
+        "form": {
+          "predictor": "MitoTIP"
+        },
+        "strength": "supporting",
+        "variant": "MT-4100-T-C"
+      }
+    ]
+  },
+  "s4c": {
+    "archive": {
+      "pin": {
+        "last_modified": "2023-06-01",
+        "pin": "synthetic_gencc_archive_2023_06",
+        "sha256": "a55ef18f387ee0f957febdfb59089d28f9f0ead6232d7f3812a9c99fcec845df"
+      },
+      "pin_date": "2023-06-01",
+      "rows": [
+        {
+          "disease": "DIS_1",
+          "evaluated": "2023-03-01",
+          "gene": "GENE_A",
+          "moi": "AD",
+          "pmids": [],
+          "submitter": "S1",
+          "term": "Strong"
+        },
+        {
+          "disease": "DIS_2",
+          "evaluated": "2022-06-10",
+          "gene": "GENE_B",
+          "moi": "AR",
+          "pmids": [],
+          "submitter": "S1",
+          "term": "Moderate"
+        }
+      ]
+    },
+    "expected_levels": {
+      "GENE_A": [
+        true,
+        true,
+        true
+      ],
+      "GENE_B": [
+        false,
+        false,
+        false
+      ],
+      "GENE_X1": [
+        true,
+        false,
+        false
+      ]
+    },
+    "genes": [
+      "GENE_A",
+      "GENE_B",
+      "GENE_C",
+      "GENE_D",
+      "GENE_E",
+      "GENE_X1"
+    ],
+    "pin": {
+      "last_modified": "2025-01-15",
+      "pin": "synthetic_gencc_pin_2025_01",
+      "sha256": "26bf10e381cc0aea7d88711f379edf1629ec0518f95454ed5241b39f95fa1e1c"
+    },
+    "range": [
+      "2020-01-01",
+      "2025-06-01"
+    ],
+    "rows": [
+      {
+        "disease": "DIS_1",
+        "evaluated": "2023-03-01",
+        "gene": "GENE_A",
+        "moi": "AD",
+        "pmids": [],
+        "submitter": "S1",
+        "term": "Strong"
+      },
+      {
+        "disease": "DIS_1",
+        "evaluated": "2024-05-20",
+        "gene": "GENE_A",
+        "moi": "AD",
+        "pmids": [],
+        "submitter": "S2",
+        "term": "Limited"
+      },
+      {
+        "disease": "DIS_2",
+        "evaluated": "2022-06-10",
+        "gene": "GENE_B",
+        "moi": "AR",
+        "pmids": [],
+        "submitter": "S1",
+        "term": "Moderate"
+      },
+      {
+        "disease": "DIS_4",
+        "evaluated": "2021-02-01",
+        "gene": "GENE_D",
+        "moi": "AD",
+        "pmids": [],
+        "submitter": "S1",
+        "term": "Supportive"
+      },
+      {
+        "disease": "DIS_5",
+        "evaluated": "2022-01-01",
+        "gene": "GENE_X1",
+        "moi": "AD",
+        "pmids": [],
+        "submitter": "S1",
+        "term": "Moderate"
+      },
+      {
+        "disease": "DIS_6",
+        "evaluated": "2022-01-01",
+        "gene": "GENE_X1",
+        "moi": "AR",
+        "pmids": [],
+        "submitter": "S2",
+        "term": "Limited"
+      },
+      {
+        "disease": "DIS_9",
+        "evaluated": "2023-01-01",
+        "gene": "GENE_E",
+        "moi": "AD",
+        "pmids": [],
+        "submitter": "SYN_PANELAPP_LIKE",
+        "term": "Strong"
+      }
+    ]
+  },
+  "s4d": {
+    "as_of": "2025-01-15",
+    "gene": "SYN_GENE_A",
+    "records": [
+      {
+        "doi": "10.9999/syn.001",
+        "first": "2019-05-01",
+        "notices": [
+          [
+            "retraction",
+            "Retraction",
+            "2022-03-01"
+          ]
+        ],
+        "oa": "Y",
+        "pmid": "9000001",
+        "type": "case reports"
+      },
+      {
+        "doi": "10.9999/syn.002",
+        "first": "2020-02-01",
+        "notices": [
+          [
+            "correction",
+            "Correction",
+            "2021-06-01"
+          ]
+        ],
+        "oa": "Y",
+        "pmid": "9000002",
+        "type": "journal article"
+      },
+      {
+        "doi": "10.9999/syn.003",
+        "first": "2021-01-10",
+        "notices": [],
+        "oa": "N",
+        "pmid": "9000003",
+        "type": "journal article"
+      },
+      {
+        "doi": null,
+        "first": "2018-01-01",
+        "notices": null,
+        "oa": "N",
+        "pmid": "9000004",
+        "type": "journal article"
+      }
+    ]
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

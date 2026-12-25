@@ -1,0 +1,322 @@
+{
+  "annotation_problems": [
+    "protein: 2 found, 13 expected",
+    "tRNA: 1 found, 22 expected",
+    "rRNA: 0 found, 2 expected",
+    "no control region spans the origin (start above end)"
+  ],
+  "case_id": "syn_ext_0001",
+  "checks": [
+    "PASS         table_not_empty  7 rows",
+    "PASS         zero_unmapped_terms  every term maps",
+    "PASS         gene_ids_are_hgnc  all genes are HGNC curies",
+    "PASS         resolver_completes  verdict complete",
+    "PASS         notice_present  research-use notice on the output",
+    "PASS         levels_GENE_A  got [True, True, True], expected [True, True, True]",
+    "PASS         levels_GENE_B  got [False, False, False], expected [False, False, False]",
+    "PASS         levels_GENE_X1  got [True, False, False], expected [True, False, False]",
+    "PASS         asof_labels_follow_the_rule  20 dates, labels {'exact': 8, 'approximate': 0, 'refused': 12}",
+    "PASS         no_exact_without_archive  8 exact answers, 1 archive pins",
+    "OPEN_FINDING VER12-018_exact_after_newest_archive  8 dates later than the newest archive pin are labelled exact; the base package is not changed here",
+    "11 checks, 0 failed, 1 open findings"
+  ],
+  "mitomap_beside": [
+    {
+      "gencc_state": null,
+      "gene": "SYN_G1",
+      "mitomap_status": "confirmed",
+      "note": "The two sources are shown side by side; no equivalence is claimed, and a missing row in either one is not a statement about the gene."
+    },
+    {
+      "gencc_state": null,
+      "gene": "SYN_G2",
+      "mitomap_status": "reported",
+      "note": "The two sources are shown side by side; no equivalence is claimed, and a missing row in either one is not a statement about the gene."
+    },
+    {
+      "gencc_state": null,
+      "gene": "SYN_G3",
+      "mitomap_status": "not_in_table",
+      "note": "The two sources are shown side by side; no equivalence is claimed, and a missing row in either one is not a statement about the gene."
+    }
+  ],
+  "notice": "Research use only. Research triage for a person to review. Candidate labels, states and tiers come from stated rules or expert assertions, carry no points and are not a decision about any person.",
+  "pins": [
+    {
+      "asof": "exact",
+      "digest": "6ec9079cb82d27172c80ce618be995cf38c3c3be0106b54463f7982a80be6704",
+      "licence": "D/class D until O3 is settled: the terms page says ODbL, the AWS listing says MIT (SB3 section 3, L02A-01)",
+      "name": "gnomad_v3.1_mtdna",
+      "rows": 3,
+      "synthetic": true
+    },
+    {
+      "asof": "exact",
+      "digest": "881b1c162cdc1c4c8d6f2b058aeb614b65ac64a8f20ba1d62fbcc2217697a59a",
+      "licence": "D/NCBI policy UNVERIFIED (SB3 section 3)",
+      "name": "rcrs_annotation",
+      "rows": 3,
+      "synthetic": true
+    },
+    {
+      "asof": "observed",
+      "digest": "8f0517eb3962953fa44a57abf4ba90d0c5f5c60be8de7b51610962a11098fb51",
+      "licence": "B/CC BY 3.0 on an undated page (SB3 section 3, L02A-62); attribution required",
+      "name": "mitomap",
+      "rows": 2,
+      "synthetic": true
+    }
+  ],
+  "s4a": {
+    "assumptions": [
+      {
+        "decision_id": "SB3-D2",
+        "default": "gnomAD v3.1 with FREQ_SOURCE_DEVIATION only after O3 is settled; until then PM2, BA1 and BS1 are person-entered",
+        "label": "DEFAULT_ASSUMED",
+        "source": "SB3 section Owner decisions",
+        "topic": "mtDNA frequency source",
+        "value": "none"
+      }
+    ],
+    "classified_with_toy_table": [
+      {
+        "abstention": null,
+        "counts": {
+          "pathogenic:strong": 1,
+          "pathogenic:supporting": 1
+        },
+        "matched": [
+          "toy_upper"
+        ],
+        "points": null,
+        "ruleset": "toy_synthetic_table",
+        "status": "classified",
+        "table_status": "SYNTHETIC",
+        "tier": "toy_upper",
+        "uncounted": [],
+        "variant": "MT-3500-A-G"
+      },
+      {
+        "abstention": null,
+        "counts": {},
+        "matched": [],
+        "points": null,
+        "ruleset": "toy_synthetic_table",
+        "status": "classified",
+        "table_status": "SYNTHETIC",
+        "tier": "uncertain",
+        "uncounted": [],
+        "variant": "MT-5300-C-T"
+      },
+      {
+        "abstention": null,
+        "counts": {},
+        "matched": [],
+        "points": null,
+        "ruleset": "toy_synthetic_table",
+        "status": "classified",
+        "table_status": "SYNTHETIC",
+        "tier": "uncertain",
+        "uncounted": [
+          "BP4"
+        ],
+        "variant": "MT-4100-T-C"
+      },
+      {
+        "abstention": null,
+        "counts": {
+          "pathogenic:very_strong": 1
+        },
+        "matched": [],
+        "points": null,
+        "ruleset": "toy_synthetic_table",
+        "status": "classified",
+        "table_status": "SYNTHETIC",
+        "tier": "uncertain",
+        "uncounted": [],
+        "variant": "DEL-5100-6200"
+      },
+      {
+        "abstention": null,
+        "counts": {
+          "pathogenic:very_strong": 1
+        },
+        "matched": [],
+        "points": null,
+        "ruleset": "toy_synthetic_table",
+        "status": "classified",
+        "table_status": "SYNTHETIC",
+        "tier": "uncertain",
+        "uncounted": [],
+        "variant": "DEL-15900-300"
+      },
+      {
+        "abstention": null,
+        "counts": {},
+        "matched": [],
+        "points": null,
+        "ruleset": "toy_synthetic_table",
+        "status": "classified",
+        "table_status": "SYNTHETIC",
+        "tier": "uncertain",
+        "uncounted": [],
+        "variant": "DEL-3100-3300"
+      }
+    ],
+    "digest_under_gnomad_setting": "f6da37df10b7cd0e8519dcda63e483e85752a11605f8e6b4e541de3c088d7a4d",
+    "forms": [
+      "BA1",
+      "BP4",
+      "BS1",
+      "BS2",
+      "BS3",
+      "BS4",
+      "PM2",
+      "PM6",
+      "PP1",
+      "PP3",
+      "PP4",
+      "PS2",
+      "PS3",
+      "PS4"
+    ],
+    "output_digest": "1c7b2dadaea0e0bd625f1755d8f333eaf764ba3f958a8cff87b1139a56be030a",
+    "request_variants": [
+      "MT-3500-A-G",
+      "MT-5300-C-T",
+      "MT-4100-T-C",
+      "DEL-5100-6200",
+      "DEL-15900-300",
+      "DEL-3100-3300"
+    ],
+    "verdict": "partial",
+    "without_table": [
+      "COMBINING_TABLE_NOT_SUPPLIED"
+    ]
+  },
+  "s4c": {
+    "empty_table": [
+      "GENCC_TABLE_EMPTY"
+    ],
+    "gene_e_without_open_only": [
+      "OK"
+    ],
+    "genes": [
+      {
+        "gate_hint": "HOLD",
+        "headline": null,
+        "hgnc": "GENE_A",
+        "hold_on_unknown_hint": "HOLD",
+        "state": "CONFLICT"
+      },
+      {
+        "gate_hint": "PASS",
+        "headline": "Moderate",
+        "hgnc": "GENE_B",
+        "hold_on_unknown_hint": "PASS",
+        "state": "OK"
+      },
+      {
+        "gate_hint": "PASS_WITH_NOTICE",
+        "headline": null,
+        "hgnc": "GENE_C",
+        "hold_on_unknown_hint": "HOLD",
+        "state": "UNKNOWN"
+      },
+      {
+        "gate_hint": "PASS_WITH_NOTICE",
+        "headline": null,
+        "hgnc": "GENE_D",
+        "hold_on_unknown_hint": "PASS_WITH_NOTICE",
+        "state": "UNGRADED"
+      },
+      {
+        "gate_hint": "PASS_WITH_NOTICE",
+        "headline": null,
+        "hgnc": "GENE_E",
+        "hold_on_unknown_hint": "HOLD",
+        "state": "UNKNOWN"
+      },
+      {
+        "gate_hint": "HOLD",
+        "headline": "Limited",
+        "hgnc": "GENE_X1",
+        "hold_on_unknown_hint": "HOLD",
+        "state": "LIMITED_OR_BELOW"
+      }
+    ],
+    "open_only": {
+      "applied": true,
+      "dropped_submitters": [
+        "SYN_PANELAPP_LIKE"
+      ],
+      "kept_digest": "578f188ca3771c93f56189fcaf17dfc7521b2aa036ce36b03111e34803015ba1",
+      "markers": [
+        "panelapp"
+      ],
+      "rows_in": 7,
+      "rows_kept": 6
+    },
+    "output_digest": "dcad7f03aa4cfdeb3f2ba8d5f3499725881147eb42e1797c6785b5bcc8053425",
+    "verdict": "complete"
+  },
+  "s4d": {
+    "a8_findings": [],
+    "counts_in_s05_view": 0,
+    "for_4g_groups": [],
+    "for_s05": [
+      "PMID:9000003",
+      "PMID:9000002",
+      "PMID:9000004",
+      "PMID:9000001"
+    ],
+    "for_s08_accepted": [],
+    "ledger_rows": [
+      {
+        "egress": "E1",
+        "host": "www.ebi.ac.uk",
+        "ledger_id": null,
+        "text_sha256": "c80f3f2e3a32f89e29543771fcbfe926311bb88c273ba8cb0c55400e99377032"
+      }
+    ],
+    "model_attestation": {
+      "decision": "SB3-D8",
+      "language_model": "none",
+      "points": "none",
+      "ranking": "lexicographic",
+      "weights": "none"
+    },
+    "output_digest": "35a65fdc13d8cc92e4e9b4469ef5cb6e057dd7d70b3458d8372fed04e8dfa976",
+    "pauses_seconds": [
+      1.0,
+      1.0
+    ],
+    "reading_list": [
+      {
+        "id": "PMID:9000003",
+        "rank": 1
+      },
+      {
+        "id": "PMID:9000002",
+        "rank": 2
+      },
+      {
+        "id": "PMID:9000004",
+        "rank": 3
+      },
+      {
+        "id": "PMID:9000001",
+        "rank": 4
+      }
+    ],
+    "requests_sent": 4,
+    "statuses": {
+      "PMID:9000001": "retracted",
+      "PMID:9000002": "corrected",
+      "PMID:9000003": "clear",
+      "PMID:9000004": "unchecked"
+    },
+    "verdict": "complete"
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}
