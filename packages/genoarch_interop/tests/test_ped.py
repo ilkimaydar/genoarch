@@ -63,6 +63,7 @@ def test_a_named_proband_that_is_not_in_the_file_is_a_pedigree_error():
     (ped("F P 0 0 1 2", "F P 0 0 1 1"), "E_PEDIGREE", "duplicate_id"), (ped("F P X 0 1 2"), "E_PEDIGREE", "parent_missing"),
     (ped("F P P 0 1 2"), "E_PEDIGREE", "own_parent"), (ped("F P A A 1 2", "F A 0 0 1 1"), "E_PEDIGREE", "same_father_and_mother"),
     (ped("F P A 0 1 2", "F A P 0 1 1"), "E_PEDIGREE", "parent_loop"),
+    (ped("F P 0 A 1 2", "F A 0 B 2 1", "F B 0 A 2 1"), "E_PEDIGREE", "parent_loop"),
 ])
 def test_refusals(text, code, reason):
     r = read_ped(text)

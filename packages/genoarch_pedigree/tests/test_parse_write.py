@@ -158,6 +158,13 @@ def test_casespec_writer_refuses_a_pedigree_over_the_cap() -> None:
         to_casespec_members(big)
 
 
+def test_casespec_writer_refuses_a_parent_loop_that_runs_through_mothers_only() -> None:
+    looped = ped(person("c", mother="a", sex="F", status="A"), person("a", mother="b", sex="F"), person("b", mother="a", sex="F"), proband="c")
+    with pytest.raises(PedigreeParseError) as error:
+        to_casespec_members(looped)
+    assert error.value.code == "E_PEDIGREE"
+
+
 def test_ext_sets_liability_class_and_twin_and_warns_on_unknown_ids() -> None:
     pedigree = nuclear()
     changed, checks = apply_ext(pedigree, {"C1": {"age_band": "child"}, "C2": {"liability_class": "teen", "mz_twin_of": "C1"}, "ZZ": {"age_band": "x"}})
