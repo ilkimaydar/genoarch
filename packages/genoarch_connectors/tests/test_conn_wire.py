@@ -15,6 +15,7 @@ from genoarch_connectors.wire import (
     compact_json_bytes,
     make_request,
     normalise_url,
+    public_url,
     query_descriptor,
     request_key,
     sha256_hex,
@@ -131,6 +132,13 @@ def test_build_url_adds_secrets_last_and_only_when_asked() -> None:
     assert build_url(keyed) == URL + "?a=1&api_key=SECRETVALUE123"
     assert build_url(keyed, include_secrets=False) == URL + "?a=1"
     assert build_url(make_request("GET", URL)) == URL
+
+
+def test_public_url_never_carries_a_secret_parameter() -> None:
+    keyed = make_request("GET", URL, params={"a": "1"}, secret_params={"api_key": "SECRETVALUE123"})
+    assert public_url(keyed) == URL + "?a=1" == build_url(keyed, include_secrets=False)
+    assert "SECRETVALUE123" not in public_url(keyed) and "api_key" not in public_url(keyed)
+    assert public_url(make_request("GET", URL, secret_params={"api_key": "SECRETVALUE123"})) == URL
 
 
 def test_build_url_percent_encodes_values_in_the_given_order() -> None:

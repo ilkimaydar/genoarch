@@ -14,7 +14,14 @@ const prefix = [process.env.GENOARCH_JSDOM_PREFIX, "/tmp/imp08_jsdom", "/tmp/gen
 if (!prefix) { console.log("# SKIP: jsdom not found (set GENOARCH_JSDOM_PREFIX)"); process.exit(0); }
 const { JSDOM } = createRequire(path.join(prefix, "x.js"))("jsdom");
 
-const HTML = fs.readFileSync(path.join(root, "web", "models.html"), "utf8").replace(/<script[^>]*><\/script>/g, "");
+// The page without its empty script tags (they only name files the test does not load). They are removed through the DOM, not with a pattern, so no spelling of the tag can slip past.
+const HTML = (() => {
+  const page = new JSDOM(fs.readFileSync(path.join(root, "web", "models.html"), "utf8"));
+  page.window.document.querySelectorAll("script").forEach((node) => { if (node.textContent === "") node.remove(); });
+  const html = page.serialize();
+  page.window.close();
+  return html;
+})();
 const DATA_JS = fs.readFileSync(path.join(root, "web", "js", "modelhub_data.js"), "utf8");
 const MOD_JS = fs.readFileSync(path.join(root, "web", "js", "modelhub.js"), "utf8");
 const FIX = (n) => JSON.parse(fs.readFileSync(path.join(here, "fixtures", n), "utf8"));

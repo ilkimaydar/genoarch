@@ -87,7 +87,7 @@ def test_page_loads_nothing_from_other_hosts_and_has_a_strict_policy():
     assert rules["form-action"] == ["'none'"]
     assert rules["base-uri"] == ["'none'"]
     assert 'name="referrer" content="no-referrer"' in html
-    assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html), "no inline script"
+    assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html, re.IGNORECASE), "no inline script"
     assert " style=" not in html and "<style" not in html, "no inline style"
     assert not re.search(r"\son[a-z]+\s*=", html), "no inline event handler"
 

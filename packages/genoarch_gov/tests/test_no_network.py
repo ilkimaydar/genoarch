@@ -145,10 +145,11 @@ def test_the_other_entry_points_make_no_connection_attempt_either(counted, tmp_p
 def _fresh_interpreter_added_modules(extra_line: str = "") -> list[str]:
     """Forbidden modules that the library added in a fresh interpreter, beyond what its own dependencies had already loaded.
 
-    Python 3.12 loads socket, select, selectors and urllib as a side effect of importing pydantic (importlib.metadata, then email.utils) and pathlib; Python 3.13
-    does not. A plain "no forbidden module is loaded" check therefore passes on 3.13 and fails on 3.12 for reasons that are not this library's. The proof is a
-    difference: import every module the library names (dependencies and standard modules), take the module list, then import the library, run the gate, and list
-    what the library itself added. A direct import anywhere in the library is still caught by the import-list test above.
+    Python 3.12 loads socket, select, selectors and urllib as a side effect of importing pydantic (importlib.metadata, then email.utils) and pathlib;
+    Python 3.13 does not. A plain "no forbidden module is loaded" check therefore passes on 3.13 and fails on 3.12 for reasons that are not this
+    library's. The proof is a difference: import every module the library names (dependencies and standard modules), take the module list, then import
+    the library, run the gate, and list what the library itself added. A direct import anywhere in the library is still caught by the import-list test
+    above.
     """
     dependencies = sorted({name for path in LIBRARY.glob("*.py") for name in imported_module_paths(path) if not name.startswith("genoarch_gov")})
     code = textwrap.dedent(

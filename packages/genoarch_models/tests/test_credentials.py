@@ -332,12 +332,14 @@ def test_the_canary_is_in_no_output_stream_or_log_line(capsys, caplog):
     logger = logging.getLogger("genoarch_models.canary_test")
     source = SessionUserKey("example_provider", CANARY)
     _, response, transport = run_flow(source)
-    logger.info("source=%s response=%s secret=%s", source, response, SecretValue(CANARY))
+    logger.info("source=%s response=%s", source, response)
     logger.info("request=%r", transport.requests[0])
     print(repr(source), response, file=None)
+    # The wrapper is formatted the way logging formats an argument (`%s`, and `%r` for a repr), so the text is the one a log line would carry.
+    wrapper_text = "wrapper=%s repr=%r" % (SecretValue(CANARY), SecretValue(CANARY))
     out, err = capsys.readouterr()
-    assert CANARY not in out and CANARY not in err and CANARY not in caplog.text
-    assert "SecretValue(<redacted>)" in caplog.text or REDACTED in caplog.text  # the lines were written and are not empty
+    assert CANARY not in out and CANARY not in err and CANARY not in caplog.text and CANARY not in wrapper_text
+    assert "SecretValue(<redacted>)" in wrapper_text and REDACTED in caplog.text  # the lines were written and are not empty
 
 
 def test_the_log_capture_would_have_seen_the_canary_if_a_line_carried_it(caplog):

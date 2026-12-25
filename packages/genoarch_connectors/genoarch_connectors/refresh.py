@@ -23,7 +23,7 @@ from .fixtures_io import RECORDED, Fixture, load_fixture, write_fixture
 from .policy import E0, E1
 from .registry import ADAPTERS, default_live_transport, get_adapter
 from .transports import RecordingPlan, RecordingTransport, Transport
-from .wire import Request, build_url, request_key
+from .wire import Request, public_url, request_key
 
 PACKAGE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_FIXTURES_DIR = PACKAGE_DIR / "fixtures"
@@ -255,7 +255,7 @@ def run_refresh(
             status = "UNCHANGED" if not lines else "CHANGED"
             report.unchanged += not lines
             report.changed += bool(lines)
-        print(f"{status:<9} {entry.fixture_id} ({build_url(request, include_secrets=False)})", file=out)
+        print(f"{status:<9} {entry.fixture_id} ({public_url(request)})", file=out)
         for line in lines:
             print(f"    {line}", file=out)
         if write:
@@ -285,7 +285,7 @@ def list_plan(entries: Sequence[ManifestEntry], out: TextIO) -> None:
         flags = [f"egress {policy.egress_level}", "refresh" if entry.refresh else "manual"]
         if entry.requires_ack:
             flags.append(f"write needs --ack {entry.requires_ack}")
-        print(f"{entry.fixture_id}: {request.method} {build_url(request, include_secrets=False)} [{', '.join(flags)}]", file=out)
+        print(f"{entry.fixture_id}: {request.method} {public_url(request)} [{', '.join(flags)}]", file=out)
 
 
 def main(

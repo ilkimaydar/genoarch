@@ -31,7 +31,12 @@ SECRETS = [
         r"(?i)(?:password|passwd|api[_-]?key|secret)\s*[:=]\s*['\"][^'\"]{6,}",
     )
 ]
-EMOJI = re.compile("[\U0001f300-\U0001faff\u2600-\u27bf\U0001f000-\U0001f2ff]")
+EMOJI_RANGES = ((0x1F300, 0x1FAFF), (0x2600, 0x27BF), (0x1F000, 0x1F2FF))
+
+
+def has_emoji(text: str) -> bool:
+    """True when `text` holds a character from the pictograph blocks (compared by code point, not by a pattern)."""
+    return any(low <= ord(char) <= high for char in text for low, high in EMOJI_RANGES)
 NETWORK_MODULES = {
     "socket",
     "urllib",
@@ -72,7 +77,7 @@ def test_no_file_holds_an_email_address_a_credential_or_an_emoji(path):
     text = path.read_text(encoding="utf-8")
     assert not EMAIL.search(text), "email-shaped text"
     assert not any(pattern.search(text) for pattern in SECRETS), "credential-shaped text"
-    assert not EMOJI.search(text), "emoji"
+    assert not has_emoji(text), "emoji"
     assert ("TO" + "DO") not in text and ("FIX" + "ME") not in text
 
 

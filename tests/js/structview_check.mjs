@@ -50,6 +50,9 @@ const check = (id, name, fn) => CHECKS.push({ id, name, fn });
 // ----------------------------------------------------------------------------------------------------------------------------------------------
 // Parsers: valid input
 
+// Text outside angle brackets, by a plain scan: no pattern, so no nesting of tags can leave a "<" behind.
+const visibleText = (markup) => { let out = "", inside = false; for (const ch of markup) { if (ch === "<") inside = true; else if (ch === ">") inside = false; else if (!inside) out += ch; } return out; };
+
 check("P01", "PDB helix: counts, C-alpha coordinates and the confidence column match the generator's own formulae", () => {
   const { structure: s, warnings } = parseOk(fx("helix.synthetic.pdb"));
   assert.deepEqual([s.counts.atoms_read, s.counts.ca, s.counts.chains, s.counts.hetero_groups, s.counts.waters], [160, 40, 1, 0, 0]);
@@ -155,7 +158,7 @@ check("P10", "malformed mmCIF: missing item, short row, open quote, open text bl
   const head = ["data_t", "loop_", "_atom_site.group_PDB", "_atom_site.label_atom_id", "_atom_site.label_comp_id", "_atom_site.auth_asym_id", "_atom_site.auth_seq_id", "_atom_site.Cartn_x",
     "_atom_site.Cartn_y", "_atom_site.Cartn_z", "_atom_site.B_iso_or_equiv"];
   const row = (x) => `ATOM CA ALA A 1 ${x} 0.0 0.0 50.0`;
-  parseOk([...head, row("1.0"), row("2.0").replace(" 2.0", " 2.0").replace("A 1", "A 2")].join("\n"));
+  parseOk([...head, row("1.0"), row("2.0").replace("A 1", "A 2")].join("\n"));
   parseErr([...head.filter((l) => !l.endsWith("Cartn_z")), row("1.0")].join("\n"), "E_CIF_FIELDS");
   parseErr([...head, row("1.0"), "ATOM CA ALA A 2 3.0 0.0"].join("\n"), "E_CIF_LOOP");
   parseErr([...head, row("1.0"), "ATOM CA 'ALA A 2 3.0 0.0 0.0 5.0"].join("\n"), "E_CIF_SYNTAX");
@@ -579,7 +582,7 @@ check("A02", "page source: language, landmarks, headings, labels, skip links, li
   assert.ok(!/unsafe-inline|unsafe-eval|https?:/.test(csp)); assert.match(html, /<meta name="referrer" content="no-referrer">/);
   assert.ok(!/(href|src)="https?:/.test(html), "no absolute address in a resource or link");
   assert.ok(/prefers-reduced-motion:\s*reduce/.test(read("web/css/structview.css")));
-  const btns = [...html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)]; assert.ok(btns.length >= 10 && btns.every((b) => b[1].replace(/<[^>]+>/g, "").trim().length > 2));
+  const btns = [...html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)]; assert.ok(btns.length >= 10 && btns.every((b) => visibleText(b[1]).trim().length > 2));
 });
 
 check("T15", "SCOPE02-001: an S10 probability is a reported probability; 'calibrated' is printed only when the loaded file carries a calibration id, otherwise 'uncalibrated'", () => {

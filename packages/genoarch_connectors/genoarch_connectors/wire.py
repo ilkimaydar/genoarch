@@ -128,9 +128,17 @@ def encode_params(pairs: Iterable[tuple[str, str]]) -> str:
     return urllib.parse.urlencode(list(pairs), quote_via=urllib.parse.quote)
 
 
+def public_url(request: Request) -> str:
+    """The URL with public parameters only. It never reads `secret_params`, so it is the one to print, log or store."""
+    pairs = list(request.params)
+    return request.url + ("?" + encode_params(pairs) if pairs else "")
+
+
 def build_url(request: Request, *, include_secrets: bool = True) -> str:
     """The URL to send. Secrets are appended last and only when asked for."""
-    pairs = list(request.params) + (list(request.secret_params) if include_secrets else [])
+    if not include_secrets:
+        return public_url(request)
+    pairs = list(request.params) + list(request.secret_params)
     return request.url + ("?" + encode_params(pairs) if pairs else "")
 
 

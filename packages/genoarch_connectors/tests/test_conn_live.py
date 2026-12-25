@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import email.utils
 import http.client
+import re
 import urllib.error
 import urllib.request
 
@@ -232,7 +233,7 @@ def test_when_the_network_keeps_failing_a_transport_error_names_the_host_and_cla
         live.send(probe_request(query="a-query-value"))
     assert len(opener.calls) == 3
     message = str(raised.value)
-    assert "www.ebi.ac.uk" in message and "ConnectionResetError" in message
+    assert re.search(r"\bwww\.ebi\.ac\.uk\b", message) and "ConnectionResetError" in message
     assert "secret detail" not in message and "a-query-value" not in message and "https" not in message
 
 
