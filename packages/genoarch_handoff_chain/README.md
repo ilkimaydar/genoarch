@@ -27,7 +27,11 @@ assert render(result).encode("utf-8") == open("examples/chain_output.golden.json
 print(result["case_id"], result["s04"]["criteria"]["2-200000200-G-A"], result["s05"]["held_variants"])
 ```
 
-The same from a shell, run in the package folder with the repository's packages on the path: `python -m genoarch_handoff_chain examples/chain_input.synthetic.json`.
+The same from a shell, run in the package folder. The package imports its sibling packages, so `PYTHONPATH` must hold the repository's `core` folder and every
+folder under `packages/` (POSIX shell); without it the command ends in `ModuleNotFoundError` for a sibling package, for example `genoarch_evidence`:
+
+    PYTHONPATH="../../core:$(printf '%s:' ../*/)" python -m genoarch_handoff_chain examples/chain_input.synthetic.json
+
 The output is byte-stable (sorted keys, no clock, no network); `examples/chain_output.golden.json` is the committed copy and a test compares them under another hash seed.
 
 What the golden file shows: the case label became a platform case id; S02's sample pseudonyms became member ids and PED rows without reusing a string; the COMMON
