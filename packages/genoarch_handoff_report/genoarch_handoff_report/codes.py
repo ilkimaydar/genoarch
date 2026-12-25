@@ -53,6 +53,7 @@ REFUSALS: dict[str, tuple[str, tuple[str, ...]]] = {
     "HR-PIN-REGISTER": ("the resource register has no row for this pin, so its licence class and retrieval date are unknown", ("IF02-050", "IF02-062")),
     "HR-MECH-WORD": ("the mechanism word is not one of the six S07 words", ("IF02-001",)),
     "HR-S07-VARIANT": ("the S07 candidate model cannot hold this variant form (for example the mitochondrial key)", ("IF02-002",)),
+    "HR-NOTA-MASS": ("the none-of-the-above mass is not a number from 0 to 1", ("IF02-006",)),
     "HR-ASOF-CONFLICT": ("as_of and knowledge_asof are both given and differ", ("IF02-003",)),
     "HR-LICENCE-LETTER": ("the licence class is not one of A, B, C, D or U", ("IF02-044", "IF02-066")),
     "HR-RANK-LINK": ("the S07 candidate has no one-to-one S05 hypothesis, so it carries no rank; S17 refuses without the link", ("IF02-049",)),

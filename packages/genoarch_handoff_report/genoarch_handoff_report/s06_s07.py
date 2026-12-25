@@ -101,6 +101,8 @@ def candidates_for_s07(
     `hypothesis_ranks` is the explicit link candidate id to S05 rank that S17 needs (amendment AM12 would carry it inside the S07 candidate). A hypothesis
     with no variant or no gene is listed in `left_out_ranks`. `s04_words` maps a gene symbol to the S04 mechanism word.
     """
+    if isinstance(nota_mass, bool) or not isinstance(nota_mass, (int, float)) or not 0.0 <= nota_mass <= 1.0:  # a probability; NaN fails the range test too
+        raise HandoffRefusal("HR-NOTA-MASS")
     verdict_by_gene = {_get(v, "gene"): v for v in s06_verdicts}
     kept: list[S07Candidate] = []
     left: list[int] = []
