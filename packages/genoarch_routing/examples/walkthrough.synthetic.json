@@ -1,0 +1,180 @@
+{
+ "_label": "SYNTHETIC, not a real person. One invented case with placeholder gene symbols and identifiers; the contact fields are placeholders to be typed by a person at export. Input for genoarch_routing.walkthrough. Nothing here was sent anywhere.",
+ "on": "2026-12-23",
+ "created": "2026-12-23T00:00:00Z",
+ "hpo_version": "2026-09-01",
+ "contact": {
+  "name": "CONTACT_NAME_TYPED_AT_EXPORT",
+  "href": "CONTACT_HREF_TYPED_AT_EXPORT"
+ },
+ "submitter": {
+  "submitterEmail": "TYPED_AT_EXPORT",
+  "submitterFirstName": "TYPED_AT_EXPORT",
+  "submitterLastName": "TYPED_AT_EXPORT",
+  "submitterInstitution": "TYPED_AT_EXPORT"
+ },
+ "case": {
+  "case_id": "SYN-0001",
+  "spec_hash": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+  "prior_run_id": "run_SYN_0001_R0",
+  "hpo_present": [
+   "HP:0001250",
+   "HP:0001263",
+   "HP:0000252"
+  ],
+  "hpo_absent": [
+   "HP:0001252"
+  ],
+  "candidates": [
+   {
+    "gene_symbol": "SYNTHG1",
+    "variants": [
+     "7:g.1000200G>A"
+    ],
+    "evidence_edge_ids": [
+     "prov_event:2001",
+     "prov_event:2002"
+    ],
+    "s06_verdict": "plausible"
+   },
+   {
+    "gene_symbol": "SYNTHG2",
+    "variants": [],
+    "evidence_edge_ids": [
+     "prov_event:2003"
+    ],
+    "s06_verdict": "unassessable"
+   }
+  ],
+  "share": {
+   "mode": "export_only",
+   "scope": "level1_terms",
+   "targets": [
+    "phenopacket",
+    "mme",
+    "genematcher"
+   ],
+   "generalise_hpo_depth": null,
+   "include_absent_terms": false,
+   "gene_only": false,
+   "consent": null
+  },
+  "watch": {
+   "mode": "local",
+   "notify": "inapp",
+   "alpha_case": 0.05,
+   "horizon_looks": 36
+  },
+  "knowledge_asof": null
+ },
+ "state": {
+  "cascade_status": "ABSTAINED",
+  "n_hpo_present": 3,
+  "candidates": [
+   {
+    "gene_symbol": "SYNTHG1",
+    "s06_verdict": "plausible",
+    "n_case_level_items": 1
+   },
+   {
+    "gene_symbol": "SYNTHG2",
+    "s06_verdict": "unassessable",
+    "n_case_level_items": 0
+   }
+  ],
+  "evidence_counts": {
+   "case_level": 1,
+   "context": 1
+  },
+  "share_targets": [
+   "phenopacket",
+   "mme",
+   "genematcher"
+  ],
+  "share_scope": "level1_terms",
+  "watch_mode": "local",
+  "alpha_case": 0.05,
+  "horizon_looks": 36,
+  "looks_used": 0,
+  "consent": {
+   "level2_live": false,
+   "deposit_live": true,
+   "withdrawn": false
+  },
+  "has_baseline_run": true,
+  "signed_off_items": 2,
+  "cohort_families": 40,
+  "matches_pasted": 5,
+  "outcome_entered": false
+ },
+ "evidence": {
+  "SYNTHG1": [
+   {
+    "category": "case_level",
+    "evidence_edge_id": "prov_event:2001",
+    "pin_id": null,
+    "note": "Rare variant in the proband that passes the S03 filters (placeholder)."
+   },
+   {
+    "category": "context",
+    "evidence_edge_id": "prov_event:2002",
+    "pin_id": null,
+    "note": "S06 verdict plausible: expressed in an affected tissue (placeholder)."
+   }
+  ],
+  "SYNTHG2": [
+   {
+    "category": "context",
+    "evidence_edge_id": "prov_event:2003",
+    "pin_id": null,
+    "note": "Placeholder context item."
+   }
+  ]
+ },
+ "novelty_sources": [
+  {
+   "resource": "hpo_genes_to_disease",
+   "pin_id": 41,
+   "genes_with_disease": [
+    "OTHERG"
+   ]
+  },
+  {
+   "resource": "clinvar",
+   "pin_id": 52,
+   "genes_with_disease": []
+  },
+  {
+   "resource": "gencc",
+   "pin_id": 60,
+   "genes_with_disease": []
+  }
+ ],
+ "release_delta": {
+  "run_from": "run_SYN_0001_R0",
+  "run_to": "run_SYN_0001_R1",
+  "transition": "abstain_to_answer",
+  "old_verdict": "abstained",
+  "new_verdict": "answered",
+  "changed": [
+   {
+    "resource": "hpo",
+    "from_pin": 41,
+    "to_pin": 44,
+    "published_at": "2026-09-03"
+   },
+   {
+    "resource": "clinvar",
+    "from_pin": 52,
+    "to_pin": 57,
+    "published_at": "2026-11-05"
+   }
+  ],
+  "flips_when_applied_any_of": [
+   [
+    57
+   ]
+  ]
+ },
+ "sb7_fixtures": "../tests/fixtures/sb7"
+}
