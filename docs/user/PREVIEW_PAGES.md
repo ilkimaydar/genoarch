@@ -32,7 +32,7 @@ The run buttons on the board are inactive and say so. Nothing can start, be canc
 
 - **The page's script is told to make no request.** The HTML of each of the five pages carries a content security rule with `connect-src 'none'` and `form-action 'none'`. That rule tells a browser to refuse a request made by the page's script and to refuse a form submission. A page still loads its own style sheet and script files from the site.
 - **No network call and no storage in the scripts.** A static test for each page reads its script and fails on a network call or on storage. The test for the pedigree page also fails on an export. The test for the case board also fails on a timer and a clock. [PRIVACY_DRAFT.md](PRIVACY_DRAFT.md) names the tests.
-- **Two pages read a file you choose.** The limits view and the report viewer read a JSON file from your computer, inside the browser tab. The largest file the limits view opens is 2,000,000 bytes.
+- **Two pages read a file you choose.** The limits view and the report viewer read a JSON file from your computer, inside the browser tab. The script of each page sets the largest file it opens at 2,000,000 bytes.
 - **Reloading clears the page.** The pedigree page says that reloading clears the form.
 - **This file did not run the pages in a browser.** The statements above are about the code and its static tests. They are not a recorded network trace.
 

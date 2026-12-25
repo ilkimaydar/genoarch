@@ -111,5 +111,6 @@ Every number in this section comes from the script. None was typed by hand.
 
 - The table does not count the Step 1 page. That page is built and runs in the browser, and [GETTING_STARTED.md](GETTING_STARTED.md) describes it.
 - The roadmap file `web/data/roadmap.json` counts 39 items as of 2026-12-23. This table counts packages, which are a different unit. The roadmap file was not changed to match the packages added since, so the two do not agree. Treat the roadmap as the older record.
-- No package has been run on a real case. No person has reproduced any result from a package.
+- Steps 12 and 13 have no package. A hand-off package stands in for them with a stub status, ABSTAINED by default, and the specification text says SKIPPED. [LIMITATIONS.md](LIMITATIONS.md) names the file.
+- As [LIMITATIONS.md](LIMITATIONS.md) says, the packages have been run on synthetic inputs and stored public responses only. No person has reproduced any result from a package.
 - Whether any page or package is on the public site now is UNVERIFIED. The state of record last read on 2026-12-24 says the public Analyze page was older than this branch.

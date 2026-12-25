@@ -451,6 +451,7 @@ def test_the_privacy_draft_names_the_branch_and_the_new_data_flow_rows_and_each_
     rows = [ln for ln in text.split("\n") if ln.startswith("| ")]
     for lead in (
         "The five preview pages: network requests",
+        "Every page in the web folder: the guard test",
         "The five preview pages: storage",
         "Files you choose on the limits and report pages",
         "What the pedigree and curation pages take in",
@@ -461,6 +462,7 @@ def test_the_privacy_draft_names_the_branch_and_the_new_data_flow_rows_and_each_
         assert len(row) == 1, lead
         paths = re.findall(r"`([\w./-]+\.(?:html|js|py))`", row[0])
         assert paths and all((ROOT / p).exists() for p in paths), (lead, paths)
+    assert "load nothing from other hosts" in repo("tests/guards/test_guard_no_network.py") and "does not run a browser" in flat(text)
     assert "did not run the pages in a browser" in flat(text) and "does not read the JavaScript of the web pages" in flat(text)
     assert len(re.findall(r"^\d+\. ", text.split("## 7. Questions counsel must answer")[1], re.M)) == 15
 
