@@ -109,6 +109,7 @@ phenotype input, no person-level free text, no QA harness here).
 | `resolves_with` | S09 section 10 types four evidence kinds | the S09 example lists three and SB9 caps the list at three | list chosen by the classes in play (my pick); no `quantity` is written because no spec rule gives one |
 | fixture label | SB9 `s09_tier3_features.synthetic.json` | keeps a label without the word SYNTHETIC | left unedited; the example inputs and outputs carry the header |
 | 4c mock key | SB9 vocabulary and lint treat `dosage` as a forbidden key | the 4c mock (SB3) uses `dosage` | the block 9a writes uses `sensitivity`; the key appears only in the shim input |
+| Open Targets path (VER16-23) | S09 section 3: `/graphql`, and the path is configurable | S14 data-source table: `/api/v4/graphql` (S21 too, per the finding) | the S09 value is the default of one field, `OpenTargetsSlice.endpoint`, and the output records what the caller sets (`tests/test_open_targets_path.py`); aligning the specs is for their owner and no live request is made here, so the right path is UNVERIFIED |
 
 ## What this does not do (NOT BUILT)
 
