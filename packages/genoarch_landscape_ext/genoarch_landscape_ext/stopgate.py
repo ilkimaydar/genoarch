@@ -34,6 +34,11 @@ T_ACKED = "A researcher acknowledged the notice for {disease_id}. Step 9 continu
 T_CONTEXT = "Context for {disease_id}: {reasons}. The records are listed with their sources and dates, as sourced records. " + RUO
 TEMPLATES = {"soft_stop": T_SOFT, "hard_stop": T_HARD, "acknowledged": T_ACKED, "context": T_CONTEXT}
 assert set(REASON_WORDS) == set(STOP_REASONS)
+OUTCOMES = ("proceed", "proceed_with_context", "stop_for_review")  # the closed set of node-1 stop outcomes (spec 4.7)
+
+
+class GateInputError(ValueError):
+    """The node-1 output carries an outcome or a reason the gate does not know. The message is a closed code and never holds the input value."""
 
 
 @dataclass(frozen=True)
@@ -96,12 +101,30 @@ def _reasons_text(reasons: Sequence[str]) -> str:
     return "; ".join(REASON_WORDS[r] for r in reasons)
 
 
+def _checked_stop_rule(plain: Mapping[str, Any]) -> tuple[str, tuple[str, ...]]:
+    """The outcome and reasons of node 1, or GateInputError (closed code) when either is not in the closed vocabulary. An unknown outcome must never
+    fall through to a decision that lets Step 9 run: the gate fails closed on what it cannot read."""
+    try:
+        stop_rule = plain["stop_rule"]
+        outcome, reasons = stop_rule["outcome"], tuple(stop_rule["reasons"])
+    except (KeyError, TypeError):
+        raise GateInputError("missing_stop_rule") from None
+    if not isinstance(outcome, str) or outcome not in OUTCOMES:
+        raise GateInputError("unknown_stop_outcome")
+    if any(not isinstance(r, str) or r not in REASON_WORDS for r in reasons):
+        raise GateInputError("unknown_stop_reason")
+    return outcome, reasons
+
+
 def gate_candidate(output: Any, settings: Settings = Settings(), acknowledgements: Sequence[Acknowledgement] = ()) -> GateDecision:
     """The gate for one node-1 output (a model or its plain form). `proceed` and `proceed_with_context` never wait; `stop_for_review` waits only in hard
     mode."""
     plain = _plain(output)
-    rank, disease_id = int(plain["candidate"]["rank"]), plain["candidate"]["disease"]["id"]
-    outcome, reasons = plain["stop_rule"]["outcome"], tuple(plain["stop_rule"]["reasons"])
+    try:
+        rank, disease_id = int(plain["candidate"]["rank"]), plain["candidate"]["disease"]["id"]
+    except (KeyError, TypeError, ValueError):
+        raise GateInputError("missing_candidate") from None
+    outcome, reasons = _checked_stop_rule(plain)
     labels = tuple(settings.labels("D-S21-2"))
     matching = [a for a in acknowledgements if a.valid() and a.rank == rank and a.disease_id == disease_id and set(a.reasons) == set(reasons)]
     ignored = len(acknowledgements) - len(matching)

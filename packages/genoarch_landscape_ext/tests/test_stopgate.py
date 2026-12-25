@@ -7,7 +7,7 @@ from genoarch_landscape.engine import run_landscape
 from genoarch_landscape.sources import ReplaySources
 from genoarch_landscape_ext.audit import scan_emitted
 from genoarch_landscape_ext.defaults import DEFAULT_ASSUMED, OVERRIDDEN, Settings
-from genoarch_landscape_ext.stopgate import TEMPLATES, Acknowledgement, blocked_disease_ids, gate_candidate, gate_run
+from genoarch_landscape_ext.stopgate import TEMPLATES, Acknowledgement, GateInputError, blocked_disease_ids, gate_candidate, gate_run
 
 from .helpers import base, r12_fixture
 
@@ -77,3 +77,39 @@ def test_every_notice_ends_with_the_research_use_only_sentence_and_holds_no_scop
     for name, text in TEMPLATES.items():
         assert text.rstrip().endswith("Research use only; not a treatment recommendation."), name
     assert scan_emitted(TEMPLATES.values()) == []
+
+
+def _with_stop_rule(**changes):
+    plain = json.loads(json.dumps(OUTPUTS[2].to_plain()))
+    plain["stop_rule"].update(changes)
+    return plain
+
+
+@pytest.mark.parametrize("outcome", ["STOP_FOR_REVIEW", "stop", "", None, "garbage", "proceed ", 3])
+def test_an_unknown_outcome_is_refused_in_both_modes_and_never_lets_step_9_run(outcome):
+    # VER23 IMP73: before this fix an outcome outside the closed set fell through to step9_may_run=True, even in hard mode.
+    for settings in (Settings(), HARD):
+        with pytest.raises(GateInputError) as caught:
+            gate_candidate(_with_stop_rule(outcome=outcome), settings)
+        assert str(caught.value) == "unknown_stop_outcome"
+
+
+def test_an_unknown_reason_is_refused_with_a_closed_code_that_does_not_echo_the_value():
+    secret = "FREE TEXT REASON ORPHA:99"
+    for settings in (Settings(), HARD):
+        with pytest.raises(GateInputError) as caught:
+            gate_candidate(_with_stop_rule(reasons=["AMBIGUOUS_MAPPING", secret]), settings)
+        assert str(caught.value) == "unknown_stop_reason" and "ORPHA" not in repr(caught.value)
+
+
+@pytest.mark.parametrize("broken", [{}, {"stop_rule": None}, {"stop_rule": {"outcome": "proceed"}}, {"candidate": {"rank": "x", "disease": {"id": "D"}}}])
+def test_a_node_1_output_without_a_readable_stop_rule_or_candidate_is_refused_with_a_closed_code(broken):
+    plain = json.loads(json.dumps(OUTPUTS[2].to_plain()))
+    plain.update(broken) if broken else plain.pop("stop_rule")
+    with pytest.raises(GateInputError) as caught:
+        gate_candidate(plain, HARD)
+    assert str(caught.value) in {"missing_stop_rule", "missing_candidate"}
+
+
+def test_the_three_known_outcomes_are_still_decided_as_before():
+    assert [gate_candidate(o, HARD).step9_may_run for o in OUTPUTS] == [True, True, False]
