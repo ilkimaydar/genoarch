@@ -15,7 +15,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Any, Dict, List, Literal, Optional
 
-from pydantic import Field, model_validator
+from pydantic import ConfigDict, Field, model_validator
 
 from .inputs import CtgovSnapshot, Labelled, RegulatoryTable
 from .models import (
@@ -188,6 +188,8 @@ class MatchOption(Strict):
 class DossierInput(Labelled):
     """What the assembler reads. The six sub-blocks arrive already built by the runner step (``sub_blocks``); the assembler only copies them in
     (SB12 section 2), so S15 section 4.1 holds: no network, clock or language model at assembly."""
+
+    model_config = ConfigDict(hide_input_in_errors=True)  # a validation error names the field and the rule, never the typed case id (VER28D-004)
 
     case_id: CaseId
     run_id: str
