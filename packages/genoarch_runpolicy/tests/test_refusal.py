@@ -74,6 +74,18 @@ def test_the_scope_guard_count_is_three_in_24_hours():
     assert state["review_required"] and state["basis"] == "sg3_24h"  # F2B-5.08
 
 
+def test_the_scope_guard_window_edge_is_exactly_24_hours():
+    # VER15 boundary test: a deny 24 h 30 min old is outside the window, one exactly 24 h old is inside it (F2B-5.07).
+    outside = AuditLog()
+    for hours in (24.5, 5, 3):
+        _row(outside, "scope_guard.deny", hours)
+    assert not review_state(outside.rows, NOW)["review_required"]
+    edge = AuditLog()
+    for hours in (24, 5, 3):
+        _row(edge, "scope_guard.deny", hours)
+    assert review_state(edge.rows, NOW)["basis"] == "sg3_24h"
+
+
 def test_the_lint_count_is_five_in_seven_days():
     log = AuditLog()
     for hours in (24 * 8, 24 * 6, 24 * 4, 24 * 2, 5):
