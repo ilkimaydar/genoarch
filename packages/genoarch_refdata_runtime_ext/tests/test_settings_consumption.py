@@ -56,3 +56,12 @@ def test_the_readme_marks_each_unread_setting_as_recorded_not_yet_consumed():
         assert len(table_rows) == 1 and MARK in table_rows[0]
     claim = [line for line in lines if re.search(r"One test per .*choice shows that another value changes the output", line)]
     assert claim and all("consumed" in line for line in claim)
+
+
+def test_the_settings_source_marks_each_unread_setting_as_recorded_not_yet_consumed():
+    source = (SOURCE_DIR / "decisions.py").read_text(encoding="utf-8").splitlines()
+    for name in sorted(RECORDED_NOT_CONSUMED):
+        field_lines = [line for line in source if line.startswith(f"    {name}:")]
+        assert len(field_lines) == 1 and MARK in field_lines[0]
+    docstring = source[: source.index('"""', 1)]
+    assert MARK in " ".join(docstring)
