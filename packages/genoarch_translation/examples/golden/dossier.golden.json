@@ -1,0 +1,4560 @@
+{
+  "abstention_ledger": [
+    {
+      "code": "ANCESTRY_UNDERREPRESENTED",
+      "kind": "abstention",
+      "ledger_id": "L001",
+      "message": "The patient's ancestry group holds too few reference alleles to certify rarity for one variant, so the population-frequency criterion was withheld for it.",
+      "resolves_with": [
+        {
+          "action": "add unrelated same-ancestry controls",
+          "kind": null,
+          "quantity": {
+            "label": "reported_by_source",
+            "prov": [
+              "ledger:S03"
+            ],
+            "unit": "as_stated",
+            "value": 22461
+          }
+        }
+      ],
+      "source_pointer": "S03:/abstentions/0",
+      "stage": "S03",
+      "subject": "case"
+    },
+    {
+      "code": "UNRESOLVED_ANCESTRY",
+      "kind": "state_flag",
+      "ledger_id": "L002",
+      "message": "Upstream flag UNRESOLVED_ANCESTRY at /payload/variants/0/freq.",
+      "resolves_with": [],
+      "source_pointer": "S03:/payload/variants/0/freq",
+      "stage": "S03",
+      "subject": "GENE_A"
+    },
+    {
+      "code": "CALIBRATION_GATE",
+      "kind": "abstention",
+      "ledger_id": "L003",
+      "message": "The evidence reaches the Likely pathogenic range (7 points), but automated calls with this profile have not met the validation target. No classification was issued; the evidence is listed for review.",
+      "resolves_with": [
+        {
+          "action": "more validation data; evidence past the threshold",
+          "kind": null,
+          "quantity": null
+        }
+      ],
+      "source_pointer": "S04:/abstentions/0",
+      "stage": "S04",
+      "subject": "case"
+    },
+    {
+      "code": "below_threshold",
+      "kind": "gate_withheld",
+      "ledger_id": "L004",
+      "message": "Upstream gate withheld at /payload/gate: below_threshold.",
+      "resolves_with": [
+        {
+          "action": "Parental genotypes would show whether the rank-1 variant is de novo (S04 resolving test).",
+          "kind": "parental_genotypes",
+          "quantity": null
+        },
+        {
+          "action": "Additional phenotype terms that separate the top two diseases.",
+          "kind": "extra_hpo_terms",
+          "quantity": null
+        }
+      ],
+      "source_pointer": "S05:/payload/gate",
+      "stage": "S05",
+      "subject": "case"
+    },
+    {
+      "code": "FAMILY_COVERAGE_LOW",
+      "kind": "abstention",
+      "ledger_id": "L005",
+      "message": "Fewer than two independent evidence families have data for GENE_B, so no verdict was issued. Available: expression.",
+      "resolves_with": [
+        {
+          "action": "add a missing evidence family or permit a blocked module",
+          "kind": null,
+          "quantity": null
+        }
+      ],
+      "source_pointer": "S06:/payload/verdicts/1/abstentions/0",
+      "stage": "S06",
+      "subject": "GENE_B"
+    },
+    {
+      "code": "no_omics_data",
+      "kind": "abstention",
+      "ledger_id": "L006",
+      "message": "No RNA, protein or metabolite results were supplied, so the optional corroboration stage did not run.",
+      "resolves_with": [
+        {
+          "action": "upload candidate-level results from a differential-expression or splicing pipeline",
+          "kind": "rna_results",
+          "quantity": null
+        }
+      ],
+      "source_pointer": "S07:/abstentions/0",
+      "stage": "S07",
+      "subject": "case"
+    },
+    {
+      "code": "NOT_ASSESSABLE",
+      "kind": "state_flag",
+      "ledger_id": "L007",
+      "message": "Upstream flag NOT_ASSESSABLE at /payload/outputs/0/negative_evidence/1.",
+      "resolves_with": [],
+      "source_pointer": "S09:/payload/outputs/0/negative_evidence/1",
+      "stage": "S09",
+      "subject": "GENE_A"
+    },
+    {
+      "code": "NOT_ASSESSED_LICENCE",
+      "kind": "state_flag",
+      "ledger_id": "L008",
+      "message": "Upstream flag NOT_ASSESSED_LICENCE at /payload/outputs/0/negative_evidence/2.",
+      "resolves_with": [],
+      "source_pointer": "S09:/payload/outputs/0/negative_evidence/2",
+      "stage": "S09",
+      "subject": "GENE_A"
+    },
+    {
+      "code": "MECHANISM_CONFLICT",
+      "kind": "abstention",
+      "ledger_id": "L009",
+      "message": "Direction of effect not established for GENE_B in SYNTH:DIS_2. Public evidence conflicts (LoF, GoF), so this platform will not say whether GENE_B activity should be raised or lowered, and it has skipped compound retrieval that depends on that direction. Direction-independent gene context is shown with sources and dates, and the evidence that would resolve this is listed below. Research use only; not a treatment recommendation.",
+      "resolves_with": [
+        {
+          "action": "functional evidence with a stated direction of effect",
+          "kind": "functional_direction",
+          "quantity": null
+        }
+      ],
+      "source_pointer": "S09:/payload/outputs/1/abstentions/0",
+      "stage": "S09",
+      "subject": "GENE_B"
+    },
+    {
+      "code": "low_structural_confidence",
+      "kind": "gate_withheld",
+      "ledger_id": "L010",
+      "message": "No structure of sufficient confidence covers the variant position in GENE_A, so no binding-site call was made.",
+      "resolves_with": [
+        {
+          "action": "An experimental structure or higher-confidence model covering the variant position.",
+          "kind": "experimental_structure",
+          "quantity": null
+        }
+      ],
+      "source_pointer": "S10:/payload/gate",
+      "stage": "S10",
+      "subject": "GENE_A"
+    },
+    {
+      "code": "NOT_ASSESSED_ERROR",
+      "kind": "state_flag",
+      "ledger_id": "L011",
+      "message": "Upstream flag NOT_ASSESSED_ERROR at /payload/outputs/0/negative_evidence/0.",
+      "resolves_with": [],
+      "source_pointer": "S11:/payload/outputs/0/negative_evidence/0",
+      "stage": "S11",
+      "subject": "GENE_A"
+    },
+    {
+      "code": "ASOF_APPROXIMATE",
+      "kind": "state_flag",
+      "ledger_id": "L012",
+      "message": "Upstream flag ASOF_APPROXIMATE at /payload/outputs/0/run_flags/asof_exactness.",
+      "resolves_with": [],
+      "source_pointer": "S11:/payload/outputs/0/run_flags/asof_exactness",
+      "stage": "S11",
+      "subject": "GENE_A"
+    },
+    {
+      "code": "TARGET_DATA_SPARSE",
+      "kind": "abstention",
+      "ledger_id": "L013",
+      "message": "No compound ranking was produced for GENE_A. The pinned ChEMBL release (SYNTH-1) holds 1 compounds with potency values for this target (0 at or above pChEMBL 7.0) from 1 assays and 2 documents. The checks need at least 30 compounds, 3 assays and 3 documents so that the model can be tested on compounds from sources it has not seen. This does not mean that no compound binds GENE_A. Research use only.",
+      "resolves_with": [
+        {
+          "action": "measured potencies from more independent assays and documents",
+          "kind": null,
+          "quantity": {
+            "label": "reported_by_source",
+            "prov": [
+              "ledger:S12"
+            ],
+            "unit": "as_stated",
+            "value": 29
+          }
+        }
+      ],
+      "source_pointer": "S12:/payload/abstentions/0",
+      "stage": "S12",
+      "subject": "GENE_A"
+    },
+    {
+      "code": "COVERAGE_CELLTYPE",
+      "kind": "abstention",
+      "ledger_id": "L014",
+      "message": "Exploratory screen not run: SYNTH cell type 1 has 310 cells from 2 donors in Census SYNTH-2025, below the 500 cells and 3 donors required. No estimate is given; this is not evidence of no effect.",
+      "resolves_with": [
+        {
+          "action": "a public dataset for that cell type",
+          "kind": "add_reference_cells",
+          "quantity": null
+        }
+      ],
+      "source_pointer": "S13:/payload/abstention",
+      "stage": "S13",
+      "subject": "case"
+    },
+    {
+      "code": "NOT_ASSESSED_ERROR",
+      "kind": "state_flag",
+      "ledger_id": "L015",
+      "message": "Upstream flag NOT_ASSESSED_ERROR at /payload/outputs/0/coverage/2.",
+      "resolves_with": [],
+      "source_pointer": "S14:/payload/outputs/0/coverage/2",
+      "stage": "S14",
+      "subject": "GENE_A"
+    },
+    {
+      "code": "NOT_ASSESSED_LICENCE",
+      "kind": "state_flag",
+      "ledger_id": "L016",
+      "message": "Upstream flag NOT_ASSESSED_LICENCE at /payload/outputs/0/coverage/3.",
+      "resolves_with": [],
+      "source_pointer": "S14:/payload/outputs/0/coverage/3",
+      "stage": "S14",
+      "subject": "GENE_A"
+    },
+    {
+      "code": "NOT_ASSESSABLE",
+      "kind": "state_flag",
+      "ledger_id": "L017",
+      "message": "Upstream flag NOT_ASSESSABLE at /payload/outputs/1/coverage/1.",
+      "resolves_with": [],
+      "source_pointer": "S14:/payload/outputs/1/coverage/1",
+      "stage": "S14",
+      "subject": "GENE_B"
+    },
+    {
+      "code": "NOT_ASSESSABLE",
+      "kind": "state_flag",
+      "ledger_id": "L018",
+      "message": "Upstream flag NOT_ASSESSABLE at /payload/outputs/2/coverage/1.",
+      "resolves_with": [],
+      "source_pointer": "S14:/payload/outputs/2/coverage/1",
+      "stage": "S14",
+      "subject": "SYNTH compound 1"
+    }
+  ],
+  "cascade": {
+    "end_to_end_guarantee": "none_claimed",
+    "gate_answered": false,
+    "gate_confidence": {
+      "label": "calibrated_marginal",
+      "ledger_ref": "S05",
+      "prov": [
+        "ledger:S05"
+      ],
+      "unit": "probability",
+      "value": 0.384
+    },
+    "gate_threshold": {
+      "label": "reported_by_source",
+      "prov": [
+        "ledger:S05"
+      ],
+      "unit": "probability",
+      "value": 0.78
+    },
+    "nota_mass": {
+      "label": "reported_by_source",
+      "prov": [
+        "prov_event:1042"
+      ],
+      "unit": "probability",
+      "value": 0.211
+    },
+    "stage_ledger": [
+      {
+        "alpha_spent": {
+          "label": "reported_by_source",
+          "prov": [
+            "ledger:S01"
+          ],
+          "unit": "error_budget",
+          "value": 0.1
+        },
+        "calibration_asof": null,
+        "guarantee": "stratum",
+        "n_cal": {
+          "label": "reported_by_source",
+          "prov": [
+            "ledger:S01"
+          ],
+          "unit": "reference_cases",
+          "value": 120
+        },
+        "stage": "S01",
+        "stratum": "text|n4-6|mid"
+      },
+      {
+        "alpha_spent": {
+          "label": "reported_by_source",
+          "prov": [
+            "ledger:S02"
+          ],
+          "unit": "error_budget",
+          "value": 0.05
+        },
+        "calibration_asof": null,
+        "guarantee": "stratum",
+        "n_cal": {
+          "label": "reported_by_source",
+          "prov": [
+            "ledger:S02"
+          ],
+          "unit": "reference_cases",
+          "value": 412
+        },
+        "stage": "S02",
+        "stratum": "B|WES|EUR|GATK-HC"
+      },
+      {
+        "alpha_spent": {
+          "label": "reported_by_source",
+          "prov": [
+            "ledger:S03"
+          ],
+          "unit": "error_budget",
+          "value": 0.0
+        },
+        "calibration_asof": null,
+        "guarantee": "none",
+        "n_cal": {
+          "label": "reported_by_source",
+          "prov": [
+            "ledger:S03"
+          ],
+          "unit": "reference_cases",
+          "value": 42
+        },
+        "stage": "S03",
+        "stratum": null
+      },
+      {
+        "alpha_spent": null,
+        "calibration_asof": null,
+        "guarantee": "none",
+        "n_cal": null,
+        "stage": "S04",
+        "stratum": null
+      },
+      {
+        "alpha_spent": {
+          "label": "reported_by_source",
+          "prov": [
+            "ledger:S05"
+          ],
+          "unit": "error_budget",
+          "value": 0.0
+        },
+        "calibration_asof": "2026-06-30",
+        "guarantee": "marginal",
+        "n_cal": {
+          "label": "reported_by_source",
+          "prov": [
+            "ledger:S05"
+          ],
+          "unit": "reference_cases",
+          "value": 500
+        },
+        "stage": "S05",
+        "stratum": "SYNTH-stratum"
+      },
+      {
+        "alpha_spent": {
+          "label": "reported_by_source",
+          "prov": [
+            "ledger:S06"
+          ],
+          "unit": "error_budget",
+          "value": 0.0
+        },
+        "calibration_asof": null,
+        "guarantee": "none",
+        "n_cal": {
+          "label": "reported_by_source",
+          "prov": [
+            "ledger:S06"
+          ],
+          "unit": "reference_cases",
+          "value": 62
+        },
+        "stage": "S06",
+        "stratum": "nervous_system"
+      },
+      {
+        "alpha_spent": null,
+        "calibration_asof": null,
+        "guarantee": "none",
+        "n_cal": null,
+        "stage": "S07",
+        "stratum": null
+      },
+      {
+        "alpha_spent": null,
+        "calibration_asof": null,
+        "guarantee": "none",
+        "n_cal": null,
+        "stage": "S08",
+        "stratum": null
+      },
+      {
+        "alpha_spent": null,
+        "calibration_asof": null,
+        "guarantee": "curated_assertion",
+        "n_cal": null,
+        "stage": "S09",
+        "stratum": null
+      },
+      {
+        "alpha_spent": null,
+        "calibration_asof": null,
+        "guarantee": "none",
+        "n_cal": null,
+        "stage": "S10",
+        "stratum": null
+      },
+      {
+        "alpha_spent": null,
+        "calibration_asof": null,
+        "guarantee": "none",
+        "n_cal": {
+          "label": "reported_by_source",
+          "prov": [
+            "ledger:S11"
+          ],
+          "unit": "reference_cases",
+          "value": 62
+        },
+        "stage": "S11",
+        "stratum": null
+      },
+      {
+        "alpha_spent": null,
+        "calibration_asof": null,
+        "guarantee": "none",
+        "n_cal": null,
+        "stage": "S12",
+        "stratum": null
+      },
+      {
+        "alpha_spent": null,
+        "calibration_asof": null,
+        "guarantee": "none",
+        "n_cal": null,
+        "stage": "S13",
+        "stratum": null
+      },
+      {
+        "alpha_spent": null,
+        "calibration_asof": null,
+        "guarantee": "none",
+        "n_cal": null,
+        "stage": "S14",
+        "stratum": null
+      }
+    ],
+    "target_risk": {
+      "label": "reported_by_source",
+      "prov": [
+        "ledger:S05"
+      ],
+      "unit": "error_rate",
+      "value": 0.1
+    }
+  },
+  "case_summary": {
+    "absent_terms": [
+      {
+        "id": "HP:0000365",
+        "label": "Hearing impairment"
+      }
+    ],
+    "n_absent": {
+      "label": "reported_by_source",
+      "prov": [
+        "prov_event:1001"
+      ],
+      "unit": "terms",
+      "value": 1
+    },
+    "n_present": {
+      "label": "reported_by_source",
+      "prov": [
+        "prov_event:1001"
+      ],
+      "unit": "terms",
+      "value": 4
+    },
+    "present_terms": [
+      {
+        "id": "HP:0001290",
+        "label": "Generalized hypotonia"
+      },
+      {
+        "id": "HP:0001263",
+        "label": "Global developmental delay"
+      },
+      {
+        "id": "HP:0001250",
+        "label": "Seizure"
+      },
+      {
+        "id": "HP:0000252",
+        "label": "Microcephaly"
+      }
+    ],
+    "qc_tier": "B",
+    "variants": [
+      {
+        "call_status": "issued",
+        "call_tier": "VUS",
+        "freq_state": "RARE_RESOLVED",
+        "gene": "GENE_B",
+        "id": "12-100000100-G-A",
+        "points_total": {
+          "label": "reported_by_source",
+          "prov": [
+            "prov_event:1051"
+          ],
+          "unit": "points",
+          "value": 3
+        }
+      },
+      {
+        "call_status": "withheld",
+        "call_tier": null,
+        "freq_state": "UNRESOLVED_ANCESTRY",
+        "gene": "GENE_A",
+        "id": "7-100000100-C-T",
+        "points_total": {
+          "label": "reported_by_source",
+          "prov": [
+            "prov_event:1051"
+          ],
+          "unit": "points",
+          "value": 7
+        }
+      }
+    ]
+  },
+  "coverage": {
+    "rows": [
+      {
+        "cells": {
+          "S01": {
+            "ledger_ids": [],
+            "state": "answered"
+          },
+          "S02": {
+            "ledger_ids": [],
+            "state": "answered"
+          },
+          "S03": {
+            "ledger_ids": [
+              "L001",
+              "L002"
+            ],
+            "state": "answered_with_flags"
+          },
+          "S04": {
+            "ledger_ids": [
+              "L003"
+            ],
+            "state": "answered_with_flags"
+          },
+          "S05": {
+            "ledger_ids": [
+              "L004"
+            ],
+            "state": "abstained"
+          },
+          "S06": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S07": {
+            "ledger_ids": [
+              "L006"
+            ],
+            "state": "skipped"
+          },
+          "S08": {
+            "ledger_ids": [],
+            "state": "answered"
+          },
+          "S09": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S10": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S11": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S12": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S13": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S14": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          }
+        },
+        "subject": "case"
+      },
+      {
+        "cells": {
+          "S01": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S02": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S03": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S04": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S05": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S06": {
+            "ledger_ids": [],
+            "state": "answered"
+          },
+          "S07": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S08": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S09": {
+            "ledger_ids": [
+              "L007",
+              "L008"
+            ],
+            "state": "answered_with_flags"
+          },
+          "S10": {
+            "ledger_ids": [
+              "L010"
+            ],
+            "state": "abstained"
+          },
+          "S11": {
+            "ledger_ids": [
+              "L011",
+              "L012"
+            ],
+            "state": "answered_with_flags"
+          },
+          "S12": {
+            "ledger_ids": [
+              "L013"
+            ],
+            "state": "abstained"
+          },
+          "S13": {
+            "ledger_ids": [
+              "L014"
+            ],
+            "state": "abstained"
+          },
+          "S14": {
+            "ledger_ids": [
+              "L015",
+              "L016"
+            ],
+            "state": "answered_with_flags"
+          }
+        },
+        "subject": "GENE_A"
+      },
+      {
+        "cells": {
+          "S01": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S02": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S03": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S04": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S05": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S06": {
+            "ledger_ids": [
+              "L005"
+            ],
+            "state": "abstained"
+          },
+          "S07": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S08": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S09": {
+            "ledger_ids": [
+              "L009"
+            ],
+            "state": "abstained"
+          },
+          "S10": {
+            "ledger_ids": [],
+            "state": "not_run"
+          },
+          "S11": {
+            "ledger_ids": [],
+            "state": "not_run"
+          },
+          "S12": {
+            "ledger_ids": [],
+            "state": "not_run"
+          },
+          "S13": {
+            "ledger_ids": [],
+            "state": "not_run"
+          },
+          "S14": {
+            "ledger_ids": [
+              "L017"
+            ],
+            "state": "answered_with_flags"
+          }
+        },
+        "subject": "GENE_B"
+      },
+      {
+        "cells": {
+          "S01": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S02": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S03": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S04": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S05": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S06": {
+            "ledger_ids": [],
+            "state": "not_run"
+          },
+          "S07": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S08": {
+            "ledger_ids": [],
+            "state": "not_applicable"
+          },
+          "S09": {
+            "ledger_ids": [],
+            "state": "not_run"
+          },
+          "S10": {
+            "ledger_ids": [],
+            "state": "not_run"
+          },
+          "S11": {
+            "ledger_ids": [],
+            "state": "not_run"
+          },
+          "S12": {
+            "ledger_ids": [],
+            "state": "not_run"
+          },
+          "S13": {
+            "ledger_ids": [],
+            "state": "not_run"
+          },
+          "S14": {
+            "ledger_ids": [],
+            "state": "not_run"
+          }
+        },
+        "subject": "GENE_C"
+      }
+    ],
+    "stages": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14"
+    ]
+  },
+  "endpoints": {
+    "abstentions": [],
+    "as_of_exactness": "current",
+    "excluded_by_asof": {
+      "label": "derived",
+      "prov": [
+        "pin:90"
+      ],
+      "unit": "trials",
+      "value": 0
+    },
+    "fixed": [
+      "endpoint_note"
+    ],
+    "groups": [
+      {
+        "group_key": "grp:3325463d574f5514",
+        "label": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000003#outcome",
+          "text": "Annualized change in SYNTH motor score",
+          "truncated": false
+        },
+        "lower_bound": true,
+        "n_primary": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 1
+        },
+        "n_trials": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 1
+        },
+        "nct_ids": [
+          "SYNTH-NCT00000003"
+        ]
+      },
+      {
+        "group_key": "grp:ff70798d2771fdf2",
+        "label": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000002#outcome",
+          "text": "Caregiver-reported sleep quality",
+          "truncated": false
+        },
+        "lower_bound": true,
+        "n_primary": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 0
+        },
+        "n_trials": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 1
+        },
+        "nct_ids": [
+          "SYNTH-NCT00000002"
+        ]
+      },
+      {
+        "group_key": "grp:31274a80a2ff74ef",
+        "label": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000001#outcome",
+          "text": "Change from baseline in SYNTH motor score at Week 24",
+          "truncated": false
+        },
+        "lower_bound": true,
+        "n_primary": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 2
+        },
+        "n_trials": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 2
+        },
+        "nct_ids": [
+          "SYNTH-NCT00000001",
+          "SYNTH-NCT00000002"
+        ]
+      },
+      {
+        "group_key": "grp:afe0c7bb0e9f7e36",
+        "label": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000001#outcome",
+          "text": "Number of participants with dose-limiting toxicities",
+          "truncated": false
+        },
+        "lower_bound": true,
+        "n_primary": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 0
+        },
+        "n_trials": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 1
+        },
+        "nct_ids": [
+          "SYNTH-NCT00000001"
+        ]
+      },
+      {
+        "group_key": "grp:b021dfe8c4a69db1",
+        "label": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000001#outcome",
+          "text": "Plasma level of SYNTH protein",
+          "truncated": false
+        },
+        "lower_bound": true,
+        "n_primary": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 0
+        },
+        "n_trials": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 2
+        },
+        "nct_ids": [
+          "SYNTH-NCT00000001",
+          "SYNTH-NCT00000003"
+        ]
+      },
+      {
+        "group_key": "grp:6cb054a8989d577c",
+        "label": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000002#outcome",
+          "text": "Responder rate (efficacy) on the SYNTH global impression scale",
+          "truncated": false
+        },
+        "lower_bound": true,
+        "n_primary": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 0
+        },
+        "n_trials": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 1
+        },
+        "nct_ids": [
+          "SYNTH-NCT00000002"
+        ]
+      },
+      {
+        "group_key": "grp:c210f0fd4938001d",
+        "label": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000004#outcome",
+          "text": "Seizure frequency per month",
+          "truncated": false
+        },
+        "lower_bound": true,
+        "n_primary": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 1
+        },
+        "n_trials": {
+          "label": "derived",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "trials",
+          "value": 1
+        },
+        "nct_ids": [
+          "SYNTH-NCT00000004"
+        ]
+      }
+    ],
+    "knowledge_asof": "2026-12-23",
+    "links": [
+      {
+        "id": "fda_surrogate_endpoint_resources",
+        "read_on": null,
+        "state": "link_out",
+        "terms_state": "not_read",
+        "url": "https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development"
+      },
+      {
+        "id": "fda_best_glossary",
+        "read_on": null,
+        "state": "link_out",
+        "terms_state": "not_read",
+        "url": null
+      },
+      {
+        "id": "fda_biomarker_qualification",
+        "read_on": null,
+        "state": "link_out",
+        "terms_state": "not_read",
+        "url": null
+      },
+      {
+        "id": "fda_rdea_pilot",
+        "read_on": null,
+        "state": "link_out",
+        "terms_state": "not_read",
+        "url": "https://www.fda.gov/drugs/development-resources/rare-disease-endpoint-advancement-pilot-program"
+      },
+      {
+        "id": "fda_pfdd_coa_guidance",
+        "read_on": null,
+        "state": "link_out",
+        "terms_state": "not_read",
+        "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/patient-focused-drug-development-selecting-developing-or-modifying-fit-purpose-clinical-outcome"
+      },
+      {
+        "id": "comet_database",
+        "read_on": null,
+        "state": "link_out",
+        "terms_state": "not_read",
+        "url": null
+      }
+    ],
+    "n_trials_searched": {
+      "label": "derived",
+      "prov": [
+        "pin:90"
+      ],
+      "unit": "trials",
+      "value": 5
+    },
+    "n_trials_with_outcomes": {
+      "label": "derived",
+      "prov": [
+        "pin:90"
+      ],
+      "unit": "trials",
+      "value": 4
+    },
+    "n_trials_without_outcomes": {
+      "label": "derived",
+      "prov": [
+        "pin:90"
+      ],
+      "unit": "trials",
+      "value": 1
+    },
+    "outbound_queries": [
+      {
+        "dest": "clinicaltrials.gov",
+        "keys": [
+          "disease_term",
+          "gene_symbol"
+        ],
+        "query_sha256": "sha256:7e8011728c19da9aacc852caa4e0faf239e87051dd99b6b06ce6052efe83fd05"
+      }
+    ],
+    "pins": [
+      90
+    ],
+    "profile": "internal",
+    "research_use_only": true,
+    "risk_ledger": {
+      "guarantee": "none"
+    },
+    "rows": [
+      {
+        "classification": {
+          "best": null,
+          "classified_by": "none",
+          "coa": null
+        },
+        "first_posted": "2024-05-10",
+        "item_key": "sha256:2e5dabfa8d1723e9d0a6a41414fcdc2975e92d177c155623ce9548ab6c15a207",
+        "measure": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000001#outcome",
+          "text": "Change from baseline in SYNTH motor score at Week 24",
+          "truncated": false
+        },
+        "mechanism_relation": "consistent_with_s09_set",
+        "nct_id": "SYNTH-NCT00000001",
+        "pin_id": 90,
+        "role": "primary",
+        "status_verified_date": "2026-06",
+        "time_frame": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000001#outcome",
+          "text": "Baseline to Week 24",
+          "truncated": false
+        }
+      },
+      {
+        "classification": {
+          "best": null,
+          "classified_by": "none",
+          "coa": null
+        },
+        "first_posted": "2024-05-10",
+        "item_key": "sha256:ea33c515e1dec0dbc0699f374c3011d21bb4d6d3462e206e6358873f36d44b96",
+        "measure": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000001#outcome",
+          "text": "Number of participants with dose-limiting toxicities",
+          "truncated": false
+        },
+        "mechanism_relation": "consistent_with_s09_set",
+        "nct_id": "SYNTH-NCT00000001",
+        "pin_id": 90,
+        "role": "secondary",
+        "status_verified_date": "2026-06",
+        "time_frame": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000001#outcome",
+          "text": "Up to Week 12",
+          "truncated": false
+        }
+      },
+      {
+        "classification": {
+          "best": null,
+          "classified_by": "none",
+          "coa": null
+        },
+        "first_posted": "2024-05-10",
+        "item_key": "sha256:b80ada77c1c54fdb7b97c062882fc99de5cfc3f557c36627670a826532c89f7c",
+        "measure": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000001#outcome",
+          "text": "Plasma level of SYNTH protein",
+          "truncated": false
+        },
+        "mechanism_relation": "consistent_with_s09_set",
+        "nct_id": "SYNTH-NCT00000001",
+        "pin_id": 90,
+        "role": "secondary",
+        "status_verified_date": "2026-06",
+        "time_frame": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000001#outcome",
+          "text": "Week 12",
+          "truncated": false
+        }
+      },
+      {
+        "classification": {
+          "best": null,
+          "classified_by": "none",
+          "coa": null
+        },
+        "first_posted": "2025-08-20",
+        "item_key": "sha256:9ada42c1b3bac6a5f6882a71beb26258af1a3928daf97f08e5846e136bb22445",
+        "measure": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000002#outcome",
+          "text": "change from baseline in SYNTH motor score at week 24.",
+          "truncated": false
+        },
+        "mechanism_relation": "inconsistent_with_s09_set",
+        "nct_id": "SYNTH-NCT00000002",
+        "pin_id": 90,
+        "role": "primary",
+        "status_verified_date": "2026-11",
+        "time_frame": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000002#outcome",
+          "text": "Baseline to week 24",
+          "truncated": false
+        }
+      },
+      {
+        "classification": {
+          "best": null,
+          "classified_by": "none",
+          "coa": null
+        },
+        "first_posted": "2025-08-20",
+        "item_key": "sha256:4090eb9f59d2288ac9bde6cf8aa2458cb4a6be601da77d3852a1b7054189bd36",
+        "measure": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000002#outcome",
+          "text": "Responder rate (efficacy) on the SYNTH global impression scale",
+          "truncated": false
+        },
+        "mechanism_relation": "inconsistent_with_s09_set",
+        "nct_id": "SYNTH-NCT00000002",
+        "pin_id": 90,
+        "role": "secondary",
+        "status_verified_date": "2026-11",
+        "time_frame": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000002#outcome",
+          "text": "Week 24",
+          "truncated": false
+        }
+      },
+      {
+        "classification": {
+          "best": null,
+          "classified_by": "none",
+          "coa": null
+        },
+        "first_posted": "2025-08-20",
+        "item_key": "sha256:e0ee5787d28ce51c9fd9b532b138e07864f0314b86cc27a108f3e14823a09556",
+        "measure": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000002#outcome",
+          "text": "Caregiver-reported sleep quality",
+          "truncated": false
+        },
+        "mechanism_relation": "inconsistent_with_s09_set",
+        "nct_id": "SYNTH-NCT00000002",
+        "pin_id": 90,
+        "role": "other",
+        "status_verified_date": "2026-11",
+        "time_frame": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000002#outcome",
+          "text": "Week 24",
+          "truncated": false
+        }
+      },
+      {
+        "classification": {
+          "best": null,
+          "classified_by": "none",
+          "coa": null
+        },
+        "first_posted": "2023-02-02",
+        "item_key": "sha256:92d998e41168d8aa55f03bce85044dacd52bd01b6e66c6683c72d51c1e1de840",
+        "measure": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000003#outcome",
+          "text": "Annualized change in SYNTH motor score",
+          "truncated": false
+        },
+        "mechanism_relation": "not_comparable",
+        "nct_id": "SYNTH-NCT00000003",
+        "pin_id": 90,
+        "role": "primary",
+        "status_verified_date": "2026-09",
+        "time_frame": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000003#outcome",
+          "text": "36 months",
+          "truncated": false
+        }
+      },
+      {
+        "classification": {
+          "best": null,
+          "classified_by": "none",
+          "coa": null
+        },
+        "first_posted": "2023-02-02",
+        "item_key": "sha256:bcbcaf30a93eb44a444c425cd73d8b3b523e458b1e78383c4928f45f6e62b244",
+        "measure": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000003#outcome",
+          "text": "Plasma level of SYNTH protein",
+          "truncated": false
+        },
+        "mechanism_relation": "not_comparable",
+        "nct_id": "SYNTH-NCT00000003",
+        "pin_id": 90,
+        "role": "secondary",
+        "status_verified_date": "2026-09",
+        "time_frame": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000003#outcome",
+          "text": "Annually",
+          "truncated": false
+        }
+      },
+      {
+        "classification": {
+          "best": null,
+          "classified_by": "none",
+          "coa": null
+        },
+        "first_posted": "2026-12-01",
+        "item_key": "sha256:d97acaeeda2b61730b88aa51b7452f2296a570931e31b9f7dad4a748b3c04df0",
+        "measure": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000004#outcome",
+          "text": "Seizure frequency per month",
+          "truncated": false
+        },
+        "mechanism_relation": "not_stated",
+        "nct_id": "SYNTH-NCT00000004",
+        "pin_id": 90,
+        "role": "primary",
+        "status_verified_date": "2026-12",
+        "time_frame": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000004#outcome",
+          "text": "Week 12",
+          "truncated": false
+        }
+      }
+    ],
+    "skipped_reason": null,
+    "stage": "S15b",
+    "status": "SUCCEEDED",
+    "unverified": [
+      "UNVERIFIED:15b:api_outcome_field_names",
+      "UNVERIFIED:15b:comet_terms_not_read",
+      "UNVERIFIED:15b:fda_best_list_not_read",
+      "UNVERIFIED:15b:classification_not_applied",
+      "UNVERIFIED:15b:precedent_urls_not_opened"
+    ]
+  },
+  "evidence": [
+    {
+      "claim": "expression evidence: median_tpm_UBERON:0000955",
+      "date": null,
+      "date_kind": "unknown",
+      "evidence_id": "E001",
+      "licence_class": "D",
+      "payload_sha256": "sha256:c850518b14502d9b96c845328eecc2e06aecb7c84776ccd578a2d27d0757d966",
+      "pin_id": 72,
+      "stage": "S06",
+      "subject": "GENE_A",
+      "taint": null,
+      "url": "https://gtexportal.org/",
+      "value": null
+    },
+    {
+      "claim": "organism evidence: phenotype_overlap",
+      "date": "2026-12-23",
+      "date_kind": "observed",
+      "evidence_id": "E002",
+      "licence_class": "A",
+      "payload_sha256": null,
+      "pin_id": 71,
+      "stage": "S06",
+      "subject": "GENE_A",
+      "taint": null,
+      "url": null,
+      "value": {
+        "label": "reported_by_source",
+        "prov": [
+          "prov_event:1071"
+        ],
+        "unit": "as_reported",
+        "value": 0.62
+      }
+    },
+    {
+      "claim": "mechanism asserted GoF (curated; used)",
+      "date": "2026-12-23",
+      "date_kind": "observed",
+      "evidence_id": "E003",
+      "licence_class": "A",
+      "payload_sha256": null,
+      "pin_id": 71,
+      "stage": "S09",
+      "subject": "GENE_A",
+      "taint": null,
+      "url": null,
+      "value": null
+    },
+    {
+      "claim": "mechanism asserted LoF (assumed; kept for audit, not used)",
+      "date": "2026-12-23",
+      "date_kind": "observed",
+      "evidence_id": "E004",
+      "licence_class": "A",
+      "payload_sha256": null,
+      "pin_id": 71,
+      "stage": "S09",
+      "subject": "GENE_A",
+      "taint": null,
+      "url": null,
+      "value": null
+    }
+  ],
+  "funding": {
+    "abstentions": [],
+    "fixed": [
+      "funding_notice",
+      "funding_note"
+    ],
+    "knowledge_asof": "2026-12-23",
+    "n_dropped_unrelated": {
+      "label": "derived",
+      "prov": [
+        "pin:95"
+      ],
+      "unit": "records",
+      "value": 1
+    },
+    "n_returned": {
+      "label": "derived",
+      "prov": [
+        "pin:95"
+      ],
+      "unit": "records",
+      "value": 5
+    },
+    "outbound_queries": [
+      {
+        "dest": "api.grants.gov",
+        "keys": [
+          "keyword",
+          "status_filter"
+        ],
+        "query_sha256": "sha256:eb0be6ed04efec7c3ae5acc4ac2bdfaf6f898bee606460e1cc63f697434162e5"
+      }
+    ],
+    "pins": [
+      95
+    ],
+    "profile": "internal",
+    "research_use_only": true,
+    "risk_ledger": {
+      "guarantee": "none"
+    },
+    "rows": [
+      {
+        "agency_code": "XX",
+        "close_date": null,
+        "flags": [
+          "forecast_not_open",
+          "stale_forecast",
+          "superseded_forecast"
+        ],
+        "item_key": "sha256:3432bfbf28eda2755579f9da2b51d675d96a312428c3bc3e1ad01d2a05e24cc1",
+        "kind": "opportunity",
+        "link": "https://example.invalid/grants/900002",
+        "number": "FOR-XX-25-001",
+        "open_date": "2025-07-11",
+        "opp_status": "forecasted",
+        "pin_id": 95,
+        "retrieved_at": "2026-12-23T12:20:00Z",
+        "scope": "rare_disease_general",
+        "title": {
+          "retrieved_at": "2026-12-23T12:20:00Z",
+          "source": "grants.gov:FOR-XX-25-001",
+          "text": "Natural history studies addressing unmet needs in rare diseases (invented)",
+          "truncated": false
+        }
+      },
+      {
+        "agency_code": "XX",
+        "close_date": null,
+        "flags": [
+          "forecast_not_open"
+        ],
+        "item_key": "sha256:f5d4bf4c1735fd6264054840dbec3420a58c0dd37544fa8489ea890f010d2bfb",
+        "kind": "opportunity",
+        "link": "https://example.invalid/grants/900003",
+        "number": "FOR-XX-26-009",
+        "open_date": "2026-11-04",
+        "opp_status": "forecasted",
+        "pin_id": 95,
+        "retrieved_at": "2026-12-23T12:20:00Z",
+        "scope": "disease_specific",
+        "title": {
+          "retrieved_at": "2026-12-23T12:20:00Z",
+          "source": "grants.gov:FOR-XX-26-009",
+          "text": "SYNTH syndrome 1 consortium for natural history (invented)",
+          "truncated": false
+        }
+      },
+      {
+        "agency_code": "XX",
+        "close_date": "2028-05-12",
+        "flags": [],
+        "item_key": "sha256:f48839a97a8f1c685e0f89a8fd16a8d1817eeacd9718500e017679e1996a0a51",
+        "kind": "opportunity",
+        "link": "https://example.invalid/grants/900005",
+        "number": "PAR-XX-24-251",
+        "open_date": "2024-06-20",
+        "opp_status": "posted",
+        "pin_id": 95,
+        "retrieved_at": "2026-12-23T12:20:00Z",
+        "scope": "rare_disease_general",
+        "title": {
+          "retrieved_at": "2026-12-23T12:20:00Z",
+          "source": "grants.gov:PAR-XX-24-251",
+          "text": "Research on rare diseases & conditions (invented)",
+          "truncated": false
+        }
+      },
+      {
+        "agency_code": "XX",
+        "close_date": "2028-02-08",
+        "flags": [],
+        "item_key": "sha256:d980659d2761cdb714e795dad26e609ca434d0c786c8519bb219ab78a6511517",
+        "kind": "opportunity",
+        "link": "https://example.invalid/grants/900001",
+        "number": "RFA-XX-25-001",
+        "open_date": "2025-07-11",
+        "opp_status": "posted",
+        "pin_id": 95,
+        "retrieved_at": "2026-12-23T12:20:00Z",
+        "scope": "rare_disease_general",
+        "title": {
+          "retrieved_at": "2026-12-23T12:20:00Z",
+          "source": "grants.gov:RFA-XX-25-001",
+          "text": "Reissue of RFA-XX-22-001 - Natural history studies addressing unmet needs in rare diseases (invented)",
+          "truncated": false
+        }
+      }
+    ],
+    "skipped_reason": null,
+    "stage": "S15f",
+    "status": "SUCCEEDED",
+    "unverified": [
+      "UNVERIFIED:15f:nih_reporter_fields_and_terms",
+      "UNVERIFIED:15f:grants_gov_terms_not_read",
+      "UNVERIFIED:15f:superseded_rule_from_one_observed_pair"
+    ]
+  },
+  "header": {
+    "assembled_at": "2026-12-23T12:00:00Z",
+    "assembler_version": "0.1.0",
+    "case_id": "SYNTH-S15-001",
+    "content_sha256": "sha256:02c7e8f64ea5910e2637ae37a910914d1a10c8a7800468b0f340ead85f8400f7",
+    "dossier_id": "dossier:SYNTH-S15-001:run_SYNTH_0015",
+    "fixed": [
+      {
+        "id": "licence_c",
+        "text": "Some rows derive from share-alike material (CC BY-SA 3.0 taint). Redistribution of those rows follows that licence; owner decision D1 is open."
+      },
+      {
+        "id": "no_dx",
+        "text": "No diagnosis is asserted by this document."
+      },
+      {
+        "id": "no_e2e",
+        "text": "No end-to-end error guarantee is claimed. Stage guarantees are listed as reported; they apply to different units of analysis and were not composed by this dossier."
+      },
+      {
+        "id": "no_rec",
+        "text": "This dossier is a research document. It makes no clinical recommendation, no claim of efficacy and no determination of eligibility for any trial or programme."
+      },
+      {
+        "id": "prepared_not_sent",
+        "text": "Prepared by the platform; nothing has been submitted or sent. Any submission is a human action."
+      },
+      {
+        "id": "reg_note",
+        "text": "Regulatory rows describe published information routes. They are not legal advice and not a determination that any route applies to this case."
+      },
+      {
+        "id": "safety_note",
+        "text": "A missing safety flag does not show that anything is safe. Sources that were not assessed are listed in the abstention ledger."
+      },
+      {
+        "id": "trial_note",
+        "text": "Registry records are listed for landscape review only. Whether any person could enrol is decided by the trial sponsor and investigators."
+      }
+    ],
+    "jurisdictions": [
+      "US",
+      "EU"
+    ],
+    "knowledge_asof": "2026-12-23",
+    "profile": "internal",
+    "run_id": "run_SYNTH_0015",
+    "ruo_notice": "RESEARCH USE ONLY — NOT FOR CLINICAL USE\n\nGenoarch is a research tool for generating hypotheses about biological mechanism in rare and undiagnosed disease. It is intended for use by researchers. It is not intended to diagnose, cure, mitigate, treat or prevent any disease in any individual, and not for use in clinical care or in any time-critical decision.\n\nGenoarch is not a medical device. It has not been reviewed, cleared or approved by the US Food and Drug Administration or any other regulator, and has not been clinically validated.\n\nOutputs are ranked hypotheses generated from public databases and statistical models. They are frequently incomplete and may be wrong. Each is shown with the evidence and sources that produced it so you can review that basis yourself. No output should be used to make a decision about any patient.\n\nDo not enter protected health information, personally identifiable information, or any data you are not authorised to disclose to a third party. See the Data Handling Statement.",
+    "ruo_notice_sha256": "sha256:0379e00fc64c4ebf941acfdaa59a3b3e38d1aaf7af1c352e0b0335102ba1e4d9"
+  },
+  "hypotheses": [
+    {
+      "carried_forward": true,
+      "disease_id": "SYNTH:DIS_1",
+      "evidence_ids": [
+        "prov_event:1042",
+        "prov_event:1043"
+      ],
+      "gate_state": "withheld",
+      "gene": "GENE_A",
+      "posterior": {
+        "label": "reported_by_source",
+        "prov": [
+          "prov_event:1042",
+          "prov_event:1043"
+        ],
+        "unit": "probability",
+        "value": 0.384
+      },
+      "rank": 1,
+      "variants": [
+        "7-100000100-C-T"
+      ],
+      "withheld_because": "below_threshold"
+    },
+    {
+      "carried_forward": true,
+      "disease_id": "SYNTH:DIS_2",
+      "evidence_ids": [
+        "prov_event:1042",
+        "prov_event:1044"
+      ],
+      "gate_state": "withheld",
+      "gene": "GENE_B",
+      "posterior": {
+        "label": "reported_by_source",
+        "prov": [
+          "prov_event:1042",
+          "prov_event:1044"
+        ],
+        "unit": "probability",
+        "value": 0.285
+      },
+      "rank": 2,
+      "variants": [
+        "12-100000100-G-A"
+      ],
+      "withheld_because": "below_threshold"
+    },
+    {
+      "carried_forward": false,
+      "disease_id": "SYNTH:DIS_3",
+      "evidence_ids": [
+        "prov_event:1042",
+        "prov_event:1045"
+      ],
+      "gate_state": "withheld",
+      "gene": "GENE_C",
+      "posterior": {
+        "label": "reported_by_source",
+        "prov": [
+          "prov_event:1042",
+          "prov_event:1045"
+        ],
+        "unit": "probability",
+        "value": 0.12
+      },
+      "rank": 3,
+      "variants": [
+        "3-300000300-T-C",
+        "3-300000900-G-A"
+      ],
+      "withheld_because": "below_threshold"
+    }
+  ],
+  "lint": {
+    "assembler_version": "0.1.0",
+    "checks": [
+      "RUO",
+      "INPUT",
+      "LEDGER",
+      "UNVERIFIED",
+      "PROVENANCE",
+      "LABEL",
+      "FORBIDDEN",
+      "LICENCE",
+      "DIRECTION",
+      "ASOF",
+      "CONSENT",
+      "HYPOTHESES"
+    ],
+    "result": "passed"
+  },
+  "matchmaking": [
+    {
+      "artefact_id": "artefact:SYN-S15-gm-1",
+      "kind": "genematcher",
+      "requires": [
+        "human_submission",
+        "consent_attestation_if_level2"
+      ],
+      "status": "prepared_not_sent"
+    },
+    {
+      "artefact_id": "artefact:SYN-S15-mme-1",
+      "kind": "mme",
+      "requires": [
+        "human_submission",
+        "consent_attestation_if_level2"
+      ],
+      "status": "prepared_not_sent"
+    },
+    {
+      "artefact_id": "artefact:SYN-S15-pp-1",
+      "kind": "phenopacket",
+      "requires": [
+        "human_submission",
+        "consent_attestation_if_level2"
+      ],
+      "status": "prepared_not_sent"
+    },
+    {
+      "artefact_id": null,
+      "kind": "registry_catalogue_lookup",
+      "requires": [
+        "human_submission"
+      ],
+      "status": "not_prepared"
+    }
+  ],
+  "orphan_designations": {
+    "status": "not_queried"
+  },
+  "partner_questions": [
+    {
+      "derived_from": [
+        "L004"
+      ],
+      "partner_type": "clinical_geneticist",
+      "qid": "Q01",
+      "template_id": "Q-CLN-01",
+      "text": "The platform withheld a ranked answer for this case. From the clinical picture, which listed hypothesis would you rank first, and which single finding in the person would most change that ranking?"
+    },
+    {
+      "derived_from": [
+        "L004"
+      ],
+      "partner_type": "clinical_geneticist",
+      "qid": "Q02",
+      "template_id": "Q-CLN-02",
+      "text": "Are parental genotypes available or obtainable for GENE_A, and would segregation change how you weigh the candidate variant?"
+    },
+    {
+      "derived_from": [
+        "L001"
+      ],
+      "partner_type": "clinical_geneticist",
+      "qid": "Q03",
+      "template_id": "Q-CLN-03",
+      "text": "Frequency filtering could not be certified for this ancestry group. Do you hold ancestry-matched frequency data, or a local cohort that could be queried, for the affected variants?"
+    },
+    {
+      "derived_from": [
+        "L006"
+      ],
+      "partner_type": "clinical_geneticist",
+      "qid": "Q04",
+      "template_id": "Q-CLN-04",
+      "text": "No RNA, protein or metabolite results were supplied. Is a sample from a clinically accessible tissue available, and would a result change how you weigh GENE_A?"
+    },
+    {
+      "derived_from": [
+        "L009"
+      ],
+      "partner_type": "functional_wet_lab",
+      "qid": "Q05",
+      "template_id": "Q-LAB-01",
+      "text": "Public evidence does not establish whether GENE_B activity is raised or lowered in this condition. Which functional readout, in which cell or tissue context, would your group accept as decisive between loss and gain of function, and what would it take in time?"
+    },
+    {
+      "derived_from": [
+        "L005"
+      ],
+      "partner_type": "functional_wet_lab",
+      "qid": "Q06",
+      "template_id": "Q-LAB-02",
+      "text": "Too few independent evidence families cover GENE_B. Do you hold, or can you reach, expression or model data from a relevant tissue for it?"
+    },
+    {
+      "derived_from": [
+        "L010"
+      ],
+      "partner_type": "functional_wet_lab",
+      "qid": "Q07",
+      "template_id": "Q-LAB-03",
+      "text": "No structure of sufficient confidence covers the variant position in GENE_A. Is a structure, or biochemical characterisation of that region, planned or available in your group or network?"
+    },
+    {
+      "derived_from": [
+        "L013"
+      ],
+      "partner_type": "functional_wet_lab",
+      "qid": "Q08",
+      "template_id": "Q-LAB-04",
+      "text": "Public measured data were too sparse for the platform to rank compounds or to estimate a perturbation response for GENE_A. Do you hold, or can you reach, measured activity data or reference-cell data for GENE_A, and under what terms could they be shared with the platform?"
+    },
+    {
+      "derived_from": [
+        "case"
+      ],
+      "partner_type": "biobank_or_registry",
+      "qid": "Q09",
+      "template_id": "Q-REG-01",
+      "text": "Does your registry or biobank hold natural-history or genotype data for conditions linked to GENE_A, and under what access and consent terms could a consented, de-identified query be made?"
+    },
+    {
+      "derived_from": [
+        "SYNTH-NCT00000002"
+      ],
+      "partner_type": "trial_methodologist",
+      "qid": "Q10",
+      "template_id": "Q-TRI-01",
+      "text": "Registry record SYNTH-NCT00000002 states a mechanism class that differs from the platform's set for GENE_A. Does that difference change how your team reads the record?"
+    },
+    {
+      "derived_from": [
+        "retrieval:SYNTH:CMPD_3"
+      ],
+      "partner_type": "trial_methodologist",
+      "qid": "Q11",
+      "template_id": "Q-TRI-02",
+      "text": "The retrieval findings are annotation-level only. What level of evidence would your team require before treating any entry as more than a hypothesis?"
+    },
+    {
+      "derived_from": [
+        "regulatory_map"
+      ],
+      "partner_type": "regulatory_affairs",
+      "qid": "Q12",
+      "template_id": "Q-RGA-01",
+      "text": "Which of the listed routes in US and EU does your institution treat as relevant at this stage of knowledge, and which stated conditions are unmet for this case?"
+    },
+    {
+      "derived_from": [
+        "orphan_designations"
+      ],
+      "partner_type": "regulatory_affairs",
+      "qid": "Q13",
+      "template_id": "Q-RGA-02",
+      "text": "Orphan and rare pediatric designations were not queried in this run. Do you hold current designation status, with jurisdiction and date, for products acting on GENE_A?"
+    }
+  ],
+  "patents": {
+    "abstentions": [
+      {
+        "code": "S15E-SOURCE_NOT_ENABLED",
+        "message": "Patent search is not enabled in this release because the terms of the sources have not been read. This is not legal advice. Ask patent counsel. Research use only.",
+        "resolves_with": [
+          "read_source_terms",
+          "ask_counsel"
+        ]
+      }
+    ],
+    "as_of_exactness": "current",
+    "counsel_questions": [],
+    "excluded_by_asof": {
+      "label": "derived",
+      "prov": [
+        "ledger:S15"
+      ],
+      "unit": "families",
+      "value": 0
+    },
+    "families": [],
+    "fixed": [
+      "patent_note"
+    ],
+    "knowledge_asof": "2026-12-23",
+    "outbound_queries": [],
+    "pins": [],
+    "profile": "internal",
+    "research_use_only": true,
+    "rights": [
+      {
+        "source": "lens",
+        "terms_state": "not_read"
+      },
+      {
+        "source": "epo_ops",
+        "terms_state": "not_read"
+      },
+      {
+        "source": "google_patents",
+        "terms_state": "not_read"
+      },
+      {
+        "source": "uspto_open_data_portal",
+        "terms_state": "not_read"
+      },
+      {
+        "source": "fda_orange_book_patent_file",
+        "terms_state": "not_read"
+      }
+    ],
+    "risk_ledger": {
+      "guarantee": "none"
+    },
+    "skipped_reason": null,
+    "stage": "S15e",
+    "status": "ABSTAINED",
+    "unverified": [
+      "UNVERIFIED:15e:all_patent_source_terms_unread",
+      "UNVERIFIED:15e:uspto_patentsview_state"
+    ]
+  },
+  "programmes": {
+    "abstentions": [
+      {
+        "code": "S15D-CANNOT_COMPARE",
+        "message": "The published population threshold for Orphan drug designation (FDA, Office of Orphan Products Development) cannot be compared with this disease: no population figure. This does not show that the threshold is met or not met. Research use only.",
+        "resolves_with": [
+          "pin_population_figure",
+          "provide_disease_identifier"
+        ]
+      },
+      {
+        "code": "S15D-CANNOT_COMPARE",
+        "message": "The published population threshold for Rare Disease Evidence Principles (CDER and CBER) cannot be compared with this disease: no population figure. This does not show that the threshold is met or not met. Research use only.",
+        "resolves_with": [
+          "pin_population_figure",
+          "provide_disease_identifier"
+        ]
+      }
+    ],
+    "fixed": [
+      "programme_note"
+    ],
+    "knowledge_asof": "2026-12-23",
+    "outbound_queries": [],
+    "pins": [
+      93,
+      77
+    ],
+    "population_pin": null,
+    "prevalence_band": {
+      "high": {
+        "label": "reported_by_source",
+        "prov": [
+          "pin:77"
+        ],
+        "unit": "per_100k",
+        "value": 3.0
+      },
+      "low": {
+        "label": "reported_by_source",
+        "prov": [
+          "pin:77"
+        ],
+        "unit": "per_100k",
+        "value": 0.5
+      }
+    },
+    "profile": "internal",
+    "programmes": [
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:US-ORPHAN-DESIGNATION"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "criteria": [
+          {
+            "compared_with": null,
+            "criterion_id": "US-ORPHAN-DESIGNATION.C1",
+            "kind": "population_threshold",
+            "machine_comparable": true,
+            "reason": "no_population_figure",
+            "soft": false,
+            "status": "cannot_assess",
+            "text": "The affected population in the United States is below the count set in the statute.",
+            "threshold": {
+              "label": "reported_by_source",
+              "prov": [
+                "reg:US-ORPHAN-DESIGNATION"
+              ],
+              "unit": "persons",
+              "value": 200000.0
+            },
+            "threshold_relation": "less_than"
+          },
+          {
+            "compared_with": null,
+            "criterion_id": "US-ORPHAN-DESIGNATION.C2",
+            "kind": "other",
+            "machine_comparable": false,
+            "reason": "not_machine_comparable",
+            "soft": false,
+            "status": "cannot_assess",
+            "text": "Alternatively, there is no reasonable expectation of recovering development costs from sales.",
+            "threshold": null,
+            "threshold_relation": null
+          },
+          {
+            "compared_with": null,
+            "criterion_id": "US-ORPHAN-DESIGNATION.C3",
+            "kind": "procedural",
+            "machine_comparable": false,
+            "reason": "not_machine_comparable",
+            "soft": false,
+            "status": "cannot_assess",
+            "text": "The request is made before a marketing application is filed.",
+            "threshold": null,
+            "threshold_relation": null
+          }
+        ],
+        "instrument": "Orphan drug designation (FDA, Office of Orphan Products Development)",
+        "item_key": "sha256:d0e3db5e563e23e9efdfc96799a5845f5cb6f24b1b74d68ed67a80a871158281",
+        "jurisdiction": "US",
+        "modalities": [
+          "any"
+        ],
+        "modalities_reviewed": true,
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "reg_id": "US-ORPHAN-DESIGNATION",
+        "reg_status": "in_force",
+        "signed_off": false,
+        "source_urls": [
+          "https://www.fda.gov/industry/medical-products-rare-diseases-and-conditions/designating-orphan-product-drugs-and-biological-products",
+          "https://www.law.cornell.edu/uscode/text/21/360bb"
+        ],
+        "stale": false,
+        "summary": "cannot_assess",
+        "table_version": "reg-2026-12-23.1",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:US-RPD-DESIGNATION-VOUCHER"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "criteria": [
+          {
+            "compared_with": null,
+            "criterion_id": "US-RPD-DESIGNATION-VOUCHER.C1",
+            "kind": "other",
+            "machine_comparable": false,
+            "reason": "not_machine_comparable",
+            "soft": false,
+            "status": "cannot_assess",
+            "text": "The disease meets the program definition of a rare pediatric disease. The definition was not read.",
+            "threshold": null,
+            "threshold_relation": null
+          }
+        ],
+        "instrument": "Rare pediatric disease designation and priority review voucher program (FDA)",
+        "item_key": "sha256:85563b876c2cdfaa7bce5a3b76e1345071517b62e0a81b43e013a21054d6c01d",
+        "jurisdiction": "US",
+        "modalities": [
+          "any"
+        ],
+        "modalities_reviewed": true,
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "reg_id": "US-RPD-DESIGNATION-VOUCHER",
+        "reg_status": "sunsetting",
+        "signed_off": false,
+        "source_urls": [
+          "https://www.fda.gov/industry/medical-products-rare-diseases-and-conditions/rare-pediatric-disease-designation-and-priority-review-voucher-programs"
+        ],
+        "stale": false,
+        "summary": "cannot_assess",
+        "table_version": "reg-2026-12-23.1",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:US-RDEP"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "criteria": [
+          {
+            "compared_with": null,
+            "criterion_id": "US-RDEP.C1",
+            "kind": "population_threshold",
+            "machine_comparable": true,
+            "reason": "no_population_figure",
+            "soft": true,
+            "status": "cannot_assess",
+            "text": "The population is generally below the published count for very small populations in the United States.",
+            "threshold": {
+              "label": "reported_by_source",
+              "prov": [
+                "reg:US-RDEP"
+              ],
+              "unit": "persons",
+              "value": 1000.0
+            },
+            "threshold_relation": "less_than"
+          },
+          {
+            "compared_with": null,
+            "criterion_id": "US-RDEP.C2",
+            "kind": "other",
+            "machine_comparable": false,
+            "reason": "not_machine_comparable",
+            "soft": false,
+            "status": "cannot_assess",
+            "text": "A known inborn genetic defect drives the disease.",
+            "threshold": null,
+            "threshold_relation": null
+          },
+          {
+            "compared_with": null,
+            "criterion_id": "US-RDEP.C3",
+            "kind": "disease_severity",
+            "machine_comparable": false,
+            "reason": "not_machine_comparable",
+            "soft": false,
+            "status": "cannot_assess",
+            "text": "Progression is rapid or severe.",
+            "threshold": null,
+            "threshold_relation": null
+          },
+          {
+            "compared_with": null,
+            "criterion_id": "US-RDEP.C4",
+            "kind": "other",
+            "machine_comparable": false,
+            "reason": "not_machine_comparable",
+            "soft": false,
+            "status": "cannot_assess",
+            "text": "No adequate alternative changes the course of the disease.",
+            "threshold": null,
+            "threshold_relation": null
+          }
+        ],
+        "instrument": "Rare Disease Evidence Principles (CDER and CBER)",
+        "item_key": "sha256:c43221cfb1fd7bb5b4ef0144247a7fb219c933b7699754adcf938bcbc3ebf641",
+        "jurisdiction": "US",
+        "modalities": [
+          "any"
+        ],
+        "modalities_reviewed": true,
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "reg_id": "US-RDEP",
+        "reg_status": "in_force",
+        "signed_off": false,
+        "source_urls": [
+          "https://www.fda.gov/industry/fda-rare-disease-innovation-hub/cdercber-rare-disease-evidence-principles-rdep"
+        ],
+        "stale": false,
+        "summary": "cannot_assess",
+        "table_version": "reg-2026-12-23.1",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:US-INDIVIDUALIZED-ASO-DRAFT"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "criteria": [
+          {
+            "compared_with": null,
+            "criterion_id": "US-INDIVIDUALIZED-ASO-DRAFT.C1",
+            "kind": "other",
+            "machine_comparable": false,
+            "reason": "not_machine_comparable",
+            "soft": false,
+            "status": "cannot_assess",
+            "text": "The product is an individualized antisense product within the scope of the draft guidance.",
+            "threshold": null,
+            "threshold_relation": null
+          }
+        ],
+        "instrument": "IND submissions for individualized antisense oligonucleotide drug products, draft guidance (CDER)",
+        "item_key": "sha256:1ebd5d6d087a1ee2151c9887ac4df0b924caadbb1999d48b183d30ee25cf13d1",
+        "jurisdiction": "US",
+        "modalities": [
+          "redirect_splicing",
+          "allele_selective_reduction",
+          "total_reduction"
+        ],
+        "modalities_reviewed": false,
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "reg_id": "US-INDIVIDUALIZED-ASO-DRAFT",
+        "reg_status": "draft",
+        "signed_off": false,
+        "source_urls": [
+          "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigational-new-drug-application-submissions-individualized-antisense-oligonucleotide-drug-0"
+        ],
+        "stale": false,
+        "summary": "cannot_assess",
+        "table_version": "reg-2026-12-23.1",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:EU-ORPHAN-DESIGNATION"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "criteria": [
+          {
+            "compared_with": {
+              "label": "reported_by_source",
+              "prov": [
+                "pin:77"
+              ],
+              "unit": "per_100k",
+              "value": 3.0
+            },
+            "criterion_id": "EU-ORPHAN-DESIGNATION.C1",
+            "kind": "population_threshold",
+            "machine_comparable": true,
+            "reason": null,
+            "soft": false,
+            "status": "met",
+            "text": "The condition affects no more people in the EU than the published prevalence ceiling.",
+            "threshold": {
+              "label": "derived",
+              "prov": [
+                "reg:EU-ORPHAN-DESIGNATION"
+              ],
+              "unit": "per_100k",
+              "value": 50.0
+            },
+            "threshold_relation": "at_most"
+          },
+          {
+            "compared_with": null,
+            "criterion_id": "EU-ORPHAN-DESIGNATION.C2",
+            "kind": "disease_severity",
+            "machine_comparable": false,
+            "reason": "not_machine_comparable",
+            "soft": false,
+            "status": "cannot_assess",
+            "text": "The condition is life-threatening or chronically debilitating.",
+            "threshold": null,
+            "threshold_relation": null
+          },
+          {
+            "compared_with": null,
+            "criterion_id": "EU-ORPHAN-DESIGNATION.C3",
+            "kind": "other",
+            "machine_comparable": false,
+            "reason": "not_machine_comparable",
+            "soft": false,
+            "status": "cannot_assess",
+            "text": "No satisfactory authorised method exists, or the product offers significant benefit over it.",
+            "threshold": null,
+            "threshold_relation": null
+          }
+        ],
+        "instrument": "Orphan designation (EMA committee COMP, European Commission decision)",
+        "item_key": "sha256:fefa54009c5ef0c7da624c068be5441d750725ddc6223680a87c0d0ea8ed46c6",
+        "jurisdiction": "EU",
+        "modalities": [
+          "any"
+        ],
+        "modalities_reviewed": true,
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "reg_id": "EU-ORPHAN-DESIGNATION",
+        "reg_status": "in_force",
+        "signed_off": false,
+        "source_urls": [
+          "https://www.ema.europa.eu/en/human-regulatory-overview/orphan-designation-overview"
+        ],
+        "stale": false,
+        "summary": "partly_met",
+        "table_version": "reg-2026-12-23.1",
+        "verified": true
+      }
+    ],
+    "research_use_only": true,
+    "risk_ledger": {
+      "guarantee": "none"
+    },
+    "skipped_reason": null,
+    "stage": "S15d",
+    "status": "SUCCEEDED",
+    "unverified": [
+      "UNVERIFIED:15d:criteria_not_reviewed",
+      "UNVERIFIED:15d:regulatory_rows_not_signed_off",
+      "UNVERIFIED:15d:rare_pediatric_definition_not_read",
+      "UNVERIFIED:15d:us_population_figure_not_pinned"
+    ]
+  },
+  "provenance": {
+    "events": [
+      {
+        "id": "prov_event:1001",
+        "kind": "ontology_match",
+        "pin_ids": [
+          41
+        ],
+        "stage": "S01"
+      },
+      {
+        "id": "prov_event:1020",
+        "kind": "qc",
+        "pin_ids": [],
+        "stage": "S02"
+      },
+      {
+        "id": "prov_event:1031",
+        "kind": "annotation",
+        "pin_ids": [
+          52
+        ],
+        "stage": "S03"
+      },
+      {
+        "id": "prov_event:1042",
+        "kind": "fusion",
+        "pin_ids": [
+          41,
+          52
+        ],
+        "stage": "S05"
+      },
+      {
+        "id": "prov_event:1043",
+        "kind": "fusion",
+        "pin_ids": [
+          41,
+          52
+        ],
+        "stage": "S05"
+      },
+      {
+        "id": "prov_event:1044",
+        "kind": "fusion",
+        "pin_ids": [
+          41,
+          52
+        ],
+        "stage": "S05"
+      },
+      {
+        "id": "prov_event:1045",
+        "kind": "fusion",
+        "pin_ids": [
+          41,
+          52
+        ],
+        "stage": "S05"
+      },
+      {
+        "id": "prov_event:1051",
+        "kind": "criteria",
+        "pin_ids": [
+          52
+        ],
+        "stage": "S04"
+      },
+      {
+        "id": "prov_event:1070",
+        "kind": "expression_lookup",
+        "pin_ids": [
+          72
+        ],
+        "stage": "S06"
+      },
+      {
+        "id": "prov_event:1071",
+        "kind": "organism_lookup",
+        "pin_ids": [
+          71
+        ],
+        "stage": "S06"
+      },
+      {
+        "id": "prov_event:1090",
+        "kind": "constraint_lookup",
+        "pin_ids": [
+          71
+        ],
+        "stage": "S09"
+      },
+      {
+        "id": "prov_event:1100",
+        "kind": "structure_gate",
+        "pin_ids": [],
+        "stage": "S10"
+      },
+      {
+        "id": "prov_event:1110",
+        "kind": "retrieval",
+        "pin_ids": [
+          80
+        ],
+        "stage": "S11"
+      },
+      {
+        "id": "prov_event:1120",
+        "kind": "target_gate",
+        "pin_ids": [
+          80
+        ],
+        "stage": "S12"
+      },
+      {
+        "id": "prov_event:1130",
+        "kind": "coverage_check",
+        "pin_ids": [],
+        "stage": "S13"
+      },
+      {
+        "id": "prov_event:1140",
+        "kind": "liability_screen",
+        "pin_ids": [
+          71,
+          72
+        ],
+        "stage": "S14"
+      },
+      {
+        "id": "prov_event:9001",
+        "kind": "registry_query",
+        "pin_ids": [
+          90
+        ],
+        "stage": "S15"
+      }
+    ],
+    "inputs": [
+      {
+        "digest": "sha256:2a95a4ad3deb9324c495dbe7e5ff51f9952cdd3186bddab480e1e7aa990005af",
+        "stage": "S01",
+        "status": "SUCCEEDED"
+      },
+      {
+        "digest": "sha256:34fe6c70d488852026c31ce8ffc7f1eb43afebbc8482c36c0a55bbfd5a2526fb",
+        "stage": "S02",
+        "status": "SUCCEEDED"
+      },
+      {
+        "digest": "sha256:bfec480bea278f103c815bcd26ad4d5950f1aaca6dedd612b84c97bb15b78e32",
+        "stage": "S03",
+        "status": "SUCCEEDED"
+      },
+      {
+        "digest": "sha256:75bbb2ed7341259e074179fa8b0e724cf3dcaa23911adcb9f0005c2732d81529",
+        "stage": "S04",
+        "status": "SUCCEEDED"
+      },
+      {
+        "digest": "sha256:9acfda825f95f4fb4aa1b7e69a9c6ff58d13e1e58a941d5e4117e48a7116c873",
+        "stage": "S05",
+        "status": "ABSTAINED"
+      },
+      {
+        "digest": "sha256:b4f79fd921bf5861da94fda677d9e8638d4b897eeab672779a08d32489dcd547",
+        "stage": "S06",
+        "status": "SUCCEEDED"
+      },
+      {
+        "digest": "sha256:49927f6b8709392aaa813465b925519ef04eb35f1c5ce4db41369ac92ea1f4a9",
+        "stage": "S07",
+        "status": "SKIPPED"
+      },
+      {
+        "digest": "sha256:204a64db7c0c03390f301a24e73b41956f9941db4cd7a6dd25f2c3ab4da6b3e6",
+        "stage": "S08",
+        "status": "SUCCEEDED"
+      },
+      {
+        "digest": "sha256:6d8c17369eef427933858bf989872a177d5c44df9ec3450930c8d417c6ba5123",
+        "stage": "S09",
+        "status": "SUCCEEDED"
+      },
+      {
+        "digest": "sha256:f5f7c169800a249000427d12816f6839cf515f64d3cfdcc948b8439a1088bb33",
+        "stage": "S10",
+        "status": "ABSTAINED"
+      },
+      {
+        "digest": "sha256:15e395f6e9600313f33fec6a1ec8155194737782afa8745cd2a0b825e3f92763",
+        "stage": "S11",
+        "status": "SUCCEEDED"
+      },
+      {
+        "digest": "sha256:29d59edecc2568a78ca844e57b1d0944f75b82de36f04d15b489f2bdab5abd16",
+        "stage": "S12",
+        "status": "ABSTAINED"
+      },
+      {
+        "digest": "sha256:0fe7442628e900507e7514e4ea2ffc1e295cba50d12c22d3d36cbc4003fe20f8",
+        "stage": "S13",
+        "status": "ABSTAINED"
+      },
+      {
+        "digest": "sha256:0c78285bbdbfee3cc8ebb5a0c4409c529c1197d505d749081d7aa7bd43f69b3a",
+        "stage": "S14",
+        "status": "SUCCEEDED"
+      }
+    ]
+  },
+  "registries": {
+    "abstentions": [],
+    "as_of_exactness": "current",
+    "checklist": null,
+    "excluded_by_asof": {
+      "label": "derived",
+      "prov": [
+        "pin:90"
+      ],
+      "unit": "registries_and_studies",
+      "value": 0
+    },
+    "fixed": [
+      "registry_note"
+    ],
+    "knowledge_asof": "2026-12-23",
+    "n_candidates": {
+      "label": "derived",
+      "prov": [
+        "pin:90"
+      ],
+      "unit": "registries_and_studies",
+      "value": 4
+    },
+    "outbound_queries": [
+      {
+        "dest": "clinicaltrials.gov",
+        "keys": [
+          "disease_term",
+          "gene_symbol"
+        ],
+        "query_sha256": "sha256:7e8011728c19da9aacc852caa4e0faf239e87051dd99b6b06ce6052efe83fd05"
+      }
+    ],
+    "pins": [
+      90,
+      91,
+      92
+    ],
+    "profile": "internal",
+    "research_use_only": true,
+    "risk_ledger": {
+      "guarantee": "none"
+    },
+    "rows": [
+      {
+        "access": {
+          "mode": "unknown",
+          "terms_read_on": null,
+          "terms_state": "not_read",
+          "url": null
+        },
+        "disease_match": "exact",
+        "enrollment": {
+          "label": "reported_by_source",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "participants",
+          "value": 120
+        },
+        "fields_unknown": [
+          "access_terms"
+        ],
+        "first_posted": "2023-02-02",
+        "item_key": "sha256:0fc5fa0b38a78de9329486ec27be04df4e7b8d256e1dd14dc16fa8ede857f987",
+        "kind": "unclassified",
+        "link": "https://example.invalid/ctgov/SYNTH-NCT00000003",
+        "name": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000003#title",
+          "text": "Synthetic natural-history study (invented)",
+          "truncated": false
+        },
+        "origin": "ctgov_observational",
+        "pin_id": 90,
+        "registry_key": "ctgov:SYNTH-NCT00000003",
+        "retrieved_at": "2026-12-23T11:58:00Z",
+        "state": "recruiting"
+      },
+      {
+        "access": {
+          "mode": "unknown",
+          "terms_read_on": null,
+          "terms_state": "not_read",
+          "url": null
+        },
+        "disease_match": "exact",
+        "enrollment": null,
+        "fields_unknown": [
+          "state",
+          "enrollment",
+          "link",
+          "access_terms"
+        ],
+        "first_posted": null,
+        "item_key": "sha256:c2e0ffaa31c06c7fd56f67fb91b3b7b2cff1aff2af1ee32bc42f79b125a24023",
+        "kind": "expert_centre_network",
+        "link": null,
+        "name": {
+          "retrieved_at": "2026-12-23T11:00:00Z",
+          "source": "orphadata:SYNTH-EC-001",
+          "text": "SYNTH Centre for Rare Disease (invented)",
+          "truncated": false
+        },
+        "origin": "orphadata_expert_centre",
+        "pin_id": 91,
+        "registry_key": "orphadata:SYNTH-EC-001",
+        "retrieved_at": "2026-12-23T11:00:00Z",
+        "state": "unknown"
+      },
+      {
+        "access": {
+          "mode": "on_request",
+          "terms_read_on": "2026-12-20",
+          "terms_state": "read",
+          "url": "https://example.invalid/synth-reg-001/access"
+        },
+        "disease_match": "exact",
+        "enrollment": null,
+        "fields_unknown": [
+          "enrollment"
+        ],
+        "first_posted": null,
+        "item_key": "sha256:78a35b50a2eb8811ee4dcfd3184a8404ec4d08f1aee86f508a21d070584089ae",
+        "kind": "patient_registry",
+        "link": "https://example.invalid/synth-reg-001",
+        "name": {
+          "retrieved_at": "2026-12-20T09:00:00Z",
+          "source": "curated:SYNTH-REG-001",
+          "text": "SYNTH syndrome 1 patient registry (invented)",
+          "truncated": false
+        },
+        "origin": "curated_link_out",
+        "pin_id": 92,
+        "registry_key": "curated:SYNTH-REG-001",
+        "retrieved_at": "2026-12-20T09:00:00Z",
+        "state": "active"
+      },
+      {
+        "access": {
+          "mode": "unknown",
+          "terms_read_on": null,
+          "terms_state": "not_read",
+          "url": null
+        },
+        "disease_match": "broader",
+        "enrollment": null,
+        "fields_unknown": [
+          "state",
+          "enrollment",
+          "access_terms"
+        ],
+        "first_posted": null,
+        "item_key": "sha256:46a419e15d40aa6fb62b632034f977d4cff1293930fee543b8dd6a189d2714b3",
+        "kind": "data_platform",
+        "link": "https://example.invalid/synth-reg-002",
+        "name": {
+          "retrieved_at": "2026-12-20T09:05:00Z",
+          "source": "curated:SYNTH-REG-002",
+          "text": "Rare neurodevelopmental disorders data platform (invented)",
+          "truncated": false
+        },
+        "origin": "curated_link_out",
+        "pin_id": 92,
+        "registry_key": "curated:SYNTH-REG-002",
+        "retrieved_at": "2026-12-20T09:05:00Z",
+        "state": "unknown"
+      }
+    ],
+    "skipped_reason": null,
+    "stage": "S15c",
+    "status": "SUCCEEDED",
+    "unverified": [
+      "UNVERIFIED:15c:orphadata_expert_centre_product",
+      "UNVERIFIED:15c:ctgov_study_page_url_pattern",
+      "UNVERIFIED:15c:rdca_dap_raadar_ejprd_terms_not_read"
+    ]
+  },
+  "regulatory_map": {
+    "rows": [
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:EU-COMPASSIONATE-USE"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "National rules differ and were not mapped."
+        ],
+        "content_current": null,
+        "effective_from": null,
+        "effective_to": null,
+        "id": "EU-COMPASSIONATE-USE",
+        "instrument": "Compassionate use (Article 83, Regulation (EC) No 726/2004)",
+        "jurisdiction": "EU",
+        "kind": "access_route",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": "2026-11-03T15:40:00Z",
+        "signed_off": false,
+        "source_kind": "official_page",
+        "source_urls": [
+          "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compassionate-use"
+        ],
+        "status": "in_force",
+        "summary": "Access to a not-yet-authorised medicine for people with a disease that lacks a satisfactory authorised treatment and who cannot join a trial; the medicine must be in trials or under authorisation review. Member States coordinate and run the programmes under their own rules. EMA's committee CHMP can give advice on request from national authorities, which creates no legal framework, and manufacturers should not request it. Named-patient supply by a doctor from a manufacturer is distinct and need not be reported to EMA.",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:EU-CTIS"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "Programmatic access UNVERIFIED."
+        ],
+        "content_current": null,
+        "effective_from": "2022-01-31",
+        "effective_to": null,
+        "id": "EU-CTIS",
+        "instrument": "Clinical Trials Information System and public portal (Regulation (EU) No 536/2014)",
+        "jurisdiction": "EU",
+        "kind": "trial_system",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": "2026-12-07T17:39:00Z",
+        "signed_off": false,
+        "source_kind": "official_page",
+        "source_urls": [
+          "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/clinical-trials-human-medicines/clinical-trials-information-system"
+        ],
+        "status": "in_force",
+        "summary": "CTIS handles trial applications and results under the EU Clinical Trials Regulation. The public portal at euclinicaltrials.eu (live since 2022-01-31) offers a trial search and map showing the EU trial number, therapeutic area, sponsor, recruitment and dates. Trials started before 2023-01-31 under the older Directive sit in a separate register (clinicaltrialsregister.eu). The EMA page mentions no bulk download or public API, so S15 links out and does not query it.",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:EU-ORPHAN-DESIGNATION"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "Register of designations and its download terms not read (UNVERIFIED)."
+        ],
+        "content_current": null,
+        "effective_from": null,
+        "effective_to": null,
+        "id": "EU-ORPHAN-DESIGNATION",
+        "instrument": "Orphan designation (EMA committee COMP, European Commission decision)",
+        "jurisdiction": "EU",
+        "kind": "designation",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": null,
+        "signed_off": false,
+        "source_kind": "official_page",
+        "source_urls": [
+          "https://www.ema.europa.eu/en/human-regulatory-overview/orphan-designation-overview"
+        ],
+        "status": "in_force",
+        "summary": "The condition must be life-threatening or chronically debilitating and affect no more than 5 in 10,000 people in the EU, or be unlikely to repay development costs; no satisfactory authorised method must exist, or the product must offer significant benefit. COMP evaluates within 90 days of validation and EMA sends its opinion to the Commission, which grants the designation. Listed incentives: protocol assistance, fee reductions (academic applicants for protocol assistance since 2020-06-19) and market exclusivity (10 years once designation is maintained at authorisation, plus 2 for paediatric study results). The EU pharmaceutical reform row may change the exclusivity terms.",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:EU-PHARMA-PACKAGE-PENDING"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "Primary legal text not read (UNVERIFIED)."
+        ],
+        "content_current": "2026-11-26",
+        "effective_from": null,
+        "effective_to": null,
+        "id": "EU-PHARMA-PACKAGE-PENDING",
+        "instrument": "EU pharmaceutical legislation reform (new Regulation and Directive)",
+        "jurisdiction": "EU",
+        "kind": "pending_reform",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": null,
+        "signed_off": false,
+        "source_kind": "official_page_and_secondary_law_firm",
+        "source_urls": [
+          "https://www.consilium.europa.eu/en/policies/pharma-pack/",
+          "https://cms.law/en/aut/legal-updates/eu-pharmaceutical-package-adopted-what-the-final-texts-mean-for-companies"
+        ],
+        "status": "pending",
+        "summary": "The Council page records a Council and Parliament agreement on 2025-12-11 and an orphan market exclusivity of up to 11 years for breakthrough products. A law-firm summary dated 2026-11-26 (secondary) reports Parliament approval at second reading on 2026-11-25, a nine-year baseline and application 24 months after entry into force, with signature and Official Journal publication still to come. Primary text not read; treat every figure as provisional.",
+        "verified": false
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:INT-OTHER-JURISDICTIONS"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "No primary source read (UNVERIFIED)."
+        ],
+        "content_current": null,
+        "effective_from": null,
+        "effective_to": null,
+        "id": "INT-OTHER-JURISDICTIONS",
+        "instrument": "Other jurisdictions (for example Japan, United Kingdom, Canada, Australia)",
+        "jurisdiction": "INT",
+        "kind": "not_mapped",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": null,
+        "signed_off": false,
+        "source_kind": "none",
+        "source_urls": [],
+        "status": "not_mapped",
+        "summary": "Not mapped in this version. A published comparison of orphan regulation across the FDA, EMA and Japan's PMDA exists in the project library (UDL-06261), read at abstract level only.",
+        "verified": false
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:INT-WHO-ICTRP"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "API terms UNVERIFIED."
+        ],
+        "content_current": null,
+        "effective_from": null,
+        "effective_to": null,
+        "id": "INT-WHO-ICTRP",
+        "instrument": "WHO International Clinical Trials Registry Platform",
+        "jurisdiction": "INT",
+        "kind": "trial_system",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": null,
+        "signed_off": false,
+        "source_kind": "official_page",
+        "source_urls": [
+          "https://www.who.int/tools/clinical-trials-registry-platform"
+        ],
+        "status": "in_force",
+        "summary": "A search portal at trialsearch.who.int that also searches other registries, with an API web service linked from the WHO page and bulk record sets available to institutions through a request form. Access terms for the API were not stated on the page, so S15 links out and does not query it.",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:US-EXPANDED-ACCESS"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "The retrieved_at stamp belongs to the regulation page; the forms page stamp was not captured."
+        ],
+        "content_current": null,
+        "effective_from": null,
+        "effective_to": null,
+        "id": "US-EXPANDED-ACCESS",
+        "instrument": "Expanded access (individual patient, emergency, intermediate-size population, treatment IND)",
+        "jurisdiction": "US",
+        "kind": "access_route",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": "2026-12-17T23:01:00Z",
+        "signed_off": false,
+        "source_kind": "official_page_and_regulation_text",
+        "source_urls": [
+          "https://www.fda.gov/news-events/expanded-access/expanded-access-how-submit-request-forms",
+          "https://www.law.cornell.edu/cfr/text/21/312.305"
+        ],
+        "status": "in_force",
+        "summary": "Access to an investigational product outside a trial. Under 21 CFR 312.305(a) FDA must find a serious or immediately life-threatening condition with no comparable alternative, benefit that justifies the risks, and no interference with trials that could support approval. A new expanded-access IND takes effect 30 days after receipt or earlier on FDA notice. A physician's individual request uses Form FDA 3926, usually with the developer's letter of authorization; emergency use can begin on FDA authorization, with IRB notice within 5 business days. Non-emergency requests need IRB review.",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:US-GENOME-EDITING-BLA-DRAFT"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "Title-level only (UNVERIFIED)."
+        ],
+        "content_current": null,
+        "effective_from": "2026-10-28",
+        "effective_to": null,
+        "id": "US-GENOME-EDITING-BLA-DRAFT",
+        "instrument": "Individualized human genome editing products, draft guidance on BLA submission and postapproval management",
+        "jurisdiction": "US",
+        "kind": "guidance",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": null,
+        "signed_off": false,
+        "source_kind": "search_result_title_only",
+        "source_urls": [
+          "https://www.federalregister.gov/documents/2026/10/28/2026-21954/individualized-human-genome-editing-products-considerations-for-bla-submission-and-postapproval"
+        ],
+        "status": "draft",
+        "summary": "A Federal Register notice dated 2026-10-28 (document 2026-21954) announces draft guidance with this title. Only the title and date were seen, in a search result; the page itself could not be fetched, so scope, docket and comment deadline are unknown.",
+        "verified": false
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:US-INDIVIDUALIZED-ASO-DRAFT"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "Finalization status UNVERIFIED."
+        ],
+        "content_current": null,
+        "effective_from": "2021-12-01",
+        "effective_to": null,
+        "id": "US-INDIVIDUALIZED-ASO-DRAFT",
+        "instrument": "IND submissions for individualized antisense oligonucleotide drug products, draft guidance (CDER)",
+        "jurisdiction": "US",
+        "kind": "guidance",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": "2026-12-20T11:15:00Z",
+        "signed_off": false,
+        "source_kind": "official_page",
+        "source_urls": [
+          "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigational-new-drug-application-submissions-individualized-antisense-oligonucleotide-drug-0"
+        ],
+        "status": "draft",
+        "summary": "Draft guidance dated December 2021 (docket FDA-2021-D-1140) on the clinical content expected in IND submissions covering individualized antisense oligonucleotide products for severely debilitating or life-threatening diseases. It addresses clinical topics, not chemistry, manufacturing and controls. Whether a companion manufacturing guidance exists, and whether this draft was finalized, is UNVERIFIED.",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:US-ORPHAN-DESIGNATION"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "The statute was read as reproduced by Cornell LII, not on the official code site.",
+          "Designation database format and download terms not read (UNVERIFIED)."
+        ],
+        "content_current": null,
+        "effective_from": null,
+        "effective_to": null,
+        "id": "US-ORPHAN-DESIGNATION",
+        "instrument": "Orphan drug designation (FDA, Office of Orphan Products Development)",
+        "jurisdiction": "US",
+        "kind": "designation",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": null,
+        "signed_off": false,
+        "source_kind": "official_page_and_statute_text",
+        "source_urls": [
+          "https://www.fda.gov/industry/medical-products-rare-diseases-and-conditions/designating-orphan-product-drugs-and-biological-products",
+          "https://www.law.cornell.edu/uscode/text/21/360bb"
+        ],
+        "status": "in_force",
+        "summary": "Designation for a drug or biologic aimed at a rare disease. The statute defines this as fewer than 200,000 affected people in the United States, or no reasonable expectation of recovering development costs. The request must come before a marketing application, and the applicant consents to public notice. Listed incentives are tax credits for qualified clinical trials, an exemption from user fees and potential seven-year market exclusivity after approval.",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:US-PLAUSIBLE-MECHANISM-DRAFT"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "Match between this draft and the 2025 journal description of the pathway was not checked."
+        ],
+        "content_current": null,
+        "effective_from": "2026-02-25",
+        "effective_to": null,
+        "id": "US-PLAUSIBLE-MECHANISM-DRAFT",
+        "instrument": "Plausible mechanism framework, draft guidance (CBER and CDER)",
+        "jurisdiction": "US",
+        "kind": "guidance",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": null,
+        "signed_off": false,
+        "source_kind": "federal_register_notice_and_official_page",
+        "source_urls": [
+          "https://www.federalregister.gov/documents/2026/02/25/2026-03713/considerations-for-the-use-of-the-plausible-mechanism-framework-to-develop-individualized-therapies"
+        ],
+        "status": "draft",
+        "summary": "Draft, non-binding guidance on individualized therapies that target a specific genetic condition with a known biological cause, discussing genome editing and RNA-based products. It applies where clinical evidence from a limited number of patients will be available, and names nonclinical, clinical and manufacturing evidence elements. Docket FDA-2026-D-1256; Federal Register notice 2026-02-25 (91 FR 9283); comment deadline 2026-04-27. Whether it has been finalized is UNVERIFIED.",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:US-RDEP"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "The page calls the process proposed; later changes not checked."
+        ],
+        "content_current": "2025-09-03",
+        "effective_from": "2025-09-03",
+        "effective_to": null,
+        "id": "US-RDEP",
+        "instrument": "Rare Disease Evidence Principles (CDER and CBER)",
+        "jurisdiction": "US",
+        "kind": "process",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": "2026-12-19T09:15:00Z",
+        "signed_off": false,
+        "source_kind": "official_page",
+        "source_urls": [
+          "https://www.fda.gov/industry/fda-rare-disease-innovation-hub/cdercber-rare-disease-evidence-principles-rdep"
+        ],
+        "status": "in_force",
+        "summary": "A process for therapies aimed at very small populations (generally fewer than 1,000 people in the United States) where a known inborn genetic defect drives the disease, progression is rapid or severe, and no adequate alternative changes the course. The page describes substantial evidence from one adequate and well-controlled study, which may be single-arm, plus robust confirmatory evidence. A request goes to an existing IND before a pivotal trial, with a meeting request, and is separate from orphan designation. Page dated 2025-09-03.",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:US-RIGHT-TO-TRY"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [],
+        "content_current": null,
+        "effective_from": null,
+        "effective_to": null,
+        "id": "US-RIGHT-TO-TRY",
+        "instrument": "Federal Right to Try pathway",
+        "jurisdiction": "US",
+        "kind": "access_route",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": "2026-12-19T06:58:00Z",
+        "signed_off": false,
+        "source_kind": "official_page",
+        "source_urls": [
+          "https://www.fda.gov/patients/learn-about-expanded-access-and-other-treatment-options/right-try"
+        ],
+        "status": "in_force",
+        "summary": "A route outside FDA review of individual requests. The FDA page lists conditions on the person (life-threatening condition, approved options exhausted and no trial access, certified by a physician, written informed consent) and on the product (phase 1 completed, not approved for any use, active development with an IND or a filed application, no clinical hold). The law does not require a sponsor to supply the product. Sponsors that do supply it file an annual report by March 31 on Form FDA 5023. The page does not give the year of enactment.",
+        "verified": true
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "reg:US-RPD-DESIGNATION-VOUCHER"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "caveats": [
+          "Definition of rare pediatric disease not read (UNVERIFIED)."
+        ],
+        "content_current": null,
+        "effective_from": "2026-02-03",
+        "effective_to": "2029-09-30",
+        "id": "US-RPD-DESIGNATION-VOUCHER",
+        "instrument": "Rare pediatric disease designation and priority review voucher program (FDA)",
+        "jurisdiction": "US",
+        "kind": "designation",
+        "read_on": "2026-12-23",
+        "recorded_at": "2026-12-23",
+        "retrieved_at": null,
+        "signed_off": false,
+        "source_kind": "official_page",
+        "source_urls": [
+          "https://www.fda.gov/industry/medical-products-rare-diseases-and-conditions/rare-pediatric-disease-designation-and-priority-review-voucher-programs"
+        ],
+        "status": "sunsetting",
+        "summary": "A designation that can be requested before a marketing application, stating whether orphan or fast-track status is also requested. The FDA page says that under the Consolidated Appropriations Act, 2026 (enacted 2026-02-03) no vouchers are awarded after 2029-09-30. The page does not give the definition of a rare pediatric disease and points to draft guidance.",
+        "verified": true
+      }
+    ],
+    "table_version": "reg-2026-12-23.1"
+  },
+  "retrieval": [
+    {
+      "direction_match": "compatible",
+      "entity_id": "SYNTH:CMPD_1",
+      "entity_type": "named_compound",
+      "evidence_level": "measured_activity",
+      "gene": "GENE_A",
+      "licence_class": "C",
+      "limitations": [
+        "Retrieved from public activity records. This is not evidence of benefit to any person.",
+        "The tier is a category of evidence strength, not a score or a probability."
+      ],
+      "max_phase": {
+        "label": "reported_by_source",
+        "prov": [
+          "prov_event:1110"
+        ],
+        "unit": "phase",
+        "value": 2
+      },
+      "median_pchembl": {
+        "label": "reported_by_source",
+        "prov": [
+          "prov_event:1110"
+        ],
+        "unit": "pchembl",
+        "value": 6.4
+      },
+      "n_independent_documents": {
+        "label": "reported_by_source",
+        "prov": [
+          "prov_event:1110"
+        ],
+        "unit": "documents",
+        "value": 2
+      },
+      "p_repro": {
+        "label": "uncalibrated",
+        "prov": [
+          "prov_event:1110"
+        ],
+        "unit": "probability",
+        "value": 0.41
+      },
+      "pin_id": 80,
+      "relation": "inhibitor",
+      "s09_direction": "decrease",
+      "source": "synthetic_activity_db",
+      "taint": "CC-BY-SA-3.0",
+      "tier": "T2"
+    },
+    {
+      "direction_match": null,
+      "entity_id": "SYNTH:CMPD_3",
+      "entity_type": "named_compound",
+      "evidence_level": "annotation_only",
+      "gene": "GENE_A",
+      "licence_class": "A",
+      "limitations": [
+        "Annotation only; no measured potency was found.",
+        "Listed without ranking. It is not a suggestion.",
+        "Mechanism annotation only."
+      ],
+      "max_phase": null,
+      "median_pchembl": null,
+      "n_independent_documents": null,
+      "p_repro": null,
+      "pin_id": 80,
+      "relation": "annotation_only",
+      "s09_direction": "decrease",
+      "source": "mechanism annotation",
+      "taint": null,
+      "tier": null
+    }
+  ],
+  "snapshot": {
+    "pins": [
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "pin:41"
+          ],
+          "unit": "days",
+          "value": 113
+        },
+        "date_quality": "release",
+        "digest": "sha256:b3757c43b8d62b89b8413078c1909347b951fc851f74410156238b90bd30f33e",
+        "licence_class": "B",
+        "pin_id": 41,
+        "published_at": "2026-09-01",
+        "resource": "hpo",
+        "retrieved_at": "2026-12-23T08:00:00Z",
+        "verified": true,
+        "version_kind": "git_tag",
+        "version_label": "v2026-09-01"
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "pin:52"
+          ],
+          "unit": "days",
+          "value": 20
+        },
+        "date_quality": "release",
+        "digest": "sha256:feb894e236deeb9cd3fa21cf9ccac2684405a9c2d447d2ff50642ca318aba225",
+        "licence_class": "A",
+        "pin_id": 52,
+        "published_at": "2026-12-03",
+        "resource": "clinvar",
+        "retrieved_at": "2026-12-23T08:02:00Z",
+        "verified": true,
+        "version_kind": "monthly_release",
+        "version_label": "2026-12-03"
+      },
+      {
+        "age_days": null,
+        "date_quality": "observed",
+        "digest": "sha256:09cc956903f78ed244f9f5f6a70385fe2e43109391bdabad1a5d1b138fd566af",
+        "licence_class": "A",
+        "pin_id": 71,
+        "published_at": null,
+        "resource": "open_targets",
+        "retrieved_at": "2026-12-23T08:10:00Z",
+        "verified": true,
+        "version_kind": "release",
+        "version_label": "26.09"
+      },
+      {
+        "age_days": null,
+        "date_quality": "unknown",
+        "digest": "sha256:257c50f704ed823d77af98c3a20446d08c5f622c485227c29327240861570db6",
+        "licence_class": "D",
+        "pin_id": 72,
+        "published_at": null,
+        "resource": "gtex",
+        "retrieved_at": "2026-12-23T08:11:00Z",
+        "verified": true,
+        "version_kind": "release",
+        "version_label": "v10"
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "pin:77"
+          ],
+          "unit": "days",
+          "value": 52
+        },
+        "date_quality": "release",
+        "digest": "sha256:853e7eb5d15364110bd096d046e960c95fb0ee8e973173b1fc15ec394e052d9c",
+        "licence_class": "B",
+        "pin_id": 77,
+        "published_at": "2026-11-01",
+        "resource": "indication_landscape",
+        "retrieved_at": "2026-12-23T09:00:00Z",
+        "verified": false,
+        "version_kind": "synthetic",
+        "version_label": "ILLUSTRATIVE-2"
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "pin:80"
+          ],
+          "unit": "days",
+          "value": 38
+        },
+        "date_quality": "release",
+        "digest": "sha256:96931b7dc5f47eb590b114138ebdc6f9dbbbf0f5eb2dbfc68071f6c71bb9d559",
+        "licence_class": "C",
+        "pin_id": 80,
+        "published_at": "2026-11-15",
+        "resource": "synthetic_activity_db",
+        "retrieved_at": "2026-12-23T08:12:00Z",
+        "verified": true,
+        "version_kind": "release",
+        "version_label": "ILLUSTRATIVE-1"
+      },
+      {
+        "age_days": null,
+        "date_quality": "observed",
+        "digest": "sha256:ffa956eb1235f8919f74989b8dfb4111b455fa08fedf453a233279012b7006d6",
+        "licence_class": "A",
+        "pin_id": 90,
+        "published_at": null,
+        "resource": "clinicaltrials.gov",
+        "retrieved_at": "2026-12-23T11:58:00Z",
+        "verified": false,
+        "version_kind": "query_snapshot",
+        "version_label": "api-v2 query snapshot"
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "pin:91"
+          ],
+          "unit": "days",
+          "value": 69
+        },
+        "date_quality": "release",
+        "digest": "sha256:9baca37c21a70a8bc3c7f55438ff73ac91066a90061371f80e094be483a9dc47",
+        "licence_class": "B",
+        "pin_id": 91,
+        "published_at": "2026-10-15",
+        "resource": "orphadata_index",
+        "retrieved_at": "2026-12-23T09:00:00Z",
+        "verified": false,
+        "version_kind": "synthetic",
+        "version_label": "ILLUSTRATIVE-3"
+      },
+      {
+        "age_days": null,
+        "date_quality": "observed",
+        "digest": "sha256:595bc05282a4f75d7a4c68546b8c11f4a2918dda6a88354f55930d8f8ba1f739",
+        "licence_class": "A",
+        "pin_id": 92,
+        "published_at": null,
+        "resource": "curated_registry_file",
+        "retrieved_at": "2026-12-23T09:00:00Z",
+        "verified": false,
+        "version_kind": "synthetic",
+        "version_label": "ILLUSTRATIVE-4"
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "pin:93"
+          ],
+          "unit": "days",
+          "value": 0
+        },
+        "date_quality": "release",
+        "digest": "sha256:fbc57a78e4bb35d941587c03d1de5fcf9f8dd04645f78134c4aaca946a0c6ff8",
+        "licence_class": "A",
+        "pin_id": 93,
+        "published_at": "2026-12-23",
+        "resource": "regulatory_table",
+        "retrieved_at": "2026-12-23T09:00:00Z",
+        "verified": false,
+        "version_kind": "synthetic",
+        "version_label": "reg-2026-12-23.1"
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "pin:94"
+          ],
+          "unit": "days",
+          "value": 33
+        },
+        "date_quality": "release",
+        "digest": "sha256:9a8e06957acc60528e5356f04330e16bb399ec0fd5b00db5c5ed912dea221af5",
+        "licence_class": "A",
+        "pin_id": 94,
+        "published_at": "2026-11-20",
+        "resource": "alliance_models",
+        "retrieved_at": "2026-12-23T09:00:00Z",
+        "verified": false,
+        "version_kind": "synthetic",
+        "version_label": "ILLUSTRATIVE-5"
+      },
+      {
+        "age_days": null,
+        "date_quality": "observed",
+        "digest": "sha256:0584be6a24751cb09973d3922a1ed036c472a9454a18803523181b30fc8b8330",
+        "licence_class": "A",
+        "pin_id": 95,
+        "published_at": null,
+        "resource": "grants_response",
+        "retrieved_at": "2026-12-23T09:00:00Z",
+        "verified": false,
+        "version_kind": "synthetic",
+        "version_label": "ILLUSTRATIVE-6"
+      },
+      {
+        "age_days": {
+          "label": "derived",
+          "prov": [
+            "pin:96"
+          ],
+          "unit": "days",
+          "value": 22
+        },
+        "date_quality": "release",
+        "digest": "sha256:bf707f16cf8388b461bf4d4936e3c1aa5ecea467b9b539f269c6e1ae1bd8004c",
+        "licence_class": "A",
+        "pin_id": 96,
+        "published_at": "2026-12-01",
+        "resource": "assay_table",
+        "retrieved_at": "2026-12-23T09:00:00Z",
+        "verified": false,
+        "version_kind": "synthetic",
+        "version_label": "draft-1"
+      }
+    ],
+    "stages": [
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": "2026-09-01",
+        "pin_ids": [
+          41
+        ],
+        "snapshot_gap_days": {
+          "label": "derived",
+          "prov": [
+            "pin:41"
+          ],
+          "unit": "days",
+          "value": 113
+        },
+        "stage": "S01"
+      },
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": null,
+        "pin_ids": [],
+        "snapshot_gap_days": null,
+        "stage": "S02"
+      },
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": "2026-12-03",
+        "pin_ids": [
+          52
+        ],
+        "snapshot_gap_days": {
+          "label": "derived",
+          "prov": [
+            "pin:52"
+          ],
+          "unit": "days",
+          "value": 20
+        },
+        "stage": "S03"
+      },
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": "2026-12-03",
+        "pin_ids": [
+          52
+        ],
+        "snapshot_gap_days": {
+          "label": "derived",
+          "prov": [
+            "pin:52"
+          ],
+          "unit": "days",
+          "value": 20
+        },
+        "stage": "S04"
+      },
+      {
+        "calibration_asof": "2026-06-30",
+        "calibration_gap_days": {
+          "label": "derived",
+          "prov": [
+            "ledger:S05"
+          ],
+          "unit": "days",
+          "value": 176
+        },
+        "newest_pin_published": "2026-12-03",
+        "pin_ids": [
+          41,
+          52
+        ],
+        "snapshot_gap_days": {
+          "label": "derived",
+          "prov": [
+            "pin:52"
+          ],
+          "unit": "days",
+          "value": 20
+        },
+        "stage": "S05"
+      },
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": null,
+        "pin_ids": [
+          71,
+          72
+        ],
+        "snapshot_gap_days": null,
+        "stage": "S06"
+      },
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": null,
+        "pin_ids": [],
+        "snapshot_gap_days": null,
+        "stage": "S07"
+      },
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": null,
+        "pin_ids": [],
+        "snapshot_gap_days": null,
+        "stage": "S08"
+      },
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": null,
+        "pin_ids": [
+          71
+        ],
+        "snapshot_gap_days": null,
+        "stage": "S09"
+      },
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": null,
+        "pin_ids": [],
+        "snapshot_gap_days": null,
+        "stage": "S10"
+      },
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": "2026-11-15",
+        "pin_ids": [
+          80
+        ],
+        "snapshot_gap_days": {
+          "label": "derived",
+          "prov": [
+            "pin:80"
+          ],
+          "unit": "days",
+          "value": 38
+        },
+        "stage": "S11"
+      },
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": "2026-11-15",
+        "pin_ids": [
+          80
+        ],
+        "snapshot_gap_days": {
+          "label": "derived",
+          "prov": [
+            "pin:80"
+          ],
+          "unit": "days",
+          "value": 38
+        },
+        "stage": "S12"
+      },
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": null,
+        "pin_ids": [],
+        "snapshot_gap_days": null,
+        "stage": "S13"
+      },
+      {
+        "calibration_asof": null,
+        "calibration_gap_days": null,
+        "newest_pin_published": null,
+        "pin_ids": [
+          71,
+          72
+        ],
+        "snapshot_gap_days": null,
+        "stage": "S14"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "constraint_lof_oe_upper": {
+        "label": "reported_by_source",
+        "prov": [
+          "prov_event:1090"
+        ],
+        "unit": "ratio",
+        "value": 0.31
+      },
+      "decision": "proceed_with_flags",
+      "direction": "decrease",
+      "disease_id": "SYNTH:DIS_1",
+      "gene": "GENE_A",
+      "mechanism_set": [
+        "GoF"
+      ],
+      "mechanism_tier": "tier_2",
+      "modalities_blocked": [
+        "augment_or_replace",
+        "potentiate_correct_readthrough"
+      ],
+      "modalities_conditional": [
+        "substrate_or_pathway_offset"
+      ],
+      "modalities_supported": [
+        "allele_selective_reduction"
+      ],
+      "negative_evidence": [
+        {
+          "as_of": "2026-12-23",
+          "claim": "no_experimental_structure",
+          "status": "CONFIRMED_ABSENT"
+        },
+        {
+          "as_of": "2026-12-23",
+          "claim": "no_safety_data",
+          "status": "NOT_ASSESSABLE"
+        },
+        {
+          "as_of": "2026-12-23",
+          "claim": "no_chemical_probe",
+          "status": "NOT_ASSESSED_LICENCE"
+        }
+      ],
+      "structure": {
+        "answered": false,
+        "detail_code": "low_structural_confidence",
+        "stopped_at": "structure"
+      }
+    },
+    {
+      "constraint_lof_oe_upper": null,
+      "decision": "abstain",
+      "direction": "undetermined",
+      "disease_id": "SYNTH:DIS_2",
+      "gene": "GENE_B",
+      "mechanism_set": [
+        "LoF",
+        "GoF"
+      ],
+      "mechanism_tier": "tier_3",
+      "modalities_blocked": [],
+      "modalities_conditional": [],
+      "modalities_supported": [],
+      "negative_evidence": [],
+      "structure": {
+        "answered": null,
+        "detail_code": "not_run",
+        "stopped_at": null
+      }
+    }
+  ],
+  "trial_landscape": {
+    "api_docs_verified": false,
+    "as_of_exactness": "current",
+    "excluded_by_asof": {
+      "label": "derived",
+      "prov": [
+        "pin:90"
+      ],
+      "unit": "studies",
+      "value": 0
+    },
+    "mode": "snapshot",
+    "n_returned": {
+      "label": "reported_by_source",
+      "prov": [
+        "pin:90"
+      ],
+      "unit": "studies",
+      "value": 5
+    },
+    "n_total": {
+      "label": "reported_by_source",
+      "prov": [
+        "pin:90"
+      ],
+      "unit": "studies",
+      "value": 5
+    },
+    "pin_id": 90,
+    "query": {
+      "cond": [
+        "SYNTH syndrome 1"
+      ],
+      "term": [
+        "GENE_A"
+      ]
+    },
+    "query_sha256": "sha256:4e64f4c17b3a24deaf651528a26aa616009d64c46c1855f08ca727e40afb654c",
+    "registry": "clinicaltrials.gov",
+    "retrieved_at": "2026-12-23T11:58:00Z",
+    "s11_seed_ids": [
+      {
+        "id": "SYNTH-NCT00000002",
+        "in_snapshot": true
+      },
+      {
+        "id": "SYNTH-NCT00000009",
+        "in_snapshot": false
+      }
+    ],
+    "status": "queried",
+    "studies": [
+      {
+        "conditions": [
+          {
+            "retrieved_at": "2026-12-23T11:58:00Z",
+            "source": "clinicaltrials.gov:SYNTH-NCT00000001#condition",
+            "text": "SYNTH syndrome 1",
+            "truncated": false
+          }
+        ],
+        "enrollment": {
+          "label": "reported_by_source",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "participants",
+          "value": 60
+        },
+        "enrollment_type": null,
+        "first_posted": "2024-05-10",
+        "id": "SYNTH-NCT00000001",
+        "interventions": [],
+        "last_update_posted": null,
+        "matched_gene": null,
+        "mechanism_relation": "consistent_with_s09_set",
+        "phase": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "registry": "clinicaltrials.gov",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "status_verified_date": "2026-06",
+        "study_type": "INTERVENTIONAL",
+        "title": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000001#title",
+          "text": "Synthetic phase 1/2 study of an oligonucleotide class (invented)",
+          "truncated": false
+        }
+      },
+      {
+        "conditions": [
+          {
+            "retrieved_at": "2026-12-23T11:58:00Z",
+            "source": "clinicaltrials.gov:SYNTH-NCT00000002#condition",
+            "text": "SYNTH syndrome 1",
+            "truncated": false
+          }
+        ],
+        "enrollment": {
+          "label": "reported_by_source",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "participants",
+          "value": 40
+        },
+        "enrollment_type": null,
+        "first_posted": "2025-08-20",
+        "id": "SYNTH-NCT00000002",
+        "interventions": [],
+        "last_update_posted": null,
+        "matched_gene": null,
+        "mechanism_relation": "inconsistent_with_s09_set",
+        "phase": [
+          "PHASE3"
+        ],
+        "registry": "clinicaltrials.gov",
+        "status": "RECRUITING",
+        "status_verified_date": "2026-11",
+        "study_type": "INTERVENTIONAL",
+        "title": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000002#title",
+          "text": "Synthetic phase 3 study of a second class (invented)",
+          "truncated": false
+        }
+      },
+      {
+        "conditions": [
+          {
+            "retrieved_at": "2026-12-23T11:58:00Z",
+            "source": "clinicaltrials.gov:SYNTH-NCT00000003#condition",
+            "text": "SYNTH syndrome 1",
+            "truncated": false
+          }
+        ],
+        "enrollment": {
+          "label": "reported_by_source",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "participants",
+          "value": 120
+        },
+        "enrollment_type": null,
+        "first_posted": "2023-02-02",
+        "id": "SYNTH-NCT00000003",
+        "interventions": [],
+        "last_update_posted": null,
+        "matched_gene": null,
+        "mechanism_relation": "not_comparable",
+        "phase": [],
+        "registry": "clinicaltrials.gov",
+        "status": "RECRUITING",
+        "status_verified_date": "2026-09",
+        "study_type": "OBSERVATIONAL",
+        "title": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000003#title",
+          "text": "Synthetic natural-history study (invented)",
+          "truncated": false
+        }
+      },
+      {
+        "conditions": [
+          {
+            "retrieved_at": "2026-12-23T11:58:00Z",
+            "source": "clinicaltrials.gov:SYNTH-NCT00000004#condition",
+            "text": "SYNTH syndrome 1",
+            "truncated": false
+          }
+        ],
+        "enrollment": {
+          "label": "reported_by_source",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "participants",
+          "value": 30
+        },
+        "enrollment_type": null,
+        "first_posted": "2026-12-01",
+        "id": "SYNTH-NCT00000004",
+        "interventions": [],
+        "last_update_posted": null,
+        "matched_gene": null,
+        "mechanism_relation": "not_stated",
+        "phase": [
+          "PHASE2"
+        ],
+        "registry": "clinicaltrials.gov",
+        "status": "NOT_YET_RECRUITING",
+        "status_verified_date": "2026-12",
+        "study_type": "INTERVENTIONAL",
+        "title": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000004#title",
+          "text": "Synthetic phase 2 study in a related condition (invented)",
+          "truncated": false
+        }
+      },
+      {
+        "conditions": [
+          {
+            "retrieved_at": "2026-12-23T11:58:00Z",
+            "source": "clinicaltrials.gov:SYNTH-NCT00000005#condition",
+            "text": "SYNTH syndrome 1",
+            "truncated": false
+          }
+        ],
+        "enrollment": {
+          "label": "reported_by_source",
+          "prov": [
+            "pin:90"
+          ],
+          "unit": "participants",
+          "value": 12
+        },
+        "enrollment_type": null,
+        "first_posted": "2022-03-15",
+        "id": "SYNTH-NCT00000005",
+        "interventions": [],
+        "last_update_posted": null,
+        "matched_gene": null,
+        "mechanism_relation": "not_stated",
+        "phase": [
+          "PHASE1"
+        ],
+        "registry": "clinicaltrials.gov",
+        "status": "COMPLETED",
+        "status_verified_date": "2025-01",
+        "study_type": "INTERVENTIONAL",
+        "title": {
+          "retrieved_at": "2026-12-23T11:58:00Z",
+          "source": "clinicaltrials.gov:SYNTH-NCT00000005#title",
+          "text": "Synthetic early phase study with no registered outcome measures (invented)",
+          "truncated": false
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "unverified_register": [
+    {
+      "pointer": "pin:60/date_quality",
+      "reason": "release date not established (observed)",
+      "stage": "S15",
+      "unverified_id": "U001"
+    },
+    {
+      "pointer": "pin:71/date_quality",
+      "reason": "release date not established (observed)",
+      "stage": "S15",
+      "unverified_id": "U002"
+    },
+    {
+      "pointer": "pin:72/date_quality",
+      "reason": "release date not established (unknown)",
+      "stage": "S15",
+      "unverified_id": "U003"
+    },
+    {
+      "pointer": "pin:72/licence_verified",
+      "reason": "licence not verified",
+      "stage": "S15",
+      "unverified_id": "U004"
+    },
+    {
+      "pointer": "pin:77/verified",
+      "reason": "pin not verified",
+      "stage": "S15",
+      "unverified_id": "U005"
+    },
+    {
+      "pointer": "pin:77/licence_verified",
+      "reason": "licence not verified",
+      "stage": "S15",
+      "unverified_id": "U006"
+    },
+    {
+      "pointer": "pin:90/date_quality",
+      "reason": "release date not established (observed)",
+      "stage": "S15",
+      "unverified_id": "U007"
+    },
+    {
+      "pointer": "pin:90/verified",
+      "reason": "pin not verified",
+      "stage": "S15",
+      "unverified_id": "U008"
+    },
+    {
+      "pointer": "pin:90/licence_verified",
+      "reason": "licence not verified",
+      "stage": "S15",
+      "unverified_id": "U009"
+    },
+    {
+      "pointer": "pin:91/verified",
+      "reason": "pin not verified",
+      "stage": "S15",
+      "unverified_id": "U010"
+    },
+    {
+      "pointer": "pin:91/licence_verified",
+      "reason": "licence not verified",
+      "stage": "S15",
+      "unverified_id": "U011"
+    },
+    {
+      "pointer": "pin:92/date_quality",
+      "reason": "release date not established (observed)",
+      "stage": "S15",
+      "unverified_id": "U012"
+    },
+    {
+      "pointer": "pin:92/verified",
+      "reason": "pin not verified",
+      "stage": "S15",
+      "unverified_id": "U013"
+    },
+    {
+      "pointer": "pin:92/licence_verified",
+      "reason": "licence not verified",
+      "stage": "S15",
+      "unverified_id": "U014"
+    },
+    {
+      "pointer": "pin:93/verified",
+      "reason": "pin not verified",
+      "stage": "S15",
+      "unverified_id": "U015"
+    },
+    {
+      "pointer": "pin:93/licence_verified",
+      "reason": "licence not verified",
+      "stage": "S15",
+      "unverified_id": "U016"
+    },
+    {
+      "pointer": "pin:94/verified",
+      "reason": "pin not verified",
+      "stage": "S15",
+      "unverified_id": "U017"
+    },
+    {
+      "pointer": "pin:94/licence_verified",
+      "reason": "licence not verified",
+      "stage": "S15",
+      "unverified_id": "U018"
+    },
+    {
+      "pointer": "pin:95/date_quality",
+      "reason": "release date not established (observed)",
+      "stage": "S15",
+      "unverified_id": "U019"
+    },
+    {
+      "pointer": "pin:95/verified",
+      "reason": "pin not verified",
+      "stage": "S15",
+      "unverified_id": "U020"
+    },
+    {
+      "pointer": "pin:95/licence_verified",
+      "reason": "licence not verified",
+      "stage": "S15",
+      "unverified_id": "U021"
+    },
+    {
+      "pointer": "pin:96/verified",
+      "reason": "pin not verified",
+      "stage": "S15",
+      "unverified_id": "U022"
+    },
+    {
+      "pointer": "pin:96/licence_verified",
+      "reason": "licence not verified",
+      "stage": "S15",
+      "unverified_id": "U023"
+    },
+    {
+      "pointer": "pin:97/date_quality",
+      "reason": "release date not established (observed)",
+      "stage": "S15",
+      "unverified_id": "U024"
+    },
+    {
+      "pointer": "pin:97/verified",
+      "reason": "pin not verified",
+      "stage": "S15",
+      "unverified_id": "U025"
+    },
+    {
+      "pointer": "pin:97/licence_verified",
+      "reason": "licence not verified",
+      "stage": "S15",
+      "unverified_id": "U026"
+    },
+    {
+      "pointer": "S15b:/unverified/0",
+      "reason": "UNVERIFIED:15b:api_outcome_field_names",
+      "stage": "S15b",
+      "unverified_id": "U027"
+    },
+    {
+      "pointer": "S15b:/unverified/1",
+      "reason": "UNVERIFIED:15b:comet_terms_not_read",
+      "stage": "S15b",
+      "unverified_id": "U028"
+    },
+    {
+      "pointer": "S15b:/unverified/2",
+      "reason": "UNVERIFIED:15b:fda_best_list_not_read",
+      "stage": "S15b",
+      "unverified_id": "U029"
+    },
+    {
+      "pointer": "S15b:/unverified/3",
+      "reason": "UNVERIFIED:15b:classification_not_applied",
+      "stage": "S15b",
+      "unverified_id": "U030"
+    },
+    {
+      "pointer": "S15b:/unverified/4",
+      "reason": "UNVERIFIED:15b:precedent_urls_not_opened",
+      "stage": "S15b",
+      "unverified_id": "U031"
+    },
+    {
+      "pointer": "S15c:/unverified/0",
+      "reason": "UNVERIFIED:15c:orphadata_expert_centre_product",
+      "stage": "S15c",
+      "unverified_id": "U032"
+    },
+    {
+      "pointer": "S15c:/unverified/1",
+      "reason": "UNVERIFIED:15c:ctgov_study_page_url_pattern",
+      "stage": "S15c",
+      "unverified_id": "U033"
+    },
+    {
+      "pointer": "S15c:/unverified/2",
+      "reason": "UNVERIFIED:15c:rdca_dap_raadar_ejprd_terms_not_read",
+      "stage": "S15c",
+      "unverified_id": "U034"
+    },
+    {
+      "pointer": "S15d:/unverified/0",
+      "reason": "UNVERIFIED:15d:criteria_not_reviewed",
+      "stage": "S15d",
+      "unverified_id": "U035"
+    },
+    {
+      "pointer": "S15d:/unverified/1",
+      "reason": "UNVERIFIED:15d:regulatory_rows_not_signed_off",
+      "stage": "S15d",
+      "unverified_id": "U036"
+    },
+    {
+      "pointer": "S15d:/unverified/2",
+      "reason": "UNVERIFIED:15d:rare_pediatric_definition_not_read",
+      "stage": "S15d",
+      "unverified_id": "U037"
+    },
+    {
+      "pointer": "S15d:/unverified/3",
+      "reason": "UNVERIFIED:15d:us_population_figure_not_pinned",
+      "stage": "S15d",
+      "unverified_id": "U038"
+    },
+    {
+      "pointer": "S15e:/unverified/0",
+      "reason": "UNVERIFIED:15e:all_patent_source_terms_unread",
+      "stage": "S15e",
+      "unverified_id": "U039"
+    },
+    {
+      "pointer": "S15e:/unverified/1",
+      "reason": "UNVERIFIED:15e:uspto_patentsview_state",
+      "stage": "S15e",
+      "unverified_id": "U040"
+    },
+    {
+      "pointer": "S15f:/unverified/0",
+      "reason": "UNVERIFIED:15f:nih_reporter_fields_and_terms",
+      "stage": "S15f",
+      "unverified_id": "U041"
+    },
+    {
+      "pointer": "S15f:/unverified/1",
+      "reason": "UNVERIFIED:15f:grants_gov_terms_not_read",
+      "stage": "S15f",
+      "unverified_id": "U042"
+    },
+    {
+      "pointer": "S15f:/unverified/2",
+      "reason": "UNVERIFIED:15f:superseded_rule_from_one_observed_pair",
+      "stage": "S15f",
+      "unverified_id": "U043"
+    },
+    {
+      "pointer": "S15g:/unverified/0",
+      "reason": "UNVERIFIED:15g:alliance_terms_not_read",
+      "stage": "S15g",
+      "unverified_id": "U044"
+    },
+    {
+      "pointer": "S15g:/unverified/1",
+      "reason": "UNVERIFIED:15g:assay_table_not_reviewed",
+      "stage": "S15g",
+      "unverified_id": "U045"
+    },
+    {
+      "pointer": "S15g:/unverified/2",
+      "reason": "UNVERIFIED:15g:arrive_scope_for_invertebrates",
+      "stage": "S15g",
+      "unverified_id": "U046"
+    },
+    {
+      "pointer": "reg:EU-COMPASSIONATE-USE/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U047"
+    },
+    {
+      "pointer": "reg:EU-CTIS/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U048"
+    },
+    {
+      "pointer": "reg:EU-ORPHAN-DESIGNATION/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U049"
+    },
+    {
+      "pointer": "reg:EU-PHARMA-PACKAGE-PENDING/verified",
+      "reason": "regulatory row not checked against a primary source",
+      "stage": "S15",
+      "unverified_id": "U050"
+    },
+    {
+      "pointer": "reg:EU-PHARMA-PACKAGE-PENDING/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U051"
+    },
+    {
+      "pointer": "reg:INT-OTHER-JURISDICTIONS/verified",
+      "reason": "regulatory row not checked against a primary source",
+      "stage": "S15",
+      "unverified_id": "U052"
+    },
+    {
+      "pointer": "reg:INT-OTHER-JURISDICTIONS/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U053"
+    },
+    {
+      "pointer": "reg:INT-WHO-ICTRP/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U054"
+    },
+    {
+      "pointer": "reg:US-EXPANDED-ACCESS/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U055"
+    },
+    {
+      "pointer": "reg:US-GENOME-EDITING-BLA-DRAFT/verified",
+      "reason": "regulatory row not checked against a primary source",
+      "stage": "S15",
+      "unverified_id": "U056"
+    },
+    {
+      "pointer": "reg:US-GENOME-EDITING-BLA-DRAFT/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U057"
+    },
+    {
+      "pointer": "reg:US-INDIVIDUALIZED-ASO-DRAFT/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U058"
+    },
+    {
+      "pointer": "reg:US-ORPHAN-DESIGNATION/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U059"
+    },
+    {
+      "pointer": "reg:US-PLAUSIBLE-MECHANISM-DRAFT/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U060"
+    },
+    {
+      "pointer": "reg:US-RDEP/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U061"
+    },
+    {
+      "pointer": "reg:US-RIGHT-TO-TRY/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U062"
+    },
+    {
+      "pointer": "reg:US-RPD-DESIGNATION-VOUCHER/signed_off",
+      "reason": "regulatory row has no reviewer sign-off",
+      "stage": "S15",
+      "unverified_id": "U063"
+    }
+  ],
+  "validation_plan": {
+    "abstentions": [],
+    "assays": [
+      {
+        "applies_to_mechanism": "GoF",
+        "assay_class": "protein_function_readout",
+        "basis": {
+          "reviewed": false,
+          "row_id": "A4",
+          "table_version": "assay-classes-SYNTH-0"
+        },
+        "item_key": "sha256:84c07c6a88f6e47d8a59eac700b4d31dac1be21ab7d47489715aa2e800265a41",
+        "model_classes": [
+          "engineered_cell_line",
+          "ipsc_derived_cell",
+          "patient_derived_cell_line"
+        ]
+      },
+      {
+        "applies_to_mechanism": "GoF",
+        "assay_class": "pathway_reporter_readout",
+        "basis": {
+          "reviewed": false,
+          "row_id": "A5",
+          "table_version": "assay-classes-SYNTH-0"
+        },
+        "item_key": "sha256:85d85bf893bdb5e3fcfb53552c63528ce60a72cb50eadef839e046df732bab7e",
+        "model_classes": [
+          "engineered_cell_line",
+          "ipsc_derived_cell"
+        ]
+      },
+      {
+        "applies_to_mechanism": "GoF",
+        "assay_class": "allele_specific_expression_readout",
+        "basis": {
+          "reviewed": false,
+          "row_id": "A6",
+          "table_version": "assay-classes-SYNTH-0"
+        },
+        "item_key": "sha256:9343553086009ed1e72358e2f57aea044553be3847a773545c5bc8a71e71ac63",
+        "model_classes": [
+          "patient_derived_cell_line",
+          "ipsc_derived_cell"
+        ]
+      },
+      {
+        "applies_to_mechanism": "GoF",
+        "assay_class": "organismal_phenotype_readout",
+        "basis": {
+          "reviewed": false,
+          "row_id": "A7",
+          "table_version": "assay-classes-SYNTH-0"
+        },
+        "item_key": "sha256:dc9eb0477214bb50a420c5c1d8f811705b41c057469f3507d450b2fc536b983c",
+        "model_classes": [
+          "mouse",
+          "zebrafish",
+          "fly",
+          "worm",
+          "rat"
+        ]
+      },
+      {
+        "applies_to_mechanism": "any",
+        "assay_class": "expression_level_readout",
+        "basis": {
+          "reviewed": false,
+          "row_id": "A10",
+          "table_version": "assay-classes-SYNTH-0"
+        },
+        "item_key": "sha256:05d2d388ccc2486f5775709ed1536e91beb1a30f4de6df49823826613af9c961",
+        "model_classes": [
+          "patient_derived_cell_line",
+          "ipsc_derived_cell",
+          "engineered_cell_line"
+        ]
+      }
+    ],
+    "fixed": [
+      "plan_note"
+    ],
+    "gene": "GENE_A",
+    "handoff": null,
+    "knowledge_asof": "2026-12-23",
+    "mechanism": {
+      "direction": "decrease",
+      "mechanism_set": [
+        "GoF"
+      ],
+      "source": "s09"
+    },
+    "models": [
+      {
+        "item_key": "sha256:46e16ffe88ecd9c3ffd99deb2368f4369b5456bb1a6b071a1996a890222071f5",
+        "limits": [],
+        "model_class": "mouse",
+        "n_existing_alleles": {
+          "label": "reported_by_source",
+          "prov": [
+            "pin:94"
+          ],
+          "unit": "alleles",
+          "value": 3
+        },
+        "organism": "mouse",
+        "resources": [
+          {
+            "db": "MGI",
+            "id": "SYNTH:MGI_0001",
+            "kind": "existing_model_record",
+            "licence": "CC-BY-4.0",
+            "taint": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "item_key": "sha256:899d1a4da09b8eafd2a3ff2a7ecf74406ce4c7dc9f9d46aaee71a52c8a659353",
+        "limits": [
+          "many_to_many_orthology"
+        ],
+        "model_class": "zebrafish",
+        "n_existing_alleles": {
+          "label": "reported_by_source",
+          "prov": [
+            "pin:94"
+          ],
+          "unit": "alleles",
+          "value": 1
+        },
+        "organism": "zebrafish",
+        "resources": [
+          {
+            "db": "ZFIN",
+            "id": "SYNTH:ZFIN_0001",
+            "kind": "existing_allele_record",
+            "licence": "CC-BY-4.0",
+            "taint": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "outbound_queries": [
+      {
+        "dest": "alliancegenome.org",
+        "keys": [
+          "gene_symbol"
+        ],
+        "query_sha256": "sha256:e5b9d29a832703d4615b411dcd7c42cc630e511e4edb2ce72e5af670a3fe43a4"
+      }
+    ],
+    "pins": [
+      94,
+      96
+    ],
+    "profile": "internal",
+    "reporting_links": [
+      "BRNICH_2019",
+      "ARRIVE_2_0"
+    ],
+    "research_use_only": true,
+    "risk_ledger": {
+      "guarantee": "none"
+    },
+    "skipped_reason": null,
+    "stage": "S15g",
+    "status": "SUCCEEDED",
+    "unverified": [
+      "UNVERIFIED:15g:alliance_terms_not_read",
+      "UNVERIFIED:15g:assay_table_not_reviewed",
+      "UNVERIFIED:15g:arrive_scope_for_invertebrates"
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+ "_label": "SYNTHETIC illustration of a populated 15e block. The patent source is invented and its terms are marked read only here; no real patent source has had its terms read (UNVERIFIED).",
+ "case": {
+  "profile": "internal",
+  "case_id": "SYNTH-S15-001",
+  "run_id": "run_SYNTH_0016",
+  "knowledge_asof": "2026-12-23",
+  "run_at": "2026-12-23T12:30:00Z",
+  "disease": {
+   "id": "SYNTH:DIS_1",
+   "label": "SYNTH syndrome 1",
+   "mapping": "exact"
+  },
+  "genes": [
+   {
+    "hgnc": "GENE_A"
+   }
+  ]
+ },
+ "s15e": {
+  "status": "SUCCEEDED",
+  "research_use_only": true,
+  "profile": "internal",
+  "knowledge_asof": "2026-12-23",
+  "abstentions": [],
+  "unverified": [
+   "UNVERIFIED:15e:illustration_source_is_invented"
+  ],
+  "pins": [
+   97
+  ],
+  "fixed": [
+   "patent_note"
+  ],
+  "outbound_queries": [],
+  "risk_ledger": {
+   "guarantee": "none"
+  },
+  "skipped_reason": null,
+  "stage": "S15e",
+  "families": [
+   {
+    "item_key": "sha256:b5c15f983a92a0070a21a40fba747930b692411db58aa96d9c01946f1862f417",
+    "family_id": "SYNTH-PF-0001",
+    "title": {
+     "text": "Method of use of a synthetic compound class (invented)",
+     "source": "patent-source:SYNTH-PF-0001",
+     "retrieved_at": "2026-12-23T12:10:00Z",
+     "truncated": false
+    },
+    "assignee": {
+     "text": "SYNTH Pharma Ltd (invented)",
+     "source": "patent-source:SYNTH-PF-0001",
+     "retrieved_at": "2026-12-23T12:10:00Z",
+     "truncated": false
+    },
+    "jurisdictions": [
+     "US",
+     "EP"
+    ],
+    "first_publication": "2019-03-14",
+    "legal_status": {
+     "text": "Granted (as stated by source)",
+     "source": "patent-source:SYNTH-PF-0001",
+     "retrieved_at": "2026-12-23T12:10:00Z",
+     "truncated": false
+    },
+    "claims_read": false,
+    "link": "https://example.invalid/pf/0001",
+    "pin_id": 97
+   },
+   {
+    "item_key": "sha256:e70afd6ae7d8694a405a7f6ceea57b07298e0790fbb9097703f2b52b5496e184",
+    "family_id": "SYNTH-PF-0002",
+    "title": {
+     "text": "Formulation of a second synthetic compound class (invented)",
+     "source": "patent-source:SYNTH-PF-0002",
+     "retrieved_at": "2026-12-23T12:10:00Z",
+     "truncated": false
+    },
+    "assignee": null,
+    "jurisdictions": [
+     "US"
+    ],
+    "first_publication": "2021-09-02",
+    "legal_status": null,
+    "claims_read": false,
+    "link": "https://example.invalid/pf/0002",
+    "pin_id": 97
+   }
+  ],
+  "excluded_by_asof": {
+   "value": 0,
+   "unit": "families",
+   "prov": [
+    "pin:97"
+   ],
+   "label": "derived",
+   "ledger_ref": null
+  },
+  "as_of_exactness": "current",
+  "rights": [
+   {
+    "source": "SYNTH-PATENT-SOURCE",
+    "terms_state": "read"
+   }
+  ],
+  "counsel_questions": [
+   "scope_of_claims",
+   "jurisdiction_coverage",
+   "legal_status",
+   "assignee_licensing",
+   "use_for_indication"
+  ]
+ }
+}
