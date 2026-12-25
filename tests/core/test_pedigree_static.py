@@ -228,8 +228,9 @@ def tokens() -> dict[str, str]:
 
 
 def test_the_selects_of_the_people_table_keep_a_readable_width_even_in_the_small_screen_block():
-    """VER24-IMP77-006: at 320 px the chosen values were cut ("Unkno", "Affect", "Fem"). The rule has to out-rank the 44 px minimum of the small-screen block, so it names
-    the page and the table (three selectors deep); a real browser was not available here, so the effect on screen is UNVERIFIED and this test pins the rule."""
+    """VER24-IMP77-006: at 320 px the chosen values were cut ("Unkno", "Affect", "Fem"). The rule has to out-rank the 44 px minimum of the
+    small-screen block, so it names the page and the table (three selectors deep). A real browser was not available here, so the effect on
+    screen is UNVERIFIED and this test pins the rule."""
     css = css_text()
     rule = re.search(r"\.pd-page \.pd-table select\s*\{([^}]*)\}", css)
     assert rule, "the table selects have no rule that out-ranks the small-screen minimum width"
