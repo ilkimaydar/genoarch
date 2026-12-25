@@ -6,7 +6,7 @@ Every example in the new tests is synthetic ("SYNTHETIC, not a real person"). Ev
 ## Result
 
 Five script leads of the pool were screened by flipping the constant, running the old package suite (Python 3.12, `-x -q`, the two new files ignored) and, where the suite
-stayed green, writing a test that fails under the flip. The base suite is 1,178 passed and 4 skipped; with the new files it is 1,208 passed and 4 skipped.
+stayed green, writing a test that fails under the flip. The base suite is 1,178 passed and 4 skipped; with the new files it is 1,208 passed and 4 skipped. (One old hypothesis property test can fail on a random draw; see the first observation below.)
 
 | Row | Constant (file, line) | What it decides | Flip | Old suite under the flip | New tests | Closure |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,6 +41,10 @@ a source says it (the boundary test cites the README rules table and its owner-d
   (flip F5c). `non_human_subjects_determination` and `other_ethics_approval` are used by no fixture and are pinned by the new file.
 
 ## Observations, no action
+
+- **New finding, NEW15-IMP101-01 (no action here).** `GovernanceRecord` accepts the boolean `false` for `platform_uses.sharing_level` (`Literal[0, 1, 2]`, governance.py, 312) and the committed
+  schema refuses it. The old property test `test_schema_properties.py::test_whatever_a_model_accepts_after_one_value_is_replaced_the_schema_accepts_too` finds this only when its random draws
+  hit that value: it failed on Python 3.13 in the last proof run after passing in two earlier runs of the same source. Details and a proposed fix: `PATCH_NOTES.md` section 5.
 
 - A term list longer than 180 entries is refused as `too_long` (shape level), not as CS-09. This matches the `maxItems` of 180 in the exported schema. No old test pins the 181 case. Not a defect.
 - No register row of the owner register names the term caps, the stem table or the ethics bases. The three rows of the pool are listed below.
