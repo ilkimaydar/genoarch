@@ -13,6 +13,7 @@ from genoarch_svcnv.constants import RUBRIC_SENTENCE
 from genoarch_svcnv.dosage import load_dosage_snapshot
 from genoarch_svcnv.envelope import to_stage_result
 from genoarch_svcnv.example import run_example
+from genoarch_svcnv.genes import GeneTable
 from genoarch_svcnv.licence import licence_gate
 
 from ._helpers import EXAMPLES, bundle, row, spec_example, vcf
@@ -197,6 +198,14 @@ def test_a_resource_whose_policy_row_names_no_decision_cannot_be_opened_by_a_lab
     assert licence_gate("mane_genes", {"mane_genes": "D-S20-1"}).allowed is False and licence_gate("dgv", {"dgv": "anything"}).allowed is False
     assert licence_gate("strchive", None).allowed is True  # usable without a decision (data CC BY 4.0)
     assert licence_gate("synthetic_dosage", None).allowed is True
+
+
+def test_an_empty_gene_table_is_an_input_error_not_a_score():
+    """Without a gene model every event would read as "no protein-coding gene" and drop to VUS; the run stops instead."""
+    b = bundle()
+    assert analyse(b.inp, b.files, genes=b.genes, dosage=b.dosage)["events"]
+    with pytest.raises(InputError, match="gene table"):
+        analyse(b.inp, b.files, genes=GeneTable([]), dosage=b.dosage)
 
 
 def test_a_refused_frequency_table_is_skipped_and_reported():

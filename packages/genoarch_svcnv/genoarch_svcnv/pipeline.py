@@ -182,6 +182,8 @@ def analyse(
             return _empty_output(inp, "abstained", abstentions, qc, [])
     if chosen is None:
         raise InputError("at least one dosage snapshot is needed")
+    if not genes.genes:
+        raise InputError("a gene table with at least one gene is needed")  # an empty table would score every event as "no protein-coding gene" (S20 §4.2)
     core_denied = False
     for item in (genes, chosen):
         gate = licence_gate(item.resource_id, inp.decisions)
