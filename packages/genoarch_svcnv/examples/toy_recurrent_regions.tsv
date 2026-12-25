@@ -1,0 +1,3 @@
+#SYNTHETIC, not a real person. Recurrent-region replay table: invented regions. Columns: region_id, chrom, start, end, label (1-based, closed).
+SYN_REC1	7	100001	200000	synthetic recurrent region one
+SYN_REC2	9	300001	420000	synthetic recurrent region two

@@ -1,0 +1,1420 @@
+{
+  "abstentions": [
+    {
+      "code": "TIER_UNSTABLE",
+      "event": "sv-5-2000000-2090000-DEL",
+      "message": "The class changes within this call's breakpoint uncertainty (VUS, LP), so no single class was issued. Points range from 0.30 to 0.90.",
+      "reason": "below_threshold",
+      "resolves_with": [
+        {
+          "action": "junction_resolving_assay",
+          "text": "junction-resolving assay or a caller with a tighter CIPOS"
+        },
+        {
+          "action": "narrow_breakpoint_interval",
+          "text": "narrow the breakpoint interval (now at most +-5000 bp) until one class holds at every corner"
+        }
+      ]
+    },
+    {
+      "code": "COMPLEX_REARRANGEMENT",
+      "event": "sv-3-3000000-3215000-INV",
+      "message": "This is a balanced or complex rearrangement. The 2020 CNV standard scores copy-number loss and gain only, so no class was issued; gene overlap is listed.",
+      "reason": "input_out_of_domain",
+      "resolves_with": [
+        {
+          "action": "long_read_or_optical_mapping",
+          "text": "long-read or optical mapping"
+        }
+      ]
+    }
+  ],
+  "as_of": "2026-12-23",
+  "case_id": "SYN-0021",
+  "events": [
+    {
+      "callers": [
+        "caller_one",
+        "caller_two"
+      ],
+      "ci": {
+        "end": [
+          -300,
+          300
+        ],
+        "pos": [
+          -300,
+          300
+        ]
+      },
+      "class_bin": "CNV",
+      "cnv": {
+        "call": {
+          "p_calibrated": null,
+          "status": "rubric_only"
+        },
+        "clipped_user_codes": [],
+        "codes": [
+          "1A",
+          "2A",
+          "3A"
+        ],
+        "codes_by_corner": {
+          "nominal": [
+            "2A"
+          ],
+          "start+300,end+300": [
+            "2A"
+          ],
+          "start+300,end-300": [
+            "2A"
+          ],
+          "start-300,end+300": [
+            "2A"
+          ],
+          "start-300,end-300": [
+            "2A"
+          ]
+        },
+        "corners_evaluated": [
+          "nominal",
+          "start-300,end-300",
+          "start-300,end+300",
+          "start+300,end-300",
+          "start+300,end+300"
+        ],
+        "flags": [
+          "2H_unassessable",
+          "section4_skipped_established_HI"
+        ],
+        "gene_count": 3,
+        "points": {
+          "auto": 100,
+          "range": [
+            100,
+            100
+          ],
+          "total": 100,
+          "user": 0
+        },
+        "points_to": {
+          "need": {
+            "LP": 0,
+            "P": 0
+          },
+          "reach": {
+            "LP": [],
+            "P": []
+          }
+        },
+        "reconciled_with_2021_correction": false,
+        "ruleset": "clingen_cnv2020",
+        "sections": {
+          "1": 0,
+          "2": 100,
+          "3": 0,
+          "4O": 0
+        },
+        "suggested_evidence": [
+          {
+            "code": "5A",
+            "needs": "phenotype specificity (4A-4D) and parentage confirmation; the user decides",
+            "range": [
+              0,
+              45
+            ]
+          }
+        ],
+        "table_version": "Riggs 2020 tables, not reconciled with the 2021 correction",
+        "tier_nominal": "P",
+        "tier_range": [
+          "P"
+        ],
+        "tier_rubric": "P",
+        "tier_stable": true
+      },
+      "direction_consistent": true,
+      "dosage": {
+        "GENE_A": {
+          "hi": 3,
+          "ts": 0
+        },
+        "GENE_C": {
+          "hi": 30,
+          "ts": 0
+        },
+        "snapshot": "synthetic-2026-12-01"
+      },
+      "dosage_flags": [
+        {
+          "flag": "HI_ESTABLISHED",
+          "gene": "GENE_A",
+          "kind": "HI",
+          "score": 3
+        },
+        {
+          "flag": "HI_RECESSIVE",
+          "gene": "GENE_C",
+          "kind": "HI",
+          "score": 30
+        }
+      ],
+      "evidence": [
+        {
+          "id": "sv-3-1000000-1180000-DEL#1",
+          "kind": "call_record",
+          "source": "caller caller_two",
+          "status": "precise",
+          "value": {
+            "call_id": "caller_two:3",
+            "ci_end": [
+              0,
+              0
+            ],
+            "ci_pos": [
+              0,
+              0
+            ],
+            "end": 1180100,
+            "line": 3,
+            "pos": 999900,
+            "type": "DEL"
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#2",
+          "kind": "call_record",
+          "source": "caller caller_one",
+          "status": "precise",
+          "value": {
+            "call_id": "caller_one:13",
+            "ci_end": [
+              -300,
+              300
+            ],
+            "ci_pos": [
+              -300,
+              300
+            ],
+            "end": 1180000,
+            "line": 13,
+            "pos": 1000000,
+            "type": "DEL"
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#3",
+          "kind": "caller_support",
+          "source": "merge",
+          "status": "observed",
+          "value": {
+            "callers": [
+              "caller_one",
+              "caller_two"
+            ],
+            "calls": 2
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#4",
+          "kind": "breakpoint_interval",
+          "source": "merge",
+          "status": "imprecise",
+          "value": {
+            "ci_end": [
+              -300,
+              300
+            ],
+            "ci_start": [
+              -300,
+              300
+            ]
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#5",
+          "kind": "gene_overlap",
+          "source": "gene table",
+          "status": "observed",
+          "value": {
+            "exons_hit": 3,
+            "n_exons": 3,
+            "part": "whole",
+            "symbol": "GENE_A"
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#6",
+          "kind": "gene_overlap",
+          "source": "gene table",
+          "status": "observed",
+          "value": {
+            "exons_hit": 2,
+            "n_exons": 2,
+            "part": "whole",
+            "symbol": "GENE_B"
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#7",
+          "kind": "gene_overlap",
+          "source": "gene table",
+          "status": "observed",
+          "value": {
+            "exons_hit": 3,
+            "n_exons": 3,
+            "part": "whole",
+            "symbol": "GENE_C"
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#8",
+          "kind": "dosage_flag",
+          "source": "dosage snapshot synthetic-2026-12-01",
+          "status": "observed",
+          "value": {
+            "flag": "HI_ESTABLISHED",
+            "gene": "GENE_A",
+            "kind": "HI",
+            "score": 3
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#9",
+          "kind": "dosage_flag",
+          "source": "dosage snapshot synthetic-2026-12-01",
+          "status": "observed",
+          "value": {
+            "flag": "HI_RECESSIVE",
+            "gene": "GENE_C",
+            "kind": "HI",
+            "score": 30
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#10",
+          "kind": "dosage_flag",
+          "source": "dosage snapshot synthetic-2026-12-01",
+          "status": "not_scored",
+          "value": {
+            "gene": "GENE_B"
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#11",
+          "kind": "population_frequency",
+          "source": "synthetic_gnomad_sv_replay (SYNTHETIC)",
+          "status": "ABSENT_NOT_CERTIFIED",
+          "value": {
+            "matches": 0
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#12",
+          "kind": "origin",
+          "source": "genotypes in the input",
+          "status": "observed",
+          "value": {
+            "origin": "de_novo_candidate"
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#13",
+          "kind": "rubric_section",
+          "points": 0,
+          "source": "ruleset clingen_cnv2020",
+          "status": "observed",
+          "value": {
+            "section": "1"
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#14",
+          "kind": "rubric_section",
+          "points": 100,
+          "source": "ruleset clingen_cnv2020",
+          "status": "observed",
+          "value": {
+            "section": "2"
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#15",
+          "kind": "rubric_section",
+          "points": 0,
+          "source": "ruleset clingen_cnv2020",
+          "status": "observed",
+          "value": {
+            "section": "3"
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#16",
+          "kind": "rubric_section",
+          "points": 0,
+          "source": "ruleset clingen_cnv2020",
+          "status": "observed",
+          "value": {
+            "section": "4O"
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#17",
+          "kind": "rubric_class",
+          "source": "ruleset clingen_cnv2020",
+          "status": "rubric_only",
+          "value": {
+            "tier_range": [
+              "P"
+            ],
+            "tier_rubric": "P"
+          }
+        },
+        {
+          "id": "sv-3-1000000-1180000-DEL#18",
+          "kind": "calibration",
+          "source": "S20 §5",
+          "status": "none",
+          "value": {
+            "guarantee": "none",
+            "p_calibrated": null
+          }
+        }
+      ],
+      "flags": [],
+      "freq": {
+        "dataset": "synthetic_gnomad_sv_replay (SYNTHETIC)",
+        "matches": 0,
+        "state": "ABSENT_NOT_CERTIFIED"
+      },
+      "genes": [
+        {
+          "exons_hit": 3,
+          "n_exons": 3,
+          "part": "whole",
+          "symbol": "GENE_A"
+        },
+        {
+          "exons_hit": 2,
+          "n_exons": 2,
+          "part": "whole",
+          "symbol": "GENE_B"
+        },
+        {
+          "exons_hit": 3,
+          "n_exons": 3,
+          "part": "whole",
+          "symbol": "GENE_C"
+        }
+      ],
+      "id": "sv-3-1000000-1180000-DEL",
+      "origin": "de_novo_candidate",
+      "recurrent_regions": [],
+      "size": 180000,
+      "size_bin": "100000-999999",
+      "stratum": "CNV|loss|rubric",
+      "type": "DEL"
+    },
+    {
+      "callers": [
+        "caller_one",
+        "caller_two"
+      ],
+      "ci": {
+        "end": [
+          -500,
+          500
+        ],
+        "pos": [
+          -5000,
+          5000
+        ]
+      },
+      "class_bin": "CNV",
+      "cnv": {
+        "call": {
+          "p_calibrated": null,
+          "status": "withheld"
+        },
+        "clipped_user_codes": [],
+        "codes": [
+          "1A",
+          "2D-3",
+          "3A"
+        ],
+        "codes_by_corner": {
+          "nominal": [
+            "2D-3"
+          ],
+          "start+5000,end+500": [
+            "2D-3"
+          ],
+          "start+5000,end-500": [
+            "2D-3"
+          ],
+          "start-5000,end+500": [
+            "2D-4"
+          ],
+          "start-5000,end-500": [
+            "2D-4"
+          ]
+        },
+        "corners_evaluated": [
+          "nominal",
+          "start-5000,end-500",
+          "start-5000,end+500",
+          "start+5000,end-500",
+          "start+5000,end+500"
+        ],
+        "flags": [
+          "2H_unassessable"
+        ],
+        "gene_count": 2,
+        "points": {
+          "auto": 30,
+          "range": [
+            30,
+            90
+          ],
+          "total": 30,
+          "user": 0
+        },
+        "points_to": {
+          "need": {
+            "LP": 60,
+            "P": 69
+          },
+          "reach": {
+            "LP": [
+              "4A-4C"
+            ],
+            "P": [
+              "4A-4C"
+            ]
+          }
+        },
+        "reconciled_with_2021_correction": false,
+        "ruleset": "clingen_cnv2020",
+        "sections": {
+          "1": 0,
+          "2": 30,
+          "3": 0,
+          "4O": 0
+        },
+        "table_version": "Riggs 2020 tables, not reconciled with the 2021 correction",
+        "tier_nominal": "VUS",
+        "tier_range": [
+          "VUS",
+          "LP"
+        ],
+        "tier_rubric": null,
+        "tier_stable": false
+      },
+      "direction_consistent": true,
+      "dosage": {
+        "GENE_D": {
+          "hi": 3,
+          "ts": 0
+        },
+        "snapshot": "synthetic-2026-12-01"
+      },
+      "dosage_flags": [
+        {
+          "flag": "HI_ESTABLISHED",
+          "gene": "GENE_D",
+          "kind": "HI",
+          "score": 3
+        }
+      ],
+      "evidence": [
+        {
+          "id": "sv-5-2000000-2090000-DEL#1",
+          "kind": "call_record",
+          "source": "caller caller_one",
+          "status": "imprecise",
+          "value": {
+            "call_id": "caller_one:14",
+            "ci_end": [
+              -500,
+              500
+            ],
+            "ci_pos": [
+              -5000,
+              5000
+            ],
+            "end": 2090000,
+            "line": 14,
+            "pos": 2000000,
+            "type": "DEL"
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#2",
+          "kind": "call_record",
+          "source": "caller caller_two",
+          "status": "precise",
+          "value": {
+            "call_id": "caller_two:4",
+            "ci_end": [
+              0,
+              0
+            ],
+            "ci_pos": [
+              0,
+              0
+            ],
+            "end": 2089900,
+            "line": 4,
+            "pos": 2000101,
+            "type": "DEL"
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#3",
+          "kind": "caller_support",
+          "source": "merge",
+          "status": "observed",
+          "value": {
+            "callers": [
+              "caller_one",
+              "caller_two"
+            ],
+            "calls": 2
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#4",
+          "kind": "breakpoint_interval",
+          "source": "merge",
+          "status": "imprecise",
+          "value": {
+            "ci_end": [
+              -500,
+              500
+            ],
+            "ci_start": [
+              -5000,
+              5000
+            ]
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#5",
+          "kind": "gene_overlap",
+          "source": "gene table",
+          "status": "observed",
+          "value": {
+            "exons_hit": 1,
+            "n_exons": 3,
+            "part": "3p",
+            "symbol": "GENE_D"
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#6",
+          "kind": "gene_overlap",
+          "source": "gene table",
+          "status": "observed",
+          "value": {
+            "exons_hit": 2,
+            "n_exons": 2,
+            "part": "whole",
+            "symbol": "GENE_E"
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#7",
+          "kind": "dosage_flag",
+          "source": "dosage snapshot synthetic-2026-12-01",
+          "status": "observed",
+          "value": {
+            "flag": "HI_ESTABLISHED",
+            "gene": "GENE_D",
+            "kind": "HI",
+            "score": 3
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#8",
+          "kind": "dosage_flag",
+          "source": "dosage snapshot synthetic-2026-12-01",
+          "status": "not_scored",
+          "value": {
+            "gene": "GENE_E"
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#9",
+          "kind": "population_frequency",
+          "source": "synthetic_gnomad_sv_replay (SYNTHETIC)",
+          "status": "ABSENT_NOT_CERTIFIED",
+          "value": {
+            "matches": 0
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#10",
+          "kind": "origin",
+          "source": "genotypes in the input",
+          "status": "observed",
+          "value": {
+            "origin": "de_novo_candidate"
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#11",
+          "kind": "rubric_section",
+          "points": 0,
+          "source": "ruleset clingen_cnv2020",
+          "status": "observed",
+          "value": {
+            "section": "1"
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#12",
+          "kind": "rubric_section",
+          "points": 30,
+          "source": "ruleset clingen_cnv2020",
+          "status": "observed",
+          "value": {
+            "section": "2"
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#13",
+          "kind": "rubric_section",
+          "points": 0,
+          "source": "ruleset clingen_cnv2020",
+          "status": "observed",
+          "value": {
+            "section": "3"
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#14",
+          "kind": "rubric_section",
+          "points": 0,
+          "source": "ruleset clingen_cnv2020",
+          "status": "observed",
+          "value": {
+            "section": "4O"
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#15",
+          "kind": "rubric_class",
+          "source": "ruleset clingen_cnv2020",
+          "status": "withheld",
+          "value": {
+            "tier_range": [
+              "VUS",
+              "LP"
+            ],
+            "tier_rubric": null
+          }
+        },
+        {
+          "id": "sv-5-2000000-2090000-DEL#16",
+          "kind": "calibration",
+          "source": "S20 §5",
+          "status": "none",
+          "value": {
+            "guarantee": "none",
+            "p_calibrated": null
+          }
+        }
+      ],
+      "flags": [],
+      "freq": {
+        "dataset": "synthetic_gnomad_sv_replay (SYNTHETIC)",
+        "matches": 0,
+        "state": "ABSENT_NOT_CERTIFIED"
+      },
+      "genes": [
+        {
+          "exons_hit": 1,
+          "last_exon_only_at_nominal": true,
+          "n_exons": 3,
+          "part": "3p",
+          "symbol": "GENE_D"
+        },
+        {
+          "exons_hit": 2,
+          "n_exons": 2,
+          "part": "whole",
+          "symbol": "GENE_E"
+        }
+      ],
+      "id": "sv-5-2000000-2090000-DEL",
+      "origin": "de_novo_candidate",
+      "recurrent_regions": [],
+      "size": 90000,
+      "size_bin": "10000-99999",
+      "stratum": "CNV|loss|rubric",
+      "type": "DEL"
+    },
+    {
+      "callers": [
+        "caller_one"
+      ],
+      "ci": {
+        "end": [
+          0,
+          0
+        ],
+        "pos": [
+          0,
+          0
+        ]
+      },
+      "class_bin": "SV",
+      "cnv": null,
+      "direction_consistent": null,
+      "dosage": {
+        "GENE_F": {
+          "hi": 0,
+          "ts": 0
+        },
+        "snapshot": "synthetic-2026-12-01"
+      },
+      "dosage_flags": [],
+      "evidence": [
+        {
+          "id": "sv-3-3000000-3215000-INV#1",
+          "kind": "call_record",
+          "source": "caller caller_one",
+          "status": "precise",
+          "value": {
+            "call_id": "caller_one:15",
+            "ci_end": [
+              0,
+              0
+            ],
+            "ci_pos": [
+              0,
+              0
+            ],
+            "end": 3215000,
+            "line": 15,
+            "pos": 3000000,
+            "type": "INV"
+          }
+        },
+        {
+          "id": "sv-3-3000000-3215000-INV#2",
+          "kind": "caller_support",
+          "source": "merge",
+          "status": "observed",
+          "value": {
+            "callers": [
+              "caller_one"
+            ],
+            "calls": 1
+          }
+        },
+        {
+          "id": "sv-3-3000000-3215000-INV#3",
+          "kind": "breakpoint_interval",
+          "source": "merge",
+          "status": "precise",
+          "value": {
+            "ci_end": [
+              0,
+              0
+            ],
+            "ci_start": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "sv-3-3000000-3215000-INV#4",
+          "kind": "gene_overlap",
+          "source": "gene table",
+          "status": "observed",
+          "value": {
+            "exons_hit": 1,
+            "n_exons": 3,
+            "part": "breakpoint_intragenic",
+            "symbol": "GENE_F"
+          }
+        },
+        {
+          "id": "sv-3-3000000-3215000-INV#5",
+          "kind": "population_frequency",
+          "source": "synthetic_gnomad_sv_replay (SYNTHETIC)",
+          "status": "ABSENT_NOT_CERTIFIED",
+          "value": {
+            "matches": 0
+          }
+        },
+        {
+          "id": "sv-3-3000000-3215000-INV#6",
+          "kind": "origin",
+          "source": "genotypes in the input",
+          "status": "observed",
+          "value": {
+            "origin": "de_novo_candidate"
+          }
+        }
+      ],
+      "flags": [
+        "balanced_or_complex"
+      ],
+      "freq": {
+        "dataset": "synthetic_gnomad_sv_replay (SYNTHETIC)",
+        "matches": 0,
+        "state": "ABSENT_NOT_CERTIFIED"
+      },
+      "genes": [
+        {
+          "exons_hit": 1,
+          "n_exons": 3,
+          "part": "breakpoint_intragenic",
+          "symbol": "GENE_F"
+        }
+      ],
+      "id": "sv-3-3000000-3215000-INV",
+      "origin": "de_novo_candidate",
+      "recurrent_regions": [],
+      "size": 215000,
+      "size_bin": "100000-999999",
+      "stratum": "SV|inv|no_class",
+      "type": "INV"
+    },
+    {
+      "callers": [
+        "caller_one"
+      ],
+      "ci": {
+        "end": [
+          0,
+          0
+        ],
+        "pos": [
+          0,
+          0
+        ]
+      },
+      "class_bin": "CNV",
+      "cnv": null,
+      "direction_consistent": false,
+      "dosage": {
+        "snapshot": "synthetic-2026-12-01"
+      },
+      "dosage_flags": [],
+      "evidence": [
+        {
+          "id": "sv-MT-9000-12000-DEL#1",
+          "kind": "call_record",
+          "source": "caller caller_one",
+          "status": "precise",
+          "value": {
+            "call_id": "caller_one:16",
+            "ci_end": [
+              0,
+              0
+            ],
+            "ci_pos": [
+              0,
+              0
+            ],
+            "end": 12000,
+            "line": 16,
+            "pos": 9000,
+            "type": "DEL"
+          }
+        },
+        {
+          "id": "sv-MT-9000-12000-DEL#2",
+          "kind": "caller_support",
+          "source": "merge",
+          "status": "observed",
+          "value": {
+            "callers": [
+              "caller_one"
+            ],
+            "calls": 1
+          }
+        },
+        {
+          "id": "sv-MT-9000-12000-DEL#3",
+          "kind": "breakpoint_interval",
+          "source": "merge",
+          "status": "precise",
+          "value": {
+            "ci_end": [
+              0,
+              0
+            ],
+            "ci_start": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "sv-MT-9000-12000-DEL#4",
+          "kind": "population_frequency",
+          "source": "no frequency table injected",
+          "status": "NOT_QUERIED",
+          "value": {
+            "matches": null
+          }
+        },
+        {
+          "id": "sv-MT-9000-12000-DEL#5",
+          "kind": "origin",
+          "source": "genotypes in the input",
+          "status": "not_assessed",
+          "value": {
+            "origin": "unknown"
+          }
+        }
+      ],
+      "flags": [],
+      "freq": {
+        "dataset": null,
+        "matches": null,
+        "state": "NOT_QUERIED"
+      },
+      "genes": [],
+      "id": "sv-MT-9000-12000-DEL",
+      "origin": "unknown",
+      "recurrent_regions": [],
+      "route": "step4_mtdna",
+      "size": 3000,
+      "size_bin": "1000-9999",
+      "stratum": "SV|mt|handoff",
+      "type": "DEL"
+    },
+    {
+      "callers": [
+        "caller_two"
+      ],
+      "ci": {
+        "end": [
+          0,
+          0
+        ],
+        "pos": [
+          0,
+          0
+        ]
+      },
+      "class_bin": "CNV",
+      "cnv": {
+        "call": {
+          "p_calibrated": null,
+          "status": "rubric_only"
+        },
+        "clipped_user_codes": [],
+        "codes": [
+          "1B",
+          "3A",
+          "4O"
+        ],
+        "codes_by_corner": {
+          "nominal": []
+        },
+        "corners_evaluated": [
+          "nominal"
+        ],
+        "flags": [
+          "2H_unassessable",
+          "section1_elements_unassessed"
+        ],
+        "gene_count": 0,
+        "points": {
+          "auto": -160,
+          "range": [
+            -160,
+            -160
+          ],
+          "total": -160,
+          "user": 0
+        },
+        "points_to": {
+          "need": {
+            "LP": 250,
+            "P": 259
+          },
+          "reach": {
+            "LP": [],
+            "P": []
+          }
+        },
+        "reconciled_with_2021_correction": false,
+        "ruleset": "clingen_cnv2020",
+        "sections": {
+          "1": -60,
+          "2": 0,
+          "3": 0,
+          "4O": -100
+        },
+        "suggested_evidence": [],
+        "table_version": "Riggs 2020 tables, not reconciled with the 2021 correction",
+        "tier_nominal": "B",
+        "tier_range": [
+          "B"
+        ],
+        "tier_rubric": "B",
+        "tier_stable": true
+      },
+      "direction_consistent": false,
+      "dosage": {
+        "snapshot": "synthetic-2026-12-01"
+      },
+      "dosage_flags": [],
+      "evidence": [
+        {
+          "id": "sv-9-300501-419600-DEL#1",
+          "kind": "call_record",
+          "source": "caller caller_two",
+          "status": "precise",
+          "value": {
+            "call_id": "caller_two:5",
+            "ci_end": [
+              0,
+              0
+            ],
+            "ci_pos": [
+              0,
+              0
+            ],
+            "end": 419600,
+            "line": 5,
+            "pos": 300501,
+            "type": "DEL"
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#2",
+          "kind": "caller_support",
+          "source": "merge",
+          "status": "observed",
+          "value": {
+            "callers": [
+              "caller_two"
+            ],
+            "calls": 1
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#3",
+          "kind": "breakpoint_interval",
+          "source": "merge",
+          "status": "precise",
+          "value": {
+            "ci_end": [
+              0,
+              0
+            ],
+            "ci_start": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#4",
+          "kind": "gene_overlap",
+          "source": "gene table",
+          "status": "observed",
+          "value": {
+            "exons_hit": 2,
+            "n_exons": 2,
+            "part": "3p",
+            "symbol": "GENE_N"
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#5",
+          "kind": "dosage_flag",
+          "source": "dosage snapshot synthetic-2026-12-01",
+          "status": "not_scored",
+          "value": {
+            "gene": "GENE_N"
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#6",
+          "kind": "population_frequency",
+          "source": "synthetic_gnomad_sv_replay (SYNTHETIC)",
+          "status": "COMMON",
+          "value": {
+            "matches": 1
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#7",
+          "kind": "recurrent_region",
+          "source": "recurrent-region table",
+          "status": "observed",
+          "value": {
+            "label": "synthetic recurrent region two",
+            "region_id": "SYN_REC2"
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#8",
+          "kind": "origin",
+          "source": "genotypes in the input",
+          "status": "not_assessed",
+          "value": {
+            "origin": "unknown"
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#9",
+          "kind": "rubric_section",
+          "points": -60,
+          "source": "ruleset clingen_cnv2020",
+          "status": "observed",
+          "value": {
+            "section": "1"
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#10",
+          "kind": "rubric_section",
+          "points": 0,
+          "source": "ruleset clingen_cnv2020",
+          "status": "observed",
+          "value": {
+            "section": "2"
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#11",
+          "kind": "rubric_section",
+          "points": 0,
+          "source": "ruleset clingen_cnv2020",
+          "status": "observed",
+          "value": {
+            "section": "3"
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#12",
+          "kind": "rubric_section",
+          "points": -100,
+          "source": "ruleset clingen_cnv2020",
+          "status": "observed",
+          "value": {
+            "section": "4O"
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#13",
+          "kind": "rubric_class",
+          "source": "ruleset clingen_cnv2020",
+          "status": "rubric_only",
+          "value": {
+            "tier_range": [
+              "B"
+            ],
+            "tier_rubric": "B"
+          }
+        },
+        {
+          "id": "sv-9-300501-419600-DEL#14",
+          "kind": "calibration",
+          "source": "S20 §5",
+          "status": "none",
+          "value": {
+            "guarantee": "none",
+            "p_calibrated": null
+          }
+        }
+      ],
+      "flags": [
+        "recurrent_region"
+      ],
+      "freq": {
+        "dataset": "synthetic_gnomad_sv_replay (SYNTHETIC)",
+        "matches": 1,
+        "state": "COMMON"
+      },
+      "genes": [
+        {
+          "exons_hit": 2,
+          "n_exons": 2,
+          "part": "3p",
+          "symbol": "GENE_N"
+        }
+      ],
+      "id": "sv-9-300501-419600-DEL",
+      "origin": "unknown",
+      "recurrent_regions": [
+        {
+          "label": "synthetic recurrent region two",
+          "region_id": "SYN_REC2"
+        }
+      ],
+      "size": 119099,
+      "size_bin": "100000-999999",
+      "stratum": "CNV|loss|rubric",
+      "type": "DEL"
+    }
+  ],
+  "gene_alleles": [
+    {
+      "effect": "loss",
+      "event": "sv-3-1000000-1180000-DEL",
+      "gene": "GENE_A",
+      "zygosity": "het"
+    },
+    {
+      "effect": "loss",
+      "event": "sv-3-1000000-1180000-DEL",
+      "gene": "GENE_C",
+      "zygosity": "het"
+    }
+  ],
+  "graph_edges": [
+    {
+      "date": "2026-12-23",
+      "from": "sv-3-1000000-1180000-DEL",
+      "source": "S20",
+      "stage": "S20",
+      "to": "GENE_A",
+      "type": "overlaps_whole"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "sv-5-2000000-2090000-DEL",
+      "source": "S20",
+      "stage": "S20",
+      "to": "GENE_D",
+      "type": "overlaps_3p"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "sv-3-3000000-3215000-INV",
+      "source": "S20",
+      "stage": "S20",
+      "to": "GENE_F",
+      "type": "overlaps_breakpoint_intragenic"
+    }
+  ],
+  "handoffs": {
+    "to_S03": [],
+    "to_step4": [
+      "sv-MT-9000-12000-DEL"
+    ]
+  },
+  "label": "research triage",
+  "limits": [
+    "Calls are imported, never made: no caller and no alignment ran here.",
+    "A missing population record is not evidence that an event is rare; a missing dosage row is not evidence that a gene is tolerant.",
+    "Mosaic events, non-coding structural effects and a long-read lane are out of scope (S20 header).",
+    "Repeat expansions are not assessed in this version."
+  ],
+  "notice": "Research use only. Research triage output from supplied calls: not a diagnosis, not clinical advice, and not a clinical classification. Every class shown is the published rubric class for the supplied call, with its points; no validated probability exists for CNV points.",
+  "qc": {
+    "build": {
+      "declared": "GRCh38",
+      "determined": "GRCh38",
+      "source": "declared; header has no contig lengths",
+      "tier_cap": "B",
+      "verified": false
+    },
+    "checks": [
+      {
+        "metric": "sex_copy_state",
+        "state": "ok",
+        "value": 0
+      },
+      {
+        "metric": "sv_burden",
+        "state": "unreferenced",
+        "value": 5
+      }
+    ],
+    "counts": {
+      "cnv": 3,
+      "dropped": 0,
+      "records": 7,
+      "sv": 4
+    }
+  },
+  "repeats": [],
+  "resources": [
+    {
+      "name": "dosage snapshot (synthetic)",
+      "released": "2026-12-01",
+      "sha256": "7cbef646025bcb267f2a8c913a5824f8c064e19fc690c52d381d0dd5d9459635",
+      "version": "synthetic-2026-12-01"
+    },
+    {
+      "name": "ruleset clingen_cnv2020",
+      "version": "Riggs 2020 tables, not reconciled with the 2021 correction"
+    },
+    {
+      "name": "gene table (synthetic)",
+      "sha256": "f51ade478a417dffa042e10012b34e41a25f5c131b097849a979ff46251aa11b",
+      "version": "SYNTHETIC toy table"
+    },
+    {
+      "name": "frequency table (synthetic_gnomad_sv_replay (SYNTHETIC))",
+      "sha256": "2f55c8744e58fa6efda7971f1076f64292d75d2d6402ae6644a897144be1452d",
+      "version": "synthetic_gnomad_sv_replay (SYNTHETIC)"
+    },
+    {
+      "name": "recurrent-region table",
+      "sha256": "f5f216bb479aaa6dab2fb0b60d6f048fba4dd8d6afd2a12c2cc71a2df18ea8f1",
+      "version": "synthetic-recurrent-2026-12-01"
+    }
+  ],
+  "risk_ledger": {
+    "alpha_spent": 0,
+    "guarantee": "none",
+    "n_cal": 0,
+    "stage": "S20",
+    "strata": [
+      {
+        "events": 3,
+        "stratum": "CNV|loss|rubric"
+      },
+      {
+        "events": 1,
+        "stratum": "SV|inv|no_class"
+      },
+      {
+        "events": 1,
+        "stratum": "SV|mt|handoff"
+      }
+    ]
+  },
+  "shortlist": [
+    {
+      "direction_consistent": true,
+      "event": "sv-3-1000000-1180000-DEL",
+      "rank": 1,
+      "score": -1.95,
+      "why": "GENE_A posterior 0.30, k=3 genes"
+    },
+    {
+      "direction_consistent": true,
+      "event": "sv-5-2000000-2090000-DEL",
+      "rank": 2,
+      "score": -3.64,
+      "why": "GENE_D posterior 0.05, k=2 genes"
+    },
+    {
+      "direction_consistent": null,
+      "event": "sv-3-3000000-3215000-INV",
+      "rank": 3,
+      "score": -3.89,
+      "why": "GENE_F posterior 0.02, k=1, breakpoint inside gene"
+    }
+  ],
+  "stage": "S20",
+  "unranked_events": [
+    "sv-9-300501-419600-DEL"
+  ],
+  "verdict": "partial"
+}

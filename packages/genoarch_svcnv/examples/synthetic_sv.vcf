@@ -1,0 +1,16 @@
+##fileformat=VCFv4.5
+##source=SYNTHETIC-S20-example (invented records, no patient data; contig lengths omitted on purpose)
+##ALT=<ID=DEL,Description="Deletion">
+##ALT=<ID=INV,Description="Inversion">
+##INFO=<ID=SVTYPE,Number=1,Type=String,Description="Type of structural variant">
+##INFO=<ID=END,Number=1,Type=Integer,Description="End position of the variant">
+##INFO=<ID=SVLEN,Number=A,Type=Integer,Description="Difference in length between REF and ALT alleles">
+##INFO=<ID=CIPOS,Number=2,Type=Integer,Description="Confidence interval around POS">
+##INFO=<ID=CIEND,Number=2,Type=Integer,Description="Confidence interval around END">
+##INFO=<ID=IMPRECISE,Number=0,Type=Flag,Description="Imprecise structural variation">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	PROBAND	FATHER	MOTHER
+3	1000000	SYN_DEL_1	N	<DEL>	.	PASS	SVTYPE=DEL;END=1180000;SVLEN=-180000;CIPOS=-300,300;CIEND=-300,300	GT	0/1	0/0	0/0
+5	2000000	SYN_DEL_2	N	<DEL>	.	PASS	IMPRECISE;SVTYPE=DEL;END=2090000;SVLEN=-90000;CIPOS=-5000,5000;CIEND=-500,500	GT	0/1	0/0	0/0
+3	3000000	SYN_INV_1	N	<INV>	.	PASS	SVTYPE=INV;END=3215000	GT	0/1	0/0	0/0
+MT	9000	SYN_MTDEL_1	N	<DEL>	.	PASS	SVTYPE=DEL;END=12000;SVLEN=-3000	GT	1	.	.
