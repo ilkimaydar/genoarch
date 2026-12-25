@@ -12,8 +12,9 @@ integration agent applies them if the owner wants the package listed. Nothing he
 package's copy of the S01 worked example with the specification and runs only when `GENOARCH_SPEC_DIR` names the specification folder (it is skipped
 unless the variable is set).
 
-The package `pyproject.toml` holds the name, the version and the two runtime dependencies only. The repository's `[tool.setuptools.packages.find]`
-looks in `core` and `api`, so the package is imported through its own `conftest.py` path setup, as the sibling packages are.
+The package `pyproject.toml` holds the name, the version, the Python floor and the two runtime dependencies, with no tool configuration (the ruff and
+pytest settings stay in the root file). The repository's `[tool.setuptools.packages.find]` looks in `core` and `api`, so the package is imported
+through its own `conftest.py` path setup, as the sibling packages are.
 
 ## 2. `README.md` (package table, after the `genoarch_phenotyping` row)
 
