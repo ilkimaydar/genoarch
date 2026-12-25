@@ -47,10 +47,10 @@ def test_the_reviewed_table_matches_the_engine_table_and_has_no_invariant_proble
 def test_a_copy_of_the_reference_in_the_fixtures_equals_the_spec_file_when_the_spec_folder_is_given():
     spec_dir = os.environ.get("GENOARCH_SPEC_DIR")
     if not spec_dir:
-        pytest.skip("GENOARCH_SPEC_DIR is not set")
+        pytest.skip("GENOARCH_SPEC_DIR is not set; set it to the specification folder that holds S14_examples/s14_rules.py to run this check")
     original = Path(spec_dir) / "S14_examples" / "s14_rules.py"
     if not original.exists():
-        pytest.skip("the spec example file is not in the given folder")
+        pytest.skip("the file S14_examples/s14_rules.py is not in the folder that GENOARCH_SPEC_DIR names")
     assert (FIXTURE_DIR / "s14_rules_reference.py.txt").read_text(encoding="utf-8").partition("\n")[2] == original.read_text(encoding="utf-8")
 
 
