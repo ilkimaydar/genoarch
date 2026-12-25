@@ -8,7 +8,8 @@ today instead, and the change a later agent may make. Rows are `IFC03-Lnnn` (lin
 
 The base branch does not hold the VER16 fixes (VER16_report.md, VER16_findings.tsv; patches sit beside them). The adapters were written and tested against
 the real output shapes of the base branch, so each finding below stays open until the integration agent applies its fix. When a fix lands, the listed
-adapter can lose its workaround; the tests named here then need a one-line change (they assert the old behaviour on purpose).
+adapter can lose its workaround. The tests named here assert the old behaviour on purpose and would need a one-line change if a patch changed that
+behaviour; no patch of the R12 fix set or of the three VER16 proposed_p2 patches does (VER18-032), so which patch would make a named test fail is UNVERIFIED.
 
 | Finding | What is open | Adapter that works around it | Test that pins the old behaviour |
 |---|---|---|---|
