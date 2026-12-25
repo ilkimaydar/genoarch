@@ -1,0 +1,94 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "synthetic-string-network-GENE_C",
+  "adapter": "string.network",
+  "plan_sections": [
+    "S06 3"
+  ],
+  "unverified_fields": [
+    "the whole response shape: written for this package's parser, not read from the service"
+  ],
+  "title": "string-network-GENE_C",
+  "label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not engine output on real data.",
+  "request_key": "rk1:72b4a21d9fda9bb3bd23abcb1fd6f62b516d879c5fa9724d98a3e33fce7b16dc",
+  "request": {
+    "method": "GET",
+    "url": "https://string-db.org/api/json/network",
+    "params": [
+      [
+        "identifiers",
+        "GENE_C\rSYNSEED1\rSYNSEED2\rSYNSEED3\rSYNSEED4\rSYNSEED5\rSYNNULL00\rSYNNULL01\rSYNNULL02\rSYNNULL03\rSYNNULL04\rSYNNULL05\rSYNNULL06\rSYNNULL07\rSYNNULL08\rSYNNULL09\rSYNNULL10\rSYNNULL11\rSYNNULL12\rSYNNULL13\rSYNNULL14\rSYNNULL15\rSYNNULL16\rSYNNULL17\rSYNNULL18\rSYNNULL19"
+      ],
+      [
+        "species",
+        "9606"
+      ],
+      [
+        "required_score",
+        "700"
+      ],
+      [
+        "caller_identity",
+        "udp-research"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": [
+        {
+          "preferredName_A": "SYNNULL00",
+          "preferredName_B": "SYNSEED1",
+          "escore": 0.0,
+          "dscore": 0.75,
+          "tscore": 0.0
+        },
+        {
+          "preferredName_A": "SYNNULL05",
+          "preferredName_B": "SYNSEED1",
+          "escore": 0.0,
+          "dscore": 0.75,
+          "tscore": 0.0
+        },
+        {
+          "preferredName_A": "SYNNULL10",
+          "preferredName_B": "SYNSEED1",
+          "escore": 0.0,
+          "dscore": 0.75,
+          "tscore": 0.0
+        },
+        {
+          "preferredName_A": "SYNNULL15",
+          "preferredName_B": "SYNSEED1",
+          "escore": 0.0,
+          "dscore": 0.75,
+          "tscore": 0.0
+        },
+        {
+          "preferredName_A": "GENE_C",
+          "preferredName_B": "SYNSEED5",
+          "escore": 0.2,
+          "dscore": 0.1,
+          "tscore": 0.99
+        }
+      ]
+    }
+  }
+}

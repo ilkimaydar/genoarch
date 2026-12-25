@@ -1,0 +1,117 @@
+{
+ "synthetic": true,
+ "seed": 20261223,
+ "note": "assumed Gaussian world (equal variances); illustrates calibration logic only",
+ "A_modality_product_vs_family": {
+  "mu": 1.0,
+  "rho": 0.8,
+  "K": 3,
+  "n_cases_test": 2000,
+  "n_candidates_per_case": 100,
+  "slope_ratio_naive_to_exact": 2.6,
+  "results_on_test_half": {
+   "naive_product_of_modality_LRs": {
+    "mean_predicted_probability": 0.0351,
+    "observed_causal_rate": 0.01,
+    "ECE_10_equal_count_bins": 0.028,
+    "n_genes_claimed_ge_0.20": 9598,
+    "observed_causal_rate_among_them": 0.058,
+    "decoys_labelled_plausible_LR_ge_4": 0.1503,
+    "causal_labelled_plausible_LR_ge_4": 0.522
+   },
+   "family_mean_of_modality_LLRs": {
+    "mean_predicted_probability": 0.0094,
+    "observed_causal_rate": 0.01,
+    "ECE_10_equal_count_bins": 0.0015,
+    "n_genes_claimed_ge_0.20": 8,
+    "observed_causal_rate_among_them": 0.25,
+    "decoys_labelled_plausible_LR_ge_4": 0.0212,
+    "causal_labelled_plausible_LR_ge_4": 0.1795
+   },
+   "exact_LLR_under_correlated_model": {
+    "mean_predicted_probability": 0.01,
+    "observed_causal_rate": 0.01,
+    "ECE_10_equal_count_bins": 0.0003,
+    "n_genes_claimed_ge_0.20": 55,
+    "observed_causal_rate_among_them": 0.2364,
+    "decoys_labelled_plausible_LR_ge_4": 0.0334,
+    "causal_labelled_plausible_LR_ge_4": 0.229
+   },
+   "family_score_recalibrated_on_calibration_half": {
+    "mean_predicted_probability": 0.01,
+    "observed_causal_rate": 0.01,
+    "ECE_10_equal_count_bins": 0.0004,
+    "n_genes_claimed_ge_0.20": 54,
+    "observed_causal_rate_among_them": 0.2407,
+    "decoys_labelled_plausible_LR_ge_4": 0.0331,
+    "causal_labelled_plausible_LR_ge_4": 0.227
+   }
+  }
+ },
+ "B_conformal_implausible_verdict": {
+  "d_expression_family": 1.0742,
+  "d_four_independent_families_assumed": 2.1483,
+  "asymptotic_decoys_demoted_at_5pct_miss": {
+   "one_family": 0.2841,
+   "four_families": 0.6927
+  },
+  "rows": [
+   {
+    "d": "one_family",
+    "n_cal_causal": 19,
+    "mean_test_miss": 0.0484,
+    "p95_test_miss": 0.1335,
+    "mean_decoys_demoted": 0.2463
+   },
+   {
+    "d": "one_family",
+    "n_cal_causal": 50,
+    "mean_test_miss": 0.0389,
+    "p95_test_miss": 0.0937,
+    "mean_decoys_demoted": 0.2282
+   },
+   {
+    "d": "one_family",
+    "n_cal_causal": 100,
+    "mean_test_miss": 0.0499,
+    "p95_test_miss": 0.0912,
+    "mean_decoys_demoted": 0.2757
+   },
+   {
+    "d": "one_family",
+    "n_cal_causal": 400,
+    "mean_test_miss": 0.0498,
+    "p95_test_miss": 0.0688,
+    "mean_decoys_demoted": 0.2816
+   },
+   {
+    "d": "four_families",
+    "n_cal_causal": 19,
+    "mean_test_miss": 0.0511,
+    "p95_test_miss": 0.1402,
+    "mean_decoys_demoted": 0.6189
+   },
+   {
+    "d": "four_families",
+    "n_cal_causal": 50,
+    "mean_test_miss": 0.0387,
+    "p95_test_miss": 0.0905,
+    "mean_decoys_demoted": 0.6085
+   },
+   {
+    "d": "four_families",
+    "n_cal_causal": 100,
+    "mean_test_miss": 0.0489,
+    "p95_test_miss": 0.0885,
+    "mean_decoys_demoted": 0.6719
+   },
+   {
+    "d": "four_families",
+    "n_cal_causal": 400,
+    "mean_test_miss": 0.0502,
+    "p95_test_miss": 0.069,
+    "mean_decoys_demoted": 0.6894
+   }
+  ]
+ }
+}

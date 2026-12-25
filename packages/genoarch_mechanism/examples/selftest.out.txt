@@ -1,0 +1,10 @@
+PASS  fixtures are SYNTHETIC and named so  (26 fixtures)
+PASS  input and reference files carry the SYNTHETIC header  (3 files)
+PASS  the case validates against the S06Input model  (3 candidates)
+PASS  the run reproduces the golden file byte for byte  (digest d06a729c6c822c50)
+PASS  the output validates against the S06Output model  (3 verdicts)
+PASS  a second run gives the same digest  (replay, fixed clock and seed)
+PASS  the output holds no clinical wording (stand-in lint)  (forbidden_hits is empty)
+PASS  no example file holds an address  (68919 characters scanned)
+PASS  the output says research use only  (notice present)
+ALL GATES PASS
