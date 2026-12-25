@@ -1,0 +1,454 @@
+{
+ "too_small": {
+  "synthetic": true,
+  "family": {
+   "format": "phenopacket-family",
+   "body": {
+    "id": "SYN-E1",
+    "proband": {
+     "id": "SYN-E1-C1",
+     "subject": {
+      "id": "C1"
+     }
+    },
+    "consanguinous_parents": false,
+    "pedigree": {
+     "persons": [
+      {
+       "family_id": "SYN-E1",
+       "individual_id": "P1",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "MALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E1",
+       "individual_id": "P2",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "FEMALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E1",
+       "individual_id": "C1",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      },
+      {
+       "family_id": "SYN-E1",
+       "individual_id": "C2",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      }
+     ]
+    },
+    "meta_data": {
+     "created_by": "S16 synthetic fixture"
+    }
+   }
+  },
+  "proband_id": "C1",
+  "candidate": {
+   "gene": "GENE_X",
+   "inheritance": "AD"
+  },
+  "genotypes": {
+   "C1": "het",
+   "C2": "het"
+  }
+ },
+ "invalid_pedigree": {
+  "synthetic": true,
+  "family": {
+   "format": "phenopacket-family",
+   "body": {
+    "id": "SYN-E2",
+    "proband": {
+     "id": "SYN-E2-C1",
+     "subject": {
+      "id": "C1"
+     }
+    },
+    "consanguinous_parents": false,
+    "pedigree": {
+     "persons": [
+      {
+       "family_id": "SYN-E2",
+       "individual_id": "P1",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "MALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E2",
+       "individual_id": "P2",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "MALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E2",
+       "individual_id": "C1",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      }
+     ]
+    },
+    "meta_data": {
+     "created_by": "S16 synthetic fixture"
+    }
+   }
+  },
+  "proband_id": "C1",
+  "candidate": {
+   "gene": "GENE_X",
+   "inheritance": "AD"
+  },
+  "genotypes": {
+   "C1": "het"
+  }
+ },
+ "phenotype_flip": {
+  "synthetic": true,
+  "family": {
+   "format": "phenopacket-family",
+   "body": {
+    "id": "SYN-E3",
+    "proband": {
+     "id": "SYN-E3-C1",
+     "subject": {
+      "id": "C1"
+     }
+    },
+    "consanguinous_parents": false,
+    "pedigree": {
+     "persons": [
+      {
+       "family_id": "SYN-E3",
+       "individual_id": "P1",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "MALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E3",
+       "individual_id": "P2",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "FEMALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E3",
+       "individual_id": "C1",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      },
+      {
+       "family_id": "SYN-E3",
+       "individual_id": "C2",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      },
+      {
+       "family_id": "SYN-E3",
+       "individual_id": "C3",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      },
+      {
+       "family_id": "SYN-E3",
+       "individual_id": "C4",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      },
+      {
+       "family_id": "SYN-E3",
+       "individual_id": "C5",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      },
+      {
+       "family_id": "SYN-E3",
+       "individual_id": "C6",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "UNAFFECTED"
+      }
+     ]
+    },
+    "meta_data": {
+     "created_by": "S16 synthetic fixture"
+    }
+   }
+  },
+  "proband_id": "C1",
+  "candidate": {
+   "gene": "GENE_X",
+   "inheritance": "AD"
+  },
+  "genotypes": {
+   "C1": "het",
+   "C2": "het",
+   "C3": "het",
+   "C4": "het",
+   "C5": "het",
+   "C6": "het"
+  }
+ },
+ "mendelian_error": {
+  "synthetic": true,
+  "family": {
+   "format": "phenopacket-family",
+   "body": {
+    "id": "SYN-E4",
+    "proband": {
+     "id": "SYN-E4-C1",
+     "subject": {
+      "id": "C1"
+     }
+    },
+    "consanguinous_parents": false,
+    "pedigree": {
+     "persons": [
+      {
+       "family_id": "SYN-E4",
+       "individual_id": "P1",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "MALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E4",
+       "individual_id": "P2",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "FEMALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E4",
+       "individual_id": "C1",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      }
+     ]
+    },
+    "meta_data": {
+     "created_by": "S16 synthetic fixture"
+    }
+   }
+  },
+  "proband_id": "C1",
+  "candidate": {
+   "gene": "GENE_X",
+   "inheritance": "AD"
+  },
+  "genotypes": {
+   "P1": "hom",
+   "P2": "ref",
+   "C1": "ref"
+  }
+ },
+ "de_novo_trio": {
+  "synthetic": true,
+  "family": {
+   "format": "phenopacket-family",
+   "body": {
+    "id": "SYN-E5",
+    "proband": {
+     "id": "SYN-E5-C1",
+     "subject": {
+      "id": "C1"
+     }
+    },
+    "consanguinous_parents": false,
+    "pedigree": {
+     "persons": [
+      {
+       "family_id": "SYN-E5",
+       "individual_id": "P1",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "MALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E5",
+       "individual_id": "P2",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "FEMALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E5",
+       "individual_id": "C1",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      }
+     ]
+    },
+    "meta_data": {
+     "created_by": "S16 synthetic fixture"
+    }
+   }
+  },
+  "proband_id": "C1",
+  "candidate": {
+   "gene": "GENE_X",
+   "inheritance": "AD"
+  },
+  "genotypes": {
+   "P1": "ref",
+   "P2": "ref",
+   "C1": "het"
+  }
+ },
+ "mito_unsupported": {
+  "synthetic": true,
+  "family": {
+   "format": "phenopacket-family",
+   "body": {
+    "id": "SYN-E6",
+    "proband": {
+     "id": "SYN-E6-C1",
+     "subject": {
+      "id": "C1"
+     }
+    },
+    "consanguinous_parents": false,
+    "pedigree": {
+     "persons": [
+      {
+       "family_id": "SYN-E6",
+       "individual_id": "P1",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "MALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E6",
+       "individual_id": "P2",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "FEMALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E6",
+       "individual_id": "C1",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      }
+     ]
+    },
+    "meta_data": {
+     "created_by": "S16 synthetic fixture"
+    }
+   }
+  },
+  "proband_id": "C1",
+  "candidate": {
+   "gene": "GENE_X",
+   "inheritance": "MT"
+  },
+  "genotypes": {
+   "C1": "het"
+  }
+ },
+ "nonsegregating_affected": {
+  "synthetic": true,
+  "family": {
+   "format": "phenopacket-family",
+   "body": {
+    "id": "SYN-E7",
+    "proband": {
+     "id": "SYN-E7-C1",
+     "subject": {
+      "id": "C1"
+     }
+    },
+    "consanguinous_parents": false,
+    "pedigree": {
+     "persons": [
+      {
+       "family_id": "SYN-E7",
+       "individual_id": "P1",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "MALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E7",
+       "individual_id": "P2",
+       "paternal_id": "0",
+       "maternal_id": "0",
+       "sex": "FEMALE",
+       "affected_status": "MISSING"
+      },
+      {
+       "family_id": "SYN-E7",
+       "individual_id": "C1",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      },
+      {
+       "family_id": "SYN-E7",
+       "individual_id": "C2",
+       "paternal_id": "P1",
+       "maternal_id": "P2",
+       "sex": "UNKNOWN_SEX",
+       "affected_status": "AFFECTED"
+      }
+     ]
+    },
+    "meta_data": {
+     "created_by": "S16 synthetic fixture"
+    }
+   }
+  },
+  "proband_id": "C1",
+  "candidate": {
+   "gene": "GENE_X",
+   "inheritance": "AD"
+  },
+  "genotypes": {
+   "C1": "het",
+   "C2": "ref"
+  }
+ }
+}
