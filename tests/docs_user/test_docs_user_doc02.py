@@ -207,6 +207,8 @@ def test_the_static_tests_that_the_guide_names_exist_and_ban_a_network_call_and_
 def test_the_hand_written_statements_about_the_pedigree_curation_limits_and_report_pages_hold():
     ped, cur, lim, rep = (re.sub(r"\s+", " ", repo(f"web/{n}.html")) for n in ("pedigree", "curation", "limits", "report"))
     assert "Reloading the page clears the form" in ped and "no field for a name, a birth date or free text" in ped
+    assert "It computes no segregation result, no Bayes factor and no points for any evidence rule" in ped and "no risk figure for any person" in ped
+    assert "UNVERIFIED against the S19 specification" in ped
     assert "I confirm that this family is made up, or that I may share these people's data here" in ped
     assert "There is no free-text note on this page" in cur and "it is not saved, not sent" in cur
     assert "The largest file opened is 2,000,000 bytes" in lim
@@ -233,6 +235,11 @@ def test_the_board_labels_and_notes_in_the_guide_are_the_ones_in_the_board_data(
     assert "connected to nothing" in d["page"]["preview"]["text"] and "Here the buttons are inactive" in d["run_controls"]["hint"]["text"]
     assert "The border style is a second cue and the colour a third" in d["state_note"]
     assert d["states"][3]["labels"] == ["Declined to answer"] and d["states"][3]["id"] == "abstained"
+    assert len(d["cards"]) == 8 and len({c["state"] for c in d["cards"]}) == 8
+    assert "A declined step is a finished result, not an error." in d["page"]["lede"]["text"]
+    assert "eight example cards" in guide and "each card is in a different state" in guide
+    assert 'A card labelled "Declined to answer" is a finished result and not an error' in guide
+    assert "every name, count and figure in it is invented" in d["page"]["preview"]["text"]
 
 
 def test_the_default_assumed_table_names_decisions_that_the_page_scripts_name():
@@ -263,6 +270,30 @@ def test_the_changes_since_the_r6_integration_are_in_the_page_files():
         "gene expected calibration error",
         "not measured in E0b",
         "CellGemma",
+    ):
+        assert needle in guide, needle
+
+
+def test_the_changes_that_the_guide_lists_for_the_existing_pages_are_in_the_page_files():
+    index, app, engine = repo("web/index.html"), repo("web/js/app.js"), repo("web/js/engine.js")
+    assert "<title>Analyze | Genoarch</title>" in index and "Terms that would most change the ranking" in index
+    assert "This is a research hypothesis, not an examination order." in index and "Phenotypes to examine next" not in index
+    assert "lists the terms that would most change the ranking" in index and "<noscript>" in index
+    assert "designs no compounds" in index.replace("It designs n", "It designs no") or "existing-compound and repurposing hypotheses" in index
+    assert "LPO_OPEN_WORLD" in app and "with the case’s own paper withheld" in app and "fitted_values" in app and "input.source" in app
+    assert "fitted_values" in engine
+    struct, hub = repo("web/js/structview.js"), repo("web/js/modelhub.js")
+    assert 'return c && typeof c.calibration_id === "string" && c.calibration_id.trim() !== "" ? "calibrated" : "uncalibrated";' in struct
+    assert "reported probability that the local backbone is right" in struct
+    assert 'tabindex: "0", role: "region"' in hub and "function scrollBox(" in hub
+    guide = flat(read("PREVIEW_PAGES.md"))
+    for needle in (
+        "Analyze | Genoarch",
+        "Terms that would most change the ranking",
+        "reported probability",
+        "uncalibrated",
+        "boxes that a keyboard can reach",
+        "Cite this",
     ):
         assert needle in guide, needle
 

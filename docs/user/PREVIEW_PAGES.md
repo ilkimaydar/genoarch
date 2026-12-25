@@ -24,13 +24,13 @@ The table below is made by a script. The script reads the page's HTML and its sc
 
 ## The case board
 
-The case board shows one card for each step, for one SYNTHETIC case called SYN-0001. Its own text says that the page is connected to nothing and that every name, count and figure on it is invented. It gives each card one of these labels: Ready, Waiting, Not needed, Not run, Cancelled, Running, Cancelling, Answered, Declined to answer, Not allowed, Error, Out of date, and Replaced by a newer run.
+The case board shows eight example cards for one SYNTHETIC case called SYN-0001, and each card is in a different state. Its own text says that the page is connected to nothing and that every name, count and figure on it is invented. It gives each card one of these labels: Ready, Waiting, Not needed, Not run, Cancelled, Running, Cancelling, Answered, Declined to answer, Not allowed, Error, Out of date, and Replaced by a newer run.
 The page says that every state has a text label, that the border style is a second cue and that the colour is a third. A card labelled "Declined to answer" is a finished result and not an error.
 The run buttons on the board are inactive and say so. Nothing can start, be cancelled or be retried there. The board's data are in `web/js/board_data.js`.
 
 ## What the pages have in common
 
-- **No request leaves the page.** The HTML of each of the five pages carries a content security rule with `connect-src 'none'` and `form-action 'none'`. That rule tells a browser to refuse a request made by the page's script and to refuse a form submission.
+- **The page's script is told to make no request.** The HTML of each of the five pages carries a content security rule with `connect-src 'none'` and `form-action 'none'`. That rule tells a browser to refuse a request made by the page's script and to refuse a form submission. A page still loads its own style sheet and script files from the site.
 - **No network call and no storage in the scripts.** A static test for each page reads its script and fails on a network call or on storage. The test for the pedigree page also fails on an export. The test for the case board also fails on a timer and a clock. [PRIVACY_DRAFT.md](PRIVACY_DRAFT.md) names the tests.
 - **Two pages read a file you choose.** The limits view and the report viewer read a JSON file from your computer, inside the browser tab. The largest file the limits view opens is 2,000,000 bytes.
 - **Reloading clears the page.** The pedigree page says that reloading clears the form.
@@ -48,10 +48,23 @@ Some limits on these pages are owner choices that the specification left open. T
 
 ## What changed on the pages since the r6 integration
 
+I read the difference between the r6 tip and this branch for every file in `web/`. These are the changes that a visitor can see on the pages that existed at r6.
+Already followed by the r8 update of these guides:
+
+- The page title is now "Analyze | Genoarch".
+- The table of terms that could be added to the case has a new name, "Terms that would most change the ranking". It says that it is a research hypothesis and not an examination order. The About text says the page "lists the terms that would most change the ranking".
+- The scope text says that the platform extends to existing-compound and repurposing hypotheses from public data and designs no compounds.
+- The abstention sentence gives the abstain rate with the case's own paper withheld beside the rate with the paper in the index.
+- The Settings row reads the field `fitted_values`, and an exported file marks a built-in example in `input.source`.
+- The Cite this section has a note for a browser with JavaScript off.
+
+Changed after that update, and described here for the first time:
+
 - The Analyze menu gained two links, "Case board" and "Report viewer". It has no link to the pedigree, curation or limits page.
-- The Method view prints "not measured in E0b" in its first column for the rows that the E0b run does not measure. Those rows are the negative log-likelihood, the expected calibration error before temperature scaling, and the gene expected calibration error. [HOW_TO_READ_A_RESULT.md](HOW_TO_READ_A_RESULT.md) explains the two columns.
+- The Method view prints "not measured in E0b" for the rows that the E0b run does not measure: the negative log-likelihood, the expected calibration error before temperature scaling, and the gene expected calibration error. [HOW_TO_READ_A_RESULT.md](HOW_TO_READ_A_RESULT.md) explains the two figure columns.
 - The first-use explanation no longer prints a gene expected calibration error. It says that this value was not measured in E0b.
-- The Models page words the CellGemma adapter differently. It now says that the adapter takes a ChEMBL identifier or a gene symbol and nothing else, and that it looks nothing up.
+- The structure viewer calls a probability a "reported probability" and adds the word "uncalibrated" unless the loaded file names a calibration id.
+- The Models and services page puts its wide tables in boxes that a keyboard can reach. It also words the CellGemma adapter differently: the adapter takes a ChEMBL identifier or a gene symbol and nothing else, and it looks nothing up.
 - The five pages above were added, with their style sheets and scripts.
 
 ## What these pages cannot do
