@@ -19,7 +19,19 @@ import pytest
 from ._helpers import NAMES, NOW, code_of, load_example, next_version
 
 SPEC_DIR = os.environ.get("GENOARCH_SPEC_DIR")
-pytestmark = pytest.mark.skipif(not SPEC_DIR, reason="GENOARCH_SPEC_DIR is not set")
+REFERENCE_FILE = "gate_reference.py"
+
+
+def _skip_reason():
+    """Why this module cannot run here, as one sentence that names the folder it expects (SF1_examples), or None when it can run."""
+    if not SPEC_DIR:
+        return f"GENOARCH_SPEC_DIR is not set: set it to the SF1_examples folder of the specification, the folder that holds {REFERENCE_FILE}"
+    if not (Path(SPEC_DIR) / REFERENCE_FILE).is_file():
+        return f"GENOARCH_SPEC_DIR does not name the SF1_examples folder of the specification: there is no {REFERENCE_FILE} in it"
+    return None
+
+
+pytestmark = pytest.mark.skipif(_skip_reason() is not None, reason=_skip_reason() or "")
 RENAMED = {"persistence": "persist", "model_call": "model_invoke"}
 PARTY = {
     "user_id": "usr_synth00001",
