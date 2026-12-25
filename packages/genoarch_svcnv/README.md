@@ -19,6 +19,8 @@ PYTHONPATH=.:../genoarch_schema:../genoarch_interop:../genoarch_prov python -m g
 PYTHONPATH=.:../genoarch_schema:../genoarch_interop:../genoarch_prov python -m pytest -q -p no:cacheprovider tests
 ```
 
+`--oracle` runs the named file as Python code, so only a file inside `examples/` is accepted; `--trust-oracle` accepts another file that you trust (VER11-028).
+
 `conftest.py` also puts the sibling packages on the path, so `pytest` alone works from this folder. The test run refuses sockets (`GENOARCH_ALLOW_NETWORK=1` lifts that for a person who wants it; nothing here needs it).
 
 ## Worked example (SYNTHETIC)
