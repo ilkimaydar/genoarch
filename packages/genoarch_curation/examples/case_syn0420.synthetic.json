@@ -1,0 +1,117 @@
+{
+ "_header": "SYNTHETIC, not a real person",
+ "_note": "Invented case for the genoarch_curation worked example. Every variant, gene, transcript, release, score, date, reviewer and citation reference is made up. The point tables are PLACEHOLDERS, not the ClinGen SVI tables. Research use only.",
+ "case_id": "SYN-0420",
+ "run_id": "run_syn0420",
+ "run_at": "2026-12-11T09:00:00Z",
+ "as_of": "2026-12-11T00:00:00Z",
+ "licence_mode": "academic_nc",
+ "operator_profile": "non_commercial_org",
+ "base_points": {
+  "PM2": 1
+ },
+ "variants": [
+  {
+   "id": "1-200000100-C-T",
+   "gene": "GENE_A",
+   "location_class": "splice_region",
+   "mane_transcript": "SYN-T1",
+   "build": "GRCh38"
+  },
+  {
+   "id": "1-200000900-G-A",
+   "gene": "GENE_A",
+   "location_class": "synonymous",
+   "mane_transcript": "SYN-T1",
+   "build": "GRCh38"
+  },
+  {
+   "id": "3-300000100-A-C",
+   "gene": "GENE_C",
+   "location_class": "deep_intronic",
+   "mane_transcript": "SYN-T3",
+   "build": "GRCh38"
+  },
+  {
+   "id": "3-300000700-T-G",
+   "gene": "GENE_C",
+   "location_class": "utr5",
+   "mane_transcript": "SYN-T3",
+   "build": "GRCh38"
+  }
+ ],
+ "score_file": {
+  "source": "spliceai",
+  "release": "SYN-R1",
+  "text": "variant\ttranscript\tbuild\tdelta_max\n1-200000100-C-T\tSYN-T1\tGRCh38\t0.31\n1-200000900-G-A\tSYN-T1\tGRCh38\t0.05\n3-300000100-A-C\tSYN-T3\tGRCh38\t0.9\n",
+  "pin": {
+   "path": "syn_scores.tsv",
+   "sha256": "c8bc9babd6ca02f98f137dcf76f9f9c61c0bd23d43c68fbb65bc569fcdab3cb1",
+   "size": 139
+  }
+ },
+ "genes": {
+  "GENE_A": [
+   {
+    "source": "g2p_syn",
+    "release": "SYN-2026-06-01",
+    "producer": "external",
+    "disease_id": "SYN:D1",
+    "moi_term": "mono",
+    "consequence_term": "lof"
+   },
+   {
+    "source": "clingen_dosage_syn",
+    "release": "SYN-2026-06-01",
+    "producer": "4c",
+    "hi_score": 3
+   },
+   {
+    "source": "s09_tier1_syn",
+    "release": "SYN-2026-06-01",
+    "producer": "S09",
+    "disease_id": "SYN:D1",
+    "moi_term": "bi",
+    "consequence_term": "gof"
+   }
+  ],
+  "GENE_C": []
+ },
+ "archives": [
+  "2026-01-05",
+  "2026-06-01"
+ ],
+ "bridge": {
+  "variant": "1-200000100-C-T",
+  "gene": "GENE_A",
+  "s02": {
+   "state": "OK",
+   "permits": {
+    "denovo": true,
+    "segregation": "n/a"
+   }
+  },
+  "s16": {
+   "origin": "de_novo_candidate",
+   "segregation": {
+    "status": "NOT_APPLICABLE"
+   }
+  },
+  "person_before": {},
+  "person_after": {
+   "phenotype_level": "L_mid"
+  }
+ },
+ "workspace": {
+  "policy": "single",
+  "ingest_at": "2026-12-01T09:00:00Z",
+  "evidence_date": "2026-10-01",
+  "citation_ref": "SYN-CASE-1",
+  "decision": {
+   "actor": "rev_A",
+   "at": "2026-12-03T10:00:00Z",
+   "action": "accept",
+   "reason_code": "PHENOTYPE_STATED"
+  }
+ }
+}
