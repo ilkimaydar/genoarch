@@ -1,0 +1,76 @@
+{
+  "synthetic": true,
+  "_note": "SYNTHETIC. Illustrative values, no real patient data. Build-test numbers are exact-binomial outputs (eps0=0.02, alpha=1e-6, n_min=49; model-based; header lengths read as GRCh38 but content is GRCh37). QC reference sizes and ranks are invented but internally consistent.",
+  "stage": "S02",
+  "verdict": "abstained",
+  "qc_tier": null,
+  "qc_scope": "vcf-derived only",
+  "build": {
+    "determined": null,
+    "declared": "GRCh38",
+    "declared_from": "header contig lengths",
+    "header_agrees": false,
+    "verified": false,
+    "design": {
+      "eps0": 0.02,
+      "alpha": 1e-06,
+      "n_min": 49
+    },
+    "evidence": {
+      "GRCh37": {
+        "hits": 598,
+        "mismatches": 4,
+        "p_reject": 0.998,
+        "supported": true
+      },
+      "GRCh38": {
+        "hits": 5,
+        "mismatches": 4,
+        "p_reject": 7.87e-07,
+        "supported": false
+      },
+      "CHM13": {
+        "hits": 4,
+        "mismatches": 3,
+        "p_reject": 3.15e-05,
+        "supported": false
+      }
+    }
+  },
+  "assay": "WES",
+  "counts": {
+    "records": 40876
+  },
+  "lift": null,
+  "qc": [],
+  "findings": [],
+  "permits": {},
+  "abstentions": [
+    {
+      "code": "BUILD_CONFLICT",
+      "message": "The file says GRCh38, but its reference alleles match GRCh37 (594 of 598 panel positions) and not GRCh38 (1 of 5). The header was probably rewritten without converting positions. No variants were changed or passed on. Nothing was sent off your device.",
+      "resolves_with": [
+        {
+          "action": "confirm the file is GRCh37 and re-run with that build declared",
+          "quantity": null
+        },
+        {
+          "action": "re-call from raw reads on GRCh38",
+          "quantity": null
+        }
+      ]
+    }
+  ],
+  "resources": [],
+  "risk_ledger": {
+    "stage": "S02",
+    "alpha_spent": 0,
+    "guarantee": "none",
+    "stratum": null,
+    "n_cal": null
+  },
+  "egress": {
+    "requests": 0,
+    "ledger": []
+  }
+}

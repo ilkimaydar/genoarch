@@ -1,0 +1,9 @@
+##fileformat=VCFv4.2
+##INFO=<ID=SYNTHETIC,Number=0,Type=Flag,Description="SYNTHETIC test header, invented">
+##source=SynCallerB-1.9
+##SYN_mergeVersion=1.2.3
+##SYN_mergeCommand=SynMerge -0 /scratch/CANARY_COHORT/a.vcf.gz /scratch/CANARY_COHORT/b.vcf.gz
+##contig=<ID=SYN1,length=1000000>
+##contig=<ID=SYN2,length=800000>
+##contig=<ID=SYN3,length=600000>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	S_CANARY_A	S_CANARY_B	S_CANARY_C

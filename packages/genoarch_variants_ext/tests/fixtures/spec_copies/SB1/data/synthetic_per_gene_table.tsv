@@ -1,0 +1,5 @@
+## SYNTHETIC: invented coordinates on invented contigs; not a real gene model.
+gene	fraction	threshold
+SYN_GENE_A	0.97	20
+SYN_GENE_B	1.0	10
+SYN_GENE_C	0.0	20

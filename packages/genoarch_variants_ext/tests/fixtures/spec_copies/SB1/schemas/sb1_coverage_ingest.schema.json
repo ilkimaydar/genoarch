@@ -1,0 +1,103 @@
+{
+ "$id": "sb1-coverage-ingest/1.0",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "assurance": {
+   "enum": [
+    "measured_here",
+    "attested",
+    "design_only"
+   ]
+  },
+  "build": {
+   "enum": [
+    "GRCh37",
+    "GRCh38",
+    "T2T_CHM13",
+    "UNKNOWN"
+   ]
+  },
+  "d_neg": {
+   "maximum": 1000,
+   "minimum": 1,
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "dropped_lines": {
+   "minimum": 0,
+   "type": "integer"
+  },
+  "flags": {
+   "items": {
+    "enum": [
+     "MEAN_ONLY_INSUFFICIENT",
+     "DEPTH_NOT_MIN",
+     "LEN_END_DISAGREE",
+     "NO_REFERENCE_BLOCKS",
+     "SOURCES_DISAGREE",
+     "LAB_THRESHOLD_BELOW_RULE",
+     "LAB_THRESHOLD_UNSTATED",
+     "DESIGN_GAP_EXONS",
+     "DESIGN_IGNORED_FOR_GENOME",
+     "ATTESTED_ONLY",
+     "REGION_COORD_MISMATCH",
+     "THRESHOLD_DEPTH_NOT_PRESENT",
+     "CONTIG_NOT_OBSERVED",
+     "NONCODING_EXONS_SKIPPED",
+     "UNLOCALISED_PARTIAL_REGIONS",
+     "PARALOG_RISK",
+     "DARK_REGION"
+    ]
+   },
+   "type": "array",
+   "uniqueItems": true
+  },
+  "genes_with_attested_state": {
+   "minimum": 0,
+   "type": "integer"
+  },
+  "kept_lines": {
+   "minimum": 0,
+   "type": "integer"
+  },
+  "kind": {
+   "enum": [
+    "TARGET_DESIGN_BED",
+    "REGION_THRESHOLDS",
+    "REGION_MEAN",
+    "PER_BASE",
+    "PER_GENE_TABLE",
+    "REPORT_STATEMENT",
+    "GVCF_BLOCKS"
+   ]
+  },
+  "schema": {
+   "const": "sb1-coverage-ingest/1.0"
+  },
+  "synthetic": {
+   "type": "boolean"
+  },
+  "test_id": {
+   "pattern": "^(RUN|T\\d{2})$",
+   "type": "string"
+  }
+ },
+ "required": [
+  "schema",
+  "synthetic",
+  "test_id",
+  "kind",
+  "assurance",
+  "build",
+  "d_neg",
+  "kept_lines",
+  "dropped_lines",
+  "genes_with_attested_state",
+  "flags"
+ ],
+ "title": "SB1 2b coverage ingest summary (SYNTHETIC examples)",
+ "type": "object"
+}
