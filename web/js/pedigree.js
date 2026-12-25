@@ -60,8 +60,8 @@
     I_CONSANGUINEOUS_MATING: ["info", "the parents of a person share an ancestor", ""],
     I_CONSANGUINITY_DECLARED_MISMATCH: ["info", "the declared consanguinity flag does not match the pedigree for the proband's parents", "check the flag or add the missing ancestors"],
   };
-  // PED reader refusals: genoarch_interop PED_CODES (messages) as used by genoarch_pedigree parse_ped; one wording differs on purpose: the package says "send one family per
-  // case", which does not fit a page that sends nothing (VER24-IMP77-004; the same change to the package is proposed in docs/impl/IMP98/PATCH_NOTES.md).
+  // PED reader refusals: genoarch_interop PED_CODES (messages) as used by genoarch_pedigree parse_ped. The refusal for two families reads "give one family per case" on the page
+  // and in the package since INT11 commit 0093ca4, in words that suggest nothing is sent, as a page that sends nothing needs (VER24-IMP77-004; VER28D-007).
   const PED_CODES = {
     E_PED_INPUT_TYPE: "the input must be text or an iterable of text lines",
     E_PED_EMPTY: "the file has no person rows",
