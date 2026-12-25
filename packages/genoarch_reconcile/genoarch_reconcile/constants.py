@@ -23,6 +23,8 @@ DEFAULT_ALPHA = 0.10  # S05 section 2 S05Input.alpha
 STEP1_SHORTLIST = 100  # S05 section 4: Step 1's top 100 diseases (CP3's shortlist size)
 CARRY_FORWARD_MAX = 3  # S05 section 7
 CARRY_FORWARD_MIN_POSTERIOR = 0.05  # S05 section 7
+# S05 section 7, "No VCF" row (my wording)
+VCF_ASK = "No variant file (VCF) was supplied. Adding one lets the variant evidence be weighed and may separate the candidates."
 NO_QUALIFYING_VARIANT_LR = 1 / 20  # S05 section 4: LIRICAL's hand-set constant without a qualifying variant (read by the spec's author, not re-read here)
 
 # v0 scoring choices that the specification leaves to fitting (S05 T6, T7: conditional logit on real reference data, which is not built here).

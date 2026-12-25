@@ -338,6 +338,7 @@ def reconcile(inp: S05Input, resources: Optional[S05Resources] = None, certifica
         abstention = _abstention(withheld, gate, nxt, why)
     if mode == "phenotype_only" and not has_vcf:
         flags.append("NO_VCF_ASK_FOR_ONE")
+        message = f"{message} {C.VCF_ASK}" if message else C.VCF_ASK  # S05 section 7: with no VCF the message asks for one
     if resources.gene_disease == [] and has_vcf and n_variants:
         flags.append("NO_GENE_DISEASE_TABLE")
     feats = [_feature_row(r) for r in ranked]
