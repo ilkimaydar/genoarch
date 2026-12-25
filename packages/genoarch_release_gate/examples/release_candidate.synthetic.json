@@ -1,0 +1,1001 @@
+{
+  "changes": {
+    "Added": [
+      "Reference case SYN-ABS-01 for the no-measured-actives abstention."
+    ],
+    "Changed": [
+      "Phenotype ontology release A to release B (version and date are shown; the content is not altered)."
+    ]
+  },
+  "description": "One invented release candidate that touches every part of the package. Nothing here comes from a real run or a real person.",
+  "earlier_releases": [
+    {
+      "date": "2026-12-20",
+      "reason": "a reference case changed without an attribution",
+      "release_id": "R1-rc1-SYNTHETIC",
+      "yanked": true
+    },
+    {
+      "date": "2026-12-23",
+      "reason": null,
+      "release_id": "R1-rc2-SYNTHETIC",
+      "yanked": false
+    }
+  ],
+  "golden": {
+    "actual_outputs": {
+      "SYN-014": {
+        "calibrated_confidence": 0.5,
+        "genes": [
+          "G1",
+          "G3",
+          "G2"
+        ]
+      },
+      "SYN-021": {
+        "diseases": [
+          "D7"
+        ]
+      }
+    },
+    "cases": [
+      {
+        "approved_by": [
+          "owner",
+          "second-reviewer"
+        ],
+        "approved_on": "2026-12-23",
+        "case_id": "SYN-014",
+        "expected": {
+          "fields": [
+            {
+              "path": "genes[0:3]",
+              "rule": "rank_set",
+              "value": [
+                "G1",
+                "G2",
+                "G3"
+              ]
+            },
+            {
+              "abs_tol": 1e-09,
+              "path": "calibrated_confidence",
+              "rule": "abs_tol",
+              "value": 0.5
+            }
+          ],
+          "output_hash": "SYNTHETIC-HASH-0001"
+        },
+        "input_ref": "invented phenotype set with placeholder term ids",
+        "licence_class": "A",
+        "stage_scope": [
+          "S01"
+        ],
+        "synthetic": true,
+        "tier": "T1",
+        "use": "regression_only"
+      },
+      {
+        "approved_by": [
+          "owner",
+          "second-reviewer"
+        ],
+        "approved_on": "2026-12-23",
+        "case_id": "SYN-021",
+        "expected": {
+          "fields": [
+            {
+              "path": "diseases[0]",
+              "rule": "exact",
+              "value": "D4"
+            }
+          ],
+          "output_hash": "SYNTHETIC-HASH-0002"
+        },
+        "input_ref": "invented phenotype set with placeholder term ids",
+        "licence_class": "A",
+        "stage_scope": [
+          "S01"
+        ],
+        "synthetic": true,
+        "tier": "T1",
+        "use": "regression_only"
+      }
+    ],
+    "delta": {
+      "code_only_replay": "same",
+      "minimal_sets": [
+        [
+          "hpo"
+        ]
+      ],
+      "unattributable": []
+    },
+    "register": {
+      "entries": [
+        {
+          "as_of_label": "latest release",
+          "case_id": "SYN-021",
+          "description": "Top disease for reference case SYN-021",
+          "number_id": "N-001",
+          "path": "diseases[0]",
+          "quoted_in": [
+            "README (synthetic)"
+          ]
+        },
+        {
+          "as_of_label": "latest release",
+          "case_id": "SYN-014",
+          "description": "Ranking of genes for reference case SYN-014",
+          "number_id": "N-002",
+          "path": "genes[0:3]",
+          "quoted_in": [
+            "notes (synthetic)"
+          ]
+        },
+        {
+          "as_of_label": "latest release",
+          "case_id": "SYN-099",
+          "description": "A number quoted for a case that the manifest does not hold",
+          "number_id": "N-003",
+          "path": "score",
+          "quoted_in": [
+            "notes (synthetic)"
+          ]
+        }
+      ],
+      "label": "SYNTHETIC register of quoted numbers; every entry is invented"
+    },
+    "resource_kinds": {
+      "hpo": "data pin"
+    },
+    "update": {
+      "approved_on": "2026-12-25",
+      "approvers": [
+        "owner",
+        "second-reviewer"
+      ],
+      "case_id": "SYN-021",
+      "code_commit": "synthetic-commit-a",
+      "new_fields": [
+        {
+          "path": "diseases[0]",
+          "rule": "exact",
+          "value": "D7"
+        }
+      ],
+      "one_approver": [
+        "owner"
+      ],
+      "reason": "the ontology release moved the top disease (synthetic)",
+      "update_commit": "synthetic-commit-b"
+    }
+  },
+  "hpo": {
+    "date": "2026-11-01",
+    "version": "release B (synthetic)"
+  },
+  "leakage": {
+    "cases": [
+      {
+        "case_id": "C-01",
+        "confidence": 0.9,
+        "disease_id": "DIS-01",
+        "hits": {
+          "disease top-1": true,
+          "gene top-1": true
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-01"
+      },
+      {
+        "case_id": "C-02",
+        "confidence": 0.8,
+        "disease_id": "DIS-01",
+        "hits": {
+          "disease top-1": true,
+          "gene top-1": true
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-02"
+      },
+      {
+        "case_id": "C-03",
+        "confidence": 0.6,
+        "disease_id": "DIS-01",
+        "hits": {
+          "disease top-1": false,
+          "gene top-1": false
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-07"
+      },
+      {
+        "case_id": "C-04",
+        "confidence": 0.5,
+        "disease_id": "DIS-01",
+        "hits": {
+          "disease top-1": true,
+          "gene top-1": false
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-08"
+      },
+      {
+        "case_id": "C-05",
+        "confidence": 0.85,
+        "disease_id": "DIS-02",
+        "hits": {
+          "disease top-1": true,
+          "gene top-1": true
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-03"
+      },
+      {
+        "case_id": "C-06",
+        "confidence": 0.7,
+        "disease_id": "DIS-02",
+        "hits": {
+          "disease top-1": false,
+          "gene top-1": true
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-03"
+      },
+      {
+        "case_id": "C-07",
+        "confidence": 0.4,
+        "disease_id": "DIS-02",
+        "hits": {
+          "disease top-1": false,
+          "gene top-1": false
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-09"
+      },
+      {
+        "case_id": "C-08",
+        "confidence": 0.3,
+        "disease_id": "DIS-02",
+        "hits": {
+          "disease top-1": false,
+          "gene top-1": false
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-10"
+      },
+      {
+        "case_id": "C-09",
+        "confidence": 0.95,
+        "disease_id": "DIS-03",
+        "hits": {
+          "disease top-1": true,
+          "gene top-1": true
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-04"
+      },
+      {
+        "case_id": "C-10",
+        "confidence": 0.9,
+        "disease_id": "DIS-03",
+        "hits": {
+          "disease top-1": true,
+          "gene top-1": true
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-05"
+      },
+      {
+        "case_id": "C-11",
+        "confidence": 0.55,
+        "disease_id": "DIS-03",
+        "hits": {
+          "disease top-1": true,
+          "gene top-1": false
+        },
+        "slice": "evaluation",
+        "source_id": null
+      },
+      {
+        "case_id": "C-12",
+        "confidence": 0.55,
+        "disease_id": "DIS-04",
+        "hits": {
+          "disease top-1": false,
+          "gene top-1": true
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-06"
+      },
+      {
+        "case_id": "C-13",
+        "confidence": 0.65,
+        "disease_id": "DIS-04",
+        "hits": {
+          "disease top-1": true,
+          "gene top-1": false
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-11"
+      },
+      {
+        "case_id": "C-14",
+        "confidence": 0.2,
+        "disease_id": "DIS-04",
+        "hits": {
+          "disease top-1": false,
+          "gene top-1": false
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-12"
+      },
+      {
+        "case_id": "C-15",
+        "confidence": 0.35,
+        "disease_id": "DIS-05",
+        "hits": {
+          "disease top-1": true,
+          "gene top-1": true
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-13"
+      },
+      {
+        "case_id": "C-16",
+        "confidence": 0.25,
+        "disease_id": "DIS-05",
+        "hits": {
+          "disease top-1": false,
+          "gene top-1": false
+        },
+        "slice": "evaluation",
+        "source_id": "SRC-14"
+      },
+      {
+        "case_id": "K-01",
+        "confidence": 0.7,
+        "disease_id": "DIS-01",
+        "hits": {
+          "disease top-1": true,
+          "gene top-1": true
+        },
+        "slice": "calibration",
+        "source_id": "SRC-01"
+      },
+      {
+        "case_id": "K-02",
+        "confidence": 0.45,
+        "disease_id": "DIS-02",
+        "hits": {
+          "disease top-1": false,
+          "gene top-1": false
+        },
+        "slice": "calibration",
+        "source_id": "SRC-15"
+      },
+      {
+        "case_id": "K-03",
+        "confidence": 0.35,
+        "disease_id": "DIS-02",
+        "hits": {
+          "disease top-1": false,
+          "gene top-1": true
+        },
+        "slice": "calibration",
+        "source_id": "SRC-16"
+      },
+      {
+        "case_id": "K-04",
+        "confidence": 0.8,
+        "disease_id": "DIS-03",
+        "hits": {
+          "disease top-1": true,
+          "gene top-1": true
+        },
+        "slice": "calibration",
+        "source_id": "SRC-04"
+      },
+      {
+        "case_id": "K-05",
+        "confidence": 0.3,
+        "disease_id": "DIS-04",
+        "hits": {
+          "disease top-1": false,
+          "gene top-1": false
+        },
+        "slice": "calibration",
+        "source_id": "SRC-17"
+      },
+      {
+        "case_id": "K-06",
+        "confidence": 0.5,
+        "disease_id": "DIS-04",
+        "hits": {
+          "disease top-1": true,
+          "gene top-1": false
+        },
+        "slice": "calibration",
+        "source_id": "SRC-18"
+      },
+      {
+        "case_id": "K-07",
+        "confidence": 0.2,
+        "disease_id": "DIS-05",
+        "hits": {
+          "disease top-1": false,
+          "gene top-1": false
+        },
+        "slice": "calibration",
+        "source_id": "SRC-19"
+      },
+      {
+        "case_id": "K-08",
+        "confidence": 0.4,
+        "disease_id": "DIS-05",
+        "hits": {
+          "disease top-1": false,
+          "gene top-1": true
+        },
+        "slice": "calibration",
+        "source_id": "SRC-20"
+      }
+    ],
+    "date_granularity": "per case",
+    "index_rows": [
+      {
+        "disease_id": "DIS-01",
+        "source_ids": [
+          "SRC-01",
+          "SRC-02"
+        ]
+      },
+      {
+        "disease_id": "DIS-02",
+        "source_ids": [
+          "SRC-03"
+        ]
+      },
+      {
+        "disease_id": "DIS-03",
+        "source_ids": [
+          "SRC-04",
+          "SRC-05"
+        ]
+      },
+      {
+        "disease_id": "DIS-04",
+        "source_ids": [
+          "SRC-06"
+        ]
+      },
+      {
+        "disease_id": "DIS-05",
+        "source_ids": []
+      }
+    ],
+    "label_type": "latest-release",
+    "metrics": [
+      "disease top-1",
+      "gene top-1"
+    ],
+    "pins": {
+      "hpo": "release B (synthetic)",
+      "phenopacket_store": "0.1.27"
+    },
+    "record_id": "SYNTH-EVAL-002",
+    "split_unit": "disease"
+  },
+  "phase_b": {
+    "label_sources": [
+      {
+        "licence_class": "OPEN_SHAREALIKE",
+        "name": "ChEMBL archives (fixture)",
+        "source_id": "SRC-CHEMBL"
+      },
+      {
+        "licence_class": "UNKNOWN",
+        "name": "screens outside the engines' training inventories (fixture)",
+        "source_id": "SRC-SCREENS"
+      },
+      {
+        "licence_class": "UNKNOWN",
+        "name": "G2P snapshots (fixture)",
+        "source_id": "SRC-G2P"
+      },
+      {
+        "licence_class": "OPEN_CC0",
+        "name": "Open Targets timestamps (fixture)",
+        "source_id": "SRC-OT"
+      }
+    ],
+    "records": [
+      {
+        "approval_year": null,
+        "event_id": "E-001",
+        "knowledge_maturity": null,
+        "label_evidence_date": "2019-03-01",
+        "label_observed": true,
+        "label_source": "SRC-CHEMBL",
+        "output_frozen_asof": "2018-12-31",
+        "row_id": "PB-S11",
+        "unit_id": "TGT-1"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-002",
+        "knowledge_maturity": null,
+        "label_evidence_date": "2019-06-01",
+        "label_observed": false,
+        "label_source": "SRC-CHEMBL",
+        "output_frozen_asof": "2018-12-31",
+        "row_id": "PB-S11",
+        "unit_id": "TGT-2"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-003",
+        "knowledge_maturity": null,
+        "label_evidence_date": "2019-07-10",
+        "label_observed": true,
+        "label_source": "SRC-CHEMBL",
+        "output_frozen_asof": "2018-12-31",
+        "row_id": "PB-S11",
+        "unit_id": "TGT-3"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-004",
+        "knowledge_maturity": null,
+        "label_evidence_date": null,
+        "label_observed": null,
+        "label_source": "SRC-CHEMBL",
+        "output_frozen_asof": "2018-12-31",
+        "row_id": "PB-S11",
+        "unit_id": "TGT-3"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-005",
+        "knowledge_maturity": null,
+        "label_evidence_date": "2024-05-02",
+        "label_observed": false,
+        "label_source": "SRC-SCREENS",
+        "output_frozen_asof": "2024-01-04",
+        "row_id": "PB-S13",
+        "unit_id": "UNIT-1"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-006",
+        "knowledge_maturity": null,
+        "label_evidence_date": "2024-06-02",
+        "label_observed": true,
+        "label_source": "SRC-SCREENS",
+        "output_frozen_asof": "2024-01-04",
+        "row_id": "PB-S13",
+        "unit_id": "UNIT-2"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-007",
+        "knowledge_maturity": "class-A",
+        "label_evidence_date": "2024-03-03",
+        "label_observed": true,
+        "label_source": "SRC-G2P",
+        "output_frozen_asof": "2024-01-04",
+        "row_id": "PB-S09",
+        "unit_id": "GENE-1"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-008",
+        "knowledge_maturity": "class-A",
+        "label_evidence_date": "2024-03-04",
+        "label_observed": false,
+        "label_source": "SRC-G2P",
+        "output_frozen_asof": "2024-01-04",
+        "row_id": "PB-S09",
+        "unit_id": "GENE-2"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-009",
+        "knowledge_maturity": "class-B",
+        "label_evidence_date": "2024-03-05",
+        "label_observed": true,
+        "label_source": "SRC-G2P",
+        "output_frozen_asof": "2024-01-04",
+        "row_id": "PB-S09",
+        "unit_id": "GENE-3"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-010",
+        "knowledge_maturity": "mature",
+        "label_evidence_date": "2024-02-01",
+        "label_observed": true,
+        "label_source": "SRC-OT",
+        "output_frozen_asof": "2023-06-30",
+        "row_id": "PB-E2E",
+        "unit_id": "PAIR-1"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-011",
+        "knowledge_maturity": "early",
+        "label_evidence_date": "2024-03-01",
+        "label_observed": false,
+        "label_source": "SRC-OT",
+        "output_frozen_asof": "2023-06-30",
+        "row_id": "PB-E2E",
+        "unit_id": "PAIR-2"
+      },
+      {
+        "approval_year": 2024,
+        "event_id": "E-012",
+        "knowledge_maturity": "mature",
+        "label_evidence_date": null,
+        "label_observed": true,
+        "label_source": "SRC-OT",
+        "output_frozen_asof": "2023-06-30",
+        "row_id": "PB-E2E",
+        "unit_id": "PAIR-3"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-013",
+        "knowledge_maturity": "early",
+        "label_evidence_date": "2023-05-01",
+        "label_observed": true,
+        "label_source": "SRC-OT",
+        "output_frozen_asof": "2023-06-30",
+        "row_id": "PB-E2E",
+        "unit_id": "PAIR-4"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-014",
+        "knowledge_maturity": "early",
+        "label_evidence_date": null,
+        "label_observed": null,
+        "label_source": "SRC-OT",
+        "output_frozen_asof": "2023-06-30",
+        "row_id": "PB-E2E",
+        "unit_id": "PAIR-5"
+      },
+      {
+        "approval_year": null,
+        "event_id": "E-015",
+        "knowledge_maturity": null,
+        "label_evidence_date": null,
+        "label_observed": null,
+        "label_source": "SRC-OT",
+        "output_frozen_asof": "2023-06-30",
+        "row_id": "PB-NONE",
+        "unit_id": "X-1"
+      }
+    ],
+    "s13_inventory_known": false,
+    "sources_by_row": {
+      "PB-E2E": [
+        "SRC-OT"
+      ],
+      "PB-S09": [
+        "SRC-G2P"
+      ],
+      "PB-S11": [
+        "SRC-CHEMBL"
+      ],
+      "PB-S13": [
+        "SRC-SCREENS"
+      ]
+    }
+  },
+  "pins_after": {
+    "hpo": "release B (synthetic)",
+    "phenopacket_store": "0.1.27"
+  },
+  "pins_before": {
+    "hpo": "release A (synthetic)",
+    "phenopacket_store": "0.1.27"
+  },
+  "registry": {
+    "licence_rows": {
+      "v1": {
+        "licence_class": "OPEN_CC_BY",
+        "note": "synthetic fixture row",
+        "resource_id": "L02B-SYNTH-01"
+      },
+      "v2": {
+        "licence_class": "UNKNOWN",
+        "note": "synthetic fixture row, class unresolved",
+        "resource_id": "L02B-SYNTH-02"
+      },
+      "v3": {
+        "licence_class": "OPEN_CC0",
+        "note": "synthetic fixture row",
+        "resource_id": "L02B-SYNTH-03"
+      }
+    },
+    "revisions": [
+      "0123456789abcdef0123456789abcdef01234567",
+      "1123456789abcdef0123456789abcdef01234567",
+      "2123456789abcdef0123456789abcdef01234567"
+    ],
+    "steps": [
+      "seed",
+      "promote:1",
+      "register:2",
+      "promote:2",
+      "register:3",
+      "promote:3",
+      "rollback"
+    ]
+  },
+  "registry_rows": [
+    "S01-A1",
+    "S01-A5",
+    "S05-A2",
+    "S08-a",
+    "S08-b",
+    "SL10-GOLDEN",
+    "EVAL-LEAKAGE",
+    "SL10-NOTES",
+    "SL10-RUO-LINT",
+    "STEP-2a"
+  ],
+  "release": {
+    "date": "2026-12-25",
+    "release_id": "R1-rc3-SYNTHETIC",
+    "target": "R1"
+  },
+  "ruo_notice": null,
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "t3": {
+    "cases": [
+      {
+        "asof": "2023-02-02",
+        "case_id": "T3-SYN-001",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.51
+        }
+      },
+      {
+        "asof": "2023-03-03",
+        "case_id": "T3-SYN-002",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.52
+        }
+      },
+      {
+        "asof": "2023-04-04",
+        "case_id": "T3-SYN-003",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.53
+        }
+      },
+      {
+        "asof": "2023-05-05",
+        "case_id": "T3-SYN-004",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.54
+        }
+      },
+      {
+        "asof": "2023-06-06",
+        "case_id": "T3-SYN-005",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.55
+        }
+      },
+      {
+        "asof": "2023-07-07",
+        "case_id": "T3-SYN-006",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.56
+        }
+      },
+      {
+        "asof": "2023-08-08",
+        "case_id": "T3-SYN-007",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.57
+        }
+      },
+      {
+        "asof": "2023-09-09",
+        "case_id": "T3-SYN-008",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.58
+        }
+      },
+      {
+        "asof": "2023-10-10",
+        "case_id": "T3-SYN-009",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.59
+        }
+      },
+      {
+        "asof": "2023-11-11",
+        "case_id": "T3-SYN-010",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.6
+        }
+      },
+      {
+        "asof": "2023-12-12",
+        "case_id": "T3-SYN-011",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.61
+        }
+      },
+      {
+        "asof": "2023-01-13",
+        "case_id": "T3-SYN-012",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.62
+        }
+      },
+      {
+        "asof": "2023-02-14",
+        "case_id": "T3-SYN-013",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.63
+        }
+      },
+      {
+        "asof": "2023-03-15",
+        "case_id": "T3-SYN-014",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.64
+        }
+      },
+      {
+        "asof": "2023-04-16",
+        "case_id": "T3-SYN-015",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.65
+        }
+      },
+      {
+        "asof": "2023-05-17",
+        "case_id": "T3-SYN-016",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.66
+        }
+      },
+      {
+        "asof": "2023-06-18",
+        "case_id": "T3-SYN-017",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.67
+        }
+      },
+      {
+        "asof": "2023-07-19",
+        "case_id": "T3-SYN-018",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.68
+        }
+      },
+      {
+        "asof": "2023-08-20",
+        "case_id": "T3-SYN-019",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.69
+        }
+      },
+      {
+        "asof": "2023-09-21",
+        "case_id": "T3-SYN-020",
+        "stored_output": {
+          "ranked_genes": [
+            "SYNG1",
+            "SYNG2",
+            "SYNG3"
+          ],
+          "score": 0.7
+        }
+      }
+    ],
+    "r0_frozen_digest": "e34b8c7c266b0d4a46576597e9e93d9463e916da874711e5372629637fbfcc42"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "_label": "SYNTHETIC EXAMPLE. Measured values, hashes and release ids are invented. Thresholds are copied from the step specs (S01 A1 and A5, S05 A2, S06 E1, S07 AT1, S12 test 1) as read on 2026-12-23; the gate registry reads the specs, which win on any difference.",
+  "verdicts": [
+    {
+      "release_id": "R1-rc2-SYNTHETIC",
+      "target": "R1",
+      "pins": {
+        "hpo": "release B (synthetic)",
+        "phenopacket_store": "0.1.27"
+      },
+      "rows": [
+        {
+          "criterion_id": "S01-A1",
+          "class": "blocker",
+          "alpha": null,
+          "measured": "all 20 parity patients match (synthetic)",
+          "threshold_ref": {
+            "spec": "S01",
+            "section": "8",
+            "text": "reproduce metrics to 3 decimals and all 20 parity patients"
+          },
+          "status": "PASS"
+        },
+        {
+          "criterion_id": "S01-A5",
+          "class": "fail_closed",
+          "alpha": 0.1,
+          "measured": 0.47,
+          "threshold_ref": {
+            "spec": "S01",
+            "section": "8",
+            "text": "proceed rate at least 0.479 at budget 0.10, one-sided 95% bound within budget; fail ships the margin-threshold gate"
+          },
+          "status": "FALLBACK",
+          "note": "margin-threshold gate ships; release notes say so"
+        },
+        {
+          "criterion_id": "S01-A6",
+          "class": "report_only",
+          "alpha": null,
+          "measured": "as-of run reported (synthetic)",
+          "threshold_ref": {
+            "spec": "S01",
+            "section": "8",
+            "text": "as-of run, report only"
+          },
+          "status": "REPORTED"
+        },
+        {
+          "criterion_id": "S05-A2",
+          "class": "fail_closed",
+          "alpha": 0.1,
+          "measured": null,
+          "threshold_ref": {
+            "spec": "S05",
+            "section": "8",
+            "text": "pooled risk at most 0.12 at alpha 0.10; exceeds alpha in at most 10% of 200 PMID-disjoint resplits"
+          },
+          "status": "NOT_RUN",
+          "reason_code": "PIN_DRIFT",
+          "note": "last measured on HPO release A; candidate pins HPO release B"
+        },
+        {
+          "criterion_id": "S06-E1",
+          "class": "fail_closed",
+          "alpha": null,
+          "measured": "lower bound 0.52 (synthetic)",
+          "threshold_ref": {
+            "spec": "S06",
+            "section": "8",
+            "text": "per-family AUROC 95% CI lower bound above 0.55 against matched decoys, else display-only"
+          },
+          "status": "FALLBACK",
+          "note": "family shown display-only"
+        }
+      ],
+      "golden_diff": {
+        "identical": 3,
+        "changed_attributed": 1,
+        "changed_unattributed": 0
+      },
+      "verdict": "ABSTAINED_NO_DECISION",
+      "message": "Release not decided: criterion S05-A2 has no valid measurement on this candidate (PIN_DRIFT). No release was declared and the previous release stays current. This is not a test failure.",
+      "resolved_by": "re-measure S05-A2 on the candidate pins"
+    },
+    {
+      "release_id": "R2-rc1-SYNTHETIC",
+      "target": "R2",
+      "pins": {
+        "chembl": "release X (synthetic)"
+      },
+      "rows": [
+        {
+          "criterion_id": "S07-AT1",
+          "class": "blocked_allowed",
+          "alpha": null,
+          "measured": null,
+          "threshold_ref": {
+            "spec": "S07",
+            "section": "8",
+            "text": "at least 22 of 26 default and 24 of 26 candidate-restricted; BLOCKED, not passed, if labels are unobtainable"
+          },
+          "status": "BLOCKED",
+          "reason_code": "LABELS_UNOBTAINABLE",
+          "note": "allowed; the splicing lane ships off"
+        },
+        {
+          "criterion_id": "S12-1",
+          "class": "blocker",
+          "alpha": null,
+          "measured": null,
+          "threshold_ref": {
+            "spec": "S12",
+            "section": "8",
+            "text": "reproduce CP2: 842 and 1,102 compounds exactly, Table I AUROCs within 0.02"
+          },
+          "status": "NOT_RUN",
+          "reason_code": "OWNER_INPUT_MISSING",
+          "note": "needs the owner's CP2 code and seed"
+        }
+      ],
+      "golden_diff": {
+        "identical": 0,
+        "changed_attributed": 0,
+        "changed_unattributed": 0
+      },
+      "verdict": "ABSTAINED_NO_DECISION",
+      "message": "Release not decided: criterion S12-1 has no valid measurement on this candidate (OWNER_INPUT_MISSING). No release was declared and the previous release stays current. This is not a test failure.",
+      "resolved_by": "owner supplies the CP2 code and seed"
+    }
+  ],
+  "verdict_rules": {
+    "RELEASE": "no blocker FAIL, no unattributed golden change, no NOT_RUN or unallowed BLOCKED row, every leakage record complete",
+    "HOLD": "a blocker FAILs or a golden change is unattributed (HOLD takes precedence over ABSTAINED_NO_DECISION)",
+    "ABSTAINED_NO_DECISION": "a blocker is NOT_RUN, BLOCKED without allowance, or was measured on other pins"
+  }
+}
