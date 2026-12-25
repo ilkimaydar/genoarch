@@ -1,0 +1,29 @@
+{
+  "_label": "DESIGN SKETCH of the documentation release gate for the SL11 spec (not an executed run, no patient data). Each check is one row of the L10 release gate. Thresholds marked 'my pick' are untuned. Research use only.",
+  "rule": "docs_version equals the platform release tag. Check classes follow SL10 (blocker, report_only). A release is blocked if any blocker fails. The previous docs version stays live and stays reachable at its own versioned address.",
+  "checks": [
+    {"id": "DG01", "name": "Method cards regenerated from the stage registry", "rows": ["G03-057"], "how": "build fails if a card lacks inputs, outputs, failure classes, validation evidence, licences, version history, limitations or the AI-use disclosure", "class": "blocker"},
+    {"id": "DG02", "name": "Tutorials replay against golden cases", "rows": ["G03-059", "G03-041"], "how": "each tutorial step is executed on the demo or golden case; stage statuses and the known answer must match the stored expectation; a mismatch fails the build", "class": "blocker"},
+    {"id": "DG03", "name": "Abstention catalogue in sync", "rows": ["G03-058", "G03-057"], "how": "verbatim strings equal the stage spec or registry text; every A10 reason and status has a card; no orphan cards; unknown (stage, code) falls back to the raw message plus a logged defect", "class": "blocker"},
+    {"id": "DG04", "name": "Attribution and licence strings match the register", "rows": ["G03-057"], "how": "strings shown in docs and in 'Cite this run' equal docs/LICENCE_REGISTER.md (A10 guard test)", "class": "blocker"},
+    {"id": "DG05", "name": "Research-use-only notice identical everywhere", "rows": ["G03-057"], "how": "the A9 notice text is byte-identical in README, site, docs, demo pages and export headers", "class": "blocker"},
+    {"id": "DG06", "name": "No third-party requests from the docs site", "rows": ["G03-060"], "how": "a headless browser loads every page; the network log may contain only the docs origin (same idea as the A10 guard test for web/)", "class": "blocker"},
+    {"id": "DG07", "name": "Synthetic labels and policy lint", "rows": ["G03-058"], "how": "every gallery file passes the envelope lint (label, forbidden keys, CaseSpec shape, overlap check); kind B files carry a PMID and are absent from T0", "class": "blocker"},
+    {"id": "DG08", "name": "Automated accessibility scan", "rows": ["G03-060"], "how": "axe-core in a real browser on every page and on the demo app states, rule tags for WCAG 2.0, 2.1 and 2.2 levels A and AA (tag names to be checked against the pinned axe-core version); zero violations; every 'incomplete' item triaged by a person", "class": "blocker"},
+    {"id": "DG09", "name": "Manual keyboard and screen-reader script", "rows": ["G03-060"], "how": "six tasks (below) run by a person on one Windows and one Apple screen reader plus keyboard only; the log names the tools and versions", "class": "blocker", "cadence": "every release that changes UI or explanation text; otherwise quarterly (my pick)"},
+    {"id": "DG10", "name": "Colour-vision and contrast check on charts", "rows": ["G03-060"], "how": "each chart is rendered through deuteranopia, protanopia, tritanopia and greyscale filters; every series stays distinguishable by shape or line style; non-text contrast at least 3:1", "class": "blocker"},
+    {"id": "DG11", "name": "Reading-level smoke test", "rows": ["G03-060"], "how": "heuristic Flesch-Kincaid grade at most 9.0 on the plain-language parts of every card (my pick). A smoke test, not a WCAG 3.1.5 conformance test", "class": "report_only"},
+    {"id": "DG12", "name": "Citations and links resolve", "rows": ["G03-057"], "how": "link checker; every DOI resolves at Crossref and has no retraction or correction relation; CITATION.cff parses; Zenodo metadata matches the release", "class": "blocker"},
+    {"id": "DG13", "name": "Known-limitations page regenerated", "rows": ["G03-057"], "how": "built from the UNVERIFIED register, the abstention ledger and each stage's limitations; fails if a stage has none", "class": "blocker"},
+    {"id": "DG14", "name": "Plain release notes", "rows": ["G03-041", "G03-040"], "how": "notes list outputs that changed on golden cases and any deprecation, in plain words", "class": "blocker"},
+    {"id": "DG15", "name": "Issue reporting sends ids only by default", "rows": ["G03-061"], "how": "the report form shows a redaction preview; a test posts a report and finds no case content in the payload unless the user adds it", "class": "blocker"}
+  ],
+  "manual_tasks": [
+    "T1 Open the demo gallery with the keyboard alone, load SYNTH-0001, and find the 'Synthetic example' banner.",
+    "T2 Run Step 1 and learn the outcome (Answered or Declined to answer) from the screen reader without moving focus.",
+    "T3 Move through the ranked table and open an evidence row; focus must never be hidden under a sticky header.",
+    "T4 Read the reliability chart through its data table and say what the confidence sentence means.",
+    "T5 Reach an abstention card; the four parts are read in order and 'what would change it' is reachable.",
+    "T6 Open 'Cite this run' and copy the text."
+  ]
+}

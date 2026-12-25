@@ -1,0 +1,132 @@
+{
+  "_label": "EXAMPLE CONTENT for the SL11 spec (not engine output, no patient data). Plain-language wording is my draft and needs review by a domain expert and by readers who are not statisticians. 'verbatim_parts' are copied from the stage specs and are checked against them by sl11_checks.py. Research use only.",
+  "schema": {
+    "key": "normalised pair {stage, code}; stage '*' is the generic card for an A10 Abstention.reason",
+    "source_kind": "'spec_exact' (stage spec gives the message) or 'generic' (built from the A10 Abstention fields)",
+    "verbatim_parts": "strings that must appear in verbatim_source.file",
+    "plain": "four parts: what_happened, not_meaning, what_would_change_it, read_more",
+    "placeholders": "{detail}, {next_action} come from the A10 Abstention object; other {names} come from the stage message",
+    "no_card_fallback": "show the raw message plus 'We have no plain-language text for this yet' and log a documentation defect; never invent text"
+  },
+  "cards": [
+    {
+      "key": {"stage": "S01.1a", "code": "TOO_LITTLE_TEXT"},
+      "code_status": "code name is mine; the S01 spec labels this message 1a",
+      "a10_reason": "input_out_of_domain",
+      "source_kind": "spec_exact",
+      "verbatim_source": {"file": "S01 - Deep phenotyping and candidate ranking.md", "where": "section 5, message 1a"},
+      "verbatim_parts": ["Not enough clinical text to extract phenotypes. Add findings or enter HPO terms directly."],
+      "plain": {
+        "headline": "Not enough text to read",
+        "what_happened": "The text had too few medical findings for the tool to work with.",
+        "not_meaning": "This says nothing about the person. The tool just had too little to read.",
+        "what_would_change_it": "Add more findings, or enter HPO terms directly.",
+        "read_more": "generated link: understanding-results/abstention#s01-1a"
+      }
+    },
+    {
+      "key": {"stage": "S01.1b", "code": "CONTRADICTORY_FINDINGS"},
+      "code_status": "code name is mine; the S01 spec labels this message 1b",
+      "a10_reason": "input_out_of_domain",
+      "source_kind": "spec_exact",
+      "verbatim_source": {"file": "S01 - Deep phenotyping and candidate ranking.md", "where": "section 5, message 1b"},
+      "verbatim_parts": ["The findings contradict each other: {term} is recorded as both present and excluded. Resolve the conflict to continue."],
+      "plain": {
+        "headline": "Findings that contradict each other",
+        "what_happened": "{term} is listed as both present and excluded, so the tool cannot use it.",
+        "not_meaning": "The tool is not saying which entry is right.",
+        "what_would_change_it": "Keep the entry that is correct and remove the other one.",
+        "read_more": "generated link: understanding-results/abstention#s01-1b"
+      }
+    },
+    {
+      "key": {"stage": "S01.1d", "code": "SET_TOO_LARGE"},
+      "a10_reason": "below_threshold",
+      "a10_reason_status": "mapping is my pick, not read from the S01 contract",
+      "source_kind": "spec_exact",
+      "verbatim_source": {"file": "S01 - Deep phenotyping and candidate ranking.md", "where": "section 5, message 1d; reason_code SET_TOO_LARGE in section 2"},
+      "verbatim_parts": ["These phenotypes do not separate the candidate diseases at your error budget ({N} diseases remain plausible). Examining {next_1}, {next_2} or {next_3} would narrow them most."],
+      "plain": {
+        "headline": "No single best disease",
+        "what_happened": "At the error level you chose, {N} diseases still fit the findings about equally well. Picking one would be a guess, so the tool did not pick one.",
+        "not_meaning": "This does not mean the person is healthy or that no cause can be found. It means these findings cannot tell the candidates apart.",
+        "what_would_change_it": "If you can check for {next_1}, {next_2} or {next_3}, the list of candidates would shrink the most.",
+        "read_more": "generated link: understanding-results/abstention#s01-1d"
+      }
+    },
+    {
+      "key": {"stage": "S08.dossier", "code": "NO_CANDIDATE_REACHES_EVIDENCE"},
+      "code_status": "code name is mine; S08 gives the message but no code",
+      "a10_reason": "below_threshold",
+      "a10_reason_status": "mapping is my pick",
+      "source_kind": "spec_exact",
+      "verbatim_source": {"file": "S08 - Unsolved-case routing.md", "where": "section 5, exact message (dossier)"},
+      "verbatim_parts": ["No candidate gene for this case reaches the evidence needed for a novel-gene dossier. This is not evidence that no gene is involved. The platform examined {n} candidates; none has a case-level variant that passes the S03 filters together with a mechanism verdict other than implausible. The case stays on your watch list and will be re-examined when a resource release changes the evidence. Research use only."],
+      "plain": {
+        "headline": "No candidate gene is strong enough yet",
+        "what_happened": "The tool looked at {n} candidate genes. None has enough case-level evidence for a novel-gene dossier.",
+        "not_meaning": "This does not show that no gene is involved. It means the evidence available today is not enough.",
+        "what_would_change_it": "New evidence or a new data release can change this. The case stays on your watch list. Kinds of evidence that could help: {next_action}.",
+        "read_more": "generated link: understanding-results/abstention#s08-dossier"
+      }
+    },
+    {
+      "key": {"stage": "S08.export", "code": "LEVEL2_NEEDS_ATTESTATION"},
+      "code_status": "code name is mine; S08 gives the message but no code",
+      "a10_reason": "licence_forbids",
+      "a10_reason_status": "mapping is my pick; S08 uses DENIED for this case",
+      "source_kind": "spec_exact",
+      "verbatim_source": {"file": "S08 - Unsolved-case routing.md", "where": "section 5, exact message (export)"},
+      "verbatim_parts": ["Export blocked: level-2 content needs a live consent attestation, and none is on record. Add one, or export HPO terms and gene symbols only."],
+      "plain": {
+        "headline": "Export blocked",
+        "what_happened": "The export holds data that can leave the platform only with a consent record, and none is on file.",
+        "not_meaning": "Nothing is wrong with the analysis itself.",
+        "what_would_change_it": "Add a consent record, or export only HPO terms and gene symbols.",
+        "read_more": "generated link: understanding-results/abstention#s08-export"
+      }
+    },
+    {
+      "key": {"stage": "S15.refuse", "code": "S15-REFUSE-RUO"},
+      "a10_reason": "licence_forbids",
+      "a10_reason_status": "mapping is my pick; S15 calls this a refusal, not an abstention",
+      "source_kind": "spec_exact",
+      "verbatim_source": {"file": "S15 - Translation package.md", "where": "section 5, refusal table, code RUO; every message begins with the prefix"},
+      "verbatim_parts": ["Dossier not assembled:", "the research-use-only notice is missing or altered. Nothing was exported."],
+      "plain": {
+        "headline": "Report not built",
+        "what_happened": "The research-use-only notice was missing or changed. The report was not built. Nothing was exported.",
+        "not_meaning": "The analysis results were not judged either way.",
+        "what_would_change_it": "Restore the standard notice and build the report again.",
+        "read_more": "generated link: understanding-results/refusals#s15-ruo"
+      }
+    },
+    {"key": {"stage": "*", "code": "below_threshold"}, "source_kind": "generic", "plain": {"headline": "Not enough evidence to answer", "what_happened": "The evidence for this step was too weak to give an answer. Detail: {detail}.", "not_meaning": "This is not a 'no'. It means the tool would not commit either way.", "what_would_change_it": "{next_action}. If none is listed, the limits page says what this step needs.", "read_more": "generated link: understanding-results/abstention#below-threshold"}},
+    {"key": {"stage": "*", "code": "no_evidence_found"}, "source_kind": "generic", "plain": {"headline": "Nothing found in the sources searched", "what_happened": "The sources searched had nothing on this. Detail: {detail}.", "not_meaning": "Not finding something here does not show that nothing exists. The sources are incomplete and have a date.", "what_would_change_it": "{next_action}. If none is listed, see the dated source list on the method card.", "read_more": "generated link: understanding-results/abstention#no-evidence-found"}},
+    {"key": {"stage": "*", "code": "ambiguous_mapping"}, "source_kind": "generic", "plain": {"headline": "More than one match", "what_happened": "The identifier matched more than one thing, so the tool did not pick one. Detail: {detail}.", "not_meaning": "Neither match was judged wrong.", "what_would_change_it": "Choose the match you mean, or give a more specific identifier.", "read_more": "generated link: understanding-results/abstention#ambiguous-mapping"}},
+    {"key": {"stage": "*", "code": "licence_forbids"}, "source_kind": "generic", "plain": {"headline": "Not allowed by a data licence", "what_happened": "A data source's terms do not allow this use, so the step did not run. Detail: {detail}.", "not_meaning": "This is not an error. The platform is working as it was set up.", "what_would_change_it": "{next_action}. If none is listed, the licence page names the source and the term.", "read_more": "generated link: understanding-results/abstention#licence-forbids"}},
+    {"key": {"stage": "*", "code": "input_out_of_domain"}, "source_kind": "generic", "plain": {"headline": "Outside what this step was built for", "what_happened": "The input is outside what this step was built and tested for. Detail: {detail}.", "not_meaning": "The step did not judge the input either way.", "what_would_change_it": "{next_action}. If none is listed, the limits page names the supported inputs.", "read_more": "generated link: understanding-results/abstention#input-out-of-domain"}},
+    {"key": {"stage": "*", "code": "upstream_abstained"}, "source_kind": "generic", "plain": {"headline": "An earlier step declined", "what_happened": "An earlier step did not give an answer, so this step had nothing to build on.", "not_meaning": "This step did not look at your case.", "what_would_change_it": "Read the card of the earlier step first.", "read_more": "generated link: understanding-results/abstention#upstream-abstained"}},
+    {"key": {"stage": "*", "code": "sequence_too_long"}, "source_kind": "generic", "plain": {"headline": "Protein too long for this predictor", "what_happened": "The protein sequence is longer than this structure predictor accepts. Detail: {detail}.", "not_meaning": "The protein was not judged unusual in any other way.", "what_would_change_it": "{next_action}. If none is listed, the limits page gives the length limit.", "read_more": "generated link: understanding-results/abstention#sequence-too-long"}},
+    {"key": {"stage": "*", "code": "insufficient_credits"}, "source_kind": "generic", "plain": {"headline": "Not enough credits", "what_happened": "This run needs more credits than your account has. Detail: {detail}.", "not_meaning": "No result was produced for this step. The design refunds denied steps in full.", "what_would_change_it": "{next_action}. If none is listed, check your credit balance.", "read_more": "generated link: understanding-results/abstention#insufficient-credits"}}
+  ],
+  "status_vocabulary": {
+    "_source": "the nine A10 stage_run.status values; labels are my draft. Text only, no icons that carry meaning alone.",
+    "PENDING": {"label": "Waiting", "plain": "Waiting for earlier steps."},
+    "READY": {"label": "Ready", "plain": "Ready to run."},
+    "RUNNING": {"label": "Running", "plain": "Working on it now."},
+    "SUCCEEDED": {"label": "Answered", "plain": "The step gave an answer."},
+    "ABSTAINED": {"label": "Declined to answer", "plain": "Finished. The tool chose not to guess. This is a result, not an error."},
+    "SKIPPED": {"label": "Not needed", "plain": "Skipped because an optional input was missing or an earlier step declined."},
+    "FAILED": {"label": "Error", "plain": "The step could not finish after retries. This says nothing about your case. Try again later."},
+    "BLOCKED": {"label": "Not run", "plain": "A step this one needs failed, so it did not run."},
+    "DENIED": {"label": "Not allowed", "plain": "A data licence or your credit limit refused this step before it ran. Credits are refunded."}
+  },
+  "confidence_template": {
+    "source": "Genoarch web/data/eval_reliability.json, key 'blended/all'; the run that produced it is named inside the file",
+    "rule": "A confidence number on screen always comes with the sentence below, generated from the reliability-table bin that contains it. Sentences are generated, never typed.",
+    "sentence": "Of {n} past test cases where the tool showed {lo} to {hi} confidence, the top-ranked disease was the right one in {k}.",
+    "required_caveat": "These were solved, published cases. For undiagnosed cases the rate is expected to be lower.",
+    "caveat_source": "limitations list in Genoarch web/data/method_card.json"
+  }
+}

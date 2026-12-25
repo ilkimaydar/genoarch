@@ -1,0 +1,89 @@
+{
+  "_label": "SYNTHETIC EXAMPLE (profile sample). Not a person, not a patient record, not a published case. Drawn at random from disease-level annotations by sl11_checks.py. Circular for Step 1 by construction: it can show the workflow but must never be used as accuracy evidence. Research use only.",
+  "case_id": "SYNTH-0002",
+  "kind": "A_profile_sample",
+  "ui_banner": "Synthetic example: generated from disease descriptions, not from a person",
+  "case_spec": {
+    "schema_version": "1.0",
+    "present_phenotypes": [
+      "HP:0001250",
+      "HP:0001369",
+      "HP:0001888",
+      "HP:0002205",
+      "HP:0004313",
+      "HP:0005374",
+      "HP:0100022",
+      "HP:0100585"
+    ],
+    "absent_phenotypes": [
+      "HP:0008065"
+    ],
+    "variants": [],
+    "assembly": null,
+    "inheritance": "unknown",
+    "sex": "unknown",
+    "onset_hpo": null,
+    "requested_stages": [
+      "phenotype_rank"
+    ],
+    "engine_mode": "blended",
+    "universe": [
+      "OMIM",
+      "ORPHA",
+      "DECIPHER"
+    ]
+  },
+  "spec_hash": "sha256:b7f014209f681ece6e8696e30e1a9a49e06e1ea9cf91712c61af6618c0bda449",
+  "known_answer": {
+    "disease": {
+      "id": "ORPHA:100",
+      "label": "Ataxia-telangiectasia"
+    },
+    "basis": "the disease whose annotation profile was sampled"
+  },
+  "circularity": {
+    "step1": "circular",
+    "why": "terms were drawn from the same HPO annotations that the Step 1 index is built from"
+  },
+  "use": "workflow_demo_only",
+  "accuracy_claims_allowed": false,
+  "genotype": {
+    "status": "none",
+    "why": "owner decision D-SL11-4 (background VCF) is open; this case exercises Step 1 only"
+  },
+  "generator": {
+    "tool": "genoarch_training.generator",
+    "tool_version": "0.1.0",
+    "policy_version": "0.1-draft",
+    "seed": 1,
+    "params": {
+      "k_present": 7,
+      "n_distractor": 1,
+      "n_absent": 1,
+      "weights": "annotation frequency; unknown frequency counts as 0.17"
+    },
+    "distractor_from": "ORPHA:793",
+    "human_review": {
+      "status": "none",
+      "seed_choice": "first draw in index order at seed 1 for which the source disease is ranked first and the open-world check does not abstain (a clear case); 2 draws tried for this case"
+    },
+    "source": {
+      "index": "Genoarch web/data/index.json.gz",
+      "hpo_release": "2026-09-01",
+      "annotation_release": "2026-09-02",
+      "phenotype_hpoa_sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72"
+    }
+  },
+  "overlap_check": {
+    "method": "jaccard on present-phenotype sets",
+    "threshold": 0.8,
+    "against": "fixture corpus passed to build_envelope (selftest fixtures), NOT Phenopacket Store",
+    "max_jaccard": 0.0,
+    "nearest": null,
+    "passed": true
+  },
+  "attribution": [
+    "This product uses the Human Phenotype Ontology (release 2026-09-01).",
+    "Disease annotations: Orphadata (CC BY 4.0) via the HPO annotation file. Orphanet is not responsible for the output of this tool."
+  ]
+}
