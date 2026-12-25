@@ -18,7 +18,7 @@ def event(**kw):
 
 
 def test_states():
-    source = ReplayFrequencySource.from_text(TABLE, "synthetic replay")
+    source = ReplayFrequencySource.from_text(TABLE, "synthetic replay", resource_id="synthetic_gnomad_sv")
     common = frequency_state(event(), source)
     assert common == {"dataset": "synthetic replay", "state": "COMMON", "matches": 1}  # 0.01 is the threshold and counts as common
     assert frequency_state(event(chrom="5", pos=20, info="SVTYPE=DEL;END=99000"), source)["state"] == "RARE_OBSERVED"
@@ -28,7 +28,7 @@ def test_states():
 
 
 def test_type_and_overlap_threshold():
-    source = ReplayFrequencySource.from_text(TABLE, "d")
+    source = ReplayFrequencySource.from_text(TABLE, "d", resource_id="synthetic_gnomad_sv")
     half = event(pos=1000001, info="SVTYPE=DEL;END=1090000;SVLEN=-89999")
     assert frequency_state(half, source)["state"] == "ABSENT_NOT_CERTIFIED"  # about half of the record: under 0.8
     assert frequency_state(half, source, overlap_min=0.4)["state"] == "COMMON"
@@ -38,7 +38,7 @@ def test_type_and_overlap_threshold():
 @pytest.mark.parametrize("line", ["3\t1\t5\tDEL", "3\t1\t5\tDEL\t1.5", "3\t9\t5\tDEL\t0.1", "chrQ\t1\t5\tDEL\t0.1", "3\tx\t5\tDEL\t0.1", "3\t1\t5\tDEL\tabc"])
 def test_bad_frequency_rows(line):
     with pytest.raises(TableError):
-        ReplayFrequencySource.from_text(line + "\n", "d")
+        ReplayFrequencySource.from_text(line + "\n", "d", resource_id="synthetic_gnomad_sv")
 
 
 def test_size_bins_and_edges():

@@ -111,8 +111,8 @@ REGIONS = (
 
 def one_event(start, end, svtype="DEL", table=GENES, dosage=DOSAGE, regions=REGIONS, **kw):
     events, _ = merge_calls(parse_sv_vcf(vcf(row(chrom="1", pos=start, alt=f"<{svtype}>", info=f"SVTYPE={svtype};END={end}", **kw)), caller="t").calls)
-    snap = load_dosage_snapshot(dosage, version="v", released="2026-12-01", region_text=regions)
-    return events[0], GeneTable.from_text(table), snap
+    snap = load_dosage_snapshot(dosage, version="v", released="2026-12-01", region_text=regions, synthetic=True)
+    return events[0], GeneTable.from_text(table, resource_id="synthetic_genes"), snap
 
 
 @pytest.mark.parametrize(
@@ -205,6 +205,6 @@ def test_non_copy_number_types_have_no_block_and_whole_genes_are_corner_stable()
 
 
 def test_the_shipped_toy_table_is_the_one_the_spec_example_needs():
-    genes = GeneTable.from_text((EXAMPLES / "toy_genes.tsv").read_text(encoding="utf-8"))
+    genes = GeneTable.from_text((EXAMPLES / "toy_genes.tsv").read_text(encoding="utf-8"), resource_id="synthetic_genes")
     d = genes.by_symbol["GENE_D"]
     assert d.exons == ((1950001, 1951000), (1997001, 1998000), (2004001, 2010000)) and d.pathogenic_in_last_exon is False

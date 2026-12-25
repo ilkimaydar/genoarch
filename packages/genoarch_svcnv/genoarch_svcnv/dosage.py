@@ -91,8 +91,11 @@ class DosageSnapshot:
         return {"name": name, "version": self.version, "released": self.released, "sha256": self.digest}
 
 
-def load_dosage_snapshot(gene_text: str, *, version: str, released: str, region_text: Optional[str] = None, synthetic: bool = True) -> DosageSnapshot:
+def load_dosage_snapshot(gene_text: str, *, version: str, released: str, region_text: Optional[str] = None, synthetic: bool) -> DosageSnapshot:
     """Read a gene table in the ClinGen-list column layout (header line starting `#Gene Symbol`) and an optional region table.
+
+    `synthetic` has no default (VER11-012): True marks a SYNTHETIC fixture, which passes the licence gate; False names the real resource, which the gate
+    refuses until its decision is recorded.
 
     Region table columns: `Region Name`, `Genomic Location`, `Haploinsufficiency Score`, `Triplosensitivity Score` (header line starting `#Region Name`).
     The digest is the SHA-256 of both texts joined by a newline, so a changed table changes the digest.
@@ -158,15 +161,15 @@ class RecurrentRegion:
 class RecurrentTable:
     """Recurrent regions by contig. An event is flagged when it matches a region with reciprocal overlap of at least `overlap_min` (my reading of S20 §7)."""
 
-    def __init__(self, regions: list[RecurrentRegion], version: str, digest: Optional[str] = None, resource_id: str = "synthetic_recurrent_regions"):
+    def __init__(self, regions: list[RecurrentRegion], version: str, digest: Optional[str] = None, *, resource_id: str):
         self.regions = sorted(regions, key=lambda r: (r.chrom, r.start, r.end, r.region_id))
         self.version = version
         self.digest = digest
         self.resource_id = resource_id
 
     @classmethod
-    def from_text(cls, text: str, version: str) -> "RecurrentTable":
-        """Tab-separated rows: region_id, chrom, start, end, label (1-based, closed)."""
+    def from_text(cls, text: str, version: str, *, resource_id: str) -> "RecurrentTable":
+        """Tab-separated rows: region_id, chrom, start, end, label (1-based, closed). `resource_id` has no default (VER11-012)."""
         regions = []
         for line_no, raw in enumerate(text.split("\n"), 1):
             line = raw.rstrip("\r")
@@ -177,7 +180,7 @@ class RecurrentTable:
             if chrom is None or not (cells[2].isdigit() and cells[3].isdigit()) or int(cells[3]) < int(cells[2]):
                 raise TableError(f"recurrent line {line_no}: invalid row")
             regions.append(RecurrentRegion(cells[0], chrom, int(cells[2]), int(cells[3]), cells[4]))
-        return cls(regions, version, hashlib.sha256(text.encode("utf-8")).hexdigest())
+        return cls(regions, version, hashlib.sha256(text.encode("utf-8")).hexdigest(), resource_id=resource_id)
 
     def matches(self, chrom: str, start: int, end: int, minimum: float) -> list[RecurrentRegion]:
         """Regions on the contig with reciprocal overlap of at least `minimum` against the interval."""

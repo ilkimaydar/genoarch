@@ -64,7 +64,7 @@ a second caller's BED-like table (`synthetic_caller2.cnv.bed`, merged at recipro
 | `parse_sv_vcf`, `parse_cnv_table`, `ParseResult`, `SvCall` | VCF-SV-like and BED-like or TSV call parsers; dropped records carry a code and are counted |
 | `merge_calls`, `event_id`, `Event` | merge and de-duplicate calls at reciprocal overlap 0.8; event id `sv-<chrom>-<start>-<end>-<type>` |
 | `GeneTable`, `GeneTableError`, `gene_part` | toy gene and exon table; part vocabulary of S20 §2 (`whole`, `5p`, `3p`, `internal`, `breakpoint_intragenic`, ...) |
-| `DosageSnapshot`, `RecurrentTable`, `load_dosage_snapshot`, `dosage_flags`, `TableError` | injected dosage and recurrent-region replay tables; flags |
+| `DosageSnapshot`, `RecurrentTable`, `load_dosage_snapshot`, `dosage_flags`, `TableError` | injected dosage and recurrent-region replay tables; flags. The `synthetic` flag of `load_dosage_snapshot` and the `resource_id` of every table (`GeneTable`, `ReplayFrequencySource`, `RecurrentTable`) have no default (VER11-012): a fixture says that it is one, and any id that does not start with `synthetic` goes through the licence gate |
 | `SnapshotRef`, `resolve_snapshot`, `AsOfRefused` | as-of resolver: newest snapshot not later than the date; refuses before the first |
 | `ReplayFrequencySource`, `frequency_state` | frequency states `COMMON`, `RARE_OBSERVED`, `ABSENT_NOT_CERTIFIED` from an injected table |
 | `score`, `score_event`, `tier`, `points_to` | rubric engine in integer hundredths, interval scoring at the nominal call and four breakpoint corners |

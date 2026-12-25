@@ -11,13 +11,13 @@ NONCODING = "G_NC\t3\t1\t9001\t9500\t+\t.\t.\tlncRNA\tfalse\t9001-9500"
 
 
 def table(*lines):
-    return GeneTable.from_text("#comment\n" + "\n".join(lines) + "\n")
+    return GeneTable.from_text("#comment\n" + "\n".join(lines) + "\n", resource_id="synthetic_genes")
 
 
 def test_shipped_table_loads_and_is_synthetic():
     text = (EXAMPLES / "toy_genes.tsv").read_text(encoding="utf-8")
     assert text.startswith("#SYNTHETIC, not a real person")
-    loaded = GeneTable.from_text(text)
+    loaded = GeneTable.from_text(text, resource_id="synthetic_genes")
     assert {g.symbol for g in loaded.genes} >= {"GENE_A", "GENE_D", "GENE_F"} and loaded.by_symbol["GENE_N"].protein_coding is False
     assert loaded.digest and len(loaded.digest) == 64
 
@@ -38,7 +38,7 @@ def test_shipped_table_loads_and_is_synthetic():
 )
 def test_bad_rows_are_refused_without_echoing_text(line):
     with pytest.raises(GeneTableError) as info:
-        GeneTable.from_text(line + "\n")
+        GeneTable.from_text(line + "\n", resource_id="synthetic_genes")
     assert "line 1" in str(info.value) and "protein_coding" not in str(info.value)
 
 

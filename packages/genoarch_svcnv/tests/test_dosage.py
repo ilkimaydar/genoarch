@@ -23,7 +23,7 @@ REGIONS = (
 
 def snapshot(regions=REGIONS):
     text = (EXAMPLES / "synthetic_dosage_snapshot.tsv").read_text(encoding="utf-8")
-    return load_dosage_snapshot(text, version="v1", released="2026-12-01", region_text=regions)
+    return load_dosage_snapshot(text, version="v1", released="2026-12-01", region_text=regions, synthetic=True)
 
 
 def test_scores_parse():
@@ -39,9 +39,12 @@ def test_shipped_snapshot_rows():
 
 def test_digest_changes_with_the_text():
     text = (EXAMPLES / "synthetic_dosage_snapshot.tsv").read_text(encoding="utf-8")
-    a = load_dosage_snapshot(text, version="v", released="2026-12-01")
+    a = load_dosage_snapshot(text, version="v", released="2026-12-01", synthetic=True)
     b = load_dosage_snapshot(
-        text.replace("GENE_F\t9000006\t3p25.3\tchr3:3200001-3230000\t0", "GENE_F\t9000006\t3p25.3\tchr3:3200001-3230000\t3"), version="v", released="2026-12-01"
+        text.replace("GENE_F\t9000006\t3p25.3\tchr3:3200001-3230000\t0", "GENE_F\t9000006\t3p25.3\tchr3:3200001-3230000\t3"),
+        version="v",
+        released="2026-12-01",
+        synthetic=True,
     )
     assert a.digest != b.digest and b.row("GENE_F").hi == 3
 
@@ -65,7 +68,7 @@ def test_regions_query():
 )
 def test_bad_tables_raise(gene_text, region_text):
     with pytest.raises(TableError):
-        load_dosage_snapshot(gene_text, version="v", released="2026-12-01", region_text=region_text)
+        load_dosage_snapshot(gene_text, version="v", released="2026-12-01", region_text=region_text, synthetic=True)
 
 
 def test_flags_follow_the_event_direction():
@@ -79,7 +82,7 @@ def test_flags_follow_the_event_direction():
 
 def test_recurrent_table_matches_by_reciprocal_overlap():
     text = (EXAMPLES / "toy_recurrent_regions.tsv").read_text(encoding="utf-8")
-    table = RecurrentTable.from_text(text, "v1")
+    table = RecurrentTable.from_text(text, "v1", resource_id="synthetic_recurrent_regions")
     assert [r.region_id for r in table.matches("9", 300501, 419600, 0.8)] == ["SYN_REC2"]
     assert table.matches("9", 300501, 330000, 0.8) == [] and table.matches("8", 300501, 419600, 0.8) == []
     assert len(table.digest) == 64
@@ -88,7 +91,7 @@ def test_recurrent_table_matches_by_reciprocal_overlap():
 @pytest.mark.parametrize("line", ["R\t1\t100\t200", "R\tchrQ\t1\t2\tlabel", "R\t1\t9\t2\tlabel", "R\t1\tx\t2\tlabel"])
 def test_bad_recurrent_rows(line):
     with pytest.raises(TableError):
-        RecurrentTable.from_text(line + "\n", "v")
+        RecurrentTable.from_text(line + "\n", "v", resource_id="synthetic_recurrent_regions")
 
 
 def test_as_of_resolver():

@@ -49,15 +49,18 @@ class FrequencySource(Protocol):
 class ReplayFrequencySource:
     """A frequency source over an in-memory SYNTHETIC table. Build with `ReplayFrequencySource.from_text`."""
 
-    def __init__(self, records: list[FreqRecord], dataset: str, digest: Optional[str] = None, resource_id: str = "synthetic_gnomad_sv"):
+    def __init__(self, records: list[FreqRecord], dataset: str, digest: Optional[str] = None, *, resource_id: str):
         self.records = sorted(records, key=lambda r: (r.chrom, r.start, r.end, r.svtype, r.af))
         self.dataset = dataset
         self.digest = digest
         self.resource_id = resource_id
 
     @classmethod
-    def from_text(cls, text: str, dataset: str) -> "ReplayFrequencySource":
-        """Tab-separated rows: chrom, start, end, type, af (allele frequency between 0 and 1). Lines starting `#` are skipped."""
+    def from_text(cls, text: str, dataset: str, *, resource_id: str) -> "ReplayFrequencySource":
+        """Tab-separated rows: chrom, start, end, type, af (allele frequency between 0 and 1). Lines starting `#` are skipped.
+
+        `resource_id` has no default (VER11-012): a fixture has to say that it is one.
+        """
         records = []
         for line_no, raw in enumerate(text.split("\n"), 1):
             line = raw.rstrip("\r")
@@ -72,7 +75,7 @@ class ReplayFrequencySource:
             if chrom is None or end < start or not 0 <= af <= 1:
                 raise TableError(f"frequency line {line_no}: invalid row")
             records.append(FreqRecord(chrom, start, end, cells[3].upper(), af))
-        return cls(records, dataset, hashlib.sha256(text.encode("utf-8")).hexdigest())
+        return cls(records, dataset, hashlib.sha256(text.encode("utf-8")).hexdigest(), resource_id=resource_id)
 
     def matches(self, chrom: str, start: int, end: int, svtype: str, minimum: float) -> list[FreqRecord]:
         return [r for r in self.records if r.chrom == chrom and r.svtype == svtype and reciprocal_ok(start, end, r.start, r.end, minimum)]
