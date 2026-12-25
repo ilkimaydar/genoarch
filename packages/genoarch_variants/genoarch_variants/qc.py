@@ -197,7 +197,11 @@ def qc_rows_for_sample(
 
 
 def tier_of_rows(rows: Sequence[QcRow], *, build_verified: bool, capped: bool) -> Optional[str]:
-    """S02 section 5 tiers for one sample: None means abstain (two or more technical checks rejected), then C, A and B as the section defines them."""
+    """S02 section 5 tiers for one sample: None means abstain (two or more technical checks rejected), then C, A and B as the section defines them.
+
+    Contamination is not read here (VER11-024): it is a hard cutoff that the pipeline applies on its own, before the tier, so a row set whose only flag is
+    contamination returns a tier from this function while the run abstains with CONTAMINATION (at 0.03 the run passes, above it the run abstains).
+    """
     flagged_technical = sum(1 for r in rows if r.metric in TECHNICAL and r.state == "flagged")
     if flagged_technical >= 2:
         return None
