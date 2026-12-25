@@ -1,0 +1,157 @@
+{
+ "_label": "DRAFT criteria in my own words, drafted from the summaries in S15's regulatory table (reg-2026-12-23.1). Unreviewed, not signed off, not for use. The three numbers are copied from those summaries: EU orphan, at most 5 in 10,000 people; US orphan, fewer than 200,000 people; RDEP, generally fewer than 1,000 people. Criteria text carries no digits: numbers live in threshold fields.",
+ "table_version": "reg-2026-12-23.1",
+ "criteria_reviewed": false,
+ "programmes": {
+  "US-ORPHAN-DESIGNATION": {
+   "modalities": [
+    "any"
+   ],
+   "modalities_reviewed": true,
+   "criteria": [
+    {
+     "criterion_id": "US-ORPHAN-DESIGNATION.C1",
+     "kind": "population_threshold",
+     "text": "The affected population in the United States is below the count set in the statute.",
+     "machine_comparable": true,
+     "soft": false,
+     "threshold": {
+      "value": 200000,
+      "unit": "persons",
+      "relation": "less_than"
+     }
+    },
+    {
+     "criterion_id": "US-ORPHAN-DESIGNATION.C2",
+     "kind": "other",
+     "text": "Alternatively, there is no reasonable expectation of recovering development costs from sales.",
+     "machine_comparable": false,
+     "soft": false,
+     "threshold": null
+    },
+    {
+     "criterion_id": "US-ORPHAN-DESIGNATION.C3",
+     "kind": "procedural",
+     "text": "The request is made before a marketing application is filed.",
+     "machine_comparable": false,
+     "soft": false,
+     "threshold": null
+    }
+   ]
+  },
+  "EU-ORPHAN-DESIGNATION": {
+   "modalities": [
+    "any"
+   ],
+   "modalities_reviewed": true,
+   "criteria": [
+    {
+     "criterion_id": "EU-ORPHAN-DESIGNATION.C1",
+     "kind": "population_threshold",
+     "text": "The condition affects no more people in the EU than the published prevalence ceiling.",
+     "machine_comparable": true,
+     "soft": false,
+     "threshold": {
+      "value": 5,
+      "unit": "per_10000",
+      "relation": "at_most"
+     }
+    },
+    {
+     "criterion_id": "EU-ORPHAN-DESIGNATION.C2",
+     "kind": "disease_severity",
+     "text": "The condition is life-threatening or chronically debilitating.",
+     "machine_comparable": false,
+     "soft": false,
+     "threshold": null
+    },
+    {
+     "criterion_id": "EU-ORPHAN-DESIGNATION.C3",
+     "kind": "other",
+     "text": "No satisfactory authorised method exists, or the product offers significant benefit over it.",
+     "machine_comparable": false,
+     "soft": false,
+     "threshold": null
+    }
+   ]
+  },
+  "US-RDEP": {
+   "modalities": [
+    "any"
+   ],
+   "modalities_reviewed": true,
+   "criteria": [
+    {
+     "criterion_id": "US-RDEP.C1",
+     "kind": "population_threshold",
+     "text": "The population is generally below the published count for very small populations in the United States.",
+     "machine_comparable": true,
+     "soft": true,
+     "threshold": {
+      "value": 1000,
+      "unit": "persons",
+      "relation": "less_than"
+     }
+    },
+    {
+     "criterion_id": "US-RDEP.C2",
+     "kind": "other",
+     "text": "A known inborn genetic defect drives the disease.",
+     "machine_comparable": false,
+     "soft": false,
+     "threshold": null
+    },
+    {
+     "criterion_id": "US-RDEP.C3",
+     "kind": "disease_severity",
+     "text": "Progression is rapid or severe.",
+     "machine_comparable": false,
+     "soft": false,
+     "threshold": null
+    },
+    {
+     "criterion_id": "US-RDEP.C4",
+     "kind": "other",
+     "text": "No adequate alternative changes the course of the disease.",
+     "machine_comparable": false,
+     "soft": false,
+     "threshold": null
+    }
+   ]
+  },
+  "US-RPD-DESIGNATION-VOUCHER": {
+   "modalities": [
+    "any"
+   ],
+   "modalities_reviewed": true,
+   "criteria": [
+    {
+     "criterion_id": "US-RPD-DESIGNATION-VOUCHER.C1",
+     "kind": "other",
+     "text": "The disease meets the program definition of a rare pediatric disease. The definition was not read.",
+     "machine_comparable": false,
+     "soft": false,
+     "threshold": null
+    }
+   ]
+  },
+  "US-INDIVIDUALIZED-ASO-DRAFT": {
+   "modalities": [
+    "redirect_splicing",
+    "allele_selective_reduction",
+    "total_reduction"
+   ],
+   "modalities_reviewed": false,
+   "criteria": [
+    {
+     "criterion_id": "US-INDIVIDUALIZED-ASO-DRAFT.C1",
+     "kind": "other",
+     "text": "The product is an individualized antisense product within the scope of the draft guidance.",
+     "machine_comparable": false,
+     "soft": false,
+     "threshold": null
+    }
+   ]
+  }
+ }
+}

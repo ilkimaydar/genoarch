@@ -1,0 +1,34 @@
+{
+  "_label": "SYNTHETIC Alliance-shaped model records for GENE_A. Invented ids (SYNTH:...). Real Alliance endpoint names are those S06 uses (gene models and alleles); response fields here are illustrative.",
+  "source": "alliance",
+  "via": "s06_evidence",
+  "pin_id": 94,
+  "retrieved_at": "2026-12-23T12:25:00Z",
+  "gene": "GENE_A",
+  "models": [
+    {
+      "organism": "mouse",
+      "db": "MGI",
+      "model_id": "SYNTH:MGI_0001",
+      "kind": "existing_model_record",
+      "n_alleles": 3,
+      "orthology": "one_to_one"
+    },
+    {
+      "organism": "zebrafish",
+      "db": "ZFIN",
+      "model_id": "SYNTH:ZFIN_0001",
+      "kind": "existing_allele_record",
+      "n_alleles": 1,
+      "orthology": "many_to_many"
+    },
+    {
+      "organism": "fly",
+      "db": "FlyBase",
+      "model_id": null,
+      "kind": "existing_allele_record",
+      "n_alleles": 0,
+      "orthology": "none"
+    }
+  ]
+}
