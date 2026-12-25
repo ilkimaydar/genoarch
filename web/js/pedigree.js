@@ -249,9 +249,16 @@
     return intersects(withSelf(by, proband.father), withSelf(by, proband.mother));
   }
 
+  // The package prints an id that fails the shape rule (name, date or identifier look) as a fixed token, never as the text (genoarch_pedigree echo_safe).
+  const UNUSABLE_ID = "(id of unusable shape)";
+  function echoSafe(ids) {
+    return (ids || []).map(function (i) { return PACKAGE_ID.test(i) && !DATE_SHAPE.test(i) && identifierShape(i) === null ? i : UNUSABLE_ID; });
+  }
+
   function makeCheck(code, ids) {
     const row = CHECK_TABLE[code];
-    const set = Array.from(new Set(ids || [])).sort();
+    const shown = code === "E_ID_SHAPE" ? (ids || []) : echoSafe(ids);
+    const set = Array.from(new Set(shown)).sort();
     return { code: code, severity: row[0], ids: set, message: row[1], hint: row[2] };
   }
 
@@ -268,7 +275,9 @@
     const ids = persons.map(function (p) { return p.id; });
     const by = byId(persons);
     if (maxPersons !== null && persons.length > maxPersons) add("E_CAP_PEDIGREE", []);
-    const shaped = ids.filter(function (i) { return !idPattern.test(i) || DATE_SHAPE.test(i) || identifierShape(i) !== null; });
+    // An id that failed the shape rule looked like a name, a date or an identifier: the check names its row, never the text (as genoarch_pedigree does).
+    const shaped = [];
+    ids.forEach(function (i, n) { if (!idPattern.test(i) || DATE_SHAPE.test(i) || identifierShape(i) !== null) shaped.push("row " + (n + 1)); });
     if (shaped.length) add("E_ID_SHAPE", shaped);
     const dup = ids.filter(function (i) { return ids.indexOf(i) !== ids.lastIndexOf(i); });
     if (dup.length) add("E_DUPLICATE_ID", dup);
@@ -345,6 +354,10 @@
       if (!hit.length) return;
       const rows = new Set();
       hit.forEach(function (c) {
+        if (code === "E_ID_SHAPE") {
+          c.ids.forEach(function (i) { const m = /^row ([0-9]+)$/.exec(i); if (m) rows.add(Number(m[1])); });
+          return;
+        }
         fam.persons.forEach(function (p, i) { if (c.ids.indexOf(p.id) >= 0) rows.add(i + 1); });
       });
       errors.push({ code: code, message: CHECK_TABLE[code][1], hint: CHECK_TABLE[code][2], where: rows.size ? "rows " + Array.from(rows).sort(function (a, b) { return a - b; }).join(", ") : "" });

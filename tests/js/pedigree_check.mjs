@@ -112,7 +112,7 @@ const planted = [
   ["E_MOTHER_CODED_MALE", () => { const f = trio(); f.persons[1].sex = "M"; return f; }, ["S2", "S3"]],
   ["E_CYCLE", () => family([person("S1", "S2", null, "M", "A"), person("S2", "S1", null, "F", "A")], "S1"), ["S1"]],
   ["E_PROBAND_MISSING", () => { const f = trio(); f.proband = "S9"; return f; }, ["S9"]],
-  ["E_ID_SHAPE", () => { const f = trio(); f.persons[0].id = "Smith"; f.persons[2].father = "Smith"; return f; }, ["Smith"]],
+  ["E_ID_SHAPE", () => { const f = trio(); f.persons[0].id = "Smith"; f.persons[2].father = "Smith"; return f; }, ["row 1"]],
   ["E_CAP_PEDIGREE", () => family(Array.from({ length: 13 }, (_, i) => person("S" + (i + 1), null, null, "U", i ? "N" : "A")), "S1"), []],
   ["E_MZ_TWIN", () => { const f = trio(); f.persons.push(person("S4", "S1", "S2", "M", "N", "S3")); return f; }, ["S4"]],
   ["W_PARENT_SEX_UNKNOWN", () => { const f = trio(); f.persons[1].sex = "U"; return f; }, ["S2"]],
@@ -195,6 +195,20 @@ test("a person row never mentions the id shapes of a date, an email or a number 
   const f = family([person("Anna", null, null, "M", "A")], "Anna");
   assert.equal(find(P.validate(f, { idPattern: P.PACKAGE_ID }), "E_ID_SHAPE"), undefined, "the package rule is wider");
   assert.ok(find(P.validate(f), "E_ID_SHAPE"), "the page rule is the coded member ids");
+});
+
+test("E_ID_SHAPE names the row of an unusable id, and no other check prints an id of unusable shape (the package rule since INT09)", () => {
+  const bad = "2020-01-02";
+  const f = trio();
+  f.persons[1].id = bad;
+  f.persons[2].mother = bad;
+  const checks = P.validate(f);
+  assert.deepEqual(find(checks, "E_ID_SHAPE").ids, ["row 2"]);
+  assert.ok(!JSON.stringify(checks).includes(bad), "the id of unusable shape is not in any finding");
+  const g = trio();
+  g.persons[1].id = bad;
+  g.persons[2].mother = "S9";
+  assert.ok(find(P.validate(g), "E_MISSING_PARENT").ids.every((i) => i === "S3" || i === "S9" || i === "(id of unusable shape)"));
 });
 
 test("the size cap is a setting: a cap of 5 turns a clean family of nine into an error, and no cap does not", () => {
