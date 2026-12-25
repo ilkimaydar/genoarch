@@ -1,8 +1,5 @@
 """The outbound guard (SB12 4.1 item 2): a closed key list, value shapes, no variant or sequence, a digest for each query sent, no network by default."""
 
-import json
-import subprocess
-import sys
 from pathlib import Path
 
 import pytest
@@ -81,19 +78,9 @@ def test_the_test_session_refuses_sockets():
         socket.create_connection(("127.0.0.1", 9))
 
 
-def test_importing_the_package_loads_no_network_module_that_was_not_already_loaded():
-    """A fresh interpreter: compare the set of loaded modules before and after the import, and name only the network modules the import added."""
-    code = (
-        "import sys, json\n"
-        "sys.path[:0] = %r\n"
-        "before = set(sys.modules)\n"
-        "import genoarch_translation, genoarch_translation.__main__\n"
-        "added = set(sys.modules) - before\n"
-        "net = ('http.client', 'urllib.request', 'requests', 'httpx', 'aiohttp', 'ftplib', 'smtplib', 'ssl', 'socketserver')\n"
-        "print(json.dumps(sorted(m for m in added if m in net or m.split('.')[0] in ('requests', 'httpx', 'aiohttp'))))\n"
-    ) % ([str(PACKAGE), *(str(PACKAGE.parent / s) for s in ("genoarch_schema", "genoarch_prov", "genoarch_resources"))],)
-    out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, check=True, timeout=60)
-    assert json.loads(out.stdout.strip().splitlines()[-1]) == []
+def test_importing_the_package_loads_no_network_module_that_was_not_already_loaded(fresh_interpreter):
+    """A fresh interpreter compared ``sys.modules`` before and after the import and named only the network modules the import added."""
+    assert fresh_interpreter["network_modules_added"] == []
 
 
 def test_outbound_keys_are_the_ten_closed_keys():

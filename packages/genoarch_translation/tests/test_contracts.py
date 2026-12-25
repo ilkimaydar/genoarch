@@ -163,17 +163,12 @@ def test_generated_schemas_describe_the_golden_output_and_the_example_input(exam
     from genoarch_translation import schemas
 
     golden = json.loads((Path(__file__).resolve().parents[1] / "examples" / "golden" / "dossier.golden.json").read_text(encoding="utf-8"))
-    jsonschema.validate(golden, schemas.dossier_schema())
-    jsonschema.validate(example_input, schemas.input_schema())
+    dossier_schema = schemas.dossier_schema()
+    jsonschema.Draft202012Validator(dossier_schema).validate(golden)
+    jsonschema.Draft202012Validator(schemas.input_schema()).validate(example_input)
     for block in example_input["sub_blocks"]:
-        jsonschema.validate(block, schemas.block_schema(block["stage"]))
-    assert schemas.dossier_schema()["additionalProperties"] is False
-
-
-def test_a_generated_schema_rejects_a_forbidden_extra_field():
-    jsonschema = pytest.importorskip("jsonschema")
-    from genoarch_translation import schemas
-
+        jsonschema.Draft202012Validator(schemas.block_schema(block["stage"])).validate(block)
+    assert dossier_schema["additionalProperties"] is False
     bad = {"value": 1, "unit": "u", "prov": ["pin:1"], "label": "derived", "dose": 5}
     with pytest.raises(jsonschema.ValidationError):
-        jsonschema.validate(bad, schemas.dossier_schema()["$defs"]["Measured"])
+        jsonschema.Draft202012Validator({**dossier_schema["$defs"]["Measured"], "$defs": dossier_schema["$defs"]}).validate(bad)

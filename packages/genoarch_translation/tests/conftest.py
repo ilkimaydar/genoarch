@@ -63,3 +63,35 @@ def dossier(example_input):
     from genoarch_translation import assemble_from_dict
 
     return assemble_from_dict(example_input)
+
+
+@pytest.fixture(scope="session")
+def fresh_interpreter(tmp_path_factory):
+    """One fresh interpreter (isolated mode, a fixed hash seed) that compares ``sys.modules`` before and after importing the package, then runs the
+    command line on the worked example. Shared by the no-network test and the hash-seed test so that only one process is started."""
+    import json
+    import subprocess
+    import sys
+
+    package = TESTS.parent
+    target = tmp_path_factory.mktemp("fresh") / "out.json"
+    code = (
+        "import json, sys\n"
+        "sys.path[:0] = %r\n"
+        "before = set(sys.modules)\n"
+        "import genoarch_translation, genoarch_translation.__main__\n"
+        "added = set(sys.modules) - before\n"
+        "net = ('http.client', 'urllib.request', 'ftplib', 'smtplib', 'ssl', 'socketserver')\n"
+        "found = sorted(m for m in added if m in net or m.split('.')[0] in ('requests', 'httpx', 'aiohttp'))\n"
+        "from genoarch_translation.__main__ import main\n"
+        "code = main([%r, '--json', %r])\n"
+        "print(json.dumps({'network_modules_added': found, 'exit': code}))\n"
+    ) % (
+        [str(package), *(str(package.parent / s) for s in ("genoarch_schema", "genoarch_prov", "genoarch_resources"))],
+        str(EXAMPLES / "dossier_input.synthetic.json"),
+        str(target),
+    )
+    out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, check=True, timeout=180, env={"PYTHONHASHSEED": "4242"})
+    result = json.loads(out.stdout.strip().splitlines()[-1])
+    result["output"] = target.read_bytes()
+    return result
