@@ -16,7 +16,7 @@ import re
 import unicodedata
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Optional
+from typing import Any, Optional
 
 from genoarch_prov import NOTICE as RUO_NOTICE
 from genoarch_review.vocab import LINK_GRANT_MAX_DAYS, SHARE_MAX_DAYS
@@ -248,20 +248,40 @@ def forbidden_hits(text: str) -> list[str]:
 
 
 _DATE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+# VER24-IMP81-004: what a caller may put into the accessibility sentence. One printable line of at most 120 characters, with no control character, markup,
+# pipe or backtick, and none of the words of a conformance or certification claim (the sentence says "tested", which is all it may say).
+CLAIM_TEXT_MAX = 120
+_ONE_LINE = re.compile(r"[^\x00-\x1f\x7f-\x9f<>|`]{1," + str(CLAIM_TEXT_MAX) + "}")
+_CLAIM_WORDS = re.compile(r"\b(?:conform\w*|certif\w*|fully\s+accessible)\b", re.I)
+
+
+def _claim_text(value: Any, what: str) -> str:
+    """One caller string for the accessibility sentence, stripped; ValueError (never the value itself) when it is not text, not one printable line, or claims
+    conformance or certification."""
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"an accessibility claim states its {what} as text")
+    cleaned = value.strip()
+    if not _ONE_LINE.fullmatch(cleaned):
+        raise ValueError(f"the {what} of an accessibility claim is one printable line of at most {CLAIM_TEXT_MAX} characters, without markup or a pipe")
+    if _CLAIM_WORDS.search(unicodedata.normalize("NFKC", cleaned)):
+        raise ValueError(f"the {what} of an accessibility claim says it was tested; it does not claim conformance or certification")
+    return cleaned
 
 
 def accessibility_claim(*, date: str, tools: Sequence[str], scope: str) -> str:
-    """The accessibility sentence of D-SL11-6: tested against WCAG 2.2 AA on a date with named tools, for a stated scope. Refuses an empty tool list, a date
-    that is not
-    YYYY-MM-DD, an empty scope, and any value that brings a forbidden word (the word for legal conformance included) into the sentence."""
-    names = [t.strip() for t in tools if isinstance(t, str) and t.strip()]
+    """The accessibility sentence of D-SL11-6: tested against WCAG 2.2 AA on a date with named tools, for a stated scope. Refuses an empty tool list (and a bare
+    string or any non-list for the tools), a date that is not YYYY-MM-DD, an empty scope, text that is not one printable line, the words of a conformance or
+    certification claim in the tools or the scope, and any value that brings a forbidden word (the word for legal conformance included) into the sentence.
+    Every refusal is a ValueError that does not repeat the value."""
+    if isinstance(tools, str) or not isinstance(tools, (list, tuple)):
+        raise ValueError("an accessibility claim names the tools it used as a list")
+    names = [_claim_text(t, "tool name") for t in tools]
     if not names:
         raise ValueError("an accessibility claim names the tools it used")
-    if not _DATE.match(date):
+    if not isinstance(date, str) or not _DATE.match(date):
         raise ValueError("an accessibility claim names the date of the test as YYYY-MM-DD")
-    if not scope.strip():
-        raise ValueError("an accessibility claim states its scope")
-    sentence = render("a11y.claim", date=date, tools=", ".join(names), scope=scope.strip())
+    text = _claim_text(scope, "scope")
+    sentence = render("a11y.claim", date=date, tools=", ".join(names), scope=text)
     if forbidden_hits(sentence):
         raise ValueError("an accessibility claim does not use the word for legal conformance or any other forbidden word")
     return sentence
