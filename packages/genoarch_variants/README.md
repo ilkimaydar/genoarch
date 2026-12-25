@@ -23,7 +23,9 @@ Nothing is sent anywhere: there is no network call, no `bcftools`, no `htslib`, 
 6. reads the SB1 2a pipeline fingerprint from the header (caller, aligner, merger stamps, reference flavour, calling mode, discarded-line counters);
 7. returns an egress-safe `S02Report` (no coordinates, names, per-sample vectors or digests of a person's data), its canonical JSON, a `genoarch_schema.StageResult`,
    and a memory-only `VariantSet`; every report passes a lint and, when a governance record is given, the `genoarch_gov` gate (level E0) and the `genoarch_privacy` detector first;
-8. writes `genoarch_prov` events (`stage_started`, `stage_succeeded` or `stage_abstained`, `report_emitted`) with counts and codes only.
+8. writes `genoarch_prov` events (`stage_started`, `stage_succeeded` or `stage_abstained`, `report_emitted`) with counts and codes only;
+9. separately, `coverage_for_run` builds a callable mask from a gVCF's reference blocks and variant sites and returns exon and gene coverage lenses for the current run
+   against a pinned exon table (SB1 2c, current-run lens only), with limitation payloads, abstentions and device-only regions kept apart from the report.
 
 ## Worked example (synthetic)
 
@@ -77,6 +79,29 @@ and 7 were dropped, each with its reason. The full canonical report is the golde
 `synthetic_trio_grch38.vcf` (a declared trio: kinship and Mendelian checks pass, `denovo` and `segregation` are permitted; golden `trio_report.json`) and
 `synthetic_conflict_rewritten_header.vcf` (the header says GRCh38 but the reference alleles match GRCh37: `BUILD_CONFLICT`, no variants passed on; golden `conflict_report.json`).
 
+### Second example: the coverage lens of the current run (SB1 2c, synthetic)
+
+```python
+from pathlib import Path
+
+from genoarch_variants import ExonTable, coverage_for_run, parse_vcf
+
+sb1 = Path("packages/genoarch_variants/examples/spec_copies/SB1/data")
+table = ExonTable.from_text((sb1 / "synthetic_exons.tsv").read_text(encoding="utf-8"))
+parsed = parse_vcf((sb1 / "synthetic_sample.g.vcf").read_text(encoding="utf-8"), require_synthetic_marker=False)
+result = coverage_for_run(parsed, table, ["SYN_GENE_A", "SYN_GENE_B", "SYN_GENE_C", "SYN_GENE_D", "SYN_GENE_X"])
+print(result.verdict, [(lens["gene"], lens["state"], lens["callable_fraction"]) for lens in result.lenses])
+print([a["code"] for a in result.abstentions])
+```
+
+```text
+partial [('SYN_GENE_A', 'assessed_with_gaps', 0.6536), ('SYN_GENE_B', 'assessed_with_gaps', 0.2719), ('SYN_GENE_C', 'assessed_adequately', 1.0), ('SYN_GENE_D', 'coverage_unknown', None)]
+['GENE_NOT_RESOLVED', 'COVERAGE_UNKNOWN']
+```
+
+The four lenses equal the `RUN` lenses of the SYNTHETIC expected report `example_2c_report.json` field by field (tests in `tests/test_var_coverage.py`). Gene A exon 2 has 80 of 102
+assessed bases callable; gene D lies on a contig with no record, so its coverage is unknown, never zero.
+
 ## Public API
 
 | Name | What it is |
@@ -89,6 +114,7 @@ and 7 were dropped, each with its reason. The full canonical report is the golde
 | `QcThresholds`, `conformal_p`, `holm_reject`, `min_reference_size` | named thresholds and the outlier engine |
 | `mendel_error_rate`, `kinship_king` | trio checks |
 | `HeaderClassifier`, `build_fingerprint`, `PipelineDeclared`, `PipelineFingerprint` | SB1 2a |
+| `coverage_for_run`, `ExonTable`, `CoverageRunResult`; module `intervals` (`normalise`, `union`, `intersect`, `subtract`, `length`) | SB1 2c current-run lens and its interval engine |
 | `make_abstention`, `to_stage_abstention`, `TEMPLATES`, `A10_REASON` | abstention records with the fixed texts |
 | `lint_report`, `screen_report`, `assert_egress_safe`, `EgressViolation` | the egress screen |
 | `S02Report`, `S02Variant`, `VariantSet`, `Declared`, `PedMember`, `LabQc` | models; `VariantSet` refuses pickling and serialising |
@@ -108,7 +134,8 @@ No stage package is imported that does not exist.
 - No BCF, gzip or streaming reader (text only); no `bcftools` parity run; no liftOver (chain-file licence is an owner step); no ancestry, ROH or CHARR contamination
   estimate; no browser or UI; no real reference cohort. Each is a backlog task listed in `IMP22_report.md`.
 - It does not verify a declared sex, build, assay, pedigree or lab contamination; these are attested inputs and the report says so.
-- SB1 2b (coverage evidence kinds) and 2c (coverage ledger, callable mask, gene states) are not built in this release; see the report.
+- SB1 2b (prior-test coverage kinds: BED, region thresholds, per-gene tables, coded statements) is not built. SB1 2c is built for the current run only (the `GVCF_BLOCKS` lens);
+  `next_evidence`, calibration, the `PARALOG_RISK` and `DARK_REGION` flags and the limitation text of `not_assessed` genes are not built.
 
 ## Spec conflicts and gaps (summary; details in `IMP22_report.md`)
 

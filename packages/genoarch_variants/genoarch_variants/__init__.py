@@ -3,6 +3,7 @@
 from ._version import __version__
 from .abstain import A10_REASON, TEMPLATES, make_abstention, to_stage_abstention
 from .build_check import binom_cdf, binom_sf, decide_build, n_min_table, round_sig, test_builds
+from .coverage import CoverageRunResult, ExonTable, coverage_for_run
 from .egress import EgressViolation, assert_egress_safe, lint_report, screen_report
 from .family import kinship_king, mendel_error_rate
 from .fingerprint import HeaderClassifier, PipelineDeclared, PipelineFingerprint, build_fingerprint
@@ -37,6 +38,8 @@ __all__ = [
     "EgressViolation",
     "HeaderClassifier",
     "LabQc",
+    "CoverageRunResult",
+    "ExonTable",
     "ParsedVcf",
     "PedMember",
     "PinError",
@@ -57,6 +60,7 @@ __all__ = [
     "binom_sf",
     "build_fingerprint",
     "conformal_p",
+    "coverage_for_run",
     "decide_build",
     "holm_reject",
     "kinship_king",

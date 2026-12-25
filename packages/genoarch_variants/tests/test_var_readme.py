@@ -12,12 +12,14 @@ def blocks(language):
     return re.findall(r"```" + language + r"\n(.*?)```", text, re.S)
 
 
-def test_the_readme_example_prints_the_documented_result():
-    code = blocks("python")[0].replace("packages/genoarch_variants/examples", str(EXAMPLES))
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        exec(compile(code, "README.md", "exec"), {"__name__": "__readme__"})
-    assert out.getvalue().strip() == blocks("text")[0].strip()
+def test_each_readme_example_prints_the_documented_result():
+    codes, outputs = blocks("python"), blocks("text")
+    assert len(codes) == len(outputs) == 2
+    for code, expected in zip(codes, outputs):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            exec(compile(code.replace("packages/genoarch_variants/examples", str(EXAMPLES)), "README.md", "exec"), {"__name__": "__readme__"})
+        assert out.getvalue().strip() == expected.strip()
 
 
 def test_the_readme_names_every_example_and_golden_file_that_exists():

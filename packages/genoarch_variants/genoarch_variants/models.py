@@ -50,8 +50,7 @@ THRESHOLD_SOURCES: dict[str, str] = {
     "mendel_error_max": "UNVERIFIED placeholder of this package; neither S02 nor SB1 gives a value",
     "min_trio_sites": "UNVERIFIED placeholder of this package; neither S02 nor SB1 gives a value",
     "kinship_first_degree_min": (
-        "UNVERIFIED: first-degree boundary of the KING paper, written from memory "
-        "(S02 cites the paper, 10.1093/bioinformatics/btq559, but gives no number)"
+        "UNVERIFIED: first-degree boundary of the KING paper, written from memory (S02 cites the paper, 10.1093/bioinformatics/btq559, but gives no number)"
     ),
     "read_support_min": "SB1 section 4 (2a): 0.5 floor, uncalibrated default (my pick there)",
     "read_support_min_calls": "SB1 section 4 (2a): 50-call minimum, uncalibrated default (my pick there)",

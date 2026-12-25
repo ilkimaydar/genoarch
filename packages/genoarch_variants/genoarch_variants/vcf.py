@@ -46,6 +46,7 @@ class Call:
     ad: Optional[tuple[int, ...]] = None
     min_dp: Optional[int] = None
     block_len: Optional[int] = None
+    min_dp_key: bool = False  # the FORMAT of this record names MIN_DP (its value may still be missing)
 
 
 @dataclass(frozen=True)
@@ -157,6 +158,7 @@ def _parse_call(keys: tuple[str, ...], text: str) -> Call:
         ad=ad,
         min_dp=_int_or_none(row.get("MIN_DP", ".")),
         block_len=_int_or_none(row.get("LEN", ".")),
+        min_dp_key="MIN_DP" in keys,
     )
 
 
