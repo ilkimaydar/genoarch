@@ -50,6 +50,7 @@ Sub-step 3b on the 42 frozen SYNTHETIC strings gives 24 keyed strings that land 
 | `AnnotationField`, `is_pinned`, `stars_from_review_status` | `annotate` | stamped annotation fields, ClinVar pin rule |
 | `Reference`, `parse_hgvs`, `analyse`, `run_3b`, `build_register`, `HgvsError`, `LaneNotBuilt` | `hgvs3b` | subset HGVS grammar, c. to g. mapping, normalisation, reference check, local allele register |
 | `run_3c`, `case_from_s03`, `panel_from_four_c`, `snapshot_gate`, `snapshot_digest`, `PanelInputError` | `panels3c` | panel snapshots, licence and as-of gates, tiers P1 to P3, modes `tier` and `restrict`, suggestions |
+| `gnomad_id`, `key_to_spdi`, `spdi_to_key`, `IdentifierError` | `idmap` | S3-03 identifier conversions on the two supported builds (accessions from `genoarch_interop`; S03 section 4.3 example in `tests/test_idmap.py`) |
 | `RUO_NOTICE`, message and code tables | `codes` | exact abstention messages and closed vocabularies |
 | `python -m genoarch_annotate.demo` | `demo` | the three worked examples |
 
@@ -114,7 +115,7 @@ Names and values that no file read in this session states, so they are marked in
 |---|---|---|---|
 | S3-01 | Schemas, validators, synthetic fixtures | BUILT | `inputs`, `codes`, fixtures under `examples` and `tests/data` |
 | S3-02 | VEP REST client | PARTIAL | request builder, batching, build routing, retries on replay; no live client |
-| S3-03 | Identifier mapper | PARTIAL | VCF key and HGVS through 3b; SPDI and gnomAD id conversion not built |
+| S3-03 | Identifier mapper | BUILT for keys and substitutions | VCF key and HGVS through 3b; `idmap`: key to gnomAD id (MT refused, spelling UNVERIFIED), key to SPDI, SPDI to key for a substitution or a minimal delins; an SPDI insertion or deletion needs a reference base and is refused |
 | S3-04 | gnomAD client | PARTIAL | replay and batching only; needs network and licence, not built |
 | S3-05 | ClinVar client | PARTIAL | replay, stars, cap; live client not built |
 | S3-06 | Frequency engine and property tests | BUILT | exact rule, closed forms, binomial oracle |
