@@ -29,3 +29,9 @@ def labelled_as_a_pick(word: str) -> bool:
 @pytest.mark.parametrize("word", WORDS)
 def test_the_readme_labels_the_word_as_an_unverified_pick(word):
     assert labelled_as_a_pick(word), word
+
+
+def test_the_readme_says_the_permit_rule_is_provisional_until_the_owner_answers_own05_068():
+    # VER28C-010: present and not true blocks, a missing key passes. IMP83 and IMP88 read the register row two ways, so the rule is marked provisional.
+    row = [line for line in README.split("\n") if "S02Report" in line and "permits" in line]
+    assert row and "provisional" in row[0] and "OWN05-068" in row[0]
