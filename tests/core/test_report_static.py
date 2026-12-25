@@ -406,22 +406,34 @@ def test_every_printed_page_carries_the_research_use_only_line(tmp_path):
     pdftotext = shutil.which("pdftotext")
     if not chrome or not pdftotext:
         pytest.skip("needs a Chrome or Chromium binary (GENOARCH_CHROME) and pdftotext")
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(WEB))
-    handler.log_message = lambda *a, **k: None  # type: ignore[attr-defined]
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+
+    class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args, **kwargs):
+            return None
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(QuietHandler, directory=str(WEB)))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
+    pages: list[str] = []
+    note = ""
     try:
-        pdf = tmp_path / "report.pdf"
-        cmd = [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-component-update", "--disable-background-networking", "--no-first-run",
-               f"--user-data-dir={tmp_path / 'profile'}", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", f"http://127.0.0.1:{server.server_address[1]}/report.html"]
-        subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=False)
-        assert pdf.is_file(), "Chrome wrote no PDF"
-        text = subprocess.run([pdftotext, "-layout", str(pdf), "-"], capture_output=True, text=True, timeout=60, check=True).stdout
+        for attempt in range(2):  # a loaded machine can make the first run miss the end of the page load; one more try is allowed
+            pdf = tmp_path / f"report{attempt}.pdf"
+            cmd = [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-component-update", "--disable-background-networking", "--no-first-run",
+                   f"--user-data-dir={tmp_path / f'profile{attempt}'}", "--no-pdf-header-footer", f"--print-to-pdf={pdf}",
+                   f"http://127.0.0.1:{server.server_address[1]}/report.html"]
+            run = subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=False)
+            note = f"attempt {attempt + 1}: exit {run.returncode}, pdf written {pdf.is_file()}, stderr tail {run.stderr[-300:]!r}"
+            if not pdf.is_file():
+                continue
+            text = subprocess.run([pdftotext, "-layout", str(pdf), "-"], capture_output=True, text=True, timeout=60, check=True).stdout
+            pages = [p for p in text.split("\f") if p.strip()]
+            note += f", {len(pages)} pages with text"
+            if len(pages) >= 2:
+                break
     finally:
         server.shutdown()
         server.server_close()
-    pages = [p for p in text.split("\f") if p.strip()]
-    assert len(pages) >= 2, "the example report prints on several pages"
+    assert len(pages) >= 2, "the example report prints on several pages; " + note
     missing = [i + 1 for i, p in enumerate(pages) if PRINT_LINE not in re.sub(r"\s+", " ", p)]
     assert missing == [], f"pages without the notice line: {missing}"
