@@ -83,6 +83,7 @@ _ENTRIES: Dict[str, Tuple[str, str]] = {
     "gap_reasons.lane_off": ("The prediction lane is off", SPEC),
     "gap_reasons.labels_disagree": ("US labels disagree on whether this compound reaches the brain", PROPOSED),
     "gap_reasons.lane_error": ("A source could not be read, which is not the same as nothing being found", PROPOSED),
+    "gap_reasons.compound_not_in_input": ("This compound has no entry in the inputs of this run", PROPOSED),
     "direction_text.reach_stated": ("A US label states that this compound reaches the brain or cerebrospinal fluid.", SPEC),
     "direction_text.limited_stated": ("A US label states limited entry of this compound into the brain.", SPEC),
     "direction_text.mixed_stated": ("US labels disagree on whether this compound reaches the brain.", SPEC),
@@ -133,22 +134,13 @@ def registry_digest() -> str:
 
 
 def placeholders(key: str) -> List[str]:
-    """The placeholder names of a template, in order of first appearance."""
-    names: List[str] = []
-    for _text, field, _spec, _conv in string.Formatter().parse(TEMPLATES[key]):
-        if field and field not in names:
-            names.append(field)
-    return names
+    """The placeholder names of a template, in order of first appearance (the rule of `genoarch_compounds.templates`, imported, over this table)."""
+    return base_templates.placeholders_in(TEMPLATES, key)
 
 
 def render(key: str, **values: object) -> str:
-    """Fill a registered template. Every placeholder must be given and no extra value may be passed, so a typo cannot pass silently."""
-    if key not in TEMPLATES:
-        raise KeyError(f"unregistered template {key}")
-    wanted = placeholders(key)
-    if sorted(values) != sorted(wanted):
-        raise ValueError(f"template {key} needs exactly {wanted}")
-    return TEMPLATES[key].format(**values)
+    """Fill a registered template under the strict rule of `genoarch_compounds.templates` (imported): every placeholder given, no extra value."""
+    return base_templates.render_from(TEMPLATES, key, **values)
 
 
 def gap_message(source: str, reason: str) -> str:

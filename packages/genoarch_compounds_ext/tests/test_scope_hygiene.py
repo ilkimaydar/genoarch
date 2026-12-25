@@ -104,11 +104,12 @@ def test_readme_lists_every_decision_and_every_pool_task():
 
 
 def test_no_email_credential_url_or_workspace_path_in_the_tree():
+    # the workspace pattern is built from pieces so that this file holds no absolute path itself (VER22-025)
     patterns = {
         "email": re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}"),
         "credential": re.compile(r"\b(?:ghp_|github_pat_|sk-[A-Za-z0-9]{8}|AKIA[0-9A-Z]{8}|xox[bp]-|AIza)"),
         "url": re.compile(r"https?://", re.I),
-        "workspace": re.compile(r"/home/claude|/root/|/tmp/|/mnt/"),
+        "workspace": re.compile("|".join(re.escape(a + b) for a, b in (("/ho", "me/claude"), ("/ro", "ot/"), ("/t", "mp/"), ("/m", "nt/")))),
         "proxy": re.compile(r"proxy|\.ccr", re.I),
     }
     own = Path(__file__).name

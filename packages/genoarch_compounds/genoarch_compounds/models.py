@@ -28,7 +28,8 @@ _DISEASE = re.compile(r"^(MONDO|ORPHA|EFO):[A-Za-z0-9_]+$")  # S11 section 2: di
 class Frozen(BaseModel):
     """Base: immutable, no unknown fields, no echo of rejected input beyond pydantic's own location and reason."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid", str_strip_whitespace=False)
+    # hide_input_in_errors: an error names the field and the rule and never repeats the failing value (VER16-10)
+    model_config = ConfigDict(frozen=True, extra="forbid", str_strip_whitespace=False, hide_input_in_errors=True)
 
 
 def check_date(value: Optional[str]) -> Optional[str]:
@@ -79,7 +80,7 @@ class S09View(Frozen):
     every real S09 output (VER16-08). Only the parts S11 reads are kept, and their own rules (closed words, direction agreement) still apply.
     """
 
-    model_config = ConfigDict(frozen=True, extra="ignore", str_strip_whitespace=False)
+    model_config = ConfigDict(frozen=True, extra="ignore", str_strip_whitespace=False, hide_input_in_errors=True)
 
 
 class S09Modalities(S09View):

@@ -158,7 +158,7 @@ class Intervention(Frozen):
     parent_chembl: Optional[str] = None
     offset: List[int]
 
-    model_config = ConfigDict(frozen=True, extra="forbid", populate_by_name=True)
+    model_config = ConfigDict(frozen=True, extra="forbid", populate_by_name=True, hide_input_in_errors=True)
 
 
 class Outcome(Frozen):
