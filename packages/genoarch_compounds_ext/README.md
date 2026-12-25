@@ -13,10 +13,12 @@ no service is called, and every input is a file or an object that a caller passe
 
 ## Run
 
+From the repository root (the package is not installed; the module run needs the sibling packages it composes on `PYTHONPATH`, which `conftest.py` and the example script set for themselves):
+
 ```
 python -m pytest -q -p no:cacheprovider packages/genoarch_compounds_ext
-python examples/build_goldens.py --check
-python -m genoarch_compounds_ext settings
+python packages/genoarch_compounds_ext/examples/build_goldens.py --check
+PYTHONPATH=packages/genoarch_compounds_ext:packages/genoarch_compounds:packages/genoarch_schema:packages/genoarch_resources:packages/genoarch_prov:packages/genoarch_connectors:packages/genoarch_gov python -m genoarch_compounds_ext settings
 ```
 
 The package tests put the sibling packages on the path through `conftest.py`; nothing needs installing. All fixtures are SYNTHETIC copies of the SB10 example files (each carries the
