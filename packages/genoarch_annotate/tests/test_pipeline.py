@@ -295,19 +295,34 @@ def test_an_outage_of_vep_is_reported_after_retries_and_nothing_is_guessed():
     assert any(v["freq"]["state"] == "COMMON" for v in result["variants"])  # frequency still ran
 
 
-def test_fetch_in_batches_calls_the_source_once_per_batch():
-    class Counting:
+def test_fetch_in_batches_calls_the_source_once_per_batch_and_merges_the_records():
+    class Spy:
+        def __init__(self, inner):
+            self.inner, self.sizes = inner, []
+
+        def lookup(self, keys, build, as_of):
+            self.sizes.append(len(keys))
+            return self.inner.lookup(keys, build, as_of)
+
+    spy = Spy(load_fixture(fixture_text(), "GRCh38")["vep"])
+    known = [variant["id"] for variant in raw_input()["variants"]]
+    keys = known + ["1-%d-A-C" % (100 + i) for i in range(450 - len(known))]
+    result = fetch_in_batches(spy, keys, "GRCh38", "2026-12-23", 200, lambda seconds: None)
+    assert spy.sizes == [200, 200, 50]  # VEP: 200 variants per POST
+    assert result is not None and set(known) <= set(result.records)  # records from the first batch survive the later batches
+
+
+def test_a_source_with_no_release_before_the_date_stops_the_loop_and_answers_none():
+    class Empty:
         def __init__(self):
             self.sizes = []
 
         def lookup(self, keys, build, as_of):
             self.sizes.append(len(keys))
-            return None
 
-    source = Counting()
-    keys = ["1-%d-A-C" % (100 + i) for i in range(450)]
-    fetch_in_batches(source, keys, "GRCh38", None, 200, lambda s: None)
-    assert source.sizes == [200] or source.sizes == [200, 200, 50]  # a source with no release stops the loop at the first batch
+    source = Empty()
+    assert fetch_in_batches(source, ["1-%d-A-C" % (100 + i) for i in range(450)], "GRCh38", None, 200, lambda seconds: None) is None
+    assert source.sizes == [200]
 
 
 # --- provenance ------------------------------------------------------------------------------------------------------------------
