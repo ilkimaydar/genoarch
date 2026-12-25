@@ -5,6 +5,11 @@ SYNTHETIC data only: nothing here is a real person's data.
 
 from __future__ import annotations
 
+import os
+import re
+import subprocess
+import sys
+
 import pytest
 from genoarch_connectors import ReplayTransport
 from genoarch_curation import BridgeInput, PointTables, S03Variant, bridge, score_variants
@@ -19,7 +24,7 @@ from genoarch_evidence_ext import (
     review_output,
 )
 
-from .helpers import AS_OF, accepted_workspace, clock, example_doc, splice_transport
+from .helpers import AS_OF, PACKAGE, accepted_workspace, clock, example_doc, splice_transport
 
 FIXED_AS_OF_MESSAGE = "as_of must be a calendar date written YYYY-MM-DD"
 BAD_AS_OF = ["20260101", "2026-W01-1", "2026-1-1", "2026-01-01T00:00", " 2026-01-01", "typed-by-the-caller-1", ""]
@@ -98,3 +103,18 @@ def test_ver21_013_the_4g_review_output_keeps_the_ledger_entry():
     ws, _ = accepted_workspace()
     at = "2026-12-11T00:00:00Z"
     assert review_output(ws, at, {})["risk_ledger"] == ws.output(at)["risk_ledger"] == {"stage": "4g", "guarantee": "none"}
+
+
+# ---- VER21-021: the command of the README runs as written -------------------------------------------------------------------------------------------
+def test_ver21_021_the_readme_command_runs_as_written_from_the_repository_root_and_prints_the_golden_text():
+    readme = (PACKAGE / "README.md").read_text(encoding="utf-8")
+    found = re.search(r"^ {4}PYTHONPATH=(\S+) \\\n {8}python -m genoarch_evidence_ext\.worked_example (\S+)$", readme, re.M)
+    assert found is not None, "the README shows the PYTHONPATH line before the command"
+    path_value, input_file = found.groups()
+    # Only the PYTHONPATH of the README is given to the child process: the path setup of the test run (conftest) does not help it.
+    env = {"PATH": os.environ.get("PATH", ""), "PYTHONPATH": path_value}
+    done = subprocess.run(
+        [sys.executable, "-m", "genoarch_evidence_ext.worked_example", input_file], cwd=PACKAGE.parents[1], env=env, capture_output=True, timeout=120
+    )
+    assert done.returncode == 0 and done.stderr == b""
+    assert done.stdout == (PACKAGE / "examples" / "example_output.golden.txt").read_bytes()

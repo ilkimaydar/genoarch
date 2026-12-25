@@ -1,7 +1,7 @@
 """The worked example: one invented case through every module of this package, from a JSON input file to a printed text.
 
-Run it from the repository root (the conftest of the tests puts the sibling packages on the path; outside the tests set PYTHONPATH to the package
-directories of the siblings):
+Run it from the repository root with PYTHONPATH set to the package directories of this package and of the siblings it imports (the README shows the whole
+command and a test runs it; the conftest of the tests sets the path for the tests themselves):
 
     python -m genoarch_evidence_ext.worked_example packages/genoarch_evidence_ext/examples/example_input.synthetic.json
 

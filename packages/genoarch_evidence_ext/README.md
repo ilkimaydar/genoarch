@@ -10,9 +10,11 @@ A source whose licence has not been read by a person stays UNVERIFIED and is rea
 
 ## Worked example
 
-Run from the repository root (outside the tests, put the sibling packages of `packages/` on `PYTHONPATH`):
+Run from the repository root with this package and the sibling packages it imports on `PYTHONPATH` (the tests need none of this: their `conftest.py` sets
+the path; a test runs this very command and compares its output with the golden text below):
 
-    python -m genoarch_evidence_ext.worked_example packages/genoarch_evidence_ext/examples/example_input.synthetic.json
+    PYTHONPATH=packages/genoarch_evidence_ext:packages/genoarch_curation:packages/genoarch_evidence:packages/genoarch_review:packages/genoarch_resources:packages/genoarch_connectors:packages/genoarch_interop:packages/genoarch_prov:packages/genoarch_schema:packages/genoarch_gov \
+        python -m genoarch_evidence_ext.worked_example packages/genoarch_evidence_ext/examples/example_input.synthetic.json
 
 The input, `examples/example_input.synthetic.json`, is built by `examples/make_example.py`; it carries `synthetic_notice` and every value in it is invented.
 The text below is `examples/example_output.golden.txt`; a test compares the command's output with it byte for byte.
