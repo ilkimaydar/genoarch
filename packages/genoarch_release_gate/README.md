@@ -16,7 +16,7 @@ The package opens no connection, reads no clock and uses no random number. Dates
 | 2 Golden schema and compare | SL10/2 | BUILT_IN_R12, leftover built | the same approval default. The abstention map stays partial until the owner picks the open pairs (V01 F15, theme TH13). |
 | 3 T1 runner | SL10/3 | BUILT_IN_R12 | no change. Bindings for further spec folders are NOT BUILT: each needs that spec's own scripts read first. |
 | 5 T3 replay and R0 integrity | SL10/5 | BUILT (`t3.py`) | replay wiring by injection, the `S08-a` measurement, the R0 integrity check. |
-| 6 Release-note generator | SL10/6 | BUILT (`release_notes.py`) | every section of the notes, with the lint. The approved notice text (A9) is a parameter; none is built in. |
+| 6 Release-note generator | SL10/6 | BUILT (`release_notes.py`) | every section of the notes, with the lint; the Changed section has one line per changed pin (a stage version or model revision is listed when the caller carries it as a pin). The approved notice text (A9) is a parameter; none is built in. |
 | 8 Leakage guard, overlap library | SL10/8 | BUILT (`overlap.py`) | overlap flags, strata, the within-disease contrast, per-stratum ECE, the record builder, the quote decision (D-SL10-4, D-SL10-2). |
 | 10 Model and index registry | SL10/10 | BUILT (`model_registry.py`), LICENCE flag | versions, aliases, lineage, promotion and rollback rules, the first entry. |
 | 13 Phase B targets and event corpus | SL10/13 | BUILT (`phase_b.py`), LICENCE flag | seven target rows, the corpus builder, the readiness table. |

@@ -108,6 +108,26 @@ def test_fallback_rows_appear_under_changed_and_user_items_come_first():
     assert changed.index("First.") < changed.index("S01-A5: the fallback ships (margin gate).")
 
 
+def test_the_changed_section_has_one_line_for_each_changed_pin_and_none_for_the_others():
+    text = render_release_notes(
+        notes_input(pins_before={"hpo": "release A", "same": "1", "gone": "7"}, pins_after={"hpo": "release B", "same": "1", "new": "2"})
+    )
+    changed = text.split("## Changed")[1].split("## Deprecated")[0]
+    assert "- Pin hpo: release A to release B." in changed
+    assert "- Pin gone: removed (it was 7)." in changed and "- Pin new: added at 2." in changed
+    assert "Pin same" not in changed
+    assert changed.count("- Pin ") == 3
+
+
+def test_no_pin_change_gives_no_pin_line_and_the_caller_lines_stay_first():
+    text = render_release_notes(notes_input(pins_before=PINS, pins_after=PINS, changes={"Changed": ["First."]}))
+    changed = text.split("## Changed")[1].split("## Deprecated")[0]
+    assert "- Pin " not in changed and "- First." in changed
+    moved = render_release_notes(notes_input(changes={"Changed": ["First."]}))
+    section = moved.split("## Changed")[1].split("## Deprecated")[0]
+    assert section.index("- First.") < section.index("- Pin hpo:")
+
+
 def test_pins_table_lists_the_union_and_marks_absent_pins():
     text = render_release_notes(notes_input(pins_before={"gone": "1"}, pins_after={"new": "2"}))
     table = text.split("## Pins")[1].split("## Evaluation labels")[0]

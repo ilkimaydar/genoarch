@@ -2,9 +2,6 @@
   "changes": {
     "Added": [
       "Reference case SYN-ABS-01 for the no-measured-actives abstention."
-    ],
-    "Changed": [
-      "Phenotype ontology release A to release B (version and date are shown; the content is not altered)."
     ]
   },
   "description": "One invented release candidate that touches every part of the package. Nothing here comes from a real run or a real person.",

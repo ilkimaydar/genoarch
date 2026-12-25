@@ -90,7 +90,7 @@ Not compared (the case or field is missing from one manifest): N-003.
 
 ## Changed
 
-- Phenotype ontology release A to release B (version and date are shown; the content is not altered).
+- Pin hpo: release A (synthetic) to release B (synthetic).
 - S01-A5: the fallback ships (margin-threshold gate ships).
 
 ## Deprecated

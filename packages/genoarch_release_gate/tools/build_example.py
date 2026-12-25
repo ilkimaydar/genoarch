@@ -235,10 +235,7 @@ def build() -> dict:
         "pins_after": {"hpo": "release B (synthetic)", "phenopacket_store": "0.1.27"},
         "hpo": {"version": "release B (synthetic)", "date": "2026-11-01"},
         "ruo_notice": None,
-        "changes": {
-            "Added": ["Reference case SYN-ABS-01 for the no-measured-actives abstention."],
-            "Changed": ["Phenotype ontology release A to release B (version and date are shown; the content is not altered)."],
-        },
+        "changes": {"Added": ["Reference case SYN-ABS-01 for the no-measured-actives abstention."]},
         "earlier_releases": [
             {"release_id": "R1-rc1-SYNTHETIC", "date": "2026-12-20", "yanked": True, "reason": "a reference case changed without an attribution"},
             {"release_id": "R1-rc2-SYNTHETIC", "date": "2026-12-23", "yanked": False, "reason": None},

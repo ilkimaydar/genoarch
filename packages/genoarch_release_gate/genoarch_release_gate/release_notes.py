@@ -71,6 +71,21 @@ def _changed_pins(before: Mapping[str, str], after: Mapping[str, str]) -> list[s
     return sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
 
 
+def _pin_changes(before: Mapping[str, str], after: Mapping[str, str]) -> list[str]:
+    """One plain line for each pin that was added, removed or moved (the notes are generated from the pin diff, SL10 section 4.2). A pin that did not
+    change gets no line. Stage versions and model revisions are listed here when the caller carries them as pins."""
+    lines = []
+    for name in _changed_pins(before, after):
+        old, new = before.get(name), after.get(name)
+        if old is None:
+            lines.append(f"Pin {name}: added at {new}.")
+        elif new is None:
+            lines.append(f"Pin {name}: removed (it was {old}).")
+        else:
+            lines.append(f"Pin {name}: {old} to {new}.")
+    return lines
+
+
 def _status_line(inp: NotesInput) -> str:
     verdict = inp.verdict.verdict
     status = {
@@ -179,8 +194,9 @@ def render_release_notes(inp: NotesInput, settings: GateSettings = DEFAULT_SETTI
     lines += [_status_line(inp), "", "## In plain words", "", _plain_words(inp, moved_count), ""]
     lines += moved_lines
     auto_changed = [f"{r.criterion_id}: the fallback ships" + (f" ({r.note})" if r.note else "") + "." for r in inp.verdict.rows if r.status == "FALLBACK"]
+    pin_lines = _pin_changes(inp.pins_before, inp.pins_after)
     for section in SECTIONS:
-        items = list(inp.changes.get(section, ())) + (auto_changed if section == "Changed" else [])
+        items = list(inp.changes.get(section, ())) + (pin_lines + auto_changed if section == "Changed" else [])
         lines += [f"## {section}", ""] + _bullets(items) + [""]
     lines += _not_run(inp, max_not_run) + _pins(inp) + _labels(inp, settings) + _earlier(inp)
     return "\n".join(lines).rstrip("\n") + "\n"
