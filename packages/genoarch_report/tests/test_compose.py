@@ -61,11 +61,20 @@ def s05_only(s05):
     return "candidate" if carry and why in ("below_threshold", "calibration_void") else "abstained"
 
 
+# S17 section 4.2, written out here and not imported: an oracle built from the constants it tests cannot fail when a constant is wrong (VER14-F03).
+S06_LOWERS = frozenset({"implausible"})
+S07_LOWERS = frozenset({"contradicted", "discordant"})
+
+
 def expected(s05, s06, s07):
     ceiling = s05_only(s05)
-    if ceiling == "answered" and (s06 in DOWNGRADE_S06 or s07 in DOWNGRADE_S07):
+    if ceiling == "answered" and (s06 in S06_LOWERS or s07 in S07_LOWERS):
         return "candidate"
     return ceiling
+
+
+def test_the_downgrade_sets_are_the_ones_the_spec_names():
+    assert DOWNGRADE_S06 == S06_LOWERS and DOWNGRADE_S07 == S07_LOWERS
 
 
 COMBINATIONS = list(itertools.product(S05_STATES, S06_STATES, S07_STATES))
