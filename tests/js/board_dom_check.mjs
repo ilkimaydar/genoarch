@@ -343,6 +343,15 @@ test("the count line is a polite status region and so is the page's live line", 
   assert.match(p.$("#bd-live").textContent, /^Board loaded\. 8 synthetic cards: 1 Answered, 1 Out of date, 1 Declined to answer, 1 Ready, 1 Not allowed, 1 Error, 1 Running, 1 Replaced by a newer run\. Preview: connected to nothing\. Showing 174 of 174 messages\.$/);
 });
 
+test("no two landmarks of one kind share a name: the section of a table and the scroll region inside it are named apart (V17-IMP35-003)", () => {
+  const p = boot();
+  const nameOf = (e) => (e.getAttribute("aria-labelledby") ? e.getAttribute("aria-labelledby").split(/\s+/).map((id) => p.doc.getElementById(id).textContent).join(" ") : e.getAttribute("aria-label") || "").trim().toLowerCase();
+  const keys = p.$$("section[aria-labelledby], [role=region][aria-label], nav[aria-label], [role=search][aria-label]").map((e) => `${e.tagName === "NAV" ? "navigation" : e.getAttribute("role") === "search" ? "search" : "region"}|${nameOf(e)}`);
+  assert.ok(keys.length >= 20, `only ${keys.length} landmarks found`);
+  assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i), []);
+  assert.equal(p.$("#bd-roadmap .bd-scroll").getAttribute("aria-label"), "Steps and roadmap status, table");
+});
+
 test("the filter controls have visible labels, the table has a caption and column headers, and the scroll region is focusable and named", () => {
   const p = boot();
   assert.equal(p.doc.querySelector("label[for='bd-q']").textContent, "Search the messages");

@@ -363,7 +363,7 @@
     // ---- roadmap table
     const road = h("section", { id: "bd-roadmap", "aria-labelledby": "bd-road-title", tabindex: "-1" }, [h("h2", { id: "bd-road-title", text: "Steps and roadmap status" })]);
     road.appendChild(h("p", { class: "bd-note", text: data.roadmap.caveat }));
-    road.appendChild(scroller("Steps and roadmap status", table("Every step of the roadmap, its status there and whether this page connects to it. Source: web/data/roadmap.json, as of " + data.roadmap.as_of + ".",
+    road.appendChild(scroller("Steps and roadmap status, table", table("Every step of the roadmap, its status there and whether this page connects to it. Source: web/data/roadmap.json, as of " + data.roadmap.as_of + ".",
       ["Step", "Name", "Roadmap status", "Release", "Connected to this page"], data.steps.map(function (s) {
         return h("tr", { "data-step": s.id }, [h("th", { scope: "row", text: s.id }), h("td", { text: s.name }), h("td", { text: s.status + (s.detail ? " (" + s.detail + ")" : "") }), h("td", { text: s.release }), h("td", {}, [h("span", { class: "bd-nc", text: "No" })])]);
       }))));
