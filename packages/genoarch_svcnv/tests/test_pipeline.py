@@ -244,8 +244,10 @@ def test_dropped_records_and_unbuilt_kinds_make_the_verdict_partial_and_are_repo
 
 
 def test_nothing_usable_is_partial_not_complete():
+    # VER11-013: nothing usable used to return "partial" with no reason; it now abstains with a reason (still never "complete"; see test_no_calls_abstains.py)
     out = variant(files={"synthetic_sv.vcf": vcf(row(filt="q10"))})
-    assert out["events"] == [] and out["verdict"] == "partial" and out["shortlist"] == []
+    assert out["events"] == [] and out["verdict"] == "abstained" and out["verdict"] != "complete" and out["shortlist"] == []
+    assert [a["code"] for a in out["abstentions"]] == ["NO_CALLS"]
 
 
 def test_breakend_pair_becomes_one_complex_event():

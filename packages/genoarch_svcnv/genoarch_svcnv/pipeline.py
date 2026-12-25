@@ -20,7 +20,7 @@ from genoarch_interop import parse_key
 
 from .abstain import make_abstention
 from .bins import class_bin, direction, size_bin, stratum
-from .constants import BUILT_FILE_KINDS, COMPLEX_REARRANGEMENT, LABEL, RUO_NOTICE, SEXCHROMS, STAGE, TABLE_VERSION
+from .constants import BUILT_FILE_KINDS, COMPLEX_REARRANGEMENT, LABEL, NO_CALLS, RUO_NOTICE, SEXCHROMS, STAGE, TABLE_VERSION
 from .dosage import AsOfRefused, DosageSnapshot, RecurrentTable, SnapshotRef, direction_consistent, dosage_flags, resolve_snapshot
 from .evidence import build_evidence
 from .freq import FrequencySource, frequency_state
@@ -197,7 +197,9 @@ def analyse(
             if not gate.allowed:
                 abstentions.append(make_abstention("LICENCE_DENIED", resource=item.resource_id, reason=gate.reason))
                 optional[slot] = None
-    if core_denied:
+    if not ingest.calls:  # header only, every record dropped, or only files of a kind not built: nothing to assess (VER11-013)
+        abstentions.append(make_abstention(NO_CALLS))
+    if core_denied or not ingest.calls:
         return _empty_output(inp, "abstained", abstentions, qc, [])
     frequency, recurrent = optional["frequency"], optional["recurrent"]
     resources = [

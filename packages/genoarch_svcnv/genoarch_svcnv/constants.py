@@ -106,6 +106,7 @@ SEX_UNRESOLVED = "SEX_UNRESOLVED"
 LICENCE_DENIED = "LICENCE_DENIED"
 BUILD_UNDETERMINED = "BUILD_UNDETERMINED"  # S02 §7 ("S02's BUILD_UNDETERMINED also applies", S20 §5); its A10 reason is a PICK
 ASOF_UNSATISFIABLE = "ASOF_UNSATISFIABLE"  # S13's code (genoarch_interop.CODE_REASONS); S20 §6 only says the resolver refuses: reuse, UNVERIFIED
+NO_CALLS = "NO_CALLS"  # PICK (VER11-013): S20 §5 names no code for a file set that yields no call; A10 §2.3 lists the reason no_evidence_found
 # code -> (A10 reason, source). The first four are S20 §5's table; the others are PICKs that reuse an existing reason.
 CODE_REASONS = {
     TIER_UNSTABLE: ("below_threshold", "S20 §5"),
@@ -114,6 +115,7 @@ CODE_REASONS = {
     LICENCE_DENIED: ("licence_forbids", "S20 §5"),
     BUILD_UNDETERMINED: ("input_out_of_domain", "PICK (S02 §7 states no A10 reason)"),
     ASOF_UNSATISFIABLE: ("input_out_of_domain", "genoarch_interop CODE_REASONS (S13 §6); S20 §6 names no code"),
+    NO_CALLS: ("no_evidence_found", "PICK (VER11-013; A10 §2.3 reason list, UNVERIFIED as a decision)"),
 }
 MESSAGES = {  # S20 §5 (verbatim wording, placeholders in braces) and S02 §7 for BUILD_UNDETERMINED
     TIER_UNSTABLE: "The class changes within this call's breakpoint uncertainty ({tiers}), so no single class was issued. Points range from {lo} to {hi}.",
@@ -125,6 +127,10 @@ MESSAGES = {  # S20 §5 (verbatim wording, placeholders in braces) and S02 §7 f
     LICENCE_DENIED: "{resource} was not used: {reason}.",
     BUILD_UNDETERMINED: "The genome build of this file could not be established: {reason}. No variants were passed to the next step.",
     ASOF_UNSATISFIABLE: "No dosage snapshot dated on or before {as_of} exists, so no class was issued for this date.",
+    NO_CALLS: (
+        "No structural-variant or copy-number call reached scoring, so no event was assessed. This is not evidence that the sample has no structural variant: "
+        "the file may be empty, filtered, or of a kind this step does not read."
+    ),
 }
 # resolves_with actions are lower-case tokens (genoarch_schema.ResolveWith); the closed list was not read (UNVERIFIED), the tokens are PICKs.
 RESOLVES = {
@@ -134,6 +140,8 @@ RESOLVES = {
     LICENCE_DENIED: ({"action": "licence_decision", "text": "a licence decision"},),  # S20 §5 table
     BUILD_UNDETERMINED: ({"action": "declare_build", "text": "declare the build (tier capped at B)"},),  # S02 §7 table
     ASOF_UNSATISFIABLE: ({"action": "choose_later_asof", "text": "choose a later as-of date"},),  # token appears in genoarch_schema KNOWN_RESOLVE_ACTIONS
+    # NO_CALLS: both the token and the sentence are PICKs (VER11-013)
+    NO_CALLS: ({"action": "supply_calls", "text": "supply a call file with at least one structural-variant or copy-number record that passes the filters"},),
 }
 
 # --- licence policy (S20 §3), used by the gate in licence.py -------------------------------------------------------------------------------------

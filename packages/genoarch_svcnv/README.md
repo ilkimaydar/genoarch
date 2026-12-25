@@ -132,6 +132,7 @@ normalisation, `convert_to_abstention`), `genoarch_prov` (`ProvenanceLog`, `veri
 | `S20_worked_example.synthetic.json`, `output.handoffs.to_S03` vs S20 §2 | a single sentence string | a list of objects (`event`, `variant`, `gene`, `from_model`, `relabel`, `flag`) |
 | same file, `input.pedigree` vs S20 §2 `pedigree?: PED` | prose: "trio; proband affected, ..." | a roles map to sample names (shim) |
 | same file, `abstentions[].resolves_with[].action` vs `genoarch_schema.ResolveWith` | free text | a lower-case token plus `text`; the platform's closed token list was not read (UNVERIFIED) |
+| S20 §5 abstention table vs a file set that yields no call | four codes, none for an empty result | `NO_CALLS` with the A10 reason `no_evidence_found` (a PICK, UNVERIFIED as a decision, VER11-013): header-only, all-dropped or only unbuilt kinds give verdict `abstained`, not `partial` |
 | same file, `risk_ledger.stratum` | one string | `strata`, a list with an event count each, because a run holds several strata |
 | S20 §4.1 "Merging callers is upstream" vs the task brief | merging is upstream of S20 | callers are merged here at overlap 0.8 (the task asks for it); if upstream also merges, the second pass finds nothing to merge |
 
