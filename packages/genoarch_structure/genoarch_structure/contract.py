@@ -61,7 +61,7 @@ ConfidenceFlag = Literal[
 class Base(BaseModel):
     """Every contract model rejects unknown fields and is immutable."""
 
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    model_config = ConfigDict(hide_input_in_errors=True, extra="forbid", frozen=True)
 
 
 # ---------------------------------------------------------------- input
