@@ -1,0 +1,80 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "what_this_is": "One invented case for the worked example in the README: a note with a name, a date and a phone number, and a Phenopacket-shaped profile that no reference record matches at ladder level g0.",
+  "request": {
+    "case_id": "case_synth00201",
+    "texts": [
+      {
+        "id": "note_1",
+        "lang": "en",
+        "text": "Pat Testcase was seen on 2026-03-14, phone 555-0100. Global developmental delay with seizures and a small head."
+      }
+    ],
+    "dest": {
+      "step": "E3",
+      "service": "platform_worker",
+      "payload": "hpo+gene"
+    },
+    "gov": {
+      "governance_id": "gov_synth00201",
+      "record_version": 1,
+      "governance_hash": "6099c482dca0341ea442cd68ce0a256734a5781ade727fe8c587bbdf3ec7b207",
+      "data_class": "C2",
+      "deid_method": "limited_data_set",
+      "deployment_kind": "institution_hosted",
+      "egress_ceiling": "E3",
+      "processors_allowed": [
+        "platform_worker"
+      ],
+      "generative_model_use": "none",
+      "contains": {
+        "genotype_data": false,
+        "phenotype_terms": true,
+        "free_text": true,
+        "dates": true,
+        "images": false,
+        "family_members": true,
+        "includes_minors": true
+      },
+      "reid_tau": 0.05
+    },
+    "fields": {
+      "phenopacket": {
+        "id": "PP-SYNTH-0001",
+        "subject": {
+          "id": "SYN-SUBJ-0001"
+        },
+        "phenotypicFeatures": [
+          {
+            "type": {
+              "id": "HP:0001263"
+            }
+          },
+          {
+            "type": {
+              "id": "HP:0001250"
+            }
+          },
+          {
+            "type": {
+              "id": "HP:0000252"
+            }
+          }
+        ],
+        "interpretations": [
+          {
+            "diagnosis": {
+              "genomicInterpretations": [
+                {
+                  "gene": {
+                    "symbol": "KMT2D"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
