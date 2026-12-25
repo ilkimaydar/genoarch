@@ -1,0 +1,288 @@
+{
+ "_label": "SYNTHETIC expected output of the 7d reference engine, verified by hand and against scipy beta quantiles (s_lo, f_hi).",
+ "synthetic": true,
+ "calibrated": [
+  {
+   "candidate_id": "c01",
+   "outcome": "hit",
+   "label": "corroborated",
+   "strength": "strong",
+   "lr": 18.7,
+   "calibrated": true,
+   "code": null,
+   "discriminates_gene": true
+  },
+  {
+   "candidate_id": "c02",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "SCOPE",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c03",
+   "outcome": "hit",
+   "label": "corroborated",
+   "strength": "moderate",
+   "lr": 13.02,
+   "calibrated": true,
+   "code": null,
+   "discriminates_gene": false
+  },
+  {
+   "candidate_id": "c04",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": true,
+   "code": "POWER",
+   "discriminates_gene": true
+  },
+  {
+   "candidate_id": "c05",
+   "outcome": "hit",
+   "label": "corroborated",
+   "strength": "moderate",
+   "lr": 4.3,
+   "calibrated": false,
+   "code": null,
+   "discriminates_gene": true
+  },
+  {
+   "candidate_id": "c06",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "NOSIG",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c07",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "NOSIG",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c08",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "PLATFORM",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c09",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "TISSUE",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c10",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "REF",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c11",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "QC",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c12",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "VERSION",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c13",
+   "outcome": "no_hit",
+   "label": "contradicted",
+   "strength": "supporting",
+   "lr": 0.133,
+   "calibrated": true,
+   "code": null,
+   "discriminates_gene": true
+  },
+  {
+   "candidate_id": "c14",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "ROW",
+   "discriminates_gene": null
+  }
+ ],
+ "v1": [
+  {
+   "candidate_id": "c01",
+   "outcome": "hit",
+   "label": "corroborated",
+   "strength": "moderate",
+   "lr": 4.3,
+   "calibrated": false,
+   "code": null,
+   "discriminates_gene": true
+  },
+  {
+   "candidate_id": "c02",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "SCOPE",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c03",
+   "outcome": "hit",
+   "label": "corroborated",
+   "strength": "moderate",
+   "lr": 4.3,
+   "calibrated": false,
+   "code": null,
+   "discriminates_gene": false
+  },
+  {
+   "candidate_id": "c04",
+   "outcome": "no_hit",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "UNCAL",
+   "discriminates_gene": true
+  },
+  {
+   "candidate_id": "c05",
+   "outcome": "hit",
+   "label": "corroborated",
+   "strength": "moderate",
+   "lr": 4.3,
+   "calibrated": false,
+   "code": null,
+   "discriminates_gene": true
+  },
+  {
+   "candidate_id": "c06",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "NOSIG",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c07",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "NOSIG",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c08",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "PLATFORM",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c09",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "TISSUE",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c10",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "REF",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c11",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "QC",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c12",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "VERSION",
+   "discriminates_gene": null
+  },
+  {
+   "candidate_id": "c13",
+   "outcome": "no_hit",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "UNCAL",
+   "discriminates_gene": true
+  },
+  {
+   "candidate_id": "c14",
+   "outcome": "not_testable",
+   "label": "uninformative",
+   "strength": "none",
+   "lr": 1.0,
+   "calibrated": false,
+   "code": "ROW",
+   "discriminates_gene": null
+  }
+ ]
+}

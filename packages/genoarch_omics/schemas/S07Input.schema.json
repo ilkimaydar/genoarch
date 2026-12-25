@@ -1,0 +1,429 @@
+{
+  "$defs": {
+    "Candidate": {
+      "additionalProperties": false,
+      "description": "S07 section 2 `Candidate`: one per S05 hypothesis that carries a variant.",
+      "properties": {
+        "expected_fc": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "maximum": 1.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Fc"
+        },
+        "gene_symbol": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$",
+          "title": "Gene Symbol",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "mechanism": {
+          "enum": [
+            "LoF_NMD",
+            "LoF_other",
+            "splice",
+            "dosage",
+            "GoF_DN",
+            "unknown"
+          ],
+          "title": "Mechanism",
+          "type": "string"
+        },
+        "prior": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Prior",
+          "type": "number"
+        },
+        "s04_bin": {
+          "anyOf": [
+            {
+              "enum": [
+                "low",
+                "mid",
+                "high"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "S04 Bin"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "pattern": "^([A-Za-z0-9_.]{1,32}:g\\.[0-9]+[ACGTN>_a-z0-9]{1,64}|[0-9XYM]{1,2}-[0-9]+-[ACGT]+-[ACGT]+)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant"
+        }
+      },
+      "required": [
+        "id",
+        "gene_symbol",
+        "prior",
+        "mechanism"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "Lane": {
+      "additionalProperties": false,
+      "description": "S07 section 2 `Lane`: one assay lane of the researcher's pipeline. `pipeline` holds exactly tool, version and params_sha256.",
+      "properties": {
+        "lane": {
+          "enum": [
+            "expression",
+            "splicing",
+            "allelic",
+            "protein",
+            "metabolite"
+          ],
+          "title": "Lane",
+          "type": "string"
+        },
+        "pipeline": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Pipeline",
+          "type": "object"
+        },
+        "qc": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,47}$": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "title": "Qc",
+          "type": "object"
+        },
+        "reference": {
+          "$ref": "#/$defs/Reference"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/LaneRow"
+          },
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "lane",
+        "pipeline",
+        "reference",
+        "qc",
+        "rows"
+      ],
+      "title": "Lane",
+      "type": "object"
+    },
+    "LaneRow": {
+      "additionalProperties": false,
+      "description": "S07 section 2 `LaneRow`: one pre-specified (candidate, lane) test. `p` is the raw p-value, not adjusted.",
+      "properties": {
+        "alt": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alt"
+        },
+        "candidate_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "depth": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depth"
+        },
+        "effect": {
+          "title": "Effect",
+          "type": "number"
+        },
+        "mu": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mu"
+        },
+        "p": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "P",
+          "type": "number"
+        },
+        "phi": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phi"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "p",
+        "effect"
+      ],
+      "title": "LaneRow",
+      "type": "object"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "description": "S07 section 2 `Reference`: the cohort a lane's outlier model was fitted on. `sha256` is a digest (or the word SYNTHETIC in examples).",
+      "properties": {
+        "annotation": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Annotation",
+          "type": "string"
+        },
+        "build": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Build",
+          "type": "string"
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "pattern": "^10\\.[0-9]{4,9}/[^\\s]{1,100}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doi"
+        },
+        "kind": {
+          "enum": [
+            "byo",
+            "public"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "library": {
+          "enum": [
+            "polyA",
+            "ribodepleted"
+          ],
+          "title": "Library",
+          "type": "string"
+        },
+        "licence_class": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "title": "Licence Class",
+          "type": "string"
+        },
+        "n_ref": {
+          "minimum": 0,
+          "title": "N Ref",
+          "type": "integer"
+        },
+        "paired": {
+          "title": "Paired",
+          "type": "boolean"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "sha256": {
+          "pattern": "^([0-9a-f]{64}|SYNTHETIC)$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "strand": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Strand",
+          "type": "string"
+        },
+        "tissue": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Tissue",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "kind",
+        "n_ref",
+        "sha256",
+        "licence_class",
+        "build",
+        "annotation",
+        "strand",
+        "paired",
+        "library",
+        "tissue"
+      ],
+      "title": "Reference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "S07 section 2 `S07Input`.",
+  "properties": {
+    "alpha": {
+      "default": 0.05,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Alpha",
+      "type": "number"
+    },
+    "assay_date": {
+      "format": "date",
+      "title": "Assay Date",
+      "type": "string"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/Candidate"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "case_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "contradict_power": {
+      "default": 0.8,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Contradict Power",
+      "type": "number"
+    },
+    "gate_power": {
+      "default": 0.5,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Gate Power",
+      "type": "number"
+    },
+    "knowledge_asof": {
+      "format": "date",
+      "title": "Knowledge Asof",
+      "type": "string"
+    },
+    "lanes": {
+      "items": {
+        "$ref": "#/$defs/Lane"
+      },
+      "title": "Lanes",
+      "type": "array"
+    },
+    "lr_cap": {
+      "default": 18.7,
+      "exclusiveMinimum": 1.0,
+      "title": "Lr Cap",
+      "type": "number"
+    },
+    "nota_prior": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Nota Prior",
+      "type": "number"
+    },
+    "tissue": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+      "title": "Tissue",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "knowledge_asof",
+    "assay_date",
+    "tissue",
+    "candidates",
+    "nota_prior"
+  ],
+  "title": "S07Input",
+  "type": "object"
+}

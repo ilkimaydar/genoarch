@@ -1,0 +1,52 @@
+{
+ "_synthetic": true,
+ "_label": "SYNTHETIC, not real calibration. The cell counts and the power map are the invented numbers of the S07 worked example (s07_worked_example.py); the release flag is on only so that the example can show a contradiction.",
+ "version": "syn-cal-0.1",
+ "released": true,
+ "n_min": 30,
+ "power_steps": [
+  {
+   "min_model_power": 0.95,
+   "calibrated_lower": 0.93
+  },
+  {
+   "min_model_power": 0.8,
+   "calibrated_lower": 0.78
+  },
+  {
+   "min_model_power": 0.5,
+   "calibrated_lower": 0.45
+  },
+  {
+   "min_model_power": 0.0,
+   "calibrated_lower": 0.0
+  }
+ ],
+ "cells": [
+  {
+   "cell_id": "expr|LoF_NMD|cultured_fibroblast",
+   "xs": 34,
+   "ns": 40,
+   "xf": 3,
+   "nf": 200,
+   "sources_published_at": "2022-06-01"
+  },
+  {
+   "cell_id": "splice|splice|cultured_fibroblast|s04_high",
+   "xs": 27,
+   "ns": 30,
+   "xf": 4,
+   "nf": 120,
+   "sources_published_at": "2022-06-01",
+   "power_cal_lo_fixed": 0.93
+  },
+  {
+   "cell_id": "allelic|LoF_NMD|cultured_fibroblast",
+   "xs": 30,
+   "ns": 40,
+   "xf": 2,
+   "nf": 200,
+   "sources_published_at": "2022-06-01"
+  }
+ ]
+}

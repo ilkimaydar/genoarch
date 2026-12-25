@@ -1,0 +1,36 @@
+{
+  "_label": "SYNTHETIC. Invented case; no real person, gene result or sample. Row 7d, results mode: candidate-level rows only.",
+  "synthetic": true,
+  "case_id": "SYN-0043",
+  "knowledge_asof": "2026-12-23",
+  "assay_date": "2026-11-02",
+  "candidates": [
+    {"id": "c01", "gene_symbol": "GENEA", "mechanism": "LoF_NMD"},
+    {"id": "c02", "gene_symbol": "GENEA", "mechanism": "GoF_DN"},
+    {"id": "c03", "gene_symbol": "GENEB1", "mechanism": "LoF_other"},
+    {"id": "c04", "gene_symbol": "GENEC", "mechanism": "LoF_NMD"},
+    {"id": "c05", "gene_symbol": "GENED", "mechanism": "LoF_other"},
+    {"id": "c06", "gene_symbol": "GENEE", "mechanism": "LoF_NMD"},
+    {"id": "c07", "gene_symbol": "GENEH", "mechanism": "LoF_NMD"},
+    {"id": "c08", "gene_symbol": "GENEF", "mechanism": "LoF_NMD"},
+    {"id": "c09", "gene_symbol": "GENEG", "mechanism": "LoF_NMD"},
+    {"id": "c10", "gene_symbol": "GENEI", "mechanism": "LoF_NMD"},
+    {"id": "c11", "gene_symbol": "GENEJ", "mechanism": "LoF_NMD"},
+    {"id": "c12", "gene_symbol": "GENEK", "mechanism": "LoF_NMD"},
+    {"id": "c13", "gene_symbol": "GENEL", "mechanism": "LoF_NMD"},
+    {"id": "c14", "gene_symbol": "GENEM2", "mechanism": "LoF_NMD"}
+  ],
+  "rows": [
+    {"signature_id": "SIG-SYN-A", "classifier": "clf-syn-1.0", "platform": "array_epic", "tissue": "whole_blood", "call": "match", "n_reference_controls": 60, "qc_pass": true, "sex_concordant": true},
+    {"signature_id": "SIG-SYN-B", "classifier": "clf-syn-1.0", "platform": "array_epic", "tissue": "whole_blood", "call": "match", "n_reference_controls": 60, "qc_pass": true, "sex_concordant": true},
+    {"signature_id": "SIG-SYN-C", "classifier": "clf-syn-1.0", "platform": "array_epic", "tissue": "whole_blood", "call": "no_match", "n_reference_controls": 60, "qc_pass": true, "sex_concordant": true},
+    {"signature_id": "SIG-SYN-D", "classifier": "clf-syn-1.0", "platform": "array_epic", "tissue": "whole_blood", "call": "match", "n_reference_controls": 60, "qc_pass": true, "sex_concordant": true},
+    {"signature_id": "SIG-SYN-E", "classifier": "clf-syn-1.0", "platform": "array_epic", "tissue": "whole_blood", "call": "match", "n_reference_controls": 60, "qc_pass": true, "sex_concordant": true},
+    {"signature_id": "SIG-SYN-F", "classifier": "clf-syn-1.0", "platform": "ont", "tissue": "whole_blood", "call": "match", "n_reference_controls": 60, "qc_pass": true, "sex_concordant": true},
+    {"signature_id": "SIG-SYN-G", "classifier": "clf-syn-1.0", "platform": "array_epic", "tissue": "fibroblast", "call": "match", "n_reference_controls": 60, "qc_pass": true, "sex_concordant": true},
+    {"signature_id": "SIG-SYN-I", "classifier": "clf-syn-1.0", "platform": "array_epic", "tissue": "whole_blood", "call": "match", "n_reference_controls": 0, "qc_pass": true, "sex_concordant": true},
+    {"signature_id": "SIG-SYN-J", "classifier": "clf-syn-1.0", "platform": "array_epic", "tissue": "whole_blood", "call": "match", "n_reference_controls": 60, "qc_pass": true, "sex_concordant": false},
+    {"signature_id": "SIG-SYN-K", "classifier": "clf-syn-9.9", "platform": "array_epic", "tissue": "whole_blood", "call": "match", "n_reference_controls": 60, "qc_pass": true, "sex_concordant": true},
+    {"signature_id": "SIG-SYN-L", "classifier": "clf-syn-1.0", "platform": "array_epic", "tissue": "whole_blood", "call": "no_match", "n_reference_controls": 60, "qc_pass": true, "sex_concordant": true}
+  ]
+}
