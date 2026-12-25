@@ -65,7 +65,7 @@ What each line shows:
 | `contract` | `contract_table`, `freeze_record`, `freeze_text`, `load_frozen`, `check_freeze`, `check_r1`, `check_r2`, `a10_registration`, `registration_text` | S05-T1 |
 | `pins` | `pin_bytes`, `verify_pin`, `resolve_asof`, `resource_pins`, `build_crosswalk`, `s05_resources` | S05-T2 |
 | `gateplan` | `default_plan`, `plan_digest`, `PlanLedger`, `plan_status`, `resplit_check`, `a2_decision` | S05-T8 |
-| `wording` | `lint`, `guard`, `quote_label`, `with_vcf_ask`, `message_register`, `wording_review`, `render_next_evidence`, `mapping_problems`, `emitted_hits` | S05-T10 |
+| `wording` | `lint`, `guard`, `quote_label`, `v21_assumed`, `with_vcf_ask`, `message_register`, `wording_review`, `render_next_evidence`, `mapping_problems`, `emitted_hits` | S05-T10 |
 | `sidecar` | `parse_hpoa`, `build_sidecar`, `rows_for_sources`, `iea_effect` | SB5-01 |
 | `producers` | `candidates_from_s07`, `candidates_from_s16`, `candidates_from_s19`, `candidates_from_resolves_with`, `candidates_from_s01_export` | SB5-07 |
 | `handoff` | `rank_with_defaults`, `route_to_s08` | SB5-08 |
@@ -93,6 +93,7 @@ Each row names the setting that switches it. One test per switchable row shows t
 | SB5-D6 | upload now; snapshot or proxy later; no live lookup | `mavedb_path` |
 | SB5-D7 | count re-runs and warn; no alpha spending | `looks_policy` |
 | SB5-D8 | the sidecar is a second file; the S01 index is untouched | structural |
+| V21-T01, V21-T02 | review ids of VER21 (the scope-guard gap; where the quoting of input slots lives): the base package quotes the disease name as data, and the guard reads text between double quotes as data that no negator excuses; stamped on `with_vcf_ask` and `wording_review` (`v21_assumed`) | structural |
 
 ## Integration shims
 

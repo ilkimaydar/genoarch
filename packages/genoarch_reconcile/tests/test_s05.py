@@ -162,8 +162,8 @@ def test_abstained_example_withholds_with_the_exact_template_and_the_ranked_list
     res = reconcile(s05_input("s05_abstained.input.json"), resources(), certificate())
     g = res.output.gate
     assert not g.answered and g.withheld_because == "below_threshold" and len(res.output.hypotheses) == 2
-    assert res.message.startswith("No single diagnosis can be named at your error budget. The leading hypothesis, FBN1 (Marfan syndrome), "
-                                  "has a model-estimated probability of ")
+    assert res.message.startswith("No single diagnosis can be named at your error budget. The leading hypothesis, FBN1 (disease name from the input: "
+                                  "\"Marfan syndrome\"), has a model-estimated probability of ")  # the name is quoted data since VER21-011
     assert (" needed to answer at a 0.10 error budget. The ranked list below is for hypothesis generation only. This is a research-use-only result, "
             "not a diagnosis or clinical advice. Evidence that could separate the candidates: parental genotypes, extra HPO terms.") in res.message
     assert res.output.carry_forward == [1, 2] and res.output.risk_ledger["alpha_spent"] == 0.0

@@ -30,7 +30,7 @@ from genoarch_reconcile.reverse import MSG_SPARSE
 from genoarch_routing.common import scope_lint
 
 from ._base import Id, Short, Strict
-from .defaults import DEFAULT_SETTINGS, ExtSettings, assumed
+from .defaults import DEFAULT_LABEL, DEFAULT_SETTINGS, ExtSettings, assumed
 
 NEGATION_WINDOW = 5  # tokens before a forbidden stem, inside one sentence (UNVERIFIED pick; the 3-token window is tested beside it)
 NEGATORS = frozenset({"not", "no", "never", "without", "cannot", "nor", "neither", "nothing"})
@@ -48,6 +48,8 @@ _STEMS: tuple[tuple[str, str], ...] = (  # (regex on a token, class label): the 
     (r"therap\w*", "therapy"),
 )
 _PHRASES: tuple[tuple[str, str], ...] = ((r"pathogenic call for care", "pathogenic call for care"),)
+_DATA_SPAN = re.compile(r'"[^"]*"')  # text between double quotes is input data (no template of the package family holds a double quote; a test pins that)
+V21_REVIEW_IDS = ("V21-T01", "V21-T02")  # tracker rows of review VER21: the scope-guard gap (Risks), where the quoting of input slots lives (Decisions Needed)
 _DOSE_UNITS = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mg|mcg|[\u00b5\u03bc]g|ug|ml|g|iu|units?|tablets?|capsules?)\b")  # a number with a dose unit: never negatable
 FALLBACK_TEXT = "This text was withheld by the wording guard because it holds wording that the research-use-only rules forbid."
 # this package's wording (S05 section 7 only says the message asks for a VCF)
@@ -79,25 +81,36 @@ def _normalise(text: str) -> str:
 _ROW_REF = re.compile(r"\b(?:row|step|sub-step|stage)\s+\d+[a-z]\b")  # a register row such as "row 4g" is a name, not an amount
 
 
-def lint(text: str, window: int = NEGATION_WINDOW) -> LintResult:
-    """Forbidden wording in `text`: stems of diagnosis, treatment, dose, patient-ready, clinical, safe, prescribe, therapy and the phrase `pathogenic
-    call for care`,
-    each marked negated when a negator stands within `window` tokens before it in the same sentence; plus dose units and nucleotide runs (never negated)."""
-    norm = _normalise(text)
+def _hits_in(norm: str, window: int, excusable: bool) -> list[LintHit]:
+    """The forbidden-wording hits of one normalised stretch of text; with `excusable` False no hit counts as negated (the stretch is input data)."""
     hits: list[LintHit] = []
     for sentence in _SENTENCE.split(norm):
         tokens = _TOKEN.findall(sentence)
         for i, token in enumerate(tokens):
             for pattern, label in _STEMS:
                 if re.fullmatch(pattern, token):
-                    hits.append(LintHit(term=label, negated=any(t in NEGATORS for t in tokens[max(0, i - window) : i])))
+                    hits.append(LintHit(term=label, negated=excusable and any(t in NEGATORS for t in tokens[max(0, i - window) : i])))
         for pattern, label in _PHRASES:
             for m in re.finditer(pattern, sentence):
                 before = _TOKEN.findall(sentence[: m.start()])
-                hits.append(LintHit(term=label, negated=any(t in NEGATORS for t in before[-window:])))
+                hits.append(LintHit(term=label, negated=excusable and any(t in NEGATORS for t in before[-window:])))
     hits += [LintHit(term=f"scope:{cls}", negated=False) for cls in scope_lint(norm) if cls in ("sequence_run", "dose_word")]
     if _DOSE_UNITS.search(_ROW_REF.sub(" ", norm)):
         hits.append(LintHit(term="dose unit", negated=False))
+    return hits
+
+
+def lint(text: str, window: int = NEGATION_WINDOW) -> LintResult:
+    """Forbidden wording in `text`: stems of diagnosis, treatment, dose, patient-ready, clinical, safe, prescribe, therapy and the phrase `pathogenic
+    call for care`,
+    each marked negated when a negator stands within `window` tokens before it in the same sentence; plus dose units and nucleotide runs (never negated).
+
+    Text between double quotes is input data (finding VER21-011): a hit inside it is never negated, whatever stands before it, and a sentence mark inside it
+    does not end the span. The package's own templates hold no double quote, so everything quoted came from an input slot."""
+    norm = _normalise(text)
+    hits = _hits_in(_DATA_SPAN.sub(" ", norm), window, True)
+    for span in _DATA_SPAN.findall(norm):
+        hits += _hits_in(span, window, False)
     if any(not h.negated for h in hits):
         verdict: Literal["CLEAR", "NEGATED_ONLY", "HIT"] = "HIT"
     else:
@@ -124,9 +137,14 @@ def quote_label(text: str, label: str = "input label", limit: int = 80) -> str:
     """Free text that came from the input, quoted and labelled so that it never reads as the package's own statement; withheld when it holds forbidden
     wording."""
     cleaned = " ".join("".join(ch if ch.isprintable() else " " for ch in text).split()).replace('"', "'")[:limit]
-    if lint(cleaned).verdict == "HIT":
+    if lint(f'"{cleaned}"').verdict == "HIT":  # as data: a negator before a stem does not excuse it
         return f'{label}: "<withheld by the wording guard>"'
     return f'{label}: "{cleaned}"'
+
+
+def v21_assumed() -> list[dict[str, Any]]:
+    """The label records of the review ids V21-T01 and V21-T02: the default is that input slots are quoted as data in the base package (DEFAULT_ASSUMED)."""
+    return [{"label": DEFAULT_LABEL, "decision_id": review_id, "setting": None, "value": None} for review_id in V21_REVIEW_IDS]
 
 
 def with_vcf_ask(result: S05Result, settings: ExtSettings = DEFAULT_SETTINGS) -> GuardedText:
@@ -134,7 +152,7 @@ def with_vcf_ask(result: S05Result, settings: ExtSettings = DEFAULT_SETTINGS) ->
     base = result.message or ""
     if settings.append_vcf_ask and result.output.mode == "phenotype_only" and "NO_VCF_ASK_FOR_ONE" in result.flags and base:
         base = f"{base} {VCF_ASK}"
-    return guard(base).model_copy(update={"default_assumed": assumed("S05-T10", settings)})
+    return guard(base).model_copy(update={"default_assumed": assumed("S05-T10", settings) + v21_assumed()})
 
 
 # ---------------------------------------------------------------------------------------------------------------- next-evidence mapping
@@ -269,7 +287,7 @@ def wording_review(settings: ExtSettings = DEFAULT_SETTINGS) -> WordingReview:
         rows=rows,
         n_unreviewed=sum(r.review_status == "UNREVIEWED" for r in rows),
         n_hit=sum(r.lint_verdict == "HIT" for r in rows),
-        default_assumed=assumed("S05-T10", settings),
+        default_assumed=assumed("S05-T10", settings) + v21_assumed(),
     )
 
 
@@ -309,6 +327,7 @@ __all__ = [
     "S05_TEMPLATE_EXACT",
     "TRIGGERS",
     "Trigger",
+    "V21_REVIEW_IDS",
     "VCF_ASK",
     "WordingReview",
     "emitted_hits",
@@ -319,6 +338,7 @@ __all__ = [
     "quote_label",
     "render_next_evidence",
     "strings_of",
+    "v21_assumed",
     "with_vcf_ask",
     "wording_review",
 ]

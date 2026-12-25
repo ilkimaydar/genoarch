@@ -80,6 +80,7 @@ The spec leaves these open or gives no number; each is marked in the code and li
 * Shapes the spec does not give: `S05Resources` (gene-disease links, MONDO crosswalk, pins), `CalibrationCertificate`, the evidence-code to kind map for S04 rows, the ledger key convention (lower-case method), stage ids and placement (`t1_api` against S05's `t1_cpu`).
 * Mappings to A10 reasons: sparse annotation to `input_out_of_domain`, no item above the noise floor to `no_evidence_found`.
 * A declined S05 gate ends as ABSTAINED in the workflow engine without the ranked list (the engine's abstention has no payload); call `reconcile` directly for the list.
+* The gate message shows the lead disease name as quoted data, `disease name from the input: "..."` (cut at 80 characters, a double quote inside becomes a single quote), and a gene or disease id that is not one identifier-shaped token the same way; the template of S05 section 5 is unchanged and an identifier stays bare. That the quoting lives here and not in a wrapper is DEFAULT_ASSUMED under the review ids V21-T01 and V21-T02 (finding VER21-011). Reach, read from this tree: only `reconcile` builds the message and nothing outside the packages (no page, no API route, no script) calls it; the name enters through `S01Disease.name` (any text of 1 to 200 characters) or the `names` argument of the S01 adapter, so a direct caller of the library can type one.
 
 ## What it does not do
 

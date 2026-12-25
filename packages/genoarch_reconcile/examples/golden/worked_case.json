@@ -119,7 +119,7 @@
   "flags": [
     "NEXT_EVIDENCE_KIND_NOT_IN_S05:second_allele_search"
   ],
-  "message": "No single diagnosis can be named at your error budget. The leading hypothesis, SYNTHG101 (Synthetic recessive disease A), has a model-estimated probability of 0.732, below the 0.900 needed to answer at a 0.10 error budget. The ranked list below is for hypothesis generation only. This is a research-use-only result, not a diagnosis or clinical advice. Evidence that could separate the candidates: parental genotypes, extra HPO terms, ancestry-matched frequencies.",
+  "message": "No single diagnosis can be named at your error budget. The leading hypothesis, SYNTHG101 (disease name from the input: \"Synthetic recessive disease A\"), has a model-estimated probability of 0.732, below the 0.900 needed to answer at a 0.10 error budget. The ranked list below is for hypothesis generation only. This is a research-use-only result, not a diagnosis or clinical advice. Evidence that could separate the candidates: parental genotypes, extra HPO terms, ancestry-matched frequencies.",
   "output": {
     "carry_forward": [
       1,

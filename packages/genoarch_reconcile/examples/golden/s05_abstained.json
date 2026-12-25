@@ -95,7 +95,7 @@
     "NEXT_EVIDENCE_KIND_NOT_IN_S05:functional_assay",
     "NEXT_EVIDENCE_KIND_NOT_IN_S05:second_allele_search"
   ],
-  "message": "No single diagnosis can be named at your error budget. The leading hypothesis, FBN1 (Marfan syndrome), has a model-estimated probability of 0.513, below the 0.780 needed to answer at a 0.10 error budget. The ranked list below is for hypothesis generation only. This is a research-use-only result, not a diagnosis or clinical advice. Evidence that could separate the candidates: parental genotypes, extra HPO terms.",
+  "message": "No single diagnosis can be named at your error budget. The leading hypothesis, FBN1 (disease name from the input: \"Marfan syndrome\"), has a model-estimated probability of 0.513, below the 0.780 needed to answer at a 0.10 error budget. The ranked list below is for hypothesis generation only. This is a research-use-only result, not a diagnosis or clinical advice. Evidence that could separate the candidates: parental genotypes, extra HPO terms.",
   "output": {
     "carry_forward": [
       1,

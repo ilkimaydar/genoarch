@@ -319,6 +319,18 @@
     "label": "DEFAULT_ASSUMED",
     "setting": "append_vcf_ask",
     "value": true
+   },
+   {
+    "decision_id": "V21-T01",
+    "label": "DEFAULT_ASSUMED",
+    "setting": null,
+    "value": null
+   },
+   {
+    "decision_id": "V21-T02",
+    "label": "DEFAULT_ASSUMED",
+    "setting": null,
+    "value": null
    }
   ],
   "n_hit": 0,

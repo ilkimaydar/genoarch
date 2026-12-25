@@ -8,6 +8,7 @@ diagnosis; the output is a ranked list for hypothesis generation, research use o
 from __future__ import annotations
 
 import math
+import re
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from datetime import date
@@ -363,6 +364,27 @@ def _graph_edges(hyps: Sequence[Hypothesis], asof: date) -> list[dict[str, Any]]
     return edges
 
 
+_IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,39}")  # one token with no space: it cannot form a sentence, so it may stand bare in a message
+INPUT_QUOTE_LIMIT = 80  # characters of a quoted input value; a longer one is cut and ends with three dots
+
+
+def quote_input(text: str, label: str, limit: int = INPUT_QUOTE_LIMIT) -> str:
+    """Free text that came from the input, shown as `label: "text"` so that it reads as data and never as the package's own statement (finding VER21-011).
+
+    Control and non-printable characters become spaces, runs of space become one, a double quote inside becomes a single quote (so the data cannot close its
+    own span), and a value longer than `limit` is cut and ends with three dots. The decision that the quoting lives here (and not in a wrapper) is
+    DEFAULT_ASSUMED under the review ids V21-T01 and V21-T02."""
+    cleaned = " ".join("".join(ch if ch.isprintable() else " " for ch in str(text)).split()).replace('"', "'")
+    if len(cleaned) > limit:
+        cleaned = cleaned[: limit - 3].rstrip() + "..."
+    return f'{label}: "{cleaned}"'
+
+
+def _slot(value: str, label: str) -> str:
+    """An input value for a message slot: bare when it is one identifier-shaped token (a gene symbol, a disease id), quoted data otherwise."""
+    return value if _IDENTIFIER.fullmatch(value) else quote_input(value, label)
+
+
 def _message(withheld: Optional[str], lead: Optional[dict[str, Any]], hyp: Optional[Hypothesis], tau: Optional[float], alpha: float,
              nxt: Sequence[NextEvidence], why: str) -> str:
     if withheld == "calibration_void":
@@ -370,8 +392,10 @@ def _message(withheld: Optional[str], lead: Optional[dict[str, Any]], hyp: Optio
     if withheld == "nota_leads":
         return MSG_NOTA.format(next_evidence=_fmt_kinds(nxt))
     assert lead is not None and hyp is not None and tau is not None
-    return MSG_BELOW.format(gene=lead["gene"] or "no variant-linked gene", disease=lead["name"] or lead["key"], p1=f"{hyp.posterior:.3f}",
-                            tau=f"{tau:.3f}", alpha=f"{alpha:.2f}", next_evidence=_fmt_kinds(nxt))
+    name = lead["name"] if lead["name"] and lead["name"] != lead["key"] else None  # a name typed by a caller is data: it is quoted, never part of the sentence
+    return MSG_BELOW.format(gene=_slot(lead["gene"], "gene from the input") if lead["gene"] else "no variant-linked gene",
+                            disease=quote_input(name, "disease name from the input") if name else _slot(lead["key"], "disease id from the input"),
+                            p1=f"{hyp.posterior:.3f}", tau=f"{tau:.3f}", alpha=f"{alpha:.2f}", next_evidence=_fmt_kinds(nxt))
 
 
 ABSTENTION_DETAIL = {"below_threshold": "Top hypothesis probability is below the calibrated answer threshold.",
