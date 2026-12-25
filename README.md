@@ -278,6 +278,7 @@ package runs its own tests in its own pytest session (`make test`). The integrat
 | `packages/genoarch_dossier` | research findings dossier in canonical JSON, Markdown and HTML, with checks for personal data, wording and numbers |
 | `packages/genoarch_evidence` | Step 4 (S04) as a research triage: evidence-item models, the computational-evidence combiners with the threshold bands of BG25 Table 1 (from the specification's reference file, not re-read in the paper), a rule engine with abstention codes and reasons, a screen for person-entered evidence, and calibration machinery that issues no firm tier until a calibration set exists; scores are supplied and no predictor is run |
 | `packages/genoarch_annotate_ext` | Step 3 leftovers (annotation) built on `genoarch_annotate` by import, under recommended defaults that its README labels DEFAULT_ASSUMED; SYNTHETIC replay only |
+| `packages/genoarch_privacy_ext` | SF3 leftovers beside `genoarch_privacy`: the generalisation ladder, the egress choke point, a canary audit, a recall harness and an acceptance report; imports `genoarch_privacy`, `genoarch_gov`, `genoarch_prov` and `genoarch_variants` |
 | `web/intake.html` | browser case intake page that computes a completeness triage and writes a case file; not linked from the navigation, and its file is not yet accepted by `genoarch_schema` as it is |
 
 The guard tests in `tests/guards/` (secrets, workflows, lock files, identifiers, no network) and the drafts in `infra/drafts/` (inert until
