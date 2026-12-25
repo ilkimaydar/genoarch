@@ -225,6 +225,17 @@ def test_an_invalid_or_errored_check_keeps_the_string_out_of_the_report():
         assert report.variants[0].nomenclature.printed == [] and report.variants[0].nomenclature.status == "not_printed_unvalidated"
 
 
+def test_two_records_for_one_string_that_disagree_keep_it_out_of_the_report():
+    """S17 section 7: a string prints only when none of its records says invalid or error. A valid record beside an invalid one must not print (VER14-F04)."""
+
+    def disagree(raw):
+        extra = dict(raw["hgvs_checks"][0], check_id="hv-disagree", status="invalid")  # same variant, same input string, other verdict
+        raw["hgvs_checks"].append(extra)
+
+    variant = built(disagree).variants[0]
+    assert variant.nomenclature.printed == [] and variant.nomenclature.status == "not_printed_unvalidated"
+
+
 def test_a_printed_string_without_a_passing_check_is_refused_on_verification():
     stored, raw = stored_and_raw()
     assert "HGVS" in verify_codes(stored, raw, lambda d: d["variants"][2]["nomenclature"].__setitem__("printed", ["NM_SYNTH0009.1:c.9A>G"]))
