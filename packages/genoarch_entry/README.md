@@ -161,6 +161,8 @@ Not imported, and why: `genoarch_dag`, `genoarch_resources`, `genoarch_interop`,
 
 `tests/test_differential_reference.py` compares `check_question` with the specification's own `sx1_ref.py` on the valid question, the 15 invalid questions and 400 seeded mutations, for both audiences and both gate states. It needs `GENOARCH_SPEC_DIR` to name the folder that holds `SX1_examples/` and skips otherwise (the reference is not copied). Three differences are deliberate and are pinned by name in that file: this package checks identifier syntax before size (SX1 section 4), refuses an identifier with a trailing newline, and refuses a bare string in `stages` where the reference reads it as a list of one-character steps.
 
+`tests/test_differential_consent.py` does the same for the consent engine: every event of the scenario file by every actor goes to both engines, and the verdict, the receipts, the artefact states, the record version and status, the use limits and the notice text are compared (no difference found; the reference's `GOV_EXPIRED` for an expired record is not part of that comparison, see spec conflict 2).
+
 ## UNVERIFIED
 
 - Live HGNC, MONDO and ORPHA identifier syntax (the reference patterns are used; the registries were not read).

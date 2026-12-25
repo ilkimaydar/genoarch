@@ -123,7 +123,7 @@
         }
       ],
       "audit": {
-        "entry_hash": "d95f0f3e8b2b7b128fbf69493c1de7ca9f44c0f282cb446df58c10a9d9abfdea",
+        "entry_hash": "3fd8f4b261c7a16f0925b01e279bc93385bc0eb3ad88c61e19d43717fad47cb3",
         "prev_hash": null
       },
       "case_id": "case_synth00002",
@@ -173,7 +173,7 @@
       },
       "platform_uses": {
         "ancestry_stratification": false,
-        "drug_development_research": true,
+        "drug_development_research": false,
         "method_development": false,
         "operator_protocol_ref": null,
         "reanalysis_watch": true,
@@ -252,8 +252,8 @@
         }
       ],
       "audit": {
-        "entry_hash": "10e9f86df4af8bee8a9fe5561761df021cb59e80b6fb59a5cb49d6cac19be887",
-        "prev_hash": "d95f0f3e8b2b7b128fbf69493c1de7ca9f44c0f282cb446df58c10a9d9abfdea"
+        "entry_hash": "c77647c0e0dc6e30065b9d6cf05e075369a77f388aeeaa835d1f261745eefb71",
+        "prev_hash": "3fd8f4b261c7a16f0925b01e279bc93385bc0eb3ad88c61e19d43717fad47cb3"
       },
       "case_id": "case_synth00002",
       "contains": {
@@ -302,7 +302,7 @@
       },
       "platform_uses": {
         "ancestry_stratification": false,
-        "drug_development_research": true,
+        "drug_development_research": false,
         "method_development": false,
         "operator_protocol_ref": null,
         "reanalysis_watch": true,
@@ -381,8 +381,8 @@
         }
       ],
       "audit": {
-        "entry_hash": "d3ace8b102d435ce8bb80e27884b74d1b9f7928226523c0c4f9a3a1d66dfb94f",
-        "prev_hash": "10e9f86df4af8bee8a9fe5561761df021cb59e80b6fb59a5cb49d6cac19be887"
+        "entry_hash": "c4b0de19c0ab5bd0ec32e12577efbfafd7d87c9a5c93e366e0246bcddb10f1fb",
+        "prev_hash": "c77647c0e0dc6e30065b9d6cf05e075369a77f388aeeaa835d1f261745eefb71"
       },
       "case_id": "case_synth00002",
       "contains": {
@@ -431,7 +431,7 @@
       },
       "platform_uses": {
         "ancestry_stratification": false,
-        "drug_development_research": true,
+        "drug_development_research": false,
         "method_development": false,
         "operator_protocol_ref": null,
         "reanalysis_watch": true,

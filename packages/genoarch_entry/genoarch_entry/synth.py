@@ -56,6 +56,7 @@ def build_chain(base: Mapping[str, Any]) -> List[Dict[str, Any]]:
     first = copy.deepcopy(dict(base))
     first["platform_uses"]["reanalysis_watch"] = True
     first["platform_uses"]["sharing_level"] = 1
+    first["platform_uses"]["drug_development_research"] = False  # as in the specification's scenario file
     first["legal_basis"]["consent_elements"] = {
         "data_linkage": "no",
         "data_sharing": "yes",
