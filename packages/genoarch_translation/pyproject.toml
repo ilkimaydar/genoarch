@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-translation"
+version = "0.1.0"
+description = "Genoarch translation package (S15 and SB12 sub-steps 15b to 15g): dossier model, six checkable data blocks, information-level regulatory map, registry landscape, deterministic JSON and Markdown rendering (research use only)"
+requires-python = ">=3.10"
+# genoarch-schema, genoarch-prov and genoarch-resources are sibling packages in this repository; conftest.py puts them on the path for the tests
+dependencies = ["pydantic>=2.5"]
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_translation*"]
