@@ -81,6 +81,6 @@ def test_importing_the_package_adds_no_network_module_in_a_fresh_interpreter():
     assert "genoarch_svcnv" in added and not added & NETWORK
 
 
-def test_the_test_run_itself_refuses_sockets():
-    with pytest.raises(Exception):
+def test_the_test_run_itself_refuses_sockets(network_refused_type):
+    with pytest.raises(network_refused_type):
         socket.create_connection(("127.0.0.1", 9), timeout=0.1)
