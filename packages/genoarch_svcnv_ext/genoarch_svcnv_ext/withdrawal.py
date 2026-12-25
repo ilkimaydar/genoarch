@@ -34,6 +34,39 @@ RETENTION_CLASSES: dict[str, dict[str, Any]] = {
 }
 ENTRY_RETENTION = "C4"  # PICK (UNVERIFIED): every ledger row kind is held under the SB7 class once its case is withdrawn
 ACTIONS = ("tombstone", "strip_keys", "keep_class_only", "drop", "keep")
+WITHDRAWAL_CODES = ("CASE_REF_INVALID", "ENTRIES_INVALID", "ENTRY_INVALID")  # closed list of refusals (VER23-022)
+_ENTRY_KEYS = {  # the keys `withdrawal_plan` reads, by entry kind (the three kinds of the ledger)
+    "hypothesis": ("entry_id", "case_ref", "state"),
+    "outcome": ("entry_id", "hypothesis_hash"),
+    "candidate": ("entry_id", "hypothesis_hash"),
+}
+
+
+class WithdrawalError(ValueError):
+    """A withdrawal input is not usable. `code` is one of `WITHDRAWAL_CODES`; the message names a rule, a position or a key, never a value."""
+
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(message)
+        self.code = code
+
+
+def _check_case_ref(case_ref: Any) -> None:
+    """A withdrawal needs a case reference: a text that is not empty."""
+    if not isinstance(case_ref, str) or not case_ref.strip():
+        raise WithdrawalError("CASE_REF_INVALID", "the case reference is a text that is not empty")
+
+
+def _check_entries(entries: Any) -> None:
+    """The entries are a list of objects, each with a known kind and the keys that kind needs (the ledger's own entries always are)."""
+    if isinstance(entries, (str, bytes)) or not isinstance(entries, Sequence):
+        raise WithdrawalError("ENTRIES_INVALID", "the entries are a list of ledger entries")
+    for position, entry in enumerate(entries):
+        kind = entry.get("kind") if isinstance(entry, Mapping) else None
+        if not isinstance(kind, str) or kind not in _ENTRY_KEYS:
+            raise WithdrawalError("ENTRY_INVALID", f"entry {position} is not an object with a kind of hypothesis, outcome or candidate")
+        for key in _ENTRY_KEYS[kind]:
+            if key not in entry:
+                raise WithdrawalError("ENTRY_INVALID", f"entry {position} lacks the key {key}")
 
 
 def _case_hashes(entries: Sequence[Mapping[str, Any]], case_ref: str) -> set[str]:
@@ -42,7 +75,12 @@ def _case_hashes(entries: Sequence[Mapping[str, Any]], case_ref: str) -> set[str
 
 
 def withdrawal_plan(entries: Sequence[Mapping[str, Any]], case_ref: str, settings: DecisionSettings = DEFAULT_SETTINGS) -> dict[str, Any]:
-    """What a withdrawal does to each entry of the case under `settings.withdrawal`. Reads the entries; changes nothing."""
+    """What a withdrawal does to each entry of the case under `settings.withdrawal`. Reads the entries; changes nothing.
+
+    Raises `WithdrawalError` (a code of `WITHDRAWAL_CODES`) for an empty case reference or an entry that lacks a kind or a key it needs.
+    """
+    _check_case_ref(case_ref)
+    _check_entries(entries)
     hashes = _case_hashes(entries, case_ref)
     superseded = {e["supersedes"] for e in entries if e.get("supersedes")}
     mode = settings.withdrawal
@@ -81,6 +119,7 @@ def apply_withdrawal(
 
     Receipt ids are `pr_<receipt_prefix>_<n>` and entry ids `<entry_prefix>_<n>`, numbered in order of the hypotheses' sequence numbers.
     """
+    _check_case_ref(case_ref)
     if settings.withdrawal == "keep":
         return []
     active = [e for e in ledger.effective() if e["kind"] == "hypothesis" and e["state"] == "active" and e["case_ref"] == case_ref]
@@ -102,6 +141,8 @@ def retained_view(
 ) -> dict[str, Any]:
     """What a purge job keeps of the case's entries under D6: a list of stubs and a digest. Entries of other cases are returned unchanged and are not
     listed here."""
+    _check_case_ref(case_ref)
+    _check_entries(entries)
     plan = plan or withdrawal_plan(entries, case_ref, settings)
     action_of = {item["entry_id"]: item["action"] for item in plan["actions"]}
     kept: list[dict[str, Any]] = []
