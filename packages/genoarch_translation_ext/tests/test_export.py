@@ -249,3 +249,16 @@ def test_level_two_accepts_an_attestation_id_of_the_identifier_shape_and_leaves_
     # Shape only: matching the id against the S15 attestation record is the integration's step (UNVERIFIED here).
     files, block = run(level=2, attestation_id=attestation_id)
     assert len(files) == 6 and block["request"]["attestation_id"] == attestation_id
+
+
+@pytest.mark.parametrize("cell", ["\t=1+1", "\r=1+1", " =1+1", "\n@SUM(A1)", "\u00a0-2", "\x00+1", " \t = 1", "\u200b=1+1", "\t'=1"])
+def test_the_formula_guard_also_covers_a_cell_that_starts_with_white_space_or_a_control_character(cell):
+    # VER14-F30: only the first character was tested, so a tab, a carriage return or a space before the formula character passed unchanged.
+    guarded, changed = X.guard_cell(cell)
+    assert changed == 0 if cell == "\t'=1" else (changed == 1 and guarded == "'" + cell)
+    assert X.unguard_cell(guarded) == cell
+
+
+def test_the_formula_guard_leaves_plain_text_alone():
+    for cell in ("", " ", "\t", "a =b", "x\t=1", "'a", "12", " 5 mg", "\u200bplain"):
+        assert X.guard_cell(cell) == (cell, 0), repr(cell)

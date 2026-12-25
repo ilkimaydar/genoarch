@@ -27,6 +27,7 @@ from .shims import CaseView
 DICT_VERSION = "sb13-dict-1"
 WITHHELD_TEXT = "Text withheld at level 1 because it contains a variant string"
 FORMULA_START = ("=", "+", "-", "@")
+_LEADING_BLANKS = re.compile(r"^[\s\x00-\x1f\x7f\u200b-\u200f\u2060\ufeff]+")  # white space, control and invisible characters before a formula character
 
 
 class ParquetUnavailable(RuntimeError):
@@ -171,13 +172,14 @@ def flatten(case: CaseView, blocks: dict[str, dict], level: int, s09_decision: s
 
 
 def _leading_formula(text: str) -> bool:
-    """True when the text, after any leading apostrophes, starts with a formula character."""
-    return text.lstrip("'")[:1] in FORMULA_START
+    """True when the text, after any leading apostrophes and then any white space, control or invisible characters, starts with a formula character."""
+    return _LEADING_BLANKS.sub("", text.lstrip("'"))[:1] in FORMULA_START
 
 
 def guard_cell(cell: Any) -> tuple[Any, int]:
-    """Spreadsheet formula guard: a text cell that starts with = + - or @ gets a leading apostrophe. A cell that already starts with apostrophes and
-    then a formula character gets one more, so that `unguard_cell` can undo the guard without ambiguity. Returns the cell and 1 when it was changed."""
+    """Spreadsheet formula guard: a text cell that starts with = + - or @ (after any white space or control characters, VER14-F30) gets a leading apostrophe.
+    A cell that already starts with apostrophes and then a formula character gets one more, so that `unguard_cell` can undo the guard without ambiguity.
+    Returns the cell and 1 when it was changed."""
     if isinstance(cell, str) and _leading_formula(cell):
         return "'" + cell, 1
     return cell, 0
