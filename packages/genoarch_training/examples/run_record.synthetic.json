@@ -1,0 +1,62 @@
+{
+  "label": "SYNTHETIC, not a real person. A trimmed run record with invented resources, for the genoarch_training worked example.",
+  "run_id": "run_synthetic0001",
+  "status": "PARTIAL",
+  "request": {
+    "case_ref": "SYN-CASE-0001",
+    "governance_id": "SYN-GOV-0001",
+    "knowledge_asof": "2026-11-30",
+    "case_input_hashes": {
+      "case_summary": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  },
+  "resource_pins": [
+    {
+      "artifact_retained": true,
+      "asof_mode": "exact",
+      "licence_class": "B",
+      "pin": "synthetic-synthetic_release_db",
+      "pin_kind": "release_tag",
+      "resource": "synthetic_release_db",
+      "retrieved": "2026-12-23",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "url": "https://example.invalid/udp-synthetic/synthetic_release_db"
+    },
+    {
+      "artifact_retained": true,
+      "asof_mode": "approximate",
+      "licence_class": "B",
+      "pin": "synthetic-synthetic_dated_archive",
+      "pin_kind": "release_tag",
+      "resource": "synthetic_dated_archive",
+      "retrieved": "2026-12-23",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "url": "https://example.invalid/udp-synthetic/synthetic_dated_archive"
+    },
+    {
+      "artifact_retained": false,
+      "asof_mode": "refused",
+      "licence_class": null,
+      "pin": "synthetic-synthetic_live_api_expired",
+      "pin_kind": "release_tag",
+      "resource": "synthetic_live_api_expired",
+      "retrieved": "2026-12-23",
+      "sha256": null,
+      "url": "https://example.invalid/udp-synthetic/synthetic_live_api_expired"
+    }
+  ],
+  "stage_runs": [
+    {
+      "stage": "toy_rank",
+      "status": "SUCCEEDED"
+    },
+    {
+      "stage": "toy_filter",
+      "status": "ABSTAINED"
+    },
+    {
+      "stage": "toy_report",
+      "status": "SUCCEEDED"
+    }
+  ]
+}
