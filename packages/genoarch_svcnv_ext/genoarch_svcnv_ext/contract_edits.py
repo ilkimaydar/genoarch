@@ -116,10 +116,12 @@ def s06_variant_entry(event_id: str, file_kind: str, genes: Sequence[str], setti
 
 
 def event_verdict(gene_llrs: Mapping[str, float], k: int, settings: DecisionSettings = DEFAULT_SETTINGS) -> dict[str, Any]:
-    """S06's rule for an event (S20 §4.4, "my pick"): the best gene log-odds minus ln(k), k the protein-coding genes it covers. No gene or k below 1
-    gives no score, never zero."""
+    """S06's rule for an event (S20 §4.4, "my pick"): the best gene log-odds minus ln(k), k the protein-coding genes it covers. No gene, k below 1, or any
+    gene value that is not a finite number gives no score, never zero and never a value that cannot be compared (VER23-014)."""
     base = {"rule": "best gene log-odds minus ln(k)", "k": k, "default_assumed": settings.stamp(REASON)}
     if not gene_llrs or isinstance(k, bool) or not isinstance(k, int) or k < 1:
+        return {**base, "score": None, "best_gene": None}
+    if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in gene_llrs.values()):
         return {**base, "score": None, "best_gene": None}
     best = max(sorted(gene_llrs), key=lambda g: gene_llrs[g])
     return {**base, "score": round(gene_llrs[best] - math.log(k), 6), "best_gene": best}
