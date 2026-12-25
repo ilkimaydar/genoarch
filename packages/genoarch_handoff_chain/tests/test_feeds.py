@@ -69,10 +69,18 @@ def test_the_default_is_a_setting_and_false_only_changes_the_output():
     assert permit_allows(SINGLETON, "segregation") is False and permit_allows(SINGLETON, "segregation", PermitPolicy(drop_when="false_only")) is True
 
 
-def test_a_missing_permit_key_does_not_drop_a_family_and_is_noted():
+def test_a_missing_permit_key_is_not_a_grant_and_is_noted():
     result = permit_gate(MODELS, {"singleton": True})
-    assert sorted(result.models) == sorted(MODELS) and result.notes == ("PERMIT_MISSING",)
-    assert permit_allows({}, "segregation") is True
+    assert sorted(result.models) == ["ad_inherited", "xl"] and result.notes == ("PERMIT_MISSING",)
+    assert result.dropped == (("ar_comp_het", "recessive"), ("ar_hom", "recessive"), ("de_novo", "denovo"), ("mt", "mito"))
+    assert permit_allows({}, "segregation") is False
+
+
+def test_when_missing_keep_is_a_setting_and_changes_the_output():
+    keep = PermitPolicy(when_missing="keep")
+    result = permit_gate(MODELS, {"singleton": True}, keep)
+    assert sorted(result.models) == sorted(MODELS) and result.dropped == () and result.notes == ("PERMIT_MISSING",)
+    assert permit_allows({}, "segregation", keep) is True
 
 
 @pytest.mark.parametrize("permits", [None, "yes", {"denovo": "maybe"}, {"denovo": 1}, [True]])

@@ -64,7 +64,7 @@ Each sits in one frozen object in `settings.py`, and a test shows another value 
 |---|---|---|---|
 | TH18, frequency flags | `FrequencyFlagPolicy` | a COMMON variant gets the BS1 flag, never BA1; no BA1 floor is invented | `common_candidate="ba1"`, `ba1_floor_lb95`, `include_common=False` |
 | TH13, reasons of S03 codes | `ReasonPicks` | seven picks, one per S03 code | any other tuple |
-| TH17, permits | `PermitPolicy` | a family is dropped when its permit is not true (S02's own example gives "n/a" to the permits of a case without parents) | `drop_when="false_only"` |
+| TH17, permits | `PermitPolicy` | a family is dropped when its permit is not true, and a permit that S02 does not list counts as not true (S02's own example gives "n/a" to the permits of a case without parents) | `drop_when="false_only"`, `when_missing="keep"` |
 | D-S16-4, S16 evidence | `SegregationPolicy` | the Tavtigian label; autosomal-dominant results only; points never forwarded | `strength_source="jarvik"`, `allowed_modes` |
 
 Other behaviour that is a refusal, not a pick: a bare `XL` is refused (never read as XLR), ancestry declared from a lab report is refused, a universe other than

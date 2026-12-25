@@ -76,10 +76,11 @@ def _permits(raw: Any) -> dict[str, Any]:
 
 def permit_allows(permits: Any, name: str, policy: PermitPolicy = DEFAULT_PERMIT_POLICY) -> bool:
     """Whether the S02 permit `name` lets an analysis run. `true` allows; `false` does not; "n/a" does not under `policy.drop_when == "not_true"` (the default)
-    and does under `"false_only"`; a permit the object does not list allows (an absent key is not a refusal). S16 uses this for `segregation` (VER12-008)."""
+    and does under `"false_only"`; a permit the object does not list is not `true`, so it does not allow under `policy.when_missing == "drop"` (the default) and
+    does under `"keep"`. S16 uses this for `segregation` (VER12-008)."""
     table = _permits(permits)
     if name not in table:
-        return True
+        return policy.when_missing == "keep"
     value = table[name]
     return value is True or (value == "n/a" and policy.drop_when == "false_only")
 

@@ -63,12 +63,15 @@ class PermitPolicy:
     "is false"; S02's own example gives "n/a" to the de novo and segregation permits of a case without parents, and SB4 section 7 blocks anything that is not
     `true` (VER12-008 reports that the S16 package blocks only `false`). The default `drop_when="not_true"` follows the S02 example and SB4;
     `"false_only"` follows
-    the literal words of the default. Which one the owner wants is open, and a missing permit key never drops a family.
+    the literal words of the default. Which one the owner wants is open. A permit key that the S02 object does not list is not `true` either (S02 section 2
+    lists all five); `when_missing="drop"` (the default, following SB4 section 7) treats it as not granted and notes `PERMIT_MISSING`, `"keep"` lets the
+    family through and still notes it (review VER18, finding VER18-001).
     """
 
     decision: str = "TH17"
     label: str = DEFAULT_ASSUMED
     drop_when: Literal["not_true", "false_only"] = "not_true"
+    when_missing: Literal["drop", "keep"] = "drop"
     family_permit: tuple[tuple[str, str], ...] = (("de_novo", "denovo"), ("ar_hom", "recessive"), ("ar_comp_het", "recessive"), ("mt", "mito"))
 
 
