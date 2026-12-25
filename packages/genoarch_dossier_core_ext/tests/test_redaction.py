@@ -202,3 +202,54 @@ def test_a_partner_share_input_with_a_missed_shape_is_scrubbed_where_it_sits():
     doc["case_summary"]["note"] = "seen as p.(Arg123*) and chr7:100000100 C>T"
     result = R.redact_input(doc, attestation=None, on=RUN_DAY)
     assert R.has_variant_text(result.document) is False and "/case_summary/note" in {a.pointer for a in result.actions}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "7:117559590:G:A",
+        "chr7-117559590-G-A",
+        "chr7 117559590 G A",
+        "R123X",
+        "KRAS G12D",
+        "CFTR F508del",
+        "RS113993960",
+        "rs113993960",
+        "VCV000007105",
+        "RCV000007523.2",
+        "1521G>A",
+        "IVS3+1G>A",
+        "c.(1521_1523)del",
+        "Gly12Asp",
+        "Phe508del",
+        "c.15\u200b21G>A",  # a zero-width space inside the change
+        "\uff43.\uff11\uff15\uff12\uff11\uff27\uff1e\uff21",  # full-width letters
+        "c\u2024 1521G>A",  # a look-alike dot
+    ],
+)
+def test_the_shapes_found_by_the_VER23_probe_are_scrubbed_in_a_partner_share_text(text):
+    # VER23 IMP71: before this change each of these text shapes passed a partner_share redaction unchanged.
+    assert R.has_variant_text(text)
+    scrubbed = R.scrub_variant_text(text)
+    assert R.VARIANT_TOKEN in scrubbed and not R.has_variant_text(scrubbed)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "S15D-PROGRAMME_STATUS_UNVERIFIED",
+        "S15C-NO_REGISTRY_FOUND",
+        "SB12-14",
+        "A10-D4",
+        "H3K27M",
+        "S100A8",
+        "HEK293T",
+        "ORPHA:558",
+        "HP:0001250",
+        "2026-12-25T10:00:00Z",
+        "BRCA1",
+        "SX1-D7",
+    ],
+)
+def test_the_added_shapes_leave_step_codes_register_ids_and_ontology_ids_alone(text):
+    assert R.scrub_variant_text(text) == text and not R.has_variant_text(text)

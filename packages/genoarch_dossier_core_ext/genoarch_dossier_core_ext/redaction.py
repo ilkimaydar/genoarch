@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import copy
 import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import date
 from typing import Any, Dict, List, Mapping, Optional, Tuple
@@ -35,7 +36,25 @@ VARIANT_TOKEN = "[variant withheld]"
 # Shapes that the two patterns of the dossier core miss (found by probe on 2026-12-25; the list is not complete): a protein change in parentheses or in the
 # one-letter form after the prefix p., and a genomic allele change after a chromosome name. Defence in depth, written from the HGVS description in the plan
 # files; UNVERIFIED against the published text.
-EXTRA_VARIANT_RE = re.compile(r"\bp\.\(?(?:[A-Z][a-z]{2}|[A-Z])\d+[^\s,;]*|\bchr(?:\d{1,2}|[XYM]|MT):\d+\s*[ACGTN]+\s*>\s*[ACGTN]+")
+_AA3 = "Ala|Arg|Asn|Asp|Cys|Gln|Glu|Gly|His|Ile|Leu|Lys|Met|Phe|Pro|Ser|Thr|Trp|Tyr|Val"
+_AA1 = "ACDEFGHIKLMNPQRSTVWY"
+# VER23 additions (2026-12-25, still not complete; each shape was found unscrubbed by probe): an rsID in any letter case, a ClinVar accession, a genomic change
+# written chrom:pos:ref:alt or with spaces, a coding change without the prefix c., a coding change with the position range in parentheses, a protein change
+# written without the prefix p. (three-letter, or one-letter with 2 to 5 digits and no leading zero; step codes such as S15D are left alone, and a few
+# cell-line names such as T47D are removed: over-redaction is the safe side of a partner-share profile).
+EXTRA_VARIANT_RE = re.compile(
+    r"\bp\.\(?(?:[A-Z][a-z]{2}|[A-Z])\d+[^\s,;]*"
+    r"|\bchr(?:\d{1,2}|[XYM]|MT):\d+\s*[ACGTN]+\s*>\s*[ACGTN]+"
+    r"|(?i:\brs\d{3,}\b)"
+    r"|(?i:\b(?:VCV|RCV|SCV)\d{6,}(?:\.\d+)?\b)"
+    r"|\b(?:chr)?(?:\d{1,2}|[XYM]|MT)[:_-]\d{3,}[:_-][ACGTN]+[:_>-][ACGTN]+\b"
+    r"|\bchr(?:\d{1,2}|[XYM]|MT)\s+\d{3,}\s+[ACGTN]+\s+[ACGTN]+\b"
+    r"|\b(?:IVS\d+[+-]\d+|\d+)[ACGT]\s*>\s*[ACGT]\b"
+    r"|\bc\.\([\d_*+-]+\)\w*"
+    rf"|\b(?:{_AA3})\d{{1,5}}(?:{_AA3}|del|dup|fs\S*|Ter|\*)"
+    rf"|\b(?!S\d{{2}}[A-G]\b)[{_AA1}][1-9]\d{{1,4}}(?:[{_AA1}]|\*|X|del|dup|fs\S*)\b"
+)
+_ZERO_WIDTH = dict.fromkeys((0x00AD, 0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF), None)
 
 
 class RedactionRefused(ValueError):
@@ -108,12 +127,21 @@ def level2_live(share: Optional[Mapping[str, Any]]) -> bool:
     return bool(share) and int(share.get("level", 0)) >= 2 and bool(share.get("live"))
 
 
+def fold_text(text: str) -> str:
+    """NFKC form without zero-width characters, so that full-width letters, look-alike dots and a hidden character inside a change do not hide it."""
+    return unicodedata.normalize("NFKC", text).translate(_ZERO_WIDTH)
+
+
 def scrub_variant_text(text: str) -> str:
-    """Replace every variant-shaped fragment (genomic, HGVS, RefSeq accession, rsID) with a fixed token."""
-    return EXTRA_VARIANT_RE.sub(VARIANT_TOKEN, HGVS_RE.sub(VARIANT_TOKEN, VARIANT_RE.sub(VARIANT_TOKEN, text)))
+    """Replace every variant-shaped fragment (genomic, HGVS, RefSeq accession, rsID) with a fixed token. A string with one is returned folded."""
+    folded = fold_text(text)
+    if not _variant_shaped(folded):
+        return text
+    return EXTRA_VARIANT_RE.sub(VARIANT_TOKEN, HGVS_RE.sub(VARIANT_TOKEN, VARIANT_RE.sub(VARIANT_TOKEN, folded)))
 
 
 def _variant_shaped(text: str) -> bool:
+    text = fold_text(text)
     return bool(VARIANT_RE.search(text) or HGVS_RE.search(text) or EXTRA_VARIANT_RE.search(text))
 
 
