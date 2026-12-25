@@ -1,0 +1,30 @@
+SYNTHETIC, not a real person (case SYN-0420)
+Research use only. This is research triage of evidence items, not a clinical result, and it gives no advice about any person's care.
+
+4b routing and splice scoring (mode academic_nc, operator profile non_commercial_org, score file pin ok)
+  1-200000100-C-T  splice_region  route=splice_scoring evidence: PP3 +1; abstentions: none
+  1-200000900-G-A  synonymous     route=splice_scoring evidence: BP4 -1; abstentions: none
+  3-300000100-A-C  deep_intronic  route=display_only   evidence: none; abstentions: NO_PREDICTOR_IN_DOMAIN (NONCODING_CLASS)
+  3-300000700-T-G  utr5           route=abstain        evidence: none; abstentions: NO_PREDICTOR_IN_DOMAIN (NONCODING_CLASS)
+  lane open_only   admits: nothing
+  lane academic_nc admits: pangolin, spliceai
+  lane byo         admits: alphagenome, pangolin, spliceai
+
+4e mechanism and inheritance source (snapshot 2026-06-01, exact)
+  GENE_A: moi AD (CONCORDANT), mechanism set LoF, pvs1_allowed true, pp3_cap none, refused 1, abstentions: none
+  GENE_C: moi unknown (UNKNOWN), mechanism set none, pvs1_allowed false, pp3_cap none, refused 0, abstentions: MECHANISM_UNKNOWN
+
+4f case-evidence bridge, first run (no phenotype-match level stated)
+  draft PS2 points None status draft gates passed 4 of 5
+  needs: A de novo candidate is present, but no phenotype-match level has been stated, so no PS2 or PM6 points were drafted.
+4f second run (a person stated level L_mid; the table is a PLACEHOLDER)
+  draft PS2 points 2 strength moderate status draft ruleset PLACEHOLDER_NOT_CLINGEN_SVI gates passed 5 of 5
+
+4g curation workspace (policy single)
+  before any decision: pending 1, counted 0; message: 1 evidence items await review and are not counted in this classification.
+  decision at position 2: rev_A accept PS2 with reason PHENOTYPE_STATED, bound to payload 3125d639918a
+  replay at 2026-12-11T00:00:00Z: counted PS2 +2; pending 0; history entries 2
+  history chain problems: 0
+
+S04 preview (integration shim, research-triage band, not a clinical result)
+  evidence: PM2 +1, PP3 +1, PS2 +2 (curated_draft); total 4; band VUS; points to LP 2, to LB -5
