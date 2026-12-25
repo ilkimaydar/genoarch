@@ -440,7 +440,8 @@ def test_the_page_files_ship_in_both_site_builds_and_the_committed_files_are_unc
 
 # ------------------------------------------------------------------ Node and jsdom
 def jsdom_prefix() -> str | None:
-    for prefix in (os.environ.get("GENOARCH_JSDOM_PREFIX", ""), str(ROOT / "tests" / "js"), "/tmp/imp08_jsdom", "/tmp/genoarch_jsdom"):
+    """The folder that holds node_modules/jsdom: GENOARCH_JSDOM_PREFIX first, then tests/js of the repository (as the pedigree test does; SEC03-014)."""
+    for prefix in (os.environ.get("GENOARCH_JSDOM_PREFIX", ""), str(ROOT / "tests" / "js")):
         if prefix and (Path(prefix) / "node_modules" / "jsdom" / "package.json").is_file():
             return prefix
     return None
@@ -470,11 +471,41 @@ def test_validation_replay_draft_checks_and_the_default_assumptions_in_node(node
 def test_the_page_in_jsdom_shows_evidence_first_preselects_nothing_escapes_markup_and_refuses_bad_data(node):
     prefix = jsdom_prefix()
     if prefix is None:
-        pytest.skip("jsdom not found: run `npm install --prefix /tmp/imp08_jsdom jsdom` (outside the repository) or set GENOARCH_JSDOM_PREFIX")
+        pytest.skip("jsdom not found: run `npm ci --prefix tests/js --ignore-scripts` or set GENOARCH_JSDOM_PREFIX (see tests/js/conftest.py)")
     c = run_node_tests(node, NODE_DOM, dict(os.environ, GENOARCH_JSDOM_PREFIX=prefix))
     assert c["returncode"] == 0, c["tail"]
     assert c["fail"] == 0 and c["cancelled"] == 0, c["tail"]
     assert c["tests"] >= 20 and c["pass"] == c["tests"], c["tail"]
+
+
+def test_the_jsdom_search_has_no_temporary_folder_fallback_only_the_variable_and_the_repository_folder(monkeypatch, tmp_path):
+    """SEC03-014: GENOARCH_JSDOM_PREFIX first, then tests/js of the repository (where `npm ci --prefix tests/js` puts jsdom); nothing else is searched."""
+    def with_jsdom(folder: Path) -> Path:
+        (folder / "node_modules" / "jsdom").mkdir(parents=True)
+        (folder / "node_modules" / "jsdom" / "package.json").write_text("{}", encoding="utf-8")
+        return folder
+
+    elsewhere = with_jsdom(tmp_path / "elsewhere")
+    monkeypatch.setenv("GENOARCH_JSDOM_PREFIX", str(elsewhere))
+    assert jsdom_prefix() == str(elsewhere)
+    monkeypatch.delenv("GENOARCH_JSDOM_PREFIX")
+    bare = tmp_path / "bare"
+    bare.mkdir()
+    monkeypatch.setitem(globals(), "ROOT", bare)
+    assert jsdom_prefix() is None, "a folder that is neither the variable nor tests/js of the repository must not be searched"
+    repo = tmp_path / "repo"
+    with_jsdom(repo / "tests" / "js")
+    monkeypatch.setitem(globals(), "ROOT", repo)
+    assert jsdom_prefix() == str(repo / "tests" / "js")
+
+
+def test_no_page_test_file_names_a_temporary_folder_for_jsdom():
+    folder = "/" + "tmp" + "/"
+    for path in (THIS_FILE, NODE_PURE, NODE_DOM, NODE_PRODUCER):
+        text = path.read_text(encoding="utf-8")
+        assert folder not in text, f"{path.name} still names a temporary folder"
+    dom = NODE_DOM.read_text(encoding="utf-8")
+    assert 'process.env.GENOARCH_JSDOM_PREFIX, path.join(root, "tests", "js")' in dom, "the jsdom test must search the variable and the repository folder"
 
 
 # ------------------------------------------------------------------ the producing package: its own output must open in the page
