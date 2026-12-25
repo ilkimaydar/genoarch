@@ -1,0 +1,10 @@
+# registry_name: SYNTHETIC REGISTRY X
+# extract_date: 2026-12-01
+# schema_version: rdcdm-subset-SYNTHETIC-0
+element,category,n
+element_a,male,41
+element_a,female,37
+element_b,band_0_5,12
+element_b,band_6_12,29
+element_c,present,18
+element_c,absent,60

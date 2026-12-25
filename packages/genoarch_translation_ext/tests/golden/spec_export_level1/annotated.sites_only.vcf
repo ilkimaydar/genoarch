@@ -1,0 +1,16 @@
+##fileformat=VCFv4.3
+##contig=<ID=7,length=159345973>
+##reference=SYNTHETIC_BUILD
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total depth">
+##FILTER=<ID=PASS,Description="All filters passed">
+##INFO=<ID=UDP_GENE,Number=1,Type=String,Description="Gene symbol of the candidate in the dossier">
+##INFO=<ID=UDP_S09,Number=1,Type=String,Description="Target-assessment decision for the gene, as the dossier states it">
+##INFO=<ID=UDP_ELEM_OPEN,Number=1,Type=Integer,Description="Plausible-mechanism elements without a cited source">
+##UDP_ruo=RESEARCH USE ONLY — NOT FOR CLINICAL USE Genoarch is a research tool for generating hypotheses about biological mechanism in rare and undiagnosed disease. It is intended for use by researchers. It is not intended to diagnose, cure, mitigate, treat or prevent any disease in any individual, and not for use in clinical care or in any time-critical decision. Genoarch is not a medical device. It has not been reviewed, cleared or approved by the US Food and Drug Administration or any other regulator, and has not been clinically validated. Outputs are ranked hypotheses generated from public databases and statistical models. They are frequently incomplete and may be wrong. Each is shown with the evidence and sources that produced it so you can review that basis yourself. No output should be used to make a decision about any patient. Do not enter protected health information, personally identifiable information, or any data you are not authorised to disclose to a third party. See the Data Handling Statement.
+##UDP_as_of=2026-12-23
+##UDP_dossier_sha256=sha256:51b6bf5d89137901f31e4d9f6d901ce9a83d222204f265469809bb4d1abde558
+##UDP_level=1
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+7	100000100	.	C	T	50	PASS	DP=30;UDP_GENE=GENE_A;UDP_S09=proceed_with_flags;UDP_ELEM_OPEN=3
+7	100000200	.	A	G	50	PASS	DP=28
+chr7	100000300	.	G	A,T	50	PASS	DP=31

@@ -1,0 +1,228 @@
+{
+ "_label": "SYNTHETIC claim records, pins and citation records for 15l. Pointers refer to the example dossier built by the checker. Dois are placeholders (10.0000), not real papers. Research use only.",
+ "env": {
+  "pin_dates": {
+   "90": "2026-12-23",
+   "121": "2026-12-23",
+   "77": "2026-12-20",
+   "95": "2027-01-05"
+  },
+  "regs": {
+   "US-PLAUSIBLE-MECHANISM-DRAFT": "2026-12-23"
+  },
+  "ledger": [
+   "S04",
+   "S09"
+  ],
+  "prov_events": [
+   1,
+   2,
+   3
+  ],
+  "citations": {
+   "doi:10.0000/synth.clear": {
+    "status": "clear",
+    "published": "2025-06-01",
+    "preprint": false,
+    "published_version": false
+   },
+   "doi:10.0000/synth.retracted": {
+    "status": "retracted",
+    "published": "2024-01-01",
+    "preprint": false,
+    "published_version": false
+   },
+   "doi:10.0000/synth.corrected": {
+    "status": "corrected",
+    "published": "2024-05-01",
+    "preprint": false,
+    "published_version": false
+   },
+   "doi:10.0000/synth.unchecked": {
+    "status": "unchecked",
+    "published": "2024-05-01",
+    "preprint": false,
+    "published_version": false
+   },
+   "doi:10.0000/synth.preprint": {
+    "status": "clear",
+    "published": "2026-03-01",
+    "preprint": true,
+    "published_version": true
+   },
+   "doi:10.0000/synth.undated": {
+    "status": "clear",
+    "published": null,
+    "preprint": false,
+    "published_version": false
+   }
+  }
+ },
+ "claims": [
+  {
+   "key": "c01",
+   "origin": "template",
+   "numbers": [
+    {
+     "token": "8",
+     "pointer": "/s15j/n_returned"
+    }
+   ],
+   "refs": [
+    {
+     "kind": "pin",
+     "id": "90"
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "key": "c02",
+   "origin": "template",
+   "numbers": [
+    {
+     "token": "9",
+     "pointer": "/s15j/n_returned"
+    }
+   ],
+   "refs": [
+    {
+     "kind": "pin",
+     "id": "90"
+    }
+   ],
+   "expect": "fail:NUMBER_MISMATCH"
+  },
+  {
+   "key": "c03",
+   "origin": "human",
+   "numbers": [],
+   "refs": [],
+   "expect": "fail:NO_REF"
+  },
+  {
+   "key": "c04",
+   "origin": "model",
+   "numbers": [],
+   "refs": [
+    {
+     "kind": "pin",
+     "id": "999"
+    }
+   ],
+   "expect": "fail:REF_NOT_FOUND"
+  },
+  {
+   "key": "c05",
+   "origin": "template",
+   "numbers": [],
+   "refs": [
+    {
+     "kind": "pin",
+     "id": "95"
+    }
+   ],
+   "expect": "fail:REF_AFTER_ASOF"
+  },
+  {
+   "key": "c06",
+   "origin": "model",
+   "numbers": [],
+   "refs": [
+    {
+     "kind": "doi",
+     "id": "10.0000/synth.retracted"
+    }
+   ],
+   "expect": "fail:RETRACTED_REF"
+  },
+  {
+   "key": "c07",
+   "origin": "model",
+   "numbers": [],
+   "refs": [
+    {
+     "kind": "doi",
+     "id": "10.0000/synth.corrected"
+    }
+   ],
+   "expect": "pass:corrected"
+  },
+  {
+   "key": "c08",
+   "origin": "human",
+   "numbers": [],
+   "refs": [
+    {
+     "kind": "doi",
+     "id": "10.0000/synth.unchecked"
+    }
+   ],
+   "expect": "pass:status_unchecked"
+  },
+  {
+   "key": "c09",
+   "origin": "model",
+   "numbers": [],
+   "refs": [
+    {
+     "kind": "doi",
+     "id": "10.0000/synth.preprint"
+    }
+   ],
+   "expect": "pass:preprint+published_version_exists"
+  },
+  {
+   "key": "c10",
+   "origin": "passthrough",
+   "numbers": [],
+   "refs": [
+    {
+     "kind": "doi",
+     "id": "10.0000/synth.undated"
+    }
+   ],
+   "expect": "pass:undated_ref"
+  },
+  {
+   "key": "c11",
+   "origin": "fixed",
+   "numbers": [],
+   "refs": [],
+   "expect": "pass"
+  },
+  {
+   "key": "c12",
+   "origin": "template",
+   "numbers": [
+    {
+     "token": "6",
+     "pointer": "/s15j/missing_field"
+    }
+   ],
+   "refs": [
+    {
+     "kind": "reg",
+     "id": "US-PLAUSIBLE-MECHANISM-DRAFT"
+    }
+   ],
+   "expect": "fail:NUMBER_MISMATCH"
+  },
+  {
+   "key": "c13",
+   "origin": "template",
+   "numbers": [],
+   "refs": [
+    {
+     "kind": "ledger",
+     "id": "S09"
+    },
+    {
+     "kind": "prov_event",
+     "id": "2"
+    }
+   ],
+   "expect": "pass"
+  }
+ ]
+}
