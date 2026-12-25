@@ -1,0 +1,89 @@
+{
+  "_label": "SYNTHETIC EXAMPLE (profile sample). Not a person, not a patient record, not a published case. Drawn at random from disease-level annotations by sl11_checks.py. Circular for Step 1 by construction: it can show the workflow but must never be used as accuracy evidence. Research use only.",
+  "case_id": "SYNTH-0001",
+  "kind": "A_profile_sample",
+  "ui_banner": "Synthetic example: generated from disease descriptions, not from a person",
+  "case_spec": {
+    "schema_version": "1.0",
+    "present_phenotypes": [
+      "HP:0000023",
+      "HP:0000768",
+      "HP:0001166",
+      "HP:0001263",
+      "HP:0001382",
+      "HP:0001519",
+      "HP:0001659",
+      "HP:0001763"
+    ],
+    "absent_phenotypes": [
+      "HP:0006687"
+    ],
+    "variants": [],
+    "assembly": null,
+    "inheritance": "unknown",
+    "sex": "unknown",
+    "onset_hpo": null,
+    "requested_stages": [
+      "phenotype_rank"
+    ],
+    "engine_mode": "blended",
+    "universe": [
+      "OMIM",
+      "ORPHA",
+      "DECIPHER"
+    ]
+  },
+  "spec_hash": "sha256:335f8176ea77aced51e385bbb0b3ac7c203370ec55a221f0fa4a7aa3c75f1e7e",
+  "known_answer": {
+    "disease": {
+      "id": "ORPHA:558",
+      "label": "Marfan syndrome"
+    },
+    "basis": "the disease whose annotation profile was sampled"
+  },
+  "circularity": {
+    "step1": "circular",
+    "why": "terms were drawn from the same HPO annotations that the Step 1 index is built from"
+  },
+  "use": "workflow_demo_only",
+  "accuracy_claims_allowed": false,
+  "genotype": {
+    "status": "none",
+    "why": "owner decision D-SL11-4 (background VCF) is open; this case exercises Step 1 only"
+  },
+  "generator": {
+    "tool": "sl11_checks.py",
+    "tool_version": "0.1-prototype",
+    "policy_version": "0.1-draft",
+    "seed": 20261226,
+    "params": {
+      "k_present": 7,
+      "n_distractor": 1,
+      "n_absent": 1,
+      "weights": "annotation frequency; unknown frequency counts as 0.17"
+    },
+    "distractor_from": "ORPHA:251383",
+    "human_review": {
+      "status": "author review only; clinical reviewer still needed (owner decision D-SL11-1)",
+      "seed_choice": "picked after reading ten candidate draws (seeds 20261223 to 20261232): a plain marfanoid picture with one non-specific distractor"
+    },
+    "source": {
+      "index": "Genoarch web/data/index.json.gz",
+      "hpo_release": "2026-09-01",
+      "annotation_release": "2026-09-02",
+      "phenotype_hpoa_sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72"
+    }
+  },
+  "overlap_check": {
+    "method": "jaccard on present-phenotype sets",
+    "threshold": 0.8,
+    "against": "fixture corpus passed to build_envelope (selftest fixtures), NOT Phenopacket Store",
+    "max_jaccard": 0.0,
+    "nearest": null,
+    "passed": true
+  },
+  "attribution": [
+    "This product uses the Human Phenotype Ontology (release 2026-09-01).",
+    "Disease annotations: Orphadata (CC BY 4.0) via the HPO annotation file. Orphanet is not responsible for the output of this tool."
+  ]
+}

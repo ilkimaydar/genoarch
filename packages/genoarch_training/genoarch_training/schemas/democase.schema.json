@@ -1,0 +1,481 @@
+{
+  "$comment": "Typed contract of a SYNTHETIC demo-case record (genoarch_training). The policy lint rules DC-01 to DC-13 are checked in addition.",
+  "$defs": {
+    "A10CaseSpecV1": {
+      "additionalProperties": false,
+      "description": "Integration shim for A10 section 2.1 `CaseSpec` (v1): HPO ids plus a variant list, no free text. Every field is required here so the stored dictionary\nis the one that was hashed.",
+      "properties": {
+        "absent_phenotypes": {
+          "items": {
+            "pattern": "^HP:[0-9]{7}$",
+            "type": "string"
+          },
+          "title": "Absent Phenotypes",
+          "type": "array"
+        },
+        "assembly": {
+          "anyOf": [
+            {
+              "enum": [
+                "GRCh38",
+                "GRCh37"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assembly"
+        },
+        "engine_mode": {
+          "enum": [
+            "blended",
+            "asymmetric",
+            "symmetric"
+          ],
+          "title": "Engine Mode",
+          "type": "string"
+        },
+        "inheritance": {
+          "enum": [
+            "AD",
+            "AR",
+            "XLD",
+            "XLR",
+            "MT",
+            "unknown"
+          ],
+          "title": "Inheritance",
+          "type": "string"
+        },
+        "onset_hpo": {
+          "anyOf": [
+            {
+              "pattern": "^HP:[0-9]{7}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Onset Hpo"
+        },
+        "present_phenotypes": {
+          "items": {
+            "pattern": "^HP:[0-9]{7}$",
+            "type": "string"
+          },
+          "title": "Present Phenotypes",
+          "type": "array"
+        },
+        "requested_stages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requested Stages",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sex": {
+          "enum": [
+            "F",
+            "M",
+            "unknown"
+          ],
+          "title": "Sex",
+          "type": "string"
+        },
+        "universe": {
+          "items": {
+            "enum": [
+              "OMIM",
+              "ORPHA",
+              "DECIPHER"
+            ],
+            "type": "string"
+          },
+          "title": "Universe",
+          "type": "array"
+        },
+        "variants": {
+          "items": {
+            "pattern": "^(chr)?[0-9XYM]+:g\\.[0-9]+[ACGT]+>[ACGT]+$",
+            "type": "string"
+          },
+          "title": "Variants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "present_phenotypes",
+        "absent_phenotypes",
+        "variants",
+        "assembly",
+        "inheritance",
+        "sex",
+        "onset_hpo",
+        "requested_stages",
+        "engine_mode",
+        "universe"
+      ],
+      "title": "A10CaseSpecV1",
+      "type": "object"
+    },
+    "Circularity": {
+      "additionalProperties": false,
+      "description": "Kind A is circular for Step 1 by construction (SL11 section 4.1).",
+      "properties": {
+        "step1": {
+          "const": "circular",
+          "title": "Step1",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step1",
+        "why"
+      ],
+      "title": "Circularity",
+      "type": "object"
+    },
+    "Generator": {
+      "additionalProperties": false,
+      "description": "How the case was drawn, so it can be regenerated from its seed.",
+      "properties": {
+        "distractor_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Distractor From"
+        },
+        "human_review": {
+          "$ref": "#/$defs/HumanReview"
+        },
+        "params": {
+          "$ref": "#/$defs/GeneratorParams"
+        },
+        "policy_version": {
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/$defs/GeneratorSource"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "tool_version": {
+          "title": "Tool Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool",
+        "tool_version",
+        "policy_version",
+        "seed",
+        "params",
+        "distractor_from",
+        "human_review",
+        "source"
+      ],
+      "title": "Generator",
+      "type": "object"
+    },
+    "GeneratorParams": {
+      "additionalProperties": false,
+      "description": "Draw parameters (policy file `kinds.A_profile_sample.params`).",
+      "properties": {
+        "k_present": {
+          "title": "K Present",
+          "type": "integer"
+        },
+        "n_absent": {
+          "title": "N Absent",
+          "type": "integer"
+        },
+        "n_distractor": {
+          "title": "N Distractor",
+          "type": "integer"
+        },
+        "weights": {
+          "title": "Weights",
+          "type": "string"
+        }
+      },
+      "required": [
+        "k_present",
+        "n_distractor",
+        "n_absent",
+        "weights"
+      ],
+      "title": "GeneratorParams",
+      "type": "object"
+    },
+    "GeneratorSource": {
+      "additionalProperties": false,
+      "description": "What the draw was made from: index, HPO release, annotation release and the annotation file's SHA-256.",
+      "properties": {
+        "annotation_release": {
+          "title": "Annotation Release",
+          "type": "string"
+        },
+        "hpo_release": {
+          "title": "Hpo Release",
+          "type": "string"
+        },
+        "index": {
+          "title": "Index",
+          "type": "string"
+        },
+        "phenotype_hpoa_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Phenotype Hpoa Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "index",
+        "hpo_release",
+        "annotation_release",
+        "phenotype_hpoa_sha256"
+      ],
+      "title": "GeneratorSource",
+      "type": "object"
+    },
+    "Genotype": {
+      "additionalProperties": false,
+      "description": "A kind A case has no genotype.",
+      "properties": {
+        "status": {
+          "const": "none",
+          "title": "Status",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "why"
+      ],
+      "title": "Genotype",
+      "type": "object"
+    },
+    "HumanReview": {
+      "additionalProperties": false,
+      "description": "Review status. SL11 section 4.1 asks for a person to review each case; `none` says nobody has.",
+      "properties": {
+        "seed_choice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed Choice"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "HumanReview",
+      "type": "object"
+    },
+    "KnownAnswer": {
+      "additionalProperties": false,
+      "description": "The known answer of a kind A case: where its terms came from, not a diagnosis.",
+      "properties": {
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "disease": {
+          "$ref": "#/$defs/KnownDisease"
+        }
+      },
+      "required": [
+        "disease",
+        "basis"
+      ],
+      "title": "KnownAnswer",
+      "type": "object"
+    },
+    "KnownDisease": {
+      "additionalProperties": false,
+      "description": "The disease whose annotation profile was sampled.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "KnownDisease",
+      "type": "object"
+    },
+    "OverlapCheck": {
+      "additionalProperties": false,
+      "description": "The near-duplicate check (SL11 section 4.1): Jaccard on present-phenotype sets against a corpus.",
+      "properties": {
+        "against": {
+          "title": "Against",
+          "type": "string"
+        },
+        "max_jaccard": {
+          "title": "Max Jaccard",
+          "type": "number"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "nearest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nearest"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        }
+      },
+      "required": [
+        "method",
+        "threshold",
+        "against",
+        "max_jaccard",
+        "nearest",
+        "passed"
+      ],
+      "title": "OverlapCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One SYNTHETIC demo case, kind A (SL11 section 2). `label` is the file's `_label`.",
+  "properties": {
+    "_label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "accuracy_claims_allowed": {
+      "const": false,
+      "title": "Accuracy Claims Allowed",
+      "type": "boolean"
+    },
+    "attribution": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Attribution",
+      "type": "array"
+    },
+    "case_id": {
+      "pattern": "^SYNTH-[0-9]{4}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "case_spec": {
+      "$ref": "#/$defs/A10CaseSpecV1"
+    },
+    "circularity": {
+      "$ref": "#/$defs/Circularity"
+    },
+    "generator": {
+      "$ref": "#/$defs/Generator"
+    },
+    "genotype": {
+      "$ref": "#/$defs/Genotype"
+    },
+    "kind": {
+      "const": "A_profile_sample",
+      "title": "Kind",
+      "type": "string"
+    },
+    "known_answer": {
+      "$ref": "#/$defs/KnownAnswer"
+    },
+    "overlap_check": {
+      "$ref": "#/$defs/OverlapCheck"
+    },
+    "spec_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Spec Hash",
+      "type": "string"
+    },
+    "ui_banner": {
+      "title": "Ui Banner",
+      "type": "string"
+    },
+    "use": {
+      "const": "workflow_demo_only",
+      "title": "Use",
+      "type": "string"
+    }
+  },
+  "required": [
+    "_label",
+    "case_id",
+    "kind",
+    "ui_banner",
+    "case_spec",
+    "spec_hash",
+    "known_answer",
+    "circularity",
+    "use",
+    "accuracy_claims_allowed",
+    "genotype",
+    "generator",
+    "overlap_check",
+    "attribution"
+  ],
+  "title": "DemoCase",
+  "type": "object"
+}

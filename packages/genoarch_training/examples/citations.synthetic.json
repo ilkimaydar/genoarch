@@ -1,0 +1,11 @@
+{
+  "_label": "SYNTHETIC, not a real person. One invented citation record for the genoarch_training worked example. Research use only.",
+  "entries": [
+    {
+      "resource": "synthetic_release_db",
+      "citation": "SYNTHETIC citation: Invented Authors. An invented database. No year, no journal.",
+      "attribution_statement": "SYNTHETIC statement: this product uses an invented database.",
+      "terms": "SYNTHETIC terms: attribution only"
+    }
+  ]
+}

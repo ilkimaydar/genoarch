@@ -1,0 +1,89 @@
+{
+  "_label": "SYNTHETIC EXAMPLE (profile sample). Not a person, not a patient record, not a published case. Drawn at random from disease-level annotations by sl11_checks.py. Circular for Step 1 by construction: it can show the workflow but must never be used as accuracy evidence. Research use only.",
+  "case_id": "SYNTH-0003",
+  "kind": "A_profile_sample",
+  "ui_banner": "Synthetic example: generated from disease descriptions, not from a person",
+  "case_spec": {
+    "schema_version": "1.0",
+    "present_phenotypes": [
+      "HP:0000098",
+      "HP:0000486",
+      "HP:0000716",
+      "HP:0001156",
+      "HP:0001382",
+      "HP:0003043",
+      "HP:0004209",
+      "HP:0008872"
+    ],
+    "absent_phenotypes": [
+      "HP:0005978"
+    ],
+    "variants": [],
+    "assembly": null,
+    "inheritance": "unknown",
+    "sex": "unknown",
+    "onset_hpo": null,
+    "requested_stages": [
+      "phenotype_rank"
+    ],
+    "engine_mode": "blended",
+    "universe": [
+      "OMIM",
+      "ORPHA",
+      "DECIPHER"
+    ]
+  },
+  "spec_hash": "sha256:45d47855956507971ffb2a0a26cf278faa5e5dee34bae4b7a6a31d3d49fcdc43",
+  "known_answer": {
+    "disease": {
+      "id": "ORPHA:10",
+      "label": "48,XXYY syndrome"
+    },
+    "basis": "the disease whose annotation profile was sampled"
+  },
+  "circularity": {
+    "step1": "circular",
+    "why": "terms were drawn from the same HPO annotations that the Step 1 index is built from"
+  },
+  "use": "workflow_demo_only",
+  "accuracy_claims_allowed": false,
+  "genotype": {
+    "status": "none",
+    "why": "owner decision D-SL11-4 (background VCF) is open; this case exercises Step 1 only"
+  },
+  "generator": {
+    "tool": "genoarch_training.generator",
+    "tool_version": "0.1.0",
+    "policy_version": "0.1-draft",
+    "seed": 1,
+    "params": {
+      "k_present": 7,
+      "n_distractor": 1,
+      "n_absent": 1,
+      "weights": "annotation frequency; unknown frequency counts as 0.17"
+    },
+    "distractor_from": "ORPHA:56304",
+    "human_review": {
+      "status": "none",
+      "seed_choice": "first draw in index order at seed 1 for which the open-world check of the Step 1 engine abstains (an abstaining case); 1 draws tried for this case"
+    },
+    "source": {
+      "index": "Genoarch web/data/index.json.gz",
+      "hpo_release": "2026-09-01",
+      "annotation_release": "2026-09-02",
+      "phenotype_hpoa_sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72"
+    }
+  },
+  "overlap_check": {
+    "method": "jaccard on present-phenotype sets",
+    "threshold": 0.8,
+    "against": "fixture corpus passed to build_envelope (selftest fixtures), NOT Phenopacket Store",
+    "max_jaccard": 0.067,
+    "nearest": "SYNTH-0001",
+    "passed": true
+  },
+  "attribution": [
+    "This product uses the Human Phenotype Ontology (release 2026-09-01).",
+    "Disease annotations: Orphadata (CC BY 4.0) via the HPO annotation file. Orphanet is not responsible for the output of this tool."
+  ]
+}

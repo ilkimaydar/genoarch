@@ -1,0 +1,397 @@
+{
+  "_label": "SYNTHETIC demo-case manifest of genoarch_training. Every case is invented from disease-level annotations; none is a person. Research use only.",
+  "manifest_version": "1",
+  "synthetic_marker": "SYNTHETIC",
+  "cases": [
+    {
+      "case_id": "SYNTH-0001",
+      "kind": "A_profile_sample",
+      "purpose": "the spec's worked example: a Marfan-like picture whose source disease is ranked third (an ambiguous case)",
+      "case_file": "demo_case_SYNTH-0001.synthetic.json",
+      "case_file_digest": "sha256:74b7ff6322c20a156c5c0d2729051ee4fdfe7c37b00eb6cfaf369cf9b676d1f0",
+      "spec_hash": "sha256:335f8176ea77aced51e385bbb0b3ac7c203370ec55a221f0fa4a7aa3c75f1e7e",
+      "review": "author review only; clinical reviewer still needed (owner decision D-SL11-1)",
+      "expected": [
+        {
+          "stage": "phenotype_rank",
+          "spec": "S01",
+          "file": "demo_case_SYNTH-0001.expected_step1.json",
+          "output_digest": "sha256:3fe69d81b9734bb20eee8263b0008c58cbc2b626ae52e7f1cd61e5e23adf63b8",
+          "fields": [
+            {
+              "path": "case_id",
+              "rule": "exact"
+            },
+            {
+              "path": "spec_hash",
+              "rule": "exact"
+            },
+            {
+              "path": "index",
+              "rule": "exact"
+            },
+            {
+              "path": "settings",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[0].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[0].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "top5[1].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[1].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "top5[2].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[2].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "top5[3].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[3].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "top5[4].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[4].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "source_disease_ranks_same_name_ids",
+              "rule": "exact"
+            },
+            {
+              "path": "uncertainty.top1_posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "uncertainty.top1_margin",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "uncertainty.open_world.abstain",
+              "rule": "exact"
+            },
+            {
+              "path": "uncertainty.open_world.p_value",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "next_phenotypes_top3[0].id",
+              "rule": "exact"
+            },
+            {
+              "path": "next_phenotypes_top3[0].eig_bits",
+              "rule": "abs_tol",
+              "abs_tol": 0.002
+            },
+            {
+              "path": "next_phenotypes_top3[1].id",
+              "rule": "exact"
+            },
+            {
+              "path": "next_phenotypes_top3[1].eig_bits",
+              "rule": "abs_tol",
+              "abs_tol": 0.002
+            },
+            {
+              "path": "next_phenotypes_top3[2].id",
+              "rule": "exact"
+            },
+            {
+              "path": "next_phenotypes_top3[2].eig_bits",
+              "rule": "abs_tol",
+              "abs_tol": 0.002
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SYNTH-0002",
+      "kind": "A_profile_sample",
+      "purpose": "Step 1 demo: the source disease is ranked first and the open-world check does not abstain (a clear case)",
+      "case_file": "demo_case_SYNTH-0002.synthetic.json",
+      "case_file_digest": "sha256:7742fe8959dcec3629655cd5e385382bc2155b3a795f3878c2e635932450dda7",
+      "spec_hash": "sha256:b7f014209f681ece6e8696e30e1a9a49e06e1ea9cf91712c61af6618c0bda449",
+      "review": "none",
+      "expected": [
+        {
+          "stage": "phenotype_rank",
+          "spec": "S01",
+          "file": "demo_case_SYNTH-0002.expected_step1.json",
+          "output_digest": "sha256:a3affc0bf0e24224db2b5b2db7b143e05ce3f33db5cb2abd0c1459d02ffd680c",
+          "fields": [
+            {
+              "path": "case_id",
+              "rule": "exact"
+            },
+            {
+              "path": "spec_hash",
+              "rule": "exact"
+            },
+            {
+              "path": "index",
+              "rule": "exact"
+            },
+            {
+              "path": "settings",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[0].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[0].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "top5[1].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[1].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "top5[2].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[2].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "top5[3].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[3].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "top5[4].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[4].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "source_disease_ranks_same_name_ids",
+              "rule": "exact"
+            },
+            {
+              "path": "uncertainty.top1_posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "uncertainty.top1_margin",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "uncertainty.open_world.abstain",
+              "rule": "exact"
+            },
+            {
+              "path": "uncertainty.open_world.p_value",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "next_phenotypes_top3[0].id",
+              "rule": "exact"
+            },
+            {
+              "path": "next_phenotypes_top3[0].eig_bits",
+              "rule": "abs_tol",
+              "abs_tol": 0.002
+            },
+            {
+              "path": "next_phenotypes_top3[1].id",
+              "rule": "exact"
+            },
+            {
+              "path": "next_phenotypes_top3[1].eig_bits",
+              "rule": "abs_tol",
+              "abs_tol": 0.002
+            },
+            {
+              "path": "next_phenotypes_top3[2].id",
+              "rule": "exact"
+            },
+            {
+              "path": "next_phenotypes_top3[2].eig_bits",
+              "rule": "abs_tol",
+              "abs_tol": 0.002
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SYNTH-0003",
+      "kind": "A_profile_sample",
+      "purpose": "Step 1 demo: the open-world check of the Step 1 engine abstains (an abstaining case)",
+      "case_file": "demo_case_SYNTH-0003.synthetic.json",
+      "case_file_digest": "sha256:ff44b8d12038a736f36e39149002c1a08fa923bb32eb110323d101ee29322063",
+      "spec_hash": "sha256:45d47855956507971ffb2a0a26cf278faa5e5dee34bae4b7a6a31d3d49fcdc43",
+      "review": "none",
+      "expected": [
+        {
+          "stage": "phenotype_rank",
+          "spec": "S01",
+          "file": "demo_case_SYNTH-0003.expected_step1.json",
+          "output_digest": "sha256:949e0880fb2f0aa92df61a04bc18623ac268be091821b38926192c25f21a708b",
+          "fields": [
+            {
+              "path": "case_id",
+              "rule": "exact"
+            },
+            {
+              "path": "spec_hash",
+              "rule": "exact"
+            },
+            {
+              "path": "index",
+              "rule": "exact"
+            },
+            {
+              "path": "settings",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[0].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[0].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "top5[1].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[1].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "top5[2].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[2].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "top5[3].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[3].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "top5[4].id",
+              "rule": "exact"
+            },
+            {
+              "path": "top5[4].posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "source_disease_ranks_same_name_ids",
+              "rule": "exact"
+            },
+            {
+              "path": "uncertainty.top1_posterior",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "uncertainty.top1_margin",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "uncertainty.open_world.abstain",
+              "rule": "exact"
+            },
+            {
+              "path": "uncertainty.open_world.p_value",
+              "rule": "abs_tol",
+              "abs_tol": 0.0002
+            },
+            {
+              "path": "next_phenotypes_top3[0].id",
+              "rule": "exact"
+            },
+            {
+              "path": "next_phenotypes_top3[0].eig_bits",
+              "rule": "abs_tol",
+              "abs_tol": 0.002
+            },
+            {
+              "path": "next_phenotypes_top3[1].id",
+              "rule": "exact"
+            },
+            {
+              "path": "next_phenotypes_top3[1].eig_bits",
+              "rule": "abs_tol",
+              "abs_tol": 0.002
+            },
+            {
+              "path": "next_phenotypes_top3[2].id",
+              "rule": "exact"
+            },
+            {
+              "path": "next_phenotypes_top3[2].eig_bits",
+              "rule": "abs_tol",
+              "abs_tol": 0.002
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

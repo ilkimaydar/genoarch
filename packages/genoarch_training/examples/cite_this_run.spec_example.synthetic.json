@@ -1,0 +1,41 @@
+{
+  "_label": "SYNTHETIC EXAMPLE of a generated 'Cite this run' block for the demo case SYNTH-0001. Run id, platform version and DOI are placeholders. No patient data. Research use only.",
+  "generated_from": ["resource.citation and resource.attribution_req (A10 resource table)", "the resource pin set of the run (A10 provenance)"],
+  "platform": {
+    "name": "<PLATFORM>",
+    "version": "<release tag>",
+    "citation_file": "CITATION.cff at the repository root; GitHub then offers 'Cite this repository' in APA and BibTeX",
+    "doi": "<version DOI minted by Zenodo at release>"
+  },
+  "run": {"run_id": "SYNTH-RUN-0001", "case_id": "SYNTH-0001", "spec_hash": "<sha256 from the case file>", "as_of": "<date D, or 'latest'>", "stages_run": ["phenotype_rank"]},
+  "resources_used": [
+    {
+      "id": "hpo",
+      "pinned_version": "2026-09-01",
+      "citation": "Gargano MA et al. The Human Phenotype Ontology in 2024. Nucleic Acids Research 2024;52:D1333. doi:10.1093/nar/gkad1005",
+      "attribution_statement": "This product uses the Human Phenotype Ontology (release 2026-09-01).",
+      "terms": "HPO custom terms: cite, show the version, do not alter content or logical relationships (licence register row L02A-03)"
+    },
+    {
+      "id": "hpoa_orpha_rows",
+      "pinned_version": "2026-09-02",
+      "citation": "UNVERIFIED: take the exact Orphadata citation string from the Orphadata legal notice at build time",
+      "attribution_statement": "Disease annotations come from Orphadata (CC BY 4.0). Orphanet is not responsible for the output of this tool.",
+      "terms": "CC BY 4.0 plus the AI-use statement (licence register row L02A-05); OMIM-derived rows are excluded (row L02A-04)"
+    },
+    {
+      "id": "phenopacket_store",
+      "pinned_version": "<0.1.27 or 0.1.28, owner decision D-SL11-7>",
+      "used_for": "near-duplicate check only; no case content is shown",
+      "citation": "Danis D et al. Human Genetics and Genomics Advances 2025;6(1):100371. doi:10.1016/j.xhgg.2024.100371",
+      "attribution_statement": "Contains data derived from Phenopacket Store (BSD-3-Clause; Copyright (c) 2022 Monarch Initiative).",
+      "terms": "BSD-3-Clause for the repository; no separate data licence stated; Zenodo record licence UNVERIFIED"
+    }
+  ],
+  "statements": ["Research use only. Not for clinical use.", "Synthetic case: not a person.", "Results are ranked hypotheses, not diagnoses."],
+  "rendering": {
+    "formats": ["plain text", "BibTeX"],
+    "screen_reader": "one list; each resource is one list item; no table needed",
+    "copy_button": "a button with visible text 'Copy citation text'"
+  }
+}
