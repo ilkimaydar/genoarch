@@ -17,7 +17,9 @@ from a real extraction is for local use and is never committed.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Any, Iterable, Optional, Union
 
@@ -100,9 +102,20 @@ def verify_pin(corpus: CorpusIndex, pin: CorpusPin) -> list[str]:
     return out
 
 
+_AS_OF = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+_AS_OF_REFUSAL = "as_of is a calendar date written YYYY-MM-DD"
+
+
 def select_as_of(corpora: Iterable[CorpusIndex], as_of: str) -> Optional[CorpusIndex]:
     """The corpus with the latest `corpus_date` that is not after `as_of` (ISO dates compare as text), ties broken by the smaller id; None when none
-    is that old."""
+    is that old. An `as_of` that is not a calendar date written YYYY-MM-DD is refused with ValueError (never repeated), not answered with the newest corpus
+    (VER19-004)."""
+    if not isinstance(as_of, str) or not _AS_OF.fullmatch(as_of):
+        raise ValueError(_AS_OF_REFUSAL)
+    try:
+        date(int(as_of[0:4]), int(as_of[5:7]), int(as_of[8:10]))
+    except ValueError:
+        raise ValueError(_AS_OF_REFUSAL) from None
     older = [c for c in corpora if c.corpus_date <= as_of]
     if not older:
         return None
