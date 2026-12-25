@@ -8,6 +8,16 @@ S05 tasks T1, T2, T8, T10, and SB5 tasks 01, 07, 08, 10, 12, 13, 15. Wherever a 
 output that depends on it `DEFAULT_ASSUMED` with the decision id; a caller who changes a setting gets `CALLER_SET` instead. Decision ids `SB5-D1` to `SB5-D8` are the spec's; S05 has no
 numbered decisions, so `S05-T1`, `S05-T2`, `S05-T8` and `S05-T10` are this package's own labels for the open points of its section 10 (UNVERIFIED as ids).
 
+## Running it
+
+Nothing is installed. From this package's folder (`packages/genoarch_reconcile_ext`), put the package, the packages it imports and the repository's `core/` on the path once, then run the commands of the next section:
+
+```
+export PYTHONPATH=.:../genoarch_reconcile:../genoarch_schema:../genoarch_phenotyping:../genoarch_interop:../genoarch_prov:../genoarch_dag:../genoarch_resources:../genoarch_routing:../genoarch_omics:../genoarch_pedigree:../genoarch_gov:../../core
+```
+
+A test runs `walkthrough` and `check-examples` with exactly this line and compares the printed text with the golden file.
+
 ## The worked example
 
 ```
