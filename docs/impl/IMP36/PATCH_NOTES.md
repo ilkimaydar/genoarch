@@ -32,7 +32,12 @@ link at the same place: keep every line. `tests/core/test_report_static.py` requ
       html = html.replace('      <a href="report.html">Report viewer</a>\n', "")  # IMP36: separate page, not in the single file
 
   Until then `dist/genoarch.html` keeps one dead link (`report.html` is not in the single file). The static test passes before and after this line.
-* **CI and Makefile**, next to the other `node --check` lines: `node --check web/js/report_view.js` and `node --check web/js/report_data.js`.
+* **CI and Makefile.** `tests/core/test_release_hygiene.py::test_make_lint_and_ci_syntax_check_every_script_of_the_website` **fails on this branch until these two lines
+  are added** to both `Makefile` (target `lint`, tab-indented) and `.github/workflows/ci.yml` (the step that holds the other `node --check` lines). The task did not
+  allow editing either file, so the failure is expected and is the only one this branch adds:
+
+      node --check web/js/report_view.js
+      node --check web/js/report_data.js
 * **README.md / docs/ARCHITECTURE.md** (if kept): one sentence that the report viewer is a preview connected to nothing (see `docs/impl/IMP36/README.md`). No claim about
   accuracy or clinical use.
 * **`web/sitemap.xml`** lists only the site root and the roadmap; it is not updated.

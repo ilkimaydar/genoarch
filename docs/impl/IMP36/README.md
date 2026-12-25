@@ -37,6 +37,15 @@ nothing and reads no file except one the researcher opens in the tab. No diagnos
 5. **Prints.** `@page` margin box repeats the research-use-only line on every page; `.rp-printhead` and the report's own notice sit at the top of page 1 in every
    browser; controls, links and the checks list are left out.
 
+## Measured in a real browser (headless Chrome 159, Linux, synthetic example)
+
+`docs/impl/IMP36/browser_check.mjs` loads the page over loopback and reports, per width (320, 390, 768 and 1280 px): no horizontal overflow of the page (the tables scroll
+inside their own regions), a lowest text contrast of 6.09 over 770 visible text nodes (no node under 4.5), no interactive target under 24 px and none under 44 px up to
+860 px. Keyboard: the first Tab stop is the skip link, every one of the 35 Tab stops shows a 2 px solid ring, the skip link moves focus to the main region, and an evidence link
+moves focus to its target. The page made requests only to its own origin (its page, two style sheets, two scripts, four font files), wrote nothing to storage or cookies, and
+raised no console message or policy violation. Printing the page to PDF gave 13 pages, each with the research-use-only line in the top margin (the opt-in test repeats this).
+Chrome itself tried once to reach a Google update host during these runs; that is not a request of the page (the page's own request list is above) and the sandbox refused it.
+
 ## Provenance of the example
 
 The example and the schema are copies of the S17 specification folder (`S17_examples`). SHA-256 of `report_example.synthetic.json`:
