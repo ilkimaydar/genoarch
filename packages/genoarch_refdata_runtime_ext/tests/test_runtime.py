@@ -128,6 +128,16 @@ def test_limiter_table_names_resources_only():
     assert {r["resource"] for r in rows} == {"ensembl_rest", "ncbi_eutils", "openfda", "gnomad"} and all(r["placeholder"] for r in rows)
 
 
+def test_the_ncbi_default_is_three_requests_a_second_without_a_key():
+    # VER20-58-2: F6-04 (SF6 section 3): 3 per second per IP, 10 only with a registered key. A change of the default must fail a test.
+    from genoarch_refdata_runtime_ext.limiter import DEFAULT_LIMITS
+
+    assert (DEFAULT_LIMITS["ncbi_eutils"].rate_per_s, DEFAULT_LIMITS["ncbi_eutils"].burst) == (3.0, 3.0)
+    limiter = SharedLimiter(FakeClock())
+    granted = [limiter.acquire("ncbi_eutils").allowed for _ in range(4)]
+    assert granted == [True, True, True, False]
+
+
 def test_limiter_is_shared_across_threads_without_over_granting():
     clock = FakeClock()
     limiter = SharedLimiter(clock)
