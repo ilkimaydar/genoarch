@@ -1,0 +1,72 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "s14_finngen_gene_e",
+  "adapter": "s14.finngen",
+  "note": "SYNTHETIC, not a real person or a real record. Invented identifiers and numbers for contract testing; no live response was read.",
+  "plan_sections": [
+    "S14 3",
+    "S14 4",
+    "S14_examples/S14_worked_example.synthetic.json"
+  ],
+  "unverified_fields": [
+    "envelope: pin, released, release, total_rows, join, state, context",
+    "blocks: associations (field names beyond the ones the specification names)"
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "request_key": "rk1:9c9e3978d62321a97fa158159d00b10c4a67f3a64b42aac1c1ebb317a6e5fc8f",
+  "request": {
+    "method": "GET",
+    "url": "https://example.org/synthetic/finngen",
+    "params": [
+      [
+        "s14_source",
+        "finngen"
+      ],
+      [
+        "gene",
+        "SYNTH:GENE_E"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "pin": "FinnGen release 12 (SYNTHETIC pin)",
+        "released": "2026-05",
+        "total_rows": 2470,
+        "context": {
+          "gene_start": 100000,
+          "gene_end": 120000
+        },
+        "blocks": {
+          "associations": [
+            {
+              "variant": "SYNTH:VAR_14",
+              "trait": "synthetic endpoint B",
+              "pos": 109500,
+              "mlogp": 7.9,
+              "consequence": "non_coding"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

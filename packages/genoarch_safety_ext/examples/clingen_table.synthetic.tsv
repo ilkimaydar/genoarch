@@ -1,0 +1,6 @@
+SYNTHETIC, not a real person
+#header_date: 2026-12-23
+gene_symbol	hgnc_id	hi_score	ts_score	hi_disease_label	ts_disease_id
+GENE_C	SYNTH:HGNC_C	3	2	synthetic disease 1	SYNTH:DIS_TS
+GENE_E	SYNTH:HGNC_E	30	0		SYNTH:DIS_TS_E
+GENE_P	SYNTH:HGNC_P	0	0		SYNTH:DIS_TS_P

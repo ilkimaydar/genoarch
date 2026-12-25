@@ -1,0 +1,135 @@
+SYNTHETIC, not a real person
+
+genoarch_safety_ext 0.1.0: research use only. Flags, not a verdict. Every output here is a local draft; nothing is sent or filed.
+
+Assumed defaults (DEFAULT_ASSUMED while the default stands, SET_BY_CALLER when a setting was changed):
+  IFC04:TH07 [DEFAULT_ASSUMED] Name and type of the as-of fields: The full, partial or not_reproducible value of S14 travels in a separate completeness field beside the case date.
+  IFC04:TH08 [DEFAULT_ASSUMED] Licence class U (unresolved): Class U fails closed: the source is not read and its coverage row says why.
+  IFC04:TH09 [SET_BY_CALLER] Licence class where S14 3 and the register disagree: The class of S14 3 stands.
+  S14:D1 [DEFAULT_ASSUMED] Share-alike panel: The share-alike panel is off, as the input parameter defaults to false; ChEMBL rows are not read.
+  S14:O1 [DEFAULT_ASSUMED] Sign-off of the evidence levels and of the vital-organ panel: The levels and directions are those printed in S14 4 and the panel is v1; no sign-off by a pharmacologist is on record.
+  S14:O2 [DEFAULT_ASSUMED] openFDA platform key: No platform key is configured, so the unkeyed daily cap of S14 3 applies.
+  S14:O3 [DEFAULT_ASSUMED] Wording review of the fixed messages: The fixed templates of S14 5 stand as written; no reviewer edit is on record.
+  Kind table digest 9997976c24aae60b; sign-off state: none; panel v1.
+
+Licence wiring (the register wins unless the settings say otherwise; every disputed reading stays UNVERIFIED):
+  ClinGen dosage sensitivity: S14 class A, register class U, effective class A; read (same)
+  ClinicalTrials.gov: S14 class D, register class B, effective class D; read (same)
+  DailyMed label history: S14 class D, register class missing, effective class D; read (same)
+  Drugs@FDA: S14 class A, register class B, effective class A; read (same)
+  FinnGen R12 PheWeb, gene region: S14 class D, register class U, effective class D; read (same)
+
+=== GENE_C (target) ===
+Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause.
+
+5 liability flag(s) from 3 of 6 sources checked (EV3 2, EV5 3). Flags are reasons to look closer, not predictions of harm.
+
+Coverage (3 of 6 sources assessed):
+  assessed: Open Targets target query (41 rows; Open Targets Platform 26.09 (SYNTHETIC pin))
+  assessed: ClinGen dosage sensitivity (1 row; ClinGen gene curation list dated 2026-12-23 (table digest 6f0717072d8c))
+  assessed: GWAS Catalog, gene-mapped associations (12 rows; GWAS Catalog read 2026-12-23 (SYNTHETIC pin))
+  not assessed error: Not assessed: FinnGen R12 PheWeb, gene region. HTTP 503. This is a gap in what was checked, not a finding. Next step: Retry the request later.
+  not assessable: Not assessed: Mendelian-randomisation safety atlas (Ferolito26). No verified endpoint for this source. This is a gap in what was checked, not a finding. Next step: No automatic step; the reason names what is missing.
+  not assessable: Not assessed: SE-GPS directional score (Duffy25). No verified endpoint for this source. This is a gap in what was checked, not a finding. Next step: No automatic step; the reason names what is missing.
+
+Flags, in order of evidence level and then id (the level names where a record comes from, not how harmful it is):
+  F01 [EV3, applies to decrease] LOEUF upper bound 0.31 is below the 0.6 cut-off inherited from S09: fewer loss-of-function variants are observed than expected. The gene-level reliability mark of gnomAD is not available from this source.
+      source: Open Targets geneticConstraint (gnomAD v4); version: Open Targets Platform 26.09 (SYNTHETIC pin); date: 2026-09; licence class A; severity: not graded
+  F02 [EV3, applies to decrease] ClinGen dosage record: haploinsufficiency score 3, sufficient evidence, for synthetic disease 1.
+      source: ClinGen dosage sensitivity; version: ClinGen gene curation list dated 2026-12-23 (table digest 6f0717072d8c); date: 2026-12-23; licence class A; severity: score 3
+  F04 [EV5, applies to decrease] Homozygous knockout allele: embryonic lethality (mortality/aging class), one model, one publication.
+      source: MGI via Open Targets mousePhenotypes; version: Open Targets Platform 26.09 (SYNTHETIC pin); date: 2026-09; licence class B; severity: not graded
+  F05 [EV5, applies to both] Median expression 12.4 TPM in left ventricle myocardium; display threshold 1.0 TPM. Exposure context, not an outcome.
+      source: GTEx rows via Open Targets baselineExpression; version: Open Targets Platform 26.09 (SYNTHETIC pin); date: 2026-09; licence class B; severity: not graded
+  F06 [EV5, applies to decrease] Open Targets safety row: event prolonged QT interval, effect direction inhibition, biosample cardiovascular system.
+      source: Open Targets safetyLiabilities; version: Open Targets Platform 26.09 (SYNTHETIC pin); date: 2026-09; licence class D; severity: not graded
+  F03 (triplosensitivity) applies to increase, not to the subject's direction (decrease); shown here only so it is not lost.
+Context (UDL-03253): Across 28,561 stopped trials, safety stops were more common for highly constrained, broadly expressed targets. Population-level finding; no figure for this gene follows from it.
+Extension blocks:
+  as-of fields: {'knowledge_asof': None, 'knowledge_completeness': 'full'}
+  ClinGen table: header date 2026-12-23, 3 records, record found: True
+  locus context (GWAS Catalog): variant SYNTH:VAR_1, below threshold; not a flag
+  locus context (GWAS Catalog): variant SYNTH:VAR_2, outside gene, 70000 bp from the gene; not a flag
+  locus context (GWAS Catalog): variant SYNTH:VAR_3, below threshold; not a flag
+
+=== GENE_E (target) ===
+Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause.
+
+2 liability flag(s) from 4 of 6 sources checked (EV3 2). Flags are reasons to look closer, not predictions of harm.
+
+Coverage (4 of 6 sources assessed):
+  assessed: Open Targets target query (38 rows; Open Targets Platform 26.09 (SYNTHETIC pin))
+  assessed: ClinGen dosage sensitivity (1 row; ClinGen gene curation list dated 2026-12-23 (table digest 6f0717072d8c))
+  assessed: GWAS Catalog, gene-mapped associations (3 rows; GWAS Catalog read 2026-12-23 (SYNTHETIC pin))
+  assessed: FinnGen R12 PheWeb, gene region (2470 rows; FinnGen release 12 (SYNTHETIC pin))
+  not assessable: Not assessed: Mendelian-randomisation safety atlas (Ferolito26). No verified endpoint for this source. This is a gap in what was checked, not a finding. Next step: No automatic step; the reason names what is missing.
+  not assessable: Not assessed: SE-GPS directional score (Duffy25). No verified endpoint for this source. This is a gap in what was checked, not a finding. Next step: No automatic step; the reason names what is missing.
+
+Flags, in order of evidence level and then id (the level names where a record comes from, not how harmful it is):
+  F02 [EV3, applies to direction_unknown] GWAS Catalog association inside the gene: synthetic endpoint B, variant SYNTH:VAR_11, genome-wide threshold met. A locus-level association; the direction of effect on this gene is not established.
+      source: GWAS Catalog; version: GWAS Catalog read 2026-12-23 (SYNTHETIC pin); date: 2026-12-23; licence class B; severity: not graded
+  F03 [EV3, applies to direction_unknown] FinnGen R12 association inside the gene: synthetic endpoint B, variant SYNTH:VAR_14, genome-wide threshold met. A locus-level association; the direction of effect on this gene is not established.
+      source: FinnGen R12; version: FinnGen release 12 (SYNTHETIC pin); date: 2026-05; licence class D; severity: not graded
+  F01 (triplosensitivity) applies to increase, not to the subject's direction (decrease); shown here only so it is not lost.
+Extension blocks:
+  as-of fields: {'knowledge_asof': None, 'knowledge_completeness': 'full'}
+  ClinGen table: header date 2026-12-23, 3 records, record found: True
+    shown, not flagged: source value 30 on the haploinsufficiency side, recessive
+    shown, not flagged: source value 0 on the triplosensitivity side, not graded: no evidence was curated, which is not tolerance
+  locus context (GWAS Catalog): variant SYNTH:VAR_12, outside gene, 15000 bp from the gene; not a flag
+  locus context (GWAS Catalog): variant SYNTH:VAR_13, below threshold; not a flag
+
+=== SYNTHAMIDE (compound) ===
+Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause.
+
+6 liability flag(s) from 6 of 8 sources checked (EV1 3, EV2 1, EV4 2). Flags are reasons to look closer, not predictions of harm.
+
+Coverage (6 of 8 sources assessed):
+  assessed: openFDA drug label (1 row; openFDA label endpoint, last_updated 2026-12-23 (SYNTHETIC pin))
+  assessed: Drugs@FDA (1 row; openFDA drugsfda endpoint, last_updated 2026-12-22 (SYNTHETIC pin))
+  assessed: openFDA drug event (FAERS) (4000 rows; openFDA event endpoint, last_updated 2026-10-28 (SYNTHETIC pin))
+  assessed: Open Targets drug query (24 rows; Open Targets Platform 26.09 (SYNTHETIC pin))
+  assessed: ClinicalTrials.gov (5 rows; ClinicalTrials.gov records read 2026-12-23 (SYNTHETIC pin))
+  not assessed licence: Not assessed: ChEMBL safety-assay records. Share-alike panel is off (owner decision D1). This is a gap in what was checked, not a finding. Next step: Owner decision D1 on the share-alike panel is needed before this source can be read.
+  assessed: DailyMed label history (4 rows; DailyMed history read 2026-12-23 (SYNTHETIC pin))
+  not assessable: Not assessed: Non-US regulator labels and adverse-event systems. Only US labels and FAERS are integrated. This is a gap in what was checked, not a finding. Next step: No automatic step; the reason names what is missing.
+
+Flags, in order of evidence level and then id (the level names where a record comes from, not how harmful it is):
+  F01 [EV1, applies to both] Boxed warning heading on the current US label: RISK OF SYNTHETIC ORGAN INJURY.
+      source: openFDA drug label; version: openFDA label endpoint, last_updated 2026-12-23 (SYNTHETIC pin); date: 2026-03-30; licence class A; severity: boxed warning
+  F02 [EV1, applies to both] Drugs@FDA lists 7 submissions of class REMS on this application; whether a REMS is active is not read from that record.
+      source: Drugs@FDA; version: openFDA drugsfda endpoint, last_updated 2026-12-22 (SYNTHETIC pin); date: 2025-07-16; licence class A; severity: not graded
+  F06 [EV1, applies to both] DailyMed lists 4 label versions for this set id, the latest dated 2026-03-30; the content of the changes is not read from that record.
+      source: DailyMed label history; version: DailyMed history read 2026-12-23 (SYNTHETIC pin); date: 2026-03-30; licence class D; severity: not graded
+  F03 [EV2, applies to both] Registered trial terminated; the sponsor's stated reason mentions liver enzyme elevations.
+      source: ClinicalTrials.gov; version: ClinicalTrials.gov records read 2026-12-23 (SYNTHETIC pin); date: 2019-05; licence class D; severity: not graded
+  F04 [EV4, applies to both] Top reaction term by Open Targets significance: alanine aminotransferase increased. Unvalidated spontaneous reports with no denominator.
+      source: Open Targets adverseEvents (FAERS-derived); version: Open Targets Platform 26.09 (SYNTHETIC pin); date: 2026-09; licence class A; severity: not graded
+  F05 [EV4, applies to both] Top reaction term by raw count: diarrhoea. Raw-count order is not an order of severity, and is shown beside F04, never merged with it.
+      source: openFDA drug event; version: openFDA event endpoint, last_updated 2026-10-28 (SYNTHETIC pin); date: 2026-10-28; licence class A; severity: not graded
+Extension blocks:
+  as-of fields: {'knowledge_asof': None, 'knowledge_completeness': 'full'}
+  stopped trials: 4 of 5; by class {'safety': 1, 'efficacy': 0, 'business': 1, 'other': 1}; no rule placed ['SYNTH:NCT_E']; no reason given ['SYNTH:NCT_D']
+  review sample: 3 sampled, status UNREVIEWED
+  label history: {'read': True, 'set_ids': 1, 'assessed': 1, 'gaps': [], 'effective_class': 'D', 'note': 'Versions are dated; the older text is not read, so no heading of an older version is known.'}
+
+=== GENE_D (target) ===
+Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause.
+
+No liability flags were found in the sources checked (3 of 6 assessed). This does not show that GENE_D is safe. Sources not assessed are listed under coverage.
+
+Direction of effect is not established for GENE_D, so flags that apply to one direction are shown for both; none were dropped.
+
+Coverage (3 of 6 sources assessed):
+  assessed: Open Targets target query (38 rows; Open Targets Platform 26.09 (SYNTHETIC pin))
+  not assessable: Not assessed: ClinGen dosage sensitivity. No record for this gene. This is a gap in what was checked, not a finding. Next step: Carrier evidence would be needed; the table holds no record for this gene.
+  assessed: GWAS Catalog, gene-mapped associations (0 rows; GWAS Catalog read 2026-12-23 (SYNTHETIC pin))
+  assessed: FinnGen R12 PheWeb, gene region (2470 rows; FinnGen release 12 (SYNTHETIC pin))
+  not assessable: Not assessed: Mendelian-randomisation safety atlas (Ferolito26). No verified endpoint for this source. This is a gap in what was checked, not a finding. Next step: No automatic step; the reason names what is missing.
+  not assessable: Not assessed: SE-GPS directional score (Duffy25). No verified endpoint for this source. This is a gap in what was checked, not a finding. Next step: No automatic step; the reason names what is missing.
+
+Flags: none.
+Extension blocks:
+  as-of fields: {'knowledge_asof': None, 'knowledge_completeness': 'full'}
+  ClinGen table: header date 2026-12-23, 3 records, record found: False
+  locus context (FinnGen R12): variant SYNTH:VAR_7, outside gene, 10000 bp from the gene; not a flag

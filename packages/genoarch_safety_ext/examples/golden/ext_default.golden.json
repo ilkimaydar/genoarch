@@ -1,0 +1,1162 @@
+{
+  "assumptions": [
+    {
+      "alternatives": [
+        "The case model's own date field only."
+      ],
+      "decision_id": "IFC04:TH07",
+      "label": "DEFAULT_ASSUMED",
+      "source": "IFC04 theme TH07, default option (a)",
+      "tasks": [
+        "B12"
+      ],
+      "topic": "Name and type of the as-of fields",
+      "value": "The full, partial or not_reproducible value of S14 travels in a separate completeness field beside the case date."
+    },
+    {
+      "alternatives": [
+        "Class U is read as class D, request-scoped and never persisted."
+      ],
+      "decision_id": "IFC04:TH08",
+      "label": "DEFAULT_ASSUMED",
+      "source": "IFC04 theme TH08, default option (a)",
+      "tasks": [
+        "B14"
+      ],
+      "topic": "Licence class U (unresolved)",
+      "value": "Class U fails closed: the source is not read and its coverage row says why."
+    },
+    {
+      "alternatives": [
+        "The class of S14 3 stands.",
+        "Every disputed source is handled as unresolved."
+      ],
+      "decision_id": "IFC04:TH09",
+      "label": "DEFAULT_ASSUMED",
+      "source": "IFC04 theme TH09, default option (a)",
+      "tasks": [
+        "B5",
+        "B6",
+        "B10",
+        "B12",
+        "B14"
+      ],
+      "topic": "Licence class where S14 3 and the register disagree",
+      "value": "The register wins until the owner decides; a source whose register row is class U or missing is not read."
+    },
+    {
+      "alternatives": [
+        "The panel is on: share-alike rows are shown beside the flags and never inside them."
+      ],
+      "decision_id": "S14:D1",
+      "label": "DEFAULT_ASSUMED",
+      "source": "S14 3 and S14 7 (class C); S14 10 B14",
+      "tasks": [
+        "B14"
+      ],
+      "topic": "Share-alike panel",
+      "value": "The share-alike panel is off, as the input parameter defaults to false; ChEMBL rows are not read."
+    },
+    {
+      "alternatives": [
+        "A recorded sign-off bound to the digest of the table."
+      ],
+      "decision_id": "S14:O1",
+      "label": "DEFAULT_ASSUMED",
+      "source": "S14 4 and S14 10 (flag O1 on B2 and B7)",
+      "tasks": [
+        "B2",
+        "B7"
+      ],
+      "topic": "Sign-off of the evidence levels and of the vital-organ panel",
+      "value": "The levels and directions are those printed in S14 4 and the panel is v1; no sign-off by a pharmacologist is on record."
+    },
+    {
+      "alternatives": [
+        "A key held by the server, which raises the daily cap (S14 3 and S14 7)."
+      ],
+      "decision_id": "S14:O2",
+      "label": "DEFAULT_ASSUMED",
+      "source": "S14 3, S14 7 and S14 10 (flag O2 on B4)",
+      "tasks": [
+        "B4"
+      ],
+      "topic": "openFDA platform key",
+      "value": "No platform key is configured, so the unkeyed daily cap of S14 3 applies."
+    },
+    {
+      "alternatives": [
+        "A reviewed wording list recorded by the owner."
+      ],
+      "decision_id": "S14:O3",
+      "label": "DEFAULT_ASSUMED",
+      "source": "S14 5 and S14 10 (flag O3 on B13)",
+      "tasks": [
+        "B13"
+      ],
+      "topic": "Wording review of the fixed messages",
+      "value": "The fixed templates of S14 5 stand as written; no reviewer edit is on record."
+    }
+  ],
+  "kind_table": {
+    "decision_id": "S14:O1",
+    "label": "DEFAULT_ASSUMED",
+    "n_kinds": 21,
+    "signoff": "none",
+    "table_digest": "9997976c24aae60bb3389924b5c16e0279fa5ff63e9d101bb034f5c203069843"
+  },
+  "licence_wiring": [
+    {
+      "action": "read",
+      "basis": "the register wins (IFC04 TH09)",
+      "direction": "same",
+      "effective_class": "C",
+      "key": "chembl",
+      "register_class": "C",
+      "register_id": "L02A-38",
+      "s14_class": "C",
+      "source": "ChEMBL safety-assay records",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "action": "gate",
+      "basis": "the register wins (IFC04 TH09)",
+      "direction": "stricter",
+      "effective_class": "U",
+      "key": "clingen",
+      "reason": "The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09)",
+      "register_class": "U",
+      "register_id": "L02A-11",
+      "s14_class": "A",
+      "source": "ClinGen dosage sensitivity",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "action": "read_relabel",
+      "basis": "the register wins (IFC04 TH09)",
+      "direction": "looser",
+      "effective_class": "B",
+      "key": "ctgov",
+      "register_class": "B",
+      "register_id": "L02A-45",
+      "s14_class": "D",
+      "source": "ClinicalTrials.gov",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "action": "gate",
+      "basis": "the register wins (IFC04 TH09)",
+      "direction": "unresolved",
+      "effective_class": "U",
+      "key": "dailymed",
+      "reason": "The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09)",
+      "register_class": "missing",
+      "register_id": null,
+      "s14_class": "D",
+      "source": "DailyMed label history",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "action": "read_relabel",
+      "basis": "the register wins (IFC04 TH09)",
+      "direction": "stricter",
+      "effective_class": "B",
+      "key": "drugsfda",
+      "register_class": "B",
+      "register_id": "L02A-44",
+      "s14_class": "A",
+      "source": "Drugs@FDA",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "action": "read",
+      "basis": "the register wins (IFC04 TH09)",
+      "direction": "same",
+      "effective_class": "A",
+      "key": "faers",
+      "register_class": "A",
+      "register_id": "L02A-43",
+      "s14_class": "A",
+      "source": "openFDA drug event (FAERS)",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "action": "read",
+      "basis": "the register wins (IFC04 TH09)",
+      "direction": "same",
+      "effective_class": "A",
+      "key": "fda_label",
+      "register_class": "A",
+      "register_id": "L02A-43",
+      "s14_class": "A",
+      "source": "openFDA drug label",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "action": "read",
+      "basis": "the register wins (IFC04 TH09)",
+      "direction": "same",
+      "effective_class": "A",
+      "key": "fda_label_raw",
+      "register_class": "A",
+      "register_id": "L02A-43",
+      "s14_class": "A",
+      "source": "openFDA drug label (raw text search)",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "action": "gate",
+      "basis": "the register wins (IFC04 TH09)",
+      "direction": "stricter",
+      "effective_class": "U",
+      "key": "finngen",
+      "reason": "The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09)",
+      "register_class": "U",
+      "register_id": "L02A-36",
+      "s14_class": "D",
+      "source": "FinnGen R12 PheWeb, gene region",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "action": "read",
+      "basis": "the register wins (IFC04 TH09)",
+      "direction": "same",
+      "effective_class": "B",
+      "key": "gwas",
+      "register_class": "B",
+      "register_id": "L02A-35",
+      "s14_class": "B",
+      "source": "GWAS Catalog, gene-mapped associations",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "action": "read",
+      "basis": "the register wins (IFC04 TH09)",
+      "direction": "same",
+      "effective_class": "A",
+      "key": "ot_drug",
+      "register_class": "A",
+      "register_id": "L02A-32",
+      "s14_class": "A",
+      "source": "Open Targets drug query",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "action": "read",
+      "basis": "the register wins (IFC04 TH09)",
+      "direction": "same",
+      "effective_class": "A",
+      "key": "ot_target",
+      "register_class": "A",
+      "register_id": "L02A-32",
+      "s14_class": "A",
+      "source": "Open Targets target query",
+      "verification": "UNVERIFIED"
+    }
+  ],
+  "package": "genoarch_safety_ext",
+  "research_use_only": true,
+  "subjects": [
+    {
+      "ext": {
+        "asof": {
+          "knowledge_asof": null,
+          "knowledge_completeness": "full"
+        },
+        "clingen_table": {
+          "effective_class": "U",
+          "read": false,
+          "reason": "gated by the licence wiring"
+        },
+        "locus_context": [
+          {
+            "catalogue": "GWAS Catalog",
+            "distance_bp": 0,
+            "mlogp": 6.1,
+            "note": "Locus context only: not a flag, and not evidence about the direction of effect on this gene.",
+            "placement": "inside_gene",
+            "pos": 105000,
+            "reason": "below_threshold",
+            "trait": "synthetic trait one",
+            "variant": "SYNTH:VAR_1",
+            "within_region": true
+          },
+          {
+            "catalogue": "GWAS Catalog",
+            "distance_bp": 70000,
+            "mlogp": 9.0,
+            "note": "Locus context only: not a flag, and not evidence about the direction of effect on this gene.",
+            "placement": "outside_gene",
+            "pos": 190000,
+            "reason": "outside_gene",
+            "trait": "synthetic trait two",
+            "variant": "SYNTH:VAR_2",
+            "within_region": true
+          },
+          {
+            "catalogue": "GWAS Catalog",
+            "distance_bp": 0,
+            "mlogp": 7.29,
+            "note": "Locus context only: not a flag, and not evidence about the direction of effect on this gene.",
+            "placement": "inside_gene",
+            "pos": 110000,
+            "reason": "below_threshold",
+            "trait": "synthetic trait three",
+            "variant": "SYNTH:VAR_3",
+            "within_region": true
+          }
+        ],
+        "organ_table": {
+          "note": "A table supplied by a person; a trait that is not listed gets no organ.",
+          "rows": 1
+        }
+      },
+      "kind": "target",
+      "name": "GENE_C",
+      "s14_output": {
+        "as_of": null,
+        "case_id": "SYNTH-CASE-0070",
+        "context_panel": [
+          {
+            "doi": "10.1038/s41588-024-01854-z",
+            "kind": "population_base_rate",
+            "ref": "UDL-03253",
+            "statement": "Across 28,561 stopped trials, safety stops were more common for highly constrained, broadly expressed targets. Population-level finding; no figure for this gene follows from it."
+          }
+        ],
+        "coverage": [
+          {
+            "n_rows": 41,
+            "pin": "Open Targets Platform 26.09 (SYNTHETIC pin)",
+            "source": "Open Targets target query",
+            "status": "ASSESSED"
+          },
+          {
+            "message": "Not assessed: ClinGen dosage sensitivity. The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09). This is a gap in what was checked, not a finding.",
+            "reason": "The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09)",
+            "source": "ClinGen dosage sensitivity",
+            "status": "NOT_ASSESSED_LICENCE"
+          },
+          {
+            "n_rows": 12,
+            "pin": "GWAS Catalog read 2026-12-23 (SYNTHETIC pin)",
+            "source": "GWAS Catalog, gene-mapped associations",
+            "status": "ASSESSED"
+          },
+          {
+            "message": "Not assessed: FinnGen R12 PheWeb, gene region. The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09). This is a gap in what was checked, not a finding.",
+            "reason": "The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09)",
+            "source": "FinnGen R12 PheWeb, gene region",
+            "status": "NOT_ASSESSED_LICENCE"
+          },
+          {
+            "message": "Not assessed: Mendelian-randomisation safety atlas (Ferolito26). No verified endpoint for this source. This is a gap in what was checked, not a finding.",
+            "reason": "No verified endpoint for this source",
+            "source": "Mendelian-randomisation safety atlas (Ferolito26)",
+            "status": "NOT_ASSESSABLE"
+          },
+          {
+            "message": "Not assessed: SE-GPS directional score (Duffy25). No verified endpoint for this source. This is a gap in what was checked, not a finding.",
+            "reason": "No verified endpoint for this source",
+            "source": "SE-GPS directional score (Duffy25)",
+            "status": "NOT_ASSESSABLE"
+          }
+        ],
+        "flags": [
+          {
+            "applies_to": "decrease",
+            "as_of_date": "2026-09",
+            "evidence_level": "EV3",
+            "id": "F01",
+            "kind": "lof_constraint",
+            "licence_class": "A",
+            "persist": true,
+            "pin": "Open Targets Platform 26.09 (SYNTHETIC pin)",
+            "scope": "target",
+            "severity": {
+              "basis": "not_graded"
+            },
+            "source": {
+              "datasource": "gnomad",
+              "name": "Open Targets geneticConstraint (gnomAD v4)",
+              "record_id": "lof"
+            },
+            "statement": "LOEUF upper bound 0.31 is below the 0.6 cut-off inherited from S09: fewer loss-of-function variants are observed than expected. The gene-level reliability mark of gnomAD is not available from this source."
+          },
+          {
+            "applies_to": "decrease",
+            "as_of_date": "2026-09",
+            "evidence_level": "EV5",
+            "id": "F02",
+            "kind": "ko_phenotype",
+            "licence_class": "B",
+            "organ": {
+              "label": "viability",
+              "mp": "SYNTH:MP_1"
+            },
+            "persist": true,
+            "pin": "Open Targets Platform 26.09 (SYNTHETIC pin)",
+            "scope": "target",
+            "severity": {
+              "basis": "not_graded"
+            },
+            "source": {
+              "datasource": "mgi",
+              "name": "MGI via Open Targets mousePhenotypes",
+              "record_id": "SYNTH:MGI_1"
+            },
+            "statement": "Homozygous knockout allele: embryonic lethality (mortality/aging class), one model, one publication."
+          },
+          {
+            "applies_to": "both",
+            "as_of_date": "2026-09",
+            "evidence_level": "EV5",
+            "id": "F03",
+            "kind": "expression_vital",
+            "licence_class": "B",
+            "organ": {
+              "label": "heart",
+              "uberon": "UBERON_0006566"
+            },
+            "persist": true,
+            "pin": "Open Targets Platform 26.09 (SYNTHETIC pin)",
+            "scope": "target",
+            "severity": {
+              "basis": "not_graded"
+            },
+            "source": {
+              "datasource": "gtex",
+              "name": "GTEx rows via Open Targets baselineExpression"
+            },
+            "statement": "Median expression 12.4 TPM in left ventricle myocardium; display threshold 1.0 TPM. Exposure context, not an outcome."
+          },
+          {
+            "applies_to": "decrease",
+            "as_of_date": "2026-09",
+            "evidence_level": "EV5",
+            "id": "F04",
+            "kind": "ot_safety_event",
+            "licence_class": "D",
+            "organ": {
+              "hpo": "HP_0001657",
+              "label": "cardiovascular"
+            },
+            "persist": false,
+            "pin": "Open Targets Platform 26.09 (SYNTHETIC pin)",
+            "scope": "target",
+            "severity": {
+              "basis": "not_graded"
+            },
+            "source": {
+              "datasource": "SYNTH:literature_row",
+              "name": "Open Targets safetyLiabilities",
+              "record_id": "HP_0001657"
+            },
+            "statement": "Open Targets safety row: event prolonged QT interval, effect direction inhibition, biosample cardiovascular system."
+          }
+        ],
+        "handoff": {
+          "s15": {
+            "coverage_gaps": [
+              "ClinGen dosage sensitivity",
+              "FinnGen R12 PheWeb, gene region",
+              "Mendelian-randomisation safety atlas (Ferolito26)",
+              "SE-GPS directional score (Duffy25)"
+            ],
+            "flag_ids": [
+              "F01",
+              "F02",
+              "F03",
+              "F04"
+            ]
+          }
+        },
+        "knowledge_asof": "full",
+        "not_applicable_flags": [],
+        "notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause.",
+        "resources": [
+          {
+            "licence_class": "A",
+            "name": "Open Targets Platform",
+            "released": "2026-09",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "version": "26.09"
+          },
+          {
+            "licence_class": "B",
+            "name": "GWAS Catalog",
+            "released": "2026-12-23",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "version": "GWAS Catalog read 2026-12-23 (SYNTHETIC pin)"
+          }
+        ],
+        "risk_ledger": {
+          "alpha_spent": null,
+          "guarantee": "none",
+          "stage": "S14"
+        },
+        "status": "COMPLETED",
+        "subject": {
+          "direction": "decrease",
+          "gene": {
+            "ensembl": "SYNTH:GENE_C",
+            "symbol": "GENE_C"
+          },
+          "kind": "target",
+          "name": "GENE_C"
+        },
+        "summary": {
+          "by_level": {
+            "EV3": 1,
+            "EV5": 3
+          },
+          "headline": "4 liability flag(s) from 2 of 6 sources checked (EV3 1, EV5 3). Flags are reasons to look closer, not predictions of harm.",
+          "n_flags": 4,
+          "sources_assessed": 2,
+          "sources_total": 6
+        }
+      }
+    },
+    {
+      "ext": {
+        "asof": {
+          "knowledge_asof": null,
+          "knowledge_completeness": "full"
+        },
+        "clingen_table": {
+          "effective_class": "U",
+          "read": false,
+          "reason": "gated by the licence wiring"
+        },
+        "locus_context": [
+          {
+            "catalogue": "GWAS Catalog",
+            "distance_bp": 15000,
+            "mlogp": 9.1,
+            "note": "Locus context only: not a flag, and not evidence about the direction of effect on this gene.",
+            "placement": "outside_gene",
+            "pos": 135000,
+            "reason": "outside_gene",
+            "trait": "synthetic endpoint C",
+            "variant": "SYNTH:VAR_12",
+            "within_region": true
+          },
+          {
+            "catalogue": "GWAS Catalog",
+            "distance_bp": 0,
+            "mlogp": 5.0,
+            "note": "Locus context only: not a flag, and not evidence about the direction of effect on this gene.",
+            "placement": "inside_gene",
+            "pos": 111000,
+            "reason": "below_threshold",
+            "trait": "synthetic endpoint D",
+            "variant": "SYNTH:VAR_13",
+            "within_region": true
+          }
+        ],
+        "organ_table": {
+          "note": "A table supplied by a person; a trait that is not listed gets no organ.",
+          "rows": 1
+        }
+      },
+      "kind": "target",
+      "name": "GENE_E",
+      "s14_output": {
+        "as_of": null,
+        "case_id": "SYNTH-CASE-0070",
+        "coverage": [
+          {
+            "n_rows": 38,
+            "pin": "Open Targets Platform 26.09 (SYNTHETIC pin)",
+            "source": "Open Targets target query",
+            "status": "ASSESSED"
+          },
+          {
+            "message": "Not assessed: ClinGen dosage sensitivity. The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09). This is a gap in what was checked, not a finding.",
+            "reason": "The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09)",
+            "source": "ClinGen dosage sensitivity",
+            "status": "NOT_ASSESSED_LICENCE"
+          },
+          {
+            "n_rows": 3,
+            "pin": "GWAS Catalog read 2026-12-23 (SYNTHETIC pin)",
+            "source": "GWAS Catalog, gene-mapped associations",
+            "status": "ASSESSED"
+          },
+          {
+            "message": "Not assessed: FinnGen R12 PheWeb, gene region. The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09). This is a gap in what was checked, not a finding.",
+            "reason": "The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09)",
+            "source": "FinnGen R12 PheWeb, gene region",
+            "status": "NOT_ASSESSED_LICENCE"
+          },
+          {
+            "message": "Not assessed: Mendelian-randomisation safety atlas (Ferolito26). No verified endpoint for this source. This is a gap in what was checked, not a finding.",
+            "reason": "No verified endpoint for this source",
+            "source": "Mendelian-randomisation safety atlas (Ferolito26)",
+            "status": "NOT_ASSESSABLE"
+          },
+          {
+            "message": "Not assessed: SE-GPS directional score (Duffy25). No verified endpoint for this source. This is a gap in what was checked, not a finding.",
+            "reason": "No verified endpoint for this source",
+            "source": "SE-GPS directional score (Duffy25)",
+            "status": "NOT_ASSESSABLE"
+          }
+        ],
+        "flags": [
+          {
+            "applies_to": "direction_unknown",
+            "as_of_date": "2026-12-23",
+            "counts": {
+              "mlogp": 8.4
+            },
+            "evidence_level": "EV3",
+            "id": "F01",
+            "kind": "phewas_locus",
+            "licence_class": "B",
+            "organ": {
+              "label": "liver"
+            },
+            "persist": true,
+            "pin": "GWAS Catalog read 2026-12-23 (SYNTHETIC pin)",
+            "scope": "target",
+            "severity": {
+              "basis": "not_graded"
+            },
+            "source": {
+              "name": "GWAS Catalog",
+              "record_id": "SYNTH:VAR_11"
+            },
+            "statement": "GWAS Catalog association inside the gene: synthetic endpoint B, variant SYNTH:VAR_11, genome-wide threshold met. A locus-level association; the direction of effect on this gene is not established."
+          }
+        ],
+        "handoff": {
+          "s15": {
+            "coverage_gaps": [
+              "ClinGen dosage sensitivity",
+              "FinnGen R12 PheWeb, gene region",
+              "Mendelian-randomisation safety atlas (Ferolito26)",
+              "SE-GPS directional score (Duffy25)"
+            ],
+            "flag_ids": [
+              "F01"
+            ]
+          }
+        },
+        "knowledge_asof": "full",
+        "not_applicable_flags": [],
+        "notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause.",
+        "resources": [
+          {
+            "licence_class": "A",
+            "name": "Open Targets Platform",
+            "released": "2026-09",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "version": "26.09"
+          },
+          {
+            "licence_class": "B",
+            "name": "GWAS Catalog",
+            "released": "2026-12-23",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "version": "GWAS Catalog read 2026-12-23 (SYNTHETIC pin)"
+          }
+        ],
+        "risk_ledger": {
+          "alpha_spent": null,
+          "guarantee": "none",
+          "stage": "S14"
+        },
+        "status": "COMPLETED",
+        "subject": {
+          "direction": "decrease",
+          "gene": {
+            "ensembl": "SYNTH:GENE_E",
+            "symbol": "GENE_E"
+          },
+          "kind": "target",
+          "name": "GENE_E"
+        },
+        "summary": {
+          "by_level": {
+            "EV3": 1
+          },
+          "headline": "1 liability flag(s) from 2 of 6 sources checked (EV3 1). Flags are reasons to look closer, not predictions of harm.",
+          "n_flags": 1,
+          "sources_assessed": 2,
+          "sources_total": 6
+        }
+      }
+    },
+    {
+      "ext": {
+        "asof": {
+          "knowledge_asof": null,
+          "knowledge_completeness": "full"
+        },
+        "label_history": {
+          "effective_class": "U",
+          "read": false,
+          "reason": "gated by the licence wiring"
+        },
+        "review_sample": {
+          "items": [
+            {
+              "assigned_class": "business",
+              "matched_phrase": "Sponsor decision",
+              "nct": "SYNTH:NCT_C",
+              "reason_text": "Sponsor decision",
+              "review_result": null
+            },
+            {
+              "assigned_class": "other",
+              "matched_phrase": "",
+              "nct": "SYNTH:NCT_E",
+              "reason_text": "Study drug supply could not be secured",
+              "review_result": null
+            },
+            {
+              "assigned_class": "safety",
+              "matched_phrase": "Liver enzyme elevations",
+              "nct": "SYNTH:NCT_A",
+              "reason_text": "Liver enzyme elevations in two participants",
+              "review_result": null
+            }
+          ],
+          "summary": {
+            "agree": 0,
+            "disagree": 0,
+            "n_reviewed": 0,
+            "n_sampled": 3,
+            "status": "UNREVIEWED",
+            "unsure": 0
+          }
+        },
+        "stop_reasons": {
+          "by_class": {
+            "business": 1,
+            "efficacy": 0,
+            "other": 1,
+            "safety": 1
+          },
+          "n_groups_with_events": 0,
+          "n_stopped": 4,
+          "n_studies": 5,
+          "no_reason_ids": [
+            "SYNTH:NCT_D"
+          ],
+          "note": "A stopped trial that makes no flag was not found fine; it is listed here so that nobody has to assume it was.",
+          "status": "UNVERIFIED: the keyword table is the one of genoarch_safety (its own pick) and no reviewed sample exists",
+          "unclassified_ids": [
+            "SYNTH:NCT_E"
+          ]
+        }
+      },
+      "kind": "compound",
+      "name": "SYNTHAMIDE",
+      "s14_output": {
+        "as_of": null,
+        "case_id": "SYNTH-CASE-0070",
+        "coverage": [
+          {
+            "n_rows": 1,
+            "pin": "openFDA label endpoint, last_updated 2026-12-23 (SYNTHETIC pin)",
+            "source": "openFDA drug label",
+            "status": "ASSESSED"
+          },
+          {
+            "n_rows": 1,
+            "pin": "openFDA drugsfda endpoint, last_updated 2026-12-22 (SYNTHETIC pin)",
+            "source": "Drugs@FDA",
+            "status": "ASSESSED"
+          },
+          {
+            "n_rows": 4000,
+            "pin": "openFDA event endpoint, last_updated 2026-10-28 (SYNTHETIC pin)",
+            "source": "openFDA drug event (FAERS)",
+            "status": "ASSESSED"
+          },
+          {
+            "n_rows": 24,
+            "pin": "Open Targets Platform 26.09 (SYNTHETIC pin)",
+            "source": "Open Targets drug query",
+            "status": "ASSESSED"
+          },
+          {
+            "n_rows": 5,
+            "pin": "ClinicalTrials.gov records read 2026-12-23 (SYNTHETIC pin)",
+            "source": "ClinicalTrials.gov",
+            "status": "ASSESSED"
+          },
+          {
+            "message": "Not assessed: ChEMBL safety-assay records. Share-alike panel is off (owner decision D1). This is a gap in what was checked, not a finding.",
+            "reason": "Share-alike panel is off (owner decision D1)",
+            "source": "ChEMBL safety-assay records",
+            "status": "NOT_ASSESSED_LICENCE"
+          },
+          {
+            "message": "Not assessed: DailyMed label history. The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09). This is a gap in what was checked, not a finding.",
+            "reason": "The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09)",
+            "source": "DailyMed label history",
+            "status": "NOT_ASSESSED_LICENCE"
+          },
+          {
+            "message": "Not assessed: Non-US regulator labels and adverse-event systems. Only US labels and FAERS are integrated. This is a gap in what was checked, not a finding.",
+            "reason": "Only US labels and FAERS are integrated",
+            "source": "Non-US regulator labels and adverse-event systems",
+            "status": "NOT_ASSESSABLE"
+          }
+        ],
+        "flags": [
+          {
+            "applies_to": "both",
+            "as_of_date": "2026-03-30",
+            "evidence_level": "EV1",
+            "id": "F01",
+            "join": "exact_id",
+            "kind": "label_boxed",
+            "licence_class": "A",
+            "persist": true,
+            "pin": "openFDA label endpoint, last_updated 2026-12-23 (SYNTHETIC pin)",
+            "regulatory_ref": "REG1",
+            "scope": "compound",
+            "severity": {
+              "basis": "source_stated",
+              "text": "boxed warning"
+            },
+            "source": {
+              "name": "openFDA drug label",
+              "record_id": "SYNTH:SET_1"
+            },
+            "statement": "Boxed warning heading on the current US label: RISK OF SYNTHETIC ORGAN INJURY."
+          },
+          {
+            "applies_to": "both",
+            "as_of_date": "2025-07-16",
+            "counts": {
+              "rems_class_submissions": 7
+            },
+            "evidence_level": "EV1",
+            "id": "F02",
+            "join": "exact_id",
+            "kind": "rems_submission",
+            "licence_class": "B",
+            "persist": true,
+            "pin": "openFDA drugsfda endpoint, last_updated 2026-12-22 (SYNTHETIC pin)",
+            "scope": "compound",
+            "severity": {
+              "basis": "not_graded"
+            },
+            "source": {
+              "name": "Drugs@FDA",
+              "record_id": "SYNTH:NDA000001"
+            },
+            "statement": "Drugs@FDA lists 7 submissions of class REMS on this application; whether a REMS is active is not read from that record."
+          },
+          {
+            "applies_to": "both",
+            "as_of_date": "2019-05",
+            "evidence_level": "EV2",
+            "id": "F03",
+            "join": "name_only",
+            "kind": "trial_stop_safety",
+            "licence_class": "B",
+            "persist": true,
+            "pin": "ClinicalTrials.gov records read 2026-12-23 (SYNTHETIC pin)",
+            "scope": "compound",
+            "severity": {
+              "basis": "not_graded"
+            },
+            "source": {
+              "name": "ClinicalTrials.gov",
+              "record_id": "SYNTH:NCT_A"
+            },
+            "statement": "Registered trial terminated; the sponsor's stated reason mentions liver enzyme elevations."
+          },
+          {
+            "applies_to": "both",
+            "as_of_date": "2026-09",
+            "counts": {
+              "ot_criticalValue": 7.3,
+              "ot_logLR": 23.4,
+              "reports": 9
+            },
+            "evidence_level": "EV4",
+            "id": "F04",
+            "join": "exact_id",
+            "kind": "faers_signal",
+            "licence_class": "A",
+            "persist": true,
+            "pin": "Open Targets Platform 26.09 (SYNTHETIC pin)",
+            "scope": "compound",
+            "severity": {
+              "basis": "not_graded"
+            },
+            "source": {
+              "name": "Open Targets adverseEvents (FAERS-derived)",
+              "record_id": "SYNTH:CMPD_X"
+            },
+            "statement": "Top reaction term by Open Targets significance: alanine aminotransferase increased. Unvalidated spontaneous reports with no denominator."
+          },
+          {
+            "applies_to": "both",
+            "as_of_date": "2026-10-28",
+            "counts": {
+              "reports": 1100,
+              "reports_all_terms": 4000
+            },
+            "evidence_level": "EV4",
+            "id": "F05",
+            "join": "name_only",
+            "kind": "faers_signal",
+            "licence_class": "A",
+            "persist": true,
+            "pin": "openFDA event endpoint, last_updated 2026-10-28 (SYNTHETIC pin)",
+            "scope": "compound",
+            "severity": {
+              "basis": "not_graded"
+            },
+            "source": {
+              "name": "openFDA drug event",
+              "record_id": "name:SYNTHAMIDE"
+            },
+            "statement": "Top reaction term by raw count: diarrhoea. Raw-count order is not an order of severity, and is shown beside F04, never merged with it."
+          }
+        ],
+        "handoff": {
+          "s15": {
+            "coverage_gaps": [
+              "ChEMBL safety-assay records",
+              "DailyMed label history",
+              "Non-US regulator labels and adverse-event systems"
+            ],
+            "flag_ids": [
+              "F01",
+              "F02",
+              "F03",
+              "F04",
+              "F05"
+            ]
+          }
+        },
+        "knowledge_asof": "full",
+        "not_applicable_flags": [],
+        "notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause.",
+        "regulatory_refs": [
+          {
+            "id": "REG1",
+            "label": "21 CFR 201.57(c)(1), boxed warning",
+            "read_on": "2026-12-23 (stored copy of 2026-10-26)",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201/subpart-B/section-201.57"
+          }
+        ],
+        "resources": [
+          {
+            "licence_class": "A",
+            "name": "openFDA",
+            "released": "2026-12-23",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "version": "openFDA label endpoint, last_updated 2026-12-23 (SYNTHETIC pin)"
+          },
+          {
+            "licence_class": "B",
+            "name": "Drugs@FDA",
+            "released": "2026-12-22",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "version": "openFDA drugsfda endpoint, last_updated 2026-12-22 (SYNTHETIC pi"
+          },
+          {
+            "licence_class": "A",
+            "name": "openFDA",
+            "released": "2026-10-28",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "version": "openFDA event endpoint, last_updated 2026-10-28 (SYNTHETIC pin)"
+          },
+          {
+            "licence_class": "A",
+            "name": "Open Targets Platform",
+            "released": "2026-09",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "version": "26.09"
+          },
+          {
+            "licence_class": "B",
+            "name": "ClinicalTrials.gov",
+            "released": "2026-12-23",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "version": "ClinicalTrials.gov records read 2026-12-23 (SYNTHETIC pin)"
+          }
+        ],
+        "risk_ledger": {
+          "alpha_spent": null,
+          "guarantee": "none",
+          "stage": "S14"
+        },
+        "status": "COMPLETED",
+        "subject": {
+          "compound": {
+            "chembl_id": "SYNTH:CMPD_X"
+          },
+          "direction": "not_applicable",
+          "kind": "compound",
+          "name": "SYNTHAMIDE"
+        },
+        "summary": {
+          "by_level": {
+            "EV1": 2,
+            "EV2": 1,
+            "EV4": 2
+          },
+          "headline": "5 liability flag(s) from 5 of 8 sources checked (EV1 2, EV2 1, EV4 2). Flags are reasons to look closer, not predictions of harm.",
+          "n_flags": 5,
+          "sources_assessed": 5,
+          "sources_total": 8
+        }
+      }
+    },
+    {
+      "ext": {
+        "asof": {
+          "knowledge_asof": null,
+          "knowledge_completeness": "full"
+        },
+        "clingen_table": {
+          "effective_class": "U",
+          "read": false,
+          "reason": "gated by the licence wiring"
+        },
+        "locus_context": [],
+        "organ_table": {
+          "note": "A table supplied by a person; a trait that is not listed gets no organ.",
+          "rows": 1
+        }
+      },
+      "kind": "target",
+      "name": "GENE_D",
+      "s14_output": {
+        "as_of": null,
+        "case_id": "SYNTH-CASE-0070",
+        "coverage": [
+          {
+            "n_rows": 38,
+            "pin": "Open Targets Platform 26.09 (SYNTHETIC pin)",
+            "source": "Open Targets target query",
+            "status": "ASSESSED"
+          },
+          {
+            "message": "Not assessed: ClinGen dosage sensitivity. The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09). This is a gap in what was checked, not a finding.",
+            "reason": "The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09)",
+            "source": "ClinGen dosage sensitivity",
+            "status": "NOT_ASSESSED_LICENCE"
+          },
+          {
+            "n_rows": 0,
+            "pin": "GWAS Catalog read 2026-12-23 (SYNTHETIC pin)",
+            "source": "GWAS Catalog, gene-mapped associations",
+            "status": "ASSESSED"
+          },
+          {
+            "message": "Not assessed: FinnGen R12 PheWeb, gene region. The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09). This is a gap in what was checked, not a finding.",
+            "reason": "The register holds no resolved licence class for this source, so it was not read (assumed default IFC04:TH09)",
+            "source": "FinnGen R12 PheWeb, gene region",
+            "status": "NOT_ASSESSED_LICENCE"
+          },
+          {
+            "message": "Not assessed: Mendelian-randomisation safety atlas (Ferolito26). No verified endpoint for this source. This is a gap in what was checked, not a finding.",
+            "reason": "No verified endpoint for this source",
+            "source": "Mendelian-randomisation safety atlas (Ferolito26)",
+            "status": "NOT_ASSESSABLE"
+          },
+          {
+            "message": "Not assessed: SE-GPS directional score (Duffy25). No verified endpoint for this source. This is a gap in what was checked, not a finding.",
+            "reason": "No verified endpoint for this source",
+            "source": "SE-GPS directional score (Duffy25)",
+            "status": "NOT_ASSESSABLE"
+          }
+        ],
+        "direction_note": "Direction of effect is not established for GENE_D, so flags that apply to one direction are shown for both; none were dropped.",
+        "flags": [],
+        "handoff": {
+          "s15": {
+            "coverage_gaps": [
+              "ClinGen dosage sensitivity",
+              "FinnGen R12 PheWeb, gene region",
+              "Mendelian-randomisation safety atlas (Ferolito26)",
+              "SE-GPS directional score (Duffy25)"
+            ],
+            "flag_ids": []
+          }
+        },
+        "knowledge_asof": "full",
+        "not_applicable_flags": [],
+        "notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause.",
+        "resources": [
+          {
+            "licence_class": "A",
+            "name": "Open Targets Platform",
+            "released": "2026-09",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "version": "26.09"
+          },
+          {
+            "licence_class": "B",
+            "name": "GWAS Catalog",
+            "released": "2026-12-23",
+            "retrieved_utc": "2026-12-23T10:00:00Z",
+            "version": "GWAS Catalog read 2026-12-23 (SYNTHETIC pin)"
+          }
+        ],
+        "risk_ledger": {
+          "alpha_spent": null,
+          "guarantee": "none",
+          "stage": "S14"
+        },
+        "status": "COMPLETED",
+        "subject": {
+          "direction": "undetermined",
+          "gene": {
+            "ensembl": "SYNTH:GENE_D",
+            "symbol": "GENE_D"
+          },
+          "kind": "target",
+          "name": "GENE_D"
+        },
+        "summary": {
+          "by_level": {},
+          "headline": "No liability flags were found in the sources checked (2 of 6 assessed). This does not show that GENE_D is safe. Sources not assessed are listed under coverage.",
+          "n_flags": 0,
+          "sources_assessed": 2,
+          "sources_total": 6
+        }
+      }
+    }
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "unverified": [
+    "B4: the openFDA query text and the wire format of a date window were not read; the request parameters of the label, raw-search and event reads are this package's own.",
+    "B5: the column names and the header-date line of the official ClinGen table were not read; the reader takes a column map whose defaults are the synthetic header.",
+    "B6: S14 gives no organ table, so none ships; the GWAS Catalog and FinnGen hosts and terms are unread.",
+    "B10: the stop-reason keyword table is the one of genoarch_safety (its own pick); no reviewed sample exists, so none is reported as reviewed.",
+    "B12: the DailyMed history response shape and terms are unread, and the SrLC source is manual and not built.",
+    "B14: the terms of ToxCast, AOP-Wiki, ClinPGx, DepMap and GTEx are unread; the register decides until the owner does."
+  ],
+  "version": "0.1.0",
+  "vital_panel": {
+    "contents": "a pick that S14 4 marks as such; exposure is context, not an outcome",
+    "decision_id": "S14:O1",
+    "label": "DEFAULT_ASSUMED",
+    "organs": [
+      "heart",
+      "liver",
+      "kidney",
+      "lung",
+      "brain",
+      "pancreas",
+      "spleen",
+      "blood",
+      "adrenal",
+      "gonads",
+      "gut"
+    ],
+    "panel": "v1"
+  }
+}

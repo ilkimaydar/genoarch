@@ -1,0 +1,81 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "s14_faers_synthamide",
+  "adapter": "s14.faers",
+  "note": "SYNTHETIC, not a real person or a real record. Invented identifiers and numbers for contract testing; no live response was read.",
+  "plan_sections": [
+    "S14 3",
+    "S14 4",
+    "S14_examples/S14_worked_example.synthetic.json"
+  ],
+  "unverified_fields": [
+    "envelope: pin, released, release, total_rows, join, state, context",
+    "blocks: reactions (field names beyond the ones the specification names)"
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "request_key": "rk1:5f241d99a1edc94fc732e830c784828ba26cdb264bfe2bfd22b12140530b1e8b",
+  "request": {
+    "method": "GET",
+    "url": "https://api.fda.gov/drug/event.json",
+    "params": [
+      [
+        "s14_source",
+        "faers"
+      ],
+      [
+        "name",
+        "SYNTHAMIDE"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "pin": "openFDA event endpoint, last_updated 2026-10-28 (SYNTHETIC pin)",
+        "released": "2026-10-28",
+        "total_rows": 4000,
+        "join": "name_only",
+        "context": {
+          "window_end": "2026-10-28"
+        },
+        "blocks": {
+          "reactions": [
+            {
+              "term": "diarrhoea",
+              "count": 1100
+            },
+            {
+              "term": "nausea",
+              "count": 900
+            },
+            {
+              "term": "alanine aminotransferase increased",
+              "count": 9
+            },
+            {
+              "term": "rash",
+              "count": 2
+            }
+          ]
+        }
+      }
+    }
+  }
+}

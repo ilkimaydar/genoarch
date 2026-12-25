@@ -1,0 +1,87 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "s14_gwas_gene_e",
+  "adapter": "s14.gwas",
+  "note": "SYNTHETIC, not a real person or a real record. Invented identifiers and numbers for contract testing; no live response was read.",
+  "plan_sections": [
+    "S14 3",
+    "S14 4",
+    "S14_examples/S14_worked_example.synthetic.json"
+  ],
+  "unverified_fields": [
+    "envelope: pin, released, release, total_rows, join, state, context",
+    "blocks: associations (field names beyond the ones the specification names)"
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "request_key": "rk1:fdaa2e85f1597f1671bd36c38fd5bc5d944b420a7202cd61a70b5dbc4fa73e0e",
+  "request": {
+    "method": "GET",
+    "url": "https://example.org/synthetic/gwas-catalog",
+    "params": [
+      [
+        "s14_source",
+        "gwas"
+      ],
+      [
+        "gene",
+        "SYNTH:GENE_E"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "pin": "GWAS Catalog read 2026-12-23 (SYNTHETIC pin)",
+        "released": "2026-12-23",
+        "total_rows": 3,
+        "context": {
+          "gene_start": 100000,
+          "gene_end": 120000
+        },
+        "blocks": {
+          "associations": [
+            {
+              "variant": "SYNTH:VAR_11",
+              "trait": "synthetic endpoint B",
+              "pos": 108000,
+              "mlogp": 8.4,
+              "consequence": "non_coding"
+            },
+            {
+              "variant": "SYNTH:VAR_12",
+              "trait": "synthetic endpoint C",
+              "pos": 135000,
+              "mlogp": 9.1,
+              "consequence": "non_coding"
+            },
+            {
+              "variant": "SYNTH:VAR_13",
+              "trait": "synthetic endpoint D",
+              "pos": 111000,
+              "mlogp": 5.0,
+              "consequence": "coding",
+              "effect": "decrease"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

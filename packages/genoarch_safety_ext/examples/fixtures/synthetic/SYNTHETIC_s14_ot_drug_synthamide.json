@@ -1,0 +1,84 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "s14_ot_drug_synthamide",
+  "adapter": "s14.ot_drug",
+  "note": "SYNTHETIC, not a real person or a real record. Invented identifiers and numbers for contract testing; no live response was read.",
+  "plan_sections": [
+    "S14 3",
+    "S14 4",
+    "S14_examples/S14_worked_example.synthetic.json"
+  ],
+  "unverified_fields": [
+    "envelope: pin, released, release, total_rows, join, state, context",
+    "blocks: adverseEvents (field names beyond the ones the specification names)"
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "request_key": "rk1:ee9e8619ff0d6cb227ad01620a7387cf9281f3b0df207f282c0461a689292b7c",
+  "request": {
+    "method": "POST",
+    "url": "https://api.platform.opentargets.org/api/v4/graphql",
+    "params": [
+      [
+        "s14_source",
+        "ot_drug"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ],
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "operation": "s14_ot_drug",
+        "variables": {
+          "chembl_id": "SYNTH:CMPD_X"
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "pin": "Open Targets Platform 26.09 (SYNTHETIC pin)",
+        "release": "26.09",
+        "released": "2026-09",
+        "total_rows": 24,
+        "join": "exact_id",
+        "blocks": {
+          "adverseEvents": {
+            "criticalValue": 7.3,
+            "rows": [
+              {
+                "name": "alanine aminotransferase increased",
+                "count": 9,
+                "logLR": 23.4
+              },
+              {
+                "name": "diarrhoea",
+                "count": 1100,
+                "logLR": 3.1
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

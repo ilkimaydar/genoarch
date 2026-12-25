@@ -1,0 +1,138 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "s14_ot_target_gene_c",
+  "adapter": "s14.ot_target",
+  "note": "SYNTHETIC, not a real person or a real record. Invented identifiers and numbers for contract testing; no live response was read.",
+  "plan_sections": [
+    "S14 3",
+    "S14 4",
+    "S14_examples/S14_worked_example.synthetic.json"
+  ],
+  "unverified_fields": [
+    "envelope: pin, released, release, total_rows, join, state, context",
+    "blocks: geneticConstraint, safetyLiabilities, mousePhenotypes, baselineExpression, isEssential (field names beyond the ones the specification names)"
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "request_key": "rk1:ecdf40fb43c33b6ac44d4cb0a604439adf2e7282b1af60e7c0e7d03139a16c2a",
+  "request": {
+    "method": "POST",
+    "url": "https://api.platform.opentargets.org/api/v4/graphql",
+    "params": [
+      [
+        "s14_source",
+        "ot_target"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ],
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "operation": "s14_ot_target",
+        "variables": {
+          "gene": "SYNTH:GENE_C"
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "pin": "Open Targets Platform 26.09 (SYNTHETIC pin)",
+        "release": "26.09",
+        "released": "2026-09",
+        "total_rows": 41,
+        "blocks": {
+          "geneticConstraint": [
+            {
+              "constraintType": "lof",
+              "oeUpper": 0.31
+            },
+            {
+              "constraintType": "syn",
+              "oeUpper": 1.05
+            },
+            {
+              "constraintType": "mis",
+              "oeUpper": 0.9
+            }
+          ],
+          "mousePhenotypes": [
+            {
+              "id": "SYNTH:MGI_1",
+              "phenotype": "embryonic lethality",
+              "mpClass": "mortality/aging",
+              "mpId": "SYNTH:MP_1",
+              "alleleZygosity": "homozygous",
+              "models": 1,
+              "publications": 1
+            },
+            {
+              "id": "SYNTH:MGI_2",
+              "phenotype": "abnormal heart rate",
+              "mpClass": "cardiovascular system",
+              "mpId": "SYNTH:MP_2",
+              "alleleZygosity": "heterozygous",
+              "models": 2,
+              "publications": 2
+            }
+          ],
+          "baselineExpression": [
+            {
+              "id": "SYNTH:EXPR_1",
+              "tissue": "left ventricle myocardium",
+              "organ": "heart",
+              "uberon": "UBERON_0006566",
+              "tpm": 12.4
+            },
+            {
+              "id": "SYNTH:EXPR_2",
+              "tissue": "liver",
+              "organ": "liver",
+              "uberon": "UBERON_0002107",
+              "tpm": 0.14
+            },
+            {
+              "id": "SYNTH:EXPR_3",
+              "tissue": "skin",
+              "organ": "skin",
+              "uberon": "UBERON_0002097",
+              "tpm": 30.0
+            }
+          ],
+          "safetyLiabilities": [
+            {
+              "datasource": "SYNTH:literature_row",
+              "event": "prolonged QT interval",
+              "eventId": "HP_0001657",
+              "direction": "Inhibition/Decrease/Downregulation",
+              "tissue": "cardiovascular system",
+              "organ": "cardiovascular"
+            }
+          ],
+          "isEssential": [
+            false
+          ]
+        }
+      }
+    }
+  }
+}
