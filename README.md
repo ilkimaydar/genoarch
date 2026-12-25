@@ -283,6 +283,8 @@ package runs its own tests in its own pytest session (`make test`). The integrat
 | `packages/genoarch_review` | Layer L8 (SL08), collaboration and review, offline: records for a dossier version, notes, decisions, a second read, a read-only share record, exports and the record of an outward step; it sends nothing |
 | `web/intake.html` | browser case intake page that computes a completeness triage and writes a case file; not linked from the navigation, and its file is not yet accepted by `genoarch_schema` as it is |
 
+The table above names a first set of packages only. Every other folder under `packages/` has its own README, and [docs/user/WHAT_IS_BUILT.md](docs/user/WHAT_IS_BUILT.md) lists every folder under `packages/`, built by a script; a test fails for a folder that has no row there.
+
 The guard tests in `tests/guards/` (secrets, workflows, lock files, identifiers, no network) and the drafts in `infra/drafts/` (inert until
 the owner activates them) are listed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
