@@ -81,7 +81,7 @@ def test_the_fingerprint_summary_in_the_report_is_closed_vocabulary():
         ),
         at=AT,
         run_id="run_fp2",
-        declared=Declared(assay="WES"),
+        declared=Declared(assay="WES", build="GRCh38"),  # one record is too few panel sites, so the build is declared (S02 section 5)
         bundle=bundle(),
     )
     assert "CANARY_CMD" not in run.report_json and "/home/" not in run.report_json

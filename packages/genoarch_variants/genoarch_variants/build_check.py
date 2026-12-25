@@ -196,7 +196,9 @@ def decide_build(test: Optional[BuildTest], *, header_build: Optional[str], decl
     if claimed == "CHM13":
         report = make(determined="CHM13", declared=declared_build, declared_from=None if declared_build else claimed_from, verified=False)
         return BuildDecision("unsupported", report, detected="CHM13", reason="build CHM13 is not supported")
-    if claimed:
+    # S02 section 4.3: only a declared build is a hypothesis. With a probe panel the header can agree or contradict but never stands in for a declaration;
+    # it is the fallback only when no panel was usable (`test` is None, section 7).
+    if claimed and (declared_build or test is None):
         seen = evidence.get(claimed)
         rejected = seen is not None and seen.hits > 0 and seen.p_reject <= alpha
         if not rejected:

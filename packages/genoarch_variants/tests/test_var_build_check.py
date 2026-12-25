@@ -85,7 +85,15 @@ def test_a_declaration_that_contradicts_the_content_is_a_conflict_too():
 
 def test_too_few_panel_sites_leave_the_build_undetermined_with_a_computed_number():
     run = run_s02(panel_vcf("GRCh38", 20), at=AT, run_id="run_b4", declared=Declared(assay="WES"), bundle=bundle())
-    # header says GRCh38 and nothing contradicts it, but 20 < n_min: the declared route applies, verified False, tier capped at B
+    # S02 section 4.3 and 5: the header agrees but is not a declaration, and 20 < n_min, so the run abstains with the computed shortfall (49 - 20)
+    [record] = run.report.abstentions
+    assert run.report.verdict == "abstained" and record.code == "BUILD_UNDETERMINED" and "20 of at least 49" in record.message
+    assert 29.0 in [item.quantity for item in record.resolves_with]
+    assert run.report.build.determined is None and run.report.build.verified is False and run.variant_set is None
+
+
+def test_the_same_few_sites_with_a_declared_build_pass_unverified_and_capped():
+    run = run_s02(panel_vcf("GRCh38", 20), at=AT, run_id="run_b4d", declared=Declared(assay="WES", build="GRCh38"), bundle=bundle())
     assert run.report.verdict == "pass" and run.report.build.verified is False and run.report.build.determined == "GRCh38" and run.report.qc_tier in ("B", "C")
 
 
@@ -125,6 +133,18 @@ def test_decide_build_unit_cases():
     assert decide_build(None, header_build="GRCh38", declared_build=None).outcome == "declared_unverified"
     assert decide_build(None, header_build=None, declared_build=None).outcome == "undetermined"
     assert decide_build(None, header_build="CHM13", declared_build=None).outcome == "unsupported"
+
+
+def test_a_file_with_only_a_header_cannot_pass_on_its_contig_lengths():
+    """S02 section 4.3: with a panel and no declared build, a header-only file has no evidence for any build and abstains."""
+    run = run_s02(make_vcf([]), at=AT, run_id="run_b8", declared=Declared(assay="WES"), bundle=bundle())
+    assert run.report.verdict == "abstained" and run.report.abstentions[0].code == "BUILD_UNDETERMINED"
+    assert "too few panel sites matched (0 of at least 49)" in run.report.abstentions[0].message
+    assert run.report.build.determined is None and run.report.build.verified is False and run.report.permits == {}
+    design = BuildDesign(eps0=0.02, alpha=1e-6, n_min=49)
+    empty = BuildTest(design, {b: BuildEvidence(hits=0, mismatches=0, p_reject=1.0, supported=False) for b in ("GRCh37", "GRCh38", "CHM13")}, ())
+    assert decide_build(empty, header_build="GRCh38", declared_build=None).outcome == "undetermined"
+    assert decide_build(empty, header_build=None, declared_build="GRCh38").outcome == "declared_unverified"
 
 
 def test_thresholds_are_named_and_versioned_and_change_the_design():

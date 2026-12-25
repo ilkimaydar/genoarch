@@ -105,7 +105,7 @@ def test_worst_tier_over_samples():
 
 
 def test_two_technical_failures_abstain_and_pass_nothing_on():
-    run = run_s02(make_vcf(transversion_rows(), extra_header=CALLER_HEADER), at=AT, run_id="run_q1", declared=Declared(assay="WES"), bundle=bundle())
+    run = run_s02(make_vcf(transversion_rows(), extra_header=CALLER_HEADER), at=AT, run_id="run_q1", declared=Declared(assay="WES", build="GRCh38"), bundle=bundle())
     flagged = sorted(r.metric for r in run.report.qc if r.state == "flagged")
     assert run.report.verdict == "abstained" and run.variant_set is None
     assert run.report.abstentions[0].code == "QC_FAILED" and {"titv", "mean_dp"} <= set(flagged)
@@ -114,7 +114,7 @@ def test_two_technical_failures_abstain_and_pass_nothing_on():
 
 def test_one_technical_failure_gives_tier_c_and_keeps_the_variants():
     rows = [snv_row(p, SEQ[p - 1], TRANSVERSION[SEQ[p - 1]], dp=42, ad="21,21") for p in range(100, 100 + 3 * 90, 3)]
-    run = run_s02(make_vcf(rows, extra_header=CALLER_HEADER), at=AT, run_id="run_q2", declared=Declared(assay="WES"), bundle=bundle())
+    run = run_s02(make_vcf(rows, extra_header=CALLER_HEADER), at=AT, run_id="run_q2", declared=Declared(assay="WES", build="GRCh38"), bundle=bundle())
     flagged = [r.metric for r in run.report.qc if r.state == "flagged"]
     assert flagged == ["titv"] and run.report.verdict == "pass" and run.report.qc_tier == "C" and run.variant_set is not None
 
