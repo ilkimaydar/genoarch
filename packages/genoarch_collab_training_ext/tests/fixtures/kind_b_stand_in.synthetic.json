@@ -1,0 +1,12 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "case_id": "PMID_0000000_synth1",
+  "kind": "B_published_phenopacket",
+  "pmid": "0000000",
+  "present_phenotypes": ["HP:9990021", "HP:9990022"],
+  "release_tag": "0.1.27",
+  "stand_in": true,
+  "use": "workflow_demo_only",
+  "accuracy_claims_allowed": false,
+  "human_review": {"status": "none"}
+}

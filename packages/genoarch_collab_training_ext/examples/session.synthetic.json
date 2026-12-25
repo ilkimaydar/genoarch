@@ -1,0 +1,22 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "case_id": "case_synth00001",
+  "workspace_id": "ws_synth1",
+  "node": "NODE-SYN",
+  "api_version": "1.1",
+  "panel_file": "SYNTHETIC, not a real person\n# invented symbols only\nhgnc_symbol\nSYNTHG2\nSYNTHG1\nSYNTHG1\n",
+  "reply": {
+    "results": [
+      {"score": {"patient": 0.62}, "patient": {"id": "SYN-REMOTE-1", "contact": {"name": "SYNTHETIC SUBMITTER", "href": "https://example.invalid/synthetic-contact"},
+        "features": [{"id": "HP:9990021"}, {"id": "HP:9990022"}], "genomicFeatures": [{"gene": {"id": "SYNTHG1"}}], "test": true}},
+      {"score": {"patient": 0.31}, "patient": {"id": "SYN-REMOTE-2", "contact": {"name": "SYNTHETIC SUBMITTER", "href": "https://example.invalid/synthetic-contact"},
+        "features": [{"id": "HP:9990041"}], "genomicFeatures": [], "test": true}}
+    ]
+  },
+  "node_file": {
+    "hpo_ids": ["HP:9990021", "HP:9990022"],
+    "gene_symbols": ["SYNTHG1"],
+    "contact": {"name": "SYNTHETIC SUBMITTER", "href": "https://example.invalid/synthetic-contact"}
+  },
+  "kind_c": {"base_case": "SYNTH-0002", "case_number": 101, "seed": 7, "pos": 424242, "ref": "A", "alt": "G"}
+}
