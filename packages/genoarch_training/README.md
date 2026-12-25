@@ -161,8 +161,10 @@ expected value later is a reviewed change (`genoarch_qa.apply_update`), never an
 
 ## Integration shims
 
-Where a neighbour has no module (or lacks a field) a small local stand-in, called an integration shim, is used and marked here. Nothing was copied from another package; the packages that exist are
-imported: `genoarch_schema`, `genoarch_prov`, `genoarch_dag`, `genoarch_resources`, `genoarch_qa`. No package for the other layers exists in this checkout, so none is imported.
+Where a neighbour has no module (or lacks a field) a small local stand-in, called an integration shim, is used and marked here. Nothing was copied from another package. The library imports
+`genoarch_schema` (canonical JSON, `CaseSpec`), `genoarch_qa` (golden comparison, registry, evaluate, abstention map, wording checks) and `genoarch_prov` (`verify_events`);
+the tests also use `genoarch_dag` (its worked example and `StageRegistry`). `genoarch_resources` was read (its `Resource` has no citation fields, hence the shim) but is not
+imported, and no import of `genoarch_connectors`, `genoarch_interop`, `genoarch_phenotyping`, `genoarch_gov` or `genoarch_privacy` was needed in this layer.
 
 | Shim | Why |
 |---|---|

@@ -7,10 +7,10 @@ name = "genoarch-training"
 version = "0.1.0"
 description = "Genoarch layer L11 (SL11): synthetic demo cases with expected outputs, a stage-output checker, documentation generated from a stage registry, a plain-language explanation store, citation text for a run and the documentation gate (research use only)"
 requires-python = ">=3.10"
-dependencies = ["pydantic>=2.5", "genoarch-schema", "genoarch-qa", "genoarch-prov", "genoarch-dag", "genoarch-resources"]
+dependencies = ["pydantic>=2.5", "genoarch-schema", "genoarch-qa", "genoarch-prov"]
 
 [project.optional-dependencies]
-test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4", "genoarch-dag"]
 
 [project.scripts]
 genoarch-training = "genoarch_training.cli:main"
