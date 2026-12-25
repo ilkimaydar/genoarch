@@ -16,6 +16,8 @@ Research use only. Nothing below is applied. IMP38 added one package (`packages/
 | S03 `models.mt`, S16 section 4.7 | Mitochondrial segregation is unsupported, so PP1 for mtDNA stays person-entered and row 4f cannot compute it | SB3 conflict 7 |
 | S08 sections 4.5 and 6 | 4d candidates enter S08 only after a person accepts them in 4g (`handoffs.to_S08.accepted` is empty by construction); S08 excludes GenCC from replay before its first pin and 4c answers `refused` until a row-date filter is admitted | SB3 conflict 8 |
 | S06 section 4.3 | No literature family there; 4d does not feed S05's posterior | SB3 conflict 9 |
+| S06 section 4.5 | Skip chrM: mtDNA has no splicing (the BP7 rationale of the mtDNA specification) | SB3 section 4a, Hand-offs |
+| S02 `permits.mito` | The caller checks `permits.mito` before `run_4a`; the package does not read S02 and has no permit field | SB3 section 4a, Routing |
 | Rows 4e and 3c | 4c emits tiers and dosage only; mechanism stays in 4e and 9a; 3c should call `run_4c` for panels | SB3 conflict 10 |
 | S17 section 4.3 and the register | 4a owns the mitochondrial modality record: `modality.status` is SUCCEEDED only when the QC import passed, NOT_RUN when there are no calls, ABSTAINED on refusal. Add Step 20 to row 4a's dependencies | SB3 conflict 12 |
 | SB3 4c display | S04 shows `s04_flag` beside each variant and never changes points; `gate_hint` is a hint, 9d decides (SB3-D4) | SB3 section 4c |

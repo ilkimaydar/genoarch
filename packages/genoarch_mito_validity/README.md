@@ -205,6 +205,7 @@ Where specs disagree this package follows SB3.
 - GenCC coverage of mitochondrial genes; the day of the GenCC beta launch (December 2020; 2020-12-01 is used as the reference script does).
 - Output formats of haplocheck and HaploGrep 3; caller field names for the field map; the value of SF5's snapshot gap limit.
 - The package rules that turn a design, a matched form and a count into a candidate label (PS4, PM3, PS3, PP1).
+- The forms for PP4, BS2, BS3 and BS4 hold no fields, because SB3 names no condition for them; PP3 and BP4 are checked only for a predictor that fits the locus (APOGEE for protein-coding, MitoTIP for tRNA), whose access and licence are UNVERIFIED.
 - Codes and fields that this package adds (listed below).
 
 ## Decisions for the owner
