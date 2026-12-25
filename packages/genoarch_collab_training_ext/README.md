@@ -71,8 +71,8 @@ match through triage, prepares a node file, posts an inbox message, prepares a m
 byte for byte what follows:
 
 ```text
-Research use only. Not a clinical report and not medical advice.
 SYNTHETIC, not a real person
+Research use only. Not a clinical report and not medical advice.
 
 labels:
   DEFAULT_ASSUMED D-SL08-7: imported panels stay private until their terms are read = private_until_terms_read

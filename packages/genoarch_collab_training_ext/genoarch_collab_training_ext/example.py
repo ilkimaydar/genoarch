@@ -28,7 +28,7 @@ OWNER_SESSION = Session(session_id="sess_owner", kind="interactive_human")
 
 def run(data: dict, settings: ExtSettings = ExtSettings()) -> list[str]:
     """Build the example report as a list of lines."""
-    out = [RUO_NOTICE, EXAMPLE_HEADER, ""]
+    out = [EXAMPLE_HEADER, RUO_NOTICE, ""]
     audit = AuditChain()
     labels = {label.decision_id: label.line() for d in ("D-SL08-7", "D50", "D-SL11-1", "D-SL11-4") for label in settings.labels(d)}
     out += ["labels:"] + [f"  {labels[k]}" for k in sorted(labels)] + [""]

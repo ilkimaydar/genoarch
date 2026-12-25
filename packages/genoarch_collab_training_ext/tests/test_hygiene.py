@@ -76,7 +76,9 @@ def test_every_text_example_starts_with_the_synthetic_line_and_every_json_carrie
             assert path.read_text(encoding="utf-8").splitlines()[0] == "SYNTHETIC, not a real person", path.name
         if path.suffix == ".json":
             assert json.loads(path.read_text(encoding="utf-8"))["synthetic_notice"] == "SYNTHETIC, not a real person", path.name
-    assert (EXAMPLES / "session.golden.txt").read_text(encoding="utf-8").splitlines()[1] == "SYNTHETIC, not a real person"
+    golden_lines = (EXAMPLES / "session.golden.txt").read_text(encoding="utf-8").splitlines()
+    # R13 brief item 7: a text example starts with the notice line (INT10 moved the scope line to line 2)
+    assert golden_lines[0] == "SYNTHETIC, not a real person" and golden_lines[1].startswith("Research use only.")
 
 
 def test_the_example_matches_its_golden_file_twice_and_the_readme_shows_the_same_text():
