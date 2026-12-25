@@ -1,0 +1,12 @@
+SYNTHETIC, not a real person
+# DRAFT worksheet for a trial methodologist: compare each row with its registry page. Nothing is sent. Research use only.
+item_key	nct_id	role	measure_text	time_frame_text	page_text_matches	difference_noted
+sha256:e0ee5787d28ce51c9fd9b532b138e07864f0314b86cc27a108f3e14823a09556	SYNTH-NCT00000002	other	Caregiver-reported sleep quality	Week 24		
+sha256:b80ada77c1c54fdb7b97c062882fc99de5cfc3f557c36627670a826532c89f7c	SYNTH-NCT00000001	secondary	Plasma level of SYNTH protein	Week 12		
+sha256:bcbcaf30a93eb44a444c425cd73d8b3b523e458b1e78383c4928f45f6e62b244	SYNTH-NCT00000003	secondary	Plasma level of SYNTH protein	Annually		
+sha256:2e5dabfa8d1723e9d0a6a41414fcdc2975e92d177c155623ce9548ab6c15a207	SYNTH-NCT00000001	primary	Change from baseline in SYNTH motor score at Week 24	Baseline to Week 24		
+sha256:ea33c515e1dec0dbc0699f374c3011d21bb4d6d3462e206e6358873f36d44b96	SYNTH-NCT00000001	secondary	Number of participants with dose-limiting toxicities	Up to Week 12		
+sha256:4090eb9f59d2288ac9bde6cf8aa2458cb4a6be601da77d3852a1b7054189bd36	SYNTH-NCT00000002	secondary	Responder rate (efficacy) on the SYNTH global impression scale	Week 24		
+sha256:9ada42c1b3bac6a5f6882a71beb26258af1a3928daf97f08e5846e136bb22445	SYNTH-NCT00000002	primary	change from baseline in SYNTH motor score at week 24.	Baseline to week 24		
+sha256:92d998e41168d8aa55f03bce85044dacd52bd01b6e66c6683c72d51c1e1de840	SYNTH-NCT00000003	primary	Annualized change in SYNTH motor score	36 months		
+sha256:d97acaeeda2b61730b88aa51b7452f2296a570931e31b9f7dad4a748b3c04df0	SYNTH-NCT00000004	primary	Seizure frequency per month	Week 12		
