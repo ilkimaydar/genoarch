@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Case board (preview) - Genoarch</title>
+<meta name="description" content="Preview of the case board: one card per step for a synthetic case, with every message of the SI1 register and what is not connected. Nothing here calls a server. Research use only.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 28V15a9 9 0 0 1 18 0v13' fill='none' stroke='%2314171a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/board.css">
+</head>
+<body class="bd-page">
+<a class="skip" href="#bd-main">Skip to content</a>
+<a class="skip" href="#bd-steps">Skip to the cards</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">Genoarch</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#analyze">Analyze</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#literature">Literature</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="models.html">Models and services</a>
+      <a href="board.html" aria-current="page">Case board</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#legal">Legal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="bd-main" tabindex="-1">
+  <noscript><p class="status error">This page needs JavaScript: its content is read from a data file embedded in the page. It makes no network request. Research use only.</p></noscript>
+  <div id="bd-body"></div>
+</main>
+
+<div id="bd-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<footer class="footer">
+  <div class="inner">
+    <p class="ruo-footer">Research use only. Not a medical device. Not for diagnosis.</p>
+    <p class="meta">Preview. Connected to nothing.</p>
+  </div>
+</footer>
+<script src="js/board_data.js"></script>
+<script src="js/board.js"></script>
+</body>
+</html>
