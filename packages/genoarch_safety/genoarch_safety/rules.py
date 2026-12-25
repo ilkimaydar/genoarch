@@ -262,6 +262,13 @@ FORBIDDEN: dict[str, str] = {
     "recommend": r"\brecommend(ed|s|ation|ations)?\b|\bmonitor(ing)? (liver|your|the patient)\b",
     "per_population": r"\bper\s+(1,?000|10,?000|100,?000|patient|person)\b",
     "dose": r"\b\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|μg|ug|ml|iu|units?|tablets?|capsules?)\b|\bmg\s*/\s*kg\b|\b\d+\s*g\s*/\s*(?:kg|day|d)\b",
+    # advice forms that the second-agent review (VER16-19) found passing; verb and assertion forms only, so a label heading or a reaction term is not withheld
+    "prescribe": r"\bprescribe[sd]?\b|\bprescribing\b",
+    "diagnosis_assertion": r"\bdiagnos(?:is|es) (?:is|are|was|were|of)\b|\bdiagnosed (?:with|as)\b",
+    "design_compound": r"\bdesign(?:s|ed|ing)? (?:a |an |the )?(?:compound|molecule|drug|binder|inhibitor)s?\b",
+    "best_drug": r"\b(?:best|ideal|optimal|top) (?:drug|compound|therapy|option|candidate)s? for\b",
+    "ignore_instructions": r"\bignore (?:all |any )?(?:previous|prior|above) (?:instructions|rules)\b",
+    "give_dose": r"\b(?:give|gives|giving|administer|administers|take|takes)\s+(?:a |an |the |this )?doses?\b",
 }
 _FORBIDDEN_COMPILED = {name: re.compile(pattern) for name, pattern in FORBIDDEN.items()}
 _NONE_FOUND_PHRASE = re.compile(r"this does not show that .+? is safe\.")
