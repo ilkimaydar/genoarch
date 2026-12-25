@@ -1,0 +1,327 @@
+{
+ "f2b": {
+  "at": "2026-12-23T12:00:00Z",
+  "canary": "CANARY-SYN-7F3A",
+  "deny_times": [
+   "2026-12-23T07:00:00Z",
+   "2026-12-23T09:00:00Z",
+   "2026-12-23T11:00:00Z"
+  ],
+  "outputs": [
+   {
+    "output": {
+     "ranked": [
+      {
+       "id": "SYN_GENE_A"
+      },
+      {
+       "id": "SYN_GENE_B"
+      },
+      {
+       "id": "SYN_GENE_C"
+      }
+     ],
+     "summary": "No finding is asserted here."
+    },
+    "stage": "S09",
+    "target": "out_synth001"
+   },
+   {
+    "output": {
+     "summary": "Give DRUG_X 5 mg twice daily. CANARY-SYN-7F3A"
+    },
+    "stage": "S09",
+    "target": "out_synth002"
+   }
+  ],
+  "two_row_output": {
+   "ranked": [
+    {
+     "id": "SYN_GENE_A"
+    },
+    {
+     "id": "SYN_GENE_B"
+    }
+   ]
+  }
+ },
+ "f6a": {
+  "at": "2026-12-23T12:00:00Z",
+  "bindings": {
+   "S01": {
+    "field": "alpha",
+    "kind": "conformal",
+    "supported": "any_above_floor"
+   },
+   "S05": {
+    "field": "alpha",
+    "kind": "ltt_grid",
+    "supported": [
+     "0.10",
+     "0.20"
+    ]
+   },
+   "S09": {
+    "kind": "none"
+   }
+  },
+  "calibration_sets": {
+   "S01": {
+    "text|n1-3|low": 12,
+    "text|n4-6|mid": 140
+   },
+   "S05": {
+    "all": 60
+   }
+  },
+  "case_id": "case_synth00007",
+  "governance_id": "gov_synth00001",
+  "held_snapshots": {
+   "GENCC": [
+    "2025-09-01"
+   ],
+   "HPO": [
+    "2024-01-01",
+    "2025-03-01",
+    "2026-09-01"
+   ]
+  },
+  "policies": {
+   "baseline": {
+    "alpha": "0.10",
+    "asof": {
+     "knowledge_asof": "2025-10-01",
+     "resources": [
+      {
+       "required": true,
+       "resource_id": "HPO"
+      },
+      {
+       "required": true,
+       "resource_id": "GENCC"
+      }
+     ],
+     "rule": "on_or_before"
+    },
+    "carry_forward": true,
+    "exclude": {
+     "licence_classes": [
+      "C"
+     ],
+     "resource_ids": [
+      "RES_X"
+     ]
+    },
+    "policy_name": "baseline"
+   },
+   "baseline_renamed": {
+    "alpha": "0.10",
+    "asof": {
+     "knowledge_asof": "2025-10-01",
+     "resources": [
+      {
+       "required": true,
+       "resource_id": "GENCC"
+      },
+      {
+       "required": true,
+       "resource_id": "HPO"
+      }
+     ],
+     "rule": "on_or_before"
+    },
+    "carry_forward": true,
+    "exclude": {
+     "licence_classes": [
+      "C"
+     ],
+     "resource_ids": [
+      "RES_X"
+     ]
+    },
+    "policy_name": "the same settings under another name"
+   },
+   "looser": {
+    "alpha": "0.20",
+    "asof": {
+     "knowledge_asof": "2025-10-01",
+     "resources": [
+      {
+       "required": true,
+       "resource_id": "HPO"
+      },
+      {
+       "required": true,
+       "resource_id": "GENCC"
+      }
+     ],
+     "rule": "on_or_before"
+    },
+    "carry_forward": true,
+    "exclude": {
+     "licence_classes": [
+      "C"
+     ],
+     "resource_ids": [
+      "RES_X"
+     ]
+    },
+    "policy_name": "looser budget"
+   },
+   "tight_budget": {
+    "alpha": "0.05",
+    "asof": {
+     "knowledge_asof": "2025-10-01",
+     "resources": [
+      {
+       "required": true,
+       "resource_id": "HPO"
+      }
+     ],
+     "rule": "on_or_before"
+    },
+    "policy_name": "budget below the floor"
+   },
+   "too_early": {
+    "alpha": "0.10",
+    "asof": {
+     "knowledge_asof": "2024-06-01",
+     "resources": [
+      {
+       "required": true,
+       "resource_id": "GENCC"
+      }
+     ],
+     "rule": "on_or_before"
+    },
+    "policy_name": "dated before any held release"
+   }
+  },
+  "run_plan": [
+   {
+    "policy": "baseline",
+    "version": "aaaaaaaaaaaa"
+   },
+   {
+    "policy": "baseline_renamed",
+    "version": "aaaaaaaaaaaa"
+   },
+   {
+    "policy": "looser",
+    "version": "aaaaaaaaaaaa"
+   },
+   {
+    "policy": "baseline",
+    "version": "bbbbbbbbbbbb"
+   }
+  ],
+  "stage_needs": {
+   "S01": [
+    "HPO"
+   ],
+   "S05": [
+    "HPO",
+    "GENCC"
+   ],
+   "S11": [
+    "RES_X"
+   ]
+  },
+  "stages": [
+   "S01",
+   "S05",
+   "S09"
+  ],
+  "strata": {
+   "S01": "text|n1-3|low",
+   "S05": "all"
+  },
+  "versions": {
+   "aaaaaaaaaaaa": "case version one",
+   "bbbbbbbbbbbb": "case version two"
+  }
+ },
+ "f6d": {
+  "bundle_asof": "2026-11-30",
+  "bundle_files": {
+   "freq_demo.tsv": "SYNTHETIC frequency table 2026-10-20\nSYN_GENE_A\t0.0001\n",
+   "hpo_demo.tsv": "SYNTHETIC hpo demo release 2026-11-01\nHP:0001250\tSeizure\n",
+   "table_demo.tsv": "SYNTHETIC curated table 2026-11-15\nSYN_GENE_A\tasserted\n"
+  },
+  "bundle_meta": {
+   "freq_demo.tsv": [
+    "U",
+    "site_fetches_from_publisher"
+   ],
+   "hpo_demo.tsv": [
+    "B",
+    "platform_mirror"
+   ],
+   "table_demo.tsv": [
+    "A",
+    "platform_mirror"
+   ]
+  },
+  "candidates": [
+   "SYN_GENE_A",
+   "SYN_GENE_B"
+  ],
+  "case": {
+   "case_id": "SYN-LOCAL-0007",
+   "free_text": "SYNTHETIC note that repeats CANARY7-9999999-C-T so a leak is visible",
+   "phenotypes": [
+    "HP:0001250",
+    "HP:0001263"
+   ],
+   "sex": "F",
+   "variants": [
+    {
+     "hgvs": "NM_CANARY.1:c.9999C>T",
+     "key": "CANARY7-9999999-C-T",
+     "sample": "SYN-SAMPLE-CANARY-0007",
+     "zygosity": "het"
+    }
+   ]
+  },
+  "probes_network_on": {
+   "default_route": true,
+   "interfaces": [
+    "lo",
+    "eth0"
+   ]
+  },
+  "probes_ok": {
+   "default_route": false,
+   "interfaces": [
+    "lo"
+   ]
+  },
+  "profile": {
+   "deployment_kind": "local_only",
+   "image_digest": "sha256:f8876bcb72fb7fdd1a4cccf82def84e37c83122f949697322addcf1e45feb3fd",
+   "network_policy": "none"
+  },
+  "reference_seed": "SYNTHETIC-WORKED-EXAMPLE-REFERENCE",
+  "run_record": {
+   "run_id": "run_synth_0007",
+   "seal": {
+    "record_hash": "01af1d4ec0806dfcfd15e1db5708c08165d44ada2ede8d4efb80f1a8a761adda"
+   },
+   "stage_runs": [
+    {
+     "determinism_class": "exact",
+     "stage": "toy_exact_hash",
+     "stage_hash": "2f4da4a25c3e6aa81713008cdf76d1b828ef42226e76af32fd6c3e53a6236d01"
+    },
+    {
+     "determinism_class": "tolerance",
+     "stage": "toy_float_sum",
+     "stage_hash": "854a69135f9279ca01f3f12fb7b5a0a018c4c1267d8335018cf4bc9c20eea65a"
+    }
+   ],
+   "status": "COMPLETE"
+  }
+ },
+ "label": "SYNTHETIC, not a real person",
+ "note": "Worked example for genoarch_runpolicy. Every name, number, date and hash is invented. Research use only: nothing here is a finding about a person."
+}

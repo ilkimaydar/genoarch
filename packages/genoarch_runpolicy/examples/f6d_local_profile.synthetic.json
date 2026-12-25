@@ -1,0 +1,189 @@
+{
+ "audit_log": [
+  {
+   "action": "local.start",
+   "detail": {
+    "code": "LOCAL_NETWORK_REACHABLE"
+   },
+   "outcome": "denied",
+   "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "row_hash": "ab2aa15fbce4b8f21630f076cf651e9a55ca3299bdd2cc7c40b818cb435565fe",
+   "seq": 1
+  },
+  {
+   "action": "local.start",
+   "detail": {
+    "network": "none"
+   },
+   "outcome": "allowed",
+   "prev_hash": "ab2aa15fbce4b8f21630f076cf651e9a55ca3299bdd2cc7c40b818cb435565fe",
+   "row_hash": "9e816f594cc8e7d46898f2d6b3273a74669710dd98dea25acf9d0972b032b254",
+   "seq": 2
+  },
+  {
+   "action": "egress.attempt",
+   "detail": {
+    "dest_class": "external",
+    "guard": "egress_send",
+    "kind": "tcp"
+   },
+   "outcome": "denied",
+   "prev_hash": "9e816f594cc8e7d46898f2d6b3273a74669710dd98dea25acf9d0972b032b254",
+   "row_hash": "1a2b63fb2971f7ec6a220317307fbc47a2468c13975e549f65b3b271d2d20015",
+   "seq": 3
+  },
+  {
+   "action": "egress.attempt",
+   "detail": {
+    "dest_class": "dns",
+    "guard": "egress_send",
+    "kind": "udp"
+   },
+   "outcome": "denied",
+   "prev_hash": "1a2b63fb2971f7ec6a220317307fbc47a2468c13975e549f65b3b271d2d20015",
+   "row_hash": "3ee5de29610e4a6a3df4720e0cd07888bba638df24c212d34b8b3c26dcaf669d",
+   "seq": 4
+  },
+  {
+   "action": "local.export",
+   "detail": {
+    "files": "1",
+    "level": "1"
+   },
+   "outcome": "allowed",
+   "prev_hash": "3ee5de29610e4a6a3df4720e0cd07888bba638df24c212d34b8b3c26dcaf669d",
+   "row_hash": "8e0d9ec0b7707373c7865b9d7078a3e8719f7b8e90fb924cbba24468484e740d",
+   "seq": 5
+  }
+ ],
+ "bundle_files": {
+  "clin_synth.tsv": "SYNTHETIC clinical table 2026-11-15\nSYN_GENE_A\tasserted\n",
+  "freq_synth.tsv": "SYNTHETIC frequency table 2026-10-20\nSYN_GENE_A\t0.0001\n",
+  "hpo_synth.tsv": "SYNTHETIC hpo release 2026-11-01\nHP:0001250\tSeizure\n"
+ },
+ "bundle_manifest": {
+  "bundle_asof": "2026-11-30",
+  "files": [
+   {
+    "licence_class": "A",
+    "name": "clin_synth.tsv",
+    "sha256": "c83799cfa73728d36418e51756e5511e13607a0276c0c489418880ed823430e1",
+    "source": "platform_mirror"
+   },
+   {
+    "licence_class": "U",
+    "name": "freq_synth.tsv",
+    "sha256": "d100663e517ffa088413545885bc5bc30e38a2b21ec17a9f328d20155f6c9f89",
+    "source": "site_fetches_from_publisher"
+   },
+   {
+    "licence_class": "B",
+    "name": "hpo_synth.tsv",
+    "sha256": "a2385e913f45a46460bf3792994159d31b692f9e968144630117a4eead8d07a4",
+    "source": "platform_mirror"
+   }
+  ],
+  "label": "SYNTHETIC EXAMPLE. Invented cases, labels, keys and numbers; no real data."
+ },
+ "export_level1": {
+  "bundle_asof": "2026-11-30",
+  "candidates": [
+   "SYN_GENE_A",
+   "SYN_GENE_B"
+  ],
+  "case_ref": "case_e1b8aa209fd9",
+  "content_sha256": "da5c90825323f01e77c5b2821b9a8d34bbec11e665c93dd12b2d801c8496253e",
+  "loss_manifest": [
+   {
+    "class": "genotype_fields",
+    "dropped": 1
+   },
+   {
+    "class": "sample_identifiers",
+    "dropped": 1
+   },
+   {
+    "class": "free_text",
+    "dropped": 1
+   },
+   {
+    "class": "case_identifier",
+    "replaced_by": "case_ref"
+   }
+  ],
+  "phenotypes": [
+   "HP:0001250",
+   "HP:0001263"
+  ],
+  "profile": "sx2-level1-derived-only/0",
+  "resource_versions": {
+   "bundle": "2026-11-30"
+  },
+  "run_record": {
+   "record_hash": "ef5227686aa3695a8bea0007ed19267ac5936ab3ff30e2e7c6b0352e128dacc0",
+   "run_id": "run_synth_0001",
+   "stages": [
+    {
+     "determinism_class": "exact",
+     "stage": "toy_exact_hash",
+     "stage_hash": "e824792ab2c1f3ddbb5e21710bc87354affd30cf9780ba30edc7fd6697722913"
+    },
+    {
+     "determinism_class": "exact",
+     "stage": "toy_seeded_pick",
+     "stage_hash": "2a299c4bb1cf3d55c33a682f95bb0124905b26ae119691623ebd8cb11d1cea56"
+    },
+    {
+     "determinism_class": "tolerance",
+     "stage": "toy_float_sum",
+     "stage_hash": "98bfcb1c09169f94d4f67432472bca64aed8517e3802f9cafc5e1e5035a0792c"
+    },
+    {
+     "determinism_class": "replay_stored_output",
+     "stage": "toy_stored_lookup",
+     "stage_hash": "ccc6bda53feac0b8a7f2c98aeab508e1d1c7b6b64a6ee1d7da8830803d9332c2"
+    },
+    {
+     "determinism_class": "exact",
+     "stage": "toy_pinned_lookup",
+     "stage_hash": "a6e6fc4a59063a6d5583a17384af479022fdfccb8ea035882f8f3127172a8b1e"
+    }
+   ],
+   "status": "COMPLETE"
+  },
+  "ruo_notice": "Research use only. Derived data; no genotypes.",
+  "sex": "F"
+ },
+ "input_case": {
+  "case_id": "SYN-LOCAL-0001",
+  "free_text": "SYNTHETIC note that repeats CANARY1-4242424-G-A so a leak is visible",
+  "label": "SYNTHETIC EXAMPLE. Invented cases, labels, keys and numbers; no real data.",
+  "phenotypes": [
+   "HP:0001250",
+   "HP:0001263"
+  ],
+  "sex": "F",
+  "variants": [
+   {
+    "hgvs": "NM_CANARY.1:c.4242G>A",
+    "key": "CANARY1-4242424-G-A",
+    "sample": "SYN-SAMPLE-CANARY-0001",
+    "zygosity": "het"
+   }
+  ]
+ },
+ "label": "SYNTHETIC EXAMPLE. Invented cases, labels, keys and numbers; no real data.",
+ "probes_network_on": {
+  "default_route": true,
+  "interfaces": [
+   "lo",
+   "eth0"
+  ]
+ },
+ "probes_ok": {
+  "default_route": false,
+  "interfaces": [
+   "lo"
+  ]
+ }
+}
