@@ -311,6 +311,14 @@ class PlatformUses(StrictModel):
     reanalysis_watch: StrictBool
     sharing_level: Literal[0, 1, 2]
 
+    @field_validator("sharing_level", mode="before")
+    @classmethod
+    def _not_a_bool(cls, value: object) -> object:
+        """Python reads False as 0 and True as 1, so the Literal alone lets a boolean through; the exported schema refuses it."""
+        if isinstance(value, bool):
+            raise ValueError("sharing_level is an integer level, not a boolean")
+        return value
+
 
 class Retention(StrictModel):
     retention_class: RetentionClass = Field(alias="class")
