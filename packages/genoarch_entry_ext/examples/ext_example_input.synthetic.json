@@ -1,0 +1,57 @@
+{
+  "advisory": {
+    "dated": "2026-12-20",
+    "status": "withdrawn",
+    "text_id": "adv_01"
+  },
+  "at": "2026-12-25T10:00:00Z",
+  "bundle": {
+    "asof": "2026-12-01",
+    "classes": {
+      "hpo": "A"
+    },
+    "files": [
+      {
+        "name": "hpo_terms.synthetic.txt",
+        "resource_id": "hpo",
+        "text": "stand-in terms, one"
+      },
+      {
+        "name": "gnomad_stub.synthetic.txt",
+        "resource_id": "gnomad",
+        "text": "stand-in rows, two"
+      },
+      {
+        "name": "unread_stub.synthetic.txt",
+        "resource_id": "never_read",
+        "text": "stand-in rows, three"
+      }
+    ]
+  },
+  "case_id": "case_synth0001",
+  "day": "2026-12-25",
+  "now": "2026-12-25T12:00:00Z",
+  "other_policy": {
+    "alpha": "0.20",
+    "policy_name": "Other"
+  },
+  "policy": {
+    "alpha": "0.10",
+    "policy_name": "Baseline"
+  },
+  "review": {
+    "deny_hours": [
+      8,
+      9,
+      10
+    ],
+    "other_stage": "S09",
+    "stage": "S11"
+  },
+  "reviewer": {
+    "account": "acct_rev_1",
+    "replays": 6
+  },
+  "spec": "spec_synth_v1",
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}
