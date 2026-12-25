@@ -43,6 +43,7 @@
 | `packages/genoarch_privacy_ext/` | SF3 leftovers: ladder, egress choke point, canary audit, recall harness, acceptance report; imports `genoarch_privacy`, `genoarch_gov`, `genoarch_prov` and `genoarch_variants` (IMP56) |
 | `packages/genoarch_qa/` | Release-1 slice of the SL10 quality gate (criterion registry for S01 to S15, verdict engine, golden comparison, leakage record, wording checks, T1 runner over the spec examples, numbers-moved generator); imports `genoarch_schema`; pydantic is the only third-party import (IMP18) |
 | `packages/genoarch_refdata_runtime_ext/` | SF5 and SF6 leftovers; research use only; imports `genoarch_dag`, `genoarch_interop`, `genoarch_resources` and `genoarch_schema`; no network module is imported (IMP58) |
+| `packages/genoarch_review/` | Layer L8 (SL08), collaboration and review, offline: records for a dossier version, notes, decisions, a second read, a read-only share record, exports and the record of an outward step; it sends nothing; imports `genoarch_gov`, `genoarch_interop`, `genoarch_privacy`, `genoarch_prov` and `genoarch_schema` (IMP48) |
 | `tests/guards/`, `infra/drafts/` | Guard tests (secret scan, workflows, lock files, identifiers, no network) and inert workflow drafts with `infra/drafts/ACTIVATION.md`; nothing in `infra/drafts/` runs (IMP09) |
 | `requirements.lock`, `requirements-dev.lock` | Hash-pinned installs for Python 3.12 on Linux (`make install-locked`); regenerate when a requirements file changes |
 
