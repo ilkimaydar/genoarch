@@ -1,0 +1,63 @@
+SYNTHETIC, not a real person
+Research use only. Nothing below is a finding about a person.
+fixed reference time: 2026-12-23T12:00:00Z
+
+== F6a run policy ==
+baseline policy hash: e8cd0958663a6361b87a484de8f30bb97b7695b4732169cbdb5d2db80c778372
+same settings under another name: True (same hash)
+stamped request: profile_hash e8cd0958663a, knowledge_asof 2025-10-01
+dispatch baseline: started S01,S05,S09; budget not applicable: S09; carry-forward handed on: True
+  stage S11 loses RES_X to the exclusions
+dispatch with another as-of date in the request: POLICY_ASOF_MISMATCH; started 0
+  The as-of date in the run request differs from the run policy. Nothing was run.
+dispatch too_early: ASOF_NO_SNAPSHOT; started 0; resolves with choose_later_asof,supply_archived_copy
+  This run cannot be reproduced as of 2024-06-01: no release of GENCC dated on or before that day is held, so nothing was substituted. The earliest held release is dated 2025-09-01; choose that date or later, or supply an archived copy of GENCC released before it.
+dispatch tight_budget: POLICY_ALPHA_FLOOR; started 0; resolves with choose_looser_budget
+  An error budget of 0.05 cannot be certified with 12 past solved cases in this group; the smallest budget this group supports is 0.077. Choose a looser setting.
+settings tried: version aaaaaaaaaaaa 2, whole case 2 (4 runs, one of them a rename)
+run header:
+  Run policy: baseline; error budget 0.10; knowledge as of 2025-10-01; excluded RES_X, class C; carry-forward on; policy e8cd0958663a.
+  2 settings tried on this case version.
+  The error budget was set on past solved cases. It is not an error rate for this person.
+  S01: error budget 0.10
+  S05: error budget 0.10
+  S09: budget not applicable
+a policy dated before the local bundle (2026-11-30) is refused offline: ASOF_NO_SNAPSHOT
+
+== F2b output guard ==
+out_synth001: released unchanged
+out_synth002: withheld by rule R-DOSE-UNIT
+  Output withheld: it failed the shared output check (rule R-DOSE-UNIT). Nothing from it was shown or stored. This is a platform fault to fix, not a finding about your case. Research use only; not a treatment recommendation.
+refusal events written: 1; action lint.refuse; detail keys library,rule,stage,target; outcome denied
+canary found in any audit row, in any of its encodings: False (distinct forms searched: 4)
+fewer-than-three rule on a two-row ranked list: ['INV_FEWER3']
+3 scope-guard denials inside 24 hours: review_required True (basis sg3_24h)
+  Access to compound and screening steps is paused for review after repeated blocked requests. A person must clear it. Other steps are not affected.
+reinstate by a service account: (False, 'needs_human_session')
+reinstate by a human at assurance level 1: (False, 'needs_mfa')
+reinstate by an operator in a human session at level 2: (True, None)
+review_required after reinstatement: False
+
+== F6d local profile ==
+start with a network reachable: start False, LOCAL_NETWORK_REACHABLE
+  This container can reach a network, so it will not start. Start it with networking turned off.
+start with loopback only: start True
+bundle manifest: asof 2026-11-30; freq_demo.tsv=U/site_fetches_from_publisher, hpo_demo.tsv=B/platform_mirror, table_demo.tsv=A/platform_mirror
+bundle check: start True
+bundle check with one altered file: start False, LOCAL_BUNDLE_MISMATCH, differing table_demo.tsv
+  The reference bundle does not match its manifest (files that differ: 1). Nothing was run. Rebuild or re-download the bundle.
+outbound attempt (external, tcp): allowed False
+outbound attempt (dns, udp): allowed False
+export keys: bundle_asof,candidates,case_ref,content_sha256,loss_manifest,phenotypes,profile,resource_versions,run_record,ruo_notice,sex
+export case_ref case_000b6d46bc66; content_sha256 ad3f139c5390; notice: Research use only. Derived data; no genotypes.
+loss manifest: genotype_fields 1; sample_identifiers 1; free_text 1; case_identifier case_ref
+canaries derived from the local case: 6; found in the export: 0 findings
+an export that carried the variants would be stopped (CANARY,HASH_MISMATCH,KEY_NAMES_GENOTYPE,KEY_NOT_ALLOWED,VALUE_VARIANT_LIKE)
+write of the leaky export: LOCAL_EXPORT_BLOCKED; file written False
+write of the derived-only export: 1 line, sha256 861096f650ab
+local audit chain: 5 rows, verifies True
+  rows: 1 local.start denied; 2 local.start allowed; 3 egress.attempt denied; 4 egress.attempt denied; 5 local.export allowed
+after editing row 3: verifies False, first bad row 3 (ROW_HASH_MISMATCH)
+after cutting the last row, without an anchor: verifies True; with the kept anchor: TRUNCATED
+import re-check with no F3 or F6c check supplied: accepted False (profile passed, assess not_checked, seal not_checked)
+import re-check with always-pass stand-ins for F3 and F6c: accepted True; origin: local, not platform-issued
