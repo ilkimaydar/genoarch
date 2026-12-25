@@ -9,7 +9,7 @@ This file lists every folder under `packages/` on the integration branch `integr
 ## What the table shows
 
 The first lines below are counts made by the same script. After them comes one row for each package.
-Every number in this section comes from the script. None was typed by hand.
+Every number in this section comes from the script. None was typed by hand. The script is `tests/docs_user/doc02_tables.py`, and `python tests/docs_user/doc02_tables.py --write` rebuilds the table.
 
 ## The table
 

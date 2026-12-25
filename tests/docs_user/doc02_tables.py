@@ -322,15 +322,37 @@ def codes_text(f: dict) -> str:
     return "none"
 
 
+WORD_TABLES = {
+    "pedigree.html": ("SEX_WORD", "STATUS_WORD", "SEVERITY_WORD", "TRI_WORD"),
+    "curation.html": ("ACTION_WORDS", "STATE_WORDS"),
+    "limits.html": ("STATUS_WORDS",),
+    "report.html": ("VERDICT_WORDS", "REVIEW_WORDS", "COVERAGE_WORDS"),
+}
+
+
+def const_values(js: str, name: str) -> list[str]:
+    """The quoted values of one `const NAME = { key: "value", ... };` object of a page script."""
+    m = re.search(r"const " + name + r" = \{(.*?)\};", js, re.S)
+    return re.findall(r':\s*"([^"]+)"', m.group(1)) if m else []
+
+
+def words_text(f: dict) -> str:
+    values = [v for name in WORD_TABLES.get(f["file"], ()) for v in const_values(f["js"], name)]
+    return ", ".join(f'"{v}"' for v in values) or "none"
+
+
 def pages_block() -> str:
     out = [
         "| Page (file) | What the page says it is, in its own words | What it refuses or does not do, in its own words "
-        "| Status words in the page or its script | Codes in its script |",
-        "| --- | --- | --- | --- | --- |",
+        "| Status words in the page or its script | Words it prints for a state or a choice | Codes in its script |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for name, short in PAGES:
         f = page_facts(name)
-        out.append(f"| {short} (`web/{name}`) | {cell(shows_text(f))} | {cell(refuses_text(f))} | {', '.join(f['labels']) or 'none'} | {cell(codes_text(f))} |")
+        out.append(
+            f"| {short} (`web/{name}`) | {cell(shows_text(f))} | {cell(refuses_text(f))} | {', '.join(f['labels']) or 'none'} "
+            f"| {cell(words_text(f))} | {cell(codes_text(f))} |"
+        )
     return "\n".join(out)
 
 

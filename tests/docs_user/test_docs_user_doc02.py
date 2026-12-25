@@ -172,6 +172,23 @@ def test_the_pages_block_equals_a_fresh_build_from_the_page_files():
     assert block(read("PREVIEW_PAGES.md"), "pages-run") == T.pages_block()
 
 
+def test_every_word_the_pages_table_quotes_for_a_state_or_a_choice_is_a_string_in_that_pages_script():
+    rows = [ln for ln in table_lines(block(read("PREVIEW_PAGES.md"), "pages-run")) if "(`web/" in ln]
+    assert len(rows) == 4
+    total = 0
+    for row in rows:
+        name = re.search(r"\(`web/([a-z]+)\.html`\)", row).group(1)
+        cells = [c.strip() for c in row.strip().strip("|").split("|")]
+        words = re.findall(r'"([^"]+)"', cells[4])
+        js = "\n".join(repo(f"web/js/{j}") for j in re.findall(r'<script src="js/([^"]+)"', repo(f"web/{name}.html")))
+        assert all(f'"{w}"' in js for w in words), (name, [w for w in words if f'"{w}"' not in js])
+        total += len(words)
+    assert total >= 20
+    assert "Pending, not counted" in block(read("PREVIEW_PAGES.md"), "pages-run") and "Modify (lower the points)" in block(
+        read("PREVIEW_PAGES.md"), "pages-run"
+    )
+
+
 def test_the_pages_block_has_one_row_for_each_of_the_four_pages_it_covers():
     rows = [ln for ln in table_lines(block(read("PREVIEW_PAGES.md"), "pages-run")) if "(`web/" in ln]
     assert [re.search(r"\(`web/([a-z]+)\.html`\)", r).group(1) for r in rows] == ["pedigree", "curation", "limits", "report"]
