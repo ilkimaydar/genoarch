@@ -86,9 +86,7 @@ def test_no_emitted_field_name_ends_in_key_secret_or_token():
 def test_every_example_file_carries_the_synthetic_notice():
     notice = "SYNTHETIC, not a real person"
     for path in sorted((PACKAGE / "tests" / "fixtures").rglob("*.json")) + sorted((PACKAGE / "examples").glob("*.json")):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        label = data.get("synthetic_notice") or data.get("_label") or ""
-        assert notice in label or label.startswith("SYNTHETIC"), path.name
+        assert json.loads(path.read_text(encoding="utf-8")).get("synthetic_notice") == notice, path.name
     for path in sorted((PACKAGE / "tests" / "fixtures").rglob("*.tsv")) + [PACKAGE / "examples" / "walkthrough_ext.golden.txt"]:
         assert path.read_text(encoding="utf-8").splitlines()[0] == notice, path.name
 

@@ -1,31 +1,132 @@
 {
- "_label": "SYNTHETIC EXAMPLE for SB7 row 8g. Invented export, nodes and matches. The percentiles stand in for the S01 similarity call against a pinned null. The export record, case_universe and egress_log stand in for what the platform loads or records. No contact data is stored in this file.",
- "case_id": "SYN-0001",
- "export_id": "exp_SYN_0001_mme",
- "export": {
+  "_label": "SYNTHETIC EXAMPLE for SB7 row 8g. Invented export, nodes and matches. The percentiles stand in for the S01 similarity call against a pinned null. The export record, case_universe and egress_log stand in for what the platform loads or records. No contact data is stored in this file.",
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "case_id": "SYN-0001",
   "export_id": "exp_SYN_0001_mme",
-  "kind": "mme",
-  "state": "user_says_sent",
-  "payload": {
-   "hpo_terms": ["HP:0001250", "HP:0001263", "HP:0000252"],
-   "genes": ["SYNTHG1", "SYNTHG2"]
+  "export": {
+    "export_id": "exp_SYN_0001_mme",
+    "kind": "mme",
+    "state": "user_says_sent",
+    "payload": {
+      "hpo_terms": [
+        "HP:0001250",
+        "HP:0001263",
+        "HP:0000252"
+      ],
+      "genes": [
+        "SYNTHG1",
+        "SYNTHG2"
+      ]
+    },
+    "payload_sha256": "sha256:e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1"
   },
-  "payload_sha256": "sha256:e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1"
- },
- "case_universe": {
-  "hpo": ["HP:0001250", "HP:0001263", "HP:0000252", "HP:0001252"],
-  "genes": ["SYNTHG1", "SYNTHG2", "SYNTHG3"]
- },
- "matches": [
-  {"match_id": "m1", "node": "SYN-NODE-A", "genes": ["SYNTHG1"], "hpo": ["HP:0001250", "HP:0001263"], "inheritance": "de_novo", "variant_same": true, "inheritance_consistent": true, "percentile": 96, "node_score": 0.91, "payload_sha256": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"},
-  {"match_id": "m2", "node": "SYN-NODE-A", "genes": ["SYNTHG1"], "hpo": ["HP:0001250", "HP:0000252"], "inheritance": "unknown", "variant_same": "unknown", "inheritance_consistent": "unknown", "percentile": 71, "node_score": 0.64, "payload_sha256": "sha256:a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2"},
-  {"match_id": "m3", "node": "SYN-NODE-B", "genes": ["SYNTHG2"], "hpo": [], "inheritance": "unknown", "variant_same": "unknown", "inheritance_consistent": "unknown", "percentile": null, "node_score": 0.58, "payload_sha256": "sha256:a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3"},
-  {"match_id": "m4", "node": "SYN-NODE-B", "genes": ["SYNTHG9"], "hpo": ["HP:0001250"], "inheritance": "unknown", "variant_same": "unknown", "inheritance_consistent": "unknown", "percentile": 40, "node_score": 0.55, "payload_sha256": "sha256:a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4"},
-  {"match_id": "m5", "node": "SYN-NODE-B", "genes": ["SYNTHG1"], "hpo": ["HP:0001250", "HP:0000252"], "inheritance": "unknown", "variant_same": "unknown", "inheritance_consistent": "unknown", "percentile": 71, "node_score": 0.66, "payload_sha256": "sha256:a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2"}
- ],
- "drafts_to_test": [
-  {"match_id": "m1", "template_id": "t_followup_basic", "text": "Thank you for the match on SYNTHG1. We shared HP:0001250, HP:0001263 and HP:0000252. Could you tell us inheritance, zygosity and age at onset?"},
-  {"match_id": "m3", "template_id": "t_ask_phenotype", "text": "Thank you for the match on SYNTHG2. Could you share the phenotype terms for your patient?"}
- ],
- "egress_log": []
+  "case_universe": {
+    "hpo": [
+      "HP:0001250",
+      "HP:0001263",
+      "HP:0000252",
+      "HP:0001252"
+    ],
+    "genes": [
+      "SYNTHG1",
+      "SYNTHG2",
+      "SYNTHG3"
+    ]
+  },
+  "matches": [
+    {
+      "match_id": "m1",
+      "node": "SYN-NODE-A",
+      "genes": [
+        "SYNTHG1"
+      ],
+      "hpo": [
+        "HP:0001250",
+        "HP:0001263"
+      ],
+      "inheritance": "de_novo",
+      "variant_same": true,
+      "inheritance_consistent": true,
+      "percentile": 96,
+      "node_score": 0.91,
+      "payload_sha256": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+    },
+    {
+      "match_id": "m2",
+      "node": "SYN-NODE-A",
+      "genes": [
+        "SYNTHG1"
+      ],
+      "hpo": [
+        "HP:0001250",
+        "HP:0000252"
+      ],
+      "inheritance": "unknown",
+      "variant_same": "unknown",
+      "inheritance_consistent": "unknown",
+      "percentile": 71,
+      "node_score": 0.64,
+      "payload_sha256": "sha256:a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2"
+    },
+    {
+      "match_id": "m3",
+      "node": "SYN-NODE-B",
+      "genes": [
+        "SYNTHG2"
+      ],
+      "hpo": [],
+      "inheritance": "unknown",
+      "variant_same": "unknown",
+      "inheritance_consistent": "unknown",
+      "percentile": null,
+      "node_score": 0.58,
+      "payload_sha256": "sha256:a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3"
+    },
+    {
+      "match_id": "m4",
+      "node": "SYN-NODE-B",
+      "genes": [
+        "SYNTHG9"
+      ],
+      "hpo": [
+        "HP:0001250"
+      ],
+      "inheritance": "unknown",
+      "variant_same": "unknown",
+      "inheritance_consistent": "unknown",
+      "percentile": 40,
+      "node_score": 0.55,
+      "payload_sha256": "sha256:a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4"
+    },
+    {
+      "match_id": "m5",
+      "node": "SYN-NODE-B",
+      "genes": [
+        "SYNTHG1"
+      ],
+      "hpo": [
+        "HP:0001250",
+        "HP:0000252"
+      ],
+      "inheritance": "unknown",
+      "variant_same": "unknown",
+      "inheritance_consistent": "unknown",
+      "percentile": 71,
+      "node_score": 0.66,
+      "payload_sha256": "sha256:a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2"
+    }
+  ],
+  "drafts_to_test": [
+    {
+      "match_id": "m1",
+      "template_id": "t_followup_basic",
+      "text": "Thank you for the match on SYNTHG1. We shared HP:0001250, HP:0001263 and HP:0000252. Could you tell us inheritance, zygosity and age at onset?"
+    },
+    {
+      "match_id": "m3",
+      "template_id": "t_ask_phenotype",
+      "text": "Thank you for the match on SYNTHG2. Could you share the phenotype terms for your patient?"
+    }
+  ],
+  "egress_log": []
 }

@@ -90,7 +90,7 @@ def record_reviews(worksheet_output: Mapping[str, Any], entries: Sequence[Mappin
         raise RoutingError("there is no worksheet to review")
     rows = {row["row_id"]: dict(row) for row in worksheet["rows"]}
     for entry in entries:
-        if set(entry) - ENTRY_KEYS or set(entry) != ENTRY_KEYS:
+        if set(entry) != ENTRY_KEYS:
             raise RoutingError("a review entry holds exactly row_id, state and reviewer_ref; points, tiers and notes are not stored here")
         if entry["row_id"] not in rows or entry["state"] not in STATES or not str(entry["reviewer_ref"]).startswith("usr_"):
             raise RoutingError("a review entry names an unknown row, an unknown state or a reviewer that is not an account reference")

@@ -73,6 +73,7 @@ def level2_governance_record() -> Dict[str, Any]:
 def _load(name: str) -> Dict[str, Any]:
     data = json.loads((FIXTURES / name).read_text(encoding="utf-8"))
     data.pop("_label", None)
+    data.pop("synthetic_notice", None)
     return data
 
 

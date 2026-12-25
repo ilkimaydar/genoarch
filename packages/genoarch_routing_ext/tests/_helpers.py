@@ -32,6 +32,7 @@ def load(directory: Path, name: str) -> Dict[str, Any]:
 def load_clean(directory: Path, name: str) -> Dict[str, Any]:
     data = load(directory, name)
     data.pop("_label", None)
+    data.pop("synthetic_notice", None)
     return data
 
 
