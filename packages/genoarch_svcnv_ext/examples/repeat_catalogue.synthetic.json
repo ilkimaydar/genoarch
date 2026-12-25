@@ -1,0 +1,43 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "release": "synthetic-0.0.1",
+  "note": "Invented STRchive-style rows: invented loci, genes, bounds and HPO terms. Not STRchive data. The field disease_hpo is a stand-in.",
+  "loci": [
+    {
+      "locus_id": "SYN_STR1",
+      "gene": "GENE_R",
+      "benign_max": 26,
+      "intermediate_min": 27,
+      "pathogenic_min": 40,
+      "inheritance": "AD",
+      "disease": "synthetic disorder one",
+      "disease_hpo": [
+        "HP:0001250"
+      ]
+    },
+    {
+      "locus_id": "SYN_STR2",
+      "gene": "GENE_S",
+      "benign_max": 30,
+      "intermediate_min": null,
+      "pathogenic_min": 50,
+      "inheritance": "AD",
+      "disease": "synthetic disorder two",
+      "disease_hpo": [
+        "HP:0000118"
+      ]
+    },
+    {
+      "locus_id": "SYN_STR3",
+      "gene": "GENE_T",
+      "benign_max": null,
+      "intermediate_min": null,
+      "pathogenic_min": null,
+      "inheritance": "AR",
+      "disease": "synthetic disorder three",
+      "disease_hpo": [
+        "HP:0001263"
+      ]
+    }
+  ]
+}

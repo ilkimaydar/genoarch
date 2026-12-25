@@ -1,0 +1,4 @@
+SYNTHETIC, not a real person
+#Invented Population SV replay table: invented records, not gnomAD data. Columns: chrom, start, end, type, af (allele frequency).
+9	300501	419500	DEL	0.0500
+5	3000001	3100000	DUP	0.0005
