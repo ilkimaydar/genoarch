@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S09Input (draft contract; research use only)",
+  "type": "object",
+  "required": ["case_id", "alpha", "targets"],
+  "additionalProperties": false,
+  "properties": {
+    "case_id": { "type": "string" },
+    "as_of": { "type": "string", "format": "date", "description": "Knowledge as-of date D (L2). Default: newest registered release." },
+    "alpha": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1, "description": "Error budget from the L1 cascade." },
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "share_alike_panel": { "type": "boolean", "default": false, "description": "Owner decision D1. Class C panel, never enters the verdict." },
+        "pharos": { "type": "boolean", "default": false, "description": "Off until the Pharos terms are read." },
+        "vector_capacity_nt": { "type": "integer", "minimum": 1, "description": "No default: owner or user supplied." },
+        "loeuf_tolerance_min": { "type": "number", "default": 0.6, "description": "gnomAD v4 recommended LOEUF cut-off; starting value, to be recalibrated." }
+      }
+    },
+    "targets": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/target" } }
+  },
+  "$defs": {
+    "target": {
+      "type": "object",
+      "required": ["gene", "disease"],
+      "additionalProperties": false,
+      "properties": {
+        "gene": {
+          "type": "object",
+          "required": ["ensembl"],
+          "properties": {
+            "hgnc": { "type": "string" },
+            "symbol": { "type": "string" },
+            "ensembl": { "type": "string", "pattern": "^(ENSG[0-9]{11}|SYNTH:[A-Z0-9_]+)$" }
+          }
+        },
+        "disease": {
+          "type": "object",
+          "required": ["id"],
+          "properties": { "id": { "type": "string", "pattern": "^(MONDO:[0-9]{7}|ORPHA:[0-9]+|EFO:[0-9]+|SYNTH:[A-Z0-9_]+)$" }, "label": { "type": "string" } }
+        },
+        "moi": { "enum": ["AD", "AR", "XLD", "XLR", "MT", "unknown"] },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "consequence"],
+            "properties": {
+              "id": { "type": "string" },
+              "consequence": { "type": "string", "description": "Sequence Ontology term, e.g. missense_variant." },
+              "hgvsp": { "type": "string" },
+              "zygosity": { "enum": ["het", "hom", "hemi", "unknown"] },
+              "nmd": { "enum": ["predicted", "escape", "not_applicable", "unknown"] },
+              "splice_evidence": { "type": ["boolean", "null"] },
+              "acmg": {
+                "type": "object",
+                "properties": {
+                  "class": { "enum": ["P", "LP", "VUS", "LB", "B"] },
+                  "codes": { "type": "array", "items": { "type": "object", "required": ["code"], "properties": { "code": { "type": "string" }, "strength": { "type": "string" } } } }
+                }
+              }
+            }
+          }
+        },
+        "affected_tissues": { "type": "array", "items": { "type": "string", "pattern": "^UBERON:[0-9]{7}$" } },
+        "upstream": {
+          "type": "object",
+          "properties": {
+            "s06_expression": { "type": "array", "items": { "type": "object", "required": ["uberon", "covered"], "properties": { "uberon": { "type": "string" }, "covered": { "type": "boolean" }, "median_tpm": { "type": ["number", "null"] }, "source": { "type": "string" } } } },
+            "s10_structure": { "type": "object", "properties": { "n_experimental": { "type": ["integer", "null"] }, "n_predicted": { "type": ["integer", "null"] } } }
+          }
+        }
+      }
+    }
+  }
+}

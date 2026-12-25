@@ -1,0 +1,4 @@
+{"t": 0.0, "host": "api.platform.opentargets.org", "op": "target", "vars": {"ensemblId": "SYNTH:GENE_C"}}
+{"t": 0.6, "host": "api.platform.opentargets.org", "op": "evidences", "vars": {"ensemblId": "SYNTH:GENE_C", "efoId": "SYNTH:DIS_3", "size": 100}}
+{"t": 1.2, "host": "api.platform.opentargets.org", "op": "target", "vars": {"ensemblId": "SYNTH:GENE_D"}}
+{"t": 1.8, "host": "api.platform.opentargets.org", "op": "evidences", "vars": {"ensemblId": "SYNTH:GENE_D", "efoId": "SYNTH:DIS_4", "size": 100}}

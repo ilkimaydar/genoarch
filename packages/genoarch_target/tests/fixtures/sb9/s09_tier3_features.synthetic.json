@@ -1,0 +1,16 @@
+{
+ "_label": "Tier-3 feature names as listed in S09 section 4 (read 2026-12-23).",
+ "features": [
+  "truncating_share",
+  "loeuf_raw",
+  "paralog_identity",
+  "complex_membership",
+  "structure_based_lof_likelihood",
+  "inheritance"
+ ],
+ "novel_gene_masks": [
+  "tier1",
+  "tier2",
+  "hi_label"
+ ]
+}

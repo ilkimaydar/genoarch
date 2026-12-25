@@ -1,0 +1,126 @@
+{
+ "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only.",
+ "case_id": "SYNTH-SB9-003",
+ "target": {
+  "gene": {
+   "symbol": "GENE_A",
+   "ensembl": "SYNTH:GENE_A"
+  },
+  "disease": {
+   "id": "SYNTH:DIS_1"
+  }
+ },
+ "decision": "abstain",
+ "direction": "undetermined",
+ "mechanism": {
+  "set": [],
+  "tier": null,
+  "evidence": [],
+  "consistency": []
+ },
+ "modalities": {
+  "supported": [],
+  "conditional": [],
+  "not_applicable": [],
+  "blocked": [],
+  "not_offered": [],
+  "facts": {}
+ },
+ "panels": {
+  "context_only": true,
+  "constraint": {
+   "lof_oe_upper": 0.31,
+   "threshold": 0.6,
+   "source": "Open Targets geneticConstraint (gnomAD)",
+   "version": "OT 26.09"
+  }
+ },
+ "negative_evidence": [],
+ "abstentions": [
+  {
+   "code": "VALIDITY_CONFLICT",
+   "reason": "evidence_conflict",
+   "message": "Curators disagree about GENE_A and SYNTH:DIS_1 (Strong, SYN-GCEP-2, 2023-03-01; Limited, SYN-PANEL-B, 2024-05-20); no single tier is shown. This platform gives no direction or modality for the pair. Direction-free context is shown with sources and dates. Research use only; not a treatment recommendation.",
+   "resolves_with": [
+    {
+     "action": "new_curation"
+    },
+    {
+     "action": "stated_disease_moi"
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "name": "Open Targets Platform GraphQL",
+   "version": "26.09",
+   "released": "2026-09-17",
+   "endpoint": "https://api.platform.opentargets.org/graphql",
+   "retrieved_utc": "2026-12-23T00:00:00Z",
+   "licence_class": "A"
+  },
+  {
+   "name": "ClinGen dosage snapshot (via 4c)",
+   "version": "SYNTH-DOSAGE-2026-12-20",
+   "released": "2026-12-20",
+   "endpoint": "S20-07 weekly archive, read through 4c",
+   "retrieved_utc": "2026-12-23T00:00:00Z",
+   "licence_class": "D"
+  },
+  {
+   "name": "GenCC pin (via 4c)",
+   "version": "SYNTH-GENCC-2026-12-18",
+   "released": "2026-12-18",
+   "endpoint": "SB3 4c pinned file",
+   "retrieved_utc": "2026-12-23T00:00:00Z",
+   "licence_class": "A"
+  }
+ ],
+ "risk_ledger": {
+  "stage": "S09",
+  "guarantee": "none",
+  "stratum": "gate_hold",
+  "n_cal": null,
+  "q_hat": null,
+  "alpha_spent": null
+ },
+ "handoff": {
+  "s11": {
+   "mode": "none",
+   "direction": "undetermined",
+   "blocked_rows": []
+  }
+ },
+ "validity_gate": {
+  "source": "4c",
+  "pin": "SYNTH-GENCC-2026-12-18",
+  "gate": "hold",
+  "pairs": [
+   {
+    "disease_mondo": "SYNTH:DIS_1",
+    "moi": "AD",
+    "state": "CONFLICT",
+    "headline": null,
+    "assertions": [
+     {
+      "panel": "SYN-GCEP-2",
+      "tier": "Strong",
+      "curated_on": "2023-03-01"
+     },
+     {
+      "panel": "SYN-PANEL-B",
+      "tier": "Limited",
+      "curated_on": "2024-05-20"
+     }
+    ],
+    "asof": "exact"
+   }
+  ],
+  "ot_check": {
+   "compared": false,
+   "agrees": null
+  },
+  "flags": []
+ }
+}

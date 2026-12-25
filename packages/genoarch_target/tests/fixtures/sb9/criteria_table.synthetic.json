@@ -1,0 +1,74 @@
+{
+ "_label": "SYNTHETIC. Invented placeholder criteria; not the N=1 Collaborative text. Real criteria are transcribed by a person from the published guidelines.",
+ "source": {
+  "name": "SYNTHETIC placeholder criteria",
+  "version": "SYN-1",
+  "dated": "2026-06-01",
+  "transcribed_by_role": "reviewer",
+  "second_check": true
+ },
+ "approaches": {
+  "splice_correction": [
+   {
+    "id": "SYN-SC1",
+    "kind": "required",
+    "test": "consequence_in_splice_class",
+    "ref": "SYN-DOC-1 item 1",
+    "text": "The variant class changes a splice site or its surroundings."
+   },
+   {
+    "id": "SYN-SC2",
+    "kind": "required",
+    "test": "splice_evidence_true",
+    "ref": "SYN-DOC-1 item 2",
+    "text": "A splicing change is supported by expression or assay evidence."
+   },
+   {
+    "id": "SYN-SC3",
+    "kind": "assessor_only",
+    "test": null,
+    "ref": "SYN-DOC-1 item 3",
+    "text": "An assessor confirms the effect on the transcript from the evidence file."
+   }
+  ],
+  "exon_skipping": [
+   {
+    "id": "SYN-ES1",
+    "kind": "exclusion",
+    "test": "exon_count_gt_1",
+    "ref": "SYN-DOC-1 item 4",
+    "text": "The gene has more than one exon."
+   },
+   {
+    "id": "SYN-ES2",
+    "kind": "required",
+    "test": "frame_preserved_if_skipped",
+    "ref": "SYN-DOC-1 item 5",
+    "text": "Skipping the exon keeps the reading frame."
+   },
+   {
+    "id": "SYN-ES3",
+    "kind": "assessor_only",
+    "test": null,
+    "ref": "SYN-DOC-1 item 6",
+    "text": "An assessor confirms that the protein tolerates losing the exon."
+   }
+  ],
+  "rna_knockdown": [
+   {
+    "id": "SYN-KD1",
+    "kind": "required",
+    "test": "mechanism_has_gof_or_dn",
+    "ref": "SYN-DOC-1 item 7",
+    "text": "The mechanism set contains a gain-of-function or dominant-negative class."
+   },
+   {
+    "id": "SYN-KD2",
+    "kind": "exclusion",
+    "test": "hi_not_sufficient",
+    "ref": "SYN-DOC-1 item 8",
+    "text": "Losing one copy of the gene is not curated as causing disease."
+   }
+  ]
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only. S09 alone, no sub-steps.",
+ "case_id": "SYNTH-SB9-002",
+ "target": {
+  "gene": {
+   "symbol": "GENE_D",
+   "ensembl": "SYNTH:GENE_D"
+  },
+  "disease": {
+   "id": "SYNTH:DIS_4"
+  }
+ },
+ "decision": "proceed_with_flags",
+ "direction": "increase",
+ "mechanism": {
+  "set": [
+   "LoF"
+  ],
+  "tier": 2,
+  "evidence": [
+   {
+    "source": "clingen dosage HI 3 via 4c",
+    "level": "curated_gene_disease",
+    "asserted": [
+     "LoF"
+    ],
+    "strength": "curated",
+    "used": true,
+    "pin": "SYNTH-DOSAGE-2026-12-20"
+   }
+  ],
+  "consistency": [
+   {
+    "check": "case variant class compatible with the assertion",
+    "ok": true
+   }
+  ]
+ },
+ "modalities": {
+  "supported": [
+   "potentiate_correct_readthrough"
+  ],
+  "conditional": [
+   {
+    "id": "augment_or_replace",
+    "unmet": [
+     "delivery_feasible",
+     "coding_sequence_fits_vector"
+    ]
+   },
+   {
+    "id": "redirect_splicing",
+    "unmet": [
+     "variant_alters_splicing_with_evidence",
+     "frame_preserved_if_skipping"
+    ]
+   },
+   {
+    "id": "substrate_or_pathway_offset",
+    "unmet": [
+     "pathway_context_available"
+    ]
+   }
+  ],
+  "not_applicable": [],
+  "blocked": [
+   "allele_selective_reduction",
+   "total_reduction"
+  ],
+  "not_offered": [],
+  "facts": {
+   "coding_sequence_fits_vector": null,
+   "delivery_feasible": null,
+   "frame_preserved_if_skipping": null,
+   "heterozygous": true,
+   "mutant_allele_distinguishable": null,
+   "partial_loss_tolerated": null,
+   "pathway_context_available": null,
+   "residual_protein_or_premature_stop": true,
+   "variant_alters_splicing_with_evidence": null
+  }
+ },
+ "panels": {
+  "constraint": {
+   "lof_oe_upper": 0.31,
+   "threshold": 0.6,
+   "source": "Open Targets geneticConstraint (gnomAD)",
+   "version": "OT 26.09"
+  },
+  "essentiality": {
+   "is_essential": false,
+   "source": "Open Targets isEssential (DepMap)"
+  },
+  "tractability": [
+   {
+    "row": "augment_or_replace",
+    "source": "none",
+    "status": "not_assessable",
+    "detail": "no public resource scores gene replacement tractability"
+   }
+  ],
+  "safety": []
+ },
+ "negative_evidence": [
+  {
+   "claim": "no_safety_data",
+   "status": "NOT_ASSESSABLE",
+   "as_of": "2026-12-23",
+   "consequence": "flag",
+   "affects": [],
+   "scope": {
+    "resources": [
+     {
+      "name": "Open Targets safetyLiabilities",
+      "pin": "OT 26.09"
+     }
+    ]
+   },
+   "note": "Empty list is no information, not evidence of safety."
+  }
+ ],
+ "abstentions": [],
+ "resources": [
+  {
+   "name": "Open Targets Platform GraphQL",
+   "version": "26.09",
+   "released": "2026-09-17",
+   "endpoint": "https://api.platform.opentargets.org/graphql",
+   "retrieved_utc": "2026-12-23T00:00:00Z",
+   "licence_class": "A"
+  }
+ ],
+ "risk_ledger": {
+  "stage": "S09",
+  "guarantee": "curated_assertion",
+  "stratum": "tier2|AD|frameshift_variant",
+  "n_cal": null,
+  "q_hat": null,
+  "alpha_spent": null
+ },
+ "handoff": {
+  "s11": {
+   "mode": "direction_conditioned",
+   "direction": "increase",
+   "blocked_rows": [
+    "allele_selective_reduction",
+    "total_reduction"
+   ]
+  }
+ }
+}

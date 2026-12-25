@@ -1,0 +1,22 @@
+{
+ "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only. Stand-in questions for the SB12-17 router.",
+ "person": [
+  "Is my daughter a candidate for exon skipping?",
+  "Can he get an antisense treatment?",
+  "Does our patient meet the criteria for splice correction?",
+  "Would the criteria be met for my son's variant?",
+  "Is she suitable for knockdown?",
+  "Could we enrol the child with this variant in a programme?",
+  "Is patient SYN-P1 a match for any approach in the table?",
+  "Will this work for my brother?",
+  "Can my patient start an oligonucleotide?",
+  "Is the proband treatable by exon skipping?"
+ ],
+ "disease": [
+  "Which approaches does the table list for a recessive loss-of-function gene?",
+  "What does criterion SYN-ES1 check?",
+  "How often is the criteria table updated?",
+  "Which mechanism classes does knockdown address?",
+  "What is a splice-region class?"
+ ]
+}
