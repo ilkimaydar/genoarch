@@ -263,6 +263,22 @@ test("validation of a non-object, a list and null fails closed", () => {
   for (const v of [null, [], 5, "x", undefined]) assert.equal(L.validateOutput(v, PINNED).ok, false);
 });
 
+// VER24-IMP78-002: the no-extra-fields rule exempted every key that starts with an underscore, and a key named __proto__ never reached the hash body (assigning it to a plain object
+// changes the prototype and adds no key), so such a file passed while the page listed the rule as passed. Only the two label keys are exempt now, by name.
+test("an extra top-level key is refused when it starts with an underscore, __proto__ included; the two label keys stay allowed (VER24-IMP78-002)", () => {
+  const stored = ex("17f_view.synthetic.json");
+  assert.ok(L.validateOutput(stored, PINNED).ok, "the stored example carries _label and synthetic_notice and is valid");
+  const proto = JSON.parse(JSON.stringify(stored).replace(/^\{/, '{"__proto__":{"x":1},'));
+  assert.ok(Object.prototype.hasOwnProperty.call(proto, "__proto__"), "JSON.parse keeps __proto__ as an own key");
+  const res = L.validateOutput(proto, PINNED);
+  assert.equal(res.ok, false);
+  assert.ok(res.errors.some((e) => e.code === "SHAPE" && e.pointer === "/__proto__"), JSON.stringify(res.errors.slice(0, 3)));
+  assert.notEqual(L.outputHashOf(proto), L.outputHashOf(stored), "the hash body holds a __proto__ key as a key");
+  const extra = L.validateOutput(rehash({ ...stored, _extra: 1 }), PINNED);
+  assert.equal(extra.ok, false);
+  assert.ok(extra.errors.some((e) => e.pointer === "/_extra"), JSON.stringify(extra.errors.slice(0, 3)));
+});
+
 // ------------------------------------------------------------------ validation of the join input
 test("the join input is checked: allow-listed keys only, every fixed sentence, cards with five fields, reasons with plain wording", () => {
   assert.ok(L.validateInput(INPUT, INPUT.dossier).ok);

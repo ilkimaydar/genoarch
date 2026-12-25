@@ -191,7 +191,7 @@
   }
   /* The hash of an output: everything except the hash itself and the two labels a copy may carry. */
   function outputHashOf(out, scheme) {
-    const body = {};
+    const body = Object.create(null); // a plain object would drop a key named __proto__ (it sets the prototype), and the hash would not cover it (VER24-IMP78-002)
     Object.keys(out).forEach(function (k) { if (k !== "output_hash" && k !== "_label" && k !== "synthetic_notice") body[k] = out[k]; });
     return shaObj(body, scheme);
   }
@@ -440,7 +440,7 @@
     function need(cond, code, ptr, message) { if (!cond) err(code, ptr, message); return !!cond; }
     function only(obj, allowed, ptr) {
       Object.keys(obj).forEach(function (k) {
-        if (k.charAt(0) === "_" || k === "synthetic_notice") return;
+        if (k === "_label" || k === "synthetic_notice") return; // the two labels a copy may carry, by name: any other key, an underscore one too, is an extra field
         if (!has(allowed, k)) err("SHAPE", ptr + "/" + k, "A part the contract does not have: the contract forbids extra fields.");
       });
     }
