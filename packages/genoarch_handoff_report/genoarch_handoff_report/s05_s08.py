@@ -4,8 +4,7 @@ IF02-062, IF02-065).
 S05 lists variants as canonical keys and evidence as `prov_event:N`; S08 takes the A10 text for a variant and `evidence_edge_ids`. The identity of a
 candidate stays the
 key. The A10 text exists only for single-base substitutions and is display text for the S08 model that still checks that pattern; every other key is held
-back and
-named in a list, never converted by guessing. S08 copies the cascade status from S05; here it is derived from the gate and compared.
+back and named in a list, never converted by guessing. S08 copies the cascade status from S05; here it is derived from the gate and compared.
 
 `S08Candidate` is an INTEGRATION SHIM for the S08 candidate as amendment AM02b would write it (keys instead of text, typed provenance sequences); the
 package model
@@ -48,8 +47,7 @@ def s08_candidates_from_s05(hypotheses: Iterable[S05Hypothesis], s06_verdicts: I
     """One S08 candidate per gene of the S05 hypotheses, in rank order, and the ranks left out (a hypothesis with no gene symbol). DEFAULT_ASSUMED TH01, TH11.
 
     A gene that appears in two hypotheses is one candidate with the union of its variant keys and evidence sequences. The S06 verdict word of the gene is
-    required:
-    S06 saying nothing about a gene is not the same as S06 being unable to assess it, so a missing verdict is refused.
+    required: S06 saying nothing about a gene is not the same as S06 being unable to assess it, so a missing verdict is refused.
     """
     verdicts = {_get(v, "gene"): _get(v, "verdict") for v in s06_verdicts}
     order: list[str] = []
@@ -79,8 +77,7 @@ def to_routing_candidate(candidate: S08Candidate) -> tuple[RoutingCandidate, lis
     """The current `genoarch_routing` candidate (A10 text for the variants, `prov_event:N` strings) and the keys that have no such text. DEFAULT_ASSUMED TH01.
 
     The held-back keys (`{"key", "code"}`) stay with the caller; they are never turned into text. Level 1 exports carry no variants at all, so a held-back
-    key only
-    matters at level 2.
+    key only matters at level 2.
     """
     shown, held = keys_for_display(list(candidate.variants))
     built = RoutingCandidate(

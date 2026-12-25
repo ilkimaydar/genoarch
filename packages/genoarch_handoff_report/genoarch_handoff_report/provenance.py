@@ -2,12 +2,10 @@
 IF02-110, IF02-126).
 
 `genoarch_prov` identifies an event by `(run_id, seq)` with `seq` an integer. The specifications write `prov_event:3001`, a plain integer or `_prov: 41`. A
-reference
-becomes the integer and the run id travels beside it. S05 says `evidence_ids` where S08 says `evidence_edge_ids`; the rename is one function.
+reference becomes the integer and the run id travels beside it. S05 says `evidence_ids` where S08 says `evidence_edge_ids`; the rename is one function.
 
 Audit lines (consent events, refusals, review actions) stay outside the provenance chain: `EVENT_KINDS` is closed and the audit-action registry SF2 is not
-built.
-A line holds an action, a case reference, a time, a code and a row id, nothing else.
+built. A line holds an action, a case reference, a time, a code and a row id, nothing else.
 """
 
 from __future__ import annotations

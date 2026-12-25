@@ -35,8 +35,7 @@ def mechanism_for_s07(s06_gene: Any, s04_word: Optional[str] = None, picks: Pick
 
     A mechanism that the S06 record states must be one of the six S07 words (anything else is refused, not mapped). S06 emits none today, so the S04 word is
     mapped as far as it safely goes (`picks.s04_mechanism`: loss of function cannot be split into decay and other, so it stays `unknown`); a word that is
-    not in the
-    table is `unknown`. It is never `LoF_NMD` by default.
+    not in the table is `unknown`. It is never `LoF_NMD` by default.
     """
     stated = _get(s06_gene, "mechanism")
     if stated is not None:
@@ -100,8 +99,7 @@ def candidates_for_s07(
     The candidate id is `h<rank>` (the convention of `genoarch_omics.candidates_from_s05`), the prior is the S05 posterior, the variant is the first key of the
     hypothesis as a canonical key, and further variants (a compound-heterozygous model) are listed in `extra_variants` because S07 has one variant slot.
     `hypothesis_ranks` is the explicit link candidate id to S05 rank that S17 needs (amendment AM12 would carry it inside the S07 candidate). A hypothesis
-    with no
-    variant or no gene is listed in `left_out_ranks`. `s04_words` maps a gene symbol to the S04 mechanism word.
+    with no variant or no gene is listed in `left_out_ranks`. `s04_words` maps a gene symbol to the S04 mechanism word.
     """
     verdict_by_gene = {_get(v, "gene"): v for v in s06_verdicts}
     kept: list[S07Candidate] = []

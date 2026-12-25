@@ -3,8 +3,7 @@
 `run_example` reads the example input (a dictionary), validates each stage output with the model of its own package, makes the S05 rank link for the S07
 candidates by a join,
 builds the report input with `build_report_input`, assembles the report with `genoarch_report` and returns everything the golden text prints. No clock,
-file or network is used
-by the functions; `main` reads and writes the files named on the command line.
+file or network is used by the functions; `main` reads and writes the files named on the command line.
 """
 
 from __future__ import annotations

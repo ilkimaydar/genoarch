@@ -5,8 +5,7 @@ observed, sha256}`.
 S07 lists pins as strings, S08 writes `resource` and a date quality of release or observed, S17 wants a table of pin objects with a licence class and a
 retrieval
 date that no stage knows. Words with no PinRef counterpart (exact, approximate, unknown) are refused, not coerced. The retrieval date and the licence class
-come from
-the resource register that the caller passes in (`genoarch_resources` keeps it); a pin with no register row is refused.
+come from the resource register that the caller passes in (`genoarch_resources` keeps it); a pin with no register row is refused.
 """
 
 from __future__ import annotations
@@ -69,8 +68,7 @@ def pinref_to_report_pin(pin: PinRef, register: Mapping[str, Mapping[str, str]],
 
     The register maps a resource id to `retrieved_at`, `licence_class` and `attribution_req`. The report reads a date quality of `exact` only (a pin dated after
     the as-of date or without an exact date makes the report refuse), so `release` becomes `picks.release_pin_quality` and `observed` stays `observed`,
-    which the
-    report then refuses on purpose. A pin with no release date, or a resource with no register row or an unknown licence class, is refused.
+    which the report then refuses on purpose. A pin with no release date, or a resource with no register row or an unknown licence class, is refused.
     """
     row = register.get(pin.resource_id)
     if row is None or row.get("licence_class") not in LICENCE_CLASSES:

@@ -68,8 +68,7 @@ def rename_digest_fields(obj: Any, picks: Picks = DEFAULT_PICKS) -> Any:
     """A copy of a record tree in which each hash-valued `*_key` field has a name the secret scan accepts. DEFAULT_ASSUMED TH11.
 
     The table is `picks.digest_renames` (`item_key` to `item_digest`, `hypothesis_key` to `hypothesis_hash`, the name IMP34 already ships). A name that is
-    not in
-    the table is left alone; `shield_risky_names` finds what is left.
+    not in the table is left alone; `shield_risky_names` finds what is left.
     """
     if isinstance(obj, Mapping):
         return {picks.digest_renames.get(str(key), key): rename_digest_fields(value, picks) for key, value in obj.items()}

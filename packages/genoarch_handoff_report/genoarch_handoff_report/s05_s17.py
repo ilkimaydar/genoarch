@@ -3,8 +3,7 @@ IF02-013, IF02-029, IF02-031, IF02-053, IF02-061).
 
 The report reads hypotheses with a disease id, canonical variant keys, a posterior number, `prov_event:N` evidence ids, the gate, the next-evidence list and the
 risk ledger. The adapter derives the status from the gate (answered gives SUCCEEDED, otherwise ABSTAINED), keeps every variant as a canonical key (a bare
-`M-` key
-of S05 becomes `MT-`), refuses a gate with no threshold instead of inventing one, and never fills a missing disease id.
+`M-` key of S05 becomes `MT-`), refuses a gate with no threshold instead of inventing one, and never fills a missing disease id.
 """
 
 from __future__ import annotations

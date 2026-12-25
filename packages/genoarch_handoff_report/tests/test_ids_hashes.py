@@ -97,6 +97,9 @@ def test_digest_field_renames_and_risky_names():
     renamed = rename_digest_fields({"item_key": "a" * 64, "nested": [{"hypothesis_key": "b" * 64}]})
     assert renamed == {"item_digest": "a" * 64, "nested": [{"hypothesis_hash": "b" * 64}]}
     assert shield_risky_names({"item_key": "a" * 64})
+    # a name that is not in the table is left alone (negative case): the scan still finds it, so the caller sees it
+    unknown = {"other_key": "c" * 64}
+    assert rename_digest_fields(unknown) == unknown and shield_risky_names(unknown)
     data = example_input()
     assert shield_risky_names(data) == [] and shield_risky_names(json.loads(json.dumps(renamed))) == []
 

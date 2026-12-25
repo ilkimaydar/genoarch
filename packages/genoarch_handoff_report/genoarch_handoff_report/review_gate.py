@@ -68,8 +68,7 @@ def signoff_from_decision(
     """The S17 sign-off records for one SL08 decision: the decision itself and, where the second read gives one, the second reader's. DEFAULT_ASSUMED TH26.
 
     The decision word, the reason and the second-read effect come from the tables in `picks`. The second reader's record repeats the decision, the reason
-    and both
-    hashes under the id `<signoff_id>-2`. `evidence` and `wording` must be two different 64-hex digests (bare or prefixed).
+    and both hashes under the id `<signoff_id>-2`. `evidence` and `wording` must be two different 64-hex digests (bare or prefixed).
     """
     decision = revision.decision
     if not session.interactive:

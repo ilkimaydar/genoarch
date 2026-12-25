@@ -2,8 +2,7 @@
 
 The S17 report reads one record per stage. Its `output_hash` is the hash of the record itself (without that field), written with the `sha256:` prefix that the
 report's own checks recompute; the stage's own digest (bare hex, from the stage's output) travels inside the payload as `stage_output_hash`. A DENIED stage
-has no
-output hash at all (rule RN-04): the envelope carries the denial in its payload and no hash.
+has no output hash at all (rule RN-04): the envelope carries the denial in its payload and no hash.
 """
 
 from __future__ import annotations

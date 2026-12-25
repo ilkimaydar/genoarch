@@ -1,12 +1,10 @@
 """genoarch_handoff_report: hand-off adapters between pipeline stages (S05 to S08, S06 to S07, S07 and S08 to the report, SX1, SX3, SL08, SL11), their
 reasoning tables,
 routing words and the report envelope. Research use only. Every adapter is a pure function on the public models of the sibling packages; nothing reads a
-clock, a file or a network,
-and a value that cannot be converted raises `HandoffRefusal` with a fixed message that never repeats the input.
+clock, a file or a network, and a value that cannot be converted raises `HandoffRefusal` with a fixed message that never repeats the input.
 
 Choices that a specification leaves to the owner sit in one settings object (`Picks`, `DEFAULT_PICKS`); a result that depends on one is labelled
-`DEFAULT_ASSUMED` with its theme id
-(`DECISIONS`). The report-model choice (theme TH22) is an owner item and is not defaulted (`report_model_choice`).
+`DEFAULT_ASSUMED` with its theme id (`DECISIONS`). The report-model choice (theme TH22) is an owner item and is not defaulted (`report_model_choice`).
 """
 
 from ._version import VERSION as __version__

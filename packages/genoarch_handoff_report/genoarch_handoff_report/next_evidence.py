@@ -32,8 +32,7 @@ def unify_next_evidence(item: Mapping[str, Any], origin: str) -> dict[str, Any]:
     """One next-evidence item of any origin as `{kind, source, target_ranks, detail, gain?, power_model?, eig_bits?}`. DEFAULT_ASSUMED TH21.
 
     An S08 triple (`evidence_type`, `gene`, `expected_effect`) becomes kind, a gene target and a detail text. The source is the item's own when it has one,
-    else the
-    origin. A kind outside `KINDS` or a source outside `ORIGINS` is refused. Fields the origin does not have are not added.
+    else the origin. A kind outside `KINDS` or a source outside `ORIGINS` is refused. Fields the origin does not have are not added.
     """
     if "evidence_type" in item:
         kind, detail, ranks = item["evidence_type"], item.get("expected_effect"), []

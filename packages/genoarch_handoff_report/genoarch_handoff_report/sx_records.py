@@ -4,8 +4,7 @@ IF02-082, IF02-085, IF02-091, IF02-097, IF02-098, IF02-102, IF02-104).
 `genoarch_schema.RunRequest` has no case id, alpha or as-of rule; those live in the hashed run policy of SX1. A board request is split into the model part
 (validated
 by the shipped model) and the side part that goes to the policy. Provider names for bring-your-own-key resources come from a table the caller passes in; a
-secret is never
-read, copied or stored. Stage labels (`4c`, `6`, `9`) become Tokens only through a register that the caller passes in: none is invented here.
+secret is never read, copied or stored. Stage labels (`4c`, `6`, `9`) become Tokens only through a register that the caller passes in: none is invented here.
 """
 
 from __future__ import annotations
@@ -28,8 +27,7 @@ def split_run_request(board: Mapping[str, Any], provider_of: Mapping[str, str]) 
     """A board run request as the shipped `RunRequest` and the side fields for the run policy. DEFAULT_ASSUMED TH24.
 
     `byok` entries are read for their `resource_id` only; the provider name comes from `provider_of`, and a resource without a provider is `HR-RUN-SPLIT`.
-    Any other
-    field of an entry (a key, a token) is not copied. The model refuses a bad value without echoing it.
+    Any other field of an entry (a key, a token) is not copied. The model refuses a bad value without echoing it.
     """
     model = {key: board[key] for key in MODEL_FIELDS if key in board}
     providers = []

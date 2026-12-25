@@ -3,8 +3,7 @@ IF02-056, IF02-057, IF02-058, IF02-059, IF02-061, IF02-065).
 
 S08 copies the cascade status from S05; here it is compared with the one the S05 gate gives and a disagreement stops the hand-off. The S08 status word becomes a
 stage status through the interop table, the S08 abstention must convert through the per-code table, a DENIED output becomes an envelope with a denial and
-no hash
-(rule RN-04), and S08's own digest travels inside the payload as `stage_output_hash` while the envelope carries the report's hash.
+no hash (rule RN-04), and S08's own digest travels inside the payload as `stage_output_hash` while the envelope carries the report's hash.
 """
 
 from __future__ import annotations
@@ -36,8 +35,7 @@ def s08_envelope(
     The cascade status must agree with the S05 gate (`HR-CASCADE-DISAGREE`). `pins` default to the integer ids of the S08 pin records (converted to
     `PinRef` first, so
     a pin with a date quality that `PinRef` cannot hold is refused by the shipped conversion). An S08 abstention is checked against the per-code table and
-    kept in the
-    shape S08 wrote it.
+    kept in the shape S08 wrote it.
     """
     cascade = require_cascade_agreement(s05_gate, output)
     state = normalise_status(output.status)
