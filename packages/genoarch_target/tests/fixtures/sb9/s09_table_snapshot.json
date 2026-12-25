@@ -1,0 +1,58 @@
+{
+ "_label": "Copy of the S09 modality table (S09_examples/modality_fit.py, read 2026-12-23).",
+ "table": {
+  "augment_or_replace": {
+   "LoF": "+",
+   "GoF": "x",
+   "DN": "x"
+  },
+  "potentiate_correct_readthrough": {
+   "LoF": "+",
+   "GoF": "x",
+   "DN": "x"
+  },
+  "redirect_splicing": {
+   "LoF": "+",
+   "GoF": "-",
+   "DN": "-"
+  },
+  "allele_selective_reduction": {
+   "LoF": "x",
+   "GoF": "+",
+   "DN": "+"
+  },
+  "total_reduction": {
+   "LoF": "x",
+   "GoF": "+",
+   "DN": "+"
+  },
+  "substrate_or_pathway_offset": {
+   "LoF": "+",
+   "GoF": "+",
+   "DN": "-"
+  }
+ },
+ "conditions": {
+  "augment_or_replace": [
+   "delivery_feasible",
+   "coding_sequence_fits_vector"
+  ],
+  "potentiate_correct_readthrough": [
+   "residual_protein_or_premature_stop"
+  ],
+  "redirect_splicing": [
+   "variant_alters_splicing_with_evidence",
+   "frame_preserved_if_skipping"
+  ],
+  "allele_selective_reduction": [
+   "heterozygous",
+   "mutant_allele_distinguishable"
+  ],
+  "total_reduction": [
+   "partial_loss_tolerated"
+  ],
+  "substrate_or_pathway_offset": [
+   "pathway_context_available"
+  ]
+ }
+}

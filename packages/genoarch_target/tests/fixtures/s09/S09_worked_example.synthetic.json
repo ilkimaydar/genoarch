@@ -1,0 +1,116 @@
+{
+  "_label": "SYNTHETIC. Invented genes, diseases, variants and numbers; resource pins are illustrative. Not real patient data. Research use only.",
+  "input": {
+    "case_id": "SYNTH-S09-001",
+    "alpha": 0.10,
+    "params": { "share_alike_panel": false, "pharos": false },
+    "targets": [
+      {
+        "gene": { "symbol": "GENE_A", "ensembl": "SYNTH:GENE_A" },
+        "disease": { "id": "SYNTH:DIS_1", "label": "synthetic dominant syndrome 1" },
+        "moi": "AD",
+        "variants": [
+          { "id": "SYN-V1", "consequence": "missense_variant", "hgvsp": "p.Gly100Arg", "zygosity": "het", "nmd": "not_applicable", "splice_evidence": false,
+            "acmg": { "class": "LP", "codes": [ { "code": "PS2", "strength": "Strong" }, { "code": "PM2", "strength": "Supporting" }, { "code": "PP3", "strength": "Supporting" } ] } }
+        ],
+        "affected_tissues": ["UBERON:0000955"],
+        "upstream": { "s06_expression": [ { "uberon": "UBERON:0000955", "covered": true, "median_tpm": 18.4, "source": "illustrative" } ],
+                      "s10_structure": { "n_experimental": 0, "n_predicted": 1 } }
+      },
+      {
+        "gene": { "symbol": "GENE_B", "ensembl": "SYNTH:GENE_B" },
+        "disease": { "id": "SYNTH:DIS_2", "label": "synthetic syndrome 2" },
+        "moi": "unknown",
+        "variants": [ { "id": "SYN-V2", "consequence": "missense_variant", "hgvsp": "p.Ala42Val", "zygosity": "het", "nmd": "not_applicable", "splice_evidence": false,
+                        "acmg": { "class": "VUS", "codes": [ { "code": "PM2", "strength": "Supporting" } ] } } ],
+        "affected_tissues": ["UBERON:0000955"],
+        "upstream": { "s06_expression": [ { "uberon": "UBERON:0000955", "covered": true, "median_tpm": 6.1, "source": "illustrative" } ] }
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "case_id": "SYNTH-S09-001",
+      "target": { "gene": { "symbol": "GENE_A", "ensembl": "SYNTH:GENE_A" }, "disease": { "id": "SYNTH:DIS_1" } },
+      "decision": "proceed_with_flags",
+      "direction": "decrease",
+      "mechanism": {
+        "set": ["GoF"], "tier": 2,
+        "evidence": [
+          { "source": "gene2phenotype row via Open Targets evidences (directionOnTarget)", "level": "curated_gene_disease", "asserted": ["GoF"], "strength": "curated", "used": true, "pin": "OT 26.09" },
+          { "source": "impc row via Open Targets evidences (directionOnTarget)", "level": "mouse_model", "asserted": ["LoF"], "strength": "assumed", "used": false, "pin": "OT 26.09" }
+        ],
+        "consistency": [ { "check": "S04 PVS1 not applied, or set includes LoF", "ok": true }, { "check": "case variant class compatible with the assertion", "ok": true } ]
+      },
+      "modalities": {
+        "supported": ["allele_selective_reduction"],
+        "conditional": [ { "id": "substrate_or_pathway_offset", "unmet": ["pathway_context_available"] } ],
+        "not_applicable": ["total_reduction"],
+        "blocked": ["augment_or_replace", "potentiate_correct_readthrough"],
+        "not_offered": ["redirect_splicing"],
+        "facts": { "heterozygous": true, "mutant_allele_distinguishable": true, "partial_loss_tolerated": false, "pathway_context_available": null }
+      },
+      "panels": {
+        "constraint": { "lof_oe_upper": 0.31, "threshold": 0.6, "source": "Open Targets geneticConstraint (gnomAD)", "version": "OT 26.09" },
+        "essentiality": { "is_essential": false, "source": "Open Targets isEssential (DepMap)" },
+        "tractability": [ { "row": "total_reduction", "source": "Open Targets tractability", "status": "assessed", "detail": "small molecule, antibody and PROTAC buckets all false" },
+                          { "row": "allele_selective_reduction", "source": "none", "status": "not_assessable", "detail": "no public resource scores oligonucleotide tractability" } ],
+        "safety": [ { "flag": "LoF-constrained gene", "applies_to": "decrease", "source": "gnomAD via Open Targets", "value": 0.31 } ]
+      },
+      "negative_evidence": [
+        { "claim": "no_experimental_structure", "status": "CONFIRMED_ABSENT", "as_of": "2026-12-23", "consequence": "flag", "affects": ["total_reduction"],
+          "scope": { "resources": [ { "name": "S10 structure_resolve", "pin": "illustrative" } ] }, "note": "No experimental entry; one predicted model." },
+        { "claim": "no_chemical_probe", "status": "NOT_ASSESSED_LICENCE", "as_of": "2026-12-23", "consequence": "info",
+          "scope": { "resources": [] }, "note": "Probes & Drugs-derived field, class C; the share-alike panel is off (owner decision D1)." },
+        { "claim": "not_expressed_in_affected_tissue", "status": "PRESENT", "as_of": "2026-12-23", "consequence": "info",
+          "scope": { "resources": [ { "name": "S06 expression_evidence", "pin": "illustrative" } ], "tissue": "UBERON:0000955" } },
+        { "claim": "no_safety_data", "status": "NOT_ASSESSABLE", "as_of": "2026-12-23", "consequence": "flag", "affects": ["total_reduction", "allele_selective_reduction"],
+          "scope": { "resources": [ { "name": "Open Targets safetyLiabilities", "pin": "OT 26.09" } ] }, "note": "Empty list is no information, not evidence of safety." },
+        { "claim": "no_tractability_for_modality", "status": "NOT_ASSESSABLE", "as_of": "2026-12-23", "consequence": "info", "affects": ["allele_selective_reduction"],
+          "scope": { "resources": [ { "name": "Open Targets tractability", "pin": "OT 26.09" } ] }, "note": "The resource scores small molecule, antibody and PROTAC only." },
+        { "claim": "no_clinical_precedent", "status": "NOT_ASSESSED_LICENCE", "as_of": "2026-12-23", "consequence": "info",
+          "scope": { "resources": [] }, "note": "Share-alike panel is off (owner decision D1)." }
+      ],
+      "abstentions": [],
+      "resources": [
+        { "name": "Open Targets Platform GraphQL", "version": "26.09", "endpoint": "https://api.platform.opentargets.org/graphql", "retrieved_utc": "2026-12-23T00:00:00Z", "licence_class": "A" }
+      ],
+      "risk_ledger": { "stage": "S09", "guarantee": "curated_assertion", "stratum": "tier2|AD|missense", "n_cal": null, "q_hat": null, "alpha_spent": null },
+      "handoff": { "s11": { "mode": "direction_conditioned", "direction": "decrease", "blocked_rows": ["augment_or_replace", "potentiate_correct_readthrough"] } }
+    },
+    {
+      "case_id": "SYNTH-S09-001",
+      "target": { "gene": { "symbol": "GENE_B", "ensembl": "SYNTH:GENE_B" }, "disease": { "id": "SYNTH:DIS_2" } },
+      "decision": "abstain",
+      "direction": "undetermined",
+      "mechanism": {
+        "set": ["LoF", "GoF"], "tier": 3,
+        "evidence": [ { "source": "S09 learned model v0 (synthetic)", "level": "constraint_prior", "asserted": ["LoF", "GoF"], "strength": "learned", "used": true } ],
+        "consistency": []
+      },
+      "modalities": { "supported": [], "conditional": [], "not_applicable": [], "blocked": [], "not_offered": [] },
+      "panels": {
+        "context_only": true,
+        "constraint": { "lof_oe_upper": 0.8, "threshold": 0.6, "source": "Open Targets geneticConstraint (gnomAD)", "version": "OT 26.09" },
+        "expression": { "UBERON:0000955": { "median_tpm": 6.1 } }
+      },
+      "negative_evidence": [
+        { "claim": "no_clinical_precedent", "status": "NOT_ASSESSED_LICENCE", "as_of": "2026-12-23", "consequence": "info", "scope": { "resources": [] } }
+      ],
+      "abstentions": [
+        { "code": "MECHANISM_CONFLICT", "reason": "evidence_conflict",
+          "message": "Direction of effect not established for GENE_B in synthetic syndrome 2. Public evidence conflicts (LoF, GoF), so this platform will not say whether GENE_B activity should be raised or lowered, and it has skipped compound retrieval that depends on that direction. Direction-independent gene context is shown with sources and dates, and the evidence that would resolve this is listed below. Research use only; not a treatment recommendation.",
+          "resolves_with": [
+            { "action": "functional evidence with a stated direction for the case variant" },
+            { "action": "affected carriers with truncating variants in this gene (tests haploinsufficiency)", "quantity": 2 },
+            { "action": "a curated gene-disease record that states the mechanism" } ] }
+      ],
+      "resources": [
+        { "name": "Open Targets Platform GraphQL", "version": "26.09", "endpoint": "https://api.platform.opentargets.org/graphql", "retrieved_utc": "2026-12-23T00:00:00Z", "licence_class": "A" }
+      ],
+      "risk_ledger": { "stage": "S09", "guarantee": "class_conditional", "stratum": "tier3|AD_unknown|missense",
+                       "n_cal": { "LoF": 212, "GoF": 61, "DN": 48 }, "q_hat": { "LoF": 0.62, "GoF": 0.78, "DN": 0.81 }, "alpha_spent": 0.10 },
+      "handoff": { "s11": { "mode": "none", "direction": "undetermined", "blocked_rows": [] } }
+    }
+  ]
+}

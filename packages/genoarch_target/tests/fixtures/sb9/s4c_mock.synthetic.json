@@ -1,0 +1,248 @@
+{
+ "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only. Subset of the SB3 S4cOutput fields that 9a and 9d read.",
+ "resources": {
+  "gencc": {
+   "pin": "SYNTH-GENCC-2026-12-18",
+   "last_modified": "2026-12-18",
+   "sha256": "SYNTH",
+   "mode": "archived_pin"
+  },
+  "dosage": {
+   "pin": "SYNTH-DOSAGE-2026-12-20",
+   "sha256": "SYNTH"
+  }
+ },
+ "open_targets_rows": {
+  "SYNTH:GENE_C|SYNTH:DIS_3": {
+   "tier": "Strong"
+  },
+  "SYNTH:GENE_D|SYNTH:DIS_4": {
+   "tier": "Moderate"
+  }
+ },
+ "genes": [
+  {
+   "hgnc": "SYNTH:GENE_C",
+   "pairs": [
+    {
+     "disease_mondo": "SYNTH:DIS_3",
+     "moi": "AR",
+     "assertions": [
+      {
+       "submitter": "SYN-GCEP-1",
+       "term": "Strong",
+       "evaluated": "2023-03-01",
+       "submitted": "2023-03-01",
+       "pmids": []
+      }
+     ],
+     "headline": "Strong",
+     "state": "OK",
+     "levels": [
+      false,
+      false,
+      false
+     ],
+     "asof": "exact"
+    }
+   ],
+   "dosage": {
+    "hi": 30,
+    "ts": null,
+    "date_last_evaluated": "2026-11-02"
+   },
+   "gate_hint": "PASS"
+  },
+  {
+   "hgnc": "SYNTH:GENE_D",
+   "pairs": [
+    {
+     "disease_mondo": "SYNTH:DIS_4",
+     "moi": "AD",
+     "assertions": [
+      {
+       "submitter": "SYN-GCEP-3",
+       "term": "Definitive",
+       "evaluated": "2024-02-14",
+       "submitted": "2024-02-14",
+       "pmids": []
+      }
+     ],
+     "headline": "Definitive",
+     "state": "OK",
+     "levels": [
+      false,
+      false,
+      false
+     ],
+     "asof": "exact"
+    }
+   ],
+   "dosage": {
+    "hi": 3,
+    "ts": 3,
+    "date_last_evaluated": "2025-09-15"
+   },
+   "gate_hint": "PASS"
+  },
+  {
+   "hgnc": "SYNTH:GENE_A",
+   "pairs": [
+    {
+     "disease_mondo": "SYNTH:DIS_1",
+     "moi": "AD",
+     "assertions": [
+      {
+       "submitter": "SYN-GCEP-2",
+       "term": "Strong",
+       "evaluated": "2023-03-01",
+       "submitted": "2023-03-01",
+       "pmids": []
+      },
+      {
+       "submitter": "SYN-PANEL-B",
+       "term": "Limited",
+       "evaluated": "2024-05-20",
+       "submitted": "2024-05-20",
+       "pmids": []
+      }
+     ],
+     "headline": "Limited",
+     "state": "CONFLICT",
+     "levels": [
+      true,
+      false,
+      false
+     ],
+     "asof": "exact"
+    }
+   ],
+   "dosage": {
+    "hi": 2,
+    "ts": 0,
+    "date_last_evaluated": "2024-01-10"
+   },
+   "gate_hint": "HOLD"
+  },
+  {
+   "hgnc": "SYNTH:GENE_E",
+   "pairs": [
+    {
+     "disease_mondo": "SYNTH:DIS_5",
+     "moi": null,
+     "assertions": [],
+     "headline": null,
+     "state": "UNKNOWN",
+     "levels": [
+      false,
+      false,
+      false
+     ],
+     "asof": "exact"
+    }
+   ],
+   "dosage": {
+    "hi": null,
+    "ts": null,
+    "date_last_evaluated": null
+   },
+   "gate_hint": "PASS_WITH_NOTICE"
+  },
+  {
+   "hgnc": "SYNTH:GENE_F",
+   "pairs": [
+    {
+     "disease_mondo": "SYNTH:DIS_6",
+     "moi": "AD",
+     "assertions": [
+      {
+       "submitter": "SYN-ORPHA",
+       "term": "Supportive",
+       "evaluated": "2022-05-05",
+       "submitted": "2022-05-05",
+       "pmids": []
+      }
+     ],
+     "headline": null,
+     "state": "UNGRADED",
+     "levels": [
+      false,
+      false,
+      false
+     ],
+     "asof": "exact"
+    }
+   ],
+   "dosage": {
+    "hi": -1,
+    "ts": -1,
+    "date_last_evaluated": null
+   },
+   "gate_hint": "PASS_WITH_NOTICE"
+  },
+  {
+   "hgnc": "SYNTH:GENE_G",
+   "pairs": [
+    {
+     "disease_mondo": "SYNTH:DIS_7",
+     "moi": "AD",
+     "assertions": [
+      {
+       "submitter": "SYN-GCEP-4",
+       "term": "Limited",
+       "evaluated": "2022-08-09",
+       "submitted": "2022-08-09",
+       "pmids": []
+      }
+     ],
+     "headline": "Limited",
+     "state": "LIMITED_OR_BELOW",
+     "levels": [
+      false,
+      false,
+      false
+     ],
+     "asof": "exact"
+    }
+   ],
+   "dosage": {
+    "hi": 40,
+    "ts": 40,
+    "date_last_evaluated": "2023-07-01"
+   },
+   "gate_hint": "HOLD"
+  },
+  {
+   "hgnc": "SYNTH:GENE_H",
+   "pairs": [
+    {
+     "disease_mondo": "SYNTH:DIS_8",
+     "moi": "AD",
+     "assertions": [
+      {
+       "submitter": "SYN-GCEP-5",
+       "term": "Moderate",
+       "evaluated": "2021-01-20",
+       "submitted": "2021-01-20",
+       "pmids": []
+      }
+     ],
+     "headline": "Moderate",
+     "state": "OK",
+     "levels": [
+      false,
+      false,
+      false
+     ],
+     "asof": "refused"
+    }
+   ],
+   "dosage": {
+    "hi": 1,
+    "ts": 1,
+    "date_last_evaluated": "2021-02-02"
+   },
+   "gate_hint": "HOLD"
+  }
+ ]
+}

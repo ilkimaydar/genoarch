@@ -1,0 +1,45 @@
+{
+ "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only.",
+ "case_id": "SYNTH-SB9-002",
+ "alpha": 0.1,
+ "params": {
+  "share_alike_panel": false,
+  "pharos": false,
+  "oligo_mode": "class"
+ },
+ "targets": [
+  {
+   "gene": {
+    "symbol": "GENE_D",
+    "ensembl": "SYNTH:GENE_D"
+   },
+   "disease": {
+    "id": "SYNTH:DIS_4"
+   },
+   "moi": "AD",
+   "cds_length_nt": 3100,
+   "variants": [
+    {
+     "id": "SYN-V5",
+     "consequence": "frameshift_variant",
+     "zygosity": "het",
+     "nmd": "predicted",
+     "splice_evidence": false
+    }
+   ],
+   "affected_tissues": [
+    "UBERON:9999991"
+   ],
+   "upstream": {
+    "s06_expression": [
+     {
+      "uberon": "UBERON:9999991",
+      "covered": true,
+      "median_tpm": 8.0,
+      "source": "illustrative"
+     }
+    ]
+   }
+  }
+ ]
+}
