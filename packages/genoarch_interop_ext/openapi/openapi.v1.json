@@ -2,7 +2,7 @@
   "components": {
     "parameters": {
       "IdempotencyKey": {
-        "description": "A10 section 2.4, provisionally the IETF draft: 400 missing, 409 in flight, 422 changed payload",
+        "description": "A10 section 2.4, provisionally the IETF draft: 400 missing, 409 in flight, 422 changed payload; a finished request with the same key and payload is replayed for 24 h (86400 s; the package's reading of A10 section 5, UNVERIFIED against the draft)",
         "in": "header",
         "name": "Idempotency-Key",
         "required": true,

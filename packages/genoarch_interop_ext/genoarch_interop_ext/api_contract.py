@@ -17,6 +17,7 @@ from typing import Any
 
 from genoarch_schema import CaseSpec
 
+from .api_rules import TTL_SECONDS
 from .common import RUO_NOTICE_EXT, dump_json
 from .settings import DEFAULT_SETTINGS, Settings
 
@@ -346,7 +347,9 @@ def build_document(settings: Settings = DEFAULT_SETTINGS) -> dict[str, Any]:
                     "required": True,
                     "schema": {"type": "string", "minLength": 1, "maxLength": 255},
                     "x-udp-provisional": True,
-                    "description": "A10 section 2.4, provisionally the IETF draft: 400 missing, 409 in flight, 422 changed payload",
+                    "description": "A10 section 2.4, provisionally the IETF draft: 400 missing, 409 in flight, 422 changed payload; "
+                    f"a finished request with the same key and payload is replayed for {TTL_SECONDS // 3600} h ({TTL_SECONDS} s; "
+                    "the package's reading of A10 section 5, UNVERIFIED against the draft)",
                 }
             },
             "responses": {
