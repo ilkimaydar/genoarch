@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-handoff-chain"
+version = "0.1.0"
+description = "Adapters for the hand-offs of the intake to reconcile chain (S19, S01, S02, S03, S16, S20, S04, S05); pure functions, research use only"
+requires-python = ">=3.10"
+# The genoarch-* packages are this repository's own (packages/...), not on an index; conftest.py puts them on sys.path for the tests.
+dependencies = [
+    "genoarch-schema>=0.1.0", "genoarch-interop>=0.1.0", "genoarch-intake>=0.1.0", "genoarch-annotate>=0.1.0", "genoarch-evidence>=0.1.0", "genoarch-pedigree>=0.1.0",
+    "genoarch-phenotyping>=0.1.0", "genoarch-reconcile>=0.1.0", "genoarch-svcnv>=0.1.0", "genoarch-variants>=0.1.0", "pydantic>=2.5",
+]
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_handoff_chain*"]

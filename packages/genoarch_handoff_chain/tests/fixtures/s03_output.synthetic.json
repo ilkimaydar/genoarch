@@ -1,0 +1,183 @@
+{
+ "case_label": "SYN-0001",
+ "models": {
+  "ad_inherited": [],
+  "ar_comp_het": [
+   {
+    "flags": [],
+    "gene": "GENE_C",
+    "phase": "trans_confirmed",
+    "variants": [
+     "3-300000300-T-C",
+     "3-300000900-G-A"
+    ]
+   }
+  ],
+  "ar_hom": [],
+  "de_novo": [
+   {
+    "flags": [
+     "pm2_withheld",
+     "unresolved_ancestry"
+    ],
+    "gene": "GENE_A",
+    "variants": [
+     "7-100000100-C-T"
+    ]
+   }
+  ],
+  "mt": [],
+  "xl": []
+ },
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "variants": [
+  {
+   "clinvar": null,
+   "fate": {
+    "reason_codes": [
+     "common_in_patient_group"
+    ],
+    "status": "excluded"
+   },
+   "flags": [],
+   "freq": {
+    "T": 5.556e-05,
+    "an_required": 53922,
+    "groups": {
+     "mid": {
+      "ac": 6,
+      "an": 9000,
+      "lb95": 0.0002904,
+      "ub95": 0.001315
+     },
+     "nfe": {
+      "ac": 300,
+      "an": 120000,
+      "lb95": 0.002268,
+      "ub95": 0.00275
+     }
+    },
+    "state": "COMMON"
+   },
+   "id": "2-200000200-G-A",
+   "pm2_eligible": false,
+   "vep": {
+    "consequence": "missense_variant",
+    "gene": "GENE_B",
+    "hgvsc": "c.200G>A",
+    "hgvsp": "p.SynC67SynD",
+    "impact": "MODERATE",
+    "mane_select": "SYN_TX_B.1"
+   }
+  },
+  {
+   "clinvar": {
+    "class": "Uncertain significance",
+    "last_evaluated": "2025-01-01",
+    "pinned": false,
+    "review_status": "criteria provided, single submitter",
+    "stars": 1,
+    "vcv": "SYNTHETIC-VCV-1"
+   },
+   "fate": {
+    "reason_codes": [],
+    "status": "shortlisted"
+   },
+   "flags": [],
+   "freq": {
+    "T": 0.02,
+    "an_required": 149,
+    "groups": {
+     "mid": {
+      "ac": 2,
+      "an": 9000,
+      "lb95": 3.949e-05,
+      "ub95": 0.0006994
+     }
+    },
+    "state": "RARE_RESOLVED"
+   },
+   "id": "3-300000300-T-C",
+   "pm2_eligible": true,
+   "vep": {
+    "consequence": "missense_variant",
+    "gene": "GENE_C",
+    "hgvsc": "c.300T>C",
+    "hgvsp": "p.SynE12SynF",
+    "impact": "MODERATE",
+    "mane_select": "SYN_TX_C.1"
+   }
+  },
+  {
+   "clinvar": null,
+   "fate": {
+    "reason_codes": [],
+    "status": "shortlisted"
+   },
+   "flags": [],
+   "freq": {
+    "T": 0.02,
+    "an_required": 149,
+    "groups": {
+     "mid": {
+      "ac": 0,
+      "an": 9000,
+      "lb95": 0.0,
+      "ub95": 0.0003328
+     }
+    },
+    "state": "RARE_RESOLVED"
+   },
+   "id": "3-300000900-G-A",
+   "pm2_eligible": true,
+   "vep": {
+    "consequence": "stop_gained",
+    "gene": "GENE_C",
+    "hgvsc": "c.900G>A",
+    "hgvsp": "p.SynG300Ter",
+    "impact": "HIGH",
+    "mane_select": "SYN_TX_C.1"
+   }
+  },
+  {
+   "clinvar": null,
+   "fate": {
+    "reason_codes": [],
+    "status": "shortlisted"
+   },
+   "flags": [
+    "pm2_withheld",
+    "unresolved_ancestry"
+   ],
+   "freq": {
+    "T": 5.556e-05,
+    "an_required": 53922,
+    "groups": {
+     "mid": {
+      "ac": 0,
+      "an": 9000,
+      "lb95": 0.0,
+      "ub95": 0.0003328
+     },
+     "nfe": {
+      "ac": 0,
+      "an": 1200000,
+      "lb95": 0.0,
+      "ub95": 2.496e-06
+     }
+    },
+    "state": "UNRESOLVED_ANCESTRY"
+   },
+   "id": "7-100000100-C-T",
+   "pm2_eligible": false,
+   "vep": {
+    "consequence": "missense_variant",
+    "gene": "GENE_A",
+    "hgvsc": "c.100C>T",
+    "hgvsp": "p.SynA34SynB",
+    "impact": "MODERATE",
+    "mane_select": "SYN_TX_A.1"
+   }
+  }
+ ]
+}
