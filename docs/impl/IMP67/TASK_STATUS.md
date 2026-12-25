@@ -16,13 +16,13 @@ Hours are the specs' estimates (S09 section 10, S10 section 10). The R12 column 
 
 Pool total: S09 56 h, S10 34 h. Nothing in the pool was ungated (the task map lists 0 h ungated); the OWNER-flagged tasks carry 58 h and the LICENCE-flagged 40 h.
 
-## Tests by task (as collected: 121; 120 pass and 1 skips when `GENOARCH_SPEC_DIR` is unset, on 3.12 and on 3.13)
+## Tests by task (as collected: 122; 121 pass and 1 skips when `GENOARCH_SPEC_DIR` is unset, on 3.12 and on 3.13)
 
 | file | covers |
 | --- | --- |
 | `test_core_modules.py` | decision table and labels, wording scanner, B2 review and oracle, B7 tags, register authority, class C gate, Pharos off and on, taint scan |
 | `test_labels_asof.py` | B8 folds, time split, AT2 gate, baseline, mask; B11 release selection, `knowledge_asof`, claim changes, pinned loader, readers, the Parquet gap |
-| `test_ui_json.py` | B13 section order, seven claims, digest, hostile text, the three echo policies, the panel switch |
+| `test_ui_json.py` | B13 section order, seven claims, digest, hostile text, the three echo policies, the panel switch, the A9-WORDING setting |
 | `test_s10_modules.py` | S10/2 replay run, as-of filters, degrade rules, cache keys and lifetimes, counts; S10/8 exclusion list; S10/12 upload switch |
 | `test_example_and_hygiene.py` | golden bytes, command line, notice checks, spec example copies, wording scan of every string the code can emit and of every README line, no workspace path or address, hash-field names, no network client, pyproject form |
 | `test_properties.py` | scanner and fold properties (hypothesis, skipped when it is absent) |

@@ -85,3 +85,14 @@ def test_the_panel_is_removed_while_the_share_alike_setting_is_off(s09_outputs):
     gated = apply_panel_gate(s09_outputs[0])
     assert "share_alike_panel" not in gated
     assert ui_json.build_ui(gated)["sections"][-1]["licence_check"] == []
+
+
+def test_the_wording_review_setting_changes_the_label_the_digest_and_the_assumption_row(s09_outputs):
+    default = ui_json.build_ui(s09_outputs[0])
+    reviewed = ui_json.build_ui(s09_outputs[0], DEFAULT_SETTINGS.changed(wording_review="reviewed"))
+    assert default["wording"] == {**default["wording"], "review": "unreviewed_draft", "label": "DEFAULT_ASSUMED", "decision": "A9-WORDING"}
+    assert reviewed["wording"]["review"] == "reviewed" and reviewed["wording"]["label"] == "CALLER_SET"
+    rows = {row["setting"]: row for row in reviewed["assumptions"]}
+    assert rows["wording_review"]["label"] == "CALLER_SET" and rows["wording_review"]["decision"] == "A9-WORDING"
+    assert default["ui_json_digest"] != reviewed["ui_json_digest"]
+    assert [s["id"] for s in default["sections"]] == [s["id"] for s in reviewed["sections"]]
