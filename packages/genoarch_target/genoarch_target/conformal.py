@@ -10,14 +10,19 @@ A threshold that is infinite is written as `None` in JSON (JSON has no infinity)
 from __future__ import annotations
 
 import math
+from fractions import Fraction
 from typing import Mapping, Sequence
 
 from .vocab import CLASSES
 
 
 def quantile_index(n: int, alpha: float) -> int:
-    """Index k = ceil((n + 1)(1 - alpha)) of the order statistic that is the threshold."""
-    return math.ceil((n + 1) * (1 - alpha))
+    """Index k = ceil((n + 1)(1 - alpha)) of the order statistic that is the threshold.
+
+    alpha is read as the decimal text it is written with (0.18 is 9/50) and the product is exact, so that no float rounding can lift the rank by one
+    (VER16-14: float math gave one rank too high for 1,159 of 198,000 whole-percent alphas with n up to 2,000).
+    """
+    return math.ceil((n + 1) * (1 - Fraction(str(alpha))))
 
 
 def qhat(scores: Sequence[float], alpha: float) -> float:

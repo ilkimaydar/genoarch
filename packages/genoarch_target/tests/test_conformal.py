@@ -13,6 +13,30 @@ def test_minimum_calibration_count(alpha, n):
     assert brute == n
 
 
+def _exact_index(n: int, percent: int) -> int:
+    """ceil((n + 1)(100 - percent) / 100) in whole numbers: the S09 section 4 rank for alpha = percent / 100, with no rounding step."""
+    return -(-((n + 1) * (100 - percent)) // 100)
+
+
+def test_quantile_index_is_the_exact_rank_for_every_whole_percent_alpha():
+    """VER16-14: float math.ceil((n + 1) * (1 - alpha)) gave one rank too high for 231 of the 39,600 pairs below; the rule is exact."""
+    wrong = [(percent, n) for percent in range(1, 100) for n in range(1, 401) if conformal.quantile_index(n, percent / 100) != _exact_index(n, percent)]
+    assert wrong == []
+
+
+def test_quantile_index_for_the_example_of_the_finding():
+    # 150 * 0.82 is exactly 123; the float product is slightly above 123 and used to give 124
+    assert conformal.quantile_index(149, 0.18) == 123
+
+
+def test_the_minimum_count_and_the_rank_agree_for_every_whole_percent_alpha():
+    """A threshold is finite exactly when the rank fits inside the sample: rank <= n holds for n at or above the minimum count and for no smaller n."""
+    for percent in range(1, 100):
+        alpha = percent / 100
+        floor = conformal.min_calibration_n(alpha)
+        assert all((conformal.quantile_index(n, alpha) <= n) == (n >= floor) for n in range(1, 401)), percent
+
+
 def test_qhat_is_infinite_below_the_minimum_and_an_order_statistic_above_it():
     assert conformal.qhat([0.1] * 8, 0.10) == math.inf
     scores = [i / 100 for i in range(1, 10)]
