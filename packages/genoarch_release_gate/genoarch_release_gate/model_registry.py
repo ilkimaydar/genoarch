@@ -27,7 +27,7 @@ from .approval import distinct_approvers
 from .constants import ALIASES, DEFAULT_ASSUMED, DEFAULT_SETTINGS, GateSettings
 from .hashing import digest, with_prefix
 
-_NAME_SHAPE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")  # the shape of `Ident` in _base.py: a name that fits is an identifier, any other is text
+_DATE_SHAPE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")  # the shape of `IsoDate` in _base.py: a date that fits is kept in a refusal event, any other is text
 FIRST_ENTRY_NAME = "genoarch_calibration_index"  # SL10 4.4 names "the Genoarch calibration index"; this identifier is the package's own choice
 
 
@@ -132,9 +132,13 @@ class ModelRegistry:
         self._events.append({"seq": len(self._events) + 1, "kind": kind, "name": name, "on": on, **detail})
 
     def _refuse(self, code: str, name: str, on: str, message: str) -> RegistryError:
-        # A refused name that is not identifier-shaped is free text: the log keeps its sha256 digest, not the text (VER20-16).
-        logged = name if isinstance(name, str) and _NAME_SHAPE.fullmatch(name) else with_prefix(digest(str(name)))
-        self._event("refusal", logged, on, code=code)
+        # A refused name is caller text even when it is identifier-shaped ("JaneRoe"): the log keeps it by name only when it is already a registered name
+        # (or this package's own first-entry name), and keeps the sha256 digest of any other (VER20-16, VER27-003). A date that is not YYYY-MM-DD is kept
+        # as a digest too, so the first characters of a free-text date never reach the log (VER27-003).
+        known = isinstance(name, str) and (name in self._versions or name == FIRST_ENTRY_NAME)
+        logged = name if known else with_prefix(digest(str(name)))
+        when = on if isinstance(on, str) and _DATE_SHAPE.fullmatch(on) else with_prefix(digest(str(on)))
+        self._event("refusal", logged, when, code=code)
         return RegistryError(code, message)
 
     def _get(self, name: str, version: int, on: str) -> ModelVersion:
@@ -161,7 +165,7 @@ class ModelRegistry:
             raise self._refuse(
                 "REVISION_NOT_PINNED",
                 name,
-                str(registered_on)[:10],
+                registered_on,
                 "a revision is a 40-hex commit sha, never a branch or tag name such as main; a name, date or lineage did not fit either",
             ) from None
         if any(v.revision_sha == revision_sha for v in self._versions.get(name, [])):
