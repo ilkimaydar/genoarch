@@ -179,7 +179,8 @@ def validate(pedigree: Pedigree, *, mode: Optional[str] = None, max_persons: Opt
     by = pedigree.by_id()
     if max_persons is not None and len(persons) > max_persons:
         add("E_CAP_PEDIGREE")
-    shaped = [i for i in ids if not ID_PATTERN.match(i) or DATE_SHAPE.match(i) or identifier_shape(i) is not None]
+    # An id that failed the shape rule looked like a name, a date or an identifier: the check names its row, never the text (nothing is echoed).
+    shaped = [f"row {n}" for n, i in enumerate(ids, 1) if not ID_PATTERN.match(i) or DATE_SHAPE.match(i) or identifier_shape(i) is not None]
     if shaped:
         add("E_ID_SHAPE", shaped)
     dup = {i for i in ids if ids.count(i) > 1}

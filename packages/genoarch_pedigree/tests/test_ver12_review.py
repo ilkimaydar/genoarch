@@ -16,3 +16,19 @@ def test_the_report_lists_at_most_the_top_three_next_best_tests() -> None:
     assert {t["id"] for t in tests} <= {"M", "C4", "C5", "C6"}
     gains = [t["expected_log10_bf_gain"] for t in tests]
     assert gains == sorted(gains, reverse=True)
+
+
+def test_an_id_that_fails_the_shape_rule_is_named_by_its_row_not_echoed() -> None:
+    """E_ID_SHAPE exists because an id looked like a name, a date or an address; the report must not print that id back (S16 section 12, hygiene)."""
+    import json
+
+    from ._helpers import ped, person
+
+    shaped = "someone" + chr(64) + "example" + ".org"  # built from pieces: no address is written in the source
+    people = (person("F", sex="M", status="A"), person("M", sex="F", status="N"), person(shaped, "F", "M", "F", "A"), person("C2", "F", "M", "M", "N"))
+    pedigree = ped(*people, proband=shaped)
+    out = run(family_request(pedigree, {"F": "het", shaped: "het", "C2": "ref"}))
+    assert out["verdict"] == "abstained"
+    assert [a["code"] for a in out["abstentions"]] == ["PEDIGREE_INVALID"]
+    assert shaped not in json.dumps(out)
+    assert [c["ids"] for c in out["pedigree"]["checks"] if c["code"] == "E_ID_SHAPE"] == [["row 3"]]
