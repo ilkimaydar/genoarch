@@ -37,6 +37,9 @@ updates:
       time: "06:45"
       timezone: Etc/UTC
     open-pull-requests-limit: 3
+    # Wait before taking a new release, so a hijacked one can be found first (same rule as the github-actions entry).
+    cooldown:
+      default-days: 7
     groups:
       python-dependencies:
         patterns:
@@ -51,5 +54,8 @@ updates:
       time: "07:00"
       timezone: Etc/UTC
     open-pull-requests-limit: 2
+    # Wait before taking a new release, so a hijacked one can be found first (same rule as the github-actions entry).
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: docker
