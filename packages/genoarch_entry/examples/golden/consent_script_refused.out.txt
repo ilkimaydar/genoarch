@@ -1,0 +1,3 @@
+SYNTHETIC consent event ce_synth01 (withdrawn) by script
+refused needs_human_session
+This action must be done by you in a signed-in browser session, not by a script or key.

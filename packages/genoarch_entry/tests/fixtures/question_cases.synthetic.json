@@ -1,0 +1,173 @@
+{
+  "example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+  "note": "F1b. Identifiers are invented and sit outside the live HGNC, MONDO and ORPHA ranges; no person, sample or patient field exists.",
+  "valid": {
+    "question_id": "q_synth00001",
+    "spec_version": "1",
+    "genes": [
+      {
+        "hgnc_id": "HGNC:900001"
+      }
+    ],
+    "diseases": [
+      {
+        "curie": "MONDO:9000001"
+      }
+    ],
+    "stages": [
+      "4c",
+      "6",
+      "9",
+      "11",
+      "14",
+      "15"
+    ],
+    "knowledge_asof": "2025-06-01",
+    "mechanism_set": [
+      "GoF"
+    ]
+  },
+  "invalid": [
+    {
+      "id": "I1",
+      "why": "free-text field added",
+      "patch": {
+        "notes": "remarks typed by a person"
+      },
+      "expect": "QS_FIELD_REFUSED"
+    },
+    {
+      "id": "I2",
+      "why": "variants key (R1 accepts gene and disease only)",
+      "patch": {
+        "variants": [
+          {
+            "id": "synthetic-variant-1"
+          }
+        ]
+      },
+      "expect": "QS_VARIANT_R1"
+    },
+    {
+      "id": "I3",
+      "why": "51 genes",
+      "gen_genes": 51,
+      "expect": "QS_TOO_MANY"
+    },
+    {
+      "id": "I4",
+      "why": "gene given as a symbol",
+      "patch": {
+        "genes": [
+          {
+            "hgnc_id": "GENE_A"
+          }
+        ]
+      },
+      "expect": "QS_NOT_ONE_ID"
+    },
+    {
+      "id": "I5",
+      "why": "two gene ids in one field",
+      "patch": {
+        "genes": [
+          {
+            "hgnc_id": "HGNC:900001,HGNC:900002"
+          }
+        ]
+      },
+      "expect": "QS_NOT_ONE_ID"
+    },
+    {
+      "id": "I6",
+      "why": "disease given as a label",
+      "patch": {
+        "diseases": [
+          {
+            "curie": "Synthetic disease A"
+          }
+        ]
+      },
+      "expect": "QS_NOT_ONE_ID"
+    },
+    {
+      "id": "I7",
+      "why": "stage 13 is not on the allow-list",
+      "patch": {
+        "stages": [
+          "13"
+        ]
+      },
+      "expect": "QS_STAGE_OFF"
+    },
+    {
+      "id": "I8",
+      "why": "stage 12 is not on the allow-list",
+      "patch": {
+        "stages": [
+          "12"
+        ]
+      },
+      "expect": "QS_STAGE_OFF"
+    },
+    {
+      "id": "I9",
+      "why": "user sequence stage is not on the allow-list",
+      "patch": {
+        "stages": [
+          "10-user-sequence"
+        ]
+      },
+      "expect": "QS_STAGE_OFF"
+    },
+    {
+      "id": "I10",
+      "why": "question id carries a variant-like string",
+      "patch": {
+        "question_id": "q_1-12345-A-G"
+      },
+      "expect": "QS_FIELD_REFUSED"
+    },
+    {
+      "id": "I11",
+      "why": "person field",
+      "patch": {
+        "patient_id": "p-0001"
+      },
+      "expect": "QS_FIELD_REFUSED"
+    },
+    {
+      "id": "I12",
+      "why": "no gene and no disease",
+      "patch": {
+        "genes": [],
+        "diseases": []
+      },
+      "expect": "QS_EMPTY"
+    },
+    {
+      "id": "I13",
+      "why": "bad as-of date",
+      "patch": {
+        "knowledge_asof": "2025-13-40"
+      },
+      "expect": "QS_FIELD_REFUSED"
+    },
+    {
+      "id": "I14",
+      "why": "11 diseases",
+      "gen_diseases": 11,
+      "expect": "QS_TOO_MANY"
+    },
+    {
+      "id": "I15",
+      "why": "mechanism given as free text",
+      "patch": {
+        "mechanism_set": [
+          "gain of function"
+        ]
+      },
+      "expect": "QS_FIELD_REFUSED"
+    }
+  ]
+}

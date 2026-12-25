@@ -1,0 +1,20 @@
+SYNTHETIC consent event ce_synth01 (withdrawn) by human_admin
+record version 3 -> 4, status active -> revoked
+receipts 11
+  cgr marked done audit_seq 1
+  case_run purged done audit_seq 2
+  derived_cache purged done audit_seq 3
+  export_prepared blocked done audit_seq 4
+  export_sent marked done audit_seq 5
+  watch stopped done audit_seq 6
+  grant ended done audit_seq 7
+  grant ended done audit_seq 8
+  signoff purged done audit_seq 9
+  relative_linked purged done audit_seq 10
+  relative_linked purged done audit_seq 11
+purge queued 5, due 2026-12-30T12:00:00Z
+sent export state user_says_sent, consent_void True, recipient_notice_due True
+use run deny GOV_NOT_ACTIVE, use export deny GOV_NOT_ACTIVE
+as-of replay replay_impossible
+Automated notice: a consent change (consent withdrawn) was recorded for one of your cases on 2026-12-23. 10 items were stopped, marked or queued for deletion. Nothing was sent to anyone else. 1 export(s) were already sent and cannot be recalled by the platform; the export list marks them. Whether you withdrew them from the recipient is for you to record.
+audit rows 11, chain problems 0
