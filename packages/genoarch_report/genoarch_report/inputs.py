@@ -159,6 +159,8 @@ def _check_stage_agreement(views: Views) -> list[Refusal]:
             out.append(refusal("INPUT", "S05 and S08 disagree about the cascade status.", "S08/payload/cascade_status"))
         if gate.answered and not views.s05.hypotheses:
             out.append(refusal("INPUT", "S05 answered but lists no hypothesis.", "S05/payload/hypotheses"))
+        if gate.answered and gate.confidence < gate.threshold:  # S05 section 5: answer only if the top posterior reaches tau (VER14-F09)
+            out.append(refusal("INPUT", "S05 reports answered, but its own confidence is below its own threshold; the gate record contradicts itself.", "S05/payload/gate"))
     ranks = [h.rank for h in views.s05.hypotheses]
     if len(set(ranks)) != len(ranks) or any(r < 1 for r in ranks):
         out.append(refusal("INPUT", "S05 hypothesis ranks must be distinct positive integers.", "S05/payload/hypotheses"))
