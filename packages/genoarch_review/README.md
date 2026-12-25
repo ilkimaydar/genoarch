@@ -24,11 +24,11 @@ Histories are append-only: a decision is revised by adding a revision, a note is
 
 ```
 python -m pytest -q -p no:cacheprovider packages/genoarch_review        # from the repository root
-python -m genoarch_review.example packages/genoarch_review/examples/walkthrough.input.json
-python -m genoarch_review.example --write-input /tmp/walkthrough.input.json   # rebuild the input file
+PYTHONPATH=packages/genoarch_review:packages/genoarch_schema:packages/genoarch_prov:packages/genoarch_gov:packages/genoarch_interop python -m genoarch_review.example packages/genoarch_review/examples/walkthrough.input.json
+PYTHONPATH=packages/genoarch_review:packages/genoarch_schema:packages/genoarch_prov:packages/genoarch_gov:packages/genoarch_interop python -m genoarch_review.example --write-input walkthrough.input.json   # rebuild the input file in the current folder
 ```
 
-No virtual environment, network, key or account is needed. The package imports `genoarch_schema`, `genoarch_prov`, `genoarch_gov`, `genoarch_interop`
+The two example commands name the folders they need on `PYTHONPATH` (nothing is installed), and a test runs them in an environment that holds only that variable. No virtual environment, network, key or account is needed. The package imports `genoarch_schema`, `genoarch_prov`, `genoarch_gov`, `genoarch_interop`
 and `genoarch_privacy` (its conftest puts the sibling folders on the path when it runs inside this repository).
 
 ## Worked example
