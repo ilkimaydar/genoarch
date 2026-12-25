@@ -186,7 +186,7 @@ def gap_message(source: str, reason: str) -> str:
 def headline(n_flags: int, by_level: Mapping[str, int], assessed: int, total: int, name: str) -> str:
     """The fixed headline: the zero-flag text names that absence of flags is not safety; the other text lists counts by level."""
     if n_flags == 0:
-        return NONE_FOUND.format(a=assessed, t=total, name=name)
+        return NONE_FOUND.format(a=assessed, t=total, name=safe_term(name))
     levels = ", ".join(f"{k} {v}" for k, v in sorted(by_level.items()) if v)
     return SOME_FOUND.format(n=n_flags, a=assessed, t=total, levels=levels)
 
