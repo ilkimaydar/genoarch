@@ -1,0 +1,151 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC ClinicalTrials.gov-shaped snapshot with per-trial outcome measures. Invented records (NCT00000001 to NCT00000005 are placeholders, not real studies), invented text. Registry text is carried as quoted source text. The real API field names for outcomes are UNVERIFIED.",
+ "registry": "clinicaltrials.gov",
+ "mode": "snapshot",
+ "pin_id": 90,
+ "retrieved_at": "2026-12-23T11:58:00Z",
+ "query": {
+  "cond": [
+   "SYNTH syndrome 1"
+  ],
+  "term": [
+   "GENE_A"
+  ]
+ },
+ "studies": [
+  {
+   "id": "SYNTH-NCT00000001",
+   "study_type": "INTERVENTIONAL",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "phase": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "first_posted": "2024-05-10",
+   "status_verified_date": "2026-06",
+   "enrollment": 60,
+   "mechanism_relation": "consistent_with_s09_set",
+   "outcomes": [
+    {
+     "role": "primary",
+     "measure": "Change from baseline in SYNTH motor score at Week 24",
+     "time_frame": "Baseline to Week 24"
+    },
+    {
+     "role": "secondary",
+     "measure": "Number of participants with dose-limiting toxicities",
+     "time_frame": "Up to Week 12"
+    },
+    {
+     "role": "secondary",
+     "measure": "Plasma level of SYNTH protein",
+     "time_frame": "Week 12"
+    }
+   ],
+   "title": "Synthetic phase 1/2 study of an oligonucleotide class (invented)",
+   "conditions": [
+    "SYNTH syndrome 1"
+   ]
+  },
+  {
+   "id": "SYNTH-NCT00000002",
+   "study_type": "INTERVENTIONAL",
+   "status": "RECRUITING",
+   "phase": [
+    "PHASE3"
+   ],
+   "first_posted": "2025-08-20",
+   "status_verified_date": "2026-11",
+   "enrollment": 40,
+   "mechanism_relation": "inconsistent_with_s09_set",
+   "outcomes": [
+    {
+     "role": "primary",
+     "measure": "change from baseline in SYNTH motor score at week 24.",
+     "time_frame": "Baseline to week 24"
+    },
+    {
+     "role": "secondary",
+     "measure": "Responder rate (efficacy) on the SYNTH global impression scale",
+     "time_frame": "Week 24"
+    },
+    {
+     "role": "other",
+     "measure": "Caregiver-reported sleep quality",
+     "time_frame": "Week 24"
+    }
+   ],
+   "title": "Synthetic phase 3 study of a second class (invented)",
+   "conditions": [
+    "SYNTH syndrome 1"
+   ]
+  },
+  {
+   "id": "SYNTH-NCT00000003",
+   "study_type": "OBSERVATIONAL",
+   "status": "RECRUITING",
+   "phase": [],
+   "first_posted": "2023-02-02",
+   "status_verified_date": "2026-09",
+   "enrollment": 120,
+   "mechanism_relation": "not_comparable",
+   "outcomes": [
+    {
+     "role": "primary",
+     "measure": "Annualized change in SYNTH motor score",
+     "time_frame": "36 months"
+    },
+    {
+     "role": "secondary",
+     "measure": "Plasma level of SYNTH protein",
+     "time_frame": "Annually"
+    }
+   ],
+   "title": "Synthetic natural-history study (invented)",
+   "conditions": [
+    "SYNTH syndrome 1"
+   ]
+  },
+  {
+   "id": "SYNTH-NCT00000004",
+   "study_type": "INTERVENTIONAL",
+   "status": "NOT_YET_RECRUITING",
+   "phase": [
+    "PHASE2"
+   ],
+   "first_posted": "2026-12-01",
+   "status_verified_date": "2026-12",
+   "enrollment": 30,
+   "mechanism_relation": "not_stated",
+   "outcomes": [
+    {
+     "role": "primary",
+     "measure": "Seizure frequency per month",
+     "time_frame": "Week 12"
+    }
+   ],
+   "title": "Synthetic phase 2 study in a related condition (invented)",
+   "conditions": [
+    "SYNTH syndrome 1"
+   ]
+  },
+  {
+   "id": "SYNTH-NCT00000005",
+   "study_type": "INTERVENTIONAL",
+   "status": "COMPLETED",
+   "phase": [
+    "PHASE1"
+   ],
+   "first_posted": "2022-03-15",
+   "status_verified_date": "2025-01",
+   "enrollment": 12,
+   "mechanism_relation": "not_stated",
+   "outcomes": [],
+   "title": "Synthetic early phase study with no registered outcome measures (invented)",
+   "conditions": [
+    "SYNTH syndrome 1"
+   ]
+  }
+ ]
+}

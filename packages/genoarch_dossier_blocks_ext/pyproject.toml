@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-dossier-blocks-ext"
+version = "0.1.0"
+description = "Leftover tasks of the translation sub-block (SB12, 15b to 15g) built on genoarch_translation: lint gate, message cards, replay clients, classification, directory and criteria checks, acceptance runner (research use only)"
+requires-python = ">=3.10"
+# The sibling packages are in this repository (packages/<name>); conftest.py puts them on the path for the tests
+dependencies = [
+    "genoarch-translation>=0.1.0",
+    "genoarch-schema>=0.1.0",
+    "genoarch-prov>=0.1.0",
+    "genoarch-connectors>=0.1.0",
+    "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_dossier_blocks_ext*"]

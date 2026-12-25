@@ -1,0 +1,82 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC criteria file for the synthetic table: invented criteria in plain words, unreviewed. Research use only.",
+ "table_version": "synth-reg-2026-12-20.1",
+ "criteria_reviewed": false,
+ "programmes": {
+  "SYNTH-US-DESIGNATION": {
+   "modalities": [
+    "any"
+   ],
+   "modalities_reviewed": false,
+   "criteria": [
+    {
+     "criterion_id": "SYNTH-US-DESIGNATION.C1",
+     "kind": "population_threshold",
+     "text": "The disease affects fewer persons than a stated count.",
+     "machine_comparable": true,
+     "soft": false,
+     "threshold": {
+      "value": 200000,
+      "unit": "persons",
+      "relation": "less_than"
+     }
+    },
+    {
+     "criterion_id": "SYNTH-US-DESIGNATION.C2",
+     "kind": "disease_severity",
+     "text": "The disease is serious in the programme's own sense.",
+     "machine_comparable": false,
+     "soft": false
+    }
+   ]
+  },
+  "SYNTH-EU-DESIGNATION": {
+   "modalities": [
+    "any"
+   ],
+   "modalities_reviewed": false,
+   "criteria": [
+    {
+     "criterion_id": "SYNTH-EU-DESIGNATION.C1",
+     "kind": "population_threshold",
+     "text": "The disease affects no more than a stated share of the population.",
+     "machine_comparable": true,
+     "soft": false,
+     "threshold": {
+      "value": 5,
+      "unit": "per_10000",
+      "relation": "at_most"
+     }
+    },
+    {
+     "criterion_id": "SYNTH-EU-DESIGNATION.C2",
+     "kind": "other",
+     "text": "A second condition of the programme, in the reviewer's words.",
+     "machine_comparable": false,
+     "soft": false
+    }
+   ]
+  },
+  "SYNTH-US-PROCESS": {
+   "modalities": [
+    "any"
+   ],
+   "modalities_reviewed": false,
+   "criteria": [
+    {
+     "criterion_id": "SYNTH-US-PROCESS.C1",
+     "kind": "population_threshold",
+     "text": "Generally fewer persons than a smaller stated count.",
+     "machine_comparable": true,
+     "soft": true,
+     "threshold": {
+      "value": 1000,
+      "unit": "persons",
+      "relation": "less_than"
+     }
+    }
+   ]
+  }
+ }
+}
