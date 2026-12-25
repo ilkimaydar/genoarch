@@ -95,6 +95,8 @@ No package exists yet for these neighbours, so each has a small local stand-in n
 * Sub-step 3c needs a person to name a panel; suggestions (`overlap_top4_v0`) are shown with `needs_confirmation: true` and are never used by themselves.
 * The words Pathogenic and Likely pathogenic appear only where S03 section 4.2 names ClinVar's own field values for the pin rule; this package assigns no such class.
 
+Known gaps that need a spec decision (VER11-011; `tests/test_empty_input_gaps.py` records them as strict expected failures, IMP83-N03): an empty `variants` list returns the verdict `complete` with no abstention, because S03 section 5 has no code for "no variant is left"; and a proband with no genotype is removed under `proband_genotype_fails_quality_gate`, because a distinct reason would change the closed exclusion list and the `counts` keys.
+
 ## Failure and abstention behaviour
 
 Every abstention has the shape `code`, `message`, `resolves_with` (a list of `action` and `quantity`), plus the keys that say which variants, panel or stratum it concerns. The messages are the exact texts of S03 section 7 and SB2 section 5, filled from the numbers of the run. The shape equals the `code_message_resolves` shape of `genoarch_interop`. VEP unreachable after three retries gives `VEP_UNAVAILABLE` and the run goes on with frequency and ClinVar (verdict `partial`); a 429 waits for `Retry-After` through an injected sleeper; an unsupported build gives `BUILD_UNSUPPORTED`; a date before every release gives `ASOF_UNAVAILABLE` (the code name is UNVERIFIED).
