@@ -205,6 +205,18 @@ for (const [label, mutate, code] of MUTATIONS) {
 function rehashIf(o, code) { return code === "HASH" || code === "TEXT" || code === "NOTICE" ? withOutputHash(o) : rehash(o); }
 function withOutputHash(o) { o.output_hash = L.outputHashOf(o); return o; }
 
+test("VER24: the text hash is checked on its own; a changed line with a stale text_sha256 and a recomputed output_hash is refused at /view/text_sha256", () => {
+  // No other rule can catch this file: the lines and the text agree, the output hash is right, only text_sha256 still belongs to the old wording.
+  const o = clone(answered());
+  o.view.lines[2].text += " x";
+  o.view.text = o.view.lines.map((l) => l.text).join("\n");
+  o.view.words = o.view.text.split(/\s+/).filter(Boolean).length;
+  o.output_hash = L.outputHashOf(o);
+  const res = L.validateOutput(o, PINNED);
+  assert.equal(res.ok, false);
+  assert.ok(res.errors.some((e) => e.code === "HASH" && e.pointer === "/view/text_sha256"), codes(res).join(","));
+});
+
 test("an abstained output must carry the fixed text of its reason, and the event must name the rule of that reason", () => {
   const base = nocard();
   const bad = (mutate) => { const o = clone(base); mutate(o); return L.validateOutput(rehash(o), PINNED); };
