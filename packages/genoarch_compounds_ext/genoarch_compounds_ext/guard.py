@@ -151,6 +151,10 @@ def invariants(view: str, out: Dict[str, Any]) -> List[Error]:
         errs.append(("invariant_risk", "risk_ledger"))
     for where, items in _abstention_lists(out):
         for j, item in enumerate(items):
+            for k, kind in enumerate(item.get("resolves_with", [])):
+                name = kind.get("action") if isinstance(kind, dict) else kind
+                if name not in vocab.RESOLVES_WITH_KINDS:
+                    errs.append(("enum", f"{where}[{j}].resolves_with[{k}]"))
             code = item.get("detail_code") or item.get("code")
             if not _message_ok(item.get("message", ""), code):
                 errs.append(("invariant_message", f"{where}[{j}] {code}"))

@@ -19,7 +19,7 @@ from genoarch_compounds.treatment_reports import admission as base_admission
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import vocab
-from .defaults import DEFAULTS, Settings, assumed_ids
+from .defaults import DEFAULTS, Settings, assumed_ids, require_built
 
 _CHEMBL_ID = re.compile(r"^CHEMBL[0-9]+$")
 _SYNTHETIC_ID = re.compile(r"^SYN-CPD-[0-9]{4}$")
@@ -145,6 +145,7 @@ def admit(
     `request` is the body of the call (it may name the stage and carry nothing else that matters); `run_state` holds the upstream records of the same run;
     `purpose_ok` is the answer of the governance gate for `drug_development_research`. The result never repeats the value of a refused field.
     """
+    require_built(settings)
     assumed = tuple(assumed_ids(settings, ("hazard_rule", "drugcentral_ids")))
     state = run_state or RunState()
     stage = str(request.get("stage", ""))

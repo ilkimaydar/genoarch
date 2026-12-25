@@ -25,7 +25,7 @@ from genoarch_compounds.models import DocumentRef
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import contract, registry, vocab
-from .defaults import DEFAULTS, Settings, assumption_rows
+from .defaults import DEFAULTS, Settings, assumption_rows, require_built
 from .guard import assert_valid
 
 _ID = r"^[A-Za-z0-9][A-Za-z0-9_.:/#-]{0,127}$"
@@ -281,6 +281,7 @@ def build_profile(
     ChEMBL-derived field.
     `panel` is an optional safety panel (SB10-13); it is read only when `settings.safety_panel` is `curated`.
     """
+    require_built(settings)
     as_of_year = int(as_of[:4]) if as_of else None
     retrieved = retrieved or inp.retrieved
     if not retrieved:
@@ -295,7 +296,7 @@ def build_profile(
         "risk_ledger": {"stage": vocab.STAGE_PROFILE, "guarantee": "none", "alpha_spent": None},
         "lane": "share_alike_panel" if settings.share_alike_panel else "OFF_LICENCE",
         "compounds": [],
-        "default_assumed": assumption_rows(settings, ("share_alike_panel", "parent_release", "safety_panel")),
+        "default_assumed": assumption_rows(settings, ("share_alike_panel", "parent_release", "safety_panel", "panel_signoff")),
     }
     if not settings.share_alike_panel:
         out["verdict"] = "abstained"

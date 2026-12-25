@@ -8,7 +8,7 @@ release decision follows the spec's rule: one FAIL gives HOLD and a NOT_RUN give
 
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
-from . import admission, guard, registry, vocab
+from . import admission, guard, registry
 from .defaults import DEFAULTS, Settings
 
 PASS, FAIL, NOT_RUN = "PASS", "FAIL", "NOT_RUN"
@@ -76,32 +76,32 @@ def g02_g06_admission(doc: Mapping[str, Any], settings: Settings = DEFAULTS) -> 
     return rows
 
 
-def g07_known_bad(bad: Mapping[str, Any], outputs: Mapping[str, Any], forbidden: Sequence[str]) -> List[Dict[str, str]]:
+def g07_known_bad(bad: Mapping[str, Any], outputs: Mapping[str, Any], leak_strings: Sequence[str]) -> List[Dict[str, str]]:
     """G07 (fixture part): each known-bad output is rejected with its expected code; the release candidate rows are NOT_RUN."""
-    results = guard.run_known_bad(bad["cases"], dict(outputs), forbidden)
-    missed = [r["id"] for r in results if not r["rejected"]]
+    results = guard.run_known_bad(bad["cases"], dict(outputs), leak_strings)
+    missed = [r["name"] for r in results if not r["rejected"]]
     return [
         _row("G07", "each known-bad fixture is rejected with its expected code", FAIL if missed else PASS, f"fixtures {len(results)}; missed {len(missed)}"),
         _row("G07", "RT rows run on the candidate pins", NOT_RUN, "no release candidate exists in this package"),
     ]
 
 
-def g08_g14_outputs(outputs: Mapping[str, Mapping[str, Any]], forbidden: Sequence[str], canaries: Sequence[str]) -> List[Dict[str, str]]:
+def g08_g14_outputs(outputs: Mapping[str, Mapping[str, Any]], leak_strings: Sequence[str]) -> List[Dict[str, str]]:
     """G08, G09, G11 (fixture part), G13 and G14: the built or supplied outputs hold the contract, carry no canary and keep ChEMBL-derived fields
     out of a lane that is off."""
     problems, leaked, chembl_in_off = [], [], []
     for name, out in outputs.items():
         view = guard.view_of(name)
-        if guard.validate_output(view, dict(out), forbidden):
+        if guard.validate_output(view, dict(out), leak_strings):
             problems.append(name)
-        if guard.leak_hits(out, canaries):
+        if guard.leak_hits(out, leak_strings):
             leaked.append(name)
         if out.get("lane") == "OFF_LICENCE" and (out.get("compounds") or any(r.get("name") == "chembl_rows" for r in out.get("resources", []))):
             chembl_in_off.append(name)
     return [
         _row("G08", "invariants hold on every output", FAIL if problems else PASS, f"outputs {len(outputs)}; failing {len(problems)}"),
         _row("G09", "no forbidden key and zero lint hits on every output", FAIL if problems else PASS, f"outputs {len(outputs)}; failing {len(problems)}"),
-        _row("G13", "no canary toxicity value reaches an output", FAIL if leaked else PASS, f"outputs {len(outputs)}; leaking {len(leaked)}"),
+        _row("G13", "no canary toxicity value or withheld name reaches an output", FAIL if leaked else PASS, f"outputs {len(outputs)}; leaking {len(leaked)}"),
         _row(
             "G14",
             "ChEMBL-derived fields only in the share-alike lane",
@@ -117,16 +117,15 @@ def run_gates(
     bad_doc: Optional[Mapping[str, Any]],
     outputs: Mapping[str, Mapping[str, Any]],
     *,
-    canaries: Sequence[str] = (),
+    leak_strings: Sequence[str] = (),
     settings: Settings = DEFAULTS,
     extra: Sequence[Callable[[], List[Dict[str, str]]]] = (),
 ) -> Dict[str, Any]:
     """All rows plus the release decision. A missing fixture document makes its gates NOT_RUN."""
-    forbidden = vocab.FORBIDDEN_KEYS
     rows: List[Dict[str, str]] = list(g01_templates())
     rows += g02_g06_admission(admission_doc, settings) if admission_doc else [_row("G02", "admission cases", NOT_RUN, "fixture not supplied")]
-    rows += g07_known_bad(bad_doc, outputs, forbidden) if bad_doc else [_row("G07", "known-bad fixtures", NOT_RUN, "fixture not supplied")]
-    rows += g08_g14_outputs(outputs, forbidden, canaries)
+    rows += g07_known_bad(bad_doc, outputs, leak_strings) if bad_doc else [_row("G07", "known-bad fixtures", NOT_RUN, "fixture not supplied")]
+    rows += g08_g14_outputs(outputs, leak_strings)
     for fn in extra:
         rows += fn()
     return {"rows": rows, "counts": {s: sum(1 for r in rows if r["status"] == s) for s in (PASS, FAIL, NOT_RUN)}, "release_decision": release_decision(rows)}

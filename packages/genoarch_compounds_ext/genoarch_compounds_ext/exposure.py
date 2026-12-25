@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import registry, vocab
-from .defaults import DEFAULTS, Settings, assumption_rows
+from .defaults import DEFAULTS, Settings, assumption_rows, require_built
 from .guard import assert_valid
 
 _ID = r"^[A-Za-z0-9][A-Za-z0-9_.:/#-]{0,127}$"
@@ -420,6 +420,7 @@ def build_14a(
 ) -> Dict[str, Any]:
     """The 14a output (SB10 section 2 `Out14a`): per compound the highest answering rung and a coverage row for each source. No flag, no abstention
     key, no rank."""
+    require_built(settings)
     _check_pins(pins)
     out = _header("14a", asof, inp, pins)
     out["status"] = "COMPLETED"
@@ -442,6 +443,7 @@ def build_12a(
 ) -> Dict[str, Any]:
     """The 12a output (SB10 section 2 `Out12a`): the calculated block and, only inside an audited served band, the predicted class; otherwise a
     typed abstention."""
+    require_built(settings)
     _check_pins(pins)
     status = endpoint_status(inp.audit if settings.prediction_lane else None, inp.serving_rule)
     out = _header("12a", asof, inp, pins)

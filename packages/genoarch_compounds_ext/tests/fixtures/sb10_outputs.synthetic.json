@@ -1,0 +1,3918 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC outputs of the SB10 reference rules on the invented inputs in this folder. Regenerate with: python3 -I sb10_checks.py --write",
+ "accuracy_claims_allowed": false,
+ "lay_view_sha256": {
+  "11e_asof": "ff66f218b8366670254c5f94a6b5d5c9891108c4a3415437188a9952f79f54c4",
+  "14a_base": "34073f6dd7de8defafbd2c8363304a5625a9057acdfd6bfab2d2cfe173d50b70"
+ },
+ "outputs": {
+  "11e_ambiguous": {
+   "abstentions": [
+    {
+     "detail_code": "AMBIGUOUS_GENE_SYMBOL",
+     "message": "The symbol GENE_X also names other things in the literature, so no reports were listed. A disease term would resolve this. Research use only.",
+     "reason": "ambiguous_mapping",
+     "resolves_with": [
+      "disease_term"
+     ]
+    }
+   ],
+   "asof": {
+    "date": "2024-06-30",
+    "mode": "exact"
+   },
+   "excluded": [],
+   "groups": [],
+   "handoff": {
+    "s15": {
+     "report_ids": [],
+     "trial_ids_opaque": []
+    }
+   },
+   "notice": "Research use only; not a treatment recommendation. These are published reports, not suggestions. They are ordered by study design and size, never by outcome, and every extracted field is unconfirmed.",
+   "queries": [
+    {
+     "egress": "E1",
+     "kind": "tag",
+     "source": "europepmc",
+     "text_sha256": "7b9d5d72971ef97083c450accc35986a6659ffed407bbe3fa8d97cb0acbfc3f8"
+    },
+    {
+     "egress": "E1",
+     "kind": "text",
+     "source": "europepmc",
+     "text_sha256": "8b9114239dfb963dc55029ffbbeade8cb80502272f4a6aa9e569c07c2ff3c142"
+    },
+    {
+     "egress": "E1",
+     "kind": "tag",
+     "source": "pubmed",
+     "text_sha256": "c480176736b6e83bf7e6a4f5d51946356c063a06c96fe66061027b0b275231b3"
+    },
+    {
+     "egress": "E1",
+     "kind": "text",
+     "source": "pubmed",
+     "text_sha256": "c5483416c3ff7c5ef735e806c3853d6a8682992daf838bd6975522b7c6f6028f"
+    }
+   ],
+   "reports": [],
+   "resources": [
+    {
+     "licence_class": "B",
+     "name": "europepmc",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "B",
+     "name": "pubmed",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "crossref",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "treatment_reports"
+   },
+   "stage": "treatment_reports",
+   "verdict": "abstained"
+  },
+  "11e_asof": {
+   "abstentions": [],
+   "asof": {
+    "date": "2024-06-30",
+    "mode": "exact"
+   },
+   "excluded": [
+    {
+     "id": "SYN-PMID-0004",
+     "reason": "after_cutoff"
+    },
+    {
+     "id": "SYN-PMID-0008",
+     "reason": "review"
+    }
+   ],
+   "groups": [
+    {
+     "id": "GRP-001",
+     "members": [
+      "SYN-PMID-0003",
+      "SYN-PPR-0003"
+     ],
+     "n_counted": 14
+    }
+   ],
+   "handoff": {
+    "s15": {
+     "report_ids": [
+      "SYN-PMID-0006",
+      "SYN-PMID-0003",
+      "SYN-PMID-0002",
+      "SYN-PMID-0001",
+      "SYN-PMID-0005"
+     ],
+     "trial_ids_opaque": [
+      "SYN-NCT-0001"
+     ]
+    }
+   },
+   "notice": "Research use only; not a treatment recommendation. These are published reports, not suggestions. They are ordered by study design and size, never by outcome, and every extracted field is unconfirmed.",
+   "queries": [
+    {
+     "egress": "E1",
+     "kind": "tag",
+     "source": "europepmc",
+     "text_sha256": "7b9d5d72971ef97083c450accc35986a6659ffed407bbe3fa8d97cb0acbfc3f8"
+    },
+    {
+     "egress": "E1",
+     "kind": "text",
+     "source": "europepmc",
+     "text_sha256": "8b9114239dfb963dc55029ffbbeade8cb80502272f4a6aa9e569c07c2ff3c142"
+    },
+    {
+     "egress": "E1",
+     "kind": "tag",
+     "source": "pubmed",
+     "text_sha256": "c480176736b6e83bf7e6a4f5d51946356c063a06c96fe66061027b0b275231b3"
+    },
+    {
+     "egress": "E1",
+     "kind": "text",
+     "source": "pubmed",
+     "text_sha256": "c5483416c3ff7c5ef735e806c3853d6a8682992daf838bd6975522b7c6f6028f"
+    }
+   ],
+   "reports": [
+    {
+     "design": "randomized_trial",
+     "fields_status": "unconfirmed",
+     "first_index": "2023-11-20",
+     "first_pub": "2023-11-10",
+     "id": "SYN-PMID-0006",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "synthamide",
+       "offset": [
+        40,
+        50
+       ],
+       "parent_chembl": "SYN-CPD-0001"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       54,
+       65
+      ],
+      "size_band": "n10_49",
+      "value": 30
+     },
+     "outcome": {
+      "attribution": "single",
+      "category": "no_improvement_reported",
+      "harm_reported": false,
+      "offset": [
+       82,
+       131
+      ]
+     },
+     "status": "clear"
+    },
+    {
+     "design": "cohort_or_series",
+     "fields_status": "unconfirmed",
+     "first_index": "2021-08-01",
+     "first_pub": "2021-07-15",
+     "group": "GRP-001",
+     "id": "SYN-PMID-0003",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "synthamide",
+       "offset": [
+        56,
+        66
+       ],
+       "parent_chembl": "SYN-CPD-0001"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       10,
+       21
+      ],
+      "size_band": "n10_49",
+      "value": 14
+     },
+     "outcome": {
+      "attribution": "single",
+      "category": "no_improvement_reported",
+      "harm_reported": false,
+      "offset": [
+       68,
+       113
+      ]
+     },
+     "status": "clear"
+    },
+    {
+     "design": "cohort_or_series",
+     "fields_status": "unconfirmed",
+     "first_index": "2022-05-02",
+     "first_pub": "2022-04-20",
+     "id": "SYN-PMID-0002",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "fictazol",
+       "offset": [
+        77,
+        85
+       ],
+       "parent_chembl": "SYN-CPD-0002"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       24,
+       34
+      ],
+      "size_band": "n2_9",
+      "value": 9
+     },
+     "outcome": {
+      "attribution": "single",
+      "category": "mixed",
+      "harm_reported": true,
+      "offset": [
+       87,
+       168
+      ]
+     },
+     "status": "clear"
+    },
+    {
+     "design": "case_report",
+     "fields_status": "unconfirmed",
+     "first_index": "2023-03-10",
+     "first_pub": "2023-03-01",
+     "id": "SYN-PMID-0001",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "synthamide",
+       "offset": [
+        57,
+        67
+       ],
+       "parent_chembl": "SYN-CPD-0001"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       0,
+       17
+      ],
+      "size_band": "n1",
+      "value": 1
+     },
+     "outcome": {
+      "attribution": "not_separable",
+      "category": "improvement_reported",
+      "harm_reported": false,
+      "offset": [
+       69,
+       97
+      ]
+     },
+     "status": "clear"
+    },
+    {
+     "design": "case_report",
+     "fields_status": "unconfirmed",
+     "first_index": "2022-01-10",
+     "first_pub": "2022-01-05",
+     "id": "SYN-PMID-0005",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "fictazol",
+       "offset": [
+        56,
+        64
+       ],
+       "parent_chembl": "SYN-CPD-0002"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       0,
+       16
+      ],
+      "size_band": "n1",
+      "value": 1
+     },
+     "outcome": {
+      "attribution": "single",
+      "category": "improvement_reported",
+      "harm_reported": false,
+      "offset": [
+       0,
+       78
+      ]
+     },
+     "status": "clear"
+    }
+   ],
+   "resources": [
+    {
+     "licence_class": "B",
+     "name": "europepmc",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "B",
+     "name": "pubmed",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "crossref",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "treatment_reports"
+   },
+   "stage": "treatment_reports",
+   "verdict": "listed",
+   "withheld": {
+    "code": "HAZARD_WITHHELD",
+    "n": 1
+   }
+  },
+  "11e_extraction_not_validated": {
+   "abstentions": [
+    {
+     "detail_code": "EXTRACTION_NOT_VALIDATED",
+     "message": "5 reports were found for GENE_X and SYN-DIS-0001, but the field outcome is left blank: it has not been shown to be read reliably (lower bound 0.83 on 200 labelled records; 0.90 needed). Research use only; not a treatment recommendation.",
+     "reason": "below_threshold",
+     "resolves_with": [
+      "audit_pass",
+      "human_review_of_records"
+     ]
+    }
+   ],
+   "asof": {
+    "date": "2024-06-30",
+    "mode": "exact"
+   },
+   "excluded": [
+    {
+     "id": "SYN-PMID-0004",
+     "reason": "after_cutoff"
+    },
+    {
+     "id": "SYN-PMID-0008",
+     "reason": "review"
+    }
+   ],
+   "groups": [
+    {
+     "id": "GRP-001",
+     "members": [
+      "SYN-PMID-0003",
+      "SYN-PPR-0003"
+     ],
+     "n_counted": 14
+    }
+   ],
+   "handoff": {
+    "s15": {
+     "report_ids": [
+      "SYN-PMID-0006",
+      "SYN-PMID-0003",
+      "SYN-PMID-0002",
+      "SYN-PMID-0001",
+      "SYN-PMID-0005"
+     ],
+     "trial_ids_opaque": [
+      "SYN-NCT-0001"
+     ]
+    }
+   },
+   "notice": "Research use only; not a treatment recommendation. These are published reports, not suggestions. They are ordered by study design and size, never by outcome, and every extracted field is unconfirmed.",
+   "queries": [
+    {
+     "egress": "E1",
+     "kind": "tag",
+     "source": "europepmc",
+     "text_sha256": "7b9d5d72971ef97083c450accc35986a6659ffed407bbe3fa8d97cb0acbfc3f8"
+    },
+    {
+     "egress": "E1",
+     "kind": "text",
+     "source": "europepmc",
+     "text_sha256": "8b9114239dfb963dc55029ffbbeade8cb80502272f4a6aa9e569c07c2ff3c142"
+    },
+    {
+     "egress": "E1",
+     "kind": "tag",
+     "source": "pubmed",
+     "text_sha256": "c480176736b6e83bf7e6a4f5d51946356c063a06c96fe66061027b0b275231b3"
+    },
+    {
+     "egress": "E1",
+     "kind": "text",
+     "source": "pubmed",
+     "text_sha256": "c5483416c3ff7c5ef735e806c3853d6a8682992daf838bd6975522b7c6f6028f"
+    }
+   ],
+   "reports": [
+    {
+     "design": "randomized_trial",
+     "fields_status": "unconfirmed",
+     "first_index": "2023-11-20",
+     "first_pub": "2023-11-10",
+     "id": "SYN-PMID-0006",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "synthamide",
+       "offset": [
+        40,
+        50
+       ],
+       "parent_chembl": "SYN-CPD-0001"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       54,
+       65
+      ],
+      "size_band": "n10_49",
+      "value": 30
+     },
+     "status": "clear"
+    },
+    {
+     "design": "cohort_or_series",
+     "fields_status": "unconfirmed",
+     "first_index": "2021-08-01",
+     "first_pub": "2021-07-15",
+     "group": "GRP-001",
+     "id": "SYN-PMID-0003",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "synthamide",
+       "offset": [
+        56,
+        66
+       ],
+       "parent_chembl": "SYN-CPD-0001"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       10,
+       21
+      ],
+      "size_band": "n10_49",
+      "value": 14
+     },
+     "status": "clear"
+    },
+    {
+     "design": "cohort_or_series",
+     "fields_status": "unconfirmed",
+     "first_index": "2022-05-02",
+     "first_pub": "2022-04-20",
+     "id": "SYN-PMID-0002",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "fictazol",
+       "offset": [
+        77,
+        85
+       ],
+       "parent_chembl": "SYN-CPD-0002"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       24,
+       34
+      ],
+      "size_band": "n2_9",
+      "value": 9
+     },
+     "status": "clear"
+    },
+    {
+     "design": "case_report",
+     "fields_status": "unconfirmed",
+     "first_index": "2023-03-10",
+     "first_pub": "2023-03-01",
+     "id": "SYN-PMID-0001",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "synthamide",
+       "offset": [
+        57,
+        67
+       ],
+       "parent_chembl": "SYN-CPD-0001"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       0,
+       17
+      ],
+      "size_band": "n1",
+      "value": 1
+     },
+     "status": "clear"
+    },
+    {
+     "design": "case_report",
+     "fields_status": "unconfirmed",
+     "first_index": "2022-01-10",
+     "first_pub": "2022-01-05",
+     "id": "SYN-PMID-0005",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "fictazol",
+       "offset": [
+        56,
+        64
+       ],
+       "parent_chembl": "SYN-CPD-0002"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       0,
+       16
+      ],
+      "size_band": "n1",
+      "value": 1
+     },
+     "status": "clear"
+    }
+   ],
+   "resources": [
+    {
+     "licence_class": "B",
+     "name": "europepmc",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "B",
+     "name": "pubmed",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "crossref",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "treatment_reports"
+   },
+   "stage": "treatment_reports",
+   "verdict": "listed",
+   "withheld": {
+    "code": "HAZARD_WITHHELD",
+    "n": 1
+   }
+  },
+  "11e_none": {
+   "abstentions": [
+    {
+     "detail_code": "NO_TREATMENT_REPORTS_FOUND",
+     "message": "No published report of a treatment attempt was found for GENE_X and SYN-DIS-0001 in Europe PMC and PubMed as of 2024-06-30. This does not show that none was made: failures often go unpublished. Research use only; not a treatment recommendation.",
+     "reason": "no_evidence_found",
+     "resolves_with": [
+      "published_report",
+      "disease_term"
+     ]
+    }
+   ],
+   "asof": {
+    "date": "2024-06-30",
+    "mode": "exact"
+   },
+   "excluded": [
+    {
+     "id": "SYN-PMID-0004",
+     "reason": "after_cutoff"
+    },
+    {
+     "id": "SYN-PMID-0008",
+     "reason": "review"
+    }
+   ],
+   "groups": [],
+   "handoff": {
+    "s15": {
+     "report_ids": [],
+     "trial_ids_opaque": []
+    }
+   },
+   "notice": "Research use only; not a treatment recommendation. These are published reports, not suggestions. They are ordered by study design and size, never by outcome, and every extracted field is unconfirmed.",
+   "queries": [
+    {
+     "egress": "E1",
+     "kind": "tag",
+     "source": "europepmc",
+     "text_sha256": "7b9d5d72971ef97083c450accc35986a6659ffed407bbe3fa8d97cb0acbfc3f8"
+    },
+    {
+     "egress": "E1",
+     "kind": "text",
+     "source": "europepmc",
+     "text_sha256": "8b9114239dfb963dc55029ffbbeade8cb80502272f4a6aa9e569c07c2ff3c142"
+    },
+    {
+     "egress": "E1",
+     "kind": "tag",
+     "source": "pubmed",
+     "text_sha256": "c480176736b6e83bf7e6a4f5d51946356c063a06c96fe66061027b0b275231b3"
+    },
+    {
+     "egress": "E1",
+     "kind": "text",
+     "source": "pubmed",
+     "text_sha256": "c5483416c3ff7c5ef735e806c3853d6a8682992daf838bd6975522b7c6f6028f"
+    }
+   ],
+   "reports": [],
+   "resources": [
+    {
+     "licence_class": "B",
+     "name": "europepmc",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "B",
+     "name": "pubmed",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "crossref",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "treatment_reports"
+   },
+   "stage": "treatment_reports",
+   "verdict": "abstained"
+  },
+  "11e_now": {
+   "abstentions": [],
+   "asof": {
+    "mode": "none"
+   },
+   "excluded": [
+    {
+     "id": "SYN-PMID-0005",
+     "reason": "retracted"
+    },
+    {
+     "id": "SYN-PMID-0008",
+     "reason": "review"
+    }
+   ],
+   "groups": [
+    {
+     "id": "GRP-001",
+     "members": [
+      "SYN-PMID-0003",
+      "SYN-PPR-0003"
+     ],
+     "n_counted": 14
+    }
+   ],
+   "handoff": {
+    "s15": {
+     "report_ids": [
+      "SYN-PMID-0006",
+      "SYN-PMID-0003",
+      "SYN-PMID-0002",
+      "SYN-PMID-0004",
+      "SYN-PMID-0001"
+     ],
+     "trial_ids_opaque": [
+      "SYN-NCT-0001"
+     ]
+    }
+   },
+   "notice": "Research use only; not a treatment recommendation. These are published reports, not suggestions. They are ordered by study design and size, never by outcome, and every extracted field is unconfirmed.",
+   "queries": [
+    {
+     "egress": "E1",
+     "kind": "tag",
+     "source": "europepmc",
+     "text_sha256": "7b9d5d72971ef97083c450accc35986a6659ffed407bbe3fa8d97cb0acbfc3f8"
+    },
+    {
+     "egress": "E1",
+     "kind": "text",
+     "source": "europepmc",
+     "text_sha256": "8b9114239dfb963dc55029ffbbeade8cb80502272f4a6aa9e569c07c2ff3c142"
+    },
+    {
+     "egress": "E1",
+     "kind": "tag",
+     "source": "pubmed",
+     "text_sha256": "c480176736b6e83bf7e6a4f5d51946356c063a06c96fe66061027b0b275231b3"
+    },
+    {
+     "egress": "E1",
+     "kind": "text",
+     "source": "pubmed",
+     "text_sha256": "c5483416c3ff7c5ef735e806c3853d6a8682992daf838bd6975522b7c6f6028f"
+    }
+   ],
+   "reports": [
+    {
+     "design": "randomized_trial",
+     "fields_status": "unconfirmed",
+     "first_index": "2023-11-20",
+     "first_pub": "2023-11-10",
+     "id": "SYN-PMID-0006",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "synthamide",
+       "offset": [
+        40,
+        50
+       ],
+       "parent_chembl": "SYN-CPD-0001"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       54,
+       65
+      ],
+      "size_band": "n10_49",
+      "value": 30
+     },
+     "outcome": {
+      "attribution": "single",
+      "category": "no_improvement_reported",
+      "harm_reported": false,
+      "offset": [
+       82,
+       131
+      ]
+     },
+     "status": "clear"
+    },
+    {
+     "design": "cohort_or_series",
+     "fields_status": "unconfirmed",
+     "first_index": "2021-08-01",
+     "first_pub": "2021-07-15",
+     "group": "GRP-001",
+     "id": "SYN-PMID-0003",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "synthamide",
+       "offset": [
+        56,
+        66
+       ],
+       "parent_chembl": "SYN-CPD-0001"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       10,
+       21
+      ],
+      "size_band": "n10_49",
+      "value": 14
+     },
+     "outcome": {
+      "attribution": "single",
+      "category": "no_improvement_reported",
+      "harm_reported": false,
+      "offset": [
+       68,
+       113
+      ]
+     },
+     "status": "clear"
+    },
+    {
+     "design": "cohort_or_series",
+     "fields_status": "unconfirmed",
+     "first_index": "2022-05-02",
+     "first_pub": "2022-04-20",
+     "id": "SYN-PMID-0002",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "fictazol",
+       "offset": [
+        77,
+        85
+       ],
+       "parent_chembl": "SYN-CPD-0002"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       24,
+       34
+      ],
+      "size_band": "n2_9",
+      "value": 9
+     },
+     "outcome": {
+      "attribution": "single",
+      "category": "mixed",
+      "harm_reported": true,
+      "offset": [
+       87,
+       168
+      ]
+     },
+     "status": "clear"
+    },
+    {
+     "design": "case_report",
+     "fields_status": "unconfirmed",
+     "first_index": "2024-09-15",
+     "first_pub": "2024-09-01",
+     "id": "SYN-PMID-0004",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "fictazol",
+       "offset": [
+        57,
+        65
+       ],
+       "parent_chembl": "SYN-CPD-0002"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       0,
+       17
+      ],
+      "size_band": "n1",
+      "value": 1
+     },
+     "outcome": {
+      "attribution": "single",
+      "category": "improvement_reported",
+      "harm_reported": false,
+      "offset": [
+       67,
+       96
+      ]
+     },
+     "status": "clear"
+    },
+    {
+     "design": "case_report",
+     "fields_status": "unconfirmed",
+     "first_index": "2023-03-10",
+     "first_pub": "2023-03-01",
+     "id": "SYN-PMID-0001",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "synthamide",
+       "offset": [
+        57,
+        67
+       ],
+       "parent_chembl": "SYN-CPD-0001"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       0,
+       17
+      ],
+      "size_band": "n1",
+      "value": 1
+     },
+     "outcome": {
+      "attribution": "not_separable",
+      "category": "improvement_reported",
+      "harm_reported": false,
+      "offset": [
+       69,
+       97
+      ]
+     },
+     "status": "clear"
+    }
+   ],
+   "resources": [
+    {
+     "licence_class": "B",
+     "name": "europepmc",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "B",
+     "name": "pubmed",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "crossref",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "treatment_reports"
+   },
+   "stage": "treatment_reports",
+   "verdict": "listed",
+   "withheld": {
+    "code": "HAZARD_WITHHELD",
+    "n": 1
+   }
+  },
+  "11e_sparse": {
+   "abstentions": [],
+   "asof": {
+    "date": "2024-06-30",
+    "mode": "exact"
+   },
+   "excluded": [],
+   "groups": [],
+   "handoff": {
+    "s15": {
+     "report_ids": [
+      "SYN-PMID-0001",
+      "SYN-PMID-0005"
+     ],
+     "trial_ids_opaque": []
+    }
+   },
+   "notice": "Research use only; not a treatment recommendation. These are published reports, not suggestions. They are ordered by study design and size, never by outcome, and every extracted field is unconfirmed.",
+   "queries": [
+    {
+     "egress": "E1",
+     "kind": "tag",
+     "source": "europepmc",
+     "text_sha256": "7b9d5d72971ef97083c450accc35986a6659ffed407bbe3fa8d97cb0acbfc3f8"
+    },
+    {
+     "egress": "E1",
+     "kind": "text",
+     "source": "europepmc",
+     "text_sha256": "8b9114239dfb963dc55029ffbbeade8cb80502272f4a6aa9e569c07c2ff3c142"
+    },
+    {
+     "egress": "E1",
+     "kind": "tag",
+     "source": "pubmed",
+     "text_sha256": "c480176736b6e83bf7e6a4f5d51946356c063a06c96fe66061027b0b275231b3"
+    },
+    {
+     "egress": "E1",
+     "kind": "text",
+     "source": "pubmed",
+     "text_sha256": "c5483416c3ff7c5ef735e806c3853d6a8682992daf838bd6975522b7c6f6028f"
+    }
+   ],
+   "reports": [
+    {
+     "design": "case_report",
+     "fields_status": "unconfirmed",
+     "first_index": "2023-03-10",
+     "first_pub": "2023-03-01",
+     "id": "SYN-PMID-0001",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "synthamide",
+       "offset": [
+        57,
+        67
+       ],
+       "parent_chembl": "SYN-CPD-0001"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       0,
+       17
+      ],
+      "size_band": "n1",
+      "value": 1
+     },
+     "outcome": {
+      "attribution": "not_separable",
+      "category": "improvement_reported",
+      "harm_reported": false,
+      "offset": [
+       69,
+       97
+      ]
+     },
+     "status": "clear"
+    },
+    {
+     "design": "case_report",
+     "fields_status": "unconfirmed",
+     "first_index": "2022-01-10",
+     "first_pub": "2022-01-05",
+     "id": "SYN-PMID-0005",
+     "interventions": [
+      {
+       "class": "small_molecule",
+       "label": "fictazol",
+       "offset": [
+        56,
+        64
+       ],
+       "parent_chembl": "SYN-CPD-0002"
+      }
+     ],
+     "licence_class": "B",
+     "n_reported": {
+      "offset": [
+       0,
+       16
+      ],
+      "size_band": "n1",
+      "value": 1
+     },
+     "outcome": {
+      "attribution": "single",
+      "category": "improvement_reported",
+      "harm_reported": false,
+      "offset": [
+       0,
+       78
+      ]
+     },
+     "status": "clear"
+    }
+   ],
+   "resources": [
+    {
+     "licence_class": "B",
+     "name": "europepmc",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "B",
+     "name": "pubmed",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "crossref",
+     "retrieved": "2026-12-23",
+     "version": "SYN-SNAPSHOT-1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "treatment_reports"
+   },
+   "stage": "treatment_reports",
+   "statement": {
+    "code": "FEWER_THAN_THREE",
+    "text": "Fewer than three reports were found. They are shown as records. They are not a ranking and not a treatment recommendation."
+   },
+   "verdict": "listed"
+  },
+  "12a_asof_2020": {
+   "abstentions": [],
+   "asof": {
+    "date": "2020-01-01",
+    "mode": "approximate"
+   },
+   "compounds": [
+    {
+     "abstentions": [
+      {
+       "code": "ADMET_ENDPOINT_NOT_AUDITED",
+       "message": "No predicted blood-brain barrier class is shown: the model has not passed this platform's audit on unseen compounds (no model version for the chosen date). Label and measured sources come first. Research use only.",
+       "resolves_with": [
+        {
+         "action": "audit_pass"
+        },
+        {
+         "action": "label_statement"
+        },
+        {
+         "action": "published_measurement"
+        }
+       ],
+       "scope": "compound"
+      }
+     ],
+     "calculated": {
+      "alogp": 2.1,
+      "hba": 3,
+      "hbd": 1,
+      "kind": "calculated",
+      "mw": 236.3,
+      "psa": 49.3,
+      "ro5_violations": 0,
+      "rtb": 4
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "predicted": []
+    },
+    {
+     "abstentions": [
+      {
+       "code": "ADMET_ENDPOINT_NOT_AUDITED",
+       "message": "No predicted blood-brain barrier class is shown: the model has not passed this platform's audit on unseen compounds (no model version for the chosen date). Label and measured sources come first. Research use only.",
+       "resolves_with": [
+        {
+         "action": "audit_pass"
+        },
+        {
+         "action": "label_statement"
+        },
+        {
+         "action": "published_measurement"
+        }
+       ],
+       "scope": "compound"
+      }
+     ],
+     "calculated": {
+      "alogp": 3.2,
+      "hba": 8,
+      "hbd": 3,
+      "kind": "calculated",
+      "mw": 410.5,
+      "psa": 112.5,
+      "ro5_violations": 0,
+      "rtb": 7
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0002"
+     },
+     "predicted": []
+    },
+    {
+     "abstentions": [
+      {
+       "code": "ADMET_ENDPOINT_NOT_AUDITED",
+       "message": "No predicted blood-brain barrier class is shown: the model has not passed this platform's audit on unseen compounds (no model version for the chosen date). Label and measured sources come first. Research use only.",
+       "resolves_with": [
+        {
+         "action": "audit_pass"
+        },
+        {
+         "action": "label_statement"
+        },
+        {
+         "action": "published_measurement"
+        }
+       ],
+       "scope": "compound"
+      }
+     ],
+     "calculated": {
+      "alogp": 5.4,
+      "hba": 9,
+      "hbd": 4,
+      "kind": "calculated",
+      "mw": 512.6,
+      "psa": 140.1,
+      "ro5_violations": 2,
+      "rtb": 11
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0003"
+     },
+     "predicted": []
+    },
+    {
+     "abstentions": [
+      {
+       "code": "ADMET_ENDPOINT_NOT_AUDITED",
+       "message": "No predicted blood-brain barrier class is shown: the model has not passed this platform's audit on unseen compounds (no model version for the chosen date). Label and measured sources come first. Research use only.",
+       "resolves_with": [
+        {
+         "action": "audit_pass"
+        },
+        {
+         "action": "label_statement"
+        },
+        {
+         "action": "published_measurement"
+        }
+       ],
+       "scope": "compound"
+      }
+     ],
+     "calculated": {
+      "alogp": 1.7,
+      "hba": 5,
+      "hbd": 2,
+      "kind": "calculated",
+      "mw": 301.4,
+      "psa": 62.0,
+      "ro5_violations": 0,
+      "rtb": 5
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0004"
+     },
+     "predicted": []
+    }
+   ],
+   "endpoints": [
+    {
+     "id": "bbb",
+     "status": "audited_served"
+    }
+   ],
+   "notice": "Research use only; not a treatment recommendation. These are calculated or predicted values, labelled as such; they are not measurements and not suggestions.",
+   "resources": [
+    {
+     "licence_class": "A",
+     "name": "openfda_label",
+     "retrieved": "2026-12-23",
+     "version": "SYN-LABEL-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "admet_model",
+     "retrieved": "2026-12-23",
+     "version": "v_syn_1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_exposure"
+   },
+   "stage": "compound_exposure",
+   "verdict": "completed",
+   "view": "12a"
+  },
+  "12a_audit_failed": {
+   "abstentions": [],
+   "asof": {
+    "mode": "none"
+   },
+   "compounds": [
+    {
+     "abstentions": [
+      {
+       "code": "ADMET_ENDPOINT_NOT_AUDITED",
+       "message": "No predicted blood-brain barrier class is shown: the model has not passed this platform's audit on unseen compounds (audit_failed). Label and measured sources come first. Research use only.",
+       "resolves_with": [
+        {
+         "action": "audit_pass"
+        },
+        {
+         "action": "label_statement"
+        },
+        {
+         "action": "published_measurement"
+        }
+       ],
+       "scope": "compound"
+      }
+     ],
+     "calculated": {
+      "alogp": 2.1,
+      "hba": 3,
+      "hbd": 1,
+      "kind": "calculated",
+      "mw": 236.3,
+      "psa": 49.3,
+      "ro5_violations": 0,
+      "rtb": 4
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "predicted": []
+    },
+    {
+     "abstentions": [
+      {
+       "code": "ADMET_ENDPOINT_NOT_AUDITED",
+       "message": "No predicted blood-brain barrier class is shown: the model has not passed this platform's audit on unseen compounds (audit_failed). Label and measured sources come first. Research use only.",
+       "resolves_with": [
+        {
+         "action": "audit_pass"
+        },
+        {
+         "action": "label_statement"
+        },
+        {
+         "action": "published_measurement"
+        }
+       ],
+       "scope": "compound"
+      }
+     ],
+     "calculated": {
+      "alogp": 3.2,
+      "hba": 8,
+      "hbd": 3,
+      "kind": "calculated",
+      "mw": 410.5,
+      "psa": 112.5,
+      "ro5_violations": 0,
+      "rtb": 7
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0002"
+     },
+     "predicted": []
+    },
+    {
+     "abstentions": [
+      {
+       "code": "ADMET_ENDPOINT_NOT_AUDITED",
+       "message": "No predicted blood-brain barrier class is shown: the model has not passed this platform's audit on unseen compounds (audit_failed). Label and measured sources come first. Research use only.",
+       "resolves_with": [
+        {
+         "action": "audit_pass"
+        },
+        {
+         "action": "label_statement"
+        },
+        {
+         "action": "published_measurement"
+        }
+       ],
+       "scope": "compound"
+      }
+     ],
+     "calculated": {
+      "alogp": 5.4,
+      "hba": 9,
+      "hbd": 4,
+      "kind": "calculated",
+      "mw": 512.6,
+      "psa": 140.1,
+      "ro5_violations": 2,
+      "rtb": 11
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0003"
+     },
+     "predicted": []
+    },
+    {
+     "abstentions": [
+      {
+       "code": "ADMET_ENDPOINT_NOT_AUDITED",
+       "message": "No predicted blood-brain barrier class is shown: the model has not passed this platform's audit on unseen compounds (audit_failed). Label and measured sources come first. Research use only.",
+       "resolves_with": [
+        {
+         "action": "audit_pass"
+        },
+        {
+         "action": "label_statement"
+        },
+        {
+         "action": "published_measurement"
+        }
+       ],
+       "scope": "compound"
+      }
+     ],
+     "calculated": {
+      "alogp": 1.7,
+      "hba": 5,
+      "hbd": 2,
+      "kind": "calculated",
+      "mw": 301.4,
+      "psa": 62.0,
+      "ro5_violations": 0,
+      "rtb": 5
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0004"
+     },
+     "predicted": []
+    }
+   ],
+   "endpoints": [
+    {
+     "id": "bbb",
+     "status": "audit_failed"
+    }
+   ],
+   "notice": "Research use only; not a treatment recommendation. These are calculated or predicted values, labelled as such; they are not measurements and not suggestions.",
+   "resources": [
+    {
+     "licence_class": "A",
+     "name": "openfda_label",
+     "retrieved": "2026-12-23",
+     "version": "SYN-LABEL-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "admet_model",
+     "retrieved": "2026-12-23",
+     "version": "v_syn_1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_exposure"
+   },
+   "stage": "compound_exposure",
+   "verdict": "completed",
+   "view": "12a"
+  },
+  "12a_base": {
+   "abstentions": [],
+   "asof": {
+    "mode": "none"
+   },
+   "compounds": [
+    {
+     "abstentions": [],
+     "calculated": {
+      "alogp": 2.1,
+      "hba": 3,
+      "hbd": 1,
+      "kind": "calculated",
+      "mw": 236.3,
+      "psa": 49.3,
+      "ro5_violations": 0,
+      "rtb": 4
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "predicted": [
+      {
+       "audit": {
+        "pin": "SYN-AUDIT-1",
+        "status": "passed"
+       },
+       "class": "BBB+",
+       "domain": {
+        "band": "0.70-1.00",
+        "max_sim": 0.88,
+        "served": true
+       },
+       "endpoint": "bbb",
+       "kind": "predicted",
+       "model": {
+        "name": "SYN-ADMET-MODEL",
+        "pin": "SYN-MODEL-PIN-1",
+        "version": "v_syn_1"
+       }
+      }
+     ]
+    },
+    {
+     "abstentions": [],
+     "calculated": {
+      "alogp": 3.2,
+      "hba": 8,
+      "hbd": 3,
+      "kind": "calculated",
+      "mw": 410.5,
+      "psa": 112.5,
+      "ro5_violations": 0,
+      "rtb": 7
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0002"
+     },
+     "predicted": [
+      {
+       "audit": {
+        "pin": "SYN-AUDIT-1",
+        "status": "passed"
+       },
+       "class": "BBB-",
+       "domain": {
+        "band": "0.50-0.70",
+        "max_sim": 0.62,
+        "served": true
+       },
+       "endpoint": "bbb",
+       "kind": "predicted",
+       "model": {
+        "name": "SYN-ADMET-MODEL",
+        "pin": "SYN-MODEL-PIN-1",
+        "version": "v_syn_1"
+       }
+      }
+     ]
+    },
+    {
+     "abstentions": [
+      {
+       "code": "ADMET_OUT_OF_DOMAIN",
+       "message": "SYN-CPD-0003 was not assessed for blood-brain barrier class: its closest training compound has similarity 0.22, and for that range the audit did not reach the serving rule (lower bound 0.12; 0.40 needed). A number would be a guess. Research use only.",
+       "resolves_with": [
+        {
+         "action": "published_measurement"
+        },
+        {
+         "action": "user_assay_table"
+        },
+        {
+         "action": "label_statement"
+        }
+       ],
+       "scope": "compound"
+      }
+     ],
+     "calculated": {
+      "alogp": 5.4,
+      "hba": 9,
+      "hbd": 4,
+      "kind": "calculated",
+      "mw": 512.6,
+      "psa": 140.1,
+      "ro5_violations": 2,
+      "rtb": 11
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0003"
+     },
+     "predicted": []
+    },
+    {
+     "abstentions": [],
+     "calculated": {
+      "alogp": 1.7,
+      "hba": 5,
+      "hbd": 2,
+      "kind": "calculated",
+      "mw": 301.4,
+      "psa": 62.0,
+      "ro5_violations": 0,
+      "rtb": 5
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0004"
+     },
+     "predicted": [
+      {
+       "audit": {
+        "pin": "SYN-AUDIT-1",
+        "status": "passed"
+       },
+       "class": "BBB+",
+       "domain": {
+        "band": "0.70-1.00",
+        "max_sim": 0.74,
+        "served": true
+       },
+       "endpoint": "bbb",
+       "kind": "predicted",
+       "model": {
+        "name": "SYN-ADMET-MODEL",
+        "pin": "SYN-MODEL-PIN-1",
+        "version": "v_syn_1"
+       }
+      }
+     ]
+    }
+   ],
+   "endpoints": [
+    {
+     "id": "bbb",
+     "status": "audited_served"
+    }
+   ],
+   "notice": "Research use only; not a treatment recommendation. These are calculated or predicted values, labelled as such; they are not measurements and not suggestions.",
+   "resources": [
+    {
+     "licence_class": "A",
+     "name": "openfda_label",
+     "retrieved": "2026-12-23",
+     "version": "SYN-LABEL-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "admet_model",
+     "retrieved": "2026-12-23",
+     "version": "v_syn_1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_exposure"
+   },
+   "stage": "compound_exposure",
+   "verdict": "completed",
+   "view": "12a"
+  },
+  "12a_lane_off": {
+   "abstentions": [
+    {
+     "code": "NOT_ASSESSED_LICENCE",
+     "message": "Not assessed: ChEMBL-derived rows. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+     "resolves_with": [
+      {
+       "action": "source_enabled"
+      }
+     ],
+     "scope": "target"
+    }
+   ],
+   "asof": {
+    "mode": "none"
+   },
+   "compounds": [],
+   "endpoints": [
+    {
+     "id": "bbb",
+     "status": "audited_served"
+    }
+   ],
+   "notice": "Research use only; not a treatment recommendation. These are calculated or predicted values, labelled as such; they are not measurements and not suggestions.",
+   "resources": [
+    {
+     "licence_class": "A",
+     "name": "openfda_label",
+     "retrieved": "2026-12-23",
+     "version": "SYN-LABEL-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "admet_model",
+     "retrieved": "2026-12-23",
+     "version": "v_syn_1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_exposure"
+   },
+   "stage": "compound_exposure",
+   "verdict": "abstained",
+   "view": "12a"
+  },
+  "12a_liver": {
+   "abstentions": [],
+   "asof": {
+    "mode": "none"
+   },
+   "compounds": [
+    {
+     "abstentions": [],
+     "calculated": {
+      "alogp": 2.1,
+      "hba": 3,
+      "hbd": 1,
+      "kind": "calculated",
+      "mw": 236.3,
+      "psa": 49.3,
+      "ro5_violations": 0,
+      "rtb": 4
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "predicted": [
+      {
+       "audit": {
+        "pin": "SYN-AUDIT-1",
+        "status": "passed"
+       },
+       "class": "BBB+",
+       "domain": {
+        "band": "0.70-1.00",
+        "max_sim": 0.88,
+        "served": true
+       },
+       "endpoint": "bbb",
+       "kind": "predicted",
+       "model": {
+        "name": "SYN-ADMET-MODEL",
+        "pin": "SYN-MODEL-PIN-1",
+        "version": "v_syn_1"
+       }
+      }
+     ]
+    },
+    {
+     "abstentions": [],
+     "calculated": {
+      "alogp": 3.2,
+      "hba": 8,
+      "hbd": 3,
+      "kind": "calculated",
+      "mw": 410.5,
+      "psa": 112.5,
+      "ro5_violations": 0,
+      "rtb": 7
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0002"
+     },
+     "predicted": [
+      {
+       "audit": {
+        "pin": "SYN-AUDIT-1",
+        "status": "passed"
+       },
+       "class": "BBB-",
+       "domain": {
+        "band": "0.50-0.70",
+        "max_sim": 0.62,
+        "served": true
+       },
+       "endpoint": "bbb",
+       "kind": "predicted",
+       "model": {
+        "name": "SYN-ADMET-MODEL",
+        "pin": "SYN-MODEL-PIN-1",
+        "version": "v_syn_1"
+       }
+      }
+     ]
+    },
+    {
+     "abstentions": [
+      {
+       "code": "ADMET_OUT_OF_DOMAIN",
+       "message": "SYN-CPD-0003 was not assessed for blood-brain barrier class: its closest training compound has similarity 0.22, and for that range the audit did not reach the serving rule (lower bound 0.12; 0.40 needed). A number would be a guess. Research use only.",
+       "resolves_with": [
+        {
+         "action": "published_measurement"
+        },
+        {
+         "action": "user_assay_table"
+        },
+        {
+         "action": "label_statement"
+        }
+       ],
+       "scope": "compound"
+      }
+     ],
+     "calculated": {
+      "alogp": 5.4,
+      "hba": 9,
+      "hbd": 4,
+      "kind": "calculated",
+      "mw": 512.6,
+      "psa": 140.1,
+      "ro5_violations": 2,
+      "rtb": 11
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0003"
+     },
+     "predicted": []
+    },
+    {
+     "abstentions": [],
+     "calculated": {
+      "alogp": 1.7,
+      "hba": 5,
+      "hbd": 2,
+      "kind": "calculated",
+      "mw": 301.4,
+      "psa": 62.0,
+      "ro5_violations": 0,
+      "rtb": 5
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0004"
+     },
+     "predicted": [
+      {
+       "audit": {
+        "pin": "SYN-AUDIT-1",
+        "status": "passed"
+       },
+       "class": "BBB+",
+       "domain": {
+        "band": "0.70-1.00",
+        "max_sim": 0.74,
+        "served": true
+       },
+       "endpoint": "bbb",
+       "kind": "predicted",
+       "model": {
+        "name": "SYN-ADMET-MODEL",
+        "pin": "SYN-MODEL-PIN-1",
+        "version": "v_syn_1"
+       }
+      }
+     ]
+    }
+   ],
+   "endpoints": [
+    {
+     "id": "bbb",
+     "status": "audited_served"
+    }
+   ],
+   "notice": "Research use only; not a treatment recommendation. These are calculated or predicted values, labelled as such; they are not measurements and not suggestions.",
+   "resources": [
+    {
+     "licence_class": "A",
+     "name": "openfda_label",
+     "retrieved": "2026-12-23",
+     "version": "SYN-LABEL-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "admet_model",
+     "retrieved": "2026-12-23",
+     "version": "v_syn_1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_exposure"
+   },
+   "stage": "compound_exposure",
+   "verdict": "completed",
+   "view": "12a"
+  },
+  "12a_two_compounds": {
+   "abstentions": [],
+   "asof": {
+    "mode": "none"
+   },
+   "compounds": [
+    {
+     "abstentions": [],
+     "calculated": {
+      "alogp": 2.1,
+      "hba": 3,
+      "hbd": 1,
+      "kind": "calculated",
+      "mw": 236.3,
+      "psa": 49.3,
+      "ro5_violations": 0,
+      "rtb": 4
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "predicted": [
+      {
+       "audit": {
+        "pin": "SYN-AUDIT-1",
+        "status": "passed"
+       },
+       "class": "BBB+",
+       "domain": {
+        "band": "0.70-1.00",
+        "max_sim": 0.88,
+        "served": true
+       },
+       "endpoint": "bbb",
+       "kind": "predicted",
+       "model": {
+        "name": "SYN-ADMET-MODEL",
+        "pin": "SYN-MODEL-PIN-1",
+        "version": "v_syn_1"
+       }
+      }
+     ]
+    },
+    {
+     "abstentions": [],
+     "calculated": {
+      "alogp": 3.2,
+      "hba": 8,
+      "hbd": 3,
+      "kind": "calculated",
+      "mw": 410.5,
+      "psa": 112.5,
+      "ro5_violations": 0,
+      "rtb": 7
+     },
+     "compound": {
+      "parent_chembl": "SYN-CPD-0002"
+     },
+     "predicted": [
+      {
+       "audit": {
+        "pin": "SYN-AUDIT-1",
+        "status": "passed"
+       },
+       "class": "BBB-",
+       "domain": {
+        "band": "0.50-0.70",
+        "max_sim": 0.62,
+        "served": true
+       },
+       "endpoint": "bbb",
+       "kind": "predicted",
+       "model": {
+        "name": "SYN-ADMET-MODEL",
+        "pin": "SYN-MODEL-PIN-1",
+        "version": "v_syn_1"
+       }
+      }
+     ]
+    }
+   ],
+   "endpoints": [
+    {
+     "id": "bbb",
+     "status": "audited_served"
+    }
+   ],
+   "notice": "Research use only; not a treatment recommendation. These are calculated or predicted values, labelled as such; they are not measurements and not suggestions.",
+   "resources": [
+    {
+     "licence_class": "A",
+     "name": "openfda_label",
+     "retrieved": "2026-12-23",
+     "version": "SYN-LABEL-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "admet_model",
+     "retrieved": "2026-12-23",
+     "version": "v_syn_1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_exposure"
+   },
+   "stage": "compound_exposure",
+   "statement": {
+    "code": "FEWER_THAN_THREE",
+    "text": "Fewer than three compounds were found. They are shown as records. They are not a ranking and not a treatment recommendation."
+   },
+   "verdict": "completed",
+   "view": "12a"
+  },
+  "12b_asof_2016": {
+   "abstentions": [],
+   "asof": {
+    "date": "2016-12-31",
+    "mode": "approximate"
+   },
+   "compounds": [
+    {
+     "abstentions": [],
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "excluded": {
+      "after_cutoff": 14,
+      "cell_or_unchecked": 0,
+      "duplicate_rows": 1,
+      "non_human": 0,
+      "non_single_protein": 0,
+      "validity_flagged": 0
+     },
+     "index_target": {
+      "by_type": [
+       {
+        "censored": [],
+        "earliest_year": 2015,
+        "formats": [
+         "binding"
+        ],
+        "mad": null,
+        "median_pchembl": 7.7,
+        "n_independent_documents": 1,
+        "type": "Ki"
+       }
+      ],
+      "symbol": "GENE_X",
+      "uniprot": "SYN-UP-0001"
+     },
+     "targets": [
+      {
+       "by_type": [
+        {
+         "censored": [],
+         "earliest_year": 2015,
+         "formats": [
+          "binding"
+         ],
+         "mad": null,
+         "median_pchembl": 6.4,
+         "n_independent_documents": 1,
+         "type": "Ki"
+        }
+       ],
+       "chembl_targets": [
+        "SYN-TGT-02"
+       ],
+       "evidence": [
+        {
+         "doc_key": "D1",
+         "licence_class": "C",
+         "pin": "SYN-CHEMBL-RELEASE-1",
+         "ref": "A05",
+         "source": "chembl",
+         "year": 2015
+        }
+       ],
+       "flags": [],
+       "paired_gaps": [
+        {
+         "diff": 1.3,
+         "doc_key": "D1",
+         "format": "binding",
+         "index_pchembl": 7.7,
+         "this_pchembl": 6.4,
+         "type": "Ki"
+        }
+       ],
+       "status": "MEASURED",
+       "symbol": "TGT_B",
+       "uniprot": "SYN-UP-0002"
+      }
+     ]
+    },
+    {
+     "abstentions": [
+      {
+       "code": "NO_MEASURED_PROFILE",
+       "message": "No measured activity of SYN-CPD-0003 against a protein other than GENE_X was found in ChEMBL as of 2016-12-31. This does not show that it binds nothing else or that it is selective. Research use only.",
+       "resolves_with": [
+        {
+         "action": "published_measurement"
+        },
+        {
+         "action": "user_assay_table"
+        }
+       ],
+       "scope": "compound"
+      }
+     ],
+     "compound": {
+      "parent_chembl": "SYN-CPD-0003"
+     },
+     "excluded": {
+      "after_cutoff": 2,
+      "cell_or_unchecked": 0,
+      "duplicate_rows": 0,
+      "non_human": 0,
+      "non_single_protein": 0,
+      "validity_flagged": 0
+     },
+     "index_target": {
+      "by_type": [],
+      "symbol": "GENE_X",
+      "uniprot": "SYN-UP-0001"
+     },
+     "targets": []
+    }
+   ],
+   "lane": "share_alike_panel",
+   "notice": "Research use only; not a treatment recommendation. These are evidence records, not suggestions. A blank means nothing was found in the sources listed; it does not show that a compound is selective.",
+   "resources": [
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_profile"
+   },
+   "stage": "compound_profile",
+   "verdict": "profiled"
+  },
+  "12b_base": {
+   "abstentions": [],
+   "asof": {
+    "mode": "none"
+   },
+   "compounds": [
+    {
+     "abstentions": [],
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "excluded": {
+      "after_cutoff": 0,
+      "cell_or_unchecked": 2,
+      "duplicate_rows": 2,
+      "non_human": 2,
+      "non_single_protein": 1,
+      "validity_flagged": 1
+     },
+     "index_target": {
+      "by_type": [
+       {
+        "censored": [],
+        "earliest_year": 2015,
+        "formats": [
+         "binding"
+        ],
+        "mad": 0.3,
+        "median_pchembl": 7.7,
+        "n_independent_documents": 3,
+        "type": "Ki"
+       },
+       {
+        "censored": [],
+        "earliest_year": 2019,
+        "formats": [
+         "enzymatic"
+        ],
+        "mad": null,
+        "median_pchembl": 7.0,
+        "n_independent_documents": 1,
+        "type": "IC50"
+       }
+      ],
+      "symbol": "GENE_X",
+      "uniprot": "SYN-UP-0001"
+     },
+     "targets": [
+      {
+       "by_type": [
+        {
+         "censored": [],
+         "earliest_year": 2015,
+         "formats": [
+          "binding"
+         ],
+         "mad": null,
+         "median_pchembl": 6.25,
+         "n_independent_documents": 2,
+         "type": "Ki"
+        }
+       ],
+       "chembl_targets": [
+        "SYN-TGT-02"
+       ],
+       "evidence": [
+        {
+         "doc_key": "D1",
+         "licence_class": "C",
+         "pin": "SYN-CHEMBL-RELEASE-1",
+         "ref": "A05",
+         "source": "chembl",
+         "year": 2015
+        },
+        {
+         "doc_key": "D6",
+         "licence_class": "C",
+         "pin": "SYN-CHEMBL-RELEASE-1",
+         "ref": "A06",
+         "source": "chembl",
+         "year": 2018
+        }
+       ],
+       "flags": [],
+       "paired_gaps": [
+        {
+         "diff": 1.3,
+         "doc_key": "D1",
+         "format": "binding",
+         "index_pchembl": 7.7,
+         "this_pchembl": 6.4,
+         "type": "Ki"
+        }
+       ],
+       "status": "MEASURED",
+       "symbol": "TGT_B",
+       "uniprot": "SYN-UP-0002"
+      },
+      {
+       "by_type": [
+        {
+         "censored": [
+          {
+           "doc_key": "D4",
+           "relation": ">",
+           "value_nM": 10000
+          },
+          {
+           "doc_key": "D7",
+           "relation": ">",
+           "value_nM": 30000
+          }
+         ],
+         "earliest_year": 2020,
+         "formats": [
+          "cell-based",
+          "enzymatic"
+         ],
+         "mad": null,
+         "median_pchembl": null,
+         "n_independent_documents": 0,
+         "type": "IC50"
+        }
+       ],
+       "chembl_targets": [
+        "SYN-TGT-03"
+       ],
+       "evidence": [
+        {
+         "doc_key": "D4",
+         "licence_class": "C",
+         "pin": "SYN-CHEMBL-RELEASE-1",
+         "ref": "A07",
+         "source": "chembl",
+         "year": 2020
+        },
+        {
+         "doc_key": "D7",
+         "licence_class": "C",
+         "pin": "SYN-CHEMBL-RELEASE-1",
+         "ref": "A08",
+         "source": "chembl",
+         "year": 2021
+        }
+       ],
+       "flags": [],
+       "paired_gaps": [],
+       "status": "TESTED_WEAKER_THAN",
+       "symbol": "TGT_C",
+       "uniprot": "SYN-UP-0003"
+      },
+      {
+       "by_type": [],
+       "chembl_targets": [
+        "SYN-TGT-04"
+       ],
+       "evidence": [
+        {
+         "doc_key": "D5",
+         "licence_class": "C",
+         "pin": "SYN-CHEMBL-RELEASE-1",
+         "ref": "A09",
+         "source": "chembl",
+         "year": 2022
+        }
+       ],
+       "flags": [
+        "variant_assay_only"
+       ],
+       "paired_gaps": [],
+       "status": "VARIANT_ONLY",
+       "symbol": "TGT_D",
+       "uniprot": "SYN-UP-0004"
+      }
+     ]
+    },
+    {
+     "abstentions": [
+      {
+       "code": "NO_MEASURED_PROFILE",
+       "message": "No measured activity of SYN-CPD-0003 against a protein other than GENE_X was found in ChEMBL as of 2026-12-23. This does not show that it binds nothing else or that it is selective. Research use only.",
+       "resolves_with": [
+        {
+         "action": "published_measurement"
+        },
+        {
+         "action": "user_assay_table"
+        }
+       ],
+       "scope": "compound"
+      }
+     ],
+     "compound": {
+      "parent_chembl": "SYN-CPD-0003"
+     },
+     "excluded": {
+      "after_cutoff": 0,
+      "cell_or_unchecked": 1,
+      "duplicate_rows": 0,
+      "non_human": 0,
+      "non_single_protein": 0,
+      "validity_flagged": 0
+     },
+     "index_target": {
+      "by_type": [
+       {
+        "censored": [],
+        "earliest_year": 2017,
+        "formats": [
+         "binding"
+        ],
+        "mad": null,
+        "median_pchembl": 8.0,
+        "n_independent_documents": 1,
+        "type": "Ki"
+       }
+      ],
+      "symbol": "GENE_X",
+      "uniprot": "SYN-UP-0001"
+     },
+     "targets": []
+    }
+   ],
+   "lane": "share_alike_panel",
+   "notice": "Research use only; not a treatment recommendation. These are evidence records, not suggestions. A blank means nothing was found in the sources listed; it does not show that a compound is selective.",
+   "resources": [
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_profile"
+   },
+   "stage": "compound_profile",
+   "verdict": "profiled"
+  },
+  "12b_lane_off": {
+   "abstentions": [
+    {
+     "code": "NOT_ASSESSED_LICENCE",
+     "message": "Not assessed: ChEMBL-derived rows. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+     "resolves_with": [
+      {
+       "action": "source_enabled"
+      }
+     ],
+     "scope": "target"
+    }
+   ],
+   "asof": {
+    "mode": "none"
+   },
+   "compounds": [],
+   "lane": "OFF_LICENCE",
+   "notice": "Research use only; not a treatment recommendation. These are evidence records, not suggestions. A blank means nothing was found in the sources listed; it does not show that a compound is selective.",
+   "resources": [
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_profile"
+   },
+   "stage": "compound_profile",
+   "verdict": "abstained"
+  },
+  "14a_asof_2020": {
+   "asof": {
+    "date": "2020-01-01",
+    "mode": "approximate"
+   },
+   "compounds": [
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. No version dated at or before the chosen date is available. This is a gap in what was checked, not a finding.",
+       "reason": "no_historical_release",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+       "reason": "no_measured_row",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. No version dated at or before the chosen date is available. This is a gap in what was checked, not a finding.",
+       "reason": "no_historical_release",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "calculated_only",
+      "calculated": {
+       "alogp": 2.1,
+       "hba": 3,
+       "hbd": 1,
+       "kind": "calculated",
+       "mw": 236.3,
+       "psa": 49.3,
+       "ro5_violations": 0,
+       "rtb": 4
+      },
+      "direction": "not_stated",
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0002"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+       "reason": "no_us_label",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+       "reason": "no_measured_row",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. No version dated at or before the chosen date is available. This is a gap in what was checked, not a finding.",
+       "reason": "no_historical_release",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "calculated_only",
+      "calculated": {
+       "alogp": 3.2,
+       "hba": 8,
+       "hbd": 3,
+       "kind": "calculated",
+       "mw": 410.5,
+       "psa": 112.5,
+       "ro5_violations": 0,
+       "rtb": 7
+      },
+      "direction": "not_stated",
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0003"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+       "reason": "no_us_label",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+       "reason": "no_measured_row",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. No version dated at or before the chosen date is available. This is a gap in what was checked, not a finding.",
+       "reason": "no_historical_release",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "calculated_only",
+      "calculated": {
+       "alogp": 5.4,
+       "hba": 9,
+       "hbd": 4,
+       "kind": "calculated",
+       "mw": 512.6,
+       "psa": 140.1,
+       "ro5_violations": 2,
+       "rtb": 11
+      },
+      "direction": "not_stated",
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0004"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. No version dated at or before the chosen date is available. This is a gap in what was checked, not a finding.",
+       "reason": "no_historical_release",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+       "reason": "no_measured_row",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. No version dated at or before the chosen date is available. This is a gap in what was checked, not a finding.",
+       "reason": "no_historical_release",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "calculated_only",
+      "calculated": {
+       "alogp": 1.7,
+       "hba": 5,
+       "hbd": 2,
+       "kind": "calculated",
+       "mw": 301.4,
+       "psa": 62.0,
+       "ro5_violations": 0,
+       "rtb": 5
+      },
+      "direction": "not_stated",
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    }
+   ],
+   "notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause. Exposure statements come from labels, measured values or models. They do not show benefit or safety in any person, and not stated does not mean a compound cannot reach the tissue.",
+   "resources": [
+    {
+     "licence_class": "A",
+     "name": "openfda_label",
+     "retrieved": "2026-12-23",
+     "version": "SYN-LABEL-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "admet_model",
+     "retrieved": "2026-12-23",
+     "version": "v_syn_1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_exposure"
+   },
+   "stage": "compound_exposure",
+   "status": "COMPLETED",
+   "tissue": {
+    "id": "SYN-UBERON-0001",
+    "label": "brain",
+    "supported": true
+   },
+   "view": "14a"
+  },
+  "14a_audit_failed": {
+   "asof": {
+    "mode": "none"
+   },
+   "compounds": [
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "coverage": [
+      {
+       "source": "label_pk",
+       "status": "ASSESSED"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+       "reason": "no_measured_row",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "reason": "higher_rung_answered",
+       "source": "predicted_bbb",
+       "status": "NOT_APPLICABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "label",
+      "calculated": {
+       "alogp": 2.1,
+       "hba": 3,
+       "hbd": 1,
+       "kind": "calculated",
+       "mw": 236.3,
+       "psa": 49.3,
+       "ro5_violations": 0,
+       "rtb": 4
+      },
+      "direction": "reach_stated",
+      "label": {
+       "conflict": false,
+       "n_labels": 2,
+       "statements": [
+        {
+         "class": "csf_level_stated",
+         "effective_time": "2024-03-01",
+         "offset": [
+          21,
+          115
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001A",
+         "species": "human"
+        },
+        {
+         "class": "crosses_stated",
+         "effective_time": "2024-03-01",
+         "offset": [
+          116,
+          157
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001A",
+         "species": "unstated"
+        },
+        {
+         "class": "csf_level_stated",
+         "effective_time": "2025-01-15",
+         "offset": [
+          0,
+          82
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001B",
+         "species": "human"
+        },
+        {
+         "class": "limited_penetration_stated",
+         "effective_time": "2025-01-15",
+         "offset": [
+          83,
+          147
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001B",
+         "species": "animal"
+        }
+       ]
+      },
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0002"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+       "reason": "no_us_label",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+       "reason": "no_measured_row",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. The model has not passed the platform audit. This is a gap in what was checked, not a finding.",
+       "reason": "endpoint_not_audited",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "calculated_only",
+      "calculated": {
+       "alogp": 3.2,
+       "hba": 8,
+       "hbd": 3,
+       "kind": "calculated",
+       "mw": 410.5,
+       "psa": 112.5,
+       "ro5_violations": 0,
+       "rtb": 7
+      },
+      "direction": "not_stated",
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0003"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+       "reason": "no_us_label",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+       "reason": "no_measured_row",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. The model has not passed the platform audit. This is a gap in what was checked, not a finding.",
+       "reason": "endpoint_not_audited",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "calculated_only",
+      "calculated": {
+       "alogp": 5.4,
+       "hba": 9,
+       "hbd": 4,
+       "kind": "calculated",
+       "mw": 512.6,
+       "psa": 140.1,
+       "ro5_violations": 2,
+       "rtb": 11
+      },
+      "direction": "not_stated",
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0004"
+     },
+     "coverage": [
+      {
+       "source": "label_pk",
+       "status": "ASSESSED"
+      },
+      {
+       "source": "measured_exposure",
+       "status": "ASSESSED"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "reason": "higher_rung_answered",
+       "source": "predicted_bbb",
+       "status": "NOT_APPLICABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "measured",
+      "calculated": {
+       "alogp": 1.7,
+       "hba": 5,
+       "hbd": 2,
+       "kind": "calculated",
+       "mw": 301.4,
+       "psa": 62.0,
+       "ro5_violations": 0,
+       "rtb": 5
+      },
+      "direction": "measured_unclassified",
+      "label": {
+       "conflict": false,
+       "n_labels": 1,
+       "statements": []
+      },
+      "measured": [
+       {
+        "assay_class": "SYN-BBB-CLASS-1",
+        "doc_keys": [
+         "D9"
+        ],
+        "n_documents": 1
+       }
+      ],
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    }
+   ],
+   "notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause. Exposure statements come from labels, measured values or models. They do not show benefit or safety in any person, and not stated does not mean a compound cannot reach the tissue.",
+   "resources": [
+    {
+     "licence_class": "A",
+     "name": "openfda_label",
+     "retrieved": "2026-12-23",
+     "version": "SYN-LABEL-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "admet_model",
+     "retrieved": "2026-12-23",
+     "version": "v_syn_1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_exposure"
+   },
+   "stage": "compound_exposure",
+   "status": "COMPLETED",
+   "tissue": {
+    "id": "SYN-UBERON-0001",
+    "label": "brain",
+    "supported": true
+   },
+   "view": "14a"
+  },
+  "14a_base": {
+   "asof": {
+    "mode": "none"
+   },
+   "compounds": [
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "coverage": [
+      {
+       "source": "label_pk",
+       "status": "ASSESSED"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+       "reason": "no_measured_row",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "reason": "higher_rung_answered",
+       "source": "predicted_bbb",
+       "status": "NOT_APPLICABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "label",
+      "calculated": {
+       "alogp": 2.1,
+       "hba": 3,
+       "hbd": 1,
+       "kind": "calculated",
+       "mw": 236.3,
+       "psa": 49.3,
+       "ro5_violations": 0,
+       "rtb": 4
+      },
+      "direction": "reach_stated",
+      "label": {
+       "conflict": false,
+       "n_labels": 2,
+       "statements": [
+        {
+         "class": "csf_level_stated",
+         "effective_time": "2024-03-01",
+         "offset": [
+          21,
+          115
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001A",
+         "species": "human"
+        },
+        {
+         "class": "crosses_stated",
+         "effective_time": "2024-03-01",
+         "offset": [
+          116,
+          157
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001A",
+         "species": "unstated"
+        },
+        {
+         "class": "csf_level_stated",
+         "effective_time": "2025-01-15",
+         "offset": [
+          0,
+          82
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001B",
+         "species": "human"
+        },
+        {
+         "class": "limited_penetration_stated",
+         "effective_time": "2025-01-15",
+         "offset": [
+          83,
+          147
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001B",
+         "species": "animal"
+        }
+       ]
+      },
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0002"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+       "reason": "no_us_label",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+       "reason": "no_measured_row",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "source": "predicted_bbb",
+       "status": "ASSESSED"
+      }
+     ],
+     "exposure": {
+      "basis": "predicted_only",
+      "calculated": {
+       "alogp": 3.2,
+       "hba": 8,
+       "hbd": 3,
+       "kind": "calculated",
+       "mw": 410.5,
+       "psa": 112.5,
+       "ro5_violations": 0,
+       "rtb": 7
+      },
+      "direction": "predicted_limited",
+      "predicted": {
+       "audit": {
+        "pin": "SYN-AUDIT-1",
+        "status": "passed"
+       },
+       "class": "BBB-",
+       "domain": {
+        "band": "0.50-0.70",
+        "max_sim": 0.62,
+        "served": true
+       },
+       "endpoint": "bbb",
+       "kind": "predicted",
+       "model": {
+        "name": "SYN-ADMET-MODEL",
+        "pin": "SYN-MODEL-PIN-1",
+        "version": "v_syn_1"
+       }
+      },
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0003"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+       "reason": "no_us_label",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+       "reason": "no_measured_row",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. The compound is too far from the audited training range. This is a gap in what was checked, not a finding.",
+       "reason": "out_of_domain",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "calculated_only",
+      "calculated": {
+       "alogp": 5.4,
+       "hba": 9,
+       "hbd": 4,
+       "kind": "calculated",
+       "mw": 512.6,
+       "psa": 140.1,
+       "ro5_violations": 2,
+       "rtb": 11
+      },
+      "direction": "not_stated",
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0004"
+     },
+     "coverage": [
+      {
+       "source": "label_pk",
+       "status": "ASSESSED"
+      },
+      {
+       "source": "measured_exposure",
+       "status": "ASSESSED"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "reason": "higher_rung_answered",
+       "source": "predicted_bbb",
+       "status": "NOT_APPLICABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "measured",
+      "calculated": {
+       "alogp": 1.7,
+       "hba": 5,
+       "hbd": 2,
+       "kind": "calculated",
+       "mw": 301.4,
+       "psa": 62.0,
+       "ro5_violations": 0,
+       "rtb": 5
+      },
+      "direction": "measured_unclassified",
+      "label": {
+       "conflict": false,
+       "n_labels": 1,
+       "statements": []
+      },
+      "measured": [
+       {
+        "assay_class": "SYN-BBB-CLASS-1",
+        "doc_keys": [
+         "D9"
+        ],
+        "n_documents": 1
+       }
+      ],
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    }
+   ],
+   "notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause. Exposure statements come from labels, measured values or models. They do not show benefit or safety in any person, and not stated does not mean a compound cannot reach the tissue.",
+   "resources": [
+    {
+     "licence_class": "A",
+     "name": "openfda_label",
+     "retrieved": "2026-12-23",
+     "version": "SYN-LABEL-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "admet_model",
+     "retrieved": "2026-12-23",
+     "version": "v_syn_1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_exposure"
+   },
+   "stage": "compound_exposure",
+   "status": "COMPLETED",
+   "tissue": {
+    "id": "SYN-UBERON-0001",
+    "label": "brain",
+    "supported": true
+   },
+   "view": "14a"
+  },
+  "14a_lane_off": {
+   "asof": {
+    "mode": "none"
+   },
+   "compounds": [
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "coverage": [
+      {
+       "source": "label_pk",
+       "status": "ASSESSED"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+       "reason": "share_alike_panel_off",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSED_LICENCE"
+      },
+      {
+       "message": "Not assessed: ChEMBL calculated properties. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+       "reason": "share_alike_panel_off",
+       "source": "calculated_properties",
+       "status": "NOT_ASSESSED_LICENCE"
+      },
+      {
+       "reason": "higher_rung_answered",
+       "source": "predicted_bbb",
+       "status": "NOT_APPLICABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "label",
+      "direction": "reach_stated",
+      "label": {
+       "conflict": false,
+       "n_labels": 2,
+       "statements": [
+        {
+         "class": "csf_level_stated",
+         "effective_time": "2024-03-01",
+         "offset": [
+          21,
+          115
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001A",
+         "species": "human"
+        },
+        {
+         "class": "crosses_stated",
+         "effective_time": "2024-03-01",
+         "offset": [
+          116,
+          157
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001A",
+         "species": "unstated"
+        },
+        {
+         "class": "csf_level_stated",
+         "effective_time": "2025-01-15",
+         "offset": [
+          0,
+          82
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001B",
+         "species": "human"
+        },
+        {
+         "class": "limited_penetration_stated",
+         "effective_time": "2025-01-15",
+         "offset": [
+          83,
+          147
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001B",
+         "species": "animal"
+        }
+       ]
+      },
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0002"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+       "reason": "no_us_label",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+       "reason": "share_alike_panel_off",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSED_LICENCE"
+      },
+      {
+       "message": "Not assessed: ChEMBL calculated properties. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+       "reason": "share_alike_panel_off",
+       "source": "calculated_properties",
+       "status": "NOT_ASSESSED_LICENCE"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+       "reason": "share_alike_panel_off",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSED_LICENCE"
+      }
+     ],
+     "exposure": {
+      "basis": "none",
+      "direction": "not_stated",
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0003"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+       "reason": "no_us_label",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+       "reason": "share_alike_panel_off",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSED_LICENCE"
+      },
+      {
+       "message": "Not assessed: ChEMBL calculated properties. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+       "reason": "share_alike_panel_off",
+       "source": "calculated_properties",
+       "status": "NOT_ASSESSED_LICENCE"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+       "reason": "share_alike_panel_off",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSED_LICENCE"
+      }
+     ],
+     "exposure": {
+      "basis": "none",
+      "direction": "not_stated",
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0004"
+     },
+     "coverage": [
+      {
+       "source": "label_pk",
+       "status": "ASSESSED"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+       "reason": "share_alike_panel_off",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSED_LICENCE"
+      },
+      {
+       "message": "Not assessed: ChEMBL calculated properties. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+       "reason": "share_alike_panel_off",
+       "source": "calculated_properties",
+       "status": "NOT_ASSESSED_LICENCE"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+       "reason": "share_alike_panel_off",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSED_LICENCE"
+      }
+     ],
+     "exposure": {
+      "basis": "none",
+      "direction": "not_stated",
+      "label": {
+       "conflict": false,
+       "n_labels": 1,
+       "statements": []
+      },
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    }
+   ],
+   "notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause. Exposure statements come from labels, measured values or models. They do not show benefit or safety in any person, and not stated does not mean a compound cannot reach the tissue.",
+   "resources": [
+    {
+     "licence_class": "A",
+     "name": "openfda_label",
+     "retrieved": "2026-12-23",
+     "version": "SYN-LABEL-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "admet_model",
+     "retrieved": "2026-12-23",
+     "version": "v_syn_1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_exposure"
+   },
+   "stage": "compound_exposure",
+   "status": "COMPLETED",
+   "tissue": {
+    "id": "SYN-UBERON-0001",
+    "label": "brain",
+    "supported": true
+   },
+   "view": "14a"
+  },
+  "14a_liver": {
+   "asof": {
+    "mode": "none"
+   },
+   "compounds": [
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL calculated properties. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "calculated_properties",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "none",
+      "direction": "not_stated",
+      "tissue": "liver"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0002"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL calculated properties. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "calculated_properties",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "none",
+      "direction": "not_stated",
+      "tissue": "liver"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0003"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL calculated properties. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "calculated_properties",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "none",
+      "direction": "not_stated",
+      "tissue": "liver"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0004"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL calculated properties. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "calculated_properties",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: predicted blood-brain barrier class. Only brain is supported in this version. This is a gap in what was checked, not a finding.",
+       "reason": "tissue_not_supported",
+       "source": "predicted_bbb",
+       "status": "NOT_ASSESSABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "none",
+      "direction": "not_stated",
+      "tissue": "liver"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    }
+   ],
+   "notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause. Exposure statements come from labels, measured values or models. They do not show benefit or safety in any person, and not stated does not mean a compound cannot reach the tissue.",
+   "resources": [
+    {
+     "licence_class": "A",
+     "name": "openfda_label",
+     "retrieved": "2026-12-23",
+     "version": "SYN-LABEL-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "admet_model",
+     "retrieved": "2026-12-23",
+     "version": "v_syn_1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_exposure"
+   },
+   "stage": "compound_exposure",
+   "status": "COMPLETED",
+   "tissue": {
+    "id": "SYN-UBERON-0002",
+    "label": "liver",
+    "supported": false
+   },
+   "view": "14a"
+  },
+  "14a_two_compounds": {
+   "asof": {
+    "mode": "none"
+   },
+   "compounds": [
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0001"
+     },
+     "coverage": [
+      {
+       "source": "label_pk",
+       "status": "ASSESSED"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+       "reason": "no_measured_row",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "reason": "higher_rung_answered",
+       "source": "predicted_bbb",
+       "status": "NOT_APPLICABLE"
+      }
+     ],
+     "exposure": {
+      "basis": "label",
+      "calculated": {
+       "alogp": 2.1,
+       "hba": 3,
+       "hbd": 1,
+       "kind": "calculated",
+       "mw": 236.3,
+       "psa": 49.3,
+       "ro5_violations": 0,
+       "rtb": 4
+      },
+      "direction": "reach_stated",
+      "label": {
+       "conflict": false,
+       "n_labels": 2,
+       "statements": [
+        {
+         "class": "csf_level_stated",
+         "effective_time": "2024-03-01",
+         "offset": [
+          21,
+          115
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001A",
+         "species": "human"
+        },
+        {
+         "class": "crosses_stated",
+         "effective_time": "2024-03-01",
+         "offset": [
+          116,
+          157
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001A",
+         "species": "unstated"
+        },
+        {
+         "class": "csf_level_stated",
+         "effective_time": "2025-01-15",
+         "offset": [
+          0,
+          82
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001B",
+         "species": "human"
+        },
+        {
+         "class": "limited_penetration_stated",
+         "effective_time": "2025-01-15",
+         "offset": [
+          83,
+          147
+         ],
+         "section": "pharmacokinetics",
+         "set_id": "SYN-SET-0001B",
+         "species": "animal"
+        }
+       ]
+      },
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    },
+    {
+     "compound": {
+      "parent_chembl": "SYN-CPD-0002"
+     },
+     "coverage": [
+      {
+       "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+       "reason": "no_us_label",
+       "source": "label_pk",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+       "reason": "no_measured_row",
+       "source": "measured_exposure",
+       "status": "NOT_ASSESSABLE"
+      },
+      {
+       "source": "calculated_properties",
+       "status": "ASSESSED"
+      },
+      {
+       "source": "predicted_bbb",
+       "status": "ASSESSED"
+      }
+     ],
+     "exposure": {
+      "basis": "predicted_only",
+      "calculated": {
+       "alogp": 3.2,
+       "hba": 8,
+       "hbd": 3,
+       "kind": "calculated",
+       "mw": 410.5,
+       "psa": 112.5,
+       "ro5_violations": 0,
+       "rtb": 7
+      },
+      "direction": "predicted_limited",
+      "predicted": {
+       "audit": {
+        "pin": "SYN-AUDIT-1",
+        "status": "passed"
+       },
+       "class": "BBB-",
+       "domain": {
+        "band": "0.50-0.70",
+        "max_sim": 0.62,
+        "served": true
+       },
+       "endpoint": "bbb",
+       "kind": "predicted",
+       "model": {
+        "name": "SYN-ADMET-MODEL",
+        "pin": "SYN-MODEL-PIN-1",
+        "version": "v_syn_1"
+       }
+      },
+      "tissue": "brain"
+     },
+     "flags": [],
+     "status": "COMPLETED"
+    }
+   ],
+   "notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause. Exposure statements come from labels, measured values or models. They do not show benefit or safety in any person, and not stated does not mean a compound cannot reach the tissue.",
+   "resources": [
+    {
+     "licence_class": "A",
+     "name": "openfda_label",
+     "retrieved": "2026-12-23",
+     "version": "SYN-LABEL-SNAPSHOT-1"
+    },
+    {
+     "licence_class": "C",
+     "name": "chembl",
+     "retrieved": "2026-12-23",
+     "version": "SYN-CHEMBL-RELEASE-1"
+    },
+    {
+     "licence_class": "D",
+     "name": "admet_model",
+     "retrieved": "2026-12-23",
+     "version": "v_syn_1"
+    }
+   ],
+   "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "compound_exposure"
+   },
+   "stage": "compound_exposure",
+   "statement": {
+    "code": "FEWER_THAN_THREE",
+    "text": "Fewer than three compounds were found. They are shown as records. They are not a ranking and not a treatment recommendation."
+   },
+   "status": "COMPLETED",
+   "tissue": {
+    "id": "SYN-UBERON-0001",
+    "label": "brain",
+    "supported": true
+   },
+   "view": "14a"
+  }
+ }
+}

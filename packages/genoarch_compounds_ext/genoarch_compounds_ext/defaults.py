@@ -103,7 +103,7 @@ class Settings:
 
     share_alike_panel: bool = False  # S11-D1, OD-017
     hazard_rule: str = "withhold"  # OD-023: "withhold" or "off"
-    platform_key: bool = False  # OD-016
+    platform_access: bool = False  # OD-016
     panel_signoff: Optional[str] = None  # OD-056: None means unsigned
     engine_shape: str = "one_engine_two_views"  # SB10-D1
     second_labeller: Optional[str] = None  # SB10-D2: None means no person is named
@@ -131,7 +131,7 @@ DEFAULTS = Settings()
 SETTING_DECISIONS: Dict[str, Tuple[str, ...]] = {
     "share_alike_panel": ("S11-D1", "OD-017"),
     "hazard_rule": ("OD-023",),
-    "platform_key": ("OD-016",),
+    "platform_access": ("OD-016",),
     "panel_signoff": ("OD-056",),
     "engine_shape": ("SB10-D1",),
     "second_labeller": ("SB10-D2",),
@@ -144,6 +144,33 @@ SETTING_DECISIONS: Dict[str, Tuple[str, ...]] = {
     "export_form": ("SB10-D10",),
     "drugcentral_ids": ("SB10-D11",),
 }
+
+
+# Values of a setting that this package builds. Another value of one of these settings names an alternative that is not built; it is refused, never guessed.
+BUILT_VALUES: Dict[str, Tuple[Any, ...]] = {
+    "platform_access": (False,),  # OD-016: the label rung reads supplied label records only
+    "engine_shape": ("one_engine_two_views",),  # SB10-D1
+    "language_model_lane": (False,),  # SB10-D3
+    "toxicity_in_12a": ("none",),  # SB10-D4: the contract has no toxicity field
+    "parent_release": ("r1_chembl_slice",),  # SB10-D7
+    "stage_pricing": ("single_amendment",),  # SB10-D8
+    "export_form": ("sidecar",),  # SB10-D10
+}
+
+
+class DecisionNotBuilt(ValueError):
+    """A setting names an alternative of an owner decision that this package does not build. The message names the setting and the decision ids only."""
+
+    def __init__(self, setting: str) -> None:
+        super().__init__(f"DECISION_NOT_BUILT: {setting} ({', '.join(SETTING_DECISIONS[setting])})")
+        self.setting = setting
+
+
+def require_built(settings: Settings) -> None:
+    """Raise `DecisionNotBuilt` when a setting holds a value that is not built (see `BUILT_VALUES`)."""
+    for name, allowed in BUILT_VALUES.items():
+        if getattr(settings, name) not in allowed:
+            raise DecisionNotBuilt(name)
 
 
 def assumed_ids(settings: Settings, used: Tuple[str, ...]) -> List[str]:

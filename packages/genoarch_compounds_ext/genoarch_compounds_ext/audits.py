@@ -15,7 +15,7 @@ from genoarch_compounds import vocab as base_vocab
 from genoarch_compounds.treatment_reports import audit_from_counts, extract_record, field_gate, wilson_lower
 
 from . import exposure, guard, vocab
-from .defaults import DEFAULTS, Settings, assumption_rows
+from .defaults import DEFAULTS, Settings, assumption_rows, require_built
 
 LEXICON_MIN_LOWER = 0.90  # SB10 AT-14a-1: the lower bound of class accuracy is at least 0.90
 SEED_RECALL_MIN = 0.80  # SB10 AT-11e-1: at least 0.80 of the seed disorders return one eligible report (the bound, not the point value, is reported)
@@ -50,6 +50,7 @@ def audit_extraction(
     settings: Settings = DEFAULTS,
 ) -> Dict[str, Any]:
     """SB10-08: per field, how many gold rows the extraction read as labelled, the Wilson lower bounds and the gate. Fields below the bound are withheld."""
+    require_built(settings)
     if not gold:
         raise ValueError("GOLD_SET_EMPTY")
     counts = {f: 0 for f in base_vocab.EXTRACTED_FIELDS}
@@ -137,6 +138,7 @@ def audit_label_lexicon(gold: Sequence[Mapping[str, Any]], settings: Settings = 
     The label states `UNREVIEWED` unless a second labeller is named (SB10-D2) and the sign-off (OD-056) is set; the result is a mechanics check, not an
     accuracy claim.
     """
+    require_built(settings)
     if not gold:
         raise ValueError("GOLD_SET_EMPTY")
     k_class = sum(1 for row in gold if exposure.classify_sentence(row["text"]) == row["expected_class"])

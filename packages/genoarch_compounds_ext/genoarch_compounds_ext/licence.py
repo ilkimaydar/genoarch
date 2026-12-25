@@ -180,7 +180,6 @@ def typed_negatives(
     names = list(resources)
     rows = [NegativeEvidence(claim="no_measured_actives", status=status, resources=names, as_of=as_of)]  # type: ignore[arg-type]
     if kept_rows:
-        # type: ignore[arg-type]
         rows += [NegativeEvidence(claim=f"no_measured_actives_{lane}", status="NOT_ASSESSED_ERROR", resources=names, as_of=as_of) for lane in errored]
     return rows
 

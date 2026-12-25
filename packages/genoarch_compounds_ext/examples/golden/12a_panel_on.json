@@ -1,0 +1,204 @@
+{
+ "output": {
+  "abstentions": [],
+  "asof": {
+   "mode": "none"
+  },
+  "compounds": [
+   {
+    "abstentions": [],
+    "calculated": {
+     "alogp": 2.1,
+     "hba": 3,
+     "hbd": 1,
+     "kind": "calculated",
+     "mw": 236.3,
+     "psa": 49.3,
+     "ro5_violations": 0,
+     "rtb": 4
+    },
+    "compound": {
+     "parent_chembl": "SYN-CPD-0001"
+    },
+    "predicted": [
+     {
+      "audit": {
+       "pin": "SYN-AUDIT-1",
+       "status": "passed"
+      },
+      "class": "BBB+",
+      "domain": {
+       "band": "0.70-1.00",
+       "max_sim": 0.88,
+       "served": true
+      },
+      "endpoint": "bbb",
+      "kind": "predicted",
+      "model": {
+       "name": "SYN-ADMET-MODEL",
+       "pin": "SYN-MODEL-PIN-1",
+       "version": "v_syn_1"
+      }
+     }
+    ]
+   },
+   {
+    "abstentions": [],
+    "calculated": {
+     "alogp": 3.2,
+     "hba": 8,
+     "hbd": 3,
+     "kind": "calculated",
+     "mw": 410.5,
+     "psa": 112.5,
+     "ro5_violations": 0,
+     "rtb": 7
+    },
+    "compound": {
+     "parent_chembl": "SYN-CPD-0002"
+    },
+    "predicted": [
+     {
+      "audit": {
+       "pin": "SYN-AUDIT-1",
+       "status": "passed"
+      },
+      "class": "BBB-",
+      "domain": {
+       "band": "0.50-0.70",
+       "max_sim": 0.62,
+       "served": true
+      },
+      "endpoint": "bbb",
+      "kind": "predicted",
+      "model": {
+       "name": "SYN-ADMET-MODEL",
+       "pin": "SYN-MODEL-PIN-1",
+       "version": "v_syn_1"
+      }
+     }
+    ]
+   },
+   {
+    "abstentions": [
+     {
+      "code": "ADMET_OUT_OF_DOMAIN",
+      "message": "SYN-CPD-0003 was not assessed for blood-brain barrier class: its closest training compound has similarity 0.22, and for that range the audit did not reach the serving rule (lower bound 0.12; 0.40 needed). A number would be a guess. Research use only.",
+      "resolves_with": [
+       {
+        "action": "published_measurement"
+       },
+       {
+        "action": "user_assay_table"
+       },
+       {
+        "action": "label_statement"
+       }
+      ],
+      "scope": "compound"
+     }
+    ],
+    "calculated": {
+     "alogp": 5.4,
+     "hba": 9,
+     "hbd": 4,
+     "kind": "calculated",
+     "mw": 512.6,
+     "psa": 140.1,
+     "ro5_violations": 2,
+     "rtb": 11
+    },
+    "compound": {
+     "parent_chembl": "SYN-CPD-0003"
+    },
+    "predicted": []
+   },
+   {
+    "abstentions": [],
+    "calculated": {
+     "alogp": 1.7,
+     "hba": 5,
+     "hbd": 2,
+     "kind": "calculated",
+     "mw": 301.4,
+     "psa": 62.0,
+     "ro5_violations": 0,
+     "rtb": 5
+    },
+    "compound": {
+     "parent_chembl": "SYN-CPD-0004"
+    },
+    "predicted": [
+     {
+      "audit": {
+       "pin": "SYN-AUDIT-1",
+       "status": "passed"
+      },
+      "class": "BBB+",
+      "domain": {
+       "band": "0.70-1.00",
+       "max_sim": 0.74,
+       "served": true
+      },
+      "endpoint": "bbb",
+      "kind": "predicted",
+      "model": {
+       "name": "SYN-ADMET-MODEL",
+       "pin": "SYN-MODEL-PIN-1",
+       "version": "v_syn_1"
+      }
+     }
+    ]
+   }
+  ],
+  "default_assumed": [
+   {
+    "assumed": "(a) one engine, two views, 12a after 14a",
+    "decision_id": "SB10-D1",
+    "label": "DEFAULT_ASSUMED"
+   },
+   {
+    "assumed": "(a) none; columns dropped in memory",
+    "decision_id": "SB10-D4",
+    "label": "DEFAULT_ASSUMED"
+   }
+  ],
+  "endpoints": [
+   {
+    "id": "bbb",
+    "status": "audited_served"
+   }
+  ],
+  "notice": "Research use only; not a treatment recommendation. These are calculated or predicted values, labelled as such; they are not measurements and not suggestions.",
+  "resources": [
+   {
+    "licence_class": "A",
+    "name": "openfda_label",
+    "retrieved": "2026-12-23",
+    "version": "SYN-LABEL-SNAPSHOT-1"
+   },
+   {
+    "licence_class": "C",
+    "name": "chembl",
+    "retrieved": "2026-12-23",
+    "version": "SYN-CHEMBL-RELEASE-1"
+   },
+   {
+    "licence_class": "D",
+    "name": "admet_model",
+    "retrieved": "2026-12-23",
+    "version": "v_syn_1"
+   }
+  ],
+  "risk_ledger": {
+   "alpha_spent": null,
+   "guarantee": "none",
+   "stage": "compound_exposure"
+  },
+  "stage": "compound_exposure",
+  "verdict": "completed",
+  "view": "12a"
+ },
+ "settings": "share_alike_panel on; prediction_lane on",
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}

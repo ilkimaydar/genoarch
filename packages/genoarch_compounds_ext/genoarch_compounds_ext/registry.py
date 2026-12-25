@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from genoarch_compounds import templates as base_templates
 
 from . import vocab
+from .defaults import DEFAULTS, Settings, require_built
 
 SPEC = "SPEC"
 PROPOSED = "PROPOSED"
@@ -198,13 +199,14 @@ def abstention12(code: str, scope: str, **values: object) -> Dict[str, Any]:
 DROPPED_RESOURCES = {vocab.STAGE_S11_A10: ("ctgov",)}  # S11 B1: "drop its ctgov resource"; the Step 15 trial lane owns trial retrieval (S11 section 1)
 
 
-def a10_stage_entries(prices: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
+def a10_stage_entries(prices: Optional[Dict[str, str]] = None, settings: Settings = DEFAULTS) -> List[Dict[str, Any]]:
     """The proposed A10 registry rows for stage 11 and the three SB10 stages. They stay proposals: owner decisions SB10-D8 and D53 (A10 contract changes).
 
     Stage 11 keeps A10's name and price (3 credits per gene, A10 stage table row 11) and loses `ctgov`. The prices of the three SB10 stages are the spec's own
     picks (SB10-D8): 11e and 12b free, 14a inside S14's two credits per compound with the prediction lane one more, 12a one per compound.
     Resource ids other than those A10 already uses are UNVERIFIED spellings.
     """
+    require_built(settings)
     cost = {
         vocab.STAGE_REPORTS: "free (inside S11's 3 credits per gene)",
         vocab.STAGE_PROFILE: "free",
