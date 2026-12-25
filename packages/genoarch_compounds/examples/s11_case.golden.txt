@@ -1,0 +1,11 @@
+Research use only; not a treatment recommendation. These are existing published records, not suggestions. They are grouped by evidence category, never by expected benefit, and say nothing about any person.
+S11 result for GENE_X (case SYN-001, as of 2022-01-01): decision ranked
+lanes: open=RAN share_alike=RAN graph=OFF_PARAM signature=OFF_PARAM
+  SYN-A    T1 documents=3 median_pchembl=7.8 direction=compatible max_phase=4 us=NDA000001
+  SYN-B    T1 documents=2 median_pchembl=7.0 direction=compatible max_phase=2
+  SYN-I    T3 documents=2 median_pchembl=6.9 direction=unknown max_phase=None
+  below floor (unranked): SYN-D documents=1 p_noise=0.537
+  excluded: SYN-C:direction_opposed, SYN-E:validity_flag, SYN-F:after_asof, SYN-G:not_a_measurement, SYN-H:variant_specific
+  context (unranked): SYN-J:T4
+  negative: no_measured_actives=PRESENT
+  stats: {"duplicate_rows_collapsed": 1, "rows_in": 14, "rows_kept": 10}

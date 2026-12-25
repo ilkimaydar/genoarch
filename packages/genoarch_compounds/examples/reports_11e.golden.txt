@@ -1,0 +1,10 @@
+Research use only; not a treatment recommendation. These are published reports, not suggestions. They are ordered by study design and size, never by outcome, and every extracted field is unconfirmed.
+11e reading list: verdict listed, as of 2024-06-30
+  SYN-PMID-0006  randomized_trial  n10_49     authors report: no_improvement_reported interventions: synthamide
+  SYN-PMID-0003  cohort_or_series  n10_49     authors report: no_improvement_reported interventions: synthamide
+  SYN-PMID-0002  cohort_or_series  n2_9       authors report: mixed                  interventions: fictazol
+  SYN-PMID-0001  case_report       n1         authors report: improvement_reported   interventions: synthamide
+  SYN-PMID-0005  case_report       n1         authors report: improvement_reported   interventions: fictazol
+  excluded: SYN-PMID-0004:after_cutoff, SYN-PMID-0008:review
+  withheld: 1 (HAZARD_WITHHELD)
+  trial pointers (opaque): SYN-NCT-0001
