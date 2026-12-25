@@ -1,0 +1,593 @@
+{
+ "$defs": {
+  "Header": {
+   "additionalProperties": false,
+   "properties": {
+    "ruo_notice": {
+     "title": "Ruo Notice",
+     "type": "string"
+    },
+    "report_kind": {
+     "const": "research_findings_report",
+     "title": "Report Kind",
+     "type": "string"
+    },
+    "fixed": {
+     "items": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object"
+     },
+     "title": "Fixed",
+     "type": "array"
+    },
+    "case_id": {
+     "title": "Case Id",
+     "type": "string"
+    },
+    "run_id": {
+     "title": "Run Id",
+     "type": "string"
+    },
+    "knowledge_asof": {
+     "title": "Knowledge Asof",
+     "type": "string"
+    },
+    "assembled_at": {
+     "title": "Assembled At",
+     "type": "string"
+    },
+    "assembler_version": {
+     "title": "Assembler Version",
+     "type": "string"
+    },
+    "layout": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Layout",
+     "type": "array"
+    },
+    "content_sha256": {
+     "pattern": "^sha256:[0-9a-f]{64}$",
+     "title": "Content Sha256",
+     "type": "string"
+    }
+   },
+   "required": [
+    "ruo_notice",
+    "report_kind",
+    "fixed",
+    "case_id",
+    "run_id",
+    "knowledge_asof",
+    "assembled_at",
+    "assembler_version",
+    "layout",
+    "content_sha256"
+   ],
+   "title": "Header",
+   "type": "object"
+  },
+  "Hypothesis": {
+   "additionalProperties": false,
+   "properties": {
+    "rank": {
+     "title": "Rank",
+     "type": "integer"
+    },
+    "disease_id": {
+     "title": "Disease Id",
+     "type": "string"
+    },
+    "gene_symbol": {
+     "title": "Gene Symbol",
+     "type": "string"
+    },
+    "variants": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Variants",
+     "type": "array"
+    },
+    "posterior": {
+     "$ref": "#/$defs/Measured"
+    },
+    "s06": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "S06"
+    },
+    "s07": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "S07"
+    }
+   },
+   "required": [
+    "rank",
+    "disease_id",
+    "gene_symbol",
+    "variants",
+    "posterior",
+    "s06",
+    "s07"
+   ],
+   "title": "Hypothesis",
+   "type": "object"
+  },
+  "Measured": {
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Value"
+    },
+    "unit": {
+     "title": "Unit",
+     "type": "string"
+    },
+    "prov": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Prov",
+     "type": "array"
+    },
+    "label": {
+     "enum": [
+      "calibrated_stratum",
+      "calibrated_marginal",
+      "uncalibrated",
+      "reported_by_source",
+      "derived"
+     ],
+     "title": "Label",
+     "type": "string"
+    }
+   },
+   "required": [
+    "value",
+    "unit",
+    "prov",
+    "label"
+   ],
+   "title": "Measured",
+   "type": "object"
+  },
+  "Nomenclature": {
+   "additionalProperties": false,
+   "properties": {
+    "printed": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Printed",
+     "type": "array"
+    },
+    "status": {
+     "enum": [
+      "validated",
+      "not_printed_unvalidated"
+     ],
+     "title": "Status",
+     "type": "string"
+    }
+   },
+   "required": [
+    "printed",
+    "status"
+   ],
+   "title": "Nomenclature",
+   "type": "object"
+  },
+  "PlatformAssessment": {
+   "additionalProperties": false,
+   "properties": {
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "points_tier": {
+     "title": "Points Tier",
+     "type": "string"
+    },
+    "call_status": {
+     "title": "Call Status",
+     "type": "string"
+    },
+    "points_total": {
+     "$ref": "#/$defs/Measured"
+    }
+   },
+   "required": [
+    "label",
+    "points_tier",
+    "call_status",
+    "points_total"
+   ],
+   "title": "PlatformAssessment",
+   "type": "object"
+  },
+  "Review": {
+   "additionalProperties": false,
+   "properties": {
+    "state": {
+     "enum": [
+      "live",
+      "stale",
+      "not_reviewed",
+      "needs_second_review"
+     ],
+     "title": "State",
+     "type": "string"
+    },
+    "decision": {
+     "anyOf": [
+      {
+       "enum": [
+        "candidate",
+        "rejected",
+        "unknown",
+        "contributory",
+        "causative"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Decision"
+    },
+    "acmg_class": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Acmg Class"
+    },
+    "reason_code": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Reason Code"
+    },
+    "reviewer_display": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Reviewer Display"
+    },
+    "decided_at": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Decided At"
+    },
+    "signoff_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Signoff Id"
+    },
+    "statement": {
+     "title": "Statement",
+     "type": "string"
+    }
+   },
+   "required": [
+    "state",
+    "statement"
+   ],
+   "title": "Review",
+   "type": "object"
+  },
+  "VariantRow": {
+   "additionalProperties": false,
+   "properties": {
+    "variant_id": {
+     "title": "Variant Id",
+     "type": "string"
+    },
+    "gene": {
+     "title": "Gene",
+     "type": "string"
+    },
+    "coordinates": {
+     "title": "Coordinates",
+     "type": "string"
+    },
+    "nomenclature": {
+     "$ref": "#/$defs/Nomenclature"
+    },
+    "platform_assessment": {
+     "$ref": "#/$defs/PlatformAssessment"
+    },
+    "investigator_review": {
+     "$ref": "#/$defs/Review"
+    },
+    "evidence_sha256": {
+     "pattern": "^sha256:[0-9a-f]{64}$",
+     "title": "Evidence Sha256",
+     "type": "string"
+    }
+   },
+   "required": [
+    "variant_id",
+    "gene",
+    "coordinates",
+    "nomenclature",
+    "platform_assessment",
+    "investigator_review",
+    "evidence_sha256"
+   ],
+   "title": "VariantRow",
+   "type": "object"
+  },
+  "Verdict": {
+   "additionalProperties": false,
+   "properties": {
+    "status": {
+     "enum": [
+      "answered",
+      "candidate",
+      "abstained"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "answer_withheld": {
+     "title": "Answer Withheld",
+     "type": "boolean"
+    },
+    "rule": {
+     "const": "monotone_downgrade_v1",
+     "title": "Rule",
+     "type": "string"
+    },
+    "message": {
+     "title": "Message",
+     "type": "string"
+    },
+    "downgraded_by": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Downgraded By"
+    },
+    "supports": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "title": "Supports",
+     "type": "array"
+    },
+    "caveats": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "title": "Caveats",
+     "type": "array"
+    },
+    "carry_forward": {
+     "items": {
+      "type": "integer"
+     },
+     "title": "Carry Forward",
+     "type": "array"
+    },
+    "s08_routing_status": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "S08 Routing Status"
+    },
+    "composed_guarantee": {
+     "const": "none_claimed",
+     "title": "Composed Guarantee",
+     "type": "string"
+    },
+    "resolving_evidence": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "title": "Resolving Evidence",
+     "type": "array"
+    }
+   },
+   "required": [
+    "status",
+    "answer_withheld",
+    "rule",
+    "message",
+    "downgraded_by",
+    "supports",
+    "caveats",
+    "carry_forward",
+    "s08_routing_status",
+    "composed_guarantee",
+    "resolving_evidence"
+   ],
+   "title": "Verdict",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "header": {
+   "$ref": "#/$defs/Header"
+  },
+  "verdict": {
+   "$ref": "#/$defs/Verdict"
+  },
+  "hypotheses": {
+   "items": {
+    "$ref": "#/$defs/Hypothesis"
+   },
+   "title": "Hypotheses",
+   "type": "array"
+  },
+  "variants": {
+   "items": {
+    "$ref": "#/$defs/VariantRow"
+   },
+   "title": "Variants",
+   "type": "array"
+  },
+  "investigator_review_summary": {
+   "additionalProperties": {
+    "type": "integer"
+   },
+   "title": "Investigator Review Summary",
+   "type": "object"
+  },
+  "signoff_log": {
+   "items": {
+    "additionalProperties": true,
+    "type": "object"
+   },
+   "title": "Signoff Log",
+   "type": "array"
+  },
+  "coverage": {
+   "additionalProperties": true,
+   "title": "Coverage",
+   "type": "object"
+  },
+  "secondary_findings": {
+   "additionalProperties": true,
+   "title": "Secondary Findings",
+   "type": "object"
+  },
+  "cascade": {
+   "additionalProperties": true,
+   "title": "Cascade",
+   "type": "object"
+  },
+  "abstention_ledger": {
+   "items": {
+    "additionalProperties": true,
+    "type": "object"
+   },
+   "title": "Abstention Ledger",
+   "type": "array"
+  },
+  "unverified_register": {
+   "items": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "type": "object"
+   },
+   "title": "Unverified Register",
+   "type": "array"
+  },
+  "methods": {
+   "additionalProperties": true,
+   "title": "Methods",
+   "type": "object"
+  },
+  "pins": {
+   "items": {
+    "additionalProperties": true,
+    "type": "object"
+   },
+   "title": "Pins",
+   "type": "array"
+  },
+  "exports": {
+   "additionalProperties": true,
+   "title": "Exports",
+   "type": "object"
+  }
+ },
+ "required": [
+  "header",
+  "verdict",
+  "hypotheses",
+  "variants",
+  "investigator_review_summary",
+  "signoff_log",
+  "coverage",
+  "secondary_findings",
+  "cascade",
+  "abstention_ledger",
+  "unverified_register",
+  "methods",
+  "pins",
+  "exports"
+ ],
+ "title": "Report",
+ "type": "object"
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Research findings report viewer (preview) - Genoarch</title>
+<meta name="description" content="Preview of the research findings report viewer: shows one synthetic report with its claims, evidence references, limits, abstentions and sign-off state. Nothing here calls a server. Research use only.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 28V15a9 9 0 0 1 18 0v13' fill='none' stroke='%2314171a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/report.css">
+</head>
+<body class="rp-page">
+<a class="skip" href="#rp-main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">Genoarch</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#analyze">Analyze</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#literature">Literature</a>
+      <a href="report.html" aria-current="page">Report viewer</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#legal">Legal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="rp-main" tabindex="-1">
+  <noscript><p class="status error">This page needs JavaScript: the report is read from a data file embedded in the page and drawn by a script. It makes no network request. Research use only.</p></noscript>
+  <p id="rp-printhead" class="rp-printhead">RESEARCH USE ONLY. Research findings report. Not for clinical use. Not a medical device. Not for diagnosis.</p>
+  <h1 id="rp-h1">Research findings report viewer</h1>
+  <p class="rp-ruo" id="rp-ruo">Research use only. A research findings report is not a clinical or laboratory report and must not be used for any decision about care. No diagnosis is asserted.</p>
+  <p class="rp-banner" role="note" id="rp-preview">Preview. This page shows one SYNTHETIC example report by default. It is connected to nothing, makes no network request and stores nothing.</p>
+  <p class="meta"><a href="#rp-report-start">Skip to the report</a></p>
+  <section class="rp-controls" aria-labelledby="rp-open-h">
+    <h2 id="rp-open-h">Open a report</h2>
+    <p id="rp-source" class="rp-source">Source: the embedded SYNTHETIC example report.</p>
+    <p><label for="rp-file">Open a report file (JSON) from this computer</label></p>
+    <p><input type="file" id="rp-file" accept="application/json,.json" aria-describedby="rp-file-help"></p>
+    <p id="rp-file-help" class="meta">The file is read in this browser tab only. Nothing is uploaded, saved or sent. A report is shown only if it passes the checks below; otherwise nothing from it is shown. The largest file opened is 2,000,000 bytes.</p>
+    <p><button type="button" class="rp-btn" id="rp-reset">Show the embedded example again</button></p>
+    <p id="rp-open-status" class="meta"></p>
+  </section>
+  <section class="rp-checksbox" aria-labelledby="rp-checks-h">
+    <h2 id="rp-checks-h">Viewer checks</h2>
+    <div id="rp-checks"></div>
+  </section>
+  <div id="rp-report-start" tabindex="-1"></div>
+  <div id="rp-body"></div>
+</main>
+
+<div id="rp-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<footer class="footer">
+  <div class="inner">
+    <p class="ruo-footer">Research use only. Not a medical device. Not for diagnosis.</p>
+    <p class="meta">Preview. Connected to nothing.</p>
+  </div>
+</footer>
+<script src="js/report_data.js"></script>
+<script src="js/report_view.js"></script>
+</body>
+</html>
