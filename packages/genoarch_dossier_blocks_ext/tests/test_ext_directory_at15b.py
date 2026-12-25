@@ -134,3 +134,15 @@ def test_a_duplicate_id_is_found_and_findings_never_carry_values():
 def test_the_terms_ledger_from_a_link_out_file_marks_read_only_with_a_date(data):
     ledger = directory.terms_ledger_from_linkout(data.sources["curated"])
     assert ledger.state("curated:SYNTH-REG-001") == "read" and ledger.state("curated:SYNTH-REG-002") == "not_read"
+
+
+def test_the_default_sample_is_exactly_twenty_rows_when_the_block_has_more(block15b):
+    """VER23-009: SB12 section 8.2 asks for 20 rows; the constant is pinned to the number in the spec, not to itself."""
+    rows = [r.model_copy(update={"item_key": f"{r.item_key}#{i}"}) for i in range(3) for r in block15b.rows]
+    assert len(rows) == 27
+    big = block15b.model_copy(update={"rows": rows})
+    sample = at15b.transcription_sample(big)
+    assert len(sample) == 20 and len({row.item_key for row in sample}) == 20
+    exactly = block15b.model_copy(update={"rows": rows[:20]})
+    assert len(at15b.transcription_sample(exactly)) == 20
+    assert len(at15b.transcription_sample(block15b.model_copy(update={"rows": rows[:19]}))) == 19
