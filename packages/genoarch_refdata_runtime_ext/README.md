@@ -103,6 +103,7 @@ Each choice lives in one place: `decisions.Settings` (a frozen dataclass). One t
 3. SF5 4.2 gives class U for unread terms; the shipped `genoarch_resources` register holds single-row classes (gnomAD C, HPA B, PanelApp and the UCSC chain D). This package follows SF5 and fails closed; the register stays the register's (IFC04 TH08 and TH09).
 4. `genoarch_schema` and `genoarch_dag` each define a `StageStatus` enum with equal values; the WES table in the CSV and `WES_STATE_TABLE` agree row for row (tested).
 5. The seed registry gives no `genome_build` field on coordinate-bearing rows (ClinVar, gnomAD); `coordinate_build_issues` flags them.
+6. SF5 section 7 says to back off 2, 4, 8, 16 seconds on a rate limit (Ensembl, UCSC 429, NCBI 3/s); SF6 section 4.3 says a 429 halves the rate, recovery is additive and `Retry-After` overrides. `limiter` follows SF6 section 4.3 and holds no fixed 2, 4, 8, 16 second schedule: a 429 without `Retry-After` only halves the rate (`tests/test_limiter_rule.py`). Whether the SF5 schedule is meant for the oracle path is UNVERIFIED and open. Adding it needs a choice about how it meets `BLOCK_AFTER_429` (three answers in a row engage the kill switch, so a fourth step of 16 seconds would not run) (VER20-06).
 
 ## UNVERIFIED
 
