@@ -57,8 +57,11 @@ def test_rows_with_too_many_missing_values_are_dropped_with_a_reason():
 
 def test_the_missing_value_cut_off_is_a_labelled_pick():
     assert MIN_OBSERVED_FRACTION == 0.5
-    lane, _ = build_protein_lane(protein([call("c1", seen=6, of=10)]), min_observed=0.7)
-    assert lane.rows == []
+    kept_lane, kept = build_protein_lane(protein([call("c1", seen=6, of=10)]))
+    assert kept.used == ("c1",) and [r.candidate_id for r in kept_lane.rows] == ["c1"]  # 0.6 observed passes the default cut-off of 0.5
+    lane, report = build_protein_lane(protein([call("c1", seen=6, of=10)]), min_observed=0.7)
+    # the same call is dropped at 0.7; no row remains, so the lane abstains with a reason instead of being built empty (VER21-018, test_protein_lane_no_rows.py)
+    assert lane is None and report.used == () and [d[0] for d in report.dropped] == ["c1"] and report.status == "abstained"
 
 
 def test_a_small_reference_abstains_as_out_of_domain():
