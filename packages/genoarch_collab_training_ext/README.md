@@ -100,10 +100,10 @@ kind C SYNTH-0101: lint problems 0, vcf digest f74b3afa0f79
   gallery under A_only: refused
   external spiker: NOT_RUN
 
-audit rows: 4, chain head 71c5d90b05b3
+audit rows: 5, chain head e5377fd80792
 ```
 
-Reading it: the panel stays private until the terms are recorded as read (that record is an assertion, the platform cannot check it); the run stamp is `curated_input`; the
+Reading it: the panel stays private until the terms are recorded as read (that record is an assertion, the platform cannot check it; it writes one `panel.terms_read` audit row of ids and the licence class, and the exported file then says `licence_status terms_read (the owner's statement, not checked)` while the stored version keeps `unverified`); the run stamp is `curated_input`; the
 node file is marked as a test and nothing was sent; the mail draft is logged as prepared and never as sent; the kind C case is refused by the default gallery because the
 default is kind A only.
 

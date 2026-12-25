@@ -135,7 +135,8 @@ class PanelVersion(StrictModel):
 
 
 class TermsReadRecord(StrictModel):
-    """A person's statement that the terms of an imported panel were read, with the licence class they found. An assertion: the platform cannot check it."""
+    """A person's statement that the terms of an imported panel were read, with the licence class they found. An assertion: the platform cannot check it.
+    Each statement is also a `panel.terms_read` audit row (ids and the class, no text)."""
 
     panel_id: Id
     n: Annotated[int, Field(ge=1)]
@@ -223,7 +224,8 @@ def panel_leaks(payload: Any, versions: Iterable[PanelVersion]) -> list[str]:
 
 
 class PanelStore:
-    """Append-only panel versions for one workspace. `audit` receives a `panel.publish` row (ids and hashes only) before each version is stored.
+    """Append-only panel versions for one workspace. `audit` receives a `panel.publish` row (ids and hashes only) before each version is stored, and a
+    `panel.terms_read` row (ids and the licence class, no text) for each statement that the terms of an imported panel were read.
 
     `scope_id` is the id written in the audit row's case field: SL08 2.2 says every table carries `case_id`, but `PanelVersion` has no case field, so the
     workspace
@@ -324,8 +326,29 @@ class PanelStore:
             record = TermsReadRecord(panel_id=panel_id, n=n, licence_class=parsed.value, recorded_by=actor, session_id=session.session_id, at=at)
         except ValueError:
             return Outcome(False, "BAD_LICENCE_CLASS", "The licence class is not one of the register's classes.")
+        try:
+            self._audit.append(
+                "panel.terms_read",
+                actor=actor,
+                case_id=self._scope,
+                at=at,
+                detail={"panel_id": panel_id, "n": n, "licence_class": parsed.value},
+            )
+        except AuditRejected:
+            return Outcome(False, "BAD_PANEL", "The statement was refused: an id or a time is not in the allowed form.")
         self._terms[(panel_id, n)] = record
         return Outcome(True, "OK", "Recorded as your statement; the platform cannot check it.", record=record)
+
+    def licence_status(self, panel_id: str, n: int) -> Optional[str]:
+        """The licence state of a version as this workspace holds it: `lab_authored`, `unverified`, or `terms_read` once the owner has recorded that the
+        terms of an imported panel were read (a statement the platform cannot check). The stored version is immutable and keeps its own value; None if there
+        is no such version."""
+        version = self.get(panel_id, n)
+        if version is None:
+            return None
+        if version.source.type == "imported" and (panel_id, n) in self._terms:
+            return "terms_read"
+        return version.source.licence_status
 
     def release_state(self, panel_id: str, n: int) -> Outcome:
         """Whether a panel version may leave the workspace. `ok` False carries the code: `PANEL_PRIVATE_TERMS_NOT_READ` or `PANEL_LICENCE_RESTRICTED`."""
@@ -348,10 +371,11 @@ class PanelStore:
         if not allowed_out.ok:
             return allowed_out
         version = allowed_out.record
+        statement = " (the owner's statement, not checked)" if self.licence_status(panel_id, n) == "terms_read" else ""
         lines = [
             RUO_NOTICE,
             f"# panel {version.panel_id} version {version.n} kind {version.kind} hash {version.content_sha256}",
-            f"# source {version.source.type} licence_status {version.source.licence_status}",
+            f"# source {version.source.type} licence_status {self.licence_status(panel_id, n)}{statement}",
             "hgnc_symbol",
             *version.symbols(),
         ]

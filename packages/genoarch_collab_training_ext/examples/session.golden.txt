@@ -27,4 +27,4 @@ kind C SYNTH-0101: lint problems 0, vcf digest f74b3afa0f79
   gallery under A_only: refused
   external spiker: NOT_RUN
 
-audit rows: 4, chain head 71c5d90b05b3
+audit rows: 5, chain head e5377fd80792

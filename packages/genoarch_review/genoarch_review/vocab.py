@@ -90,6 +90,7 @@ ACTIONS_AUDIT = (
     "match.import",
     "match.triage",
     "panel.publish",
+    "panel.terms_read",  # my pick (UNVERIFIED): the owner's statement that the terms of an imported panel were read (VER24-IMP81-003)
     # my picks for the F2-owned rows L8 also writes
     "share.grant",
     "share.revoke",
