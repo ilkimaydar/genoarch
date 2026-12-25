@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-variants-ext"
+version = "0.1.0"
+description = "Genoarch Step 2 leftovers (S02 T-04, T-07, T-13, T-15 and SB1-01, 06, 09, 10, 11, 15) built under the specs' recommended defaults on synthetic fixtures (research use only)"
+requires-python = ">=3.10"
+dependencies = [
+    "genoarch-variants>=0.1.0",
+    "genoarch-schema>=0.1.0",
+    "genoarch-prov>=0.1.0",
+    "genoarch-resources>=0.1.0",
+    "genoarch-interop>=0.1.0",
+    "genoarch-gov>=0.1.0",
+    "genoarch-privacy>=0.1.0",
+    "genoarch-report>=0.1.0",
+    "pydantic>=2.5",
+]  # the genoarch packages are in-repository (packages/); the tests find them through conftest.py without installing
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_variants_ext*"]
