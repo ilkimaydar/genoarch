@@ -165,4 +165,6 @@ def test_the_two_spec_lists_that_must_agree_do_agree_today():
 
 
 def test_every_picks_table_default_is_json_clean():
-    json.dumps({k: dict(v) if hasattr(v, "items") else v for k, v in vars(DEFAULT_PICKS).items()}, default=str)
+    """No `default=` hook: a hook turns any object into text, so a value that is not JSON could never fail this test (VER18-033)."""
+    dumped = json.dumps({k: dict(v) if hasattr(v, "items") else v for k, v in vars(DEFAULT_PICKS).items()})
+    assert json.loads(dumped)["no_disease_text"] == "no disease linked"
