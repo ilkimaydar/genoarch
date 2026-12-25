@@ -1,9 +1,10 @@
 """R15 pins for the two database lists and the id cap of the NCBI adapters (rows PIN15-connectors-030, -031 and -024).
 
-`DATABASES` is the set of NCBI databases that esearch and esummary accept (PubMed and ClinVar); `EFETCH_DATABASES` is the set that efetch accepts (PubMed
-only, because the efetch request for ClinVar is not built and is flagged UNVERIFIED in the adapter). The refusal text lists the allowed names, and
-`require_choice` says in its docstring that it never repeats the rejected value. The old suite matches only the start of that text, so an extra allowed name
-went unseen. These tests compare the whole text and refuse a name that is outside the lists. No request is sent; the adapters only build requests here.
+`DATABASES` is the set of NCBI databases that esearch and esummary accept (PubMed and ClinVar; the name of the old test says the same). `EFETCH_DATABASES` is
+the set that efetch accepts (PubMed only: the package README lists ClinVar efetch among the things it does not cover, and the adapter flags it UNVERIFIED).
+The refusal text lists the allowed names, and `require_choice` says in its docstring that it never repeats the rejected value. The old suite matches only the
+start of that text, so an extra allowed name went unseen. These tests compare the whole text and refuse names outside the lists. No request is sent; the
+adapters only build requests here.
 """
 
 from __future__ import annotations
