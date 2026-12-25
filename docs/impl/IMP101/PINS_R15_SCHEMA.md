@@ -47,8 +47,10 @@ owner or spec decision, not a bug.
 
 ## Rows not touched
 
-- OWNER_ROW: VER12-011 (register row OWN05-236), U142 (OWN05-185), U241 (OWN05-078); all three open in batch 1.
-- EDIT_ELSEWHERE: U143, U148, U194, U200, U279 are NOT_DONE with the reason "INT12A not finished" (its done file did not exist when checked); nothing is proposed.
+- OWNER_ROW from the pool: VER12-011 (register row OWN05-236), U142 (OWN05-185), U241 (OWN05-078); all three open in batch 1.
+- EDIT_ELSEWHERE, read after INT12A finished (its applied table names none of these five): U148 is OWNER_ROW OWN05-195 (INT12A's skipped table says so too); U200 is OWNER_ROW OWN05-131
+  and U279 is OWNER_ROW OWN05-028 (both found by a script search of the owner register; INT12A's tables do not name them); U194 is NOT_DONE (INT12A: larger than a fix, a move of a public
+  contract across packages); U143 is NOT_DONE with proposed text in `PATCH_NOTES.md` section 3 (no register row; a choice between the SX1 text and the schema).
 - VER26-002 and VER26-011 concern other packages; none lies in this one.
 
 ## Repeat the proof
