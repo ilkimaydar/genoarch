@@ -32,7 +32,7 @@ class S09ShapeError(ValueError):
 class _Upstream(BaseModel):
     """Base for upstream objects: immutable, unknown keys kept so that the digest covers them."""
 
-    model_config = ConfigDict(frozen=True, extra="allow")
+    model_config = ConfigDict(hide_input_in_errors=True, frozen=True, extra="allow")
 
 
 class S09Conditional(_Upstream):

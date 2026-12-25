@@ -23,7 +23,7 @@ from .vocab import DOCUMENT_POINTER_IDS, DOCUMENT_UNVERIFIED
 class RegulatoryRow(BaseModel):
     """One table row as this step reads it."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(hide_input_in_errors=True, frozen=True, extra="forbid")
 
     id: Token
     recorded_at: IsoDate
@@ -34,7 +34,7 @@ class RegulatoryRow(BaseModel):
 class RegulatoryTable(BaseModel):
     """The dated regulatory table: a version, an optional pin id, and its rows."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(hide_input_in_errors=True, frozen=True, extra="forbid")
 
     table_version: Token
     pin: Optional[int] = None

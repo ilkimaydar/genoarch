@@ -78,14 +78,28 @@ class RequestRejected(ValueError):
 
 
 class _M(BaseModel):
-    """Base for every S18 model: immutable, unknown fields refused."""
+    """Base for every S18 model: immutable, unknown fields refused, and a validation error never repeats the value that failed (VER16-12)."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(hide_input_in_errors=True, frozen=True, extra="forbid")
+
+
+def _safe_path(loc: tuple[Any, ...], kind: str) -> str:
+    """The field path of one error without any caller-typed name (S18 section 5: an unknown field's name is never logged).
+
+    For an unknown field the last part of the path is its name, so only the parent path is kept; for a dictionary key that failed its pattern pydantic puts the
+    key itself before the `[key]` marker, and it is replaced by `*`. An empty parent path reads `(root)`.
+    """
+    parts = [str(part) for part in loc]
+    if kind == "extra_forbidden":
+        parts = parts[:-1]
+    if "[key]" in parts[1:]:
+        parts[parts.index("[key]", 1) - 1] = "*"
+    return "/".join(parts) or "(root)"
 
 
 def reject_message(error: ValidationError) -> str:
-    """Paths and error types only, so a rejected value (which could hold an identifier) is never echoed."""
-    return "; ".join(f"{'/'.join(str(part) for part in item['loc'])}: {item['type']}" for item in error.errors())
+    """Paths and error types only, so a rejected value, an unknown field's name or a bad dictionary key (each could hold an identifier) is never echoed."""
+    return "; ".join(f"{_safe_path(item['loc'], item['type'])}: {item['type']}" for item in error.errors())
 
 
 # ----------------------------------------------------------------------------------------------------------------------------------------

@@ -122,6 +122,6 @@ off-sequence notes) needs the A9 review (`templates.OWN_TEXTS`). The wording lin
 
 ## Tests
 
-`pytest packages/genoarch_landscape` runs 176 tests on Python 3.12 and 3.13 (25 to 40 s); every test refuses sockets. The spec's reference validator runs in isolated mode, all 21 of its
+`pytest packages/genoarch_landscape` runs 184 tests on Python 3.12 and 3.13 (25 to 40 s); every test refuses sockets. The spec's reference validator runs in isolated mode, all 21 of its
 broken copies are rejected by both the spec schema and these models, and differential tests compare each rule with `s21_rules.py` over grids of inputs. Lint:
 ruff 0.4.0 and 0.17.8 clean (line length 160; rules E, F, W, I).

@@ -9,6 +9,7 @@ import sys
 import textwrap
 from pathlib import Path
 
+import pytest
 from genoarch_landscape_ext.audit import scan_emitted
 from genoarch_landscape_ext.defaults import DECISIONS
 
@@ -68,9 +69,27 @@ def test_no_email_key_proxy_host_or_workspace_path_in_any_file():
     assert hits == []
 
 
+def parse_as_3_10(text):
+    """The one place that names the oldest supported syntax level; the check after the next test proves that it refuses newer syntax (VER23-020)."""
+    return ast.parse(text, feature_version=(3, 10))
+
+
 def test_the_library_parses_as_python_3_10():
-    for path in sorted(LIBRARY.glob("*.py")) + sorted((PACKAGE_DIR / "tests").glob("*.py")):
-        ast.parse(path.read_text(encoding="utf-8"), feature_version=(3, 10))
+    paths = sorted(LIBRARY.glob("*.py")) + sorted((PACKAGE_DIR / "tests").glob("*.py"))
+    modules = [parse_as_3_10(path.read_text(encoding="utf-8")) for path in paths]
+    assert len(modules) == len(paths)
+    assert len(list(LIBRARY.glob("*.py"))) >= 15  # the library modules were really found (15 when this test was written)
+    assert all(isinstance(module, ast.Module) for module in modules)
+
+
+@pytest.mark.parametrize(
+    "source",
+    ["type Alias = int\n", "try:\n    pass\nexcept* ValueError:\n    pass\n", "def f[T](x: T) -> T:\n    return x\n"],
+    ids=["type_statement_3_12", "except_star_3_11", "type_parameters_3_12"],
+)
+def test_the_3_10_check_refuses_syntax_of_a_later_version(source):
+    with pytest.raises(SyntaxError):
+        parse_as_3_10(source)
 
 
 def test_the_library_imports_no_network_module_directly():
