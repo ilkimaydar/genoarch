@@ -359,6 +359,23 @@ test("coded ids of the platform's own PED samples are refused with the allowed f
   assert.ok(!p.text("#pd-import-msg").includes("SYN-P"));
 });
 
+test("a read that folded values says how many under the box, and a text above the limit is refused with the limit (VER24-IMP77-003)", () => {
+  const p = boot();
+  p.$("#pd-attest").checked = true;
+  p.$("#pd-import-text").value = "FAM1 S1 0 0 1 <img-src-x>\n";
+  p.click("#pd-import-go");
+  assert.equal(p.text("#pd-import-msg"), "Read 1 people. 1 phenotype value was not recognised and is read as status unknown. Choose the proband to finish.");
+  assert.equal(p.$("#pd-import-msg").getAttribute("data-state"), "ok");
+  assert.ok(!p.doc.body.textContent.includes("img-src"), "the typed value is nowhere on the page");
+  const q = boot();
+  q.$("#pd-attest").checked = true;
+  q.$("#pd-import-text").value = "FAM1 S1 0 0 1 2 " + "y".repeat(200000) + "\n";
+  q.click("#pd-import-go");
+  assert.equal(rowsOf(q).length, 0);
+  assert.equal(q.text("#pd-import-msg"), "Nothing was loaded. 1 reason: E_PED_TOO_LONG: the text is longer than this page reads (at most 20000 characters).");
+  assert.equal(q.$("#pd-import-msg").getAttribute("data-state"), "refused");
+});
+
 test("markup typed into the PED box is never turned into elements", () => {
   const p = boot();
   p.$("#pd-attest").checked = true;

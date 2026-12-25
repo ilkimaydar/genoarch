@@ -302,6 +302,33 @@ test("an import refused for the shape of its ids names the allowed form in words
   assert.deepEqual(P.importPed("FAM1 S1 0 0 1 2\nFAM1 S1 0 0 1 2\n").errors.map((x) => [x.code, x.importHint]), [["E_DUPLICATE_ID", undefined]]);
 });
 
+// VER24-IMP77-003: the reader folds what it does not recognise to unknown (as the package does); the page says how many values it folded, with counts only, and refuses a text above a stated size.
+test("importPed says how many values it read as unknown and how many extra columns it ignored, with counts and never with values (VER24-IMP77-003)", () => {
+  const r = P.importPed("FAM1 S1 0 0 1 <img-src-x>\nFAM1 S2 S1 0 7 2 extra1 extra2\nFAM1 S3 S1 0 2 -9\n");
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.notes, [
+    "1 sex value was not recognised and is read as not stated.",
+    "1 phenotype value was not recognised and is read as status unknown.",
+    "1 row had more than six columns; the extra columns were ignored.",
+  ]);
+  assert.ok(!JSON.stringify(r.notes).includes("img") && !JSON.stringify(r.notes).includes("extra1"));
+  assert.deepEqual(P.importPed("FAM1 S1 0 0 9 9\nFAM1 S2 S1 0 8 8\n").notes, ["2 sex values were not recognised and are read as not stated.", "2 phenotype values were not recognised and are read as status unknown."]);
+  assert.deepEqual(P.importPed(P.DEMO.ped_text).notes, []);
+});
+
+test("importPed refuses a text above the reading limit by code and limit, reads one exactly at the limit, and never echoes it (VER24-IMP77-003)", () => {
+  assert.equal(P.PED_TEXT_LIMIT, 20000);
+  const row = "FAM1 S1 0 0 1 2\n";
+  const text = "#" + "x".repeat(P.PED_TEXT_LIMIT - row.length - 2) + "\n" + row;
+  assert.equal(text.length, P.PED_TEXT_LIMIT);
+  assert.equal(P.importPed(text).ok, true);
+  const r = P.importPed(text + "\n");
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.errors.map((e) => [e.code, e.message, e.where]), [["E_PED_TOO_LONG", "the text is longer than this page reads (at most 20000 characters)", ""]]);
+  assert.ok(!JSON.stringify(r).includes("xxxx"));
+  assert.equal(P.importPed("FAM1 S1 0 0 1 2 " + "y".repeat(200000) + "\n").ok, false, "a 200 KB line is refused");
+});
+
 test("PED text that looks like markup is only ever text: it is refused as an id shape and nothing of it comes back", () => {
   const evil = "<img-src-x-onerror-run>";
   const r = P.importPed("FAM1 " + evil + " 0 0 1 2\n");
