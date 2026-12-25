@@ -38,7 +38,7 @@ FORBIDDEN_STEMS = (
 class Strict(BaseModel):
     """Immutable model that refuses unknown fields; the base of every contract model in this package."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid", str_strip_whitespace=True, populate_by_name=True)
+    model_config = ConfigDict(frozen=True, extra="forbid", str_strip_whitespace=True, populate_by_name=True, hide_input_in_errors=True)
 
 
 class ResolveItem(Strict):
