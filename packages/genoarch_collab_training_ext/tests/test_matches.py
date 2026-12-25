@@ -48,6 +48,26 @@ def test_parse_refuses_with_a_code_and_no_echo(text, code):
     assert items == [] and bad is not None and bad.code == code and "high" not in bad.message
 
 
+@pytest.mark.parametrize(
+    ("text", "code"),
+    [
+        ('{"results":[{"patient":{"id":"x"},"score":{"patient":NaN}}]}', "REPLY_BAD_RESULT"),
+        ('{"results":[{"patient":{"id":"x"},"score":{"patient":1e999}}]}', "REPLY_BAD_RESULT"),
+        ('{"results":[{"patient":{"id":"x","features":[{"id":"HP:0000001","observed":Infinity}]}}]}', "REPLY_BAD_RESULT"),
+        ('{"results":[{"patient":{"id":"x","features":' + "[" * 3000 + "]" * 3000 + "}}]}", "REPLY_BAD_RESULT"),
+        ("[" * 100000 + "]" * 100000, "REPLY_NOT_JSON"),
+    ],
+)
+def test_a_reply_a_reader_cannot_canonicalise_is_a_refusal_not_an_exception(text, code):
+    """VER24: a number that is not finite or an absurd nesting used to escape as ValueError or RecursionError; the import must refuse with a code."""
+    items, bad = parse_reply(text)
+    assert items == [] and bad is not None and bad.code == code and not bad.ok
+    book_, audit = book()
+    outcome = book_.import_matches(text, **IMPORT)
+    assert outcome.code == code and book_.records() == ()
+    assert len(audit) == 0
+
+
 def test_import_stores_records_with_a_digest_of_the_remote_id_and_an_audit_row():
     matches, audit = book()
     out = matches.import_matches(reply_text(), **IMPORT)

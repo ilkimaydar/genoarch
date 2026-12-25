@@ -109,7 +109,7 @@ def parse_reply(text: str) -> tuple[list[dict[str, Any]], Optional[Outcome]]:
     """
     try:
         body = json.loads(text)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, RecursionError):  # RecursionError: a valid but absurdly deep nest of arrays
         return [], _refuse("REPLY_NOT_JSON", "The pasted reply is not JSON, so it was not read.")
     results = body.get("results") if isinstance(body, dict) else None
     if not isinstance(results, list) or not results or len(results) > _MAX_RESULTS:
@@ -131,9 +131,13 @@ def parse_reply(text: str) -> tuple[list[dict[str, Any]], Optional[Outcome]]:
         ):
             return [], _refuse("REPLY_BAD_RESULT", "A result has a features list, a genomic feature list or a score of the wrong kind.")
         test = patient.get("test")
+        try:
+            payload_digest = sha256_hex(result)
+        except (ValueError, RecursionError):  # a number that is not finite (NaN, Infinity, 1e999) or nesting deeper than the canonical form allows
+            return [], _refuse("REPLY_BAD_RESULT", "A result holds a number that is not finite or is nested too deeply, so the reply was not read.")
         items.append(
             {
-                "payload_sha256": sha256_hex(result),
+                "payload_sha256": payload_digest,
                 "patient_ref_digest": sha256_hex({"patient_id": pid}),
                 "feature_count": len(features),
                 "genomic_feature_count": len(genomic),
