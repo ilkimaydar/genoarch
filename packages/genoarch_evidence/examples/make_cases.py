@@ -7,20 +7,23 @@ every file says so in its `_synthetic` header.
 
 import json
 from pathlib import Path
+from typing import Any, Optional, Sequence
 
 HEADER = "SYNTHETIC, not a real person. Invented values for a worked example; not a real variant, gene, patient or measurement. Research use only."
 VID = "12-100000100-G-A"
 RARE = {"dataset": "gnomad_r4", "state": "RARE_RESOLVED", "pm2_eligible": True, "ba1_candidate": False, "bs1_candidate": False}
 
 
-def variant(vid=VID, consequence="missense_variant", scores=None, freq=RARE, **vep):
+def variant(
+    vid: str = VID, consequence: str = "missense_variant", scores: Optional[dict[str, float]] = None, freq: Optional[dict[str, Any]] = RARE, **vep: Any
+) -> dict[str, Any]:
     block = {"id": vid, "vep": {"gene": "GENE_B", "consequence": consequence, **vep}, "scores": scores or {}}
     if freq is not None:
         block["freq"] = freq
     return block
 
 
-def item(code, strength, citation="pmid:1000001", **extra):
+def item(code: str, strength: str, citation: str = "pmid:1000001", **extra: Any) -> dict[str, Any]:
     return {
         "variant": VID,
         "code": code,
@@ -33,7 +36,7 @@ def item(code, strength, citation="pmid:1000001", **extra):
     }
 
 
-def case(case_id, note, variants, user_evidence=(), **more):
+def case(case_id: str, note: str, variants: Sequence[dict[str, Any]], user_evidence: Sequence[dict[str, Any]] = (), **more: Any) -> dict[str, Any]:
     params = {"primary_predictor": "alphamissense", "second_predictor": "esm1b", "licence_mode": "open_only", **more.pop("params", {})}
     return {
         "_synthetic": HEADER,
