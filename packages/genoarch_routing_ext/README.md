@@ -10,8 +10,8 @@ or a licence reading. It composes by import (`genoarch_routing`, `genoarch_schem
 ## What is built, and under which default
 
 Each row below is built under the specification's recommended default and every output carries a `default_assumed` entry with the label `DEFAULT_ASSUMED` and the
-decision id. The owner has not decided any of them. The choice lives in one frozen settings object (module `settings`); a test per object shows that another
-value changes the output.
+decision id; a policy that holds another value reads `CALLER_SET` instead. The owner has not decided any of them. The choice lives in one frozen settings object
+(module `settings`); a test per object shows that another value changes the output.
 
 | Task | Module | Label and decision id | Default (settings object) | Not built |
 | --- | --- | --- | --- | --- |

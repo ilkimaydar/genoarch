@@ -1,33 +1,45 @@
 """The choices that the specifications leave to the owner, each in one named settings object (R13 brief item 9).
 
 Every object below holds ONE owner decision. Its default is the specification's recommended default; the decision ids are the ones the specifications or the
-decision register (DEC01) use. A task built under a default stamps `default_note(...)` into its output, with the label `DEFAULT_ASSUMED`. The owner has not
-decided any of them. A test per object shows that another value changes the output.
+decision register (DEC01) use. A task built under a default stamps `default_note(...)` into its output, with the label `DEFAULT_ASSUMED`; once the caller
+holds a value other than the default the label reads `CALLER_SET`, as in the sibling packages (VER22-007). The owner has not decided any of them. A test per
+object shows that another value changes the output.
 
 Where the specifications name no decision id, the id is written `NO_ID` plus the task, and the note says UNVERIFIED.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from typing import Any, ClassVar, Dict, Tuple
 
 from genoarch_routing.common import RoutingError
 
 DEFAULT_ASSUMED = "DEFAULT_ASSUMED"
+CALLER_SET = "CALLER_SET"
 UNVERIFIED = "UNVERIFIED"
 
 
-def default_note(task_id: str, decision_ids: Tuple[str, ...], choice: str, source: str) -> Dict[str, Any]:
-    """The label that every output built under a recommended default carries: task, decision ids, the choice taken and where the default is written."""
+def default_note(task_id: str, decision_ids: Tuple[str, ...], choice: str, source: str, *, label: str = DEFAULT_ASSUMED) -> Dict[str, Any]:
+    """The label that every output built under a recommended default carries: task, decision ids, the choice taken and where the default is written.
+    `label` is `DEFAULT_ASSUMED` for the default and `CALLER_SET` when the caller chose another value."""
     return {
-        "label": DEFAULT_ASSUMED,
+        "label": label,
         "task_id": task_id,
         "decision_ids": list(decision_ids),
         "choice": choice,
         "source": source,
         "owner_decision": "not made",
     }
+
+
+def _label_of(policy: Any) -> str:
+    """`DEFAULT_ASSUMED` while every field of the policy holds the default of its class, `CALLER_SET` once the caller chose another value."""
+    return DEFAULT_ASSUMED if all(getattr(policy, f.name) == f.default for f in fields(policy)) else CALLER_SET
+
+
+def _note(policy: Any, task_id: str, choice: str, source: str) -> Dict[str, Any]:
+    return default_note(task_id, policy.decision_ids, choice, source, label=_label_of(policy))
 
 
 def _check(value: str, allowed: Tuple[str, ...], name: str) -> None:
@@ -52,8 +64,8 @@ class AttestationPolicy:
         return self.ROLES[self.who_may_attest]
 
     def note(self, task_id: str = "S08-02") -> Dict[str, Any]:
-        return default_note(
-            task_id, self.decision_ids, "attestation by " + self.who_may_attest, "DEC01 OD-048 option A; wording review by counsel and IRB is pending"
+        return _note(
+            self, task_id, "attestation by " + self.who_may_attest, "DEC01 OD-048 option A; wording review by counsel and IRB is pending"
         )
 
 
@@ -75,9 +87,9 @@ class AlertPolicy:
         _check(self.digest_cadence, ("iso_week",), "digest_cadence")
 
     def note(self, task_id: str = "S08-10") -> Dict[str, Any]:
-        return default_note(
+        return _note(
+            self,
             task_id,
-            self.decision_ids,
             "channel " + self.channel + ", digest per " + self.digest_cadence,
             "S08 section 2 (watch.notify default) and section 4.6; email provider and DPA: UNVERIFIED",
         )
@@ -96,7 +108,7 @@ class CuratorPolicy:
             if self.sop_version_recorded_by_person is None
             else "a person recorded the SOP version they apply"
         )
-        return default_note(task_id, self.decision_ids, choice, "S08 section 4.5 and backlog 11 (LICENCE); fixture only")
+        return _note(self, task_id, choice, "S08 section 4.5 and backlog 11 (LICENCE); fixture only")
 
 
 @dataclass(frozen=True)
@@ -112,8 +124,8 @@ class WithdrawalPolicy:
         _check(self.note_mode, self.OPTIONS, "note_mode")
 
     def note(self, task_id: str = "S08-14") -> Dict[str, Any]:
-        return default_note(
-            task_id, self.decision_ids, self.note_mode, "DEC01 OD-144 option A now, option B after counsel (OD-013); every text is a draft pending legal review"
+        return _note(
+            self, task_id, self.note_mode, "DEC01 OD-144 option A now, option B after counsel (OD-013); every text is a draft pending legal review"
         )
 
 
@@ -130,7 +142,7 @@ class TargetPolicy:
         _check(self.targets, self.OPTIONS, "targets")
 
     def note(self, task_id: str) -> Dict[str, Any]:
-        return default_note(task_id, self.decision_ids, self.targets, "SB7 section 10, SB7-D1 default")
+        return _note(self, task_id, self.targets, "SB7 section 10, SB7-D1 default")
 
 
 @dataclass(frozen=True)
@@ -150,7 +162,7 @@ class ScopePolicy:
         return self.SCOPE_OF[self.option]
 
     def note(self, task_id: str) -> Dict[str, Any]:
-        return default_note(task_id, self.decision_ids, self.option + " (scope " + self.required_scope + ")", "SB7 section 10, SB7-D2 default")
+        return _note(self, task_id, self.option + " (scope " + self.required_scope + ")", "SB7 section 10, SB7-D2 default")
 
 
 @dataclass(frozen=True)
@@ -165,7 +177,7 @@ class ClassSourcePolicy:
         _check(self.source, self.OPTIONS, "source")
 
     def note(self, task_id: str) -> Dict[str, Any]:
-        return default_note(task_id, self.decision_ids, self.source, "SB7 section 10, SB7-D3 default (D-S17-7 read as the owner's releases only)")
+        return _note(self, task_id, self.source, "SB7 section 10, SB7-D3 default (D-S17-7 read as the owner's releases only)")
 
 
 @dataclass(frozen=True)
@@ -185,7 +197,7 @@ class CohortPolicy:
         _check(self.locality, self.OPTIONS, "locality")
 
     def note(self, task_id: str) -> Dict[str, Any]:
-        return default_note(task_id, self.decision_ids, self.locality, "SB7 section 10, SB7-D4 default (read the tool LICENSE files first)")
+        return _note(self, task_id, self.locality, "SB7 section 10, SB7-D4 default (read the tool LICENSE files first)")
 
 
 @dataclass(frozen=True)
@@ -199,7 +211,7 @@ class ImporterPolicy:
         choice = (
             "tool LICENSE files read by a person (recorded, not checked here)" if self.tool_licences_read_by_person else "tool LICENSE files unread: UNVERIFIED"
         )
-        return default_note(task_id, self.decision_ids, choice, "SB7 sections 3 and 10 (LICENCE); tables only, tools run in a separate process")
+        return _note(self, task_id, choice, "SB7 sections 3 and 10 (LICENCE); tables only, tools run in a separate process")
 
 
 @dataclass(frozen=True)
@@ -214,7 +226,7 @@ class WorksheetPolicy:
         _check(self.model, self.OPTIONS, "model")
 
     def note(self, task_id: str = "SB7-13") -> Dict[str, Any]:
-        return default_note(task_id, self.decision_ids, self.model, "SB7 section 10, SB7-D6 default")
+        return _note(self, task_id, self.model, "SB7 section 10, SB7-D6 default")
 
 
 @dataclass(frozen=True)
@@ -229,7 +241,7 @@ class ReclassPolicy:
         _check(self.release_slice, self.OPTIONS, "release_slice")
 
     def note(self, task_id: str = "SB7-17") -> Dict[str, Any]:
-        return default_note(task_id, self.decision_ids, self.release_slice, "SB7 section 10, SB7-D7 default")
+        return _note(self, task_id, self.release_slice, "SB7 section 10, SB7-D7 default")
 
 
 DEFAULT_ATTESTATION = AttestationPolicy()
