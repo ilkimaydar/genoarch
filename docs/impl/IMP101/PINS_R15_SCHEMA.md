@@ -17,8 +17,8 @@ stayed green, writing a test that fails under the flip. The base suite is 1,178 
 | PIN15-schema-005 | `ETHICS_BASES` (governance.py, 212) | which legal bases count as an ethics basis in INV-02 to INV-05 | first and last of the four members dropped | green: 1,178 passed, 4 skipped | 11 | PINNED |
 
 New files: `packages/genoarch_schema/tests/test_pins_r15_case.py` (19 tests) and `test_pins_r15_governance.py` (11 tests). `PROOF_LOG.txt` beside this file holds every flip as a
-diff line with the last lines of each run (all steps ran once on the committed tree). Each test docstring says what the value means and that no source lists it, so a change is an
-owner or spec decision, not a bug.
+diff line with the last lines of each run (all steps ran once on the committed tree). Each test docstring says what the value means and either that no source lists it (the stems and the bases) or where
+a source says it (the boundary test cites the README rules table and its owner-decision line), so a change is an owner or spec decision, not a bug.
 
 ## Why a row is not pinned
 
