@@ -115,13 +115,13 @@ def t3_measurement(report: T3Report, pins: Optional[Mapping[str, str]] = None) -
             pins=pins_out,
             note=f"{len(report.unreplayed)} of {seen} T3 cases could not be replayed (no replay function)",
         )
-    if len(report.outcomes) < report.cohort_size:
+    if len(report.outcomes) < max(report.cohort_size, 1):  # VER20-59-1: a cohort of 0 or less must not turn "0 of 0 replays identical" into a PASS
         return Measurement(
             criterion_id=CRITERION_ID,
             status="NOT_RUN",
             reason_code="NOT_RUN",
             pins=pins_out,
-            note=f"{len(report.outcomes)} T3 cases supplied; the criterion needs {report.cohort_size}",
+            note=f"{len(report.outcomes)} T3 cases supplied; the criterion needs {max(report.cohort_size, 1)}",
         )
     return Measurement(
         criterion_id=CRITERION_ID, status="PASS", measured=f"{report.identical_count} of {len(report.outcomes)} replays identical", pins=pins_out

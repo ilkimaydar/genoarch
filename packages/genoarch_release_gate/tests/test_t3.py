@@ -141,3 +141,12 @@ def test_causes_follow_the_integrity_and_a_mismatch_means_hold():
     assert golden_diff([result], unattributed).changed_unattributed == 1
     assert golden_diff([result], attribute_cases(["SYN-A"], DELTA, "reproduced")).changed_attributed == 1
     assert attribute_cases(["SYN-A"], None, "reproduced") == {"SYN-A": "unattributable"}
+
+
+@pytest.mark.parametrize("cohort_size", [0, -5])
+def test_a_cohort_of_zero_or_less_with_no_replay_is_not_a_pass(cohort_size):
+    # VER20-59-1: before the fix this gave PASS "0 of 0 replays identical".
+    m = t3_measurement(run_t3([], same, cohort_size=cohort_size))
+    assert m.status == "NOT_RUN" and m.measured is None
+    m = t3_measurement(run_t3(CASES, same, cohort_size=cohort_size))
+    assert m.status == "PASS" and m.measured == f"{len(CASES)} of {len(CASES)} replays identical"
