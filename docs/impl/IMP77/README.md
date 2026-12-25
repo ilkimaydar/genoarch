@@ -66,5 +66,8 @@ paragraph, among them the Pedigree list; one change is proposed in the patch not
 ## What it does not do
 
 No canvas or drag-and-drop editor, no name, date, age or free text, no genotype columns, no segregation, no risk figure, no export, no storage, no network. No claim about accuracy or use in care.
-Symbols follow common pedigree drawing practice; **UNVERIFIED** against a published standard here. The intake suggestion mapping is **UNVERIFIED** and needs the S19 owner to confirm it. Only Node 22 and jsdom were used:
-no real browser, Firefox, Safari, screen reader or axe run was made for this page.
+Symbols follow common pedigree drawing practice; **UNVERIFIED** against a published standard here. The intake suggestion mapping is **UNVERIFIED** and needs the S19 owner to confirm it.
+
+## How it was checked
+
+Node 22 and jsdom run the pure, DOM and join tests. One run in Chrome for Testing 159 (a scratch script kept outside the repository, loopback only, SYNTHETIC family only) loaded this page and the intake page at 1280 and 320 px: no console message, no policy violation, no request except the page's own files, no sideways scroll, a visible focus ring on the first 14 tab stops, and axe-core 4.14.1 found no violation on either page (for this page it marked the contrast of the SVG labels as needing review; the Python test measures those colour pairs instead). Not done: Firefox, Safari, a real screen reader, a genuine forced-colours rendering, a pass by a second agent.

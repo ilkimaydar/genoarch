@@ -627,7 +627,7 @@
         else g.appendChild(sv("polygon", { points: [p.x + "," + (p.y - R - 4), (p.x + R + 4) + "," + p.y, p.x + "," + (p.y + R + 4), (p.x - R - 4) + "," + p.y].join(" "), class: cls }));
         if (n.status === "?") g.appendChild(sv("text", { x: p.x, y: p.y + 5, class: "pd-mark", "text-anchor": "middle" }, "?"));
         g.appendChild(sv("text", { x: p.x, y: p.y + R + 18, class: "pd-label", "text-anchor": "middle" }, n.id));
-        if (n.proband) g.appendChild(sv("text", { x: p.x, y: p.y - R - 8, class: "pd-label pd-proband-label", "text-anchor": "middle" }, "proband"));
+        if (n.proband) g.appendChild(sv("text", { x: p.x, y: p.y + R + 32, class: "pd-label pd-proband-label", "text-anchor": "middle" }, "proband")); // below the id: above the symbol runs the line from the parents
         svg.appendChild(g);
       });
       layout.nodes.forEach(function (n) {
