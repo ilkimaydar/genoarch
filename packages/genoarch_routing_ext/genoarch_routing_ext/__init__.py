@@ -34,6 +34,7 @@ from .settings import (
     WorksheetPolicy,
     default_note,
 )
+from .shims import S01SimilarityTables, S03Hit, S16KinshipPair, S19ReportedVariants, SL08MatchRecord
 from .tool_importers import import_table, summarise
 from .withdrawal import apply_withdrawal, data_sharing_notice, render_text, withdrawal_guide
 
@@ -49,6 +50,11 @@ __all__ = [
     "CuratorPolicy",
     "ImporterPolicy",
     "ReclassPolicy",
+    "S01SimilarityTables",
+    "S03Hit",
+    "S16KinshipPair",
+    "S19ReportedVariants",
+    "SL08MatchRecord",
     "ScopePolicy",
     "TargetPolicy",
     "WithdrawalPolicy",

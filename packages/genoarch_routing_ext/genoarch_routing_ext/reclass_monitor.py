@@ -35,6 +35,7 @@ from genoarch_routing.triggers import detect_reclassifications
 
 from .common_ext import ext_output, opaque_id
 from .settings import DEFAULT_RECLASS, ReclassPolicy
+from .shims import S19ReportedVariants
 
 _KEY = re.compile(KEY_PATTERN) if isinstance(KEY_PATTERN, str) else KEY_PATTERN
 
@@ -62,7 +63,7 @@ def _ref(variant: str) -> str:
 
 
 def monitor(
-    signed: Mapping[str, str],
+    signed: S19ReportedVariants,
     releases: Sequence[Mapping[str, Any]],
     *,
     case_id: str,

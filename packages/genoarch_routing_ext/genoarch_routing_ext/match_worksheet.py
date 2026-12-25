@@ -27,6 +27,7 @@ from genoarch_routing.matches import NODE_SCORE_NOTE, missing_fields, percentile
 
 from .common_ext import ext_output
 from .settings import DEFAULT_WORKSHEET, WorksheetPolicy
+from .shims import SL08MatchRecord
 
 NULL_SIZE = 2000  # SB7 section 4 8g, "my pick"
 IMPORT_KEYS = ("match_id", "node", "genes", "hpo", "inheritance", "variant_same", "inheritance_consistent", "payload_sha256", "node_score")
@@ -96,7 +97,7 @@ def completeness(match: Mapping[str, Any]) -> int:
 
 def worksheet(
     export: Mapping[str, Any],
-    matches: Sequence[Mapping[str, Any]],
+    matches: Sequence[SL08MatchRecord],
     *,
     query_hpo: Sequence[str],
     ic: Mapping[str, float],

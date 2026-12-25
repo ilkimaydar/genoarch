@@ -13,19 +13,19 @@ Each row below is built under the specification's recommended default and every 
 decision id. The owner has not decided any of them. The choice lives in one frozen settings object (module `settings`); a test per object shows that another
 value changes the output.
 
-| Task | Module | Decision id | Default (settings object) | Not built |
+| Task | Module | Label and decision id | Default (settings object) | Not built |
 | --- | --- | --- | --- | --- |
-| S08 task 2, attestation store | `attestation_store` | D-S08-1, OD-048 | the signed-in investigator attests (`AttestationPolicy`) | counsel and IRB review of the wording |
-| S08 task 10, alert notices | `alerts` | none named (UNVERIFIED) | in-app notice, email only as a draft (`AlertPolicy`) | delivery: no email provider or DPA |
-| S08 task 11, curator worksheet | `curator` | none named (LICENCE, UNVERIFIED) | blank worksheet, SOP unread (`CuratorPolicy`) | any score, tier or class |
-| S08 task 14, withdrawal drafts | `withdrawal` | OD-144, OD-013 | mark by the user's word and notify (`WithdrawalPolicy`) | counsel-approved wording |
-| SB7-03, ClinVar table | `clinvar_table` | SB7-D1, SB7-D2, SB7-D3 | template from a fixture, class copied from a sign-off (`ClassSourcePolicy`) | the real template (UNVERIFIED) |
-| SB7-04, deposit gates | `deposit_gates` | SB7-D1, SB7-D2 | ClinVar only, new scope `repository_deposit` (`TargetPolicy`, `ScopePolicy`) | any submission |
-| SB7-06, archive checklists | `archive_checklists` | SB7-D1 | held until a person records reading the terms | field lists (UNVERIFIED) |
-| SB7-07, cohort intake | `cohort_intake` | SB7-D4 | local, single account (`CohortPolicy`) | hosted pooling |
-| SB7-09, tool tables | `tool_importers` | SB7-D4 | tables only, columns are placeholders (`ImporterPolicy`) | running any tool |
-| SB7-13, match worksheet | `match_worksheet` | SB7-D6 | one folded record per reply (`WorksheetPolicy`) | the SL08 record (shim) |
-| SB7-17, reclassification monitor | `reclass_monitor` | SB7-D7 | release slice R2 (`ReclassPolicy`) | a release feed |
+| S08 task 2, attestation store | `attestation_store` | DEFAULT_ASSUMED D-S08-1, OD-048 | the signed-in investigator attests (`AttestationPolicy`) | counsel and IRB review of the wording |
+| S08 task 10, alert notices | `alerts` | DEFAULT_ASSUMED, no id named (UNVERIFIED) | in-app notice, email only as a draft (`AlertPolicy`) | delivery: no email provider or DPA |
+| S08 task 11, curator worksheet | `curator` | DEFAULT_ASSUMED, no id named (LICENCE, UNVERIFIED) | blank worksheet, SOP unread (`CuratorPolicy`) | any score, tier or class |
+| S08 task 14, withdrawal drafts | `withdrawal` | DEFAULT_ASSUMED OD-144, OD-013 | mark by the user's word and notify (`WithdrawalPolicy`) | counsel-approved wording |
+| SB7-03, ClinVar table | `clinvar_table` | DEFAULT_ASSUMED SB7-D1, SB7-D2, SB7-D3 | template from a fixture, class copied from a sign-off (`ClassSourcePolicy`) | the real template (UNVERIFIED) |
+| SB7-04, deposit gates | `deposit_gates` | DEFAULT_ASSUMED SB7-D1, SB7-D2 | ClinVar only, new scope `repository_deposit` (`TargetPolicy`, `ScopePolicy`) | any submission |
+| SB7-06, archive checklists | `archive_checklists` | DEFAULT_ASSUMED SB7-D1 | held until a person records reading the terms | field lists (UNVERIFIED) |
+| SB7-07, cohort intake | `cohort_intake` | DEFAULT_ASSUMED SB7-D4 | local, single account (`CohortPolicy`) | hosted pooling |
+| SB7-09, tool tables | `tool_importers` | DEFAULT_ASSUMED SB7-D4 | tables only, columns are placeholders (`ImporterPolicy`) | running any tool |
+| SB7-13, match worksheet | `match_worksheet` | DEFAULT_ASSUMED SB7-D6 | one folded record per reply (`WorksheetPolicy`) | the SL08 record (shim) |
+| SB7-17, reclassification monitor | `reclass_monitor` | DEFAULT_ASSUMED SB7-D7 | release slice R2 (`ReclassPolicy`) | a release feed |
 
 SB7-10 (the evidence ledger) was already built in `genoarch_routing` and is not repeated.
 
@@ -120,15 +120,16 @@ attestation and marks exports by the user's word, with the warning that shared d
 
 ## Integration shims
 
-These stand in for outputs of other steps that are not in the repository in a usable shape. They are local models or plain dicts, named after the stage.
+These stand in for outputs of other steps that are not in the repository in a usable shape. They are type hints named after the stage (module `shims`); the
+functions that take them check their own input. The report lists them in a table of the same name.
 
 | Shim | Stands in for | Where |
 | --- | --- | --- |
-| a case's `hits` (de novo, filters passed) | the S03 output; "qualifying" is an IMP66 reading | `cohort_intake` |
-| kinship pairs (`a`, `b`, `kinship`) | the S16 and Step 2 relatedness rows | `cohort_intake` |
-| injected `ic` and `ancestors` tables, `S01Similarity` | a pairwise Resnik call that `genoarch_phenotyping` does not ship | `match_worksheet` |
-| the reply record (SL08 task 15 `MatchRecord`) | its shape is not in the repository (UNVERIFIED) | `match_worksheet` |
-| the S19 reported-variants mapping | `{variant id: signed class}` | `reclass_monitor` |
+| `S03Hit` (de novo, filters passed) | the S03 output; "qualifying" is an IMP66 reading | `cohort_intake` |
+| `S16KinshipPair` (`a`, `b`, `kinship`) | the S16 and Step 2 relatedness rows | `cohort_intake` |
+| `S01SimilarityTables` (`ic`, `ancestors`) | a pairwise Resnik call that `genoarch_phenotyping` does not ship | `match_worksheet` |
+| `SL08MatchRecord` | the SL08 task 15 reply record; its shape is not in the repository (UNVERIFIED) | `match_worksheet` |
+| `S19ReportedVariants` | `{variant id: signed class}` | `reclass_monitor` |
 | ClinVar release tables | a release feed (not built) | `reclass_monitor` |
 | the template record | SB7-01, a person's task | `clinvar_table` |
 | `from_s17_signoff` | the real S17 `SignOff` has no gene, so the caller names it | `deposit_gates` |

@@ -24,11 +24,12 @@ from genoarch_routing.common import RoutingError, seal
 
 from .common_ext import ext_output
 from .settings import DEFAULT_COHORT, CohortPolicy
+from .shims import S03Hit, S16KinshipPair
 
 SKIP_NOTE = "hosted pooling needs a consent registry (G01-002) and counsel and conflicts with A9; it is not built"
 
 
-def qualifying_hits(hits: Sequence[Mapping[str, Any]]) -> List[Dict[str, str]]:
+def qualifying_hits(hits: Sequence[S03Hit]) -> List[Dict[str, str]]:
     """The `qualifying` list of 8e for one case: hits that are de novo calls and passed the S03 filters (IMP66
     reading, UNVERIFIED), as `{gene_symbol, kind}`."""
     out = []
@@ -40,7 +41,7 @@ def qualifying_hits(hits: Sequence[Mapping[str, Any]]) -> List[Dict[str, str]]:
     return out
 
 
-def related_pairs(pairs: Sequence[Mapping[str, Any]], included: Sequence[str], policy: CohortPolicy = DEFAULT_COHORT) -> List[Dict[str, Any]]:
+def related_pairs(pairs: Sequence[S16KinshipPair], included: Sequence[str], policy: CohortPolicy = DEFAULT_COHORT) -> List[Dict[str, Any]]:
     """Pairs of included cases whose kinship falls in one of the policy's degree classes: `{a, b, class}` sorted.
 
     A pair with a case that is not in the included list is ignored (a family that was left out is not flagged). A kinship that is not a number is refused.
@@ -63,7 +64,7 @@ def related_pairs(pairs: Sequence[Mapping[str, Any]], included: Sequence[str], p
 def intake(
     cohort_id: str,
     cases: Sequence[Mapping[str, Any]],
-    kinship_pairs: Sequence[Mapping[str, Any]],
+    kinship_pairs: Sequence[S16KinshipPair],
     *,
     expected_per_family: Mapping[str, float],
     params: Mapping[str, Any],
@@ -112,7 +113,7 @@ def intake(
 def run_intake_and_test(
     cohort_id: str,
     cases: Sequence[Mapping[str, Any]],
-    kinship_pairs: Sequence[Mapping[str, Any]],
+    kinship_pairs: Sequence[S16KinshipPair],
     *,
     expected_per_family: Mapping[str, float],
     params: Mapping[str, Any],
