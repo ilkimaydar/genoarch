@@ -108,6 +108,8 @@ Known limits, each pinned by a test:
   (`test_an_image_name_that_starts_with_a_dash_is_refused_because_docker_would_read_it_as_a_flag`), and it does NOT refuse other flags such as `-v`, `--cap-add` or `--pid`.
   An allow list of the flags the companion needs is the proposed fix (VER20-19) and is not built, because the list of flags is a design choice. Nothing in this package
   runs the argument list.
+- `exon_pin` imports the sibling's gene-state rule, `genoarch_variants.coverage._gene_state`, and keeps no copy of it (VER20-21,
+  `test_the_gene_state_rule_is_the_sibling_function_and_not_a_copy_of_it`). The name is private there, so a public name in `genoarch_variants` would be cleaner.
 
 ## UNVERIFIED
 

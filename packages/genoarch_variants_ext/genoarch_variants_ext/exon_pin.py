@@ -26,7 +26,7 @@ from typing import Any, Optional
 
 from genoarch_resources import Register
 from genoarch_variants import ExonTable, PinError, load_pinned_asset, make_abstention
-from genoarch_variants.coverage import assessed_region
+from genoarch_variants.coverage import _gene_state, assessed_region  # the sibling's rule, imported and not copied (VER20-21; the name is private there)
 from genoarch_variants.intervals import length
 
 from ._common import IngestError, has_marker, norm_contig
@@ -153,17 +153,6 @@ def check_named_counts(seen: SeenMap, exons: Sequence[AssessedExon]) -> tuple[se
     ours = {e.exon_id: (norm_contig(e.contig), e.lo, e.hi) for e in exons}
     bad = sorted(name for name, (contig, start, end, _count) in seen.named_counts.items() if ours.get(name) != (contig, start, end))
     return ({"REGION_COORD_MISMATCH"} if bad else set()), bad
-
-
-def _gene_state(states: Sequence[str], callable_total: int, unknown_total: int) -> str:
-    """SB1 section 4, 2c: adequate only if every exon is FULL; not assessed if every exon is NONE; unknown if nothing is callable and something is unknown."""
-    if states and all(s == "FULL" for s in states):
-        return "assessed_adequately"
-    if states and all(s == "NONE" for s in states):
-        return "not_assessed"
-    if callable_total == 0 and unknown_total > 0:
-        return "coverage_unknown"
-    return "assessed_with_gaps"
 
 
 def lens_from_named_counts(
