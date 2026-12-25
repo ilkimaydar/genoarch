@@ -32,7 +32,9 @@ _HGVS_BODY = (
     r"|(?<![A-Za-z])[ACDEFGHIKLMNPQRSTVWYX](?![A-Za-z]))+"
 )
 _ACCESSION = r"(?:[A-Z]{2,6}_[0-9]{6,9}\.[0-9]{1,3}|ENS[GTP][0-9]{11}(?:\.[0-9]{1,3})?|LRG_[0-9]+(?:[tp][0-9]+)?)"
-_HGVS = re.compile(_ACCESSION + r"(?:\([A-Za-z0-9_-]{1,20}\))?:[cgmnpr]\." + _HGVS_BODY + r"\Z")
+# VER26-001: the accession is followed at once by the colon. The optional gene slot, ACCESSION(slot):c., is closed: it took 1 to 20 letters, digits, underscores
+# and hyphens, so a name, a date shape or a record-number shape passed the door. A symbol accepted from an injected table would be an owner-visible choice.
+_HGVS = re.compile(_ACCESSION + r":[cgmnpr]\." + _HGVS_BODY + r"\Z")
 _RSID = re.compile(r"rs[0-9]{3,12}\Z")
 _COORDINATES = re.compile(
     r"(?:chr)?(?:[0-9]{1,2}|X|Y|MT|M)[-:][0-9]{3,10}[-:][ACGT]{1,100}[-:>][ACGT]{1,100}\Z", re.I
