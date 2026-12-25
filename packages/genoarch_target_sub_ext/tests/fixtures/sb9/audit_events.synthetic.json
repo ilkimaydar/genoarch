@@ -1,0 +1,11 @@
+{
+ "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only.",
+ "events": [
+  {
+   "event": "scope_guard_refusal",
+   "code": "S09C-REFUSE-VARIANT_MODE",
+   "run_ref": "SYNTH-RUN-0008",
+   "at": "2026-12-23T13:40:00Z"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only.",
+ "objects": [
+  {
+   "name": "clingen_snapshot_in_run",
+   "source": "ClinGen dosage snapshot (via 4c)",
+   "licence_class": "D",
+   "persisted": false
+  },
+  {
+   "name": "mechanism_map_sensitivity_values",
+   "source": "ClinGen dosage snapshot (via 4c)",
+   "licence_class": "D",
+   "persisted": false,
+   "derived": true
+  },
+  {
+   "name": "gencc_pin_table",
+   "source": "GenCC pin (via 4c)",
+   "licence_class": "A",
+   "persisted": true
+  },
+  {
+   "name": "mane_cds_lengths",
+   "source": "MANE Select annotation pin (SF5)",
+   "licence_class": "A",
+   "persisted": true
+  },
+  {
+   "name": "ot_response_cache",
+   "source": "Open Targets Platform GraphQL",
+   "licence_class": "A",
+   "persisted": true
+  }
+ ]
+}

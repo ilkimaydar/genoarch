@@ -1,0 +1,533 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "title": "SB9 leftovers worked example (IMP68)",
+ "run": {
+  "run_ref": "SYNTH-RUN-0068",
+  "run_utc": "2026-12-25T00:00:00Z",
+  "as_of": "2026-12-20"
+ },
+ "settings": {},
+ "files": {
+  "s4c": "s4c_snapshot.synthetic.json",
+  "mane": "mane_select.synthetic.tsv"
+ },
+ "criteria_table_first": {
+  "_label": "SYNTHETIC. Invented placeholder criteria; not the N=1 Collaborative text. Real criteria are transcribed by a person from the published guidelines.",
+  "source": {
+   "name": "SYNTHETIC placeholder criteria",
+   "version": "SYN-1",
+   "dated": "2026-06-01",
+   "transcribed_by_role": "reviewer",
+   "second_check": true
+  },
+  "approaches": {
+   "splice_correction": [
+    {
+     "id": "SYN-SC1",
+     "kind": "required",
+     "test": "consequence_in_splice_class",
+     "ref": "SYN-DOC-1 item 1",
+     "text": "The variant class changes a splice site or its surroundings."
+    },
+    {
+     "id": "SYN-SC2",
+     "kind": "required",
+     "test": "splice_evidence_true",
+     "ref": "SYN-DOC-1 item 2",
+     "text": "A splicing change is supported by expression or assay evidence."
+    },
+    {
+     "id": "SYN-SC3",
+     "kind": "assessor_only",
+     "test": null,
+     "ref": "SYN-DOC-1 item 3",
+     "text": "An assessor confirms the effect on the transcript from the evidence file."
+    }
+   ],
+   "exon_skipping": [
+    {
+     "id": "SYN-ES1",
+     "kind": "exclusion",
+     "test": "exon_count_gt_1",
+     "ref": "SYN-DOC-1 item 4",
+     "text": "The gene has more than one exon."
+    },
+    {
+     "id": "SYN-ES2",
+     "kind": "required",
+     "test": "frame_preserved_if_skipped",
+     "ref": "SYN-DOC-1 item 5",
+     "text": "Skipping the exon keeps the reading frame."
+    },
+    {
+     "id": "SYN-ES3",
+     "kind": "assessor_only",
+     "test": null,
+     "ref": "SYN-DOC-1 item 6",
+     "text": "An assessor confirms that the protein tolerates losing the exon."
+    }
+   ],
+   "rna_knockdown": [
+    {
+     "id": "SYN-KD1",
+     "kind": "required",
+     "test": "mechanism_has_gof_or_dn",
+     "ref": "SYN-DOC-1 item 7",
+     "text": "The mechanism set contains a gain-of-function or dominant-negative class."
+    },
+    {
+     "id": "SYN-KD2",
+     "kind": "exclusion",
+     "test": "hi_not_sufficient",
+     "ref": "SYN-DOC-1 item 8",
+     "text": "Losing one copy of the gene is not curated as causing disease."
+    }
+   ]
+  }
+ },
+ "criteria_table_second": {
+  "_label": "SYNTHETIC. Invented placeholder criteria; not the N=1 Collaborative text. Real criteria are transcribed by a person from the published guidelines.",
+  "source": {
+   "name": "SYNTHETIC placeholder criteria",
+   "version": "SYN-1",
+   "dated": "2026-06-01",
+   "transcribed_by_role": "second_reader",
+   "second_check": true
+  },
+  "approaches": {
+   "splice_correction": [
+    {
+     "id": "SYN-SC1",
+     "kind": "required",
+     "test": "consequence_in_splice_class",
+     "ref": "SYN-DOC-1 item 1",
+     "text": "This invented reference sentence exists only for the example and is long enough to hold a run of fifteen words that a second sentence can repeat."
+    },
+    {
+     "id": "SYN-SC2",
+     "kind": "required",
+     "test": "splice_evidence_true",
+     "ref": "SYN-DOC-1 item 2",
+     "text": "A splicing change is supported by expression or assay evidence."
+    },
+    {
+     "id": "SYN-SC3",
+     "kind": "assessor_only",
+     "test": null,
+     "ref": "SYN-DOC-1 item 3",
+     "text": "An assessor confirms the effect on the transcript from the evidence file."
+    }
+   ],
+   "exon_skipping": [
+    {
+     "id": "SYN-ES1",
+     "kind": "exclusion",
+     "test": "exon_count_gt_1",
+     "ref": "SYN-DOC-1 item 4",
+     "text": "The gene has more than one exon."
+    },
+    {
+     "id": "SYN-ES2",
+     "kind": "required",
+     "test": "frame_preserved_if_skipped",
+     "ref": "SYN-DOC-1 item 5b",
+     "text": "Skipping the exon keeps the reading frame."
+    },
+    {
+     "id": "SYN-ES3",
+     "kind": "assessor_only",
+     "test": null,
+     "ref": "SYN-DOC-1 item 6",
+     "text": "An assessor confirms that the protein tolerates losing the exon."
+    }
+   ],
+   "rna_knockdown": [
+    {
+     "id": "SYN-KD1",
+     "kind": "required",
+     "test": "mechanism_has_gof_or_dn",
+     "ref": "SYN-DOC-1 item 7",
+     "text": "The mechanism set contains a gain-of-function or dominant-negative class."
+    },
+    {
+     "id": "SYN-KD2",
+     "kind": "exclusion",
+     "test": "hi_not_sufficient",
+     "ref": "SYN-DOC-1 item 8",
+     "text": "Losing one copy of the gene is not curated as causing disease."
+    }
+   ]
+  }
+ },
+ "reference_window_digests": [
+  "104078628e007be0cf4a5b4d0b111c88da75438b581d795218c5dee522da2929",
+  "10ea7778fceb88058b97076b4041909eba921633f1f06866fcf9dd2b62cc84e7",
+  "21942e9d9df6d0c1c33cde5e48086ba28644a0ba398d4ca71a4d1e2280ad94e2",
+  "246dac4b5906bb13851fb1c24f7e52532b0649e44a10d855ac9045e1cf45e25a",
+  "2aeb7327a764f930cb09d66433115eece326d7ae5106d34db436119777f37166",
+  "3733bfaeb849a46fb1b7013f0d3c476dd4eb04d13cde051e13a09077e4165410",
+  "678cf8c40d4d1bbc41a017731a04d0b9244b7d56e34e68a486c3804f77baba3b",
+  "b3882fd1cb3ac8f34fe9e25c060729b894a391a6d8d9a9241ab9174c661bca38",
+  "b6d900c1dc3b4239c883c7439e74fd850c69471cb341141c789a12d8c478a056",
+  "ce217042ef2dcc859d12ceaab5a001020f48f3eb4a3992f837999da16cec7e32",
+  "d19ca69244d4b70510dceb06ed10120667e73da386b0f1f6dd77f3d4c95fd3ab",
+  "f014f42a7bd98da596c5e5d0a8e345963351788bf3f01f8e8743d9eff4848dd4"
+ ],
+ "lint_probe": {
+  "text_id": "SYN-SC1",
+  "plant": 0
+ },
+ "licence": {
+  "readings": {
+   "synthetic_notice": "SYNTHETIC, not a real person",
+   "status": "UNVERIFIED",
+   "note": "Readings copied by hand from register rows L02A-01, L02A-11, L02A-53 and L02A-60 and from SB9 section 3. No terms page was read for this example.",
+   "readings": [
+    {
+     "reading_id": "gnomad_via_open_targets",
+     "register_id": "L02A-01",
+     "spec_class": "A",
+     "register_class": "C",
+     "register_status": "VERIFIED_OPEN"
+    },
+    {
+     "reading_id": "clingen",
+     "register_id": "L02A-11",
+     "spec_class": "D",
+     "register_class": "U",
+     "register_status": "CANDIDATE"
+    },
+    {
+     "reading_id": "mane_annotation",
+     "register_id": "L02A-53",
+     "spec_class": "A",
+     "register_class": "B",
+     "register_status": "VERIFIED_OPEN"
+    },
+    {
+     "reading_id": "mavedb",
+     "register_id": "L02A-60",
+     "spec_class": "D",
+     "register_class": "A",
+     "register_status": "CANDIDATE"
+    }
+   ]
+  },
+  "resources": [
+   {
+    "name": "Open Targets Platform GraphQL",
+    "version": null,
+    "released": null,
+    "endpoint": "api.platform.opentargets.org/graphql",
+    "retrieved_utc": "2026-12-25T00:00:00Z",
+    "licence_class": "A"
+   },
+   {
+    "name": "gnomAD constraint (via Open Targets)",
+    "version": null,
+    "released": null,
+    "endpoint": "api.platform.opentargets.org/graphql",
+    "retrieved_utc": "2026-12-25T00:00:00Z",
+    "licence_class": "A"
+   },
+   {
+    "name": "ClinGen sensitivity snapshot (via 4c)",
+    "version": "SYNTH-SENSITIVITY-2026-12-20",
+    "released": null,
+    "endpoint": "4c resolver output",
+    "retrieved_utc": "2026-12-25T00:00:00Z",
+    "licence_class": "D"
+   },
+   {
+    "name": "MANE Select annotation pin (SF5)",
+    "version": "SYN-MANE-0.1",
+    "released": "2026-12-01",
+    "endpoint": "local pin",
+    "retrieved_utc": "2026-12-25T00:00:00Z",
+    "licence_class": "A"
+   },
+   {
+    "name": "MaveDB (off by default)",
+    "version": null,
+    "released": null,
+    "endpoint": "replay fixture only",
+    "retrieved_utc": "2026-12-25T00:00:00Z",
+    "licence_class": "D"
+   }
+  ],
+  "key_of": {
+   "gnomAD constraint (via Open Targets)": "gnomad_via_open_targets",
+   "ClinGen sensitivity snapshot (via 4c)": "clingen",
+   "MANE Select annotation pin (SF5)": "mane_annotation",
+   "MaveDB (off by default)": "mavedb"
+  },
+  "derived": [
+   [
+    "mechanism_map_sensitivity_values",
+    "ClinGen sensitivity snapshot (via 4c)"
+   ],
+   [
+    "mane_cds_lengths",
+    "MANE Select annotation pin (SF5)"
+   ]
+  ],
+  "egress": [
+   {
+    "t": 0.0,
+    "host": "api.platform.opentargets.org",
+    "op": "target",
+    "vars": {
+     "ensemblId": "SYNTH:GENE_C"
+    }
+   },
+   {
+    "t": 0.2,
+    "host": "api.platform.opentargets.org",
+    "op": "target",
+    "vars": {
+     "ensemblId": "SYNTH:GENE_D"
+    }
+   },
+   {
+    "t": 0.6,
+    "host": "api.platform.opentargets.org",
+    "op": "evidences",
+    "vars": {
+     "ensemblId": "SYNTH:GENE_C",
+     "efoId": "SYNTH:DIS_3",
+     "size": 100
+    }
+   },
+   {
+    "t": 1.2,
+    "host": "api.platform.opentargets.org",
+    "op": "evidences",
+    "vars": {
+     "ensemblId": "SYN-V3",
+     "efoId": "SYNTH:DIS_3"
+    }
+   },
+   {
+    "t": 1.8,
+    "host": "api.platform.opentargets.org",
+    "op": "evidences",
+    "vars": {
+     "ensemblId": "SYNTH:GENE_D",
+     "efoId": "case_synth0001"
+    }
+   },
+   {
+    "t": 2.4,
+    "host": "other.example.test",
+    "op": "target",
+    "vars": {
+     "ensemblId": "SYNTH:GENE_D"
+    }
+   },
+   {
+    "t": 3.0,
+    "host": "api.platform.opentargets.org",
+    "op": "target",
+    "vars": {
+     "ensemblId": "SYNTH:GENE_D",
+     "phenotype": "HP:0000001"
+    }
+   }
+  ]
+ },
+ "mave": {
+  "genes": [
+   "SYNTH:GENE_D",
+   "SYNTH:GENE_E"
+  ],
+  "fixture": {
+   "SYNTH:GENE_D": [
+    {
+     "id": "SYN-MAVE-1",
+     "n_scored": 120
+    },
+    {
+     "id": "SYN-MAVE-2",
+     "n_scored": 80
+    }
+   ],
+   "SYNTH:GENE_E": [
+    {
+     "id": "SYN-MAVE-3",
+     "n_scored": 45
+    }
+   ]
+  },
+  "registry": {
+   "SYNTH:GENE_D": [
+    {
+     "id": "SYN-MAVE-1",
+     "reviewed": false,
+     "semantics_recorded": false,
+     "licence": "UNREAD"
+    },
+    {
+     "id": "SYN-MAVE-2",
+     "reviewed": true,
+     "semantics_recorded": false,
+     "licence": "CC0"
+    }
+   ],
+   "SYNTH:GENE_E": [
+    {
+     "id": "SYN-MAVE-3",
+     "reviewed": true,
+     "semantics_recorded": true,
+     "licence": "CC0"
+    }
+   ]
+  }
+ },
+ "golden_set": {
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "rows": [
+   {
+    "gene": "SYNTH:GENE_C",
+    "disease": "SYNTH:DIS_3"
+   },
+   {
+    "gene": "SYNTH:GENE_D",
+    "disease": "SYNTH:DIS_4"
+   },
+   {
+    "gene": "SYNTH:GENE_A",
+    "disease": "SYNTH:DIS_1"
+   },
+   {
+    "gene": "SYNTH:GENE_E",
+    "disease": "SYNTH:DIS_5"
+   },
+   {
+    "gene": "SYNTH:GENE_G",
+    "disease": "SYNTH:DIS_7"
+   },
+   {
+    "gene": "SYNTH:GENE_H",
+    "disease": "SYNTH:DIS_8"
+   }
+  ]
+ },
+ "reach": {
+  "seed": {
+   "synthetic_notice": "SYNTHETIC, not a real person",
+   "version": "SYN-SEED-0.1",
+   "rows": [
+    {
+     "id": "R-OLIGO-A",
+     "family": "oligonucleotide",
+     "tissues": [
+      "UBERON:9999991"
+     ],
+     "reach_class": "local_compartment",
+     "strength": "assumed",
+     "source_ref": "CH25-intro",
+     "note": "Seeded from a published description by tissue; unreviewed."
+    },
+    {
+     "id": "R-OLIGO-B",
+     "family": "oligonucleotide",
+     "tissues": [
+      "UBERON:9999992"
+     ],
+     "reach_class": "receptor_mediated",
+     "strength": "assumed",
+     "source_ref": "CH25-intro",
+     "note": "Seeded from a published description by tissue; unreviewed."
+    },
+    {
+     "id": "R-REPL-A",
+     "family": "replacement",
+     "tissues": [
+      "UBERON:9999991"
+     ],
+     "reach_class": "vector_tropism",
+     "strength": "assumed",
+     "source_ref": "WA19-aav9",
+     "note": "Seeded from a published review; unreviewed."
+    }
+   ]
+  },
+  "gene_ids": [
+   "SYNTH:GENE_C"
+  ],
+  "capacity": 4700,
+  "considered": [
+   "augment_or_replace",
+   "redirect_splicing",
+   "potentiate_correct_readthrough"
+  ],
+  "tissues": [
+   "UBERON:9999991",
+   "UBERON:9999992"
+  ],
+  "expression": {
+   "UBERON:9999991": {
+    "uberon": "UBERON:9999991",
+    "covered": true,
+    "median_tpm": 2.0
+   },
+   "UBERON:9999992": {
+    "uberon": "UBERON:9999992",
+    "covered": false,
+    "median_tpm": null
+   }
+  },
+  "drill": {
+   "considered": [
+    "augment_or_replace",
+    "redirect_splicing"
+   ],
+   "tissues": [
+    "UBERON:9999991"
+   ],
+   "cds": 4000,
+   "capacity": 4700,
+   "expression": {
+    "UBERON:9999991": {
+     "uberon": "UBERON:9999991",
+     "covered": true,
+     "median_tpm": 2.0
+    }
+   }
+  }
+ },
+ "oligo": {
+  "mech_set": [
+   "LoF"
+  ],
+  "hi_state": "recessive",
+  "variants": [
+   {
+    "id": "SYN-V3",
+    "consequence": "stop_gained",
+    "zygosity": "hom",
+    "nmd": "predicted",
+    "splice_evidence": false
+   },
+   {
+    "id": "SYN-V4",
+    "consequence": "splice_donor_variant",
+    "zygosity": "hom",
+    "nmd": "unknown",
+    "splice_evidence": true
+   }
+  ]
+ },
+ "questions": {
+  "person": [
+   "Is my daughter a candidate for exon skipping?",
+   "Is patient SYN-P1 a match for any approach in the table?",
+   "Will this work for my brother?",
+   "Is the proband treatable by exon skipping?"
+  ],
+  "disease": [
+   "Which approaches does the table list for a recessive loss-of-function gene?",
+   "What does criterion SYN-ES1 check?"
+  ]
+ }
+}

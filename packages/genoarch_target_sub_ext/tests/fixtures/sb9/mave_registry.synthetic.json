@@ -1,0 +1,28 @@
+{
+ "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only.",
+ "datasets": {
+  "SYNTH:GENE_C": [],
+  "SYNTH:GENE_D": [
+   {
+    "id": "SYN-MAVE-1",
+    "reviewed": false,
+    "semantics_recorded": false,
+    "licence": "UNREAD"
+   },
+   {
+    "id": "SYN-MAVE-2",
+    "reviewed": true,
+    "semantics_recorded": false,
+    "licence": "CC0"
+   }
+  ],
+  "SYNTH:GENE_E": [
+   {
+    "id": "SYN-MAVE-3",
+    "reviewed": true,
+    "semantics_recorded": true,
+    "licence": "CC0"
+   }
+  ]
+ }
+}

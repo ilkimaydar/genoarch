@@ -1,0 +1,13 @@
+SYNTHETIC, not a real person
+SB9 leftovers, worked example (SYNTHETIC input, default decisions, all labelled DEFAULT_ASSUMED)
+contract       24 texts catalogued, 0 problems, 9 closed actions
+f2b hook       25 texts registered, planted 25 of 25 caught, seeded 11 of 11, wording unreviewed, lint refusal removed 1
+licence gate   blocked (2 ok, 2 declared looser, 1 no reading); egress 2 of 7 allowed
+mave           SYNTH:GENE_D datasets 2 used False; SYNTH:GENE_E datasets 1 used True
+golden hook    6 rows, agreement not_scored, H1 share 1.0, holds 2 of 7
+reach          lookup found 5400 nt, flags S09B-CDS_EXCEEDS_CAPACITY,S09B-RULE_UNREVIEWED,S09B-NO_RULE; drill reachable draft 0 copy 2 effective 0
+share gate     internal allowed, partner_share refused, partner_share refused
+transcription  8 criteria, own-words findings first none second SYN-SC1, diff 1, status prefill_only
+variant mode   default gate -> class (1 event); drill release -> class; drill merge drill_only True; share refused
+wording pack   15 items, routing 4 of 4, 0 problems, state unreviewed
+Research use only; not a treatment recommendation.
