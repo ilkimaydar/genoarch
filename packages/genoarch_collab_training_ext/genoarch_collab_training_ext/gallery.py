@@ -12,6 +12,7 @@ invented.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping, Sequence
 from typing import Any, Literal
 
@@ -32,10 +33,14 @@ COMPOSITION_KINDS: dict[str, tuple[str, ...]] = {  # SL11 D-SL11-1 options (a), 
 }
 ROLES = ("clear", "ambiguous", "abstaining")  # SL11 backlog B3: "five reviewed cases (clear, ambiguous, abstaining)"
 TARGET_CASES = 5
+KNOWN_KINDS = frozenset(kind for kinds in COMPOSITION_KINDS.values() for kind in kinds)
+CASE_ID_FORMS = (re.compile(r"SYNTH-[0-9]{4}"), re.compile(r"PMID_0000000_[A-Za-z0-9]{1,20}"))  # kinds A and C; the stand-in of kind B (`KindBCase`)
+UNPARSED = "unparsed"
 
 
 class Admission(StrictModel):
-    """The verdict on one envelope. `problems` are rule lines without values."""
+    """The verdict on one envelope. `problems` are rule lines without values; `case_id` and `kind` are the envelope's own only when they have a known form,
+    otherwise `unparsed`."""
 
     case_id: str
     kind: str
@@ -55,17 +60,21 @@ def _review(envelope: Mapping[str, Any]) -> ReviewRecord:
 
 
 def admit(envelope: Mapping[str, Any], settings: ExtSettings = ExtSettings()) -> Admission:
-    """Decide whether an envelope may enter the gallery under the composition in the settings."""
-    kind = str(envelope.get("kind", ""))
-    case_id = str(envelope.get("case_id", ""))
+    """Decide whether an envelope may enter the gallery under the composition in the settings. A non-mapping input is refused, not raised on."""
     labels = settings.labels("D-SL11-1")
+    if not isinstance(envelope, Mapping):
+        return Admission(case_id=UNPARSED, kind=UNPARSED, verdict="refused", problems=("GA-03: the input is not a record of named fields",), labels=labels)
+    kind = str(envelope.get("kind", ""))
+    raw_id = envelope.get("case_id")
+    case_id = raw_id if isinstance(raw_id, str) and any(form.fullmatch(raw_id) for form in CASE_ID_FORMS) else UNPARSED
+    shown_kind = kind if kind in KNOWN_KINDS else UNPARSED
     if kind not in COMPOSITION_KINDS[settings.gallery_composition]:
         why = (
             WORDING["kind.B.excluded"].text
             if kind.startswith("B")
             else f"GA-01: this kind is not in the gallery under composition {settings.gallery_composition}"
         )
-        return Admission(case_id=case_id, kind=kind, verdict="refused", problems=(why,), labels=labels)
+        return Admission(case_id=case_id, kind=shown_kind, verdict="refused", problems=(why,), labels=labels)
     if kind == "A_profile_sample":
         problems = tuple(str(p) for p in lint_envelope(dict(envelope)))
     elif kind == "C_spiked_genotype":
@@ -77,9 +86,9 @@ def admit(envelope: Mapping[str, Any], settings: ExtSettings = ExtSettings()) ->
         except ValidationError:
             problems = ("GA-02: the record is not a stand-in of the allowed shape",)
     if problems:
-        return Admission(case_id=case_id, kind=kind, verdict="refused", problems=problems, labels=labels)
+        return Admission(case_id=case_id, kind=shown_kind, verdict="refused", problems=problems, labels=labels)
     signed = _review(envelope).status == "signed"
-    return Admission(case_id=case_id, kind=kind, verdict="admitted" if signed else "held_unreviewed", labels=labels)
+    return Admission(case_id=case_id, kind=shown_kind, verdict="admitted" if signed else "held_unreviewed", labels=labels)
 
 
 def gallery_gaps(admissions: Sequence[Admission], roles: Mapping[str, str]) -> dict[str, Any]:
