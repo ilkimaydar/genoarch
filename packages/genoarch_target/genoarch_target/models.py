@@ -291,6 +291,13 @@ class S4cOutput(_Open):
     open_targets_rows: dict[str, S4cOpenTargetsRow] = Field(default_factory=dict)  # keyed "<gene>|<disease>"
     genes: list[S4cGene] = Field(default_factory=list)
 
+    def genes_for_disease(self, disease_mondo: str) -> list[tuple[S4cGene, S4cPair]]:
+        """SB2-12: the disease-to-genes view of the same pinned 4c output (no second reader of the GenCC file), sorted by gene symbol."""
+        return sorted(
+            ((gene, pair) for gene in self.genes for pair in gene.pairs if pair.disease_mondo == disease_mondo),
+            key=lambda item: item[0].hgnc,
+        )
+
 
 class MaveDataset(_Strict):
     id: str
