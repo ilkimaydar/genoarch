@@ -1,0 +1,117 @@
+/* Genoarch pedigree form editor, release R1 preview (IMP77). Own colour tokens so the contrast test can read every pair; no animation; every finding is printed as a word and
+   also differs by border style (double, dashed, solid), so none rests on colour. Measured pairs are listed in tests/core/test_pedigree_static.py (WCAG 2.x: at least 4.5:1
+   for text, 3:1 for borders, symbols and the focus ring). The diagram is drawn with these tokens through classes: nothing sets a style attribute. */
+.pd-page {
+  --pd-bg: #ffffff;
+  --pd-surface: #f6f7f8;
+  --pd-ink: #14171a;
+  --pd-ink-2: #4a5159;
+  --pd-ink-3: #5f666f;
+  --pd-rule: #d9dde1;
+  --pd-rule-strong: #737b84;
+  --pd-accent: #1f4e79;
+  --pd-accent-tint: #e8eef5;
+  --pd-warn: #8a4b00;
+  --pd-warn-tint: #fbf1e3;
+}
+
+.pd-page main { max-width: 72rem; }
+.pd-page h1 { margin: 0 0 8px; }
+.pd-page h2 { margin: 32px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--pd-rule); font-size: 1.1875rem; }
+.pd-page h3 { margin: 20px 0 6px; font-size: 1rem; }
+.pd-page p { margin: 6px 0; max-width: 64rem; }
+.pd-page .meta { color: var(--pd-ink-2); }
+.pd-page label { color: var(--pd-ink); font-weight: 600; }
+
+.pd-ruo { padding: 8px 12px; border-left: 4px solid var(--pd-accent); background: var(--pd-accent-tint); color: var(--pd-ink); font-weight: 500; }
+.pd-banner { padding: 8px 12px; border: 1px solid var(--pd-warn); border-left-width: 6px; background: var(--pd-warn-tint); color: var(--pd-ink); }
+.pd-toc ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0; padding: 0; list-style: none; }
+.pd-toc a { display: inline-block; min-height: 24px; padding: 2px 0; }
+.pd-section { margin-top: 8px; }
+.pd-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pd-field { margin: 12px 0; }
+.pd-field label { display: block; margin-bottom: 4px; }
+#pd-attest-row label { display: inline; }
+.pd-page select, .pd-page textarea { max-width: 100%; padding: 4px 6px; font: inherit; color: var(--pd-ink); background: var(--pd-bg); border: 1px solid var(--pd-rule-strong); border-radius: 2px; }
+.pd-page textarea { width: 100%; max-width: 40rem; font-family: var(--mono); font-size: 0.875rem; }
+.pd-page input[type="checkbox"] { width: 20px; height: 20px; vertical-align: middle; accent-color: var(--pd-accent); }
+
+.pd-btn { min-height: 28px; min-width: 28px; padding: 4px 12px; font: inherit; color: var(--pd-accent); background: var(--pd-bg); border: 1px solid var(--pd-accent); border-radius: 2px; cursor: pointer; }
+.pd-btn:hover { background: var(--pd-accent-tint); }
+.pd-btn[aria-disabled="true"] { color: var(--pd-ink-2); border-style: dashed; border-color: var(--pd-rule-strong); cursor: not-allowed; }
+.pd-page :focus-visible { outline: 2px solid var(--pd-accent); outline-offset: 2px; }
+
+.pd-confirm { margin: 12px 0; padding: 8px 12px; border: 2px solid var(--pd-ink); background: var(--pd-surface); color: var(--pd-ink); }
+.pd-confirm[hidden] { display: none; }
+
+.pd-scroll { overflow-x: auto; }
+.pd-table { width: 100%; min-width: 44rem; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.875rem; }
+.pd-table.pd-small { min-width: 0; max-width: 24rem; }
+.pd-table caption { text-align: left; padding: 4px 0; color: var(--pd-ink-2); }
+.pd-table th, .pd-table td { padding: 6px 8px; border-bottom: 1px solid var(--pd-rule); text-align: left; vertical-align: middle; color: var(--pd-ink); }
+.pd-table thead th { background: var(--pd-surface); }
+.pd-table tbody th { white-space: nowrap; }
+.pd-table select { min-height: 28px; max-width: 14rem; }
+.pd-id { font-family: var(--mono); font-weight: 700; color: var(--pd-ink); }
+.pd-empty, .pd-none { color: var(--pd-ink-2); font-style: italic; }
+
+.pd-tag { display: inline-block; padding: 0 6px; border: 1px solid var(--pd-rule-strong); border-radius: 2px; background: var(--pd-surface); color: var(--pd-ink); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; }
+.pd-proband-tag { margin-left: 6px; border: 1px solid var(--pd-accent); background: var(--pd-accent-tint); color: var(--pd-accent); }
+.pd-tag[data-severity="error"] { border: 3px double var(--pd-warn); background: var(--pd-warn-tint); color: var(--pd-warn); }
+.pd-tag[data-severity="warn"] { border: 1px dashed var(--pd-warn); background: var(--pd-warn-tint); color: var(--pd-warn); }
+.pd-tag[data-severity="info"] { border: 1px solid var(--pd-accent); background: var(--pd-accent-tint); color: var(--pd-accent); }
+
+.pd-verdict { padding: 8px 12px; border: 1px solid var(--pd-rule-strong); background: var(--pd-surface); color: var(--pd-ink); font-weight: 600; }
+.pd-verdict[data-state="errors"] { border: 3px double var(--pd-warn); background: var(--pd-warn-tint); }
+.pd-verdict[data-state="ok"] { border: 1px solid var(--pd-accent); background: var(--pd-accent-tint); }
+.pd-checks, .pd-problems, .pd-plain { margin: 6px 0; padding-left: 20px; }
+.pd-checks { list-style: none; padding-left: 0; }
+.pd-checks li { margin: 8px 0; color: var(--pd-ink); }
+.pd-hint { color: var(--pd-ink-2); }
+.pd-msg { margin: 8px 0; color: var(--pd-ink); }
+.pd-msg:empty { display: none; }
+.pd-msg[data-state="refused"] { padding: 8px 12px; border: 3px double var(--pd-warn); background: var(--pd-warn-tint); }
+.pd-msg[data-state="ok"] { padding: 8px 12px; border: 1px solid var(--pd-accent); background: var(--pd-accent-tint); }
+
+.pd-facts { margin: 8px 0 12px; }
+.pd-facts > div { display: grid; grid-template-columns: minmax(10rem, 17rem) 1fr; gap: 4px 16px; padding: 4px 0; border-bottom: 1px solid var(--pd-rule); }
+.pd-facts dt { font-weight: 600; color: var(--pd-ink); }
+.pd-facts dd { margin: 0; color: var(--pd-ink); overflow-wrap: anywhere; }
+.pd-pre { margin: 8px 0; padding: 8px 12px; overflow-x: auto; border: 1px solid var(--pd-rule-strong); background: var(--pd-surface); color: var(--pd-ink); font-family: var(--mono); font-size: 0.8125rem; }
+
+.pd-svg { display: block; max-width: none; background: var(--pd-bg); }
+.pd-line { fill: none; stroke: var(--pd-ink); stroke-width: 2; }
+.pd-twin { stroke-width: 3; }
+.pd-sym { fill: var(--pd-bg); stroke: var(--pd-ink); stroke-width: 2; }
+.pd-sym-affected { fill: var(--pd-ink); }
+.pd-sym-unknown { stroke-dasharray: 5 3; }
+.pd-label { fill: var(--pd-ink); font-family: var(--mono); font-size: 13px; }
+.pd-mark { fill: var(--pd-ink); font-family: var(--mono); font-size: 16px; font-weight: 700; }
+.pd-proband-label { fill: var(--pd-accent); font-weight: 700; }
+
+@media (max-width: 860px) {
+  .pd-btn, .pd-page select { min-height: 44px; min-width: 44px; }
+  .pd-toc a { min-height: 44px; display: inline-flex; align-items: center; }
+  .pd-facts > div { grid-template-columns: 1fr; }
+  .pd-page input[type="checkbox"] { width: 24px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .pd-page * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+@media (forced-colors: active) {
+  .pd-ruo, .pd-banner, .pd-confirm, .pd-tag, .pd-verdict, .pd-msg, .pd-pre { border: 1px solid CanvasText; }
+  .pd-line, .pd-sym { stroke: CanvasText; }
+  .pd-sym-affected { fill: CanvasText; }
+  .pd-label, .pd-mark { fill: CanvasText; }
+}
+
+/* Print: the research-use-only line is repeated at the top of every page where the browser supports margin boxes (and stays at the top of page one in every browser). Controls are left out. */
+@media print {
+  @page { margin: 22mm 14mm 14mm; @top-center { content: "RESEARCH USE ONLY. Pedigree form editor, preview. Not for clinical use. Not a medical device. Not for diagnosis."; font-family: sans-serif; font-size: 8pt; font-weight: 700; color: CanvasText; } }
+  .pd-page { font-size: 10pt; }
+  .pd-page .skip, .pd-page .nav, .pd-toc, .pd-btn, .pd-actions, #pd-live, .pd-confirm, #pd-import-text, #pd-attest-row, .pd-page .footer .meta, .pd-page noscript { display: none !important; }
+  .pd-page main { max-width: none; padding: 0; }
+  .pd-page a, .pd-page a:hover { color: inherit; text-decoration: none; }
+  .pd-scroll { overflow: visible; }
+  .pd-table { min-width: 0; font-size: 8.5pt; }
+  .pd-table tr, .pd-checks li, .pd-facts > div, .pd-verdict { break-inside: avoid; }
+  .pd-page h2, .pd-page h3 { break-after: avoid; }
+}

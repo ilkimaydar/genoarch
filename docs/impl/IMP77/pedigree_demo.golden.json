@@ -1,0 +1,193 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "note": "Output of web/js/pedigree.js for the synthetic family SYN-F1 (the S16 worked example). Research use only. Regenerate with: node tests/js/pedigree_parity_run.mjs golden",
+ "family_id": "SYN-F1",
+ "proband": "S6",
+ "ped_text": "# SYNTHETIC, not a real person\nSYN-F1 S1 0 0 1 -9\nSYN-F1 S2 0 0 2 2\nSYN-F1 S3 S1 S2 2 2\nSYN-F1 S4 S1 S2 1 1\nSYN-F1 S9 S1 S2 2 1\nSYN-F1 S5 0 0 1 1\nSYN-F1 S6 S5 S3 2 2\nSYN-F1 S7 S5 S3 1 2\nSYN-F1 S8 S5 S3 2 1\n",
+ "pedigree": {
+  "n_persons": 9,
+  "n_affected": 4,
+  "n_typed": 0,
+  "has_loop": false,
+  "consanguineous": false,
+  "checks": []
+ },
+ "casespec_members": [
+  {
+   "id": "F",
+   "father": null,
+   "mother": null,
+   "sex": "M",
+   "affected": "unaffected"
+  },
+  {
+   "id": "M",
+   "father": "S1",
+   "mother": "S2",
+   "sex": "F",
+   "affected": "affected"
+  },
+  {
+   "id": "P",
+   "father": "F",
+   "mother": "M",
+   "sex": "F",
+   "affected": "affected"
+  },
+  {
+   "id": "S1",
+   "father": null,
+   "mother": null,
+   "sex": "M",
+   "affected": "unknown"
+  },
+  {
+   "id": "S2",
+   "father": null,
+   "mother": null,
+   "sex": "F",
+   "affected": "affected"
+  },
+  {
+   "id": "S3",
+   "father": "S1",
+   "mother": "S2",
+   "sex": "M",
+   "affected": "unaffected"
+  },
+  {
+   "id": "S4",
+   "father": "F",
+   "mother": "M",
+   "sex": "M",
+   "affected": "affected"
+  },
+  {
+   "id": "S5",
+   "father": "F",
+   "mother": "M",
+   "sex": "F",
+   "affected": "unaffected"
+  },
+  {
+   "id": "S6",
+   "father": "S1",
+   "mother": "S2",
+   "sex": "F",
+   "affected": "unaffected"
+  }
+ ],
+ "id_map": {
+  "S6": "P",
+  "S5": "F",
+  "S3": "M",
+  "S1": "S1",
+  "S2": "S2",
+  "S4": "S3",
+  "S7": "S4",
+  "S8": "S5",
+  "S9": "S6"
+ },
+ "intake_suggestion": {
+  "pedigree": "STRUCTURED_AVAILABLE",
+  "parents_available": null,
+  "affected_relatives": "TWO_OR_MORE",
+  "parental_consanguinity": "UNKNOWN"
+ },
+ "drawing": [
+  {
+   "id": "S1",
+   "generation": 0,
+   "order": 0,
+   "sex": "M",
+   "status": "?",
+   "proband": false
+  },
+  {
+   "id": "S2",
+   "generation": 0,
+   "order": 1,
+   "sex": "F",
+   "status": "A",
+   "proband": false
+  },
+  {
+   "id": "S3",
+   "generation": 1,
+   "order": 1,
+   "sex": "F",
+   "status": "A",
+   "proband": false
+  },
+  {
+   "id": "S4",
+   "generation": 1,
+   "order": 2,
+   "sex": "M",
+   "status": "N",
+   "proband": false
+  },
+  {
+   "id": "S9",
+   "generation": 1,
+   "order": 3,
+   "sex": "F",
+   "status": "N",
+   "proband": false
+  },
+  {
+   "id": "S5",
+   "generation": 1,
+   "order": 0,
+   "sex": "M",
+   "status": "N",
+   "proband": false
+  },
+  {
+   "id": "S6",
+   "generation": 2,
+   "order": 0,
+   "sex": "F",
+   "status": "A",
+   "proband": true
+  },
+  {
+   "id": "S7",
+   "generation": 2,
+   "order": 1,
+   "sex": "M",
+   "status": "A",
+   "proband": false
+  },
+  {
+   "id": "S8",
+   "generation": 2,
+   "order": 2,
+   "sex": "F",
+   "status": "N",
+   "proband": false
+  }
+ ],
+ "couples": [
+  {
+   "father": "S1",
+   "mother": "S2",
+   "children": [
+    "S3",
+    "S4",
+    "S9"
+   ],
+   "consanguineous": false
+  },
+  {
+   "father": "S5",
+   "mother": "S3",
+   "children": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "consanguineous": false
+  }
+ ]
+}
