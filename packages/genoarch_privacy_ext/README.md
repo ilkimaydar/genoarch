@@ -35,7 +35,7 @@ Not in the pool: F3-02, F3-04, F3-05, F3-09, F3-15. The linkage simulator (F3-09
 | `propose_generalisation(corpus, view, tau, max_level=)`, `ladder_views(...)` | first ladder level that clears the limit, with the operations |
 | `pin_of`, `verify_pin`, `select_as_of`, `label_status` | corpus pin, closure check, as-of choice, label expiry |
 | `pin_label_table`, `verify_label_pin` | label-table pin |
-| `plan_vcf_headers(lines, allow)` | what happens to each header line; values are never copied into the plan |
+| `plan_vcf_headers(lines, allow)` | what happens to each header line; the value of a dropped line is never copied into the plan or into a report row, but a line on the allow-list is kept and copied whole, so an allow-list entry for a key that can carry free text (a note, the description of an INFO line) puts that text into the plan; the default allow-list is empty |
 | `case_tokens(spec_view, params, deployment_key=, account_id=)` | keyed tokens for a stored case |
 | `make_canaries`, `run_canary_audit`, `scan_sinks` | canary audit (AT-5) |
 | `reader_row`, `cgr_delta`, `projection_conflicts` | the cgr 1.1 proposal |

@@ -7,6 +7,9 @@ searched for in the specification and its two example files). So this module hol
 * the five named keys are always dropped;
 * every other meta-information line is dropped unless its key is in the allow-list the caller passes (the default allow-list is empty, the strictest reading);
 * a kept line is dropped anyway when a pattern rule of `genoarch_privacy` finds an identifier in it;
+* a kept line is copied whole into `HeaderPlan.kept`: the pattern rules find identifier shapes, not a name or other free text, so an allow-list entry for a key
+  that can carry free text (a note, the description of an INFO line) puts that text into the plan. The default allow-list is empty and the choice of keys is the
+  caller's (VER19-017);
 * the column line keeps its fixed columns, and each sample column becomes `sample_1`, `sample_2`, ... by position, so no sample name survives;
 * a report row never holds a header value, only the key when it is a short plain token.
 
