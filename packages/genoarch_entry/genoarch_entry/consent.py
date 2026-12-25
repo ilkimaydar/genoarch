@@ -57,7 +57,7 @@ def format_time(moment: datetime) -> str:
 class ConsentEvent(BaseModel):
     """One consent change (SX1 section 2). `scope_removed`, `recontact` and `relative_ref` are used only by the kinds that need them."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     event_id: str
     kind: str
@@ -112,7 +112,7 @@ class Actor(BaseModel):
     """Who sent the event. `type` is `human_session`, `service` or `system`; `aal` is the authenticator assurance level of the session; `caps` its
     capabilities."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     type: str
     aal: int = 0
@@ -150,7 +150,7 @@ def human_gate(actor: Actor, *, system_ok: bool = False) -> Optional[str]:
 class Receipt(BaseModel):
     """One receipt for one artefact (or for the record itself, artefact kind `cgr`): what was done, its outcome and the audit row that says so."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     receipt_id: str
     event_id: str
@@ -164,7 +164,7 @@ class Receipt(BaseModel):
 class ConsentResult(BaseModel):
     """The answer to one event: applied (`ok`), replayed (`code` IDEMPOTENT) or refused (a code and its fixed text). A refused event changed nothing."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     ok: bool
     code: Optional[str] = None
