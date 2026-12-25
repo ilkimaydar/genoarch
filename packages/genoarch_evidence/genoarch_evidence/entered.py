@@ -18,7 +18,7 @@ from typing import Any, Optional
 from genoarch_interop import is_canonical_key
 
 from .codes import AUTOMATED_CODES, ENTERED_BY_CODE, WITHHELD_BY_DESIGN
-from .models import CITATION, Direction, EvidenceItem, Strength
+from .models import AS_OF_SHAPE, CITATION, Direction, EvidenceItem, Strength
 from .tables import period_end
 from .wording import REFUSAL_MESSAGES
 
@@ -110,10 +110,12 @@ def _check(raw: dict[str, Any], variant_ids: set[str], run_as_of: Optional[str],
         return "POINTS_NOT_FROM_STRENGTH"
     if not isinstance(raw["citation"], str) or not CITATION.match(raw["citation"]):
         return "CITATION_INVALID"
+    if not isinstance(raw["variant"], str):
+        return "ITEM_MALFORMED"
     if raw["variant"] not in variant_ids:
         return "VARIANT_NOT_IN_INPUT"
     as_of = raw["as_of"]
-    if not isinstance(as_of, str) or len(as_of) not in (7, 10):
+    if not isinstance(as_of, str) or not AS_OF_SHAPE.match(as_of):
         return "ITEM_MALFORMED"
     if run_as_of is not None and period_end(as_of) > run_as_of:
         return "AFTER_ASOF"

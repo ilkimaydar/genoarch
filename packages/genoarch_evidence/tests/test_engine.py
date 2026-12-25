@@ -188,6 +188,31 @@ def test_pp3_and_pm1_together_stop_at_strong():
     ]
 
 
+def test_a_score_outside_the_range_of_its_predictor_or_not_a_number_is_refused_as_input():
+    for bad in (
+        {"alphamissense": 93},
+        {"alphamissense": -0.01},
+        {"revel": 1.5},
+        {"spliceai": 1.2},
+        {"alphamissense": True},
+        {"alphamissense": "0.9"},
+        {"esm1b": None},
+    ):
+        with pytest.raises(ValidationError):
+            assess(make_input([variant(scores=bad)]))
+    for good in ({"alphamissense": 0.0}, {"alphamissense": 1}, {"spliceai": 1.0}, {"esm1b": -30.0}, {"bayesdel": -0.4}):
+        assess(make_input([variant(scores=good)], params={"licence_mode": "academic_nc"}))
+
+
+def test_the_joint_pp3_pm1_cap_applies_to_missense_changes_only():
+    ev = [person_item("PM1", strength="strong")]
+    params = {"second_predictor": None, "licence_mode": "academic_nc"}
+    splice = only(assess(make_input([variant(consequence="synonymous_variant", scores={"spliceai": 0.5})], user_evidence=ev, params=params)))
+    assert sorted((e["code"], e["points"]) for e in splice["evidence"]) == [("PM1", 4), ("PM2", 1), ("PP3", 1)] and splice["banners"] == []
+    missense = only(assess(make_input([variant(scores={"alphamissense": 0.995})], user_evidence=ev, params=params)))
+    assert sorted((e["code"], e["points"]) for e in missense["evidence"]) == [("PM1", 4), ("PM2", 1)] and len(missense["banners"]) == 1
+
+
 def test_a_spec_id_shows_a_banner_and_changes_no_threshold():
     out = assess(make_input(params={"spec_id": "SYN-SPEC-1"}))
     assert (

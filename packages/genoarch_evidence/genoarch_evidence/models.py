@@ -24,6 +24,10 @@ from .points import DEFAULT_C, DEFAULT_PRIOR, STRENGTH_POINTS
 from .tables import BANDS
 
 _DATE = re.compile(r"^[0-9]{4}-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01]))?$")
+# Predictors whose score is scaled to 0 to 1 (probability-like, or a delta score for SpliceAI).
+# The ranges come from general knowledge, not from the specification: UNVERIFIED.
+UNIT_INTERVAL_PREDICTORS = ("alphamissense", "revel", "vest4", "mutpred2", "varity_r", "spliceai")
+AS_OF_SHAPE = _DATE  # public name for the screen of person-entered items (a date or a month)
 _DAY = re.compile(r"^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$")
 _CODE = re.compile(r"^[A-Z]{2,3}[0-9]{1,2}$")
 _REF = re.compile(r"^[A-Za-z][A-Za-z0-9_.-]{1,39}$")
@@ -222,6 +226,19 @@ class S03Variant(Base):
     def _id(cls, value: str) -> str:
         if not is_canonical_key(value):
             raise ValueError("variant id must be a canonical chrom-pos-ref-alt key")
+        return value
+
+    @field_validator("scores", mode="before")
+    @classmethod
+    def _scores_raw(cls, value: Any) -> Any:
+        """A score is a plain number (not a string or a boolean); a predictor that is scaled to the unit interval refuses a value outside it, so that a unit
+        mix-up (93 for 0.93) cannot become the strongest evidence."""
+        if isinstance(value, dict):
+            for name, score in value.items():
+                if isinstance(score, bool) or not isinstance(score, (int, float)):
+                    raise ValueError("scores must be numbers")
+                if name in UNIT_INTERVAL_PREDICTORS and not 0.0 <= score <= 1.0:
+                    raise ValueError("score outside the range of its predictor")
         return value
 
     @field_validator("scores")

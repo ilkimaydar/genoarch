@@ -64,8 +64,15 @@ print([(item["code"], item["points"]) for item in record["evidence"]])
 print(record["probability"]["p_bayes"], record["points_to"])
 print(out["abstentions"])
 
-item = {"variant": "12-100000100-G-A", "code": "PS3", "strength": "strong", "citation": "doi:10.1000/synthetic.0001",
-        "as_of": "2026-01-15", "origin": "person", "asserted_by_ref": "rev_a"}
+item = {
+    "variant": "12-100000100-G-A",
+    "code": "PS3",
+    "strength": "strong",
+    "citation": "doi:10.1000/synthetic.0001",
+    "as_of": "2026-01-15",
+    "origin": "person",
+    "asserted_by_ref": "rev_a",
+}
 out = assess({**data, "user_evidence": [item]})
 record = out["variants"][0]
 print(out["verdict"], record["points"]["total"], record["call"])
@@ -112,7 +119,7 @@ just under the 0.90 line, so posterior bands and points bands differ only there;
 loss of function to the PVS1 conditions; in-frame indels to PM4/BP3 only; UTR, structural and deep intronic changes receive no computational evidence.
 
 **Computational evidence (4.2, 4.3).** The primary predictor gives PP3/BP4 points from its band. A second predictor can only weaken the result: the smaller
-magnitude when both agree, 0 when they disagree (the specification's own pick, test A6). A GoF or DN mechanism caps PP3 at Supporting, and PP3 plus PM1 is capped at 4 points.
+magnitude when both agree, 0 when they disagree (the specification's own pick, test A6). A GoF or DN mechanism caps PP3 at Supporting, and PP3 plus PM1 is capped at 4 points. A score that is not a plain number, or lies outside 0 to 1 for a probability-scaled predictor (range UNVERIFIED), makes the input invalid.
 
 **Automated criteria.** PM2 (+1, only when S03 says `RARE_RESOLVED` and `pm2_eligible`; missing or unresolved frequency is never read as rare), BA1 (-8, mapped to the
 Very Strong row: UNVERIFIED), BS1 (-4), PM4 (+2 when the upstream flag says the change is outside a repeat) and BP3 (-1 inside one), PVS1 (+8 only when mechanism is LoF,
@@ -128,7 +135,7 @@ automated codes, codes withheld by design (PP2, BP1, PP4, PP5, BP6), unknown cod
 | --- | --- | --- |
 | `NO_EVIDENCE` | no criterion could be evaluated | spec section 5 |
 | `NO_PREDICTOR_IN_DOMAIN` | no calibrated predictor covers the consequence (in-frame, UTR, structural, deep intronic) | spec section 5 |
-| `PREDICTOR_DISCORDANT` | the two predictors point in opposite directions (0 points) | spec section 5 |
+| `PREDICTOR_DISCORDANT` | the second predictor does not agree with the primary: opposite direction, or no evidence of its own (0 points; the second case is this build's reading, UNVERIFIED) | spec section 5 |
 | `CRITERIA_CONFLICT` | 4 or more points on each side | spec section 5 |
 | `CALIBRATION_GATE` | a firm tier is reached but no table validates it | spec section 5 |
 | `LICENCE_DENIED` | a non-commercial predictor in `open_only` mode | spec section 5 |
@@ -183,7 +190,7 @@ and `genoarch_dag` (wiring is the integration agent's), `genoarch_phenotyping` (
 
 BG25 numbers were taken from the specification's reference file and not re-read in the paper; PE22 band values are not encoded; Sequence Ontology term lists beyond
 `missense_variant`; the VEP field names `lof`, `nmd`, `in_repeat_region`; the meaning of the `byo` mode; AlphaMissense v3 publication date; the closed list of
-`resolves_with` actions; the wording of the three package-added abstention sentences; the use of `lo95`/`hi95` as one-sided bounds; Python 3.10 itself was not run.
+`resolves_with` actions; the wording of the three package-added abstention sentences; a second predictor with a score in no band counts as not agreeing; the 0 to 1 ranges of probability-scaled predictors; the use of `lo95`/`hi95` as one-sided bounds; Python 3.10 itself was not run.
 
 ## What this does not do
 

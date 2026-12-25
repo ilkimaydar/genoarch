@@ -78,8 +78,10 @@ def _abstention(code: str, values: dict[str, Any], variant: Optional[str]) -> di
     }
 
 
-def _apply_joint_cap(items: list[EvidenceItem], banners: list[str]) -> list[EvidenceItem]:
+def _apply_joint_cap(items: list[EvidenceItem], banners: list[str], route: str) -> list[EvidenceItem]:
     """PP3 plus PM1 may not pass Strong (S04 4.2), missense only. PP3 gives way."""
+    if route != "missense":
+        return items
     pm1 = next((i for i in items if i.code == "PM1"), None)
     pp3 = next((i for i in items if i.code == "PP3" and i.automation == "auto"), None)
     if pm1 is None or pp3 is None:
@@ -141,11 +143,11 @@ def _assess_variant(
     outcome: Outcome = evaluate_variant(variant, context, inp.params, inp.as_of)
     banners = list(outcome.banners)
     mine = [a.item for a in user.accepted if a.variant == variant.id]
-    items = _apply_joint_cap(outcome.items + mine, banners)
+    route, _term = route_consequence(variant.vep.consequence)
+    items = _apply_joint_cap(outcome.items + mine, banners, route)
     pathogenic = sum(i.points for i in items if i.points > 0)
     benign = sum(i.points for i in items if i.points < 0)
     total = pathogenic + benign
-    route, _term = route_consequence(variant.vep.consequence)
     klass = mondrian_class(route, context.mechanism if context else "unknown", _profile(items))
     evaluated = list(dict.fromkeys(outcome.evaluated + [i.code for i in mine]))
     abstentions = [_abstention(code, values, variant.id) for code, values in outcome.abstentions]

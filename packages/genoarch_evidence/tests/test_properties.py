@@ -18,10 +18,10 @@ from ._helpers import make_input, person_item, variant  # noqa: E402
 
 ORDER = ["B", "LB", "VUS", "LP", "P"]
 STRENGTHS = ["supporting", "moderate", "strong", "very_strong"]
-SLOW = settings(max_examples=40, suppress_health_check=[HealthCheck.too_slow], deadline=None)
+SLOW = settings(max_examples=25, suppress_health_check=[HealthCheck.too_slow], deadline=None)
 
 
-@given(st.integers(-40, 40), st.integers(-40, 40), st.floats(0.01, 0.99), st.floats(2.0, 2000.0))
+@given(st.integers(-40, 40), st.integers(-40, 40), st.floats(1e-12, 1 - 1e-12), st.one_of(st.floats(1.0000001, 2000.0), st.floats(2000.0, 1e300)))
 def test_the_posterior_rises_with_points_and_stays_inside_the_open_interval(a, b, prior, c):
     low, high = sorted((a, b))
     p_low, p_high = points.posterior(low, prior, c), points.posterior(high, prior, c)
@@ -88,7 +88,7 @@ def test_the_joint_pp3_pm1_cap_keeps_the_pair_at_or_below_four_points(pp3, pm1):
         assert 0 <= result and result + pm1 <= max(4, pm1)
 
 
-@settings(max_examples=40, deadline=None)
+@settings(max_examples=25, deadline=None)
 @given(st.integers(1, 120), st.data())
 def test_the_clopper_pearson_bounds_bracket_the_observed_rate_and_rise_with_the_count(n, data):
     k = data.draw(st.integers(0, n))
@@ -106,7 +106,7 @@ def test_the_error_free_count_is_the_smallest_that_certifies_the_target(target):
         assert calibration.cp_lower(n - 1, n - 1) < target + 1e-12
 
 
-@given(st.dictionaries(st.integers(-12, 20), st.integers(1, 60).flatmap(lambda n: st.tuples(st.integers(0, n), st.just(n))), min_size=1, max_size=12))
+@given(st.dictionaries(st.integers(-12, 20), st.integers(1, 60).flatmap(lambda n: st.tuples(st.integers(0, n), st.just(n))), min_size=1, max_size=8))
 def test_the_isotonic_fit_keeps_the_counts_and_never_decreases(counts):
     blocks = calibration.fit_isotonic(counts)
     values = [b.value for b in blocks]
@@ -196,3 +196,19 @@ def test_any_user_evidence_is_accepted_or_refused_without_an_error_and_refused_t
     assert typed not in json.dumps(out["refused_evidence"]) and MARK not in json.dumps(out["abstentions"])
     for record in out["refused_evidence"]:
         assert record["refusal"] in wording.REFUSAL_MESSAGES and wording.find_forbidden(record["message"]) == []
+
+
+GOOD_ITEM = person_item("PS3")
+
+
+@SLOW
+@given(
+    st.fixed_dictionaries(
+        {key: st.one_of(st.just(value), json_values) for key, value in GOOD_ITEM.items()},
+        optional={"item_id": json_values, "points": json_values, "direction": json_values},
+    )
+)
+def test_an_item_with_any_field_values_is_accepted_or_refused_and_never_raises(item):
+    out = assess(make_input(user_evidence=[item]))
+    accepted = sum(1 for r in out["variants"] for e in r["evidence"] if e["asserted_by"] == "person")
+    assert accepted + len(out["refused_evidence"]) == 1

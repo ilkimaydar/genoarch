@@ -8,6 +8,7 @@ Nothing here is a clinical statement: a tier code labels a range of points.
 
 from __future__ import annotations
 
+import math
 from typing import Optional
 
 DEFAULT_PRIOR = 0.10
@@ -33,7 +34,12 @@ def posterior(points: float, prior: float = DEFAULT_PRIOR, c: float = DEFAULT_C)
     """Posterior probability of the pathogenic direction for a point total (a model value, not an empirical frequency)."""
     if not 0.0 < prior < 1.0 or c <= 1.0:
         raise ValueError("prior must be inside (0, 1) and c above 1")
-    odds = prior / (1.0 - prior) * likelihood_ratio(points, c)
+    try:
+        odds = prior / (1.0 - prior) * likelihood_ratio(points, c)
+    except OverflowError:  # an extreme `c` with positive points: the posterior is 1 to float precision
+        return 1.0
+    if math.isinf(odds):
+        return 1.0
     return odds / (1.0 + odds)
 
 
