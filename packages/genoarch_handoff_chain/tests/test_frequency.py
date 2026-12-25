@@ -119,3 +119,18 @@ def test_a_common_variant_removed_for_another_reason_too_is_withheld_with_that_r
     assert result.variants == () and result.withheld == ((COMMON_ID, "common_in_patient_group,low_quality"),)
     variant["fate"] = {"status": "excluded", "reason_codes": ["low_quality"]}
     assert s04_variants({"variants": [variant]}).withheld == ((COMMON_ID, "low_quality"),)
+
+
+@pytest.mark.parametrize("state", ["COMMON", "UNRESOLVED_ANCESTRY", "UNRESOLVED_SPARSE"])
+@pytest.mark.parametrize("variant_flag", [True, None])
+def test_pm2_is_only_ever_set_for_rare_resolved_whatever_the_variant_level_flag_says(state, variant_flag):
+    """Review VER18-004: with `pm2_eligible` true or absent on the S03 record, a state other than RARE_RESOLVED must still give no PM2 flag."""
+    variant = copy.deepcopy(by_id(s03()["variants"])[RARE_A])
+    variant["freq"]["state"] = state
+    if variant_flag is None:
+        variant.pop("pm2_eligible", None)
+    else:
+        variant["pm2_eligible"] = variant_flag
+    assert frequency_flags(variant)["pm2_eligible"] is False
+    variant["freq"]["state"] = "RARE_RESOLVED"
+    assert frequency_flags(variant)["pm2_eligible"] is True
