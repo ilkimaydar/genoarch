@@ -1,0 +1,303 @@
+[
+ {
+  "id": "F001m",
+  "row": "PIN15-dossier-001",
+  "file": "packages/genoarch_dossier/genoarch_dossier/model.py",
+  "old": "MAX_TEXT = 2000",
+  "new": "MAX_TEXT = 1999"
+ },
+ {
+  "id": "F001p",
+  "row": "PIN15-dossier-001",
+  "file": "packages/genoarch_dossier/genoarch_dossier/model.py",
+  "old": "MAX_TEXT = 2000",
+  "new": "MAX_TEXT = 2001"
+ },
+ {
+  "id": "F002m",
+  "row": "PIN15-dossier-002",
+  "file": "packages/genoarch_dossier/genoarch_dossier/model.py",
+  "old": "MAX_ID = 128",
+  "new": "MAX_ID = 127"
+ },
+ {
+  "id": "F002p",
+  "row": "PIN15-dossier-002",
+  "file": "packages/genoarch_dossier/genoarch_dossier/model.py",
+  "old": "MAX_ID = 128",
+  "new": "MAX_ID = 129"
+ },
+ {
+  "id": "F003",
+  "row": "PIN15-dossier-003",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "GENERATOR_NAME = \"genoarch_dossier\"",
+  "new": "GENERATOR_NAME = \"genoarch_dossiex\""
+ },
+ {
+  "id": "F004",
+  "row": "PIN15-dossier-004",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "GENERATOR_VERSION = \"0.1.0\"",
+  "new": "GENERATOR_VERSION = \"0.1.1\""
+ },
+ {
+  "id": "F005",
+  "row": "PIN15-dossier-005",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "INPUT_SCHEMA = \"genoarch.dossier.input/1\"",
+  "new": "INPUT_SCHEMA = \"genoarch.dossier.input/2\""
+ },
+ {
+  "id": "F006",
+  "row": "PIN15-dossier-006",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "DOSSIER_SCHEMA = \"genoarch.dossier/1\"",
+  "new": "DOSSIER_SCHEMA = \"genoarch.dossier/2\""
+ },
+ {
+  "id": "F007",
+  "row": "PIN15-dossier-007",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "GAP_KINDS = (\"abstention\", \"denial\", \"not_run\", \"limit\")",
+  "new": "GAP_KINDS = (\"abstention\", \"denial\", \"not_run\")"
+ },
+ {
+  "id": "F008",
+  "row": "PIN15-dossier-008",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "\"reported_by_source\", \"derived\")",
+  "new": "\"reported_by_source\")"
+ },
+ {
+  "id": "F009",
+  "row": "PIN15-dossier-009",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "CALIBRATING_GUARANTEES = (\"stratum\", \"marginal\", \"class_conditional\", \"gate\")",
+  "new": "CALIBRATING_GUARANTEES = (\"stratum\", \"marginal\", \"gate\")"
+ },
+ {
+  "id": "F010",
+  "row": "PIN15-dossier-010",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "VERSION_KINDS = (\"declared\", \"etag\", \"digest\", \"observed_date\")",
+  "new": "VERSION_KINDS = (\"declared\", \"digest\", \"observed_date\")"
+ },
+ {
+  "id": "F011",
+  "row": "PIN15-dossier-011",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "WITHHELD_LICENCE_CLASSES = (\"D\", \"U\")",
+  "new": "WITHHELD_LICENCE_CLASSES = (\"D\",)"
+ },
+ {
+  "id": "F012",
+  "row": "PIN15-dossier-012",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "\"not_assessed\", \"coverage_unknown\")",
+  "new": "\"not_assessed\")"
+ },
+ {
+  "id": "F013",
+  "row": "PIN15-dossier-013",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "REVIEW_STATES = (\"live\", \"stale\", \"not_reviewed\", \"needs_second_review\")",
+  "new": "REVIEW_STATES = (\"live\", \"not_reviewed\", \"needs_second_review\")"
+ },
+ {
+  "id": "F014",
+  "row": "PIN15-dossier-014",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "STAGE_TITLES = dict(STAGES)",
+  "new": "STAGE_TITLES = dict((stage, title.lower()) for stage, title in STAGES)"
+ },
+ {
+  "id": "F015",
+  "row": "PIN15-dossier-015",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "REVIEW_STAGE = \"REVIEW\"",
+  "new": "REVIEW_STAGE = \"REVIEX\""
+ },
+ {
+  "id": "F016",
+  "row": "PIN15-dossier-016",
+  "file": "packages/genoarch_dossier/genoarch_dossier/constants.py",
+  "old": "was denied, so the section is incomplete.",
+  "new": "was denied; so the section is incomplete."
+ },
+ {
+  "id": "F017",
+  "row": "PIN15-dossier-017",
+  "file": "packages/genoarch_dossier/genoarch_dossier/model.py",
+  "old": "PROSE = {\"kind\": \"prose\"}",
+  "new": "PROSE = {\"kind\": \"prosa\"}"
+ },
+ {
+  "id": "F018",
+  "row": "PIN15-dossier-018",
+  "file": "packages/genoarch_dossier/genoarch_dossier/model.py",
+  "old": "STRUCT = {\"kind\": \"structural\"}",
+  "new": "STRUCT = {\"kind\": \"structura\"}"
+ },
+ {
+  "id": "F019",
+  "row": "PIN15-dossier-019",
+  "file": "packages/genoarch_dossier/genoarch_dossier/pii.py",
+  "old": "        \"mobile\",\n",
+  "new": ""
+ },
+ {
+  "id": "F020",
+  "row": "PIN15-dossier-020",
+  "file": "packages/genoarch_dossier/genoarch_dossier/synthetic.py",
+  "old": "\"S01_examples/S01_worked_example.synthetic.json\",",
+  "new": "\"S01_examples/S01_worked_example.synthetic.jsox\","
+ },
+ {
+  "id": "F021",
+  "row": "PIN15-dossier-021",
+  "file": "packages/genoarch_dossier/genoarch_dossier/synthetic.py",
+  "old": "{\"gene\": \"GENE_D\", \"state\": \"assessed_adequately\"",
+  "new": "{\"gene\": \"GENE_X\", \"state\": \"assessed_adequately\""
+ },
+ {
+  "id": "F022",
+  "row": "PIN15-dossier-022",
+  "file": "packages/genoarch_dossier/genoarch_dossier/synthetic.py",
+  "old": "\"reason_code\": \"segregation_pending\",",
+  "new": "\"reason_code\": \"evidence_reviewed\","
+ },
+ {
+  "id": "F023m",
+  "row": "PIN15-dossier-023",
+  "file": "packages/genoarch_dossier/genoarch_dossier/wording.py",
+  "old": "EXCERPT_CONTEXT = 24",
+  "new": "EXCERPT_CONTEXT = 23"
+ },
+ {
+  "id": "F023p",
+  "row": "PIN15-dossier-023",
+  "file": "packages/genoarch_dossier/genoarch_dossier/wording.py",
+  "old": "EXCERPT_CONTEXT = 24",
+  "new": "EXCERPT_CONTEXT = 25"
+ },
+ {
+  "id": "F024m",
+  "row": "PIN15-qa-024",
+  "file": "packages/genoarch_qa/genoarch_qa/paths.py",
+  "old": "MAX_PATH_LENGTH = 120",
+  "new": "MAX_PATH_LENGTH = 119"
+ },
+ {
+  "id": "F024p",
+  "row": "PIN15-qa-024",
+  "file": "packages/genoarch_qa/genoarch_qa/paths.py",
+  "old": "MAX_PATH_LENGTH = 120",
+  "new": "MAX_PATH_LENGTH = 121"
+ },
+ {
+  "id": "F025m",
+  "row": "PIN15-qa-025",
+  "file": "packages/genoarch_qa/genoarch_qa/wording.py",
+  "old": "ROUNDED_CONTEXT_WINDOW = 150",
+  "new": "ROUNDED_CONTEXT_WINDOW = 149"
+ },
+ {
+  "id": "F025p",
+  "row": "PIN15-qa-025",
+  "file": "packages/genoarch_qa/genoarch_qa/wording.py",
+  "old": "ROUNDED_CONTEXT_WINDOW = 150",
+  "new": "ROUNDED_CONTEXT_WINDOW = 151"
+ },
+ {
+  "id": "F026",
+  "row": "PIN15-qa-026",
+  "file": "packages/genoarch_qa/genoarch_qa/constants.py",
+  "old": "GOLDEN_DIFF_KEYS = (\"identical\", \"changed_attributed\", \"changed_unattributed\")",
+  "new": "GOLDEN_DIFF_KEYS = (\"identical\", \"changed_attributed\")"
+ },
+ {
+  "id": "F027",
+  "row": "PIN15-qa-027",
+  "file": "packages/genoarch_qa/genoarch_qa/constants.py",
+  "old": "USES = (\"regression_only\", \"accuracy\")",
+  "new": "USES = (\"regression_only\",)"
+ },
+ {
+  "id": "F028",
+  "row": "PIN15-qa-028",
+  "file": "packages/genoarch_qa/genoarch_qa/constants.py",
+  "old": "FIELD_RULES = (\"exact\", \"abs_tol\", \"rank_set\")",
+  "new": "FIELD_RULES = (\"exact\", \"abs_tol\")"
+ },
+ {
+  "id": "F029",
+  "row": "PIN15-qa-029",
+  "file": "packages/genoarch_qa/genoarch_qa/constants.py",
+  "old": "LABEL_TYPES = (\"latest-release\", \"as-of\")",
+  "new": "LABEL_TYPES = (\"latest-release\",)"
+ },
+ {
+  "id": "F030",
+  "row": "PIN15-qa-030",
+  "file": "packages/genoarch_qa/genoarch_qa/constants.py",
+  "old": "INTERVENTION_KINDS = (\"none yet\", \"own_source_deletion\", \"as_of_rerun\")",
+  "new": "INTERVENTION_KINDS = (\"none yet\", \"own_source_deletion\")"
+ },
+ {
+  "id": "F031",
+  "row": "PIN15-qa-031",
+  "file": "packages/genoarch_qa/genoarch_qa/constants.py",
+  "old": "\"Fixed\", \"Security\", \"Numbers that moved\")",
+  "new": "\"Fixed\", \"Numbers that moved\")"
+ },
+ {
+  "id": "F032",
+  "row": "PIN15-qa-032",
+  "file": "packages/genoarch_qa/genoarch_qa/models.py",
+  "old": "\"GC-09\": \"field paths within one case are distinct\",",
+  "new": "\"GC-09\": \"field paths within one case are distinct.\","
+ },
+ {
+  "id": "F033",
+  "row": "PIN15-qa-033",
+  "file": "packages/genoarch_qa/genoarch_qa/registry.py",
+  "old": "\"REG-03\": \"criterion ids are distinct within the registry\",",
+  "new": "\"REG-03\": \"criterion ids are distinct within the registry.\","
+ },
+ {
+  "id": "F034",
+  "row": "PIN15-qa-034",
+  "file": "packages/genoarch_qa/genoarch_qa/rules.py",
+  "old": "GATING_CLASSES = frozenset({\"blocker\", \"fail_closed\", \"blocked_allowed\"})",
+  "new": "GATING_CLASSES = frozenset({\"blocker\", \"fail_closed\"})"
+ },
+ {
+  "id": "F035",
+  "row": "PIN15-qa-035",
+  "file": "packages/genoarch_qa/genoarch_qa/rules.py",
+  "old": "This is not a test failure.\"",
+  "new": "This is not a test failure!\""
+ },
+ {
+  "id": "F036",
+  "row": "PIN15-qa-036",
+  "file": "packages/genoarch_qa/genoarch_qa/t1.py",
+  "old": "(300000, 1e-5), (1200000, 1e-5))",
+  "new": "(300000, 1e-5), (1200001, 1e-5))"
+ },
+ {
+  "id": "F037",
+  "row": "PIN15-qa-037",
+  "file": "packages/genoarch_qa/genoarch_qa/t1.py",
+  "old": "PROPERTY_T = (2e-2, 1e-2, 2e-3, 1e-3, 1e-4, 5e-5, 1e-5)",
+  "new": "PROPERTY_T = (2e-2, 1e-2, 2e-3, 1e-3, 1e-4, 5e-5)"
+ },
+ {
+  "id": "F038",
+  "row": "PIN15-qa-038",
+  "file": "packages/genoarch_qa/genoarch_qa/t1.py",
+  "old": "S14_STATED_CHECKS = 51",
+  "new": "S14_STATED_CHECKS = 52"
+ }
+]
