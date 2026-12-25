@@ -110,6 +110,8 @@ Known limits, each pinned by a test:
   runs the argument list.
 - `exon_pin` imports the sibling's gene-state rule, `genoarch_variants.coverage._gene_state`, and keeps no copy of it (VER20-21,
   `test_the_gene_state_rule_is_the_sibling_function_and_not_a_copy_of_it`). The name is private there, so a public name in `genoarch_variants` would be cleaner.
+- The build value `NOT_APPLICABLE` (array and RNA tests) is refused as `BUILD_UNKNOWN` (VER20-23,
+  `test_the_build_value_not_applicable_is_refused_as_an_unknown_build`). Giving it a state of its own needs IFC01-S02BUILD decided.
 
 ## UNVERIFIED
 
