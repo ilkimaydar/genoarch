@@ -1,0 +1,23 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "v1_spec": {
+  "absent_phenotypes": [
+   "HP:0001252"
+  ],
+  "assembly": "GRCh38",
+  "inheritance": "AD",
+  "present_phenotypes": [
+   "HP:0001263",
+   "HP:0001250"
+  ],
+  "requested_stages": [
+   "phenotype_rank"
+  ],
+  "schema_version": "1.0",
+  "sex": "F",
+  "variants": [
+   "chr7:g.100000100C>T",
+   "M:g.100A>G"
+  ]
+ }
+}

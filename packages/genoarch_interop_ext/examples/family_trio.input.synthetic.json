@@ -1,0 +1,233 @@
+{
+ "consanguinousParents": false,
+ "id": "SYN-FAM-01",
+ "metaData": {
+  "created": "2026-12-23T00:00:00Z",
+  "createdBy": "SYN-CURATOR-0000",
+  "phenopacketSchemaVersion": "2.0",
+  "resources": [
+   {
+    "id": "hp",
+    "iriPrefix": "http://purl.obolibrary.org/obo/HP_",
+    "name": "human phenotype ontology",
+    "namespacePrefix": "HP",
+    "url": "http://purl.obolibrary.org/obo/hp.owl",
+    "version": "2026-12-09"
+   }
+  ]
+ },
+ "pedigree": {
+  "persons": [
+   {
+    "affectedStatus": "AFFECTED",
+    "familyId": "SYN-FAM-01",
+    "individualId": "SYN-P",
+    "maternalId": "SYN-M",
+    "paternalId": "SYN-F",
+    "sex": "FEMALE"
+   },
+   {
+    "affectedStatus": "UNAFFECTED",
+    "familyId": "SYN-FAM-01",
+    "individualId": "SYN-F",
+    "maternalId": "0",
+    "paternalId": "0",
+    "sex": "MALE"
+   },
+   {
+    "affectedStatus": "UNAFFECTED",
+    "familyId": "SYN-FAM-01",
+    "individualId": "SYN-M",
+    "maternalId": "0",
+    "paternalId": "0",
+    "sex": "FEMALE"
+   }
+  ]
+ },
+ "proband": {
+  "id": "SYN-FAM-01-P",
+  "interpretations": [
+   {
+    "diagnosis": {
+     "disease": {
+      "id": "MONDO:0000001",
+      "label": "disease"
+     },
+     "genomicInterpretations": [
+      {
+       "interpretationStatus": "CANDIDATE",
+       "subjectOrBiosampleId": "SYN-P",
+       "variantInterpretation": {
+        "acmgPathogenicityClassification": "NOT_PROVIDED",
+        "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+        "variationDescriptor": {
+         "allelicState": {
+          "id": "GENO:0000135",
+          "label": "heterozygous"
+         },
+         "id": "syn-var-1",
+         "moleculeContext": "genomic",
+         "vcfRecord": {
+          "alt": "T",
+          "chrom": "chr7",
+          "genomeAssembly": "hg38",
+          "pos": 100000100,
+          "ref": "C"
+         }
+        }
+       }
+      },
+      {
+       "interpretationStatus": "CANDIDATE",
+       "subjectOrBiosampleId": "SYN-P",
+       "variantInterpretation": {
+        "acmgPathogenicityClassification": "NOT_PROVIDED",
+        "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
+        "variationDescriptor": {
+         "allelicState": {
+          "id": "GENO:0000135",
+          "label": "heterozygous"
+         },
+         "expressions": [
+          {
+           "syntax": "hgvs.c",
+           "value": "NM_000000.1:c.100A>G"
+          }
+         ],
+         "id": "syn-var-2",
+         "moleculeContext": "genomic"
+        }
+       }
+      }
+     ]
+    },
+    "id": "SYN-INT-1",
+    "progressStatus": "IN_PROGRESS"
+   }
+  ],
+  "metaData": {
+   "created": "2026-12-23T00:00:00Z",
+   "createdBy": "SYN-CURATOR-0000",
+   "externalReferences": [
+    {
+     "description": "SYNTHETIC trio, invented ids, placeholder disease, not real patient data. Planted identifier fields (dateOfBirth, alternateIds, createdBy, this text) test that the importer drops them.",
+     "id": "SYN:0001"
+    }
+   ],
+   "phenopacketSchemaVersion": "2.0",
+   "resources": [
+    {
+     "id": "hp",
+     "iriPrefix": "http://purl.obolibrary.org/obo/HP_",
+     "name": "human phenotype ontology",
+     "namespacePrefix": "HP",
+     "url": "http://purl.obolibrary.org/obo/hp.owl",
+     "version": "2026-12-09"
+    },
+    {
+     "id": "geno",
+     "iriPrefix": "http://purl.obolibrary.org/obo/GENO_",
+     "name": "Genotype Ontology",
+     "namespacePrefix": "GENO",
+     "url": "http://purl.obolibrary.org/obo/geno.owl",
+     "version": "2026-02-02"
+    },
+    {
+     "id": "mondo",
+     "iriPrefix": "http://purl.obolibrary.org/obo/MONDO_",
+     "name": "Mondo Disease Ontology",
+     "namespacePrefix": "MONDO",
+     "url": "http://purl.obolibrary.org/obo/mondo.owl",
+     "version": "2026-12-01"
+    }
+   ]
+  },
+  "phenotypicFeatures": [
+   {
+    "onset": {
+     "ontologyClass": {
+      "id": "HP:0003593",
+      "label": "Infantile onset"
+     }
+    },
+    "type": {
+     "id": "HP:0001250",
+     "label": "Seizure"
+    }
+   },
+   {
+    "type": {
+     "id": "HP:0001263",
+     "label": "Global developmental delay"
+    }
+   },
+   {
+    "excluded": true,
+    "type": {
+     "id": "HP:0001252",
+     "label": "Hypotonia"
+    }
+   }
+  ],
+  "subject": {
+   "alternateIds": [
+    "SYN-ALT-0001"
+   ],
+   "dateOfBirth": "2020-05-17T00:00:00Z",
+   "id": "SYN-P",
+   "sex": "FEMALE",
+   "timeAtLastEncounter": {
+    "age": {
+     "iso8601duration": "P6Y"
+    }
+   }
+  }
+ },
+ "relatives": [
+  {
+   "id": "SYN-FAM-01-F",
+   "metaData": {
+    "created": "2026-12-23T00:00:00Z",
+    "createdBy": "SYN-CURATOR-0000",
+    "phenopacketSchemaVersion": "2.0",
+    "resources": [
+     {
+      "id": "hp",
+      "iriPrefix": "http://purl.obolibrary.org/obo/HP_",
+      "name": "human phenotype ontology",
+      "namespacePrefix": "HP",
+      "url": "http://purl.obolibrary.org/obo/hp.owl",
+      "version": "2026-12-09"
+     }
+    ]
+   },
+   "subject": {
+    "id": "SYN-F",
+    "sex": "MALE"
+   }
+  },
+  {
+   "id": "SYN-FAM-01-M",
+   "metaData": {
+    "created": "2026-12-23T00:00:00Z",
+    "createdBy": "SYN-CURATOR-0000",
+    "phenopacketSchemaVersion": "2.0",
+    "resources": [
+     {
+      "id": "hp",
+      "iriPrefix": "http://purl.obolibrary.org/obo/HP_",
+      "name": "human phenotype ontology",
+      "namespacePrefix": "HP",
+      "url": "http://purl.obolibrary.org/obo/hp.owl",
+      "version": "2026-12-09"
+     }
+    ]
+   },
+   "subject": {
+    "id": "SYN-M",
+    "sex": "FEMALE"
+   }
+  }
+ ],
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}

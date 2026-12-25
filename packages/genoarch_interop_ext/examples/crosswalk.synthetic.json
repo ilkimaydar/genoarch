@@ -1,0 +1,48 @@
+{
+ "crosswalk_version": "SYN-2026-12-25",
+ "diseases": [
+  {
+   "curie": "MIM:999001",
+   "mondo": [
+    "MONDO:9990001"
+   ]
+  },
+  {
+   "curie": "MIM:999002",
+   "mondo": [
+    "MONDO:9990002",
+    "MONDO:9990003"
+   ]
+  },
+  {
+   "curie": "Orphanet:999003",
+   "mondo": []
+  }
+ ],
+ "genes": [
+  {
+   "ensembl_gene_id": "ENSG00000999001",
+   "hgnc_id": "HGNC:9990001",
+   "ncbi_gene_id": "9990001",
+   "symbol": "SYNGENE1",
+   "uniprot_accession": "Q9ZZ91"
+  },
+  {
+   "ensembl_gene_id": null,
+   "hgnc_id": "HGNC:9990002",
+   "ncbi_gene_id": "9990002",
+   "symbol": "SYNGENE2",
+   "uniprot_accession": null
+  },
+  {
+   "ensembl_gene_id": null,
+   "hgnc_id": "HGNC:9990003",
+   "ncbi_gene_id": null,
+   "symbol": "SYNGENE3",
+   "uniprot_accession": null
+  }
+ ],
+ "retrieved": "2026-12-25",
+ "source_kind": "SYNTHETIC",
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}
