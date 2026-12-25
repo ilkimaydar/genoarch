@@ -119,3 +119,21 @@ def test_the_default_examples_directory_is_the_one_shipped_with_the_package():
     from genoarch_structure.harness import EXAMPLES_DIR
 
     assert Path(EXAMPLES_DIR).resolve() == EXAMPLES.resolve()
+
+
+def test_the_disorder_check_fails_when_a_weak_window_is_answered(monkeypatch):
+    """Negative control for check A10: a result that answers although a residue's window-mean pLDDT is 38.5 must be reported as a failure."""
+    from genoarch_structure import harness
+    from genoarch_structure.contract import Gate
+
+    real = harness.run_case
+
+    def lying(case):
+        result = real(case)
+        if case.name != "case02_stop_low_confidence_model":
+            return result
+        return harness.S10Result(result.output.model_copy(update={"gate": Gate(answered=True)}), result.trace, result.calibrators_used)
+
+    monkeypatch.setattr(harness, "run_case", lying)
+    rows = selfcheck(EXAMPLES)
+    assert any(r[1] == "A10" and not r[0] and "case02" in r[2] for r in rows) and exit_code(rows) == 1

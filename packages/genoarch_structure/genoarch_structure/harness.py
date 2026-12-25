@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from .calibration import Calibrator, CalibratorRegistry
+from .config import DEFAULT_CONFIG
 from .contract import S10Input, S10Output
 from .evidence import NotSyntheticError, S10Evidence, parse_ca_tsv
 from .licence import consumer_denial, may_persist
@@ -127,6 +128,13 @@ def selfcheck(directory: Path = EXAMPLES_DIR) -> list[tuple[bool, str, str, str]
             f"{c.name}: every residue of interest matches the reference residue or the run stopped",
             all(r.ref_matches for r in refs) or stopped,
             f"{len(refs)} residues",
+        )
+        weak = [r for r in results[c.name].trace.get("c1", []) if r["window_plddt"] is not None and r["window_plddt"] < DEFAULT_CONFIG.disorder_plddt]
+        check(
+            "A10",
+            f"{c.name}: no residue with window-mean pLDDT under {DEFAULT_CONFIG.disorder_plddt:g} passed the gate (spec section 8, test 2)",
+            not weak or stopped,
+            f"{len(weak)} such residues, stopped={stopped}",
         )
         if c.ev.ligand_contacts:
             ids = {i.ligand_id for i in c.ev.ligand_contacts}

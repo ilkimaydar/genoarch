@@ -179,6 +179,14 @@ def test_a_low_confidence_model_stops_at_the_structure_stage_and_leaves_sites_un
     assert [c.estimand for c in result.calibrators_used] == ["p_local_lddt_ge_tau"]  # the site calibrator is never applied to a run that failed C1
 
 
+@pytest.mark.parametrize("plddt", [0.0, 12.5, 30.0, 38.5, 45.0, 49.9])
+def test_every_window_under_fifty_stops_whatever_the_calibrator_says(plddt):
+    """Spec section 8, acceptance test 2: a residue with window-mean pLDDT under 50 and no experimental coverage always stops."""
+    out = run(evidence_kw={"afdb_candidates": [afdb(plddt=lambda i: plddt)]}).output
+    assert out.gate.answered is False and out.gate.stopped_at == "structure" and out.sites == []
+    assert "disordered_region" in out.structure.confidence.flags and out.gate.detail_code in ("low_structural_confidence", "disordered_region")
+
+
 def test_the_gate_compares_the_lower_bound_not_the_point_estimate():
     # pLDDT 90 gives p = 0.93 and p_lower = 0.91: it passes at alpha 0.10 (needs 0.90) and stops at alpha 0.05 (needs 0.95), with the same numbers
     base = {"afdb_candidates": [afdb(plddt=lambda i: 90.0)]}

@@ -125,7 +125,9 @@ imported, no use found in this scope: `genoarch_dag` (a stage registration is a 
 
 Not in the spec, chosen here, to be confirmed by the owner: tie-break inside a tier (supplied `source_rank`, then entry id; models: higher version, then
 id); user structures rank last; whether "within 5 positions" is inclusive (inclusive here); multi-residue C1 is the weakest residue (min p and min
-p_lower, no multiplicity correction); PAE is not used; the conformal bound is the textbook one-sided split-conformal bound with
+p_lower, no multiplicity correction); a disordered window (window-mean pLDDT under 50) always stops: the stop code is `low_structural_confidence`
+with the flag `disordered_region` when a calibrated number exists (as in the spec's own abstained example), and `disordered_region` only when none does;
+PAE is not used; the conformal bound is the textbook one-sided split-conformal bound with
 k = ceil((n+1)(1-alpha)), vacuous (0) when k exceeds n; p and p_lower are rounded to six decimals; band edges and size bins are data in the calibrator
 artefact; the licence class of an output is the most restrictive class of the sources used (SF5 section 4.2 not read); the lDDT-Cα parameters (15 A
 radius, thresholds 0.5, 1, 2, 4 A, missing residues count as not kept) are from memory; "local lDDT" is read as per-residue lDDT; the real shapes of the
