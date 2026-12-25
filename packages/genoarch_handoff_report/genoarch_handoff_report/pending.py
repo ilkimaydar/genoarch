@@ -155,9 +155,9 @@ REPORT_MODEL_OPTIONS = ("dossier", "s17_report", "openapi_report")  # the three 
 
 
 class PendingDecision(HandoffRefusal):
-    """Raised by `decision` when no choice is recorded. `row_id` names the open row."""
+    """Raised by `decision` when no choice is recorded. `row_id` names the open row, or is None when the caller's id is not an open row (never repeated)."""
 
-    def __init__(self, row_id: str) -> None:
+    def __init__(self, row_id: Optional[str]) -> None:
         super().__init__("HR-PENDING", row_id)
         self.row_id = row_id
 
@@ -176,7 +176,7 @@ def load_decisions(text: str) -> dict[str, Any]:
 def decision(row_id: str, chosen: Optional[Mapping[str, Any]] = None) -> Any:
     """The recorded choice for an open row, or `PendingDecision`. An id that is not an open row is refused the same way (nothing is passed by accident)."""
     if row_id not in BY_ROW or not chosen or row_id not in chosen:
-        raise PendingDecision(row_id)
+        raise PendingDecision(row_id if row_id in BY_ROW else None)  # the caller's id is repeated only when it is an open row (VER18-019)
     return chosen[row_id]
 
 

@@ -32,9 +32,17 @@ class TargetHandoff(BaseModel):
     default_assumed: tuple[str, ...] = ()
 
 
+def listed_modes(gene_moi: Mapping[str, Sequence[str]], symbol: str) -> list[str]:
+    """The distinct modes listed for the gene, first seen first; equal duplicates count once and a word outside the five words of S09 is refused (VER18-025)."""
+    words = list(gene_moi.get(symbol, ()))
+    if any(word not in S09_MOI for word in words):
+        raise refuse("HO_BAD_SHAPE", "the modes of inheritance listed for the gene hold a word outside the five that S09 reads", rows=("IFC03-L003",))
+    return list(dict.fromkeys(words))
+
+
 def collapse_moi(gene_moi: Mapping[str, Sequence[str]], symbol: str, settings: Settings) -> str:
-    """One S09 mode of inheritance: the single listed value, `unknown` when none is listed, and `unknown` or a refusal when several are."""
-    listed = [value for value in gene_moi.get(symbol, ()) if value in S09_MOI]
+    """One S09 mode of inheritance: the single listed value, `unknown` when none is listed, and `unknown` or a refusal when several different ones are."""
+    listed = listed_modes(gene_moi, symbol)
     if len(listed) == 1:
         return listed[0]
     if len(listed) > 1 and settings.moi_when_several == "refuse":
@@ -93,7 +101,7 @@ def hypothesis_to_target(
         except (ValidationError, TypeError) as exc:
             raise refuse("HO_BAD_SHAPE", f"variant annotation rejected by S09: {type(exc).__name__}", rows=("IFC03-L005",)) from exc
     moi = collapse_moi(gene_moi, hypothesis.gene_symbol, settings)
-    if len([v for v in gene_moi.get(hypothesis.gene_symbol, ()) if v in S09_MOI]) > 1:
+    if len(listed_modes(gene_moi, hypothesis.gene_symbol)) > 1:
         assumed += settings.labels("moi_when_several")
     try:
         target = Target(

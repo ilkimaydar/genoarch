@@ -108,9 +108,9 @@ def _id_ok(name: str, value: Any) -> bool:
     if not isinstance(value, str):
         return False
     if name == "variant_key":
-        return KEY_PATTERN.match(value) is not None
+        return KEY_PATTERN.fullmatch(value) is not None  # the whole text: `$` of a pattern also accepts a final line feed
     if name == "question_id":
-        return QUESTION_ID.match(value) is not None
+        return QUESTION_ID.fullmatch(value) is not None
     adapter = {"case_id": _CASE_ID, "run_id": _RUN_ID}.get(name)
     if adapter is None:
         return False

@@ -44,8 +44,10 @@ def rank_link(
 
     With `explicit` (candidate id to rank) the link is that map, checked against the hypothesis list: the rank must exist and its gene must be the
     candidate's gene.
-    Without it the S07 input candidate (for the variant) is joined to the S05 hypotheses on the gene symbol and the variant key; the join must leave exactly one
-    hypothesis. Two candidates on one rank, a repeated candidate id or an unmatched candidate raise `HR-RANK-LINK`.
+    Without it the candidate is joined to the S05 hypotheses on the gene symbol. When `inputs` (the S07 input candidates) is given, the variant of the input
+    candidate with the same id adds the variant key to the join; with `inputs` omitted (the default) the join is on the gene symbol alone and the variant is not
+    compared (VER18-016). The join must leave exactly one hypothesis. Two candidates on one rank, a repeated candidate id or an unmatched candidate raise
+    `HR-RANK-LINK`.
     """
     by_rank = {h.rank: h for h in hypotheses}
     variant_of = {c.id: c.variant for c in inputs}

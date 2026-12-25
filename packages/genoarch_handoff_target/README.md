@@ -23,7 +23,7 @@ The tests read stage outputs from `tests/fixtures/` (copies of the golden files 
 | Hand-off (sketch) | Module | Functions |
 |---|---|---|
 | Gene identity (A01) | `ids` | `GeneTables`, `GeneIdentity`, `resolve_gene` |
-| S05 to S09 (A02, A03) | `s05_s09` | `hypothesis_to_target`, `collapse_moi`, `TargetHandoff` |
+| S05 to S09 (A02, A03) | `s05_s09` | `hypothesis_to_target`, `collapse_moi`, `listed_modes`, `TargetHandoff` |
 | S10 around S09 (A04, A20, A22) | `s09_s10` | `s10_input`, `structure_counts`, `with_structure_counts`, `tag_payload`, `taint_for_s11`, `S10_BEFORE_S09` |
 | S09 to S11, S14, S21; chain (A05, A08, A12 to A14, A19) | `gate` | `s11_gate`, `s11_target`, `s11_input`, `s14_subject`, `s21_decision`, `chain_inputs`, `UNDECLARED_EDGES`, `normalise_abstention`, `split_reason`, `to_stage_result`, `is_stopped` |
 | S11 to S14 (A06) | `s11_s14` | `compound_subject`, `compound_subjects` |
@@ -59,9 +59,10 @@ workarounds for open review findings (VER16-08, VER16-09, VER16-20) are named th
 ## Worked example
 
 `examples/chain_input.synthetic.json` holds two real S09 outputs (copied from the S09 golden file; the disease id of the first is swapped for one that
-S11 accepts) under a `synthetic_notice`. The command
+S11 accepts) under a `synthetic_notice`. The command, run in the package folder (the package imports its sibling packages, so `PYTHONPATH` must hold the
+repository's `core` folder and every folder under `packages/`; POSIX shell; without it the command ends in `ModuleNotFoundError` for a sibling package):
 
-    python -m genoarch_handoff_target examples/chain_input.synthetic.json
+    PYTHONPATH="../../core:$(printf '%s:' ../*/)" python -m genoarch_handoff_target examples/chain_input.synthetic.json
 
 prints `examples/chain_report.golden.json`, byte for byte, on every run (a test holds this). For each target it shows what the gate does:
 

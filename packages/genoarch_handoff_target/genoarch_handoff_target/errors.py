@@ -59,7 +59,7 @@ class HandoffRefused(Exception):
 
 
 def refuse(code: str, detail: str, *, rows: tuple[str, ...] = (), resolves_with: tuple[str, ...] = (), stage_code: Optional[str] = None) -> HandoffRefused:
-    """Build the exception for a closed code (an unknown code is a programming error and raises KeyError)."""
+    """Build the exception for a closed code (an unknown code is a programming error and raises a KeyError of fixed text that does not repeat the code)."""
     if code not in REFUSAL_CODES:
-        raise KeyError(code)
+        raise KeyError("unknown refusal code")
     return HandoffRefused(Refusal(code=code, detail=detail[:300], rows=rows, resolves_with=resolves_with, stage_code=stage_code))

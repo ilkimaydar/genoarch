@@ -63,5 +63,8 @@ RUO_NOTICE = "Research use only."
 
 def asof_value(stage: str, day: date) -> Any:
     """The case date in the type and under the field name the stage uses; returns (field name, value)."""
-    field, kind = ASOF_FIELD[stage]
+    try:
+        field, kind = ASOF_FIELD[stage]
+    except KeyError:
+        raise KeyError("unknown stage") from None  # a programming error; the raw stage is not repeated
     return field, (day if kind == "date" else day.isoformat())
