@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Limits and unknowns view (preview) - Genoarch</title>
+<meta name="description" content="Preview of the limits and unknowns view: one printable page for research staff and advocates that says what an analysis looked at, what it did not, and what could change it. Built from a synthetic example. Nothing here calls a server. Research use only.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 28V15a9 9 0 0 1 18 0v13' fill='none' stroke='%2314171a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/limits.css">
+</head>
+<body class="lv-page">
+<a class="skip" href="#lv-main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">Genoarch</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#analyze">Analyze</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#literature">Literature</a>
+      <a href="limits.html" aria-current="page">Limits view</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#legal">Legal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="lv-main" tabindex="-1">
+  <noscript><p class="status error">This page needs JavaScript: the limits page is joined from fixed sentences embedded in the script and drawn by it. It makes no network request. Research use only.</p></noscript>
+  <p id="lv-printhead" class="lv-printhead">RESEARCH USE ONLY. Limits and unknowns page for research staff. Not for clinical use. Not a medical device. Not for diagnosis.</p>
+  <h1 id="lv-h1">Limits and unknowns view (preview)</h1>
+  <p class="lv-ruo" id="lv-ruo">Research use only. This page lists the limits of one research analysis. It is not a clinical or laboratory report, it is not a return of results, and it must not be used for any decision about care. No diagnosis is asserted.</p>
+  <p class="lv-banner" role="note" id="lv-preview">Preview. This page joins one SYNTHETIC example (fixed sentences, plain-language cards and a made-up list of limits) in this browser tab. It is connected to nothing, makes no network request and stores nothing.</p>
+  <p id="lv-audience" class="lv-audience">Audience: research staff and advocates. An output made for any other audience is not shown.</p>
+  <p class="meta"><a href="#lv-page-start">Skip to the limits page</a></p>
+  <section class="lv-controls" aria-labelledby="lv-open-h">
+    <h2 id="lv-open-h">Choose what to show</h2>
+    <p id="lv-source" class="lv-source">Source: the embedded SYNTHETIC example.</p>
+    <div class="lv-btnrow" role="group" aria-labelledby="lv-open-h">
+      <button type="button" class="lv-btn" id="lv-ex-complete" aria-pressed="false" aria-describedby="lv-ex-complete-help">Complete page</button>
+      <button type="button" class="lv-btn" id="lv-ex-nocard" aria-pressed="false" aria-describedby="lv-ex-nocard-help">Page with one missing card</button>
+      <button type="button" class="lv-btn" id="lv-ex-refused" aria-pressed="false" aria-describedby="lv-ex-refused-help">Wording check refused</button>
+    </div>
+    <ul class="lv-help">
+      <li id="lv-ex-complete-help">Complete page: six kinds of limit, each with a plain-language card.</li>
+      <li id="lv-ex-nocard-help">Page with one missing card: the page is a draft and release is blocked.</li>
+      <li id="lv-ex-refused-help">Wording check refused: a template sentence fails the wording check, so no page is built.</li>
+    </ul>
+    <p><label for="lv-file">Or open an output file (JSON) from this computer</label></p>
+    <p><input type="file" id="lv-file" accept="application/json,.json" aria-describedby="lv-file-help"></p>
+    <p id="lv-file-help" class="meta">The file is read in this browser tab only. Nothing is uploaded, saved or sent. An output is shown only if it passes the checks below; otherwise nothing from it is shown. The largest file opened is 2,000,000 bytes.</p>
+    <p id="lv-open-status" class="meta"></p>
+  </section>
+  <section class="lv-checksbox" aria-labelledby="lv-checks-h">
+    <h2 id="lv-checks-h">Page checks</h2>
+    <div id="lv-checks"></div>
+  </section>
+  <div id="lv-page-start" tabindex="-1"></div>
+  <div id="lv-body"></div>
+</main>
+
+<div id="lv-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<footer class="footer">
+  <div class="inner">
+    <p class="ruo-footer">Research use only. Not a medical device. Not for diagnosis.</p>
+    <p class="meta">Preview. Connected to nothing.</p>
+  </div>
+</footer>
+<script src="js/limits.js"></script>
+</body>
+</html>

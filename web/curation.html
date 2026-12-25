@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Curation workspace (preview) - Genoarch</title>
+<meta name="description" content="Preview of the curation workspace: evidence items that wait for a person's decision, shown evidence first with nothing preselected and coded reasons. Built from synthetic events. Nothing here calls a server and no decision is stored. Research use only.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 28V15a9 9 0 0 1 18 0v13' fill='none' stroke='%2314171a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/curation.css">
+</head>
+<body class="cw-page">
+<a class="skip" href="#cw-main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">Genoarch</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#analyze">Analyze</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#literature">Literature</a>
+      <a href="curation.html" aria-current="page">Curation workspace</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#legal">Legal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="cw-main" tabindex="-1">
+  <noscript><p class="status error">This page needs JavaScript: the workspace is drawn from synthetic events embedded in the script. It makes no network request and stores nothing. Research use only.</p></noscript>
+  <p id="cw-printhead" class="cw-printhead">RESEARCH USE ONLY. Curation workspace preview. Research QA, not clinical validation. Not a medical device. Not for diagnosis.</p>
+  <h1 id="cw-h1">Curation workspace (preview)</h1>
+  <p class="cw-ruo" id="cw-ruo">Research use only. This workspace is for the research triage of evidence items. It is research QA, not clinical validation, it is not a clinical or laboratory report, and it gives no advice about any person's care. No diagnosis is asserted.</p>
+  <p class="cw-banner" role="note" id="cw-preview">Preview. This page shows SYNTHETIC evidence items and a SYNTHETIC history in this browser tab. It is connected to nothing, makes no network request and stores nothing. A draft decision is only checked against the rules and shown here; it is not saved, not sent and does not change any count.</p>
+  <p class="meta"><a href="#cw-items-h">Skip to the evidence items</a></p>
+
+  <section aria-labelledby="cw-summary-h">
+    <h2 id="cw-summary-h">What waits for review</h2>
+    <div id="cw-summary"></div>
+  </section>
+
+  <section aria-labelledby="cw-items-h">
+    <h2 id="cw-items-h" tabindex="-1">Evidence items</h2>
+    <p class="meta">Listed by item id, never by strength. For each item the evidence comes first, then what is recorded on it, then the decision controls. No action and no reason is chosen for you.</p>
+    <div id="cw-items"></div>
+  </section>
+
+  <section aria-labelledby="cw-reasons-h">
+    <h2 id="cw-reasons-h">Reason codes</h2>
+    <p class="meta">The closed list. Every decision except defer names one of these. There is no free-text note on this page.</p>
+    <div id="cw-reasons"></div>
+  </section>
+
+  <section class="cw-replay" aria-labelledby="cw-replay-h">
+    <h2 id="cw-replay-h">Replay as of a date</h2>
+    <p class="meta">Shows which items had been accepted by a date, under the policy you choose. It shows no total and no classification. Neither the date nor the policy is chosen for you.</p>
+    <p class="cw-field"><label for="cw-asof">Date (UTC)</label><br><input type="date" id="cw-asof" name="cw-asof"></p>
+    <p class="cw-field"><label for="cw-policy">Review policy</label><br>
+      <select id="cw-policy" name="cw-policy">
+        <option value="" selected>Choose a policy</option>
+        <option value="single">single (one reviewer's acceptance counts)</option>
+        <option value="two_person">two_person (an accepted item also needs a second person's endorsement)</option>
+      </select></p>
+    <div id="cw-replay-out" class="cw-replay-out"></div>
+  </section>
+
+  <section aria-labelledby="cw-history-h">
+    <h2 id="cw-history-h">History</h2>
+    <div id="cw-history"></div>
+  </section>
+</main>
+
+<div id="cw-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<footer class="footer">
+  <div class="inner">
+    <p class="ruo-footer">Research use only. Not a medical device. Not for diagnosis.</p>
+    <p class="meta">Preview. Connected to nothing.</p>
+  </div>
+</footer>
+<script src="js/curation.js"></script>
+</body>
+</html>
