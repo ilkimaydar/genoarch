@@ -98,9 +98,19 @@ def run_s10(inp: S10Input, ev: S10Evidence, registry: CalibratorRegistry | None 
         sites: list[Site] | None = None,
         extra_flags: Sequence[str] = (),
         used: Sequence[Calibrator] = (),
+        floor: float | None = None,
     ) -> S10Result:
         gate = make_gate(
-            code, subject=subject, query=inp.residues, accession=inp.target.uniprot, structure=label, p=p, p_lower=p_lower, alpha=inp.alpha, window=window
+            code,
+            subject=subject,
+            query=inp.residues,
+            accession=inp.target.uniprot,
+            structure=label,
+            p=p,
+            p_lower=p_lower,
+            alpha=inp.alpha,
+            window=window,
+            floor=floor,
         )
         return finish(selection, structure, sites or [], gate, extra_flags, used)
 
@@ -163,7 +173,9 @@ def run_s10(inp: S10Input, ev: S10Evidence, registry: CalibratorRegistry | None 
         unreliable = c1.disordered or c1.p_lower is None or c1.p_lower < threshold
         if unreliable:
             code = "disordered_region" if (c1.p_lower is None and c1.disordered) else "low_structural_confidence"
-            return stop(code, selection, structure, label, c1.p, c1.p_lower, (c1.window_start, c1.window_end), used=used)
+            # when the bound meets the budget, the pLDDT floor alone stops the run and the message says so (VER16-24)
+            floor = cfg.disorder_plddt if (c1.disordered and c1.p_lower is not None and c1.p_lower >= threshold) else None
+            return stop(code, selection, structure, label, c1.p, c1.p_lower, (c1.window_start, c1.window_end), used=used, floor=floor)
     # 4. Sites. C2 is applied only here, to runs that passed C1 (selection-aware order, backlog task 10).
     obs, obs_notes = observed_ligand_sites(ev.ligand_contacts, ev.ligand_exclusion, inp.knowledge_asof, cfg.min_shared_residues)
     anchors: list[SiteDraft] = obs + curated_sites(ev.curated_features)
