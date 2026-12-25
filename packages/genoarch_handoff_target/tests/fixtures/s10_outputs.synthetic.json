@@ -1,0 +1,537 @@
+{
+ "outputs": {
+  "case01_answered_experimental": {
+   "gate": {
+    "answered": true,
+    "detail_code": null,
+    "message": null,
+    "next_evidence": [],
+    "reason": null,
+    "stopped_at": null
+   },
+   "provenance": {
+    "afdb_model_created": null,
+    "afdb_version": null,
+    "asof_exact": true,
+    "contamination_flags": [],
+    "knowledge_asof": "2026-06-30",
+    "licence_class": "A",
+    "pdb_snapshot": "2026-06-24",
+    "predictor": null,
+    "predictor_rev": null,
+    "predictor_training_cutoff": null,
+    "sifts_snapshot": "2026-06-24",
+    "uniprot_seq_sha256": "b58bccc34bd78ccdd3914ce026e382f9463ddb0c99a2e1d32442da3cee5fd382",
+    "use_restrictions": []
+   },
+   "sites": [
+    {
+     "basis": "observed_ligand",
+     "calibration_id": null,
+     "contains_query": [
+      212
+     ],
+     "detectors": {
+      "fpocket": 0.52,
+      "p2rank": 14.2
+     },
+     "ligands_seen": [
+      "LIG-SYN"
+     ],
+     "p_site": null,
+     "p_site_lower": null,
+     "rank": 1,
+     "residues": [
+      208,
+      210,
+      212,
+      245,
+      247,
+      301
+     ]
+    },
+    {
+     "basis": "detector_consensus",
+     "calibration_id": "SYN-CAL-SITE-0",
+     "contains_query": [],
+     "detectors": {
+      "fpocket": 0.33,
+      "p2rank": 6.1
+     },
+     "ligands_seen": [],
+     "p_site": 0.41,
+     "p_site_lower": 0.3,
+     "rank": 2,
+     "residues": [
+      96,
+      99,
+      100,
+      133,
+      135
+     ]
+    }
+   ],
+   "structure": {
+    "confidence": {
+     "calibration_id": null,
+     "estimand": "experimental_observed",
+     "flags": [],
+     "p": null,
+     "p_lower": null,
+     "tau": null
+    },
+    "entry_id": "0SYN:A",
+    "method": "X-ray diffraction",
+    "observed_fraction": 0.93,
+    "rejected": [
+     "0SYM:A: residue 212 has no coordinates (listed as unobserved in the entry)",
+     "AF-P0SYN1-F1@v6: not needed, an experimental entry of tier E1 covers the residue"
+    ],
+    "released": "2024-03-13",
+    "residues": [
+     {
+      "in_site_ranks": [
+       1
+      ],
+      "model_aa": "R",
+      "observed": true,
+      "plddt": null,
+      "position": 212,
+      "ref_aa": "R",
+      "ref_matches": true
+     }
+    ],
+    "resolution_A": 1.9,
+    "source": "pdb",
+    "tier": "E1",
+    "uniprot_range": [
+     20,
+     340
+    ]
+   }
+  },
+  "case02_stop_low_confidence_model": {
+   "gate": {
+    "answered": false,
+    "detail_code": "low_structural_confidence",
+    "message": "Structure-based analysis stopped for SYNG2 p.Gly88Asp. The best available model (AlphaFold DB AF-P0SYN2-F1, version 6) is not reliable enough at residue 88 to support a pocket or contact call: the calibrated chance that the local backbone is correct is 0.12 (conservative bound 0.04), and your error budget needs at least 0.90. No binding-site ranking, docking or screening step was run. This does not mean the region has no binding site. What would resolve it: an experimental structure that covers residues 82 to 94; an ensemble or molecular-dynamics study of this region; functional evidence on the site itself. Research use only; not clinical advice.",
+    "next_evidence": [
+     {
+      "detail": "structure covering residues 82-94 of P0SYN2 (any method)",
+      "kind": "experimental_structure"
+     },
+     {
+      "detail": "conformational ensemble of the region, if the segment is flexible",
+      "kind": "ensemble_or_md"
+     },
+     {
+      "detail": "mutagenesis or binding data placing residue 88 in a functional site",
+      "kind": "functional_site_evidence"
+     }
+    ],
+    "reason": "below_threshold",
+    "stopped_at": "structure"
+   },
+   "provenance": {
+    "afdb_model_created": "2025-08-01",
+    "afdb_version": 6,
+    "asof_exact": true,
+    "contamination_flags": [],
+    "knowledge_asof": "2026-06-30",
+    "licence_class": "B",
+    "pdb_snapshot": "2026-06-24",
+    "predictor": null,
+    "predictor_rev": null,
+    "predictor_training_cutoff": "2018-04-30",
+    "sifts_snapshot": "2026-06-24",
+    "uniprot_seq_sha256": "c990cf73d9a93fd14400581733daac31c2c74d53c3437e271fa75b8cea3b4e4f",
+    "use_restrictions": []
+   },
+   "sites": [],
+   "structure": {
+    "confidence": {
+     "calibration_id": "SYN-CAL-PLDDT-0",
+     "estimand": "p_local_lddt_ge_tau",
+     "flags": [
+      "low_plddt_band",
+      "disordered_region",
+      "no_ligands_modelled"
+     ],
+     "p": 0.12,
+     "p_lower": 0.04,
+     "tau": 0.7
+    },
+    "entry_id": "AF-P0SYN2-F1@v6",
+    "method": "AlphaFold Monomer v2.0 pipeline",
+    "observed_fraction": null,
+    "rejected": [
+     "no PDB entry maps residue 88 with coordinates (SIFTS lists none)"
+    ],
+    "released": "2025-08-01",
+    "residues": [
+     {
+      "in_site_ranks": [],
+      "model_aa": "G",
+      "observed": null,
+      "plddt": 38.5,
+      "position": 88,
+      "ref_aa": "G",
+      "ref_matches": true
+     }
+    ],
+    "resolution_A": null,
+    "source": "afdb",
+    "tier": "M",
+    "uniprot_range": [
+     1,
+     410
+    ]
+   }
+  },
+  "case03_stop_reference_mismatch": {
+   "gate": {
+    "answered": false,
+    "detail_code": "variant_residue_mismatch",
+    "message": "Structure-based analysis stopped for SYNG3 p.Ala40Val. The amino acid at residue 40 in the reference sequence or in the mapped structure does not match the query, so the numbering cannot be trusted. What would resolve it: a check of the residue numbering against the UniProt reference sequence. This does not mean the region has no structure or no binding site. Research use only; not clinical advice.",
+    "next_evidence": [
+     {
+      "detail": "confirm the position and the amino acid at residue 40 against P0SYN3",
+      "kind": "numbering_check"
+     }
+    ],
+    "reason": "ambiguous_mapping",
+    "stopped_at": "structure"
+   },
+   "provenance": {
+    "afdb_model_created": null,
+    "afdb_version": null,
+    "asof_exact": true,
+    "contamination_flags": [],
+    "knowledge_asof": "2026-06-30",
+    "licence_class": "B",
+    "pdb_snapshot": "2026-06-24",
+    "predictor": null,
+    "predictor_rev": null,
+    "predictor_training_cutoff": null,
+    "sifts_snapshot": "2026-06-24",
+    "uniprot_seq_sha256": "1645fb98b1e4b47e3ffcc3e4183da3caf76ddb6d45708b2094ec849d25094d52",
+    "use_restrictions": []
+   },
+   "sites": [],
+   "structure": null
+  },
+  "case04_stop_no_structure": {
+   "gate": {
+    "answered": false,
+    "detail_code": "no_structure",
+    "message": "Structure-based analysis stopped for SYNG4 p.Ser100Pro. No structure that observes residue 100 was found among the supplied candidates, and no prediction was run. What would resolve it: an experimental structure that covers residue 100; reanalysis after later PDB releases. This does not mean the region has no structure or no binding site. Research use only; not clinical advice.",
+    "next_evidence": [
+     {
+      "detail": "structure covering residue 100 of P0SYN4 (any method)",
+      "kind": "experimental_structure"
+     },
+     {
+      "detail": "rerun after a later structure release covering residue 100",
+      "kind": "reanalysis_later"
+     }
+    ],
+    "reason": "no_evidence_found",
+    "stopped_at": "structure"
+   },
+   "provenance": {
+    "afdb_model_created": null,
+    "afdb_version": null,
+    "asof_exact": true,
+    "contamination_flags": [],
+    "knowledge_asof": "2026-06-30",
+    "licence_class": "B",
+    "pdb_snapshot": "2026-06-24",
+    "predictor": null,
+    "predictor_rev": null,
+    "predictor_training_cutoff": null,
+    "sifts_snapshot": "2026-06-24",
+    "uniprot_seq_sha256": "ce6169f545b9a79c69c51e17ad89dc5cb9b42cc443f96fd8428123b6e7ce181f",
+    "use_restrictions": []
+   },
+   "sites": [],
+   "structure": null
+  },
+  "case05_stop_no_site_above_threshold": {
+   "gate": {
+    "answered": false,
+    "detail_code": "no_site_above_threshold",
+    "message": "No binding site reached the calibrated threshold for your error budget (0.90). Detected pockets are shown as candidates only and are not passed on. A missing pocket is not evidence that none exists: the best detector setting in the LIGYSIS benchmark found about 60% of known sites within its top N+2 guesses, and cryptic pockets are invisible in one static structure. What would resolve it: a ligand-bound structure of a close homologue; an ensemble or molecular-dynamics study of this region; functional evidence on the site itself; reanalysis after later PDB releases. Research use only; not clinical advice.",
+    "next_evidence": [
+     {
+      "detail": "a ligand-bound homologue structure covering the region around residue 33",
+      "kind": "homolog_with_ligand"
+     },
+     {
+      "detail": "conformational ensemble of the region, if the segment is flexible",
+      "kind": "ensemble_or_md"
+     },
+     {
+      "detail": "mutagenesis or binding data placing residue 33 in a functional site",
+      "kind": "functional_site_evidence"
+     },
+     {
+      "detail": "rerun after a later structure release covering residue 33",
+      "kind": "reanalysis_later"
+     }
+    ],
+    "reason": "no_evidence_found",
+    "stopped_at": "site"
+   },
+   "provenance": {
+    "afdb_model_created": null,
+    "afdb_version": null,
+    "asof_exact": true,
+    "contamination_flags": [],
+    "knowledge_asof": "2026-06-30",
+    "licence_class": "A",
+    "pdb_snapshot": "2026-06-24",
+    "predictor": null,
+    "predictor_rev": null,
+    "predictor_training_cutoff": null,
+    "sifts_snapshot": "2026-06-24",
+    "uniprot_seq_sha256": "47f1d9f01b80ec0df3de14be51dc87743f13a754726b8fece0413f6e3c12670d",
+    "use_restrictions": []
+   },
+   "sites": [
+    {
+     "basis": "detector_consensus",
+     "calibration_id": "SYN-CAL-SITE-0",
+     "contains_query": [
+      33
+     ],
+     "detectors": {
+      "fpocket": 0.33,
+      "p2rank": 6.1
+     },
+     "ligands_seen": [],
+     "p_site": 0.41,
+     "p_site_lower": 0.3,
+     "rank": 1,
+     "residues": [
+      30,
+      33,
+      35,
+      60,
+      61
+     ]
+    }
+   ],
+   "structure": {
+    "confidence": {
+     "calibration_id": null,
+     "estimand": "experimental_observed",
+     "flags": [],
+     "p": null,
+     "p_lower": null,
+     "tau": null
+    },
+    "entry_id": "0SYN:B",
+    "method": "X-ray diffraction",
+    "observed_fraction": 0.88,
+    "rejected": [],
+    "released": "2025-02-10",
+    "residues": [
+     {
+      "in_site_ranks": [
+       1
+      ],
+      "model_aa": "K",
+      "observed": true,
+      "plddt": null,
+      "position": 33,
+      "ref_aa": "K",
+      "ref_matches": true
+     }
+    ],
+    "resolution_A": 2.0,
+    "source": "pdb",
+    "tier": "E1",
+    "uniprot_range": [
+     1,
+     150
+    ]
+   }
+  },
+  "case06_user_upload_tainted": {
+   "gate": {
+    "answered": true,
+    "detail_code": null,
+    "message": null,
+    "next_evidence": [],
+    "reason": null,
+    "stopped_at": null
+   },
+   "provenance": {
+    "afdb_model_created": null,
+    "afdb_version": null,
+    "asof_exact": true,
+    "contamination_flags": [
+     "detectors_not_run"
+    ],
+    "knowledge_asof": "2026-06-30",
+    "licence_class": "D",
+    "pdb_snapshot": "2026-06-24",
+    "predictor": null,
+    "predictor_rev": null,
+    "predictor_training_cutoff": null,
+    "sifts_snapshot": "2026-06-24",
+    "uniprot_seq_sha256": "da41d5f071dbe94963bd0b9b67929803428a041b6e12d88f37e67b9e3dd2b2de",
+    "use_restrictions": [
+     "no_docking_screening"
+    ]
+   },
+   "sites": [
+    {
+     "basis": "uniprot_curated",
+     "calibration_id": null,
+     "contains_query": [
+      30
+     ],
+     "detectors": {},
+     "ligands_seen": [],
+     "p_site": null,
+     "p_site_lower": null,
+     "rank": 1,
+     "residues": [
+      28,
+      30,
+      31
+     ]
+    }
+   ],
+   "structure": {
+    "confidence": {
+     "calibration_id": "SYN-CAL-PLDDT-0",
+     "estimand": "p_local_lddt_ge_tau",
+     "flags": [
+      "short_sequence",
+      "no_ligands_modelled"
+     ],
+     "p": 0.96,
+     "p_lower": 0.94,
+     "tau": 0.7
+    },
+    "entry_id": "user_upload:upload-0001",
+    "method": "user-supplied structure",
+    "observed_fraction": null,
+    "rejected": [
+     "no PDB entry maps residue 30 with coordinates (SIFTS lists none)"
+    ],
+    "released": null,
+    "residues": [
+     {
+      "in_site_ranks": [
+       1
+      ],
+      "model_aa": "E",
+      "observed": null,
+      "plddt": 95.0,
+      "position": 30,
+      "ref_aa": "E",
+      "ref_matches": true
+     }
+    ],
+    "resolution_A": null,
+    "source": "user_upload",
+    "tier": "U",
+    "uniprot_range": [
+     1,
+     60
+    ]
+   }
+  },
+  "case07_asof_filter_and_model": {
+   "gate": {
+    "answered": true,
+    "detail_code": null,
+    "message": null,
+    "next_evidence": [],
+    "reason": null,
+    "stopped_at": null
+   },
+   "provenance": {
+    "afdb_model_created": "2026-08-15",
+    "afdb_version": 6,
+    "asof_exact": false,
+    "contamination_flags": [
+     "detectors_not_run"
+    ],
+    "knowledge_asof": "2026-06-30",
+    "licence_class": "B",
+    "pdb_snapshot": "2026-06-24",
+    "predictor": null,
+    "predictor_rev": null,
+    "predictor_training_cutoff": "2018-04-30",
+    "sifts_snapshot": "2026-06-24",
+    "uniprot_seq_sha256": "d53ca18c769adae52ff85a239a6912a08c1e7ac61b445ad8fcbbaec05690d06f",
+    "use_restrictions": []
+   },
+   "sites": [
+    {
+     "basis": "uniprot_curated",
+     "calibration_id": null,
+     "contains_query": [
+      50
+     ],
+     "detectors": {},
+     "ligands_seen": [],
+     "p_site": null,
+     "p_site_lower": null,
+     "rank": 1,
+     "residues": [
+      48,
+      50,
+      51
+     ]
+    }
+   ],
+   "structure": {
+    "confidence": {
+     "calibration_id": "SYN-CAL-PLDDT-0",
+     "estimand": "p_local_lddt_ge_tau",
+     "flags": [
+      "no_ligands_modelled",
+      "asof_approximate"
+     ],
+     "p": 0.966,
+     "p_lower": 0.946,
+     "tau": 0.7
+    },
+    "entry_id": "AF-P0SYN7-F1@v6",
+    "method": "AlphaFold DB model",
+    "observed_fraction": null,
+    "rejected": [
+     "0SYZ:A: released 2026-09-01, after knowledge_asof 2026-06-30"
+    ],
+    "released": "2026-08-15",
+    "residues": [
+     {
+      "in_site_ranks": [
+       1
+      ],
+      "model_aa": "L",
+      "observed": null,
+      "plddt": 96.0,
+      "position": 50,
+      "ref_aa": "L",
+      "ref_matches": true
+     }
+    ],
+    "resolution_A": null,
+    "source": "afdb",
+    "tier": "M",
+    "uniprot_range": [
+     1,
+     100
+    ]
+   }
+  }
+ },
+ "source": "genoarch_structure/examples/golden/*.golden.json (key output)",
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}

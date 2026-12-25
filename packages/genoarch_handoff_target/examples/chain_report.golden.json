@@ -1,0 +1,90 @@
+{
+ "case_id": "SYN-001",
+ "default_assumed": [
+  "DEFAULT_ASSUMED:stub_status=ABSTAINED (TH30 option (a) and the IMP52 brief; IFC03-L094 and AM17 say SKIPPED)",
+  "DEFAULT_ASSUMED:target_id_separator=__ (IFC03-L044 (rule is a proposal; AM16))"
+ ],
+ "scope": "Research use only. Hand-off conversion; no stage was re-run and nothing here is a result about a person.",
+ "stubs": {
+  "S12": {
+   "code": "NOT_BUILT",
+   "status": "ABSTAINED",
+   "version": "NOT_BUILT"
+  },
+  "S13": {
+   "code": "NOT_BUILT",
+   "status": "ABSTAINED",
+   "version": "NOT_BUILT"
+  }
+ },
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "targets": [
+  {
+   "disease": "MONDO:0000000",
+   "gene": "GENE_C",
+   "s09": {
+    "decision": "proceed_with_flags",
+    "direction": "increase"
+   },
+   "s11": "runs",
+   "s14_direction": "increase",
+   "s18": {
+    "run_digest": "b090c694d7665365d131074b23a568d9567ec2c75d8c24983e7ce8a7322c7351",
+    "source_digest": "7743c4f0d28164db2272dc3b011f2743b88109764b7ac315af47eb4b714d89e3",
+    "target_id": "SYNTH:GENE_C__MONDO:0000000"
+   },
+   "s21_decision": "proceed_with_flags",
+   "undeclared_edges": [
+    [
+     "S09",
+     "S14"
+    ],
+    [
+     "S09",
+     "S15"
+    ],
+    [
+     "S11",
+     "S15"
+    ]
+   ]
+  },
+  {
+   "disease": "SYNTH:DIS_1",
+   "gene": "GENE_A",
+   "s09": {
+    "decision": "abstain",
+    "direction": "undetermined"
+   },
+   "s11": {
+    "rows": [
+     "IFC03-L019",
+     "IFC03-L021",
+     "IFC03-L050"
+    ],
+    "skipped_with": "HO_UPSTREAM_ABSTAINED"
+   },
+   "s14_direction": "undetermined",
+   "s18": {
+    "run_digest": "8637f726e5f3c1e7fca66a879fe1fdb5f97e8479037277a5d6335071425303ab",
+    "source_digest": "bc799703e90d42be1b17e51cacad5b1ab20c48e59094ef0a5cac641d56302bac",
+    "target_id": "SYNTH:GENE_A__SYNTH:DIS_1"
+   },
+   "s21_decision": "abstain",
+   "undeclared_edges": [
+    [
+     "S09",
+     "S14"
+    ],
+    [
+     "S09",
+     "S15"
+    ],
+    [
+     "S11",
+     "S15"
+    ]
+   ]
+  }
+ ]
+}
