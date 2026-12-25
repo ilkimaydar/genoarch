@@ -10,6 +10,7 @@ Public API (see README.md):
     verify_report                          stored report + its input -> refusals (empty when every check passes)
     render_json / render_markdown / render_html / render
     build_cards / build_card / cards_bundle / coverage_gate    17e method cards, three surfaces, the coverage gate
+    replay / replay_case                   counts over a set of cases: built, deterministic, monotone, verified (S17 task 14)
     report_schema / input_schema           the JSON Schema of the contract (generated from the typed models)
     get_template_set / template_digest     versioned wording
 """
@@ -40,11 +41,13 @@ from .hashing import sha_obj, sha_text
 from .lint import scan_text
 from .model import Report, S17Input
 from .render import FORMATS, build_sections, render, render_html, render_json, render_markdown
+from .replay import CaseOutcome, replay, replay_case
 from .schema import input_schema, report_schema
 from .templates import TEMPLATE_VERSION, TemplateSet, get_template_set, template_digest
 from .verify import content_hash, verify_report
 
 __all__ = [
+    "CaseOutcome",
     "FORMATS",
     "MethodCard",
     "REFUSAL_CODES",
@@ -79,6 +82,8 @@ __all__ = [
     "render_html",
     "render_json",
     "render_markdown",
+    "replay",
+    "replay_case",
     "report_schema",
     "scan_text",
     "sha_obj",

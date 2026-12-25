@@ -84,6 +84,7 @@ The status is `candidate`, not `answered`: S05 answered, but S07 reports `contra
 | `surface_step_view`, `surface_report_appendix`, `surface_methods_text`, `extract_block`, `verify_surface` | the three card surfaces and the check that they agree |
 | `card_refs`, `card_gaps`, `built_cards` | what to pass to the assembler and the renderers for the cards |
 | `leakage_summary_from_qa(record, unit)` | read a card's leakage summary from a `genoarch_qa.LeakageRecord` |
+| `replay(cases, solved=None)`, `replay_case(case_id, raw, solved_gene=None)` | assemble each case twice and count: built, refused, one hash (metric 6), status never above S05's ceiling (metric 7), verified; with a solved gene, the answered reports whose top gene is or is not that gene. Counts only: no interval, no threshold, no solved cases are shipped |
 | `report_schema()`, `input_schema()` | the JSON Schema documents, generated from the typed models |
 | `get_template_set(version)`, `template_digest(version)` | the released wording |
 | `scan_text(text)` | the report's wording lint |
