@@ -46,3 +46,10 @@ The second-agent review VER16 is finished; its fixes are for the integration age
 `S14:O1` (a person signs off the kind table and the vital-organ panel; `SignOff` records the role, the date and the table digest), `S14:O2` (a platform key
 for openFDA), `S14:O3` (wording review), `S14:D1` (share-alike panel), and the theme defaults `IFC04:TH07`, `TH08` and `TH09`. Every output of this package
 says `DEFAULT_ASSUMED` for each of them until a setting is changed.
+
+## 6. Known limit of the wording guard
+
+`lint_ext` normalises Unicode before matching, so zero-width characters, a soft hyphen, look-alike letters, full-width letters and upper case do not get a
+forbidden word past it (a test builds each form). A word whose letters are separated by plain spaces is not matched: the guard is a floor, not a proof,
+and the fixed message templates are what keeps free text out of the output. A production guard would need a token-level pass (see the scope-guard audit
+skill, step 5).

@@ -146,6 +146,19 @@ def test_the_guard_refuses_a_constructed_string_with_each_word_of_the_brief():
         check_text("a " + FRAG(("diag", "nosis")) + " for this person")
 
 
+def test_the_guard_sees_through_zero_width_soft_hyphen_look_alike_fullwidth_and_case_forms():
+    zero_width, soft_hyphen = "\u200b", "\u00ad"
+    constructed = {
+        "zero-width": "The " + FRAG(("diag", zero_width, "nosis")) + " is Z",
+        "zero-width in a second word": "give a " + FRAG(("do", zero_width, "se")) + " of the product",
+        "soft hyphen": "the " + FRAG(("treat", soft_hyphen, "ment")) + " of choice",
+        "look-alike letter": "this target is " + FRAG(("s", "\u0430", "fe")),
+        "full-width letters": "".join(chr(ord(c) + 0xFEE0) for c in "treat" + "ment") + " of choice",
+        "upper case": ("A " + FRAG(("diag", "nosis")) + " is made").upper(),
+    }
+    assert {name: lint_ext(text) != [] for name, text in constructed.items()} == dict.fromkeys(constructed, True)
+
+
 def test_the_fixed_notice_is_on_every_output_and_the_zero_flag_sentence_never_turns_into_a_claim():
     for index in range(len(variants())):
         for subject in variant_result(index).subjects:
