@@ -58,6 +58,7 @@ function boot(opts = {}) {
   return { dom, w, doc: w.document, log, page, $, $$, type, choose, click, visibleRows, cookieBefore };
 }
 const sentenceOf = (n, total = 174) => `Showing ${n} of ${total} messages.`;
+const captionOf = (p, table) => p.doc.getElementById(table.getAttribute("aria-labelledby"));
 
 // ------------------------------------------------------------------ the page
 test("the page boots from its data: one h1, the research-use-only line directly under it, the preview banner, the footer", () => {
@@ -128,7 +129,7 @@ test("the page makes no request, writes no storage, sets no cookie, opens nothin
 test("the not-connected table has a caption, column headers, a row header per row, and the word Not connected in every state cell", () => {
   const p = boot();
   const t = p.$("#bd-nc table");
-  assert.ok(t.querySelector("caption").textContent.length > 10);
+  assert.ok(captionOf(p, t).textContent.length > 10);
   assert.deepEqual(Array.from(t.querySelectorAll("thead th")).map((h) => h.getAttribute("scope")), ["col", "col", "col"]);
   const rows = Array.from(t.querySelectorAll("tbody tr"));
   assert.equal(rows.length, DATA.not_connected.length);
@@ -352,13 +353,28 @@ test("no two landmarks of one kind share a name: the section of a table and the 
   assert.equal(p.$("#bd-roadmap .bd-scroll").getAttribute("aria-label"), "Steps and roadmap status, table");
 });
 
+// V17-IMP35-005: inside the scroll region a caption is as wide as its table (640 px), so on a 320 px screen only its first 288 px can be read without scrolling sideways
+test("every table is named by a caption paragraph above its scroll region, not by a caption inside it (V17-IMP35-005)", () => {
+  const p = boot();
+  const tables = p.$$("table.bd-table");
+  assert.equal(tables.length, 4);
+  for (const t of tables) {
+    assert.equal(t.querySelector("caption"), null);
+    const cap = p.doc.getElementById(t.getAttribute("aria-labelledby"));
+    assert.ok(cap && cap.tagName === "P" && cap.textContent.length > 10);
+    assert.equal(cap.closest(".bd-scroll"), null);
+    assert.equal(cap.nextElementSibling, t.closest(".bd-scroll"));
+  }
+  assert.equal(new Set(tables.map((t) => t.getAttribute("aria-labelledby"))).size, 4);
+});
+
 test("the filter controls have visible labels, the table has a caption and column headers, and the scroll region is focusable and named", () => {
   const p = boot();
   assert.equal(p.doc.querySelector("label[for='bd-q']").textContent, "Search the messages");
   assert.equal(p.doc.querySelector("label[for='bd-status']").textContent, "Status today");
   assert.equal(p.$("#bd-q").type, "search");
   const t = p.$(".bd-cat-table");
-  assert.ok(t.querySelector("caption").textContent.startsWith("Messages of the SI1 register"));
+  assert.ok(captionOf(p, t).textContent.startsWith("Messages of the SI1 register"));
   assert.equal(t.querySelectorAll("thead th[scope='col']").length, 6);
   assert.equal(t.closest(".bd-scroll").getAttribute("role"), "region");
   assert.equal(t.closest(".bd-scroll").getAttribute("tabindex"), "0");

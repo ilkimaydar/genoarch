@@ -77,7 +77,8 @@
 /* tables */
 .bd-scroll { overflow-x: auto; }
 .bd-table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.875rem; min-width: 40rem; }
-.bd-table caption { text-align: left; padding: 4px 0; color: var(--bd-ink-2); }
+/* The caption is a paragraph above the scroll region, so it wraps at the width of the page instead of the width of the table (V17-IMP35-005). */
+.bd-page .bd-caption { margin: 8px 0 0; padding: 4px 0; color: var(--bd-ink-2); font-size: 0.875rem; }
 .bd-table th, .bd-table td { padding: 6px 8px; border-bottom: 1px solid var(--bd-rule); text-align: left; vertical-align: top; color: var(--bd-ink); overflow-wrap: break-word; box-sizing: border-box; min-width: 4.5rem; }
 .bd-table thead th { background: var(--bd-surface); }
 .bd-table tbody th { min-width: 7rem; overflow-wrap: normal; word-break: normal; hyphens: none; }

@@ -261,15 +261,22 @@
       });
       return e;
     }
-    function table(caption, headers, rows, cls) {
-      const t = h("table", { class: "bd-table" + (cls ? " " + cls : "") }, [h("caption", { text: caption })]);
+    // A table in its own scroll region, with its caption in a paragraph above the region. Inside the region a caption is as wide as the table and is
+    // cut off on a narrow screen; above it the caption wraps at the width of the page. The table is named by that paragraph (aria-labelledby).
+    let captions = 0;
+    function scrolledTable(label, caption, headers, rows, cls) {
+      captions += 1;
+      const id = "bd-cap-" + captions;
+      const t = h("table", { class: "bd-table" + (cls ? " " + cls : ""), "aria-labelledby": id });
       t.appendChild(h("thead", {}, [h("tr", {}, headers.map(function (x) { return h("th", { scope: "col", text: x }); }))]));
       const tb = h("tbody");
       rows.forEach(function (r) { tb.appendChild(r); });
       t.appendChild(tb);
-      return t;
+      const box = doc.createDocumentFragment();
+      box.appendChild(h("p", { class: "bd-caption", id: id, text: caption }));
+      box.appendChild(h("div", { class: "bd-scroll", role: "region", "aria-label": label, tabindex: "0" }, [t]));
+      return box;
     }
-    function scroller(label, child) { return h("div", { class: "bd-scroll", role: "region", "aria-label": label, tabindex: "0" }, [child]); }
     function inactiveButton(label) {
       const b = h("button", { type: "button", class: "bd-btn", "aria-disabled": "true", "aria-describedby": "bd-inactive-hint" }, [label + " ", h("span", { class: "bd-nc", text: "(" + NOT_CONNECTED.toLowerCase() + ")" })]);
       b.addEventListener("click", function (ev) { ev.preventDefault(); say(data.run_controls.announce); });
@@ -293,10 +300,10 @@
     // ---- what is not connected
     const nc = h("section", { id: "bd-nc", "aria-labelledby": "bd-nc-title", tabindex: "-1" }, [h("h2", { id: "bd-nc-title", text: "What is not connected" })]);
     nc.appendChild(h("p", { class: "bd-note", text: "Each row names a part of the full design that this page does not have. The state is a word in every row." }));
-    nc.appendChild(scroller("Parts of the design that are not connected", table("Parts of the SI1 design and their state in this preview.", ["Part", "State", "What this means here"],
+    nc.appendChild(scrolledTable("Parts of the design that are not connected", "Parts of the SI1 design and their state in this preview.", ["Part", "State", "What this means here"],
       data.not_connected.map(function (r) {
         return h("tr", { "data-nc": r.state }, [h("th", { scope: "row", text: r.item }), h("td", {}, [h("strong", { class: "bd-nc", text: r.state })]), h("td", { text: r.detail })]);
-      }))));
+      })));
     body.appendChild(nc);
 
     // ---- case summary and run controls
@@ -311,10 +318,10 @@
     data.run_controls.buttons.forEach(function (b) { const x = inactiveButton(b.label); x.id = "bd-" + b.id; row.appendChild(x); });
     ctl.appendChild(row);
     const legend = h("details", { class: "bd-details", id: "bd-legend" }, [h("summary", { text: "What the state labels mean" })]);
-    legend.appendChild(scroller("Card states", table("Eight card states. Every state has a text label and a border style.", ["State", "Label", "Border", "From", "Shows"],
+    legend.appendChild(scrolledTable("Card states", "Eight card states. Every state has a text label and a border style.", ["State", "Label", "Border", "From", "Shows"],
       data.states.map(function (s) {
         return h("tr", { "data-state": s.id }, [h("th", { scope: "row", text: s.id.replace("_", " ") }), h("td", { text: s.labels.join(", ") }), h("td", { text: s.border }), h("td", { text: s.from }), h("td", { text: s.shows })]);
-      }))));
+      })));
     legend.appendChild(h("p", { class: "bd-note", text: data.state_note }));
     ctl.appendChild(legend);
     body.appendChild(ctl);
@@ -379,10 +386,10 @@
     // ---- roadmap table
     const road = h("section", { id: "bd-roadmap", "aria-labelledby": "bd-road-title", tabindex: "-1" }, [h("h2", { id: "bd-road-title", text: "Steps and roadmap status" })]);
     road.appendChild(h("p", { class: "bd-note", text: data.roadmap.caveat }));
-    road.appendChild(scroller("Steps and roadmap status, table", table("Every step of the roadmap, its status there and whether this page connects to it. Source: web/data/roadmap.json, as of " + data.roadmap.as_of + ".",
+    road.appendChild(scrolledTable("Steps and roadmap status, table", "Every step of the roadmap, its status there and whether this page connects to it. Source: web/data/roadmap.json, as of " + data.roadmap.as_of + ".",
       ["Step", "Name", "Roadmap status", "Release", "Connected to this page"], data.steps.map(function (s) {
         return h("tr", { "data-step": s.id }, [h("th", { scope: "row", text: s.id }), h("td", { text: s.name }), h("td", { text: s.status + (s.detail ? " (" + s.detail + ")" : "") }), h("td", { text: s.release }), h("td", {}, [h("span", { class: "bd-nc", text: "No" })])]);
-      }))));
+      })));
     body.appendChild(road);
 
     // ---- catalogue
@@ -421,8 +428,8 @@
       ]);
       rows.push({ id: m.id, node: tr });
     });
-    cat.appendChild(scroller("Message catalogue table", table("Messages of the SI1 register: id, where it comes from, code, text, status today and the register's note.",
-      ["ID", "Where", "Code", "Text", "Status today", "Register note"], rows.map(function (r) { return r.node; }), "bd-cat-table")));
+    cat.appendChild(scrolledTable("Message catalogue table", "Messages of the SI1 register: id, where it comes from, code, text, status today and the register's note.",
+      ["ID", "Where", "Code", "Text", "Status today", "Register note"], rows.map(function (r) { return r.node; }), "bd-cat-table"));
     body.appendChild(cat);
 
     function applyFilter() {
