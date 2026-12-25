@@ -36,7 +36,8 @@ Scalar = Union[str, int, float, bool, None]
 class StrictModel(BaseModel):
     """Immutable, no unknown fields, no coercion of numbers to strings."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid", populate_by_name=True)
+    # An error names the place, never the value (a value may be a genotype, a name or free text).
+    model_config = ConfigDict(frozen=True, extra="forbid", populate_by_name=True, hide_input_in_errors=True)
 
 
 def real_date(text: str) -> str:

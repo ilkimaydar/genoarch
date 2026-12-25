@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from genoarch_connectors import ReplayTransport
+from pydantic import ValidationError
 
 from .calibration import CalibrationTables
 from .engine import output_digest, run_s06
@@ -23,6 +24,18 @@ from .modules import RunContext
 from .reference import load_bundle, load_json
 
 DEFAULT_CLOCK = "2026-12-25T12:00:00Z"
+
+
+def _refuse(exc: ValidationError) -> int:
+    """Say where an input is invalid and why (error type), never what the value was: a value may be a genotype, a name or free text."""
+    lines = []
+    for err in exc.errors():
+        where = ".".join(str(p) if isinstance(p, int) or str(p).isidentifier() else "<key>" for p in err["loc"])
+        if err["type"] == "extra_forbidden":
+            where = where.rsplit(".", 1)[0] + ".<extra field>" if "." in where else "<extra field>"
+        lines.append(f"  {where or '<input>'}: {err['type']}")
+    sys.stderr.write(f"input refused: {len(lines)} problem(s); values are not shown\n" + "\n".join(lines[:20]) + "\n")
+    return 2
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -47,7 +60,10 @@ def main(argv: list[str] | None = None) -> int:
         tables=CalibrationTables.model_validate(load_json(root / "reference" / "calibration.synthetic.json")),
         min_null_size=args.min_null_size,
     )
-    output = run_s06(S06Input.model_validate(load_json(args.case)), ctx)
+    try:
+        output = run_s06(S06Input.model_validate(load_json(args.case)), ctx)
+    except ValidationError as exc:
+        return _refuse(exc)
     text = dump_json(to_jsonable(output))
     if args.out:
         args.out.write_text(text, encoding="utf-8")
