@@ -92,7 +92,8 @@ def evaluate_inframe(variant: S03Variant, as_of: Optional[str]) -> Outcome:
     else:
         out.evaluated.append("PM4/BP3")
         out.items.append(_auto("BP3" if repeat else "PM4", BP3_POINTS if repeat else PM4_POINTS, "VEP consequence and repeat annotation (S04 4.4)", as_of))
-    out.abstentions.append(("NO_PREDICTOR_IN_DOMAIN", {"consequence": variant.vep.consequence}))
+    consequence = variant.vep.consequence if is_safe_value(variant.vep.consequence) else "this consequence"  # joined VEP terms contain an ampersand
+    out.abstentions.append(("NO_PREDICTOR_IN_DOMAIN", {"consequence": consequence}))
     return out
 
 
