@@ -29,6 +29,7 @@ from .policy import RunPolicy
 from .refusal import Actor, guarded_release, refuse, reinstate, review_message, review_state
 
 DEFAULT_INPUT = Path(__file__).resolve().parent.parent / "examples" / "worked_example_input.synthetic.json"
+SYNTHETIC_HEADER = "SYNTHETIC, not a real person"  # the label every input and the first line of the report carry
 
 
 def load_input(path: Optional[Path] = None) -> Dict[str, Any]:
@@ -182,7 +183,9 @@ def _f6d(data: Mapping[str, Any], lines: List[str]) -> None:
 
 
 def build_report(data: Mapping[str, Any]) -> str:
-    """The full report text for a worked-example input (a final newline included)."""
+    """The full report text for a worked-example input (a final newline included). An input without the exact header label is refused (VER15-13)."""
+    if not isinstance(data, Mapping) or data.get("label") != SYNTHETIC_HEADER:
+        raise ValueError(f"the input must carry the label {SYNTHETIC_HEADER!r}")
     stamp = format_utc(parse_utc(data["f6a"]["at"]))
     lines: List[str] = [str(data["label"]), "Research use only. Nothing below is a finding about a person.", f"fixed reference time: {stamp}"]
     _f6a(data, lines)
