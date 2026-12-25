@@ -39,7 +39,7 @@ python -m pytest -q -p no:cacheprovider                                     # th
 ```
 
 Exit code 2 means the bundle was refused (an unknown field, a wrong purpose, a sequence-like identifier); the message names paths and types and never
-repeats the input.
+repeats the input; the name of an unknown field and a bad dictionary key are left out of the path (S18 section 5).
 
 ## Worked example
 

@@ -118,6 +118,6 @@ Errors carry a closed code (`FormatError`, `ExportError`, `UpstreamShapeError`, 
 
 ## Tests
 
-`python3 -m pytest -q -p no:cacheprovider packages/genoarch_landscape_ext` runs 211 tests on Python 3.12 and 3.13 (under 20 seconds); every test refuses sockets, a
+`python3 -m pytest -q -p no:cacheprovider packages/genoarch_landscape_ext` runs 259 tests on Python 3.12 and 3.13 (under 20 seconds); every test refuses sockets, a
 fresh interpreter runs the whole example with connection attempts recorded (none), and a scan finds no scope word, address, key, proxy host or workspace path in
 the files. Lint: ruff 0.17.8 and 0.4.0 clean (line length 160; rules E, F, W, I).
