@@ -95,3 +95,37 @@ def test_the_shipped_demo_case_is_regenerated_from_its_seed_with_the_repository_
     )
     assert env == shipped
     assert json.dumps(env, indent=2, ensure_ascii=False) + "\n" == (DEMO_DIR / "demo_case_SYNTH-0001.synthetic.json").read_text(encoding="utf-8")
+
+
+# V17-IMP49-009: the test above pins SYNTH-0001 only. The two generated cases are pinned here from the seed and the disease their own files record. A case's
+# overlap corpus is the cases built before it: SYNTH-0003 needs both earlier cases (with an empty corpus only its overlap_check differs), the first two were
+# built with none.
+EARLIER_CASES = {"SYNTH-0001": [], "SYNTH-0002": [], "SYNTH-0003": ["SYNTH-0001", "SYNTH-0002"]}
+
+
+def _shipped_case(case_id):
+    return json.loads((DEMO_DIR / f"demo_case_{case_id}.synthetic.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.skipif(not INDEX_FILE.is_file(), reason="web/data/index.json.gz is not built in this checkout")
+@pytest.mark.parametrize("case_id", sorted(EARLIER_CASES))
+def test_every_shipped_demo_case_is_regenerated_from_its_recorded_seed_and_corpus(case_id):
+    shipped = _shipped_case(case_id)
+    record = shipped["generator"]
+    corpus = {earlier: _shipped_case(earlier)["case_spec"]["present_phenotypes"] for earlier in EARLIER_CASES[case_id]}
+    options = {}
+    if case_id == "SYNTH-0001":  # drawn by the prototype: its record names that tool, so the tool is passed
+        options["tool"] = (record["tool"], record["tool_version"])
+    else:  # drawn by this package: the default tool name and version are part of what the file pins
+        assert record["tool"] == "genoarch_training.generator"
+    env = build_envelope(
+        IndexProfiles(load_index(INDEX_FILE)),
+        shipped["known_answer"]["disease"]["id"],
+        record["seed"],
+        int(case_id[-4:]),
+        corpus=corpus,
+        review=record["human_review"],
+        **options,
+    )
+    assert env == shipped
+    assert json.dumps(env, indent=2, ensure_ascii=False) + "\n" == (DEMO_DIR / f"demo_case_{case_id}.synthetic.json").read_text(encoding="utf-8")
