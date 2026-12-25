@@ -1,0 +1,32 @@
+{
+  "header": "SYNTHETIC, not a real person. Invented genes, an invented compound and invented identifiers, for contract testing only.",
+  "case_id": "SYNTH-CASE-0001",
+  "as_of": null,
+  "params": {
+    "loeuf_tolerance_min": 0.6,
+    "expr_min_tpm": 1.0,
+    "phewas_mlogp_min": 7.3,
+    "faers_min_reports": 3,
+    "vital_panel": "v1",
+    "share_alike_panel": false,
+    "include_trials": true
+  },
+  "subjects": [
+    {
+      "kind": "target",
+      "gene": {"ensembl": "SYNTH:GENE_C", "symbol": "GENE_C"},
+      "disease": {"id": "SYNTH:DIS_1", "label": "synthetic disease 1"},
+      "direction": "decrease",
+      "modality_rows": ["total_reduction"]
+    },
+    {
+      "kind": "compound",
+      "compound": {"names": ["SYNTHAMIDE"], "chembl_id": "SYNTH:CMPD_X", "application_numbers": ["SYNTH:NDA000001"], "role": "repurposing"}
+    },
+    {
+      "kind": "target",
+      "gene": {"ensembl": "SYNTH:GENE_D", "symbol": "GENE_D"},
+      "direction": "undetermined"
+    }
+  ]
+}
