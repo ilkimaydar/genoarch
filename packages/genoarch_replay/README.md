@@ -77,7 +77,7 @@ Everything below is importable from `genoarch_replay` (`__all__`). Helpers for t
 
 ## Integration shims
 
-No package exists yet for these neighbours, so a small local model stands in. Each is marked `integration shim` in its module.
+Some of these neighbours now have a package under `packages/` (`genoarch_review` for SL08, `genoarch_translation_ext` for SB13 and `genoarch_runpolicy` for F6a), but this package imports none of those three, so a small local model still stands in for each neighbour below. Each is marked `integration shim` in its module.
 
 | shim | stands in for | where | note |
 | --- | --- | --- | --- |

@@ -271,19 +271,26 @@ package runs its own tests in its own pytest session (`make test`). The integrat
 | --- | --- |
 | `packages/genoarch_schema` | typed case, completeness-triage, stage-result and abstention records as pydantic models, JSON Schema files, canonical JSON and hashing, a Phenopacket converter for the Step 1 subset |
 | `packages/genoarch_phenotyping` | Step 1, deterministic parts: a lexical text-to-HPO proposer, id normalisation, and a specificity gate that proceeds or abstains |
+| `packages/genoarch_phenotyping_ext` | Step 1 leftovers around that package: the provenance stamp, typed-term input and its confidence tables, seeded marginalisation over uncertain terms, the selection export for the risk ledger and next-evidence lists, an as-of evaluation harness and an abstention-by-depth report (research use only) |
 | `packages/genoarch_dag` | stage registry, planner and in-process runner with the stage state machine, and replay of a run record |
 | `packages/genoarch_prov` | append-only hash-chained provenance log and a run-crate exporter with its validator |
 | `packages/genoarch_resources` | resource register read from the licence registers, licence classes (unknown fails closed), version pins and a verifying cache; generates `docs/LICENCE_REGISTER.md` |
 | `packages/genoarch_connectors` | adapters for public research APIs behind an injected transport; tests replay stored fixtures, and live access refuses to send unless an environment variable allows it |
 | `packages/genoarch_dossier` | research findings dossier in canonical JSON, Markdown and HTML, with checks for personal data, wording and numbers |
+| `packages/genoarch_evidence` | Step 4 (S04) as a research triage: evidence-item models, the computational-evidence combiners with the threshold bands of BG25 Table 1 (from the specification's reference file, not re-read in the paper), a rule engine with abstention codes and reasons, a screen for person-entered evidence, and calibration machinery that issues no firm tier until a calibration set exists; scores are supplied and no predictor is run |
+| `packages/genoarch_annotate_ext` | Step 3 leftovers (annotation) built on `genoarch_annotate` by import, under recommended defaults that its README labels DEFAULT_ASSUMED; SYNTHETIC replay only |
+| `packages/genoarch_privacy_ext` | SF3 leftovers beside `genoarch_privacy`: the generalisation ladder, the egress choke point, a canary audit, a recall harness and an acceptance report; imports `genoarch_privacy`, `genoarch_gov`, `genoarch_prov` and `genoarch_variants` |
+| `packages/genoarch_review` | Layer L8 (SL08), collaboration and review, offline: records for a dossier version, notes, decisions, a second read, a read-only share record, exports and the record of an outward step; it sends nothing |
 | `web/intake.html` | browser case intake page that computes a completeness triage and writes a case file; not linked from the navigation, and its file is not yet accepted by `genoarch_schema` as it is |
+
+The table above names a first set of packages only. Every other folder under `packages/` has its own README, and [docs/user/WHAT_IS_BUILT.md](docs/user/WHAT_IS_BUILT.md) lists every folder under `packages/`, built by a script; a test fails for a folder that has no row there.
 
 The guard tests in `tests/guards/` (secrets, workflows, lock files, identifiers, no network) and the drafts in `infra/drafts/` (inert until
 the owner activates them) are listed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Deployment, including Cloudflare in front of genoarch.ai:
 [docs/DEPLOY.md](docs/DEPLOY.md). Data: [docs/DATA_CARD.md](docs/DATA_CARD.md). Model and evaluation:
-[docs/MODEL_CARD.md](docs/MODEL_CARD.md). Literature: [docs/LITERATURE.md](docs/LITERATURE.md). Interface rules: [docs/DESIGN.md](docs/DESIGN.md).
+[docs/MODEL_CARD.md](docs/MODEL_CARD.md). Literature: [docs/LITERATURE.md](docs/LITERATURE.md). Interface rules: [docs/DESIGN.md](docs/DESIGN.md). Model and service matrix: [docs/impl/MODEL01/model_matrix.md](docs/impl/MODEL01/model_matrix.md).
 
 ## Accounts, subscriptions and payments
 

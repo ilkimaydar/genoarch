@@ -73,7 +73,7 @@ Sub-step 3b on the 42 frozen SYNTHETIC strings gives 24 keyed strings that land 
 
 ## Integration shims
 
-No package exists yet for these neighbours, so each has a small local stand-in named after the stage. They are plain dictionaries or small dataclasses in the shape of the SYNTHETIC fixtures; replace them when the neighbour ships.
+Some of these neighbours now have a package under `packages/` (`genoarch_variants` for Step 2, `genoarch_phenotyping` for Step 1, `genoarch_mito_validity` for 4c and `genoarch_review` for SL08), but this package imports none of them, so each stand-in below still stands in. They are plain dictionaries or small dataclasses in the shape of the SYNTHETIC fixtures; replace each one when the neighbour's package is wired in.
 
 | Shim | Stands in for | Where |
 |---|---|---|

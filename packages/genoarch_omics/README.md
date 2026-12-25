@@ -101,7 +101,7 @@ product; metabolite-lane signature rules; protein and metabolite cell-id abbrevi
 
 ## Tests
 
-`python -m pytest packages/genoarch_omics` from the repository root: 187 tests pass on Python 3.12 and on 3.13 (timings are in the report; about 25 s idle, under 60 s on a loaded
-machine); no network, no browser, no GPU, no environment variable. Ruff 0.17.8 and 0.4.0 report no findings.
+`python -m pytest packages/genoarch_omics` from the repository root: 279 tests pass on Python 3.12 and on 3.13 in the run of 2026-12-25 (4.74 s to 9.49 s on 3.12 and 5.54 s to 9.03 s on 3.13 on a shared machine; the count is
+that of the runs, not a promise for later changes); no network, no browser, no GPU, no environment variable. Ruff 0.17.8 and 0.4.0 report no findings.
 Statistics are tested against hand-computed values (exact sums, closed forms) and the numbers that the specs print. Lint: ruff, line length 160, rules E, F, W, I.
 `tests/test_acceptance_map.py` ties `acceptance.py` to the S07 criteria registered in `genoarch_qa`; BLOCKED items need real data that this package must not invent.

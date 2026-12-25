@@ -152,7 +152,7 @@ integration step), `genoarch_interop`, `genoarch_phenotyping`, `genoarch_privacy
 
 | Shim | Stands in for | Where |
 |---|---|---|
-| `S09Output` (with `S09Modalities`, `S09Handoff`) | Step 9 output (no package exists) | `models.py` |
+| `S09Output` (with `S09Modalities`, `S09Handoff`) | Step 9 output (`genoarch_target` is the Step 9 package; this package does not import it) | `models.py` |
 | `ChemblTargetRecord`, `MechanismRow`, `DrugsFdaRecord`, `ActivityRow` | The ChEMBL, BindingDB, PubChem and Drugs@FDA clients (B3, B4, B7: not built) | `models.py` |
 | `PathPath`, `ImportedPrediction`, `SignatureHit`, `SignatureIn` | The Reactome, TxGNN-import and S07 signature adapters (B14) | `models.py` |
 | `LiteratureRecord`, `ResourceRef`, `CrossrefUpdate` | The shared literature client and Crossref reader (SB3) | `treatment_reports/models.py` |

@@ -88,7 +88,7 @@ Not imported, and why: `genoarch_resources` (S16 reads no resource at run time; 
 
 ### Integration shims
 
-No package exists yet for Steps 2 to 5, so `shims.py` holds small local models named after the stage. Each is an **integration shim**: replace it when the real package appears and keep the function names.
+Packages for Steps 2 to 5 now exist under `packages/` (`genoarch_variants`, `genoarch_annotate`, `genoarch_evidence` and `genoarch_reconcile`), but this package imports none of them, so `shims.py` still holds small local models named after the stage. Each is an **integration shim**: replace it when the real package is wired in, and keep the function names.
 
 | Shim | Stage | What it holds |
 |---|---|---|
