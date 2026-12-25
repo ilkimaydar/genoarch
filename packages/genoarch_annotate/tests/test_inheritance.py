@@ -185,6 +185,25 @@ def test_a_failed_gate_is_a_no_call_with_its_reason(genotype, reason):
     assert call.kind == "nocall" and call.reason == reason
 
 
+@pytest.mark.parametrize(
+    "genotype, kind",
+    [
+        (geno("0/1", ad=(30, 10)), "het"),  # allele balance exactly 0.25 passes (S03 section 4.5, lower bound included)
+        (geno("0/1", ad=(10, 30)), "het"),  # exactly 0.75 passes (upper bound included)
+        (geno("0/1", ad=(31, 9)), "nocall"),  # 0.225 fails
+        (geno("0/1", ad=(9, 31)), "nocall"),  # 0.775 fails
+        (geno("0/1", ad=(5, 35)), "nocall"),  # 0.875: the upper bound, which no other test reached
+        (geno("0/1", ad=(0, 40)), "nocall"),  # 1.0: every read supports the alternate allele
+        (geno("0/1", dp=10), "het"),  # DP exactly 10 passes
+        (geno("0/1", dp=9), "nocall"),
+        (geno("0/1", gq=20), "het"),  # GQ exactly 20 passes
+        (geno("0/1", gq=19), "nocall"),
+    ],
+)
+def test_the_quality_gates_include_their_boundaries_on_both_sides(genotype, kind):
+    assert call_genotype(genotype, "1", 1, PARAMS).kind == kind
+
+
 def test_a_sample_that_is_not_in_the_variant_is_missing_not_reference():
     assert call_genotype(None, "1", 1, PARAMS).kind == "missing"
 
