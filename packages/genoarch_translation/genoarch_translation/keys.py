@@ -42,15 +42,18 @@ def digest(obj: Any) -> str:
 
 
 def _escape_part(part: str) -> str:
-    """The part with the separator and the escape character each preceded by a backslash, so that two different part lists never join to one string."""
+    """The part with the separator and the escape character each preceded by a backslash, so that, for the same number of parts, two different part lists
+    never join to one string (lists with different numbers of parts can: see `item_key`)."""
     return part.replace("\\", "\\\\").replace("|", "\\|")
 
 
 def item_key(stage: str, subject: str, predicate: str, obj: Union[str, Sequence[str]], source: str) -> str:
     """The SL08 item key: a digest of ``stage|subject|predicate|object|source`` (no pin, value or label). Parts without a pipe give the plain join, as they
     always did (a backslash alone changes nothing, so a copy of the recipe elsewhere still agrees). When any part holds a pipe, every part is escaped first
-    (VER14-F21), so ("a|b", "c") and ("a", "b|c") no longer share a key. ``obj`` may be a sequence of parts that the recipe joins itself (15b: normalised
-    measure, then time frame). The sibling copy in genoarch_translation_ext must use the same recipe."""
+    (VER14-F21), so ("a|b", "c") and ("a", "b|c") no longer share a key. Two lists never share a key for the same number of parts; a list with another number of
+    parts can, when one of its parts ends in a backslash and the other list holds a pipe (VER28D-005; whether the escape stays is an open owner choice). ``obj``
+    may be a sequence of parts that the recipe joins itself (15b: normalised measure, then time frame). The sibling copy in genoarch_translation_ext must use
+    the same recipe."""
     parts = [stage, subject, predicate, *([obj] if isinstance(obj, str) else obj), source]
     if any("|" in part for part in parts):
         parts = [_escape_part(part) for part in parts]
