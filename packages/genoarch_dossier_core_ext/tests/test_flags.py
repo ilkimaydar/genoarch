@@ -79,3 +79,30 @@ def test_prose_only_accepts_any_mention_and_the_default_does_not():
 def test_spec_adoption_counts_tokens_and_flags_in_text():
     rows = flags.spec_adoption({"S99": "one UNVERIFIED:a:b flag and two prose UNVERIFIED mentions UNVERIFIED"})
     assert rows == [{"spec": "S99", "flags": 1, "token_mentions": 3, "prose_mentions": 2}]
+
+
+WALK_TREES = [
+    {"a": [1, "two", None, {"b": [], "c": {}}, [[], [3]]], "d/e": {"f~g": ("kept", "as", "a", "leaf")}, "0": [True, 1.5], "": {"": []}},
+    {},
+    [],
+    "text",
+    7,
+    None,
+    [[]],
+    {"k": {"k": {"k": 1}}},
+]
+
+
+@pytest.mark.parametrize("tree", WALK_TREES)
+def test_the_tree_walk_here_gives_what_the_two_copies_in_genoarch_translation_give(tree):
+    # VER23-015: the same eight-line helper is copied here, in translation ledger.py and in translation checks.py; this pins that the copies agree.
+    from genoarch_translation import checks, ledger
+
+    here = list(flags._walk(tree))
+    assert here == list(ledger._walk(tree)) == list(checks._walk(tree))
+    assert here[0] == ("", tree)
+
+
+def test_the_tree_walk_gives_parents_first_in_input_order_with_unescaped_pointers():
+    assert [p for p, _ in flags._walk({"b": [10, {"c": 1}], "a": 2})] == ["", "/b", "/b/0", "/b/1", "/b/1/c", "/a"]
+    assert [p for p, _ in flags._walk({"x/y": {"~": 1}})] == ["", "/x/y", "/x/y/~"]
