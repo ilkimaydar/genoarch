@@ -8,14 +8,14 @@ It finishes the tasks that round 12 left open in Step 9 (target assessment, S09)
 
 | id | task | status | what is and is not here |
 | --- | --- | --- | --- |
-| S09/B2 | rule table and engine | BUILT_IN_R12 (dropped); add-on BUILT | table and engine are in `genoarch_target`; here: review life cycle, digest binding, an independent oracle. No code signs a review: signing is a person's step |
-| S09/B7 | licence wiring | BUILT | class tags with the register, class C panel gate, Pharos off by default, taint scan; the Pharos query text and response path are UNVERIFIED and read from a SYNTHETIC fixture |
-| S09/B8 | label sets and family-disjoint folds | PARTIAL | folds, time split, AT2 gate, majority baseline, novel-gene mask on SYNTHETIC records; real label files not read (terms unread) |
-| S09/B11 | as-of mode | PARTIAL | release selection, `knowledge_asof`, pinned loader, JSON lines and CSV readers; no Parquet decoder (no library in the shared environments), so a Parquet pin raises a typed error and the claim reads NOT_ASSESSED_ERROR |
-| S09/B13 | UI JSON | BUILT | a display document with fixed section order; no front end |
-| S10/2 | retrieval client | PARTIAL | three adapters, UniProt by import, version-keyed cache, as-of filters, degrade rules; NOT BUILT: residue mapping from the structure file, coordinate download, the RCSB Search fallback (flag only) |
-| S10/8 | ligand sites and exclusion list | BUILT | reviewed-list model and UniProt feature priors; no list ships as reviewed (owner review) |
-| S10/12 | licence taint, class D path, upload switch | BUILT_IN_R12 (dropped); add-on BUILT | the taint code is in `genoarch_structure`; here: the D8 admission switch |
+| S09/B2 | rule table and engine | BUILT_IN_R12 (dropped); add-on BUILT | table and engine are in `genoarch_target`; here: review life cycle, digest binding, an independent oracle. No code signs a review: signing is a person's step. DEFAULT_ASSUMED: OD-056. |
+| S09/B7 | licence wiring | BUILT | class tags with the register, class C panel gate, Pharos off by default, taint scan; the Pharos query text and response path are UNVERIFIED and read from a SYNTHETIC fixture. DEFAULT_ASSUMED: A10-D1, S09-B7-PHAROS, IFC04-TH09. |
+| S09/B8 | label sets and family-disjoint folds | PARTIAL | folds, time split, AT2 gate, majority baseline, novel-gene mask on SYNTHETIC records; real label files not read (terms unread). LICENCE-flagged sources stay UNVERIFIED and are read from fixtures only. |
+| S09/B11 | as-of mode | PARTIAL | release selection, `knowledge_asof`, pinned loader, JSON lines and CSV readers; no Parquet decoder (no library in the shared environments), so a Parquet pin raises a typed error and the claim reads NOT_ASSESSED_ERROR. LICENCE-flagged sources stay UNVERIFIED and are read from fixtures only. |
+| S09/B13 | UI JSON | BUILT | a display document with fixed section order; no front end. DEFAULT_ASSUMED: A9-WORDING, VER16-D2. |
+| S10/2 | retrieval client | PARTIAL | three adapters, UniProt by import, version-keyed cache, as-of filters, degrade rules; NOT BUILT: residue mapping from the structure file, coordinate download, the RCSB Search fallback (flag only). DEFAULT_ASSUMED: S10-D3, IFC04-TH09. |
+| S10/8 | ligand sites and exclusion list | BUILT | reviewed-list model and UniProt feature priors; no list ships as reviewed (owner review). DEFAULT_ASSUMED: S10-T8-LIST. |
+| S10/12 | licence taint, class D path, upload switch | BUILT_IN_R12 (dropped); add-on BUILT | the taint code is in `genoarch_structure`; here: the D8 admission switch. DEFAULT_ASSUMED: S10-D8 and OD-022. |
 
 ## Public API
 
