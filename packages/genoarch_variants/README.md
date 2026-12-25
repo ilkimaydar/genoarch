@@ -150,6 +150,10 @@ No stage package is imported that does not exist.
 - S02 section 5 lists six abstention codes; the package also uses `QC_FAILED` (two or more technical checks rejected, section 5 tier rule) and `PIPELINE_UNDECLARED` (SB1 section 5).
 - SB1 limits `denovo_permit` to ok, limited and not_assessed; S02's `permits.denovo` is boolean or `"n/a"`. The package keeps the two separate.
 
+## Known limits
+
+- `coverage_for_run` with an empty gene list returns the verdict `abstained` with no abstention record (VER11-031). SB1 section 5 and its schema enum name no code for it, so adding a record needs a spec decision (a new code, or an input error instead of a verdict). `tests/test_var_coverage_empty_genes.py` records it as a strict expected failure (IMP83-N02).
+
 ## UNVERIFIED in this package
 
 Record reason-code names (S02 section 4.7 asks for reasons but lists none); the kinship formula and the Mendelian error limit (placeholders, `QcThresholds`);
