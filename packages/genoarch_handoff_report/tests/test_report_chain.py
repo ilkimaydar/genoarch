@@ -205,3 +205,19 @@ def test_a_gene_shared_by_two_hypotheses_is_refused_for_the_gene_join_alone_and_
     assert caught.value.code == "HR-RANK-LINK"
     inputs = [Candidate.model_validate(c) for c in data["s07_candidates_in"]]
     assert rank_link(one, hypotheses, inputs=inputs) == {"c1": 1}
+
+
+def test_two_candidates_on_one_rank_and_a_repeated_candidate_id_are_refused_by_their_own_checks():
+    """Review VER18: two checks of rank_link (one rank per candidate, one candidate id once) were never reached by a test, because the earlier case
+    `{"c1": 1, "c2": 1}` is stopped by the gene check of the explicit map."""
+    _, s05, s07, _ = parts()
+    gene = s05.hypotheses[0].gene_symbol
+    same_gene = [{"id": "c1", "gene_symbol": gene}, {"id": "c1b", "gene_symbol": gene}]
+    with pytest.raises(HandoffRefusal) as caught:
+        rank_link(same_gene, s05.hypotheses, explicit={"c1": 1, "c1b": 1})  # both genes fit rank 1: only the uniqueness check can refuse
+    assert caught.value.code == "HR-RANK-LINK"
+    repeated = [{"id": "c1", "gene_symbol": gene}, {"id": "c1", "gene_symbol": gene}]
+    with pytest.raises(HandoffRefusal) as caught:
+        rank_link(repeated, s05.hypotheses, explicit={"c1": 1})
+    assert caught.value.code == "HR-RANK-LINK"
+    assert rank_link(same_gene[:1], s05.hypotheses, explicit={"c1": 1}) == {"c1": 1}  # the same call with one candidate is accepted
