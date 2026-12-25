@@ -11,9 +11,10 @@ No page text changed, so there is no `PAGE_TEXT_CHANGES.md`. No test was added t
    0.02" (VER20-09). Regenerated with the package's own command, `python -m genoarch_refdata_runtime_ext.worked_example`; the example tests pass on 3.12 and 3.13.
    No file outside the package quotes the old text.
 2. `genoarch_release_gate.phase_b`: `EventRecord` has an optional `target_id`; the three PB-S12 minimums (300 compounds, 50 actives, 50 inactives) now hold for
-   every target group, not only for the corpus totals (VER20-15). A corpus whose totals pass but whose events record no target now reads `STRATA_UNSET`
-   (was `MEETS_MINIMUM`), and one with a group under a minimum reads `STRATA_BELOW_MINIMUM`; both words already existed. Any producer of `EventRecord` must set
-   `target_id` for PB-S12 to read `MEETS_MINIMUM`. A scan of `packages/`, `core/`, `api/`, `scripts/` and the root `tests/` finds no producer outside the package.
+   every target group, not only for the corpus totals (VER20-15). A corpus whose totals pass but in which even one event records no target now reads
+   `STRATA_UNSET` (was `MEETS_MINIMUM`), and one with a group under a minimum reads `STRATA_BELOW_MINIMUM`; both words already existed. Any producer of
+   `EventRecord` must set `target_id` on every event for PB-S12 to read `MEETS_MINIMUM`.
+   A scan of `packages/`, `core/`, `api/`, `scripts/` and the root `tests/` finds no producer outside the package.
 3. `genoarch_interop_ext.api_rules.authorize`: an operation with no `security` list, or one that is not a mapping, returns 403 with code `security-undeclared`
    (was 200 with no problem, or an AttributeError). `security: []` is still the explicit public marker. Every generated operation declares a security list, so the
    OpenAPI document and its goldens are unchanged (VER19-014).
@@ -27,10 +28,11 @@ No page text changed, so there is no `PAGE_TEXT_CHANGES.md`. No test was added t
 
 ## 2. Proposals for other agents' files or for the owner (not applied)
 
-1. `packages/genoarch_prov/genoarch_prov/crate.py`, lines 239 and 249 (VER19-016, the free-text `label`): the crate description joins `label`, `NOTICE` and the
-   summary. The shipped worked example sets a sentence as label (`SYNTHETIC_LABEL`, with spaces and punctuation), so no shape rule in `export_ro_crate` can accept
-   it and refuse a caller-typed sentence. Options for the owner or the `genoarch_prov` steward: (a) leave the label out of the description (changes the crate
-   golden of `genoarch_prov`), (b) accept only labels from a closed list the platform sets, (c) keep it as is. Not chosen here.
+1. `packages/genoarch_prov/genoarch_prov/crate.py`, lines 239 and 249 (VER19-016, the free-text `label`): the crate description joins `label`, `NOTICE` and
+   the summary. The shipped example record (`examples/run_record.synthetic.json` of the interchange package) carries a sentence as label, with spaces and
+   punctuation, so no shape rule in `export_ro_crate` can accept it and refuse a caller-typed sentence. Options for the owner or the `genoarch_prov`
+   steward: (a) leave the label out of the description (changes the crate golden of `genoarch_prov`), (b) accept only labels from a closed list the platform
+   sets, (c) keep it as is. Not chosen here.
 2. `packages/genoarch_refdata_runtime_ext/genoarch_refdata_runtime_ext/limiter.py` (VER20-06): SF5 section 7 says to back off 2, 4, 8 and 16 seconds; SF6
    section 4.3 says a 429 halves the rate, recovery is additive and `Retry-After` overrides. Both wordings stand in the package README, "Spec conflicts" item 6.
    The limiter follows SF6 section 4.3. If SF5 governs the oracle path, the schedule would be a `Retry-After` fallback; a 16 second step would never run while
@@ -39,7 +41,9 @@ No page text changed, so there is no `PAGE_TEXT_CHANGES.md`. No test was added t
    act is the owner's. `tests/test_settings_consumption.py` fails when either gains a reader, which tells the next author to add a test and update the README.
 4. VER20-15, second half: PB-S09 and PB-S10 still read their strata from `knowledge_maturity` alone (an earlier wave's choice, noted in `phase_b.py` as
    VER20-59-3). A mechanism-class field on `EventRecord` would be a wider change than a steward fix; not made.
-5. VER20-30 (no coordinator mechanical check for IMP58 to IMP61) is outside every path of this wave. A coordinator `verify.md` now exists for IMP57 to IMP61, in
+5. FIX06-T07 (a backlog row from FIX06, not in this wave's pool): the date field of a refusal for a malformed `registered_on` in the release gate's model
+   registry still holds its first 10 characters as written. Not touched here.
+6. VER20-30 (no coordinator mechanical check for IMP58 to IMP61) is outside every path of this wave. A coordinator `verify.md` now exists for IMP57 to IMP61, in
    quick mode with the pytest suites skipped; the coordinator closes or keeps the row.
 
 ## 3. Proposed changes to shared files
