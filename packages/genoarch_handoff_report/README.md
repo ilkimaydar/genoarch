@@ -59,7 +59,7 @@ Stages S01 to S04 have no stage package composed here; the worked example carrie
 
 `examples/worked_example.input.synthetic.json` holds one synthetic case (header `synthetic_notice`): an S05 output of three hypotheses, three S06 verdicts, the S07 output and candidates of the `genoarch_omics` worked example (only the case id is changed), an S08 output sealed by `genoarch_routing`, pin rows, a resource register, S01 to S04 records and one recorded review decision.
 
-1. The S07 candidates carry text variants (`chr3:g.50000200G>A`); `rank_link` converts each to a key for the case build and joins it with the S05 hypotheses on gene and key: c1 to rank 1, c2 to 2, c3 to 3. A candidate that does not join one to one is refused.
+1. The S07 candidates carry text variants (`chr3:g.50000200G>A`); `rank_link` converts each to a key for the case build and joins it with the S05 hypotheses on gene and key: c1 to rank 1, c2 to 2, c3 to 3 (with the S07 input candidates omitted the join is on the gene alone and the variant is not compared). A candidate that does not join one to one is refused.
 2. `s05_envelope`, `s06_envelope`, `s07_envelope` and `s08_envelope` write the report records: statuses from the shipped word tables, S07 pins as integer ids, the cascade status checked against the S05 gate, and the report's own hash on each record.
 3. `signoff_from_decision` restates the recorded decision with the evidence hash and the wording hash apart; the second read gives a second record.
 4. `genoarch_report` assembles the report. Expected: status `candidate` (S05 answered, S07 contradicts the top hypothesis), no refusals, variant `9-30000400-A-G` in state `live`.
