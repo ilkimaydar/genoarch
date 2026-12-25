@@ -7,8 +7,8 @@ tests, which run from the repository root with `python -m pytest -q packages/gen
 
 Same as the note of IMP04: the root `pytest` config collects `tests/` only, and `ci.yml` and the Makefile lint `core api scripts tests packages` or a shorter list.
 
-- `Makefile` target `test`: add `$(PY) -m pytest -q packages/genoarch_entry`. The package suite is 441 tests and takes a few seconds on an idle machine (about 35 s under load), with no network, browser, GPU or
-  environment variable.
+- `Makefile` target `test`: add `$(PY) -m pytest -q packages/genoarch_entry`. The package suite is 489 tests (44 compare with the specification's reference files and skip unless `GENOARCH_SPEC_DIR` names the specification folder) and takes about
+  4 s on an idle machine (about 150 s at a load average of 35 on the shared workspace), with no network, browser or GPU. If CI has a time limit, run it on an unloaded runner.
 - The tests live in `packages/genoarch_entry/tests/` with relative imports (`from ._helpers import ...`) and a `tests/__init__.py`. Another package that also has a `tests`
   package would clash if both were collected in one pytest run, so run each package in its own invocation, as the line above does.
 - Lint: `ruff check packages/genoarch_entry` is clean at ruff 0.4.0 and at 0.17.8 with the repository settings (line length 160, rules E, F, W, I).
