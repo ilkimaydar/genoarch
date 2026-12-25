@@ -5,6 +5,8 @@ import json
 import re
 
 import genoarch_annotate_ext as pkg
+import pytest
+from genoarch_annotate_ext import decisions as d
 
 from ._helpers import EXAMPLES, PACKAGE_DIR
 
@@ -39,3 +41,19 @@ def test_the_numbers_in_the_worked_example_are_the_golden_files():
 
 def test_the_readme_gives_the_sibling_path_line_and_the_scope_line():
     assert "export PYTHONPATH=.:../genoarch_annotate:../genoarch_connectors" in README and "Research use only" in README and "SYNTHETIC" in README
+
+
+ONE_VALUE_OPTIONS = [
+    ("redistribute_derived", "True", lambda: d.GnomadTermsPolicy(redistribute_derived=True)),
+    ("suggestions_need_confirmation", "False", lambda: d.PanelSelectionPolicy(suggestions_need_confirmation=False)),
+    ("applied_by_this_package", "True", lambda: d.ConsumerEditPolicy(applied_by_this_package=True)),
+]
+
+
+@pytest.mark.parametrize(("field", "value", "build"), ONE_VALUE_OPTIONS)
+def test_the_readme_says_that_the_other_value_of_each_one_value_option_is_refused(field, value, build):
+    """VER20-28, second sentence: these three options hold one value because the other one is refused at construction. They are not stamp-only."""
+    with pytest.raises(d.DecisionError):
+        build()
+    cell = "`%s=%s` is refused" % (field, value)
+    assert cell in README, cell
