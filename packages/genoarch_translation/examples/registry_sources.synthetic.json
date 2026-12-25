@@ -1,0 +1,52 @@
+{
+ "_label": "SYNTHETIC directory inputs for 15c. Invented centres and registries; links use the reserved .invalid domain. Not real organisations.",
+ "orphadata_expert_centres": {
+  "pin_id": 91,
+  "release": "SYNTH-2026-12",
+  "retrieved_at": "2026-12-23T11:00:00Z",
+  "rows": [
+   {
+    "id": "SYNTH-EC-001",
+    "name": "SYNTH Centre for Rare Disease (invented)",
+    "disease_ids": [
+     "SYNTH:DIS_1"
+    ],
+    "link": null
+   }
+  ]
+ },
+ "curated": {
+  "pin_id": 92,
+  "file_version": "SYNTH-registry-links-0",
+  "rows": [
+   {
+    "id": "SYNTH-REG-001",
+    "name": "SYNTH syndrome 1 patient registry (invented)",
+    "kind": "patient_registry",
+    "disease_match": "exact",
+    "state": "active",
+    "link": "https://example.invalid/synth-reg-001",
+    "access": {
+     "mode": "on_request",
+     "terms_state": "read",
+     "terms_read_on": "2026-12-20",
+     "url": "https://example.invalid/synth-reg-001/access"
+    },
+    "retrieved_at": "2026-12-20T09:00:00Z"
+   },
+   {
+    "id": "SYNTH-REG-002",
+    "name": "Rare neurodevelopmental disorders data platform (invented)",
+    "kind": "data_platform",
+    "disease_match": "broader",
+    "state": "unknown",
+    "link": "https://example.invalid/synth-reg-002",
+    "access": {
+     "mode": "unknown",
+     "terms_state": "not_read"
+    },
+    "retrieved_at": "2026-12-20T09:05:00Z"
+   }
+  ]
+ }
+}

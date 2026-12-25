@@ -1,0 +1,32 @@
+{
+ "_label": "SYNTHETIC patent-source response, for illustration of the populated 15e block only. The source is invented and its terms are marked read only inside this example; no real patent source has had its terms read (UNVERIFIED).",
+ "source": "SYNTH-PATENT-SOURCE",
+ "terms_state": "read",
+ "pin_id": 97,
+ "retrieved_at": "2026-12-23T12:10:00Z",
+ "families": [
+  {
+   "family_id": "SYNTH-PF-0001",
+   "title": "Method of use of a synthetic compound class (invented)",
+   "assignee": "SYNTH Pharma Ltd (invented)",
+   "jurisdictions": [
+    "US",
+    "EP"
+   ],
+   "first_publication": "2019-03-14",
+   "legal_status": "Granted (as stated by source)",
+   "link": "https://example.invalid/pf/0001"
+  },
+  {
+   "family_id": "SYNTH-PF-0002",
+   "title": "Formulation of a second synthetic compound class (invented)",
+   "assignee": null,
+   "jurisdictions": [
+    "US"
+   ],
+   "first_publication": "2021-09-02",
+   "legal_status": null,
+   "link": "https://example.invalid/pf/0002"
+  }
+ ]
+}
