@@ -1,0 +1,118 @@
+{
+ "_synthetic": true,
+ "verdict": "partial",
+ "candidates": [
+  {
+   "id": "c1",
+   "prior": 0.45,
+   "lr_pos": 1.0,
+   "lr_neg": 0.3027,
+   "lr": 0.3027,
+   "label": "contradicted",
+   "strength": "supporting_against",
+   "posterior": 0.0614,
+   "lanes": [
+    {
+     "lane": "expression",
+     "outcome": "no_hit",
+     "p_adj": 1,
+     "power_model": 0.9907,
+     "power_cal_lo": 0.93,
+     "s_lo": 0.6989,
+     "f_lo": 0.0055,
+     "lr": 0.3027,
+     "cell_id": "expr|LoF_NMD|cultured_fibroblast",
+     "calibrated": true,
+     "reason": null
+    },
+    {
+     "lane": "allelic",
+     "outcome": "not_testable",
+     "p_adj": null,
+     "power_model": 0.1678,
+     "power_cal_lo": 0.0,
+     "lr": 1.0,
+     "cell_id": null,
+     "calibrated": false,
+     "reason": "calibrated power below gate 0.5"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "prior": 0.3,
+   "lr_pos": 1.0,
+   "lr_neg": 1.0,
+   "lr": 1.0,
+   "label": "uninformative",
+   "strength": "indeterminate",
+   "posterior": 0.1351,
+   "lanes": [
+    {
+     "lane": "all",
+     "outcome": "not_testable",
+     "lr": 1.0,
+     "reason": "mechanism GoF_DN has no expected RNA or protein signature; absence cannot contradict"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "prior": 0.15,
+   "lr_pos": 11.225,
+   "lr_neg": 1.0,
+   "lr": 11.225,
+   "label": "corroborated",
+   "strength": "moderate_for",
+   "posterior": 0.7585,
+   "lanes": [
+    {
+     "lane": "splicing",
+     "outcome": "hit",
+     "p_adj": 0.0036,
+     "power_cal_lo": 0.93,
+     "s_lo": 0.7354,
+     "f_hi": 0.0655,
+     "lr": 11.225,
+     "cell_id": "splice|splice|cultured_fibroblast|s04_high",
+     "calibrated": true,
+     "reason": null
+    }
+   ]
+  }
+ ],
+ "nota_posterior": 0.045,
+ "abstentions": [
+  {
+   "reason": "below_threshold",
+   "detail": "c1 allelic lane: 8 reads at the variant site; calibrated power below gate",
+   "statistic": {
+    "power_model": 0.1678,
+    "gate": 0.5
+   },
+   "next_action": "deeper_rna_coverage"
+  }
+ ],
+ "next_evidence": [
+  {
+   "kind": "deeper_rna_coverage",
+   "target_ranks": [
+    1
+   ],
+   "detail": "c1 allelic lane: at least 40 reads at the variant site",
+   "power_model": 0.9568,
+   "eig_bits": 0.1722
+  }
+ ],
+ "pins": [
+  "SYNTHETIC-byo-reference"
+ ],
+ "risk_ledger": {
+  "stage": "S07",
+  "guarantee": "cell",
+  "stratum": "expr|LoF_NMD|cultured_fibroblast",
+  "n_cal": 40,
+  "down_rank_risk_upper": 0.3011
+ },
+ "research_use_only": true
+}

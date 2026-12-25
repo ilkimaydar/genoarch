@@ -1,0 +1,146 @@
+{
+ "_label": "SYNTHETIC expected output of the 7e reference engine, checked by hand against the phase and concordance rules.",
+ "synthetic": true,
+ "sets": [
+  {
+   "set_id": "LR-1",
+   "state": "compared",
+   "candidates": [
+    {
+     "candidate_id": "v01",
+     "concordance": "concordant"
+    },
+    {
+     "candidate_id": "v02",
+     "concordance": "concordant"
+    },
+    {
+     "candidate_id": "v03",
+     "concordance": "concordant"
+    },
+    {
+     "candidate_id": "v04",
+     "concordance": "short_read_only"
+    },
+    {
+     "candidate_id": "v05",
+     "concordance": "not_comparable"
+    },
+    {
+     "candidate_id": "v06",
+     "concordance": "concordant"
+    },
+    {
+     "candidate_id": "v07",
+     "concordance": "concordant"
+    },
+    {
+     "candidate_id": "v08",
+     "concordance": "concordant"
+    },
+    {
+     "candidate_id": "v09",
+     "concordance": "concordant"
+    },
+    {
+     "candidate_id": "v10",
+     "concordance": "concordant"
+    },
+    {
+     "candidate_id": "v11",
+     "concordance": "concordant"
+    },
+    {
+     "candidate_id": "v12",
+     "concordance": "concordant"
+    },
+    {
+     "candidate_id": "v13",
+     "concordance": "concordant"
+    },
+    {
+     "candidate_id": "v14",
+     "concordance": "concordant"
+    },
+    {
+     "candidate_id": "v15",
+     "concordance": "short_read_only"
+    }
+   ],
+   "pairs": [
+    {
+     "pair_id": "p1",
+     "phase": "trans_confirmed",
+     "reason": "SAME_PHASE_SET"
+    },
+    {
+     "pair_id": "p2",
+     "phase": "cis",
+     "reason": "SAME_PHASE_SET"
+    },
+    {
+     "pair_id": "p3",
+     "phase": "unknown",
+     "reason": "DIFFERENT_PHASE_SET",
+     "resolves_with": "parental_genotypes"
+    },
+    {
+     "pair_id": "p4",
+     "phase": "unknown",
+     "reason": "UNPHASED",
+     "resolves_with": "parental_genotypes"
+    },
+    {
+     "pair_id": "p5",
+     "phase": "unknown",
+     "reason": "PS_MISSING",
+     "resolves_with": "parental_genotypes"
+    }
+   ],
+   "long_read_only": [
+    {
+     "call_id": "l13",
+     "gene": "GENEY1",
+     "class": "sv",
+     "hand_off": "S20"
+    },
+    {
+     "call_id": "l14",
+     "gene": "GENEZ1",
+     "class": "sv",
+     "hand_off": "S20"
+    }
+   ]
+  },
+  {
+   "set_id": "LR-2",
+   "state": "abstained",
+   "code": "PIPE",
+   "resolves_with": "long_read_pipeline_registry_update",
+   "message": "S07E-ABSTAIN-PIPE: Pipeline syn-lr-other 0.9 is not in registry release syn-0.1. Long-read results are not used for 15 candidates; short-read results and ranks are unchanged. Evidence that would resolve this: long_read_pipeline_registry_update. Research use only."
+  },
+  {
+   "set_id": "LR-3",
+   "state": "abstained",
+   "code": "BUILD",
+   "resolves_with": "long_read_realignment_supported_build",
+   "message": "S07E-ABSTAIN-BUILD: The long-read set is on build T2T-CHM13 and the short-read set on GRCh38; this release accepts GRCh37, GRCh38 only when both match. Long-read results are not used for 15 candidates; short-read results and ranks are unchanged. Evidence that would resolve this: long_read_realignment_supported_build. Research use only."
+  },
+  {
+   "set_id": "LR-4",
+   "state": "abstained",
+   "code": "ID",
+   "resolves_with": "sample_identity_check",
+   "message": "S07E-ABSTAIN-ID: The long-read and short-read sets share too few genotypes to confirm one individual (concordance 0.62; gate 0.95). Long-read results are not used for 15 candidates; short-read results and ranks are unchanged. Evidence that would resolve this: sample_identity_check. Research use only."
+  },
+  {
+   "set_id": "LR-5",
+   "state": "abstained",
+   "code": "BUILD",
+   "resolves_with": "long_read_realignment_supported_build",
+   "message": "S07E-ABSTAIN-BUILD: The long-read set is on build GRCh37 and the short-read set on GRCh38; this release accepts GRCh37, GRCh38 only when both match. Long-read results are not used for 15 candidates; short-read results and ranks are unchanged. Evidence that would resolve this: long_read_realignment_supported_build. Research use only."
+  }
+ ],
+ "p_calibrated": null,
+ "guarantee": "none"
+}

@@ -1,0 +1,44 @@
+{
+  "_label": "SYNTHETIC test copy of the SB6 message frames; section 5 of the spec must contain every string below verbatim.",
+  "synthetic": true,
+  "frame_7d": "S07D-ABSTAIN-{code}: {cause}. This is not evidence for or against {gene}; its rank is unchanged. Evidence that would resolve this: {resolves_with}. Research use only.",
+  "causes_7d": {
+    "NOSIG": "No episignature in registry release {registry} covers {gene} as of {asof}",
+    "SCOPE": "Signature {signature} was validated for {scope}; the {gene} candidate is {mechanism}",
+    "ROW": "The upload has no result for signature {signature}",
+    "TISSUE": "Signature {signature} was validated in {valid}; the profile is from {actual}",
+    "PLATFORM": "Signature {signature} was validated on {valid}; the profile used {actual}",
+    "VERSION": "Classifier version {actual} is not among the versions listed for {signature}",
+    "REF": "The upload reports {actual} reference controls; the registry requires at least {valid}",
+    "QC": "The uploaded quality attestation failed for {signature}; methylation results are withheld",
+    "POWER": "Signature {signature} detected cases with lower bound {actual}; the gate is {valid}",
+    "UNCAL": "The cell for {signature} is not calibrated in this release; a non-match cannot lower a rank",
+    "INCONC": "The classifier returned an inconclusive call for {signature}"
+  },
+  "resolves_with_7d": {
+    "NOSIG": "episignature_registry_update",
+    "SCOPE": "episignature_registry_update",
+    "ROW": "classifier_rerun_with_signature",
+    "TISSUE": "methylation_profile_alt_tissue",
+    "PLATFORM": "methylation_profile_alt_platform",
+    "VERSION": "classifier_rerun_with_signature",
+    "REF": "matched_reference_cohort",
+    "QC": "sample_identity_check",
+    "POWER": "episignature_registry_update",
+    "UNCAL": "episignature_registry_update",
+    "INCONC": "classifier_rerun_with_signature"
+  },
+  "enum_7d": ["episignature_registry_update", "classifier_rerun_with_signature", "matched_reference_cohort", "sample_identity_check", "methylation_profile_alt_tissue", "methylation_profile_alt_platform", "methylation_profile"],
+  "frame_7e": "S07E-ABSTAIN-{code}: {cause}. Long-read results are not used for {n} candidates; short-read results and ranks are unchanged. Evidence that would resolve this: {resolves_with}. Research use only.",
+  "causes_7e": {
+    "PIPE": "Pipeline {caller} {version} is not in registry release {registry}",
+    "BUILD": "The long-read set is on build {build} and the short-read set on {sr_build}; this release accepts {supported} only when both match",
+    "ID": "The long-read and short-read sets share too few genotypes to confirm one individual (concordance {actual}; gate {valid})"
+  },
+  "resolves_with_7e": {
+    "PIPE": "long_read_pipeline_registry_update",
+    "BUILD": "long_read_realignment_supported_build",
+    "ID": "sample_identity_check"
+  },
+  "enum_7e": ["long_read_pipeline_registry_update", "long_read_realignment_supported_build", "sample_identity_check", "parental_genotypes", "deeper_long_read_coverage"]
+}
