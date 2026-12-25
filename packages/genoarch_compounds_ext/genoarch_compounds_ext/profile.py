@@ -17,6 +17,8 @@ The ChEMBL-derived rows exist only in the share-alike panel (decision OD-017 and
 `NOT_ASSESSED_LICENCE`, with no ChEMBL-derived field. The compound ids come from the working set of the admission gate, never from the data.
 """
 
+import re
+from datetime import date
 from statistics import median
 from typing import Any, Dict, List, Literal, Mapping, Optional, Sequence, Tuple
 
@@ -96,6 +98,23 @@ class ProfileError(ValueError):
     def __init__(self, code: str) -> None:
         super().__init__(code)
         self.code = code
+
+
+_AS_OF = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def _as_of_year(as_of: Any) -> Optional[int]:
+    """The year of an as-of date, None when there is none. Anything else than a calendar date written YYYY-MM-DD is refused with the closed code
+    `AS_OF_NOT_A_DATE`, which never repeats the value (VER22-019)."""
+    if not as_of:
+        return None
+    if not isinstance(as_of, str) or not _AS_OF.fullmatch(as_of):
+        raise ProfileError("AS_OF_NOT_A_DATE")
+    try:
+        date(int(as_of[:4]), int(as_of[5:7]), int(as_of[8:10]))
+    except ValueError:
+        raise ProfileError("AS_OF_NOT_A_DATE") from None
+    return int(as_of[:4])
 
 
 def doc_key_of(doc_id: str, record: DocumentRecord) -> str:
@@ -282,7 +301,7 @@ def build_profile(
     `panel` is an optional safety panel (SB10-13); it is read only when `settings.safety_panel` is `curated`.
     """
     require_built(settings)
-    as_of_year = int(as_of[:4]) if as_of else None
+    as_of_year = _as_of_year(as_of)
     retrieved = retrieved or inp.retrieved
     if not retrieved:
         raise ProfileError("RETRIEVED_MISSING")
