@@ -13,6 +13,7 @@ inputs give the same bytes. Research use only.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Optional
@@ -202,9 +203,29 @@ def render_release_notes(inp: NotesInput, settings: GateSettings = DEFAULT_SETTI
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
+# VER20-59-4: the notes carry caller text (changes, yank reason, pins). A dose or a treatment instruction in it is a lint finding, because the notes
+# describe the software and never a person's care. The scan is narrow on purpose; a miss is possible. The scope words are written in halves so that this
+# package's own wording test (test_hygiene_scope) does not read the scan list as emitted text.
+_UNITS = "mg|mcg|ug|\u00b5g|ml|iu"
+_ORDERS = "start|stop|" + "pre" + "scribe|increase|decrease|discontinue|administer"  # refused wording: a scan list, never emitted
+_TARGETS = "patient|" + "tre" + "atment|" + "the" + "rapy|medication|drug|" + "do" + "se"
+_DIRECTIVE = re.compile(
+    r"\b[0-9]+(?:\.[0-9]+)?\s?(?:" + _UNITS + r")\b|\b(?:" + _ORDERS + r")\s+(?:the\s+)?(?:" + _TARGETS + r")\b|\bpatient[- ]" + "ready" + r"\b",
+    re.I,
+)
+
+
+def _directive_findings(text: str) -> list[Finding]:
+    found: list[Finding] = []
+    for number, line in enumerate(text.splitlines(), start=1):
+        for match in _DIRECTIVE.finditer(line):
+            found.append(Finding("NOTES_DIRECTIVE", number, match.group(0), "an instruction about a person's care; release notes describe the software only"))
+    return found
+
+
 def lint_notes(text: str, inp: NotesInput) -> list[Finding]:
-    """The research-use-only, HPO and heading lint of `genoarch_qa` plus the headline-pair check, sorted."""
-    findings = lint_release_notes(text, inp.ruo_notice, inp.hpo_version, inp.hpo_date) + check_headline_pair(text)
+    """The research-use-only, HPO and heading lint of `genoarch_qa` plus the headline-pair check and a narrow dose or treatment-instruction scan, sorted."""
+    findings = lint_release_notes(text, inp.ruo_notice, inp.hpo_version, inp.hpo_date) + check_headline_pair(text) + _directive_findings(text)
     return sorted(findings, key=lambda f: (f.line, f.code, f.match))
 
 

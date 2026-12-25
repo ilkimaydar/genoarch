@@ -204,3 +204,20 @@ def test_an_unknown_changelog_section_is_ignored_not_invented():
 def test_the_synthetic_line_follows_the_flag(flag):
     text = render_release_notes(notes_input(synthetic=flag))
     assert ("SYNTHETIC EXAMPLE" in text) is flag
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Start the patient on a 50 mg daily dose and stop the current treatment",
+        "Dose changed to 5 mcg",
+        "This output is patient-ready",
+        "Prescribe the medication",
+    ],
+)
+def test_a_dose_or_a_treatment_instruction_in_the_notes_is_a_lint_finding(line):
+    # VER20-59-4: before the fix lint_notes returned no finding for these lines.
+    inp = notes_input()
+    text = render_release_notes(inp) + "\n- " + line + "\n"
+    assert "NOTES_DIRECTIVE" in [f.code for f in lint_notes(text, inp)]
+    assert "NOTES_DIRECTIVE" not in [f.code for f in lint_notes(render_release_notes(inp), inp)]
