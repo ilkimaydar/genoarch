@@ -84,8 +84,11 @@ No network request, no live query, no signing of any review, no model training, 
 
 Input: `examples/worked_example.synthetic.json` (top-level `synthetic_notice`). Golden output: `examples/golden_output.json`, byte-stable.
 
+Run both commands from this package folder (`packages/genoarch_target_ext`). The first imports the six sibling packages that it composes, so their folders go on `PYTHONPATH` unless the packages are installed; the second puts them on the path itself. A test (`tests/test_readme_commands.py`) runs both lines as written and compares the first one's output with the golden file.
+
 ```
-python -m genoarch_target_ext run examples/worked_example.synthetic.json
+PYTHONPATH=../genoarch_schema:../genoarch_prov:../genoarch_resources:../genoarch_connectors:../genoarch_target:../genoarch_structure:. \
+  python -m genoarch_target_ext run examples/worked_example.synthetic.json
 python examples/build_examples.py --check
 ```
 
