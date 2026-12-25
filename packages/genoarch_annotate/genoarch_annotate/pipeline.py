@@ -9,6 +9,7 @@ care.
 from __future__ import annotations
 
 import dataclasses
+import re
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
@@ -58,6 +59,8 @@ from .sources import (
     drop_clinvar_after,
     fetch_in_batches,
 )
+
+_BUILD_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,15}\Z")  # a build name as people write it: GRCh37, hg19, T2T-CHM13
 
 STAGE = "s03_annotate"
 STAGE_VERSION = "0.1.0"
@@ -162,7 +165,10 @@ def run_s03(
 
     # --- build check (S03 section 5, BUILD_UNSUPPORTED): nothing is annotated, nothing is sent
     if inp.build not in BUILDS_SUPPORTED:
-        abstentions.append(abstention(BUILD_UNSUPPORTED, S03_MESSAGES, S03_RESOLVES[BUILD_UNSUPPORTED], build=inp.build))
+        # VER11-010: the build is named only when it is one short token (GRCh37, hg19, T2T-CHM13); any other typed text gets a fixed sentence
+        named = _BUILD_TOKEN.match(inp.build) is not None
+        table = S03_MESSAGES if named else {**S03_MESSAGES, BUILD_UNSUPPORTED: "Annotation is not available for an unrecognised build."}
+        abstentions.append(abstention(BUILD_UNSUPPORTED, table, S03_RESOLVES[BUILD_UNSUPPORTED], build=inp.build if named else ""))
         counts = {
             "in": total,
             "out_of_domain": 0,
