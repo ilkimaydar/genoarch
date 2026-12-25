@@ -106,6 +106,9 @@ evidence = to_step1_evidence(run)       # the phenotype input genoarch_reconcile
 * A text that yields too few terms does not stop a case that also has typed terms (S01 section 7: direct term entry stays open); the case then runs in
   the `terms` regime.
 * A profile whose findings are all metadata or unresolved abstains with `UPSTREAM_ABSTAINED` and its own message (author wording).
+* An input with neither case text nor HPO terms is refused when `S01Input` is built: a pydantic `ValidationError` that carries the rule text S1X-01 and no input value. There is
+  no abstention record for it, because `run_step1` takes an `S01Input` and none can exist for such a form; a caller that wants an abstention for an empty form checks the two
+  fields before it builds the input (VER19-015).
 * `provenance.ontology_release` is the tag form (`v2026-09-01`), as in the specification's example; the index stores `2026-09-01`.
 
 ## Decisions for the owner (open constants are in `constants.OPEN_CONSTANTS`)
