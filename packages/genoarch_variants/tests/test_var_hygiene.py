@@ -61,11 +61,19 @@ def test_the_source_has_no_network_or_process_calls():
         assert "os.system" not in path.read_text(encoding="utf-8"), path.name
 
 
-def test_a_connection_attempt_is_refused_inside_the_tests():
+def test_a_connection_attempt_is_refused_inside_the_tests(network_refused_type):
     import socket
 
-    with pytest.raises(OSError):
+    with pytest.raises(network_refused_type):  # not a bare OSError: a timeout or an unreachable host would also be one (VER11-014)
         socket.create_connection(("192.0.2.1", 9), timeout=0.1)
+    with pytest.raises(network_refused_type):
+        socket.getaddrinfo("example.invalid", 80)
+    sock = socket.socket()
+    try:
+        with pytest.raises(network_refused_type):
+            sock.connect(("127.0.0.1", 9))
+    finally:
+        sock.close()
 
 
 def test_no_address_token_or_proxy_text_is_shipped():

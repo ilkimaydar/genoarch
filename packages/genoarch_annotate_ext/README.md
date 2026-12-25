@@ -95,6 +95,11 @@ Where a neighbouring stage has no package, a local stand-in is used and marked `
 No live call to gnomAD, PanelApp, the registry or a validation service. No real MANE or RefSeq asset is read. No ancestry is stored or exported, and no fine label is echoed. No tier is an
 ACMG class and no probability is emitted. The consumer edits and register rows are proposals; none is applied. Absence of a finding is never worded as safety.
 
+The E2 door passes whole variant strings of three forms (an rs id, a coordinate string, an HGVS string whose accession is followed at once by the colon) and nothing else. An HGVS
+string with a gene symbol in brackets after the accession, such as `NM_000001.1(GENE):c.100A>G`, is refused with `E2_NON_VARIANT_CONTENT`, whatever the brackets hold (VER26-001); a
+caller sends the accession form. Accepting a symbol from an injected table would be an owner-visible choice and is not built. The refusal is pinned by
+`test_a_name_a_date_shape_or_a_record_number_in_the_gene_slot_is_refused`.
+
 ## Known limits and UNVERIFIED items
 
 - The outer gnomAD query wrapper (field `variant`, arguments `variantId` and `dataset`), whether introspection is allowed, what a missing variant returns, the 25-variant cap, the rate-limit response and the licence (ODbL against MIT) are UNVERIFIED; the client refuses to query when a replayed schema lacks them.
@@ -103,6 +108,10 @@ ACMG class and no probability is emitted. The consumer edits and register rows a
 - The wording of `HGVS_SERVICE_NO_ANSWER`, `HGVS_SERVICE_DISAGREES` and the drift notice is this package's own: SB2 gives no exact text for them.
 - A registry answer is not stored for replay: a replay-only run reads no CAid.
 - `genoarch_interop.is_canonical_key` accepts a key followed by a line break; this package checks with `fullmatch` as well and reports it (see `docs/impl/IMP61/PATCH_NOTES.md`).
+- The E2 door checks the shape of each string, not its meaning. The digits and hyphens of the position part of an HGVS string cannot be told from a date shape, so
+  `NM_000001.1:c.1980-01-01` still passes (IMP83-N01; `test_a_date_shape_in_the_position_part_of_an_hgvs_string_is_refused` is a strict expected failure that records it). A position
+  grammar would close it and is larger than a steward fix.
+- `AncestryResult` is held to the rules of a declaration (a lower-case group id, a weight from 0 to 1, a coverage class of `direct`, `proxy` or `none`), so no typed text reaches the gate reason (VER20-26). Two asks of that finding are not built: the weights of a declaration are not checked to sum to 1 (S03 gives no sum rule), and a result with no coverage entry for a required group still passes the gate unchanged, as the docstring of `representation_gate` says, because every run with declared weights has none. Lowering that case would change the outcome of every run with declared weights, so it needs a decision first (no register row names it).
 - Importing `genoarch_connectors` loads `http.client`, `ssl` and `urllib.request` (its live transport module). This package adds no network module and never sends a request unless a caller injects a transport.
 
 Detail, spec conflicts and proposed edits to shared files: `docs/impl/IMP61/PATCH_NOTES.md` and `docs/impl/IMP61/DETAILS.md`.

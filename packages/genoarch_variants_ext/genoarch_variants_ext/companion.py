@@ -31,6 +31,7 @@ COMPANION_LABEL = label("D29")
 LOOPBACK_NAMES = frozenset({"lo", "lo0"})
 _FORBIDDEN_FLAGS = ("--network", "--net", "-p", "--publish", "-P", "--publish-all", "--privileged", "--add-host", "--dns")
 REFUSAL_TEXT = "The report did not pass the check that keeps it free of names and personal text, so nothing was written. Nothing was sent off your device."
+_FAILED_TEXT = "The job could not finish, so nothing was written. Nothing was sent off your device."  # VER20-20: fixed, never the text of the error
 
 
 def route(assay: str, *, over_memory_budget: bool = False, settings: Assumptions = DEFAULTS) -> dict[str, Any]:
@@ -62,8 +63,8 @@ def docker_run_argv(image: str, input_dir: str, output_dir: str, *, extra: Seque
     for item in extra:
         if item.split("=")[0] in _FORBIDDEN_FLAGS:
             raise IngestError("DOCKER_FLAG_REFUSED", "the job may not change the network or privilege flags")
-    if not image or any(c in image for c in " \t\n"):
-        raise IngestError("DOCKER_IMAGE_INVALID", "the image name is empty or holds white space")
+    if not image or image.startswith("-") or any(c in image for c in " \t\n"):  # an image named like a flag would be read as one (VER20-19)
+        raise IngestError("DOCKER_IMAGE_INVALID", "the image name is empty, starts with a dash or holds white space")
     return [
         "docker", "run", "--rm", "--network", "none", "--read-only",
         "-v", f"{input_dir}:/data/in:ro", "-v", f"{output_dir}:/data/out",
@@ -77,7 +78,8 @@ def run_job(
     """Run the injected pipeline on the file text inside an isolated machine and return only the screened aggregate report.
 
     `status` is `ok` (with `report`), or `refused` with a fixed `code` and no report: NOT_ISOLATED (an interface other than the loopback exists),
-    EGRESS_REFUSED (the screen found a problem or the pipeline raised EgressViolation). The refusal never repeats a line of the input.
+    EGRESS_REFUSED (the screen found a problem or the pipeline raised EgressViolation), RUNNER_FAILED (the pipeline raised any other error; this code is this
+    package's own, UNVERIFIED in the spec). The refusal never repeats a line of the input, and never the text of an error.
     """
     isolation = check_isolation(interfaces)
     if not isolation["isolated"]:
@@ -91,6 +93,8 @@ def run_job(
         report = dict(runner(text))
     except EgressViolation:
         return {"code": "EGRESS_REFUSED", "report": None, "status": "refused", "text": REFUSAL_TEXT}
+    except Exception:  # any other failure of the runner: its message may quote the input, so it is dropped (VER20-20)
+        return {"code": "RUNNER_FAILED", "report": None, "status": "refused", "text": _FAILED_TEXT}
     outcome = screen_report(report, forbidden=tuple(forbidden))
     if not outcome.ok:
         return {"code": "EGRESS_REFUSED", "problems": list(outcome.problems), "report": None, "status": "refused", "text": REFUSAL_TEXT}

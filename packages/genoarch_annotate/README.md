@@ -12,9 +12,11 @@ From the repository root (no install, no environment variable):
 
     python -m pytest -q -p no:cacheprovider packages/genoarch_annotate
 
-The three worked examples print JSON to the screen:
+The three worked examples print JSON to the screen. Outside pytest the sibling packages that the library imports (`genoarch_schema`, `genoarch_interop`) must be on the path; `conftest.py`
+does that for the tests, and this line does it for the commands:
 
     cd packages/genoarch_annotate
+    export PYTHONPATH=.:../genoarch_interop:../genoarch_schema
     python -m genoarch_annotate.demo s03 examples/s03_trio_input.synthetic.json examples/s03_annotation_fixture.synthetic.json
     python -m genoarch_annotate.demo 3b tests/data/synthetic_reference.json tests/data/hgvs_cases.json
     python -m genoarch_annotate.demo 3c tests/data/synthetic_panels.json tests/data/case_3c_input.json
@@ -48,6 +50,7 @@ Sub-step 3b on the 42 frozen SYNTHETIC strings gives 24 keyed strings that land 
 | `AnnotationField`, `is_pinned`, `stars_from_review_status` | `annotate` | stamped annotation fields, ClinVar pin rule |
 | `Reference`, `parse_hgvs`, `analyse`, `run_3b`, `build_register`, `HgvsError`, `LaneNotBuilt` | `hgvs3b` | subset HGVS grammar, c. to g. mapping, normalisation, reference check, local allele register |
 | `run_3c`, `case_from_s03`, `panel_from_four_c`, `snapshot_gate`, `snapshot_digest`, `PanelInputError` | `panels3c` | panel snapshots, licence and as-of gates, tiers P1 to P3, modes `tier` and `restrict`, suggestions |
+| `gnomad_id`, `key_to_spdi`, `spdi_to_key`, `IdentifierError` | `idmap` | S3-03 identifier conversions on the two supported builds (accessions from `genoarch_interop`; S03 section 4.3 example in `tests/test_idmap.py`) |
 | `RUO_NOTICE`, message and code tables | `codes` | exact abstention messages and closed vocabularies |
 | `python -m genoarch_annotate.demo` | `demo` | the three worked examples |
 
@@ -92,6 +95,8 @@ No package exists yet for these neighbours, so each has a small local stand-in n
 * Sub-step 3c needs a person to name a panel; suggestions (`overlap_top4_v0`) are shown with `needs_confirmation: true` and are never used by themselves.
 * The words Pathogenic and Likely pathogenic appear only where S03 section 4.2 names ClinVar's own field values for the pin rule; this package assigns no such class.
 
+Known gaps that need a spec decision (VER11-011; `tests/test_empty_input_gaps.py` records them as strict expected failures, IMP83-N03): an empty `variants` list returns the verdict `complete` with no abstention, because S03 section 5 has no code for "no variant is left"; and a proband with no genotype is removed under `proband_genotype_fails_quality_gate`, because a distinct reason would change the closed exclusion list and the `counts` keys.
+
 ## Failure and abstention behaviour
 
 Every abstention has the shape `code`, `message`, `resolves_with` (a list of `action` and `quantity`), plus the keys that say which variants, panel or stratum it concerns. The messages are the exact texts of S03 section 7 and SB2 section 5, filled from the numbers of the run. The shape equals the `code_message_resolves` shape of `genoarch_interop`. VEP unreachable after three retries gives `VEP_UNAVAILABLE` and the run goes on with frequency and ClinVar (verdict `partial`); a 429 waits for `Retry-After` through an injected sleeper; an unsupported build gives `BUILD_UNSUPPORTED`; a date before every release gives `ASOF_UNAVAILABLE` (the code name is UNVERIFIED).
@@ -112,7 +117,7 @@ Names and values that no file read in this session states, so they are marked in
 |---|---|---|---|
 | S3-01 | Schemas, validators, synthetic fixtures | BUILT | `inputs`, `codes`, fixtures under `examples` and `tests/data` |
 | S3-02 | VEP REST client | PARTIAL | request builder, batching, build routing, retries on replay; no live client |
-| S3-03 | Identifier mapper | PARTIAL | VCF key and HGVS through 3b; SPDI and gnomAD id conversion not built |
+| S3-03 | Identifier mapper | BUILT for keys and substitutions | VCF key and HGVS through 3b; `idmap`: key to gnomAD id (MT refused, spelling UNVERIFIED), key to SPDI, SPDI to key for a substitution or a minimal delins; an SPDI insertion or deletion needs a reference base and is refused |
 | S3-04 | gnomAD client | PARTIAL | replay and batching only; needs network and licence, not built |
 | S3-05 | ClinVar client | PARTIAL | replay, stars, cap; live client not built |
 | S3-06 | Frequency engine and property tests | BUILT | exact rule, closed forms, binomial oracle |

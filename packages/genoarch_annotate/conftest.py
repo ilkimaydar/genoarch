@@ -34,6 +34,10 @@ if importlib.util.find_spec("hypothesis"):
     settings.load_profile("genoarch_annotate")
 
 
+class NetworkRefused(OSError):
+    """The guard's own exception. Tests that prove the guard works assert this class, not a bare OSError (VER11-014: a timeout would also be an OSError)."""
+
+
 def network_allowed() -> bool:
     """True only when the environment explicitly opts in."""
     return os.environ.get("GENOARCH_ALLOW_NETWORK") == "1"
@@ -46,7 +50,12 @@ def _refuse_network(monkeypatch):
         return
 
     def refuse(*args, **kwargs):
-        raise OSError("the genoarch_annotate tests refuse network access (GENOARCH_ALLOW_NETWORK=1 lifts this)")
+        raise NetworkRefused("the genoarch_annotate tests refuse network access (GENOARCH_ALLOW_NETWORK=1 lifts this)")
 
     for owner, name in ((socket.socket, "connect"), (socket.socket, "connect_ex"), (socket, "create_connection"), (socket, "getaddrinfo")):
         monkeypatch.setattr(owner, name, refuse)
+
+
+@pytest.fixture
+def network_refused_type():
+    return NetworkRefused

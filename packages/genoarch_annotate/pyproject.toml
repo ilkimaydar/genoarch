@@ -7,8 +7,9 @@ name = "genoarch-annotate"
 version = "0.1.0"
 description = "Genoarch Step 3 (S03) annotation and inheritance filtering with sub-steps 3b (HGVS validation and local allele register) and 3c (virtual gene-panel tiering); research use only"
 requires-python = ">=3.10"
-# Sibling packages in this repository (found through conftest.py in the tests): genoarch-schema, genoarch-prov and genoarch-interop. pydantic comes with genoarch-schema.
-dependencies = ["pydantic>=2.5"]
+# Sibling packages in this repository, imported by the library (found through conftest.py in the tests, through the PYTHONPATH line of the README outside them): genoarch-schema
+# (sha256_hex) and genoarch-interop (is_canonical_key). Provenance goes to a sink that the caller injects, so genoarch-prov is not imported. pydantic comes with genoarch-schema.
+dependencies = ["pydantic>=2.5", "genoarch-schema>=0.1.0", "genoarch-interop>=0.1.0"]
 
 [project.optional-dependencies]
 # tests and tooling only

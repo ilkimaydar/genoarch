@@ -33,6 +33,12 @@ The input `examples/synthetic_single_grch38.vcf` is one invented sample on the i
 records (a failed filter, low depth, a symbolic allele, a wrong REF, a duplicate, an unknown contig, one multiallelic record, one indel in a repeat).
 The register `examples/synthetic_register.tsv` pins the three synthetic assets by SHA-256; a changed byte leaves that asset out and caps the tier at B.
 
+Run the two examples below from the repository root, with this package and the six siblings that it imports on the path (the tests put them there in `conftest.py`; outside pytest set it yourself):
+
+```bash
+export PYTHONPATH=packages/genoarch_variants:packages/genoarch_schema:packages/genoarch_prov:packages/genoarch_resources:packages/genoarch_interop:packages/genoarch_gov:packages/genoarch_privacy
+```
+
 ```python
 from pathlib import Path
 
@@ -118,6 +124,7 @@ assessed bases callable; gene D lies on a contig with no record, so its coverage
 | `make_abstention`, `to_stage_abstention`, `TEMPLATES`, `A10_REASON` | abstention records with the fixed texts |
 | `lint_report`, `screen_report`, `assert_egress_safe`, `EgressViolation` | the egress screen |
 | `S02Report`, `S02Variant`, `VariantSet`, `Declared`, `PedMember`, `LabQc` | models; `VariantSet` refuses pickling and serialising |
+| module `schema_export` (`s02_report_schema`, `s02_report_schema_text`); file `schemas/s02_report.schema.json` | the JSON Schema of the S02 report, exported from the model (S02 T-01); model-derived, not the spec's own wording (UNVERIFIED); `tests/test_var_schema_export.py` checks it against the model and the three golden reports |
 
 ## Integration shims
 
@@ -142,6 +149,11 @@ No stage package is imported that does not exist.
 - S02 gives one `qc_tier` per file; for a multi-sample file this package reports the least favourable tier over samples (decision for the owner).
 - S02 section 5 lists six abstention codes; the package also uses `QC_FAILED` (two or more technical checks rejected, section 5 tier rule) and `PIPELINE_UNDECLARED` (SB1 section 5).
 - SB1 limits `denovo_permit` to ok, limited and not_assessed; S02's `permits.denovo` is boolean or `"n/a"`. The package keeps the two separate.
+
+## Known limits
+
+- `coverage_for_run` with an empty gene list returns the verdict `abstained` with no abstention record (VER11-031). SB1 section 5 and its schema enum name no code for it, so adding a record needs a spec decision (a new code, or an input error instead of a verdict). `tests/test_var_coverage_empty_genes.py` records it as a strict expected failure (IMP83-N02).
+- The lenses, limitation payloads, abstentions and parameters of `coverage_for_run` validate against the SB1 coverage report schema (a byte copy of the spec's file in `examples/spec_copies/SB1/schemas`, checked by `tests/test_var_sb1_schemas.py`; SB1-14, schemas part). The report envelope, the next-evidence kinds and the S17 hook are not built.
 
 ## UNVERIFIED in this package
 
