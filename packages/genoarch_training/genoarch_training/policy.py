@@ -66,10 +66,15 @@ EMAIL_PATTERNS = (
 )
 # A telephone number (three, three, four digits; a country code and brackets allowed) and any run of eight or more digits (a record-number-like id). Term ids
 # have seven digits and disease ids six or fewer, so neither is touched.
-NUMBER_PATTERNS = (
-    re.compile(r"(?<!\d)(?:\+\d{1,3}[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]\d{4}(?!\d)"),
-    re.compile(r"(?<!\d)\d{8,}(?!\d)"),
-)
+PHONE_PATTERN = re.compile(r"(?<!\d)(?:\+\d{1,3}[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]\d{4}(?!\d)")
+LONG_NUMBER_PATTERN = re.compile(r"(?<!\d)\d{8,}(?!\d)")
+NUMBER_PATTERNS = (PHONE_PATTERN, LONG_NUMBER_PATTERN)
+# A whole genomic change, as the typed `HgvsG` field of a demo case reads it (A10 section 2.1; `democase.HgvsG` holds the same pattern and a test keeps the
+# two equal). Its position is a place on a chromosome and runs to eight or more digits on most of the genome, so where case_spec.variants holds the string
+# the long-number pattern leaves a whole change alone (VER28A-007). The telephone, date and address patterns still read it, and so does every string that
+# holds anything besides the change.
+HGVS_G_RE = re.compile(r"(chr)?[0-9XYM]+:g\.[0-9]+[ACGT]+>[ACGT]+")
+VARIANT_PATH_RE = re.compile(r"/case_spec/variants\[\d+\]")
 
 
 @dataclass(frozen=True)
@@ -120,10 +125,12 @@ def email_like(value: str) -> bool:
     return any(pattern.search(text) for pattern in EMAIL_PATTERNS)
 
 
-def number_like(value: str) -> bool:
-    """True when the text holds a telephone number or a run of eight or more digits."""
+def number_like(value: str, *, genomic_change_ok: bool = False) -> bool:
+    """True when the text holds a telephone number or a run of eight or more digits. With `genomic_change_ok` a string that is one whole genomic change
+    (as written, not folded) is not read for the run of digits: the caller says the string sits in case_spec.variants."""
     text = folded(value)
-    return any(pattern.search(text) for pattern in NUMBER_PATTERNS)
+    patterns = (PHONE_PATTERN,) if genomic_change_ok and HGVS_G_RE.fullmatch(value) else NUMBER_PATTERNS
+    return any(pattern.search(text) for pattern in patterns)
 
 
 def spec_hash_of(case_spec: Mapping[str, Any]) -> str:
@@ -167,7 +174,8 @@ def lint_envelope(env: Any, policy: Optional[Mapping[str, Any]] = None) -> list[
                 add("DC-06", f"/case_spec/{fld}[{i}]")
     for section in ("case_spec", "known_answer"):
         for path, _, value in walk({section: env.get(section, {})}):
-            if isinstance(value, str) and (date_like(value) or email_like(value) or number_like(value)):
+            variant = VARIANT_PATH_RE.fullmatch(path) is not None
+            if isinstance(value, str) and (date_like(value) or email_like(value) or number_like(value, genomic_change_ok=variant)):
                 add("DC-07", path)
     for path, _, value in walk(env):
         if isinstance(value, str) and email_like(value):
