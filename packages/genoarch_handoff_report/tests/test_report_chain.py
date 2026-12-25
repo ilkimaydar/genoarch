@@ -188,3 +188,20 @@ def test_the_example_input_file_is_synthetic_and_unchanged_by_a_run():
     before = path.read_bytes()
     run_example(json.loads(before))
     assert path.read_bytes() == before and json.loads(before)["synthetic_notice"] == "SYNTHETIC, not a real person"
+
+
+def test_a_gene_shared_by_two_hypotheses_is_refused_for_the_gene_join_alone_and_resolved_by_the_variant():
+    """Review VER18: the refusal must come from the ambiguous gene join itself and not from a second candidate that has no hypothesis."""
+    from genoarch_omics.models import Candidate
+
+    data, s05, s07, _ = parts()
+    twice = copy.deepcopy(data["s05_output"])
+    twice["hypotheses"][1]["gene_symbol"] = twice["hypotheses"][0]["gene_symbol"]
+    hypotheses = S05Output.model_validate(twice).hypotheses
+    one = [s07.candidates[0]]
+    assert one[0].id == "c1" and one[0].gene_symbol == hypotheses[0].gene_symbol == hypotheses[1].gene_symbol
+    with pytest.raises(HandoffRefusal) as caught:
+        rank_link(one, hypotheses)
+    assert caught.value.code == "HR-RANK-LINK"
+    inputs = [Candidate.model_validate(c) for c in data["s07_candidates_in"]]
+    assert rank_link(one, hypotheses, inputs=inputs) == {"c1": 1}
