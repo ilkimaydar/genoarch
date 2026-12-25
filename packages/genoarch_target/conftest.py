@@ -1,7 +1,7 @@
 """Test setup for the package.
 
-* Puts this package directory and the sibling packages it imports (`genoarch_schema`, `genoarch_prov`, `genoarch_resources`) on sys.path,
-  so they import without being installed.
+* Puts this package directory and the sibling packages it imports (`genoarch_schema`, `genoarch_prov`, `genoarch_resources`, and
+  `genoarch_connectors` for one cross-check test) on sys.path, so they import without being installed.
 * Every test runs with outgoing connections refused, unless the environment sets GENOARCH_ALLOW_NETWORK=1 (no test here needs it).
 * The hypothesis property tests are skipped at collection time when hypothesis is not installed.
 """
@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 PACKAGE_DIR = Path(__file__).resolve().parent
-SIBLINGS = [PACKAGE_DIR.parent / name for name in ("genoarch_schema", "genoarch_prov", "genoarch_resources")]
+SIBLINGS = [PACKAGE_DIR.parent / name for name in ("genoarch_schema", "genoarch_prov", "genoarch_resources", "genoarch_connectors")]
 for entry in [str(path) for path in SIBLINGS] + [str(PACKAGE_DIR)]:
     if entry not in sys.path:
         sys.path.insert(0, entry)

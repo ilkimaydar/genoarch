@@ -77,10 +77,11 @@ Research use only; not a treatment recommendation.
 | --- | --- |
 | `genoarch_schema` | `identifier_shape` (case id screen), `canonical_json`, `sha256_hex`, `StageResult` envelope (`make_stage_result`), `Abstention`, `AbstentionReason`, `ResolveWith`, `StageStatus` names |
 | `genoarch_prov` | `ProvenanceLog` events `stage_started` and `stage_succeeded` or `stage_abstained`, with `output_hash` |
-| `genoarch_resources` | `LicenceClass`, mapped to the A10 classes A to D |
+| `genoarch_resources` | `LicenceClass.platform_class` (A10 letters), with the register's `U` folded into `D` as S09 section 3 has four classes |
+| `genoarch_connectors` (tests only) | one test checks that the Open Targets host and the 0.5 s floor agree with its host table; the live client is not built |
 
-Not imported, with the reason: `genoarch_dag` (the `graph_edges` field is not wired; the runner owns edges), `genoarch_connectors` (the live Open Targets client is NOT BUILT; the
-package takes the response slice as input), `genoarch_interop`, `genoarch_phenotyping`, `genoarch_gov`, `genoarch_privacy`, `genoarch_qa` (no point of contact in this step: no export, no
+Not imported, with the reason: `genoarch_dag` (the `graph_edges` field is not wired; the runner owns edges), `genoarch_connectors` in the library (the live Open Targets client is NOT BUILT; the
+package takes the response slice as input and keeps transports out of its imports), `genoarch_interop`, `genoarch_phenotyping`, `genoarch_gov`, `genoarch_privacy`, `genoarch_qa` (no point of contact in this step: no export, no
 phenotype input, no person-level free text, no QA harness here).
 
 ## Integration shims (marked `integration shim` in the models)

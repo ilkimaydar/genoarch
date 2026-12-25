@@ -15,17 +15,12 @@ from genoarch_resources import LicenceClass
 
 from .vocab import EGRESS_HOSTS, EGRESS_MIN_SPACING_S, EGRESS_VARIABLES, LICENCE_CLASSES, RESOURCE_FIELDS
 
-_CLASS_OF = {
-    LicenceClass.OPEN_CC0: "A",
-    LicenceClass.OPEN_CC_BY: "B",
-    LicenceClass.OPEN_ATTRIBUTION_OTHER: "B",
-    LicenceClass.OPEN_SHAREALIKE: "C",
-}
-
 
 def class_of(licence: LicenceClass) -> str:
-    """A10 class letter of a register licence class: CC0 is A, attribution is B, share-alike is C, everything else (including UNKNOWN) is D."""
-    return _CLASS_OF.get(licence, "D")
+    """A10 class letter of a register licence class, taken from `LicenceClass.platform_class` (A public domain, B attribution, C share-alike, D restricted).
+    The register also has `U` for an unresolved licence; S09 section 3 has four classes and calls D "restricted or unverified", so `U` is folded into `D`."""
+    letter = licence.platform_class
+    return "D" if letter == "U" else letter
 
 
 def resource(name: str, version: str | None, released: str | None, endpoint: str, retrieved_utc: str, licence_class: str) -> dict[str, Any]:

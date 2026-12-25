@@ -300,7 +300,9 @@ def test_licence_classes_map_from_the_register_and_class_d_is_never_persisted():
         "B",
         "C",
     ]
-    assert class_of(LicenceClass.UNKNOWN) == "D"
+    assert class_of(LicenceClass.UNKNOWN) == "D" and LicenceClass.UNKNOWN.platform_class == "U"  # unresolved is folded into D (S09 section 3)
+    assert {class_of(c) for c in (LicenceClass.NONCOMMERCIAL_ONLY, LicenceClass.ACADEMIC_ONLY, LicenceClass.RESTRICTED_DUA, LicenceClass.PAID)} == {"D"}
+    assert all(class_of(c) == ("D" if c.platform_class == "U" else c.platform_class) for c in LicenceClass)
     assert persistable(resource("a", "1", None, "e", RUN_UTC, "A")) and persistable(resource("b", "1", None, "e", RUN_UTC, "B"))
     assert not persistable(resource("c", "1", None, "e", RUN_UTC, "C")) and not persistable(resource("d", "1", None, "e", RUN_UTC, "D"))
     with pytest.raises(ValueError):
@@ -392,3 +394,13 @@ def test_assess_case_defaults_the_as_of_date_to_the_run_date_and_matches_assess_
     b = bundle()
     again = assess_case(b.input, run_utc=b.run_utc, open_targets=b.open_targets, tier3=b.tier3, sub=b.substeps)
     assert [a.output for a in again] == outputs()
+
+
+def test_the_egress_constants_agree_with_the_connectors_package_host_table():
+    """The live path is meant to go through genoarch_connectors; its pacing table must allow every host this package names, at a gap no shorter
+    than the SB9 floor. (A test-only import: the library itself imports no transport.)"""
+    from genoarch_connectors.hosts import HOST_INTERVALS_S
+    from genoarch_target.vocab import EGRESS_HOSTS, EGRESS_MIN_SPACING_S
+
+    for host in EGRESS_HOSTS:
+        assert host in HOST_INTERVALS_S and HOST_INTERVALS_S[host] >= EGRESS_MIN_SPACING_S
