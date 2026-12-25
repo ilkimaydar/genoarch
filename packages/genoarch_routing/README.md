@@ -19,7 +19,7 @@ Specifications: `plan/stages/S08 - Unsolved-case routing.md` and `plan/stages/SB
 | 8d deposit draft (`build_deposit_package`) | Draft table from active human sign-offs, byte-for-byte class strings, held-back list, loss manifest, person-only checklist, `submitted: false`; refuses without a live `repository_deposit` attestation. | SB7 4 8d, checks D1 to D7 |
 | 8e cohort test (`run_cohort`) | Poisson upper tail for de novo counts, Bonferroni or BH over the declared gene count, neutral-variant ratio check, `cohort_too_small` abstention, `<5` suppression in the summary export. numpy only. | SB7 4 8e, E1 to E7 |
 | 8f yield (`Ledger`, `run_yield`) | Append-only local ledger, counts, the two bounds, stalled-stage tally, counts-only CSV. "Not reported" is never counted as unsolved. | SB7 4 8f, F1 to F7 |
-| 8g match triage (`triage_matches`) | Tiers by rule, duplicates by payload hash, disclosure gate on drafts, fixed templates, outcome log by gene. No outbound call. | SB7 4 8g, G1 to G7 |
+| 8g match triage (`triage_matches`) | Tiers by rule, duplicates by payload hash, disclosure gate on drafts, fixed templates, outcome log by gene. No outbound call. Third-party contact details in a pasted reply are never read into a row, a draft or the log (pinned by `tests/test_match_contact_local.py`; SB7-14). The stored class label on the local reply record belongs to the SL08 store, which is not part of this package. | SB7 4 8g, G1 to G7 |
 | 8h trigger registry (`run_triggers`) | Idempotent event ids, consent disarm, ranked proposals (all `open`), ISO-week digest, S19 restart map, local reclassification comparator. | SB7 4 8h, H1 to H8 |
 
 ## Worked example
