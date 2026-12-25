@@ -92,3 +92,10 @@ def test_the_licence_reading_setting_changes_the_label_only():
     base = T.summarise(imported, PARAMS)
     read = T.summarise(imported, PARAMS, policy=ImporterPolicy(tool_licences_read_by_person=True))
     assert base["genes"] == read["genes"] and base["default_assumed"] != read["default_assumed"] and "UNVERIFIED" in base["default_assumed"][0]["choice"]
+
+
+@pytest.mark.parametrize("cell", ["\u00b2", "\u0661\u0662", "\uff11\uff12"])
+def test_a_families_cell_with_non_ascii_digits_is_rejected_with_the_closed_reason_and_never_raised(cell):
+    text = "SYNTHETIC, not a real person\nsym\tpval\tfam\nSYNTHG1\t0.01\t" + cell + "\n"
+    imported = T.import_table("ramedies", text, {"gene": "sym", "p": "pval", "p_kind": "p", "families": "fam"})
+    assert imported["rows"] == [] and imported["rejected"] == [{"line": 3, "reason": "families_not_a_count"}]

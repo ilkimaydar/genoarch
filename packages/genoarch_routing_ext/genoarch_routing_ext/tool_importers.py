@@ -89,7 +89,7 @@ def import_table(tool: str, text: str, column_map: Optional[Mapping[str, Optiona
         families: Optional[int] = None
         if families_col is not None:
             raw = record[families_col]
-            if not raw.isdigit():
+            if not (raw.isascii() and raw.isdigit()):  # str.isdigit() also accepts superscripts and other scripts, which int() then refuses or misreads
                 rejected.append({"line": number, "reason": "families_not_a_count"})
                 continue
             families = int(raw)
