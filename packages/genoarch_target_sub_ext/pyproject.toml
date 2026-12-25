@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-target-sub-ext"
+version = "0.1.0"
+description = "Genoarch Step 9 sub-step leftovers (SB9): the tasks that carry an owner or licence flag, built under the spec's recommended defaults and labelled DEFAULT_ASSUMED (research use only)"
+requires-python = ">=3.10"
+# the five sibling packages are in-repository packages (packages/genoarch_target, genoarch_schema, genoarch_prov, genoarch_resources, genoarch_connectors); the tests find them through conftest.py
+dependencies = ["genoarch-target>=0.1.0", "genoarch-schema>=0.1.0", "genoarch-prov>=0.1.0", "genoarch-resources>=0.1.0", "genoarch-connectors>=0.1.0", "pydantic>=2.5"]
+
+[project.optional-dependencies]
+# tests and tooling only; jsonschema validates the extended contract against the copied S09 schemas, hypothesis adds property tests
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_target_sub_ext*"]

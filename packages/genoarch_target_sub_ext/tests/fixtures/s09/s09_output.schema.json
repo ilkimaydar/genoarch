@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S09Output, one target (draft contract; research use only)",
+  "type": "object",
+  "required": ["case_id", "target", "decision", "direction", "mechanism", "modalities", "negative_evidence", "abstentions", "resources", "risk_ledger", "handoff"],
+  "properties": {
+    "case_id": { "type": "string" },
+    "target": {
+      "type": "object",
+      "required": ["gene", "disease"],
+      "properties": { "gene": { "type": "object", "required": ["ensembl"] }, "disease": { "type": "object", "required": ["id"] } }
+    },
+    "decision": { "enum": ["proceed", "proceed_with_flags", "no_modality_fit", "abstain"] },
+    "direction": { "enum": ["increase", "decrease", "undetermined"] },
+    "mechanism": {
+      "type": "object",
+      "required": ["set", "tier", "evidence"],
+      "properties": {
+        "set": { "type": "array", "uniqueItems": true, "items": { "enum": ["LoF", "GoF", "DN"] } },
+        "tier": { "enum": [1, 2, 3, null] },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "level", "asserted", "strength", "used"],
+            "allOf": [ { "if": { "properties": { "level": { "const": "drug_precedent" } }, "required": ["level"] }, "then": { "properties": { "used": { "const": false } } } } ],
+            "properties": {
+              "source": { "type": "string" },
+              "level": { "enum": ["variant_functional", "curated_gene_disease", "variant_class_rule", "structure_model", "constraint_prior", "drug_precedent", "mouse_model"] },
+              "asserted": { "type": "array", "items": { "enum": ["LoF", "GoF", "DN"] } },
+              "strength": { "enum": ["curated", "assumed", "learned"] },
+              "used": { "type": "boolean", "description": "false for assumed or out-of-species rows kept for audit only." },
+              "date": { "type": "string" },
+              "pin": { "type": "string" }
+            }
+          }
+        },
+        "consistency": { "type": "array", "items": { "type": "object", "required": ["check", "ok"], "properties": { "check": { "type": "string" }, "ok": { "type": "boolean" } } } }
+      }
+    },
+    "modalities": {
+      "type": "object",
+      "required": ["supported", "conditional", "not_applicable", "blocked", "not_offered"],
+      "properties": {
+        "supported": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "conditional": { "type": "array", "items": { "type": "object", "required": ["id", "unmet"], "properties": { "id": { "$ref": "#/$defs/row" }, "unmet": { "type": "array", "items": { "type": "string" } } } } },
+        "not_applicable": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "blocked": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "not_offered": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "facts": { "type": "object", "additionalProperties": { "type": ["boolean", "null"] }, "description": "Condition facts the engine evaluated; null means unknown." }
+      }
+    },
+    "panels": { "type": "object", "description": "Context panels (class A/B inputs only). Direction-conditioned: each safety flag names the direction it applies to." },
+    "share_alike_panel": {
+      "type": "object",
+      "required": ["licence_class", "excluded_from_verdict"],
+      "properties": { "licence_class": { "const": "C" }, "excluded_from_verdict": { "const": true } }
+    },
+    "negative_evidence": { "type": "array", "items": { "$ref": "#/$defs/neg" } },
+    "abstentions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "reason", "message", "resolves_with"],
+        "properties": {
+          "code": { "enum": ["MECHANISM_UNKNOWN", "MECHANISM_CONFLICT", "MECHANISM_INCONSISTENT_WITH_S04", "CALIBRATION_TOO_SMALL", "AMBIGUOUS_GENE_MAPPING", "OUT_OF_DOMAIN_VARIANT_CLASS"] },
+          "reason": { "enum": ["no_evidence_found", "evidence_conflict", "below_threshold", "ambiguous_mapping", "input_out_of_domain"] },
+          "message": { "type": "string" },
+          "resolves_with": { "type": "array", "items": { "type": "object", "required": ["action"], "properties": { "action": { "type": "string" }, "quantity": { "type": "number" } } } }
+        }
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": { "type": "object", "required": ["name", "version", "retrieved_utc", "licence_class"], "properties": { "licence_class": { "enum": ["A", "B", "C", "D"] } } }
+    },
+    "risk_ledger": {
+      "type": "object",
+      "required": ["stage", "guarantee", "alpha_spent"],
+      "properties": {
+        "stage": { "const": "S09" },
+        "guarantee": { "enum": ["class_conditional", "curated_assertion", "none"] },
+        "stratum": { "type": "string" },
+        "n_cal": { "type": ["object", "null"], "additionalProperties": { "type": "integer" } },
+        "q_hat": { "type": ["object", "null"] },
+        "alpha_spent": { "type": ["number", "null"], "description": "null: no coverage guarantee, so the cascade cannot count this stage toward end-to-end risk." }
+      },
+      "allOf": [ { "if": { "properties": { "guarantee": { "const": "class_conditional" } }, "required": ["guarantee"] }, "then": { "required": ["n_cal", "q_hat"], "properties": { "n_cal": { "type": "object" } } } } ]
+    },
+    "handoff": {
+      "type": "object",
+      "required": ["s11"],
+      "properties": {
+        "s11": {
+          "type": "object",
+          "required": ["mode", "direction", "blocked_rows"],
+          "properties": { "mode": { "enum": ["direction_conditioned", "none"] }, "direction": { "enum": ["increase", "decrease", "undetermined"] }, "blocked_rows": { "type": "array", "items": { "$ref": "#/$defs/row" } } }
+        }
+      }
+    },
+    "graph_edges": { "type": "array" }
+  },
+  "allOf": [
+    { "if": { "properties": { "decision": { "const": "abstain" } }, "required": ["decision"] },
+      "then": { "properties": {
+          "direction": { "const": "undetermined" },
+          "modalities": { "properties": { "supported": { "maxItems": 0 }, "conditional": { "maxItems": 0 }, "blocked": { "maxItems": 0 } } },
+          "abstentions": { "minItems": 1 },
+          "handoff": { "properties": { "s11": { "properties": { "mode": { "const": "none" }, "direction": { "const": "undetermined" } } } } } } } },
+    { "if": { "properties": { "decision": { "not": { "const": "abstain" } } }, "required": ["decision"] },
+      "then": { "properties": {
+          "direction": { "enum": ["increase", "decrease"] },
+          "mechanism": { "properties": { "set": { "minItems": 1 } } },
+          "handoff": { "properties": { "s11": { "properties": { "mode": { "const": "direction_conditioned" } } } } } } } },
+    { "if": { "properties": { "mechanism": { "properties": { "set": { "allOf": [ { "contains": { "const": "LoF" } }, { "contains": { "enum": ["GoF", "DN"] } } ] } }, "required": ["set"] } }, "required": ["mechanism"] },
+      "then": { "properties": { "decision": { "const": "abstain" } } } },
+    { "if": { "properties": { "decision": { "not": { "const": "abstain" } }, "mechanism": { "properties": { "set": { "const": ["LoF"] } }, "required": ["set"] } }, "required": ["decision", "mechanism"] },
+      "then": { "properties": {
+          "direction": { "const": "increase" },
+          "modalities": { "properties": {
+              "blocked": { "allOf": [ { "contains": { "const": "allele_selective_reduction" } }, { "contains": { "const": "total_reduction" } } ] },
+              "supported": { "not": { "contains": { "enum": ["allele_selective_reduction", "total_reduction"] } } },
+              "conditional": { "not": { "contains": { "properties": { "id": { "enum": ["allele_selective_reduction", "total_reduction"] } }, "required": ["id"] } } } } } } } },
+    { "if": { "properties": { "decision": { "not": { "const": "abstain" } }, "mechanism": { "properties": { "set": { "minItems": 1, "items": { "enum": ["GoF", "DN"] } } }, "required": ["set"] } }, "required": ["decision", "mechanism"] },
+      "then": { "properties": {
+          "direction": { "const": "decrease" },
+          "modalities": { "properties": {
+              "blocked": { "allOf": [ { "contains": { "const": "augment_or_replace" } }, { "contains": { "const": "potentiate_correct_readthrough" } } ] },
+              "supported": { "not": { "contains": { "enum": ["augment_or_replace", "potentiate_correct_readthrough"] } } },
+              "conditional": { "not": { "contains": { "properties": { "id": { "enum": ["augment_or_replace", "potentiate_correct_readthrough"] } }, "required": ["id"] } } } } } } } },
+    { "if": { "properties": { "decision": { "const": "no_modality_fit" } }, "required": ["decision"] },
+      "then": { "properties": { "modalities": { "properties": { "supported": { "maxItems": 0 }, "conditional": { "maxItems": 0 } } } } } },
+    { "if": { "properties": { "decision": { "enum": ["proceed", "proceed_with_flags"] } }, "required": ["decision"] },
+      "then": { "properties": { "modalities": { "anyOf": [ { "properties": { "supported": { "minItems": 1 } } }, { "properties": { "conditional": { "minItems": 1 } } } ] } } } }
+  ],
+  "$defs": {
+    "row": { "enum": ["augment_or_replace", "potentiate_correct_readthrough", "redirect_splicing", "allele_selective_reduction", "total_reduction", "substrate_or_pathway_offset"] },
+    "neg": {
+      "type": "object",
+      "required": ["claim", "status", "scope", "as_of", "consequence"],
+      "properties": {
+        "claim": { "enum": ["no_chemical_probe", "no_experimental_structure", "not_expressed_in_affected_tissue", "no_mouse_phenotype_or_ortholog", "no_clinical_precedent", "no_tractability_for_modality", "no_safety_data"] },
+        "status": { "enum": ["CONFIRMED_ABSENT", "PRESENT", "NOT_ASSESSABLE", "NOT_ASSESSED_LICENCE", "NOT_ASSESSED_ERROR", "CONFLICT"] },
+        "scope": {
+          "type": "object",
+          "required": ["resources"],
+          "properties": {
+            "resources": { "type": "array", "items": { "type": "object", "required": ["name", "pin"], "properties": { "name": { "type": "string" }, "pin": { "type": "string" }, "query": { "type": "string" } } } },
+            "tissue": { "type": "string" }
+          }
+        },
+        "as_of": { "type": "string" },
+        "consequence": { "enum": ["flag", "narrows", "info"] },
+        "affects": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+        "note": { "type": "string" }
+      },
+      "allOf": [ { "if": { "properties": { "status": { "enum": ["CONFIRMED_ABSENT", "CONFLICT"] } }, "required": ["status"] }, "then": { "properties": { "scope": { "properties": { "resources": { "minItems": 1 } } } } } } ]
+    }
+  }
+}
