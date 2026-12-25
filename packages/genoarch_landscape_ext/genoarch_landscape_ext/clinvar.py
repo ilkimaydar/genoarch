@@ -109,7 +109,12 @@ class ClinVarTransportSources(ReplaySources):
 def classify(
     group_def: Optional[str], n_variant_observations: Optional[int], n_group_variants: Optional[int], settings: Settings = Settings()
 ) -> tuple[str, str, str]:
-    """Frame label, rule id and basis with the cut-offs of `settings` (D-S21-7). With the default settings this equals `genoarch_landscape.frame.classify`."""
+    """Frame label, rule id and basis with the cut-offs of `settings` (D-S21-7). With the default settings this equals `genoarch_landscape.frame.classify`.
+
+    A count is None or a non-negative integer; a boolean, a negative number or any other type is a ValueError that repeats no value (VER23-019)."""
+    for given in (n_variant_observations, n_group_variants):
+        if given is not None and (isinstance(given, bool) or not isinstance(given, int) or given < 0):
+            raise ValueError("a count must be None or a non-negative integer")
     count = {"variant": n_variant_observations, "mechanism_group": n_group_variants}.get(group_def or "")
     if group_def is None or count is None:
         return "not_assessable", FRAME_RULES["not_assessable"], "no_count"

@@ -103,7 +103,8 @@ def test_candidate_from_ranked_checks_the_origin_and_the_identifier_form():
 
 
 def test_a_rejected_identifier_or_target_is_a_closed_code_and_repeats_no_value():
-    """VER16-11 (open in the R12 package): the pydantic message repeats the failing value; the adapters hide it, so no local variant travels in an error."""
+    """VER16-11: the pydantic message of a model repeats the failing value unless the model hides it; the adapters give a closed code instead, so no local
+    variant travels in an error even through a model that does not hide its input."""
     canary = "take 50 mg daily LOCALCANARY"
     with pytest.raises(UpstreamShapeError) as bad_id:
         candidate_from_ranked(1, canary, "S05")

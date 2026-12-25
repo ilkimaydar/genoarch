@@ -27,6 +27,15 @@ class UpstreamShapeError(ValueError):
         self.code = code
 
 
+def _rank_of(hypothesis: Mapping[str, Any]) -> int:
+    """The S05 rank: a positive integer, as in the S05 model. Anything else (text, a float, a boolean, zero, a negative number, a missing key) is the closed
+    code `invalid_s05_rank`; the value is never repeated (VER23-019)."""
+    rank = hypothesis.get("rank")
+    if isinstance(rank, bool) or not isinstance(rank, int) or rank < 1:
+        raise UpstreamShapeError("invalid_s05_rank")
+    return rank
+
+
 def s09_flat_block(s09: Mapping[str, Any]) -> dict[str, Any]:
     """The flat `s09` block of the S21 population input from one S09 target output (IFC03-A08)."""
     try:
@@ -89,8 +98,8 @@ def candidates_from_s05(
     candidates: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
     index: dict[str, dict[str, Any]] = {}
-    for hyp in sorted(hypotheses, key=lambda h: int(h["rank"])):
-        rank, disease_id = int(hyp["rank"]), hyp.get("disease_id")
+    for rank, hyp in sorted(((_rank_of(h), h) for h in hypotheses), key=lambda pair: pair[0]):
+        disease_id = hyp.get("disease_id")
         if not disease_id:
             skipped.append({"rank": rank, "reason": "no_disease_id"})
             continue
