@@ -1,0 +1,268 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC worked example of genoarch_dossier_core_ext. Invented stage summaries, invented ClinicalTrials.gov-shaped pages, invented orphan-register rows and centres, an invented attestation. Study ids start with SYNTH. Nothing here describes a real person, study, register entry or organisation. Research use only.",
+ "case_asof": "2026-12-23",
+ "run_date": "2026-12-23",
+ "run_at": "2026-12-23T11:59:00Z",
+ "base_input": "genoarch_translation/examples/dossier_input.synthetic.json",
+ "stage_sources": {
+  "S02": "genoarch_variants/tests/golden/single_report.json",
+  "S03": "genoarch_annotate/examples/s03_trio_output.golden.json",
+  "S04": "genoarch_evidence/examples/example_output.golden.json",
+  "S06": "genoarch_mechanism/examples/golden_scenario1.synthetic.json",
+  "S07": "genoarch_omics/examples/S07_output.golden.json",
+  "S09": "genoarch_target/examples/golden_output.json",
+  "S10": "genoarch_structure/examples/golden/case02_stop_low_confidence_model.golden.json",
+  "S11": "genoarch_compounds/examples/s11_case.golden.json",
+  "S14": "genoarch_safety/examples/golden/s14_output.golden.json"
+ },
+ "stage_records": {
+  "S01": {
+   "verdict": "complete",
+   "risk_ledger": {
+    "guarantee": "stratum",
+    "stratum": "text|n4-6|mid",
+    "n_cal": 120,
+    "alpha_spent": 0.1
+   },
+   "present": [
+    "HP:0001250"
+   ]
+  },
+  "S05": {
+   "gate": {
+    "answered": false,
+    "confidence": 0.384,
+    "threshold": 0.78,
+    "target_risk": 0.1,
+    "withheld_because": "below_threshold",
+    "next_evidence": [
+     {
+      "kind": "parental_genotypes",
+      "detail": "SYNTHETIC placeholder"
+     }
+    ]
+   },
+   "hypotheses": []
+  },
+  "S08": {
+   "status": "ANSWERED",
+   "abstention": null,
+   "exports": {
+    "phenopacket": "artefact:SYN-IMP71-pp-1",
+    "mme": "artefact:SYN-IMP71-mme-1"
+   },
+   "pins": [],
+   "knowledge_asof": null
+  }
+ },
+ "ctgov": {
+  "clock": "2026-12-23T11:58:00Z",
+  "gene_symbols": [
+   "GENE_A"
+  ],
+  "disease_terms": [
+   "SYNTH disease 1"
+  ],
+  "pages": [
+   {
+    "total": 3,
+    "next_page": "tok2",
+    "studies": [
+     {
+      "id": "SYNTH-NCT00000011",
+      "title": "SYNTH study of an invented intervention",
+      "study_type": "INTERVENTIONAL",
+      "status": "RECRUITING",
+      "phase": [
+       "PHASE2"
+      ],
+      "first_posted": "2024-03-01",
+      "status_verified_date": "2026-11",
+      "enrollment": 40,
+      "enrollment_type": "ESTIMATED",
+      "last_update_posted": "2026-11-15",
+      "interventions": [
+       "SYNTH intervention 1"
+      ],
+      "outcomes": [
+       {
+        "role": "primary",
+        "measure": "SYNTH outcome measure 1",
+        "time_frame": "SYNTH time frame"
+       }
+      ],
+      "conditions": [
+       "SYNTH disease 1"
+      ],
+      "contacts": [
+       {
+        "name": "SYNTH contact"
+       }
+      ],
+      "locations": [
+       {
+        "city": "SYNTH city"
+       }
+      ]
+     },
+     {
+      "id": "SYNTH-NCT00000012",
+      "title": "SYNTH observational study of an invented cohort",
+      "study_type": "OBSERVATIONAL",
+      "status": "COMPLETED",
+      "phase": [],
+      "first_posted": "2021-06-10",
+      "status_verified_date": "2025-02",
+      "enrollment": 120,
+      "enrollment_type": "ACTUAL",
+      "last_update_posted": "2025-02-03",
+      "interventions": [],
+      "outcomes": [],
+      "conditions": [
+       "SYNTH disease 1"
+      ],
+      "eligibility": "SYNTH eligibility text that is never copied"
+     }
+    ]
+   },
+   {
+    "total": 3,
+    "next_page": null,
+    "studies": [
+     {
+      "id": "SYNTH-NCT00000013",
+      "title": "SYNTH study first posted after the as-of date",
+      "study_type": "INTERVENTIONAL",
+      "status": "NOT_YET_RECRUITING",
+      "phase": [
+       "PHASE1"
+      ],
+      "first_posted": "2026-12-30",
+      "status_verified_date": "2026-12",
+      "enrollment": 12,
+      "enrollment_type": "ESTIMATED",
+      "last_update_posted": "2026-12-30",
+      "interventions": [
+       "SYNTH intervention 2"
+      ],
+      "outcomes": [],
+      "conditions": [
+       "SYNTH disease 1"
+      ]
+     }
+    ]
+   },
+   {
+    "total": 1,
+    "next_page": null,
+    "studies": [
+     {
+      "id": "SYNTH-NCT00000002",
+      "title": "SYNTH record named by an S11 seed id",
+      "study_type": "INTERVENTIONAL",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": [
+       "PHASE2",
+       "PHASE3"
+      ],
+      "first_posted": "2022-09-05",
+      "status_verified_date": "2026-08",
+      "enrollment": 80,
+      "enrollment_type": "ACTUAL",
+      "last_update_posted": "2026-08-20",
+      "interventions": [
+       "SYNTH intervention 3"
+      ],
+      "outcomes": [
+       {
+        "role": "secondary",
+        "measure": "SYNTH outcome measure 2",
+        "time_frame": null
+       }
+      ],
+      "conditions": [
+       "SYNTH disease 2"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "orphan": [
+  {
+   "source": "fda_orphan_database",
+   "read_on": "2026-12-23",
+   "retrieved_at": "2026-12-23T11:30:00Z",
+   "query_terms": [
+    "SYNTH disease 1"
+   ],
+   "rows": [
+    {
+     "record_id": "SYNTH-US-0001",
+     "link": "https://example.invalid/synth-us-0001",
+     "title": "SYNTH designation row (invented)",
+     "status_text": "SYNTH status text (invented)"
+    }
+   ]
+  },
+  {
+   "source": "eu_orphan_register",
+   "read_on": "2026-12-23",
+   "retrieved_at": "2026-12-23T11:31:00Z",
+   "query_terms": [
+    "SYNTH disease 1"
+   ],
+   "rows": [
+    {
+     "record_id": "SYNTH-EU-0001",
+     "link": "https://example.invalid/synth-eu-0001",
+     "title": "SYNTH register row (invented)",
+     "status_text": "SYNTH status text (invented)"
+    }
+   ]
+  }
+ ],
+ "expert_centres": {
+  "release": "SYNTH-2026-12",
+  "retrieved_at": "2026-12-23T11:00:00Z",
+  "rows": [
+   {
+    "id": "SYNTH-EC-001",
+    "name": "SYNTH Centre for Rare Disease (invented)",
+    "disease_ids": [
+     "SYNTH:DIS_1"
+    ],
+    "link": null
+   },
+   {
+    "id": "SYNTH-EC-002",
+    "name": "SYNTH Second Centre (invented)",
+    "disease_ids": [
+     "SYNTH:DIS_2"
+    ],
+    "link": null
+   }
+  ]
+ },
+ "attestation": {
+  "attestation_id": "att-syn-1",
+  "attested_by": "role:ethics_reviewer",
+  "attested_at": "2026-12-20T09:00:00Z",
+  "scope": "level2_phenotype_variant",
+  "consent_basis": "explicit_consent",
+  "jurisdiction": "DE",
+  "ethics_ref": "SYN-REF-1",
+  "expires_at": "2027-06-30",
+  "revoked_at": null,
+  "statement_sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "reviews": [
+  {
+   "template_id": "Q-CLN-01",
+   "state": "reviewed_unsigned",
+   "reviewer_role": "clinical_geneticist",
+   "reviewed_on": "2026-12-22"
+  }
+ ]
+}
