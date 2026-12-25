@@ -33,7 +33,7 @@ from genoarch_runpolicy import (
 from genoarch_runpolicy.bundle import class_letter
 from genoarch_runpolicy.chain import GENESIS_HASH, row_hash
 from genoarch_runpolicy.export import PROFILE
-from genoarch_schema import sha256_hex
+from genoarch_schema import GovernanceRecord, sha256_hex
 from pydantic import ValidationError
 
 from .helpers import REGISTER_FILE, load_data, load_example
@@ -455,3 +455,20 @@ def test_an_import_is_accepted_only_when_the_profile_assess_and_seal_all_pass():
 def test_the_profile_string_and_the_notice_are_the_ones_of_the_example():
     assert PROFILE == FIX["export_level1"]["profile"] == "sx2-level1-derived-only/0"
     assert FIX["export_level1"]["ruo_notice"] == "Research use only. Derived data; no genotypes."
+
+
+# ---- the processors come from the case governance record (composition with genoarch_schema)
+def test_the_egress_guard_takes_its_processors_from_the_governance_record():
+    record = GovernanceRecord.model_validate(load_data("cgr_c1_institution_hosted.synthetic.json"))
+    chain = LocalAuditChain()
+    guard = EgressGuard.from_governance(_profile("institution_hosted"), chain, record)
+    assert record.processors_allowed == ["platform_worker"]
+    assert guard.attempt(dest_class="processor", kind="https", processor="platform_worker") is True
+    assert guard.attempt(dest_class="processor", kind="https", processor="someone_else") is False
+    assert [r["outcome"] for r in chain.rows] == ["allowed", "denied"] and "platform_worker" not in json.dumps(chain.rows)
+
+
+def test_a_governance_record_of_another_deployment_kind_cannot_widen_a_local_only_profile():
+    record = GovernanceRecord.model_validate(load_data("cgr_c1_institution_hosted.synthetic.json"))
+    with pytest.raises(ValueError):
+        EgressGuard.from_governance(_profile("local_only"), LocalAuditChain(), record)

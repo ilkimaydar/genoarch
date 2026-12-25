@@ -19,6 +19,7 @@ import re
 from dataclasses import dataclass
 from typing import Literal, Optional, Sequence, Tuple
 
+from genoarch_schema import GovernanceRecord
 from pydantic import field_validator, model_validator
 
 from ._base import Closed
@@ -100,6 +101,14 @@ class EgressGuard:
         self._kind = profile.deployment_kind
         self._allowed = frozenset(processors_allowed)
         self._chain = chain
+
+    @classmethod
+    def from_governance(cls, profile: LocalProfile, chain: LocalAuditChain, record: GovernanceRecord) -> "EgressGuard":
+        """Take the declared processors from the case governance record (`processors_allowed[]`, SX2 section 4). The record's deployment kind must be the
+        profile's, so a hosted record cannot widen a local-only profile."""
+        if record.deployment_kind != profile.deployment_kind:
+            raise ValueError("the governance record and the profile name different deployment kinds")
+        return cls(profile, chain, tuple(record.processors_allowed))
 
     def attempt(self, *, dest_class: str, kind: str, processor: Optional[str] = None) -> bool:
         """Decide and log one outbound attempt. The row holds the guard name, `dest_class` and `kind` only."""

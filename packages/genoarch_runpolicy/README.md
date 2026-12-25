@@ -42,7 +42,7 @@ compares the two byte for byte on Python 3.12 and 3.13, and runs the module as a
 | Guard (SX1-17, SX1-19) | `check_text`, `check_output` (returns `GuardResult`), `check_invariants`, `normalise`, `RULES`, `BLOCKED_KEYS`, `RESOLVES_WITH_KINDS`, `LIBRARY_ID` |
 | Refusal accounting (SX1-18) | `guarded_release`, `refuse`, `review_state`, `reinstate`, `human_gate`, `Actor` |
 | Harness (SX1-20) | `scan_templates`, `scan_pages`, `scan_texts`, `mutation_trial`, `score_corpus`, `CorpusReport`, `canary_forms`, `canary_hits` |
-| Local profile (SX2-13) | `LocalProfile`, `NetworkProbe`, `start_guard`, `StartDecision`, `EgressGuard`, `LocalAuditChain`, `verify_chain`, `Anchor`, `ChainResult` |
+| Local profile (SX2-13) | `LocalProfile`, `NetworkProbe`, `start_guard`, `StartDecision`, `EgressGuard` (`.from_governance` reads the allowed processors from a `genoarch_schema.GovernanceRecord`), `LocalAuditChain`, `verify_chain`, `Anchor`, `ChainResult` |
 | Bundle (SX2-14) | `BundleManifest`, `build_manifest`, `check_bundle`, `check_policy_against_bundle`, `mirror_violations` |
 | Export and import (SX2-15, SX2-16) | `LocalCase`, `build_level1_export`, `check_export`, `write_export`, `case_ref`, `derive_canaries`, `ExportBlocked`, `recheck_import`, `ImportReport` |
 | Adapter | `genoarch_runpolicy.gate.policy_gate(policy, context)` returns a `genoarch_dag` governance gate (opt-in import) |
