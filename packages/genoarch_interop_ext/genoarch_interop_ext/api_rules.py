@@ -103,9 +103,13 @@ def requires_session(operation: Mapping[str, Any], params: Optional[Mapping[str,
 
 
 def authorize(operation: Mapping[str, Any], credential_kind: Optional[str], params: Optional[Mapping[str, Any]] = None) -> tuple[int, Optional[dict[str, Any]]]:
-    """`(200, None)` when the credential may do this, else `(401 or 403, problem)`."""
+    """`(200, None)` when the credential may do this, else `(401 or 403, problem)`. A value that is not a mapping, or an operation with no `security` list,
+    declares no credential rule and is denied (403, `security-undeclared`): a missing entry never opens a route. `security: []` is the explicit public
+    marker and stays allowed (VER19-014)."""
     if credential_kind not in CREDENTIAL_KINDS:
         return 401, problem(401, "no valid credential", code="unauthorized")
+    if not isinstance(operation, Mapping) or not isinstance(operation.get("security"), list):
+        return 403, problem(403, "this operation declares no credential rule, so no credential is accepted", code="security-undeclared")
     if credential_kind == "api_key" and requires_session(operation, params):
         return 403, problem(403, "an API key cannot do this; a signed-in session is needed", code="session-required")
     return 200, None
