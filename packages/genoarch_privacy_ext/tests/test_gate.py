@@ -139,7 +139,7 @@ def test_at8_renders_each_message_exactly_and_an_injected_string_changes_no_verd
 def test_the_message_templates_are_the_ones_in_the_specification_when_the_plan_folder_is_given():
     spec_dir = os.environ.get("GENOARCH_SPEC_DIR")
     if not spec_dir or not (Path(spec_dir) / "SF3 - De-identification and privacy risk.md").is_file():
-        pytest.skip("set GENOARCH_SPEC_DIR to the folder with the stage specifications to compare the templates")
+        pytest.skip("GENOARCH_SPEC_DIR must be the folder that holds the file SF3 - De-identification and privacy risk.md to compare the templates")
     text = (Path(spec_dir) / "SF3 - De-identification and privacy risk.md").read_text(encoding="utf-8")
     for code, template in gate.SPEC_MESSAGES.items():
         assert f'| {code} | "{template}' in text, code

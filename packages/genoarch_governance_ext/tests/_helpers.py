@@ -48,3 +48,16 @@ def schema() -> dict[str, Any]:
 def read(path: Path) -> str:
     with open(path, encoding="utf-8", newline="") as handle:
         return handle.read()
+
+
+def spec_gate(spec_dir: str | None, *folders: str) -> str | None:
+    """None when `spec_dir` names a folder that holds every folder in `folders`; otherwise the one sentence to skip with.
+
+    The sentence names the folders it expects, not the path.
+    """
+    if not spec_dir:
+        return "GENOARCH_SPEC_DIR is not set"
+    missing = [name for name in folders if not (Path(spec_dir) / name).is_dir()]
+    if missing:
+        return "GENOARCH_SPEC_DIR is set but its folder has no " + " or ".join(missing) + "; it must be the folder that holds " + " and ".join(folders)
+    return None

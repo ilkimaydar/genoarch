@@ -136,5 +136,5 @@ From the repository root, with the dev requirements installed (they include `hyp
 
 Tests refuse network access unless `GENOARCH_ALLOW_NETWORK=1` (none needs it). Tests that need the shipped index skip when it is not built.
 `GENOARCH_SPEC_DIR` (the folder that holds the stage specifications and their `S01_examples` folder) enables one more test, that the copy of the
-specification's example has not drifted. To regenerate the golden file
+specification's example has not drifted; a folder without `S01_examples` makes that test skip, with a sentence that names the folder it expects. To regenerate the golden file
 after an approved change in behaviour, rerun the command above with `> packages/genoarch_phenotyping_ext/examples/golden_output.json` and review the diff.

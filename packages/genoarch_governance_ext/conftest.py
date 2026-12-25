@@ -6,7 +6,7 @@
 * The hypothesis property tests are skipped at collection time when hypothesis is not installed; they run without an example database and
   with a fixed derivation, so a run writes no files and repeats exactly.
 * `GENOARCH_SPEC_DIR` (optional): a folder that holds the SF1 and SF2 example files; the tests that compare a fixture with its original read
-  it, and skip when it is unset.
+  it, and skip when it is unset or its folder has no SF1_examples or SF2_examples.
 """
 
 import importlib.util
