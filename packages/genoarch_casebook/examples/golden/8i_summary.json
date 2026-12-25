@@ -1,0 +1,89 @@
+{
+ "_label": "SYNTHETIC, not a real person. Golden output of the genoarch_casebook worked example (8i_summary.json).",
+ "abstention": null,
+ "abstentions": [
+  {
+   "detail": "3 hypotheses have no outcome reported. They are counted as not reported, never as failure.",
+   "next_action": "Enter the outcome when it is known. Research use only; not a treatment recommendation.",
+   "reason": "outcome_not_reported",
+   "resolves_with": "enter_outcome",
+   "statistic": {
+    "n": 3.0
+   }
+  },
+  {
+   "detail": "2 suggested events from public registries are not counted until a person confirms each one.",
+   "next_action": "Review each suggestion. Research use only; not a treatment recommendation.",
+   "reason": "candidate_unconfirmed",
+   "resolves_with": "person_confirm",
+   "statistic": {
+    "n": 2.0
+   }
+  }
+ ],
+ "counts": {
+  "by_kind": {
+   "approval": 4,
+   "own_test:inconclusive": 1,
+   "own_test:not_supported": 1,
+   "own_test:supported": 2,
+   "trial_result:met_endpoint": 3,
+   "trial_result:mixed": 1,
+   "trial_result:not_met": 2,
+   "trial_result:terminated": 1
+  },
+  "candidates": {
+   "accepted": 1,
+   "dismissed": 1,
+   "suggested": 2
+  },
+  "n_active_hypotheses": 19,
+  "n_not_reported": 3,
+  "n_pre_asof_only": 1,
+  "n_tombstoned": 1,
+  "n_with_prospective_outcome": 15
+ },
+ "csv": {
+  "name": "8i_counts.csv",
+  "sha256": "sha256:60f8c59733479ca9183cbb2d4edc48e920a88b6aa45805bee3d81e02fc0ba662",
+  "suppressed_cells": 8
+ },
+ "knowledge_asof": "2026-12-23",
+ "label": "Self-reported counts from this group's own ledger. Not a performance estimate of the platform or of any method.",
+ "output_hash": "sha256:a96dd89e3cb26b390307cb6fff729f2ea27a6c21ed4edf285d5cf47770a44554",
+ "pins": [
+  {
+   "date_quality": "release",
+   "release_id": "SYN-8I-0.0.1",
+   "released_at": "2026-12-23",
+   "resource_id": "synthetic_ledger",
+   "sha256": null
+  }
+ ],
+ "status": "ANSWERED",
+ "timeline_example": {
+  "hypothesis_hash": "bfd89bbfe7c432eb5f9dd3cf54047370fca1b23fcb357371d6b4337ba81be48c",
+  "steps": [
+   {
+    "date": "2025-05-02",
+    "entry_id": "h05",
+    "state": "recorded",
+    "superseded": false
+   },
+   {
+    "date": "2026-04-10",
+    "entry_id": "o05",
+    "result": "met_endpoint",
+    "state": "outcome",
+    "superseded": true
+   },
+   {
+    "date": "2026-08-15",
+    "entry_id": "o05b",
+    "result": "mixed",
+    "state": "corrected_outcome",
+    "superseded": false
+   }
+  ]
+ }
+}
