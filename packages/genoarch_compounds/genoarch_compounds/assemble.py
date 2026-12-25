@@ -103,17 +103,18 @@ def _t5_rows(
     if params.graph_lane:
         for path in inputs.pathway_paths:
             ref = f"reactome:path:{path.to_protein}:hops={path.hops}:sign={path.sign_agreement}"
-            by_compound.setdefault(path.compound, []).append(Evidence(source="reactome", ref=ref, licence_class="A", pin=path.pin))
+            by_compound.setdefault(path.compound, []).append(Evidence(source="reactome", ref=ref, licence_class=path.licence_class, pin=path.pin))
         for pred in inputs.predictions:
             if as_of is not None and pred.kg_cutoff > as_of:
                 excluded.append(Excluded(ref=pred.source_ref, compound=pred.compound, why="kg_cutoff_after_asof"))  # S11 section 6: DENIED before the cutoff
                 continue
             ref = f"txgnn:{pred.source_ref}:kg_cutoff={pred.kg_cutoff}"
-            by_compound.setdefault(pred.compound, []).append(Evidence(source="txgnn", ref=ref, year=int(pred.kg_cutoff[:4]), licence_class="D", pin=pred.pin))
+            year = int(pred.kg_cutoff[:4])
+            by_compound.setdefault(pred.compound, []).append(Evidence(source="txgnn", ref=ref, year=year, licence_class=pred.licence_class, pin=pred.pin))
     if params.signature_lane:
         for hit in inputs.signature_hits:
             ref = f"signature_reversal:permutation_null_exceeded={str(hit.permutation_null_exceeded).lower()}"
-            by_compound.setdefault(hit.compound, []).append(Evidence(source="signature", ref=ref, licence_class="D", pin=hit.pin))
+            by_compound.setdefault(hit.compound, []).append(Evidence(source="signature", ref=ref, licence_class=hit.licence_class, pin=hit.pin))
     rows = []
     for compound in sorted(by_compound):
         if compound in already:

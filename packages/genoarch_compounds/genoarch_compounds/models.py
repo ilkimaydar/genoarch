@@ -256,6 +256,7 @@ class DrugsFdaRecord(Frozen):
     application: str = Field(pattern=r"^(NDA|BLA|ANDA)[0-9]{6}$")
     first_approval: str
     marketing_status: Optional[str] = Field(default=None, pattern=r"^[A-Za-z ]{2,40}$")
+    licence_class: Literal["A", "B", "C", "D"] = "A"  # Drugs@FDA is CC0, class A (S11 section 3)
     pin: str = Field(pattern=_ID)
 
     @field_validator("first_approval")
@@ -271,6 +272,7 @@ class PathPath(Frozen):
     hops: int = Field(ge=1, le=2)
     sign_agreement: Literal["agrees", "disagrees", "unsigned"]
     compound: str = Field(pattern=_COMPOUND_ID)
+    licence_class: Literal["A", "B", "C", "D"] = "A"  # Reactome (S11 section 3: class A; the class is taken from the row, not assumed)
     pin: str = Field(pattern=_ID)
 
 
@@ -280,6 +282,7 @@ class ImportedPrediction(Frozen):
     compound: str = Field(pattern=_COMPOUND_ID)
     kg_cutoff: str
     source_ref: str = Field(pattern=_ID)
+    licence_class: Literal["A", "B", "C", "D"] = "D"  # PrimeKG licence chain unread: class D, off by default (S11 section 3)
     pin: str = Field(pattern=_ID)
 
     @field_validator("kg_cutoff")
@@ -293,6 +296,7 @@ class SignatureHit(Frozen):
 
     compound: str = Field(pattern=_COMPOUND_ID)
     permutation_null_exceeded: bool
+    licence_class: Literal["A", "B", "C", "D"] = "D"  # CLUE terms unread: class D, off by default (S11 section 3)
     pin: str = Field(pattern=_ID)
 
 

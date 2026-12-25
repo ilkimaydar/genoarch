@@ -130,6 +130,12 @@ same split in any row order). The test fraction is approximate and a tiny input 
 | `lint`, `forbidden_keys`, `assert_clean` | Stand-in research-use-only scan of every emitted string and key. |
 | `__version__` | The package version. |
 
+Where each row keeps its documents, years, source version and licence class. `ActivityRow`: `document` (DOI, PMID, ChEMBL document, AID), `year`, `pin`, `licence_class`.
+`MechanismRow`: `mechanism_refs` (PubMed, PMC or label references), `pin`, `licence_class` (class C by default: ChEMBL mechanism rows are CC BY-SA). `DrugsFdaRecord`:
+`first_approval`, `pin`, `licence_class` (class A). Display-only rows (`PathPath`, `ImportedPrediction`, `SignatureHit`): `pin`, `licence_class` (a lane default), and for a prediction
+the knowledge-graph cutoff (its year is copied to the output evidence). A `pin` names an entry of the output `resources` list, which holds the source version, the retrieval date
+and the licence class of each source.
+
 The 11e API is in `genoarch_compounds.treatment_reports`: `build_reading_list`, `ReportsInput`, `Out11e`, `extract_record`, `field_gate`, `wilson_lower`,
 `audit_from_counts`, `build_queries`, `admit_names`, `admit_payload`, `purpose_gate`. Workflow events: `genoarch_compounds.provenance` (`s11_events`,
 `reading_list_events`, `failure_event`, `output_digest`).

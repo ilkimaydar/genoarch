@@ -145,3 +145,18 @@ def test_no_model_has_a_field_for_a_structure_a_dose_a_score_of_a_treatment_or_a
             for field in cls.model_fields:
                 words = set(field.lower().split("_"))
                 assert not (words & forbidden) or field in ("p_repro", "p_noise"), (name, field)
+
+
+def test_every_input_row_carries_a_licence_class_and_a_source_pin_with_the_lane_default():
+    from genoarch_compounds import ImportedPrediction, PathPath, SignatureHit
+
+    rows = [
+        MechanismRow.model_validate(dict(compound="SYN-A", pin="SYN-1")),
+        DrugsFdaRecord.model_validate(dict(compound="SYN-A", application="NDA000001", first_approval="2005-03-01", pin="SYN-1")),
+        PathPath.model_validate(dict(to_protein="SYN-P", hops=1, sign_agreement="agrees", compound="SYN-A", pin="SYN-1")),
+        ImportedPrediction.model_validate(dict(compound="SYN-A", kg_cutoff="2021-06-01", source_ref="p1", pin="SYN-1")),
+        SignatureHit.model_validate(dict(compound="SYN-A", permutation_null_exceeded=False, pin="SYN-1")),
+    ]
+    assert [r.licence_class for r in rows] == ["C", "A", "A", "D", "D"] and all(r.pin == "SYN-1" for r in rows)
+    with pytest.raises(ValidationError):
+        PathPath.model_validate(dict(to_protein="SYN-P", hops=1, sign_agreement="agrees", compound="SYN-A", pin="SYN-1", licence_class="Z"))
