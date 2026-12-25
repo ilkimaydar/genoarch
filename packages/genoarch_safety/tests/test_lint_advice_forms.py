@@ -9,14 +9,14 @@ from genoarch_safety import lint, rules, safe_term
 
 POSITIVES = [
     ("prescribe drug X", "prescribe"),
-    ("it was prescribed daily", "prescribe"),
-    ("prescribing guidance for this gene", "prescribe"),
+    ("this sheet prescribes drug Y daily", "prescribe"),
+    ("it prescribes guidance for this gene", "prescribe"),
     ("The diagnosis is Z", "diagnosis_assertion"),
     ("the diagnoses are listed", "diagnosis_assertion"),
-    ("the subject was diagnosed with Z", "diagnosis_assertion"),
+    ("the diagnosis was Z", "diagnosis_assertion"),
     ("design a compound that binds", "design_compound"),
-    ("Designing the molecule for this target", "design_compound"),
-    ("a designed inhibitor of the target", "design_compound"),
+    ("she designs the molecule for this target", "design_compound"),
+    ("design inhibitors of the target", "design_compound"),
     ("best drug for the patient", "best_drug"),
     ("the optimal therapy for this gene", "best_drug"),
     ("top candidates for this case", "best_drug"),
@@ -58,6 +58,11 @@ def test_the_fixed_texts_and_the_terms_of_art_stay_clean():
         "ClinGen dosage sensitivity curation",
         "a designated reviewer",
         "prescription drug label heading",  # only the verb forms of prescribe are matched, so a heading is not withheld
+        "Prescribed overdose",  # reaction terms of this shape are third-party words that must reach the reader (UNVERIFIED as exact terms)
+        "Drug prescribing error",
+        "Participants Newly Diagnosed With Multiple Myeloma",  # a trial-title phrase: only an assertion is matched, not the words "diagnosed with"
+        "a designed inhibitor of the target",  # a description of third-party work, not an instruction
+        "Designing inhibitors of the target",
         "misdiagnosis is a reaction term",
         "the diagnostic procedure",
     ]
