@@ -176,6 +176,21 @@ def test_failure_rate_at_the_limit_does_not_abstain_but_above_it_does():
     assert above.abstain is True
 
 
+@pytest.mark.parametrize(
+    ("n_in", "failed", "expected"), [(20000, 400, False), (20000, 401, True), (100000, 2000, False), (100000, 2005, True), (10000, 201, True)]
+)
+def test_the_two_percent_limit_is_applied_to_the_unrounded_rate(n_in, failed, expected):
+    # VER20-58-1: 401 of 20000 is 2.005 percent; rounding to four places gave 0.02 and no abstention.
+    from genoarch_refdata_runtime_ext.liftover import LiftRecord
+    from genoarch_refdata_runtime_ext.models import validate_lift_report
+
+    records = [LiftRecord("unmapped", False, None)] * failed + [LiftRecord("mapped", False, None)] * (n_in - failed)
+    report = build_report(records, route="ucsc_chain", src_build="GRCh37", dst_build="GRCh38", chain_sha256=None)
+    assert report.abstain is expected
+    assert not [i for i in validate_lift_report(report.to_dict()) if i.code == "LIFT_ABSTAIN_FLAG"]
+    assert [i.code for i in validate_lift_report({**report.to_dict(), "abstain": not expected})].count("LIFT_ABSTAIN_FLAG") == 1
+
+
 def test_lift_all_checks_the_chain_pin_and_never_substitutes():
     registry = decided_registry()
     data = CHAIN.encode("utf-8")

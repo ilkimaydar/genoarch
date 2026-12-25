@@ -233,11 +233,14 @@ def build_report(
         outcome[record.outcome] += 1
         flipped += 1 if record.strand_flipped and record.outcome in ("mapped", "mapped_ref_swapped") else 0
         n_in += 1
-    rate = round(sum(outcome[k] for k in LIFT_FAILURES) / n_in, 4) if n_in else 0.0
+    failures = sum(outcome[k] for k in LIFT_FAILURES)
+    rate = round(failures / n_in, 4) if n_in else 0.0
+    # VER20-58-1: the reported rate is rounded for display; the abstain flag compares the unrounded ratio (2.005 percent used to round to 0.02 and pass).
+    abstain = bool(n_in) and failures / n_in > settings.lift_failure_max
     note = "per-locus outcomes stay in the local variant-level report; this aggregate carries counts only"
     if not ref_checked:
         note += "; the REF check on the target slice was skipped (no target reference was given)"
-    return LiftReport(route, src_build, dst_build, chain_sha256, TOOL_VERSION, n_in, outcome, flipped, rate, rate > settings.lift_failure_max, oracle, note)
+    return LiftReport(route, src_build, dst_build, chain_sha256, TOOL_VERSION, n_in, outcome, flipped, rate, abstain, oracle, note)
 
 
 @dataclass(frozen=True)

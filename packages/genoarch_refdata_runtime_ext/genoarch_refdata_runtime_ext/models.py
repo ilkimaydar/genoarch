@@ -660,10 +660,12 @@ def validate_lift_report(data: Any, *, failure_max: float = LIFT_FAILURE_MAX) ->
     if not isinstance(n_in, int) or sum(outcome.values()) != n_in:
         out.append(Issue("LIFT_CONSERVATION", "$.outcome", "the seven outcomes sum to n_in"))
         return out
-    rate = round(sum(outcome[k] for k in LIFT_FAILURES) / n_in, 4) if n_in else 0.0
+    failures = sum(outcome[k] for k in LIFT_FAILURES)
+    rate = round(failures / n_in, 4) if n_in else 0.0
+    exact_abstain = bool(n_in) and failures / n_in > failure_max  # VER20-58-1: the unrounded ratio decides, as in build_report
     if data.get("failure_rate") != rate:
         out.append(Issue("LIFT_FAILURE_RATE", "$.failure_rate", f"failure_rate is the failures over n_in (here {rate})"))
-    if data.get("abstain") != (rate > failure_max):
+    if data.get("abstain") != exact_abstain:
         out.append(Issue("LIFT_ABSTAIN_FLAG", "$.abstain", f"abstain is true when the failure rate passes {failure_max}"))
     oracle = data.get("oracle")
     if oracle is not None and (
