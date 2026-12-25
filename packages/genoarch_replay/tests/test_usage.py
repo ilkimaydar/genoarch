@@ -188,6 +188,18 @@ def test_the_name_checks_refuse_an_identifier_like_display_name():
     assert LabelList("w", {"CL-01": "Client one"}).ids() == ("CL-01",)  # the dependency-free default checks the shape only
 
 
+LONG_NAMES = ("Core facility and study group; shared by the three sites", "Core facility study group for the shared study")  # SYNTHETIC; over 40 characters
+
+
+@pytest.mark.parametrize("name", LONG_NAMES)
+def test_the_privacy_name_check_adds_to_the_shape_check_and_never_replaces_it(name):  # VER15-35
+    assert basic_name_check(name) == "name_shape" and privacy_name_check(name) is None  # the two checks disagree on this name
+    with pytest.raises(UsageError, match="name check"):
+        LabelList("w", {"CL-01": name})  # the default mode refuses it
+    with pytest.raises(UsageError, match="name check"):
+        LabelList("w", {"CL-01": name}, name_check=privacy_name_check)  # the hardened mode refuses it as well: shape first, then the detectors
+
+
 def test_period_must_be_a_calendar_month_and_the_report_holds_no_member_or_run_identifier():
     for bad in ("2026-13", "2026-1", "202612", "december", "", None):
         with pytest.raises(UsageError):

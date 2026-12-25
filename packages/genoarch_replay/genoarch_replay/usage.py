@@ -73,7 +73,8 @@ def basic_name_check(text: str) -> Optional[str]:
 
 
 class LabelList:
-    """A workspace's closed list of client labels: ids ``CL-nn`` (at most 32) with display names that pass the name check."""
+    """A workspace's closed list of client labels: ids ``CL-nn`` (at most 32) with display names that pass the shape check (``basic_name_check``) and, when one
+    is given, the stricter ``name_check`` as well."""
 
     def __init__(self, workspace: str, labels: Mapping[str, str], *, name_check: NameCheck = basic_name_check) -> None:
         if not isinstance(workspace, str) or not workspace:
@@ -83,7 +84,8 @@ class LabelList:
         for label_id, name in labels.items():
             if not isinstance(label_id, str) or not LABEL_ID.fullmatch(label_id):
                 raise UsageError("a label id has the form CL-nn")
-            if not isinstance(name, str) or name_check(name) is not None:
+            # the shape check always runs; a stricter `name_check` is added to it and never replaces it (VER15-35)
+            if not isinstance(name, str) or basic_name_check(name) is not None or name_check(name) is not None:
                 raise UsageError("a label display name did not pass the name check")
         self.workspace = workspace
         self._labels = dict(sorted(labels.items()))
