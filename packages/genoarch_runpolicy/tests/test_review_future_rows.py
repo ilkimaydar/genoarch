@@ -1,8 +1,8 @@
-"""VER15-24: `review_state` counts audit rows dated after the clock it is given. The safe direction is pinned here.
+"""VER15-24: `review_state` counts audit rows dated after the clock it is given. The cautious direction is pinned here.
 
 A row whose time is later than `now` has a negative age. The window test is `now - at <= window`, so a negative age is inside the window and the row counts:
 three `scope_guard.deny` rows dated in 2027 against a clock of 2026-12-23 set `review_required`. The review of this package suggested ignoring such rows or
-flagging them. Ignoring them would lower the flag exactly when a clock is wrong (the less safe way). A flag would add a key to a result that tests and the
+flagging them. Ignoring them would lower the flag exactly when a clock is wrong (the less cautious way). A flag would add a key to a result that tests and the
 SL06 hook read by equality. Neither is done here; the count stays as it is and these tests keep it from changing by accident. Whether a wrong clock should
 also be reported is a separate choice for the owner or the SL06 hook (UNVERIFIED, not decided here).
 """
