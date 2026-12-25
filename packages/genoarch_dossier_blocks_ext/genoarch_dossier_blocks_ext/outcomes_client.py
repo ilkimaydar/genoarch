@@ -99,10 +99,12 @@ class OutcomeRun:
     credit: Dict[str, Any]
     default_assumed: List[DefaultLabel]
     unverified: List[str]
+    reason: Optional[str] = None
 
     def summary(self) -> Dict[str, Any]:
-        """A small deterministic dictionary for logs and the worked example."""
+        """A small deterministic dictionary for logs and the worked example (``reason`` appears only for a SKIPPED run)."""
         return {
+            **({"reason": self.reason} if self.reason else {}),
             "status": self.status,
             "n_studies": len(self.snapshot.studies) if self.snapshot else 0,
             "failed": dict(sorted(self.failed.items())),
@@ -127,8 +129,12 @@ def fetch_outcomes(
     """Fetch every distinct NCT id once, in sorted order, spaced and with back-off, and build the pinned snapshot ``build_s15b`` reads.
 
     An id that fails after ``max_tries`` makes the whole run FAILED with no snapshot. An aggregate-shape body raises ``AggregateOutputRefused``;
-    a payload the outbound guard refuses raises ``OutboundRefused``. Nothing is sent when the guard refuses.
+    a payload the outbound guard refuses raises ``OutboundRefused``. Nothing is sent when the guard refuses. With no identifiers at all nothing is
+    sent either and the run is SKIPPED with the reason ``no_identifiers``, never a SUCCEEDED run with an empty snapshot (VER23-017).
     """
+    ids = sorted(set(nct_ids))
+    if not ids:
+        return OutcomeRun("SKIPPED", None, {}, {}, [], {}, [], [], "no_identifiers")  # nothing read, so no source credit, licence label or flag
     egress = egress or Egress()
     adapter = CtgovStudyAdapter()
     studies: List[CtgovStudy] = []
@@ -140,7 +146,7 @@ def fetch_outcomes(
         sleeps.append(seconds)
         sleep(seconds)
 
-    for index, nct in enumerate(sorted(set(nct_ids))):
+    for index, nct in enumerate(ids):
         if index:
             pause(SPACING_SECONDS)
         egress.send({"nct_id": nct}, "clinicaltrials.gov")
@@ -181,12 +187,24 @@ def failed_block(case: BlockCase) -> S15bOutput:
     return S15bOutput.model_validate(base)
 
 
+def skipped_block(case: BlockCase) -> S15bOutput:
+    """The 15b block of a lookup that had nothing to look up: SKIPPED, no rows, no abstention, no claim that a registry was searched.
+
+    The closed list of block skip reasons (SB12 section 2) has no entry for "no identifiers"; ``no_case`` is the nearest. UNVERIFIED mapping.
+    """
+    base = build_s15b(case, None).model_dump()
+    base.update(status="SKIPPED", abstentions=[], skipped_reason="no_case")
+    return S15bOutput.model_validate(base)
+
+
 def outcome_block(
     case: BlockCase, nct_ids: Iterable[str], transport: Transport, *, clock: Clock, sleep: Sleeper, egress: Optional[Egress] = None
 ) -> "tuple[OutcomeRun, S15bOutput]":
-    """Run the fetch and build the 15b block from it with the sibling package's builder (failed lookups give a FAILED block)."""
+    """Run the fetch and build the 15b block from it with the sibling package's builder (failed lookups give a FAILED block, no identifiers a SKIPPED one)."""
     egress = egress or Egress()
     run = fetch_outcomes(nct_ids, transport, case=case, clock=clock, sleep=sleep, egress=egress)
+    if run.status == "SKIPPED":
+        return run, skipped_block(case)
     return run, (build_s15b(case, run.snapshot, egress=egress) if run.snapshot is not None else failed_block(case))
 
 
