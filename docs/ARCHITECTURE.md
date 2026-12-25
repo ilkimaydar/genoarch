@@ -31,6 +31,7 @@
 | `packages/genoarch_dossier/` | Research findings dossier generator (S17 renderer): JSON, Markdown and self-contained HTML from stage results, with PII, wording and numbers guards; standard library only (IMP07) |
 | `packages/genoarch_evidence/` | Step 4 research triage (S04): evidence-item models, points arithmetic, PP3/BP4 threshold bands of BG25 Table 1 (from the specification's reference file, not re-read in the paper), licence gate, rule engine with abstention, person-entered evidence screen, calibration machinery that issues no firm tier without a calibration set; imports `genoarch_schema` and `genoarch_interop`; pydantic is the only third-party import (IMP25) |
 | `packages/genoarch_annotate_ext/` | Step 3 leftovers (annotation, HGVS validation, gene-panel tiering), built on `genoarch_annotate` by import; also imports `genoarch_connectors`, `genoarch_gov` and `genoarch_interop`; research use only (IMP61) |
+| `packages/genoarch_dossier_blocks_ext/` | Leftover tasks of the translation sub-block (SB12, blocks 15b to 15g): imports `genoarch_translation` and `genoarch_connectors`, declares `genoarch_schema` and `genoarch_prov`; no other package imports it (IMP72) |
 | `tests/guards/`, `infra/drafts/` | Guard tests (secret scan, workflows, lock files, identifiers, no network) and inert workflow drafts with `infra/drafts/ACTIVATION.md`; nothing in `infra/drafts/` runs (IMP09) |
 | `requirements.lock`, `requirements-dev.lock` | Hash-pinned installs for Python 3.12 on Linux (`make install-locked`); regenerate when a requirements file changes |
 
