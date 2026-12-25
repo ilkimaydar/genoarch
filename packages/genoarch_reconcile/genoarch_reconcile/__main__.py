@@ -16,6 +16,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from pydantic import ValidationError
+
 from ._base import dump
 from .assay import run_6a
 from .models_s05 import CalibrationCertificate, S05Input, S05Resources
@@ -68,6 +70,18 @@ def check_examples(directory: Path = EXAMPLES) -> int:
     return failures
 
 
+def _refuse(exc: ValidationError) -> int:
+    """Say where an input is invalid and why (error type), never what the value was: a value may be a genotype, a name or free text."""
+    lines = []
+    for err in exc.errors():
+        where = ".".join(str(p) if isinstance(p, int) or str(p).isidentifier() else "<key>" for p in err["loc"])
+        if err["type"] == "extra_forbidden":
+            where = where.rsplit(".", 1)[0] + ".<extra field>" if "." in where else "<extra field>"
+        lines.append(f"  {where or '<input>'}: {err['type']}")
+    sys.stderr.write(f"input refused: {len(lines)} problem(s); values are not shown\n" + "\n".join(lines[:20]) + "\n")
+    return 2
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m genoarch_reconcile", description="Step 5 (S05, 5a, 5b, 6a). Research use only; synthetic examples only.")
     sub = parser.add_subparsers(dest="step", required=True)
@@ -85,14 +99,17 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.step == "check-examples":
         return 1 if check_examples(Path(args.dir)) else 0
-    if args.step == "reconcile":
-        out = run_reconcile(args.input, args.resources, args.certificate)
-    elif args.step == "5a":
-        out = dump(build_checklist(S5aInput(**read_json(args.input)), OntologyView.from_slice(read_json(args.ontology))))
-    elif args.step == "5b":
-        out = dump(rank_candidates(S5bInput(**read_json(args.input))))
-    else:
-        out = dump(run_6a(S6aInput(**read_json(args.input))))
+    try:
+        if args.step == "reconcile":
+            out = run_reconcile(args.input, args.resources, args.certificate)
+        elif args.step == "5a":
+            out = dump(build_checklist(S5aInput(**read_json(args.input)), OntologyView.from_slice(read_json(args.ontology))))
+        elif args.step == "5b":
+            out = dump(rank_candidates(S5bInput(**read_json(args.input))))
+        else:
+            out = dump(run_6a(S6aInput(**read_json(args.input))))
+    except ValidationError as exc:
+        return _refuse(exc)
     sys.stdout.write(render(out))
     return 0
 

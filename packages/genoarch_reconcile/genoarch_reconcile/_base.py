@@ -16,7 +16,8 @@ Label = Annotated[str, StringConstraints(min_length=1, max_length=200)]
 class Strict(BaseModel):
     """Closed, immutable model. Python-side validation is the validator of record; the JSON examples are checked against it in the tests."""
 
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    # An error names the place, never the value (a value may be a genotype or a name).
+    model_config = ConfigDict(extra="forbid", frozen=True, hide_input_in_errors=True)
 
 
 def dump(model: BaseModel) -> dict:
