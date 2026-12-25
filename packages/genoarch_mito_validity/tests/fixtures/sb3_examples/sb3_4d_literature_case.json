@@ -1,0 +1,122 @@
+{
+  "label": "SYNTHETIC. Invented records, identifiers, dates and sentences. Mirrors the shape of Europe PMC and Crossref fields; not real publications.",
+  "as_of": "2021-03-01",
+  "records": [
+    {
+      "id": "SYN:1001",
+      "first_index": "2019-05-01",
+      "first_pub": "2019-05-01",
+      "design": "case_report",
+      "oa": true,
+      "match": "fulltext_results",
+      "updated_by": [],
+      "pubtypes": [],
+      "group": null,
+      "sentence": "We describe 3 unrelated probands carrying the variant.",
+      "overlap": 0.4
+    },
+    {
+      "id": "SYN:1002",
+      "first_index": "2020-02-01",
+      "first_pub": "2020-02-01",
+      "design": "cohort",
+      "oa": true,
+      "match": "abstract",
+      "updated_by": [],
+      "pubtypes": [],
+      "group": "G1",
+      "sentence": "Five patients shared the variant.",
+      "overlap": 0.9
+    },
+    {
+      "id": "SYN:1003",
+      "first_index": "2021-01-10",
+      "first_pub": "2021-01-10",
+      "design": "cohort",
+      "oa": true,
+      "match": "fulltext_results",
+      "updated_by": [],
+      "pubtypes": [],
+      "group": "G1",
+      "sentence": "Five patients shared the variant.",
+      "overlap": 0.9
+    },
+    {
+      "id": "SYN:1004",
+      "first_index": "2018-01-01",
+      "first_pub": "2018-01-01",
+      "design": "case_report",
+      "oa": false,
+      "match": "abstract",
+      "updated_by": [
+        {
+          "type": "retraction",
+          "date": "2022-03-01"
+        }
+      ],
+      "pubtypes": [
+        "Retracted Publication"
+      ],
+      "group": null,
+      "sentence": "Two families were studied.",
+      "overlap": 0.1
+    },
+    {
+      "id": "SYN:1005",
+      "first_index": "2021-06-01",
+      "first_pub": "2021-06-01",
+      "design": "case_report",
+      "oa": true,
+      "match": "fulltext_results",
+      "updated_by": [],
+      "pubtypes": [],
+      "group": null,
+      "sentence": "One patient was found.",
+      "overlap": 0.5
+    },
+    {
+      "id": "SYN:1006",
+      "first_index": "2020-01-04",
+      "first_pub": "2026-12-08",
+      "design": "review",
+      "oa": true,
+      "match": "gene_only",
+      "updated_by": [],
+      "pubtypes": [],
+      "group": null,
+      "sentence": "",
+      "overlap": 0.0
+    }
+  ],
+  "expected": {
+    "eligible_ids": [
+      "SYN:1001",
+      "SYN:1002",
+      "SYN:1003",
+      "SYN:1004"
+    ],
+    "excluded": {
+      "SYN:1005": "excluded:FUTURE_INDEX",
+      "SYN:1006": "excluded:FUTURE_PUBLICATION"
+    },
+    "status_asof": {
+      "SYN:1004": "clear"
+    },
+    "status_now": {
+      "SYN:1004": "retracted"
+    },
+    "reading_order_asof": [
+      "SYN:1003",
+      "SYN:1001",
+      "SYN:1002",
+      "SYN:1004"
+    ],
+    "dedup_groups": {
+      "G1": [
+        "SYN:1002",
+        "SYN:1003"
+      ]
+    },
+    "group_count_G1": 5
+  }
+}

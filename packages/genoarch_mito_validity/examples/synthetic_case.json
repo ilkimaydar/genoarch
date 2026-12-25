@@ -1,0 +1,472 @@
+{
+  "_header": "SYNTHETIC, not a real person",
+  "synthetic": true,
+  "case_id": "syn_case_0001",
+  "note": "Invented genes, diseases, submitters, records and counts. Research use only; nothing here is a clinical result.",
+  "4a": {
+    "build": "rCRS",
+    "reference_length": 16569,
+    "genes": [
+      {
+        "name": "SYN_G1",
+        "start": 3000,
+        "end": 3900,
+        "kind": "protein"
+      },
+      {
+        "name": "SYN_G2",
+        "start": 5200,
+        "end": 6100,
+        "kind": "protein"
+      },
+      {
+        "name": "SYN_G3",
+        "start": 16000,
+        "end": 200,
+        "kind": "tRNA"
+      }
+    ],
+    "calls": [
+      {
+        "pos": 3500,
+        "ref": "A",
+        "alt": "G",
+        "hf": 0.99,
+        "tissue": "blood"
+      },
+      {
+        "pos": 5300,
+        "ref": "C",
+        "alt": "T",
+        "hf": 0.06,
+        "tissue": "muscle"
+      },
+      {
+        "pos": 4100,
+        "ref": "T",
+        "alt": "C",
+        "hf": 0.97,
+        "tissue": "blood",
+        "filters": [
+          "npg",
+          "possible_numt"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "DEL-5100-6200",
+        "start": 5100,
+        "end": 6200,
+        "hf": 0.4,
+        "tissue": "muscle"
+      },
+      {
+        "id": "DEL-15900-300",
+        "start": 15900,
+        "end": 300,
+        "hf": 0.3,
+        "tissue": "muscle"
+      },
+      {
+        "id": "DEL-3100-3300",
+        "start": 3100,
+        "end": 3300,
+        "hf": 0.35,
+        "tissue": "muscle"
+      }
+    ],
+    "qc_imports": {
+      "haplogroup": {
+        "name": "SYN_H1",
+        "quality": 0.9,
+        "tool": "synthetic_importer"
+      },
+      "contamination": "none"
+    },
+    "haplogroup_markers": {
+      "SYN_H1": [
+        "MT-9999-A-G"
+      ]
+    },
+    "frequency": {
+      "source": "gnomad_v3.1",
+      "n": 56434,
+      "counts": {
+        "MT-3500-A-G": 1,
+        "MT-5300-C-T": 0,
+        "MT-4100-T-C": 700
+      },
+      "complete": false,
+      "table_digest": "b56e64b4e277b6b3575e3cc903f1a5a94783b6956ab229dcb5c400e675ac5392"
+    },
+    "user_evidence": [
+      {
+        "variant": "MT-3500-A-G",
+        "code": "PS3",
+        "strength": "strong",
+        "citation": "SYN:2001",
+        "form": {
+          "assay": "cybrid"
+        }
+      },
+      {
+        "variant": "MT-3500-A-G",
+        "code": "PP4",
+        "strength": "supporting",
+        "citation": "SYN:2002",
+        "form": {}
+      },
+      {
+        "variant": "MT-4100-T-C",
+        "code": "BP4",
+        "strength": "supporting",
+        "citation": "SYN:2003",
+        "form": {
+          "predictor": "MitoTIP"
+        }
+      }
+    ],
+    "params": {
+      "spec_id": "mtdna_mseqdr_2020",
+      "freq_source": "gnomad_v3.1"
+    }
+  },
+  "4c": {
+    "input": {
+      "genes": [
+        {
+          "hgnc": "GENE_A"
+        },
+        {
+          "hgnc": "GENE_B"
+        },
+        {
+          "hgnc": "GENE_C"
+        },
+        {
+          "hgnc": "GENE_D"
+        },
+        {
+          "hgnc": "GENE_X1"
+        },
+        {
+          "hgnc": "GENE_X2"
+        },
+        {
+          "hgnc": "MT-SYN1"
+        }
+      ]
+    },
+    "store": {
+      "rows": [
+        {
+          "gene": "GENE_A",
+          "disease": "DIS_1",
+          "moi": "AD",
+          "submitter": "S1",
+          "term": "Strong",
+          "evaluated": "2023-03-01",
+          "pmids": []
+        },
+        {
+          "gene": "GENE_A",
+          "disease": "DIS_1",
+          "moi": "AD",
+          "submitter": "S2",
+          "term": "Limited",
+          "evaluated": "2024-05-20",
+          "pmids": []
+        },
+        {
+          "gene": "GENE_B",
+          "disease": "DIS_2",
+          "moi": "AR",
+          "submitter": "S1",
+          "term": "Moderate",
+          "evaluated": "2022-06-10",
+          "pmids": []
+        },
+        {
+          "gene": "GENE_D",
+          "disease": "DIS_4",
+          "moi": "AD",
+          "submitter": "S1",
+          "term": "Supportive",
+          "evaluated": "2021-02-01",
+          "pmids": []
+        },
+        {
+          "gene": "GENE_X1",
+          "disease": "DIS_5",
+          "moi": "AD",
+          "submitter": "S1",
+          "term": "Moderate",
+          "evaluated": "2022-01-01",
+          "pmids": []
+        },
+        {
+          "gene": "GENE_X1",
+          "disease": "DIS_6",
+          "moi": "AR",
+          "submitter": "S2",
+          "term": "Limited",
+          "evaluated": "2022-01-01",
+          "pmids": []
+        },
+        {
+          "gene": "GENE_X2",
+          "disease": "DIS_7",
+          "moi": "AR",
+          "submitter": "S1",
+          "term": "Strong",
+          "evaluated": "2022-01-01",
+          "pmids": []
+        },
+        {
+          "gene": "GENE_X2",
+          "disease": "DIS_8",
+          "moi": "AR",
+          "submitter": "S2",
+          "term": "Limited",
+          "evaluated": "2022-01-01",
+          "pmids": []
+        }
+      ],
+      "pin": {
+        "pin": "synthetic_gencc_pin_2025_01",
+        "last_modified": "2025-01-15",
+        "sha256": "4841ba6002337ed66ef91e810435f68effa9b43d3a920974a5638086d79ddb54"
+      },
+      "archives": [
+        {
+          "pin_date": "2023-06-01",
+          "pin": {
+            "pin": "synthetic_gencc_archive_2023_06",
+            "last_modified": "2023-06-01",
+            "sha256": "4afcc292a3cafe7b7b96efed5d25864775c1498518524b947a63f017b723b2b2"
+          },
+          "rows": [
+            {
+              "gene": "GENE_A",
+              "disease": "DIS_1",
+              "moi": "AD",
+              "submitter": "S1",
+              "term": "Strong",
+              "evaluated": "2023-03-01",
+              "pmids": []
+            },
+            {
+              "gene": "GENE_B",
+              "disease": "DIS_2",
+              "moi": "AR",
+              "submitter": "S1",
+              "term": "Moderate",
+              "evaluated": "2022-06-10",
+              "pmids": []
+            },
+            {
+              "gene": "GENE_D",
+              "disease": "DIS_4",
+              "moi": "AD",
+              "submitter": "S1",
+              "term": "Supportive",
+              "evaluated": "2021-02-01",
+              "pmids": []
+            },
+            {
+              "gene": "GENE_X1",
+              "disease": "DIS_5",
+              "moi": "AD",
+              "submitter": "S1",
+              "term": "Moderate",
+              "evaluated": "2022-01-01",
+              "pmids": []
+            },
+            {
+              "gene": "GENE_X1",
+              "disease": "DIS_6",
+              "moi": "AR",
+              "submitter": "S2",
+              "term": "Limited",
+              "evaluated": "2022-01-01",
+              "pmids": []
+            },
+            {
+              "gene": "GENE_X2",
+              "disease": "DIS_7",
+              "moi": "AR",
+              "submitter": "S1",
+              "term": "Strong",
+              "evaluated": "2022-01-01",
+              "pmids": []
+            },
+            {
+              "gene": "GENE_X2",
+              "disease": "DIS_8",
+              "moi": "AR",
+              "submitter": "S2",
+              "term": "Limited",
+              "evaluated": "2022-01-01",
+              "pmids": []
+            }
+          ]
+        }
+      ],
+      "dosage": {
+        "pin": "synthetic_dosage_pin_2025_01",
+        "sha256": "6e21c942f65d3af90513294d5e9befdc7dd38b6e1e942579599f0b87378ce9b6",
+        "snapshot_date": "2025-01-10",
+        "genes": {
+          "GENE_B": {
+            "hi": "3",
+            "ts": "0",
+            "date_last_evaluated": "2024-02-02"
+          }
+        }
+      }
+    }
+  },
+  "4d": {
+    "input": {
+      "as_of": "2021-03-01",
+      "targets": [
+        {
+          "gene": "GENE_A",
+          "variant": {
+            "hgvs": "p.Arg34Gly"
+          }
+        }
+      ],
+      "local_hpo": [
+        "HP:9000001",
+        "HP:9000002",
+        "HP:9000003",
+        "HP:9000004",
+        "HP:9000005",
+        "HP:9000006",
+        "HP:9000007",
+        "HP:9000008",
+        "HP:9000009",
+        "HP:9000010"
+      ],
+      "params": {
+        "egress": "E2",
+        "max_records": 200
+      },
+      "egress_consent": {
+        "ledger_id": "led_syn_0001",
+        "level": "E2"
+      },
+      "cgr_ceiling": "E2"
+    },
+    "records_by_gene": {
+      "GENE_A": [
+        {
+          "id": "SYN:1001",
+          "first_index": "2019-05-01",
+          "first_pub": "2019-05-01",
+          "design": "case_report",
+          "oa": true,
+          "match_basis": "fulltext_results",
+          "text": "We describe 3 unrelated probands carrying p.Arg34Gly, seen in trans with a second allele.",
+          "hpo_ids": [
+            "HP:9000001",
+            "HP:9000002",
+            "HP:9000003",
+            "HP:9000004"
+          ]
+        },
+        {
+          "id": "SYN:1002",
+          "first_index": "2020-02-01",
+          "first_pub": "2020-02-01",
+          "design": "cohort",
+          "oa": true,
+          "match_basis": "abstract",
+          "text": "Five patients shared p.R34G in a single cohort.",
+          "hpo_ids": [
+            "HP:9000001",
+            "HP:9000002",
+            "HP:9000003",
+            "HP:9000004",
+            "HP:9000005",
+            "HP:9000006",
+            "HP:9000007",
+            "HP:9000008",
+            "HP:9000009"
+          ],
+          "group": "G1"
+        },
+        {
+          "id": "SYN:1003",
+          "first_index": "2021-01-10",
+          "first_pub": "2021-01-10",
+          "design": "cohort",
+          "oa": true,
+          "match_basis": "fulltext_results",
+          "text": "Five patients shared p.Arg34Gly in the published version.",
+          "hpo_ids": [
+            "HP:9000001",
+            "HP:9000002",
+            "HP:9000003",
+            "HP:9000004",
+            "HP:9000005",
+            "HP:9000006",
+            "HP:9000007",
+            "HP:9000008",
+            "HP:9000009"
+          ],
+          "group": "G1"
+        },
+        {
+          "id": "SYN:1004",
+          "first_index": "2018-01-01",
+          "first_pub": "2018-01-01",
+          "design": "case_report",
+          "oa": false,
+          "match_basis": "abstract",
+          "text": "Two families were studied and p.Arg34Gly segregated in both.",
+          "hpo_ids": [
+            "HP:9000001"
+          ],
+          "updated_by": [
+            {
+              "type": "retraction",
+              "date": "2022-03-01"
+            }
+          ],
+          "pubtypes": [
+            "Retracted Publication"
+          ]
+        },
+        {
+          "id": "SYN:1005",
+          "first_index": "2021-06-01",
+          "first_pub": "2021-06-01",
+          "design": "case_report",
+          "oa": true,
+          "match_basis": "fulltext_results",
+          "text": "One patient was found with p.Arg34Gly.",
+          "hpo_ids": [
+            "HP:9000001",
+            "HP:9000002",
+            "HP:9000003",
+            "HP:9000004",
+            "HP:9000005"
+          ]
+        },
+        {
+          "id": "SYN:1006",
+          "first_index": "2020-01-04",
+          "first_pub": "2026-12-08",
+          "design": "review",
+          "oa": true,
+          "match_basis": "gene_only",
+          "text": "",
+          "hpo_ids": []
+        }
+      ]
+    }
+  }
+}

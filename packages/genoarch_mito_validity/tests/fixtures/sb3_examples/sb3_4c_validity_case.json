@@ -1,0 +1,142 @@
+{
+  "label": "SYNTHETIC. Invented genes, diseases, submitters and dates. Mirrors the shape of GenCC assertion rows; not GenCC data.",
+  "snapshot_pins": [],
+  "rows": [
+    {
+      "gene": "GENE_A",
+      "disease": "DIS_1",
+      "moi": "AD",
+      "submitter": "S1",
+      "term": "Strong",
+      "evaluated": "2023-03-01"
+    },
+    {
+      "gene": "GENE_A",
+      "disease": "DIS_1",
+      "moi": "AD",
+      "submitter": "S2",
+      "term": "Limited",
+      "evaluated": "2024-05-20"
+    },
+    {
+      "gene": "GENE_B",
+      "disease": "DIS_2",
+      "moi": "AR",
+      "submitter": "S1",
+      "term": "Moderate",
+      "evaluated": "2022-06-10"
+    },
+    {
+      "gene": "GENE_D",
+      "disease": "DIS_4",
+      "moi": "AD",
+      "submitter": "S1",
+      "term": "Supportive",
+      "evaluated": "2021-02-01"
+    },
+    {
+      "gene": "GENE_X1",
+      "disease": "DIS_5",
+      "moi": "AD",
+      "submitter": "S1",
+      "term": "Moderate",
+      "evaluated": "2022-01-01"
+    },
+    {
+      "gene": "GENE_X1",
+      "disease": "DIS_6",
+      "moi": "AR",
+      "submitter": "S2",
+      "term": "Limited",
+      "evaluated": "2022-01-01"
+    },
+    {
+      "gene": "GENE_X2",
+      "disease": "DIS_7",
+      "moi": "AR",
+      "submitter": "S1",
+      "term": "Strong",
+      "evaluated": "2022-01-01"
+    },
+    {
+      "gene": "GENE_X2",
+      "disease": "DIS_8",
+      "moi": "AR",
+      "submitter": "S2",
+      "term": "Limited",
+      "evaluated": "2022-01-01"
+    }
+  ],
+  "expected_now": {
+    "GENE_A": {
+      "state": "CONFLICT",
+      "gate_hint": "HOLD",
+      "headline": "Limited",
+      "levels": [
+        true,
+        true,
+        true
+      ]
+    },
+    "GENE_B": {
+      "state": "OK",
+      "gate_hint": "PASS",
+      "headline": "Moderate",
+      "levels": [
+        false,
+        false,
+        false
+      ]
+    },
+    "GENE_C": {
+      "state": "UNKNOWN",
+      "gate_hint": "PASS_WITH_NOTICE",
+      "headline": null,
+      "levels": [
+        false,
+        false,
+        false
+      ]
+    },
+    "GENE_D": {
+      "state": "UNGRADED",
+      "gate_hint": "PASS_WITH_NOTICE",
+      "headline": null,
+      "levels": [
+        false,
+        false,
+        false
+      ]
+    },
+    "GENE_X1": {
+      "levels": [
+        true,
+        false,
+        false
+      ]
+    },
+    "GENE_X2": {
+      "levels": [
+        true,
+        true,
+        false
+      ]
+    }
+  },
+  "expected_asof": {
+    "2023-12-31": {
+      "GENE_A": {
+        "quality": "approximate",
+        "state": "OK",
+        "headline": "Strong"
+      }
+    },
+    "2020-06-01": {
+      "GENE_A": {
+        "quality": "refused"
+      }
+    }
+  },
+  "row_filter_admitted": true,
+  "note": "row_filter_admitted is true here only to exercise the approximate path; the default is false until SF5 section 4.3's reconstruction test has passed on archived snapshots."
+}
