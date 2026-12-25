@@ -136,7 +136,10 @@ FORBIDDEN_KEYS = {
     "pi_name",
     "address",
     "orcid",
-}  # fmt: skip  (S15 reference key list, then SB12's additions)
+    "rank",
+    "score",
+    "recommended",
+}  # fmt: skip  (S15 reference key list, then SB12's additions, then the three ranking names that the S15 lint bans for blocks: VER14-F13)
 
 _PHRASES: list[tuple[str, re.Pattern[str], bool]] = [
     # (rule id, pattern, negatable). Dosing, eligibility and quantity rules are never exempted by a negator (S15 section 5).
