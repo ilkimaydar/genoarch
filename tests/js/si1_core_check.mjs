@@ -208,6 +208,14 @@ maybe("DOM: invalid data and missing data write the could-not-start sentence and
   assert.equal(dom.window.document.getElementById("s1-body").textContent, Core.PREVIEW.start_failed);
 });
 
+maybe("DOM: a screen script that throws while wiring leaves the could-not-start sentence and nothing half-built", () => {
+  const { doc, out } = page(rich(), { afterRender() { throw new Error("bad data"); } });
+  assert.equal(out.ok, false);
+  assert.equal(doc.querySelector("#s1-body").textContent, Core.PREVIEW.start_failed);
+  assert.equal(doc.querySelectorAll("h1, table, button").length, 0);
+  assert.ok(out.errors[0].includes("bad data"));
+});
+
 maybe("DOM: markup in a value or a label is shown as text and nothing becomes an element", () => {
   const d = valid();
   d.sections[0].blocks[1].values.stage = "<img src=x onerror=alert(1)>";

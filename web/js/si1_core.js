@@ -31,6 +31,7 @@
     footer: "Preview. Connected to nothing.",
     not_connected: "not connected",
     inert: "Nothing was recorded or started. This page is connected to nothing.",
+    one_pair: "This preview holds a comparison for one pair of runs only.",
     noscript: "This page needs JavaScript: its content is read from data embedded in the page. It makes no network request. Research use only.",
     start_failed: "This page could not start: its embedded data failed its own check. Nothing was loaded. Research use only."
   };
@@ -427,7 +428,14 @@
     });
     ctx.inertButton = inertButton;
     ctx.segmentsNode = segmentsNode;
-    if (typeof o.afterRender === "function") o.afterRender(ctx);
+    if (typeof o.afterRender === "function") {
+      // A screen script that cannot wire its page (for example data that passed the shape check but not the script's own) leaves nothing half-built: the body holds the could-not-start sentence only.
+      try { o.afterRender(ctx); } catch (err) {
+        while (body.firstChild) body.removeChild(body.firstChild);
+        body.appendChild(statusNode(doc, PREVIEW.start_failed));
+        return { ok: false, errors: ["the screen script could not wire the page: " + String(err && err.message)] };
+      }
+    }
     say("Loaded. " + data.page.title.text + ". " + PREVIEW.footer);
     return { ok: true, errors: [], ctx: ctx, say: say };
   }
