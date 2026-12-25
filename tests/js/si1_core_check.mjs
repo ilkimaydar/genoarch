@@ -115,6 +115,9 @@ test("the wording lint names each family, lets the two fixed sentences through a
   assert.deepEqual(Core.lintText(Core.RUO_LINE), []);
   assert.deepEqual(Core.lintText("Not intended for clinical diagnosis or treatment decisions"), []);
   assert.deepEqual(Core.lintText("Run steps in order. Nothing was charged."), []);
+  assert.deepEqual(Core.lintText("Unknown is allowed and is treated as not permitted."), []);  // ordinary use of the word is not a treatment claim
+  assert.ok(Core.lintText("to treat the patient").includes("treatment"));
+  assert.ok(Core.lintText("The treatments listed").includes("treatment"));
   assert.deepEqual(Core.ALLOWED_SENTENCES.length <= 3, true);
 });
 

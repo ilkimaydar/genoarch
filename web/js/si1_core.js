@@ -40,7 +40,7 @@
   // A sentence on the exact list below may carry the words, because it denies them (the fixed notice and the method card's own scope sentence).
   const LINT = [
     ["positive", /\bpositives?\b/i], ["negative", /\bnegatives?\b/i], ["ruled out", /\bruled[- ]out\b/i], ["healthy", /\bhealthy\b/i],
-    ["diagnosis", /\bdiagnos(?:is|es|e|ed|ing|tic)\b/i], ["treatment", /\btreat(?:ment|ments|ed|ing)?\b/i], ["dose", /\b(?:doses?|dosage|dosing|mg|mcg)\b/i],
+    ["diagnosis", /\bdiagnos(?:is|es|e|ed|ing|tic)\b/i], ["treatment", /\btreatments?\b|\btreat(?:s|ed|ing)? (?:the |a |an )?(?:patients?|disease|condition|person)\b/i], ["dose", /\b(?:doses?|dosage|dosing|mg|mcg)\b/i],
     ["patient-ready", /\bpatient[- ]ready\b/i], ["clinical", /\bclinical(?:ly)?\b/i], ["safe", /\bsafe(?:ly|ty)?\b/i],
     ["advice", /\b(?:you should|we recommend|advice|advise)\b/i], ["cure", /\bcure[sd]?\b/i], ["pathogenic", /\bpathogenic\b/i]
   ];
@@ -247,7 +247,7 @@
       if (isStr(node.text) && has(node, "source") && path.indexOf("messages") !== 0) out.push({ path: path, text: node.text, source: node.source });
       Object.keys(node).forEach(function (k) { if (k !== "values") visit(node[k], path ? path + "." + k : k); });
     }
-    visit({ page: data.page, sections: data.sections }, "");
+    visit({ page: data.page, sections: data.sections, extra: data.extra }, "");
     return out;
   }
 

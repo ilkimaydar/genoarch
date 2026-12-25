@@ -1,0 +1,879 @@
+{
+ "schema": "genoarch-si1-screen",
+ "schema_version": "1.0",
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "screen": "gate",
+ "spec_screens": [
+  "SC02",
+  "SC03",
+  "SC04"
+ ],
+ "tasks": [
+  "SI1-T03"
+ ],
+ "page": {
+  "title": {
+   "text": "Before you start",
+   "source": "SI1 wireframe consent_gate"
+  },
+  "ruo": {
+   "text": "Research use only. Not a medical device. Not for diagnosis.",
+   "source": "SI1 wireframe consent_gate"
+  },
+  "lede": {
+   "text": "Four things happen in order: you read the notice, sign in, accept the terms yourself, and record what this case may be used for. Nothing runs until the last one is done.",
+   "source": "SI1 wireframe consent_gate"
+  },
+  "case": {
+   "text": "Case SYN-0001.",
+   "source": "SI1 wireframe consent_gate"
+  }
+ },
+ "messages_used": [
+  "SI1-M116",
+  "SI1-M115",
+  "SI1-M160",
+  "SI1-M139",
+  "SI1-M106",
+  "SI1-M110",
+  "SI1-M111"
+ ],
+ "extra": {
+  "source": "SI1 wireframe consent_gate",
+  "parts": 7,
+  "reference_rule": "letters, digits and dashes only",
+  "count_line": {
+   "text": "Governance record: draft. {n} of 7 parts complete. The data-use gate for this case is closed until part 7 is done.",
+   "source": "SI1 wireframe consent_gate"
+  },
+  "incomplete_first": {
+   "text": "Part {n} is not complete: choose a data class to continue.",
+   "source": "SI1 wireframe consent_gate"
+  },
+  "incomplete_other": {
+   "text": "Part {n} is not complete",
+   "source": "SI1 wireframe consent_gate"
+  },
+  "flags": [
+   "sharing",
+   "recontact",
+   "linkage",
+   "return",
+   "familial"
+  ],
+  "limits": [
+   "limit_general",
+   "limit_health",
+   "limit_disease",
+   "limit_nonprofit"
+  ]
+ },
+ "sections": [
+  {
+   "id": "notice",
+   "heading": {
+    "text": "1. Research use only",
+    "source": "SI1 wireframe consent_gate"
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Outputs are ranked hypotheses generated from public databases and statistical models. They are frequently incomplete and may be wrong. Each is shown with the evidence and sources that produced it so you can review that basis yourself. No output should be used to make a decision about any patient.",
+     "source": "SI1 wireframe consent_gate"
+    },
+    {
+     "type": "text",
+     "text": "Do not enter protected health information, personally identifiable information, or any data you are not authorised to disclose to a third party. See the Data Handling Statement.",
+     "source": "SI1 wireframe consent_gate"
+    },
+    {
+     "type": "text",
+     "text": "The notice is the fixed text of the compliance review (Appendix A), with the product name filled in. It appears on first load, at the head of every export and in the footer of every page.",
+     "source": "SI1 wireframe consent_gate",
+     "cls": "note"
+    },
+    {
+     "type": "control",
+     "kind": "button",
+     "id": "continue",
+     "label": {
+      "text": "Continue",
+      "source": "SI1 wireframe consent_gate"
+     }
+    }
+   ]
+  },
+  {
+   "id": "signin",
+   "heading": {
+    "text": "2. Sign in",
+    "source": "SI1 wireframe consent_gate"
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Signing in shows who you are. It does not accept the terms and it does not give anything permission to act for you.",
+     "source": "SI1 wireframe consent_gate"
+    },
+    {
+     "type": "control",
+     "kind": "button",
+     "id": "signin_email",
+     "label": {
+      "text": "Email me a sign-in link",
+      "source": "SI1 wireframe consent_gate"
+     }
+    },
+    {
+     "type": "text",
+     "text": "Open the link on this device. You can paste the address; nothing has to be retyped from memory.",
+     "source": "SI1 wireframe consent_gate",
+     "cls": "note"
+    },
+    {
+     "type": "control",
+     "kind": "button",
+     "id": "signin_google",
+     "label": {
+      "text": "Continue with Google",
+      "source": "SI1 wireframe consent_gate"
+     }
+    },
+    {
+     "type": "control",
+     "kind": "button",
+     "id": "signin_github",
+     "label": {
+      "text": "Continue with GitHub",
+      "source": "SI1 wireframe consent_gate"
+     }
+    },
+    {
+     "type": "control",
+     "kind": "button",
+     "id": "signin_orcid",
+     "label": {
+      "text": "Continue with ORCID",
+      "source": "SI1 wireframe consent_gate"
+     }
+    },
+    {
+     "type": "control",
+     "kind": "button",
+     "id": "signin_cilogon",
+     "label": {
+      "text": "Continue with your institution (CILogon)",
+      "source": "SI1 wireframe consent_gate"
+     }
+    },
+    {
+     "type": "text",
+     "text": "No password is stored. API keys are separate and have limited scopes; they can never accept terms, buy credits or attest.",
+     "source": "SI1 wireframe consent_gate"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M116"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M115"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M160",
+     "values": {
+      "jurisdiction": "Exampleland (synthetic)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "terms",
+   "heading": {
+    "text": "3. Terms of use",
+    "source": "SI1 wireframe consent_gate"
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Version 2026-12 (invented). Published 2026-12-01. Not yet accepted by this account.",
+     "source": "SI1 wireframe consent_gate"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "text": "Research use only.",
+       "source": "SI1 wireframe consent_gate"
+      },
+      {
+       "text": "Some data sources allow non-commercial research only; the platform applies each source's terms to each run.",
+       "source": "SI1 wireframe consent_gate"
+      },
+      {
+       "text": "Credits are not transferable or cashable.",
+       "source": "SI1 wireframe consent_gate"
+      }
+     ]
+    },
+    {
+     "type": "control",
+     "kind": "checkbox",
+     "id": "terms_ack",
+     "label": {
+      "text": "I have read and accept version 2026-12 of the terms.",
+      "source": "SI1 wireframe consent_gate"
+     }
+    },
+    {
+     "type": "control",
+     "kind": "button",
+     "id": "accept",
+     "label": {
+      "text": "Accept terms",
+      "source": "SI1 wireframe consent_gate"
+     }
+    },
+    {
+     "type": "text",
+     "text": "Only you can accept. When the terms change you are asked again, and runs stop until you do.",
+     "source": "SI1 wireframe consent_gate",
+     "cls": "note"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M139",
+     "values": {
+      "date": "2026-12-01",
+      "v": "2026-12"
+     }
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "heading": {
+    "text": "4. What this case may be used for",
+    "source": "SI1 wireframe consent_gate"
+   },
+   "blocks": [
+    {
+     "type": "slot",
+     "id": "count",
+     "label": {
+      "text": "Governance record: draft.",
+      "source": "SI1 wireframe consent_gate"
+     }
+    },
+    {
+     "type": "group",
+     "id": "part1",
+     "heading": {
+      "text": "Part 1. Data class",
+      "source": "SI1 wireframe consent_gate"
+     },
+     "blocks": [
+      {
+       "type": "control",
+       "kind": "radio",
+       "name": "data_class",
+       "legend": {
+        "text": "Data class",
+        "source": "SI1 wireframe consent_gate"
+       },
+       "options": [
+        {
+         "id": "c0",
+         "label": {
+          "text": "C0 synthetic or public.",
+          "source": "SI1 wireframe consent_gate"
+         },
+         "detail": {
+          "text": "On the hosted prototype: egress up to E3 where enabled, retention up to R3.",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "c1",
+         "label": {
+          "text": "C1 de-identified.",
+          "source": "SI1 wireframe consent_gate"
+         },
+         "detail": {
+          "text": "Needs a determination. Egress up to E2. Retention R2 only with a retention determination.",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "c2",
+         "label": {
+          "text": "C2 limited or coded.",
+          "source": "SI1 wireframe consent_gate"
+         },
+         "detail": {
+          "text": "Needs a determination or approval. Egress up to E1. Nothing stored on the server (R0).",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "c3",
+         "label": {
+          "text": "C3 identifiable.",
+          "source": "SI1 wireframe consent_gate"
+         },
+         "detail": {
+          "text": "Needs approval. Egress up to E1. Nothing stored on the server (R0).",
+          "source": "SI1 wireframe consent_gate"
+         }
+        }
+       ],
+       "hint": {
+        "text": "When unsure, choose the higher class. The platform may raise the class if it finds identifiers. Only a person can lower it, with a fresh attestation.",
+        "source": "SI1 wireframe consent_gate"
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "part2",
+     "heading": {
+      "text": "Part 2. Legal basis",
+      "source": "SI1 wireframe consent_gate"
+     },
+     "blocks": [
+      {
+       "type": "control",
+       "kind": "select",
+       "id": "basis",
+       "label": {
+        "text": "Basis",
+        "source": "SI1 wireframe consent_gate"
+       },
+       "options": [
+        {
+         "id": "synthetic",
+         "label": {
+          "text": "Synthetic or public data",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "nhsr",
+         "label": {
+          "text": "Non-human-subjects determination",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "exempt",
+         "label": {
+          "text": "Exempt determination",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "approved",
+         "label": {
+          "text": "Approved protocol or other ethics approval",
+          "source": "SI1 wireframe consent_gate"
+         }
+        }
+       ]
+      },
+      {
+       "type": "control",
+       "kind": "text",
+       "id": "reference",
+       "label": {
+        "text": "Reference (letters, digits and dashes only)",
+        "source": "SI1 wireframe consent_gate"
+       },
+       "hint": {
+        "text": "The platform cannot verify a reference; it stores it with the dates.",
+        "source": "SI1 wireframe consent_gate"
+       },
+       "maxlength": 40
+      },
+      {
+       "type": "control",
+       "kind": "text",
+       "id": "valid_from",
+       "label": {
+        "text": "Valid from",
+        "source": "SI1 wireframe consent_gate"
+       },
+       "maxlength": 10
+      },
+      {
+       "type": "control",
+       "kind": "text",
+       "id": "valid_to",
+       "label": {
+        "text": "to",
+        "source": "SI1 wireframe consent_gate"
+       },
+       "maxlength": 10
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "part3",
+     "heading": {
+      "text": "Part 3. Consent flags",
+      "source": "SI1 wireframe consent_gate"
+     },
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Yes, no, unknown or not applicable. Unknown is allowed and is treated as not permitted.",
+       "source": "SI1 wireframe consent_gate",
+       "cls": "note"
+      },
+      {
+       "type": "control",
+       "kind": "radio",
+       "name": "flag_sharing",
+       "legend": {
+        "text": "Sharing",
+        "source": "SI1 wireframe consent_gate"
+       },
+       "options": [
+        {
+         "id": "yes",
+         "label": {
+          "text": "Yes",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "no",
+         "label": {
+          "text": "No",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "unknown",
+         "label": {
+          "text": "Unknown",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "na",
+         "label": {
+          "text": "Not applicable",
+          "source": "SI1 wireframe consent_gate"
+         }
+        }
+       ]
+      },
+      {
+       "type": "control",
+       "kind": "radio",
+       "name": "flag_recontact",
+       "legend": {
+        "text": "Recontact for matching",
+        "source": "SI1 wireframe consent_gate"
+       },
+       "options": [
+        {
+         "id": "yes",
+         "label": {
+          "text": "Yes",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "no",
+         "label": {
+          "text": "No",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "unknown",
+         "label": {
+          "text": "Unknown",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "na",
+         "label": {
+          "text": "Not applicable",
+          "source": "SI1 wireframe consent_gate"
+         }
+        }
+       ]
+      },
+      {
+       "type": "control",
+       "kind": "radio",
+       "name": "flag_linkage",
+       "legend": {
+        "text": "Linkage",
+        "source": "SI1 wireframe consent_gate"
+       },
+       "options": [
+        {
+         "id": "yes",
+         "label": {
+          "text": "Yes",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "no",
+         "label": {
+          "text": "No",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "unknown",
+         "label": {
+          "text": "Unknown",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "na",
+         "label": {
+          "text": "Not applicable",
+          "source": "SI1 wireframe consent_gate"
+         }
+        }
+       ]
+      },
+      {
+       "type": "control",
+       "kind": "radio",
+       "name": "flag_return",
+       "legend": {
+        "text": "Return of results to relatives",
+        "source": "SI1 wireframe consent_gate"
+       },
+       "options": [
+        {
+         "id": "yes",
+         "label": {
+          "text": "Yes",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "no",
+         "label": {
+          "text": "No",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "unknown",
+         "label": {
+          "text": "Unknown",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "na",
+         "label": {
+          "text": "Not applicable",
+          "source": "SI1 wireframe consent_gate"
+         }
+        }
+       ]
+      },
+      {
+       "type": "control",
+       "kind": "radio",
+       "name": "flag_familial",
+       "legend": {
+        "text": "Familial participation",
+        "source": "SI1 wireframe consent_gate"
+       },
+       "options": [
+        {
+         "id": "yes",
+         "label": {
+          "text": "Yes",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "no",
+         "label": {
+          "text": "No",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "unknown",
+         "label": {
+          "text": "Unknown",
+          "source": "SI1 wireframe consent_gate"
+         }
+        },
+        {
+         "id": "na",
+         "label": {
+          "text": "Not applicable",
+          "source": "SI1 wireframe consent_gate"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "part4",
+     "heading": {
+      "text": "Part 4. Use limits (data-use terms)",
+      "source": "SI1 wireframe consent_gate"
+     },
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Choose the limits that apply to the data. Disease-specific limits need a disease match; if the platform cannot decide, a person must.",
+       "source": "SI1 wireframe consent_gate",
+       "cls": "note"
+      },
+      {
+       "type": "control",
+       "kind": "checkbox",
+       "id": "limit_general",
+       "label": {
+        "text": "General research use",
+        "source": "SI1 wireframe consent_gate"
+       }
+      },
+      {
+       "type": "control",
+       "kind": "checkbox",
+       "id": "limit_health",
+       "label": {
+        "text": "Health, medical or biomedical research",
+        "source": "SI1 wireframe consent_gate"
+       }
+      },
+      {
+       "type": "control",
+       "kind": "checkbox",
+       "id": "limit_disease",
+       "label": {
+        "text": "Disease-specific research",
+        "source": "SI1 wireframe consent_gate"
+       }
+      },
+      {
+       "type": "control",
+       "kind": "checkbox",
+       "id": "limit_nonprofit",
+       "label": {
+        "text": "Not for profit use only",
+        "source": "SI1 wireframe consent_gate"
+       }
+      },
+      {
+       "type": "message",
+       "message": "SI1-M111"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "part5",
+     "heading": {
+      "text": "Part 5. Purposes",
+      "source": "SI1 wireframe consent_gate"
+     },
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Research (always on)",
+       "source": "SI1 wireframe consent_gate"
+      },
+      {
+       "type": "control",
+       "kind": "checkbox",
+       "id": "purpose_ancestry",
+       "label": {
+        "text": "Ancestry stratification",
+        "source": "SI1 wireframe consent_gate"
+       }
+      },
+      {
+       "type": "control",
+       "kind": "checkbox",
+       "id": "purpose_drug",
+       "label": {
+        "text": "Drug-development research",
+        "source": "SI1 wireframe consent_gate"
+       }
+      },
+      {
+       "type": "control",
+       "kind": "checkbox",
+       "id": "purpose_method",
+       "label": {
+        "text": "Method development",
+        "source": "SI1 wireframe consent_gate"
+       }
+      },
+      {
+       "type": "control",
+       "kind": "checkbox",
+       "id": "purpose_watch",
+       "label": {
+        "text": "Re-analysis watch",
+        "source": "SI1 wireframe consent_gate"
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "part6",
+     "heading": {
+      "text": "Part 6. Limits that follow from your answers",
+      "source": "SI1 wireframe consent_gate"
+     },
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Derived limits start at their most restrictive value. You can widen them later, with a fresh attestation each time.",
+       "source": "SI1 wireframe consent_gate",
+       "cls": "note"
+      },
+      {
+       "type": "table",
+       "id": "derived",
+       "caption": {
+        "text": "Limits that follow from your answers",
+        "source": "SI1 wireframe consent_gate"
+       },
+       "headers": [
+        {
+         "text": "Limit",
+         "source": "SI1 wireframe consent_gate"
+        },
+        {
+         "text": "Value now",
+         "source": "SI1 wireframe consent_gate"
+        },
+        {
+         "text": "What it allows",
+         "source": "SI1 wireframe consent_gate"
+        }
+       ],
+       "rows": [
+        [
+         {
+          "text": "Egress ceiling",
+          "source": "SI1 wireframe consent_gate"
+         },
+         {
+          "text": "E0",
+          "source": "SI1 wireframe consent_gate"
+         },
+         {
+          "text": "Nothing leaves this device. Browser-only steps run.",
+          "source": "SI1 wireframe consent_gate"
+         }
+        ],
+        [
+         {
+          "text": "Retention",
+          "source": "SI1 wireframe consent_gate"
+         },
+         {
+          "text": "R0",
+          "source": "SI1 wireframe consent_gate"
+         },
+         {
+          "text": "Nothing is stored on the server. Your results live in a file on this device.",
+          "source": "SI1 wireframe consent_gate"
+         }
+        ],
+        [
+         {
+          "text": "Generative models",
+          "source": "SI1 wireframe consent_gate"
+         },
+         {
+          "text": "none",
+          "source": "SI1 wireframe consent_gate"
+         },
+         {
+          "text": "No text goes to a language model.",
+          "source": "SI1 wireframe consent_gate"
+         }
+        ]
+       ]
+      },
+      {
+       "type": "message",
+       "message": "SI1-M106"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "part7",
+     "heading": {
+      "text": "Part 7. Attest",
+      "source": "SI1 wireframe consent_gate"
+     },
+     "blocks": [
+      {
+       "type": "text",
+       "text": "I attest that the data class, legal basis, consent flags and use limits above are true for this case, and that I am entitled to enter them. I understand that widening any limit later needs a fresh attestation in a signed-in session.",
+       "source": "SI1 wireframe consent_gate"
+      },
+      {
+       "type": "control",
+       "kind": "checkbox",
+       "id": "attest_ack",
+       "label": {
+        "text": "I attest to the statement above.",
+        "source": "SI1 wireframe consent_gate"
+       }
+      },
+      {
+       "type": "control",
+       "kind": "button",
+       "id": "attest",
+       "label": {
+        "text": "Attest in this session",
+        "source": "SI1 wireframe consent_gate"
+       }
+      },
+      {
+       "type": "text",
+       "text": "Only a person in a signed-in browser session can attest. Keys, scripts and pre-filled forms cannot. The button stays off until parts 1 to 6 are complete.",
+       "source": "SI1 wireframe consent_gate",
+       "cls": "note"
+      },
+      {
+       "type": "slot",
+       "id": "reason",
+       "label": {
+        "text": "Part 1 is not complete",
+        "source": "SI1 wireframe consent_gate"
+       }
+      },
+      {
+       "type": "message",
+       "message": "SI1-M110"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
