@@ -277,6 +277,7 @@ package runs its own tests in its own pytest session (`make test`). The integrat
 | `packages/genoarch_connectors` | adapters for public research APIs behind an injected transport; tests replay stored fixtures, and live access refuses to send unless an environment variable allows it |
 | `packages/genoarch_dossier` | research findings dossier in canonical JSON, Markdown and HTML, with checks for personal data, wording and numbers |
 | `packages/genoarch_evidence` | Step 4 (S04) as a research triage: evidence-item models, the computational-evidence combiners with the threshold bands of BG25 Table 1 (from the specification's reference file, not re-read in the paper), a rule engine with abstention codes and reasons, a screen for person-entered evidence, and calibration machinery that issues no firm tier until a calibration set exists; scores are supplied and no predictor is run |
+| `packages/genoarch_annotate_ext` | Step 3 leftovers (annotation) built on `genoarch_annotate` by import, under recommended defaults that its README labels DEFAULT_ASSUMED; SYNTHETIC replay only |
 | `web/intake.html` | browser case intake page that computes a completeness triage and writes a case file; not linked from the navigation, and its file is not yet accepted by `genoarch_schema` as it is |
 
 The guard tests in `tests/guards/` (secrets, workflows, lock files, identifiers, no network) and the drafts in `infra/drafts/` (inert until
