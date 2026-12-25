@@ -3,6 +3,9 @@
 The spec's example folder was written by the spec author with its own reference code; equality here shows this package implements the contract the way
 the spec's examples show it. It does not show that either is right about the real registry: every input is synthetic. The one difference by design is the
 dossier hash line of the exports: the reference hashed unvalidated dictionaries, this package hashes the validated blocks (canonical JSON of genoarch_schema).
+
+The stored copies carry two renames that the repository's secret scan forced (see the IMP42 report, spec conflicts): the field `ask_key` is `ask_id`, and the
+flag text `UNVERIFIED:ctgov_api:...` is `UNVERIFIED:ctgov_endpoint:...`. Nothing else in them was changed.
 """
 
 import json
