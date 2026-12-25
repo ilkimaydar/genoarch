@@ -1,0 +1,84 @@
+{
+  "calibrators": [
+    "calibrators/SYN-CAL-SITE-0.synthetic.json"
+  ],
+  "evidence": {
+    "ligand_exclusion": [],
+    "pdb_candidates": [
+      {
+        "engineered_positions": [],
+        "entry_id": "0SYN:B",
+        "initial_release_date": "2025-02-10",
+        "mapped_uniprot": "P0SYN5",
+        "mapping": [
+          {
+            "author_residue_number": 33,
+            "structure_aa": "K",
+            "uniprot_position": 33
+          }
+        ],
+        "method": "X-ray diffraction",
+        "method_class": "xray",
+        "observed_fraction": 0.88,
+        "resolution_A": 2.0,
+        "source_rank": 1,
+        "uniprot_range": [
+          1,
+          150
+        ]
+      }
+    ],
+    "pdb_snapshot": "2026-06-24",
+    "pockets": [
+      {
+        "detector": "p2rank",
+        "native_score": 6.1,
+        "pocket_id": "p2r-5",
+        "residues": [
+          30,
+          33,
+          35,
+          60
+        ]
+      },
+      {
+        "detector": "fpocket",
+        "native_score": 0.33,
+        "pocket_id": "fpk-5",
+        "residues": [
+          33,
+          35,
+          61
+        ]
+      }
+    ],
+    "sifts_snapshot": "2026-06-24",
+    "uniprot": {
+      "accession": "P0SYN5",
+      "gene_symbol": "SYNG5",
+      "retrieved": "2026-06-24",
+      "sequence": "GYYACPEWGHQWDQLIHCECVGRTTMTNYGVEKAAPPDNIGGQDENECKEAWPEMFGAAIYIYLHRYHITGQCPGNYPFSNKCRQLFICWFECKIWNDMLKMNPIPSIANYHRYAKMFASSWGLMKMMTPYNNWQYIDLMWNIIRHPCNE"
+    }
+  },
+  "header": "SYNTHETIC, not a real person",
+  "input": {
+    "allow_prediction": true,
+    "alpha": 0.1,
+    "case_id": "SYN-S10-0005",
+    "knowledge_asof": "2026-06-30",
+    "max_prediction_credits": 240,
+    "residues": [
+      {
+        "alt_aa": "E",
+        "position": 33,
+        "ref_aa": "K"
+      }
+    ],
+    "target": {
+      "taxid": 9606,
+      "uniprot": "P0SYN5"
+    }
+  },
+  "note": "SYNTHETIC. The experimental entry passes; the only site is a detector consensus whose calibrated lower bound is below the error budget, so the site stage stops.",
+  "synthetic": true
+}

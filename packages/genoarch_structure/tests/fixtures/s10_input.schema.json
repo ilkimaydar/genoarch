@@ -1,0 +1,168 @@
+{
+  "$defs": {
+    "ResidueQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "minimum": 1,
+          "title": "Position",
+          "type": "integer"
+        },
+        "ref_aa": {
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY]$",
+          "title": "Ref Aa",
+          "type": "string"
+        },
+        "alt_aa": {
+          "anyOf": [
+            {
+              "pattern": "^[ACDEFGHIKLMNPQRSTVWY]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alt Aa"
+        }
+      },
+      "required": [
+        "position",
+        "ref_aa"
+      ],
+      "title": "ResidueQuery",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "uniprot": {
+          "pattern": "^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})(-[0-9]+)?$",
+          "title": "Uniprot",
+          "type": "string"
+        },
+        "taxid": {
+          "default": 9606,
+          "title": "Taxid",
+          "type": "integer"
+        },
+        "sequence_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sequence Sha256"
+        }
+      },
+      "required": [
+        "uniprot"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "UserStructure": {
+      "additionalProperties": false,
+      "properties": {
+        "file_ref": {
+          "title": "File Ref",
+          "type": "string"
+        },
+        "origin": {
+          "default": "unknown",
+          "enum": [
+            "experimental",
+            "alphafold_db",
+            "alphafold_server",
+            "af3_weights",
+            "boltz",
+            "chai",
+            "openfold3",
+            "esmfold",
+            "other_predictor",
+            "unknown"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "declared_terms": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Declared Terms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "file_ref"
+      ],
+      "title": "UserStructure",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "knowledge_asof": {
+      "format": "date",
+      "title": "Knowledge Asof",
+      "type": "string"
+    },
+    "alpha": {
+      "default": 0.1,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Alpha",
+      "type": "number"
+    },
+    "target": {
+      "$ref": "#/$defs/Target"
+    },
+    "residues": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ResidueQuery"
+      },
+      "title": "Residues",
+      "type": "array"
+    },
+    "user_structure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UserStructure"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "allow_prediction": {
+      "default": true,
+      "title": "Allow Prediction",
+      "type": "boolean"
+    },
+    "max_prediction_credits": {
+      "default": 240,
+      "minimum": 0,
+      "title": "Max Prediction Credits",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "case_id",
+    "knowledge_asof",
+    "target"
+  ],
+  "title": "S10Input",
+  "type": "object"
+}

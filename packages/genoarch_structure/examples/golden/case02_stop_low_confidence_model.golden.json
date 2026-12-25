@@ -1,0 +1,113 @@
+{
+  "output": {
+    "gate": {
+      "answered": false,
+      "detail_code": "low_structural_confidence",
+      "message": "Structure-based analysis stopped for SYNG2 p.Gly88Asp. The best available model (AlphaFold DB AF-P0SYN2-F1, version 6) is not reliable enough at residue 88 to support a pocket or contact call: the calibrated chance that the local backbone is correct is 0.12 (conservative bound 0.04), and your error budget needs at least 0.90. No binding-site ranking, docking or screening step was run. This does not mean the region has no binding site. What would resolve it: an experimental structure that covers residues 82 to 94; an ensemble or molecular-dynamics study of this region; functional evidence on the site itself. Research use only; not clinical advice.",
+      "next_evidence": [
+        {
+          "detail": "structure covering residues 82-94 of P0SYN2 (any method)",
+          "kind": "experimental_structure"
+        },
+        {
+          "detail": "conformational ensemble of the region, if the segment is flexible",
+          "kind": "ensemble_or_md"
+        },
+        {
+          "detail": "mutagenesis or binding data placing residue 88 in a functional site",
+          "kind": "functional_site_evidence"
+        }
+      ],
+      "reason": "below_threshold",
+      "stopped_at": "structure"
+    },
+    "provenance": {
+      "afdb_model_created": "2025-08-01",
+      "afdb_version": 6,
+      "asof_exact": true,
+      "contamination_flags": [],
+      "knowledge_asof": "2026-06-30",
+      "licence_class": "B",
+      "pdb_snapshot": "2026-06-24",
+      "predictor": null,
+      "predictor_rev": null,
+      "predictor_training_cutoff": "2018-04-30",
+      "sifts_snapshot": "2026-06-24",
+      "uniprot_seq_sha256": "c990cf73d9a93fd14400581733daac31c2c74d53c3437e271fa75b8cea3b4e4f",
+      "use_restrictions": []
+    },
+    "sites": [],
+    "structure": {
+      "confidence": {
+        "calibration_id": "SYN-CAL-PLDDT-0",
+        "estimand": "p_local_lddt_ge_tau",
+        "flags": [
+          "low_plddt_band",
+          "disordered_region",
+          "no_ligands_modelled"
+        ],
+        "p": 0.12,
+        "p_lower": 0.04,
+        "tau": 0.7
+      },
+      "entry_id": "AF-P0SYN2-F1@v6",
+      "method": "AlphaFold Monomer v2.0 pipeline",
+      "observed_fraction": null,
+      "rejected": [
+        "no PDB entry maps residue 88 with coordinates (SIFTS lists none)"
+      ],
+      "released": "2025-08-01",
+      "residues": [
+        {
+          "in_site_ranks": [],
+          "model_aa": "G",
+          "observed": null,
+          "plddt": 38.5,
+          "position": 88,
+          "ref_aa": "G",
+          "ref_matches": true
+        }
+      ],
+      "resolution_A": null,
+      "source": "afdb",
+      "tier": "M",
+      "uniprot_range": [
+        1,
+        410
+      ]
+    }
+  },
+  "trace": {
+    "c1": [
+      {
+        "band": "very_low",
+        "p": 0.12,
+        "p_lower": 0.04,
+        "position": 88,
+        "window_end": 94,
+        "window_plddt": 38.5,
+        "window_size": 13,
+        "window_start": 82
+      }
+    ],
+    "calibrators": [
+      "SYN-CAL-PLDDT-0"
+    ],
+    "notes": [],
+    "ranked": [
+      {
+        "entry_id": "AF-P0SYN2-F1@v6",
+        "notes": [],
+        "tier": "M"
+      }
+    ],
+    "rejected": [
+      "no PDB entry maps residue 88 with coordinates (SIFTS lists none)"
+    ],
+    "residues_of_interest": [
+      88
+    ],
+    "spec": "S10 - Structure and binding site (draft-spec-v0.1)",
+    "subject": "SYNG2 p.Gly88Asp"
+  }
+}
