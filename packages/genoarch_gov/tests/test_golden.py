@@ -184,14 +184,22 @@ def test_every_valid_record_gives_a_stage_view_with_its_hash(name):
     assert gov.project(rec).governance_hash == rec["audit"]["entry_hash"]
 
 
-@pytest.mark.skipif(not SPEC_DIR, reason="GENOARCH_SPEC_DIR is not set")
+def _skip_unless_spec_file(file_name):
+    """Skip with one sentence that names the folder the variable must point at (SF1_examples) when it is unset or lacks `file_name`."""
+    if not SPEC_DIR:
+        pytest.skip("GENOARCH_SPEC_DIR is not set: set it to the SF1_examples folder of the specification")
+    if not (Path(SPEC_DIR) / file_name).is_file():
+        pytest.skip(f"GENOARCH_SPEC_DIR does not name the SF1_examples folder of the specification: there is no {file_name} in it")
+
+
 @pytest.mark.parametrize("name", [*NAMES, "cgr_invalid_cases"])
 def test_the_fixtures_equal_the_plan_files_byte_for_byte(name):
+    _skip_unless_spec_file(name + ".synthetic.json")
     assert (EXAMPLES / (name + ".synthetic.json")).read_bytes() == (Path(SPEC_DIR) / (name + ".synthetic.json")).read_bytes()
 
 
-@pytest.mark.skipif(not SPEC_DIR, reason="GENOARCH_SPEC_DIR is not set")
 def test_the_golden_row_ids_equal_the_ids_in_the_plan_output():
+    _skip_unless_spec_file("gate_checks.out.txt")
     lines = (Path(SPEC_DIR) / "gate_checks.out.txt").read_text(encoding="utf-8").splitlines()
     ids = [line.split()[1] for line in lines if line.startswith(("PASS", "FAIL"))]
     assert ids == GOLDEN_IDS
