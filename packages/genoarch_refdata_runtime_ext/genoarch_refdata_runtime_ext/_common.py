@@ -46,9 +46,10 @@ def is_iso_date(text: Any) -> bool:
 
 
 def parse_date(text: str) -> date:
-    """Parse YYYY-MM-DD; raise ValueError for any other shape (the standard library accepts more shapes on newer Pythons)."""
+    """Parse YYYY-MM-DD; raise ValueError for any other shape (the standard library accepts more shapes on newer Pythons). The message is fixed: it never
+    repeats the text it was given (VER20-07)."""
     if not is_iso_date(text):
-        raise ValueError(f"not a calendar date written YYYY-MM-DD: {text!r}")
+        raise ValueError("not a calendar date written YYYY-MM-DD")
     return date(int(text[0:4]), int(text[5:7]), int(text[8:10]))
 
 
