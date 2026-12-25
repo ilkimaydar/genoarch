@@ -1,0 +1,15 @@
+PASS example files carry a SYNTHETIC label
+PASS input header says SYNTHETIC, not a real person
+PASS three candidates and three targets were processed
+PASS two runs give byte-identical output
+PASS run output equals the golden file byte for byte
+PASS rendered section equals the golden file
+PASS every number carries source, version, retrieval time and as-of date
+PASS no variant, phenotype, age or case-id key anywhere in any output (whole tree walked)
+PASS outbound queries use the closed key list and carry no case id or variant
+PASS stored values equal their recomputation from the components
+PASS every user-facing sentence is a fixed template and ends with the research-use-only line (stand-in lint clean)
+PASS the ambiguous candidate abstains and stops for review; no count is shown for it
+PASS counts for the target population are labelled lower bounds
+PASS the US-only banner is shown
+SUMMARY 14/14 gates pass

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-landscape"
+version = "0.1.0"
+description = "Genoarch Step 21 (S21): indication and unmet-need landscape, prevalence band, dated counts, treatability triage, knowledge-maturity stratum, stop rule and addressable-population frame (research use only)"
+requires-python = ">=3.10"
+# Imported from this repository (not on PyPI): genoarch-schema, genoarch-prov and genoarch-dag by the library, genoarch-connectors by the optional PubMed bridge,
+# genoarch-dossier by one test only. conftest.py puts them on the path for the tests; elsewhere they must be installed or on the path.
+dependencies = ["pydantic>=2.5"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_landscape*"]

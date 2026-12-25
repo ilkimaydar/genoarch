@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S21Output (draft contract; SYNTHETIC examples only; research use only). One object per candidate disease (landscape) or per gene-disease target (population).",
+  "oneOf": [ { "$ref": "#/$defs/landscape" }, { "$ref": "#/$defs/population" } ],
+  "$defs": {
+    "status": { "enum": ["ASSESSED", "NOT_ASSESSABLE", "NOT_ASSESSED_LICENCE", "NOT_ASSESSED_ERROR", "CONFLICT", "NOT_APPLICABLE"] },
+    "ruo": { "const": "Research use only; not a treatment recommendation." },
+    "resource": {
+      "type": "object", "additionalProperties": false, "required": ["name", "version", "retrieved_utc", "licence_class", "asof_support"],
+      "properties": {
+        "name": { "type": "string" }, "version": { "type": "string" }, "released": { "type": "string" }, "endpoint": { "type": "string" },
+        "retrieved_utc": { "type": "string" },
+        "licence_class": { "enum": ["A", "B", "C", "D"], "description": "A public domain, B attribution, C share-alike, D restricted or unverified (A10)." },
+        "asof_support": { "enum": ["exact", "approximate", "none"] }
+      }
+    },
+    "outbound": {
+      "type": "object", "additionalProperties": false, "required": ["resource", "key_kind", "value"],
+      "properties": {
+        "resource": { "type": "string" },
+        "key_kind": { "enum": ["disease_term", "disease_id", "gene_symbol", "gene_id", "nct_id"], "description": "Closed list: no variant, phenotype, age or case id can be sent (G02-062)." },
+        "value": { "type": "string" }
+      }
+    },
+    "abstention": {
+      "type": "object", "additionalProperties": false, "required": ["reason", "code", "message", "resolves_with"],
+      "properties": {
+        "reason": { "enum": ["below_threshold", "no_evidence_found", "ambiguous_mapping", "licence_forbids", "input_out_of_domain", "upstream_abstained", "sequence_too_long", "insufficient_credits"] },
+        "code": { "type": "string" }, "message": { "type": "string" },
+        "resolves_with": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["action"], "properties": { "action": { "type": "string" }, "quantity": { "type": "string" } } } }
+      }
+    },
+    "ledger": {
+      "type": "object", "additionalProperties": false, "required": ["stage", "guarantee", "stratum", "n_cal", "alpha_spent"],
+      "properties": {
+        "stage": { "const": "S21" },
+        "guarantee": { "enum": ["none", "curated_assertion"], "description": "Counts and rule tables are not calibrated, so no stratum, marginal or class-conditional claim is allowed." },
+        "stratum": { "type": ["string", "null"] }, "n_cal": { "type": "null" }, "alpha_spent": { "type": "null" }
+      }
+    },
+    "coverage": { "type": "array", "items": { "type": "object", "required": ["component", "status"], "properties": { "component": { "type": "string" }, "status": { "$ref": "#/$defs/status" } } } },
+    "designation_part": {
+      "type": "object", "required": ["status", "n_designations", "n_with_approved_product", "match_level_counts"],
+      "properties": {
+        "status": { "$ref": "#/$defs/status" },
+        "n_designations": { "type": ["integer", "null"], "minimum": 0 },
+        "n_with_approved_product": { "type": ["integer", "null"], "minimum": 0 },
+        "match_level_counts": { "oneOf": [ { "type": "null" }, { "type": "object", "required": ["M1", "M2", "M3"], "properties": { "M1": { "type": "integer", "minimum": 0 }, "M2": { "type": "integer", "minimum": 0 }, "M3": { "type": "integer", "minimum": 0 } } } ] },
+        "snapshot": { "type": "object", "properties": { "exported": { "type": "string" }, "sha256": { "type": "string" } } }
+      },
+      "if": { "properties": { "status": { "const": "ASSESSED" } }, "required": ["status"] },
+      "then": { "properties": { "n_designations": { "type": "integer" }, "match_level_counts": { "type": "object" } } },
+      "else": { "properties": { "n_designations": { "type": "null" }, "n_with_approved_product": { "type": "null" }, "match_level_counts": { "type": "null" } } }
+    },
+    "landscape": {
+      "type": "object", "additionalProperties": false,
+      "required": ["node", "status", "candidate", "mapping", "stop_rule", "coverage", "abstentions", "resources", "outbound_queries", "risk_ledger", "ruo"],
+      "properties": {
+        "node": { "const": "indication_landscape" },
+        "status": { "enum": ["SUCCEEDED", "ABSTAINED"] },
+        "as_of": { "type": "string", "format": "date" },
+        "asof_mode": { "enum": ["live", "replay"] },
+        "candidate": { "type": "object", "required": ["rank", "disease"], "properties": { "rank": { "type": "integer" }, "disease": { "type": "object", "required": ["id", "label"], "properties": { "id": { "type": "string" }, "label": { "type": "string" } } }, "genes": { "type": "array", "items": { "type": "string" } } } },
+        "mapping": { "type": "object", "required": ["status", "via"], "properties": { "status": { "enum": ["exact", "broader", "narrower", "ambiguous", "none"] }, "orpha": { "type": "array", "items": { "type": "string" } }, "mondo": { "type": "array", "items": { "type": "string" } }, "via": { "type": "array", "items": { "type": "string" } } } },
+        "epidemiology": {
+          "type": "object", "required": ["status", "release", "rows", "band_per_100k"],
+          "properties": {
+            "status": { "$ref": "#/$defs/status" }, "release": { "type": "string" },
+            "rows": { "type": "array", "items": { "type": "object", "required": ["type", "class", "geography"], "properties": {
+              "type": { "enum": ["Point prevalence", "Prevalence at birth", "Lifetime Prevalence", "Annual incidence", "Case(s)", "Family(ies)"] },
+              "class": { "enum": [">1/1,000", "1-5/10,000", "6-9/10,000", "1-9/100,000", "1-9/1,000,000", "<1/1,000,000", "Not yet documented", "Unknown"] },
+              "geography": { "type": "string" }, "avg_per_100k": { "type": ["number", "null"] }, "validated": { "type": ["boolean", "null"] } } } },
+            "band_per_100k": { "oneOf": [ { "type": "null" }, { "type": "object", "required": ["low", "high"], "properties": { "low": { "type": "number" }, "high": { "type": ["number", "null"] } } } ] }
+          }
+        },
+        "literature": {
+          "type": "object", "required": ["status", "n_pubmed_tiab", "n_open_targets", "discordant", "query"],
+          "properties": { "status": { "$ref": "#/$defs/status" }, "n_pubmed_tiab": { "type": ["integer", "null"], "minimum": 0 }, "n_open_targets": { "type": ["integer", "null"], "minimum": 0 }, "discordant": { "type": ["boolean", "null"] }, "query": { "type": "string" } }
+        },
+        "trials": {
+          "type": "object", "required": ["status", "by_key", "union_n", "lower_bound", "existence_only"],
+          "properties": {
+            "status": { "$ref": "#/$defs/status" },
+            "by_key": { "type": "array", "items": { "type": "object", "required": ["kind", "query_area", "query", "n_total", "n_interventional"], "properties": {
+              "kind": { "enum": ["disease_terms", "gene_symbol"] }, "query_area": { "enum": ["condition", "all_fields"] }, "query": { "type": "string" },
+              "n_total": { "type": "integer", "minimum": 0 }, "n_interventional": { "type": "integer", "minimum": 0 } } } },
+            "union_n": { "type": "integer", "minimum": 0 },
+            "status_counts": { "type": "object", "additionalProperties": { "type": "integer" } },
+            "phase_counts": { "type": "object", "additionalProperties": { "type": "integer" } },
+            "lower_bound": { "const": true },
+            "existence_only": { "type": "boolean", "description": "True in replay: status and enrolment are not recoverable for date D, so status_counts must be absent." },
+            "nct_ids": { "type": "array", "items": { "type": "string", "pattern": "^(NCT[0-9]{8}|SYNTH:NCT_[0-9]+)$" }, "description": "Opaque pointers; no row content is copied." }
+          },
+          "if": { "properties": { "existence_only": { "const": true } }, "required": ["existence_only"] },
+          "then": { "not": { "required": ["status_counts"] } }
+        },
+        "designations": { "type": "object", "required": ["us", "eu"], "properties": { "us": { "$ref": "#/$defs/designation_part" }, "eu": { "$ref": "#/$defs/designation_part" } } },
+        "therapy_triage": {
+          "type": "object", "required": ["status", "rows", "scope", "manifestation_directed"],
+          "properties": {
+            "status": { "enum": ["THERAPY_FOUND", "NO_THERAPY_FOUND_IN_SCOPE", "NOT_ASSESSABLE", "NOT_ASSESSED_LICENCE", "NOT_ASSESSED_ERROR", "CONFLICT"] },
+            "rows": { "type": "array", "items": { "type": "object", "required": ["match_level", "kind", "source", "pointer"], "properties": {
+              "match_level": { "enum": ["M1", "M2"], "description": "M1 exact disease, M2 parent group. Manifestation-only matches (M3) are not retrieved in v1." },
+              "kind": { "enum": ["approved_product_us", "approved_anywhere_open_targets", "label_text", "treatable_list"] },
+              "source": { "type": "string" }, "pointer": { "type": "string" }, "source_level": { "type": "string", "description": "Verbatim from the source; never remapped to another stage's scale." },
+              "scope_text": { "type": "string" }, "source_date": { "type": "string" } } } },
+            "scope": { "type": "object", "required": ["sources"], "properties": { "sources": { "type": "array", "items": { "type": "string" } }, "searched_on": { "type": "string", "format": "date" } } },
+            "manifestation_directed": { "const": "NOT_ASSESSED" }
+          },
+          "allOf": [
+            { "if": { "properties": { "status": { "const": "THERAPY_FOUND" } }, "required": ["status"] }, "then": { "properties": { "rows": { "minItems": 1 } } } },
+            { "if": { "properties": { "status": { "const": "NO_THERAPY_FOUND_IN_SCOPE" } }, "required": ["status"] },
+              "then": { "properties": { "rows": { "maxItems": 0 }, "scope": { "required": ["sources", "searched_on"], "properties": { "sources": { "minItems": 1 } } } } } }
+          ]
+        },
+        "maturity": {
+          "type": "object", "required": ["stratum", "rule_id", "inputs", "rungs", "off_sequence", "floor_only"],
+          "properties": {
+            "stratum": { "enum": ["K0", "K1", "K2", "K3", "K4"] }, "rule_id": { "type": "string", "pattern": "^K[0-4]\\.[a-z_]+$" },
+            "inputs": { "type": "object", "required": ["orphanet_gene_association"], "properties": { "orphanet_gene_association": { "type": ["boolean", "null"] } } },
+            "rungs": { "type": "object", "required": ["pub", "trial", "designation", "therapy"], "additionalProperties": { "type": "boolean" } },
+            "off_sequence": { "type": "boolean" }, "floor_only": { "type": "boolean", "description": "True when an unavailable source could only have raised the stratum." }
+          }
+        },
+        "unmet_need_statement": { "type": ["string", "null"], "description": "Fixed template only; no generated text." },
+        "stop_rule": { "type": "object", "required": ["outcome", "reasons"], "properties": {
+          "outcome": { "enum": ["proceed", "proceed_with_context", "stop_for_review"] },
+          "reasons": { "type": "array", "items": { "enum": ["THERAPY_RECORDED", "MAPPING_NOT_EXACT", "AMBIGUOUS_MAPPING", "OUT_OF_DOMAIN"] } } } },
+        "coverage": { "$ref": "#/$defs/coverage" },
+        "abstentions": { "type": "array", "items": { "$ref": "#/$defs/abstention" } },
+        "resources": { "type": "array", "items": { "$ref": "#/$defs/resource" } },
+        "outbound_queries": { "type": "array", "items": { "$ref": "#/$defs/outbound" } },
+        "risk_ledger": { "$ref": "#/$defs/ledger" },
+        "handoff": { "type": "object" },
+        "ruo": { "$ref": "#/$defs/ruo" }
+      },
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "ABSTAINED" } }, "required": ["status"] },
+          "then": { "properties": { "stop_rule": { "properties": { "outcome": { "const": "stop_for_review" } } }, "abstentions": { "minItems": 1 } },
+                    "not": { "anyOf": [ { "required": ["maturity"] }, { "required": ["therapy_triage"] }, { "required": ["trials"] }, { "required": ["designations"] }, { "required": ["unmet_need_statement"] } ] } },
+          "else": { "required": ["epidemiology", "literature", "trials", "designations", "therapy_triage", "maturity", "unmet_need_statement"] } },
+        { "if": { "required": ["maturity"], "properties": { "maturity": { "required": ["stratum"], "properties": { "stratum": { "const": "K4" } } } } },
+          "then": { "properties": { "therapy_triage": { "properties": { "status": { "const": "THERAPY_FOUND" } } } } } },
+        { "if": { "required": ["therapy_triage"], "properties": { "therapy_triage": { "required": ["status"], "properties": { "status": { "const": "THERAPY_FOUND" } } } } },
+          "then": { "properties": { "stop_rule": { "properties": { "outcome": { "enum": ["proceed_with_context", "stop_for_review"] } } } } } }
+      ]
+    },
+    "population": {
+      "type": "object", "additionalProperties": false,
+      "required": ["node", "status", "target", "group_definition", "counts", "frame", "message", "coverage", "abstentions", "resources", "outbound_queries", "risk_ledger", "ruo"],
+      "properties": {
+        "node": { "const": "addressable_population" },
+        "status": { "enum": ["SUCCEEDED", "ABSTAINED"] },
+        "as_of": { "type": "string", "format": "date" },
+        "target": { "type": "object", "required": ["gene", "disease"], "properties": { "gene": { "type": "string" }, "disease": { "type": "string" } } },
+        "group_definition": { "enum": ["variant", "mechanism_group", null] },
+        "counts": {
+          "type": "object", "additionalProperties": false, "required": ["status", "unit", "lower_bound", "n_variant_observations", "n_group_variants", "sources"],
+          "properties": {
+            "status": { "$ref": "#/$defs/status" },
+            "unit": { "const": "independent_reported_observations" },
+            "lower_bound": { "const": true },
+            "n_variant_observations": { "type": ["integer", "null"], "minimum": 0 },
+            "n_group_variants": { "type": ["integer", "null"], "minimum": 0 },
+            "sources": { "type": "array", "items": { "type": "object", "required": ["name", "retrieved_utc"], "properties": { "name": { "type": "string" }, "retrieved_utc": { "type": "string" } } } }
+          }
+        },
+        "frame": { "type": "object", "additionalProperties": false, "required": ["label", "rule_id", "basis"], "properties": {
+          "label": { "enum": ["individualized", "cluster", "broader", "not_assessable"] },
+          "rule_id": { "type": "string", "pattern": "^F[0-3]\\.[a-z_]+$" },
+          "basis": { "enum": ["observed_count", "absence_in_scope", "no_count"] } } },
+        "hints": { "type": "array", "items": { "type": "object", "required": ["code", "refs"], "properties": { "code": { "enum": ["HAPLOSPECIFIC_MAY_WIDEN_POOL"] }, "refs": { "type": "array", "items": { "type": "string" } } } } },
+        "message": { "type": "string" },
+        "coverage": { "$ref": "#/$defs/coverage" },
+        "abstentions": { "type": "array", "items": { "$ref": "#/$defs/abstention" } },
+        "resources": { "type": "array", "items": { "$ref": "#/$defs/resource" } },
+        "outbound_queries": { "type": "array", "items": { "$ref": "#/$defs/outbound" } },
+        "risk_ledger": { "$ref": "#/$defs/ledger" },
+        "ruo": { "$ref": "#/$defs/ruo" }
+      },
+      "allOf": [
+        { "if": { "required": ["group_definition", "frame"], "properties": { "group_definition": { "const": "variant" }, "frame": { "properties": { "label": { "const": "individualized" } } } } },
+          "then": { "properties": { "counts": { "properties": { "n_variant_observations": { "type": "integer", "maximum": 2 } } } } } },
+        { "if": { "required": ["group_definition", "frame"], "properties": { "group_definition": { "const": "mechanism_group" }, "frame": { "properties": { "label": { "const": "individualized" } } } } },
+          "then": { "properties": { "counts": { "properties": { "n_group_variants": { "type": "integer", "maximum": 2 } } } } } },
+        { "if": { "required": ["group_definition"], "properties": { "group_definition": { "const": null } } },
+          "then": { "properties": { "frame": { "properties": { "label": { "const": "not_assessable" } } } } } }
+      ]
+    }
+  }
+}
