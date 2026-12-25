@@ -105,7 +105,7 @@ Errors carry a closed code (`FormatError`, `ExportError`, `UpstreamShapeError`, 
 | S21 section 2 against S09 section 2 (VER16-22, TH29) | flat `mechanism_set`, `modalities_supported` | nested `mechanism.set`, `modalities.supported` | adapter reads the nested names and writes the flat ones |
 | S21 section 6 against its example JSON | Orphadata `asof_support` approximate | `exact` in the example | approximate (pin); the difference to the R12 replay is tested |
 | S21 section 3 against `FormatContract` | epidemiology, names and genes in several files | one stand-in file | one parser; the real split changes only the contract |
-| S21 section 4.8 | counts per variant | no rule for several variants of one target | the label of the largest lower bound (UNVERIFIED reading) |
+| S21 section 4.8 | counts per variant | no rule for several variants of one target | the label of the largest lower bound; `TargetFrame.to_plain()['counts']` (unit, lower-bound flag, two counts) takes the largest lower bound of each count the same way (UNVERIFIED reading; VER23-011) |
 | R12 README against R12 code | names `triage_routes`, `assess_maturity` | code has `triage.triage`, `maturity.assess` | the code names are used |
 
 ## What this does not do

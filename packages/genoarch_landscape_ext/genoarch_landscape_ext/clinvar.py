@@ -30,6 +30,7 @@ from genoarch_landscape.vocab import FRAME_RULES, GROUP_DEFINITIONS, HAPLOSPECIF
 from .defaults import Settings
 
 CLINVAR_PAGE = MAX_IDS  # records one summary call can carry: 200 (connectors); more records make the list truncated
+COUNT_UNIT = "independent_reported_observations"  # spec section 2 `counts.unit`: what a count in a frame counts (the R12 engine writes the same word)
 _SYMBOL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$")
 _WHITE = re.compile(r"\s+")
 
@@ -146,11 +147,20 @@ class TargetFrame:
     combination_rule: str = "largest_lower_bound"
 
     def to_plain(self) -> dict[str, Any]:
+        """Plain JSON values. `counts` is the block of spec section 2: the unit, the lower-bound flag (always true) and the two counts, each the largest lower
+        bound among the variants (the rule that labels the target); no number is written when the frame is not assessable (VER23-011)."""
         return {
             "gene": self.gene,
             "disease": self.disease_id,
             "group_definition": self.group_definition,
             "status": self.status,
+            "counts": {
+                "status": self.status,
+                "unit": COUNT_UNIT,
+                "lower_bound": True,
+                "n_variant_observations": max((v.n_variant_observations for v in self.per_variant), default=None),
+                "n_group_variants": max((v.n_group_variants for v in self.per_variant), default=None),
+            },
             "per_variant": [
                 {"index": v.index, "n_variant_observations": v.n_variant_observations, "n_group_variants": v.n_group_variants} for v in self.per_variant
             ],

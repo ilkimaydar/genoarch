@@ -107,6 +107,13 @@
   "frames": [
     {
       "combination_rule": "largest_lower_bound",
+      "counts": {
+        "lower_bound": true,
+        "n_group_variants": 11,
+        "n_variant_observations": 4,
+        "status": "ASSESSED",
+        "unit": "independent_reported_observations"
+      },
       "disease": "SYNTH:DIS_B",
       "frame": {
         "basis": "observed_count",
@@ -137,6 +144,13 @@
     },
     {
       "combination_rule": "largest_lower_bound",
+      "counts": {
+        "lower_bound": true,
+        "n_group_variants": 14,
+        "n_variant_observations": 0,
+        "status": "ASSESSED",
+        "unit": "independent_reported_observations"
+      },
       "disease": "SYNTH:DIS_D",
       "frame": {
         "basis": "observed_count",
@@ -159,6 +173,13 @@
     },
     {
       "combination_rule": "largest_lower_bound",
+      "counts": {
+        "lower_bound": true,
+        "n_group_variants": 3,
+        "n_variant_observations": 0,
+        "status": "ASSESSED",
+        "unit": "independent_reported_observations"
+      },
       "disease": "SYNTH:DIS_E",
       "frame": {
         "basis": "absence_in_scope",
