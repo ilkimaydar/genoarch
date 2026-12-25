@@ -1,0 +1,371 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:udp:schema:case-governance-record:1.0",
+  "title": "Case governance record, plan v1. SYNTHETIC EXAMPLE SCHEMA. Not legal advice.",
+  "description": "One record per case version. Holds identifiers, hashes and enumerations only, never free text, so it cannot carry PHI by design. Invariants INV-01 to INV-17 are if/then rules in allOf.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "governance_id", "case_id", "record_version", "created_at", "status",
+    "deployment_kind", "jurisdiction", "operator", "legal_basis", "data_class", "deid_method",
+    "contains", "use_limits", "platform_uses", "egress_ceiling", "processors_allowed",
+    "generative_model_use", "retention", "licence", "controlled_access", "access_register",
+    "attestations", "audit"
+  ],
+  "properties": {
+    "schema_version": { "const": "cgr/1.0" },
+    "example_marker": { "const": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA" },
+    "governance_id": { "type": "string", "pattern": "^gov_[0-9a-z]{8,26}$" },
+    "case_id": { "type": "string", "pattern": "^case_[0-9a-z]{8,26}$" },
+    "record_version": { "type": "integer", "minimum": 1, "maximum": 100000 },
+    "created_at": { "$ref": "#/$defs/datetime" },
+    "status": { "enum": ["draft", "active", "suspended", "expired", "revoked", "closed"] },
+    "deployment_kind": { "enum": ["hosted_public", "institution_hosted", "local_only"] },
+    "jurisdiction": { "type": "string", "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$" },
+    "operator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator_profile", "charged", "profile_hash"],
+      "properties": {
+        "operator_profile": { "enum": ["non_commercial_org", "commercial"] },
+        "charged": { "type": "boolean" },
+        "profile_hash": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "legal_basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basis", "determination_ref", "determined_by", "valid_from", "valid_to", "consent_model", "consent_elements"],
+      "properties": {
+        "basis": {
+          "enum": ["synthetic", "public_data_no_review", "non_human_subjects_determination",
+                   "irb_exempt_determination", "irb_approved", "other_ethics_approval"]
+        },
+        "determination_ref": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{2,63}$" },
+        "determined_by": { "enum": ["not_applicable", "institution_irb", "institution_designee", "external_ethics_committee"] },
+        "valid_from": { "$ref": "#/$defs/date_or_null" },
+        "valid_to": { "$ref": "#/$defs/date_or_null" },
+        "consent_model": { "enum": ["not_applicable", "explicit_consent", "broad_consent", "waiver_of_consent", "deceased_or_unknown"] },
+        "consent_elements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["data_sharing", "recontact_for_matching", "data_linkage", "return_of_results_to_family", "familial_participation"],
+          "properties": {
+            "data_sharing": { "$ref": "#/$defs/tri" },
+            "recontact_for_matching": { "$ref": "#/$defs/tri" },
+            "data_linkage": { "$ref": "#/$defs/tri" },
+            "return_of_results_to_family": { "$ref": "#/$defs/tri" },
+            "familial_participation": { "$ref": "#/$defs/tri" }
+          }
+        }
+      }
+    },
+    "data_class": { "enum": ["C0", "C1", "C2", "C3"] },
+    "deid_method": {
+      "enum": ["not_applicable", "safe_harbor", "expert_determination", "other_documented",
+               "limited_data_set", "coded_key_held_elsewhere", "none"]
+    },
+    "contains": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["genotype_data", "phenotype_terms", "free_text", "dates", "images", "family_members", "includes_minors"],
+      "properties": {
+        "genotype_data": { "type": "boolean" },
+        "phenotype_terms": { "type": "boolean" },
+        "free_text": { "type": "boolean" },
+        "dates": { "type": "boolean" },
+        "images": { "type": "boolean" },
+        "family_members": { "type": "boolean" },
+        "includes_minors": { "type": "boolean" }
+      }
+    },
+    "use_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duo", "params"],
+      "properties": {
+        "duo": { "type": "array", "maxItems": 10, "items": { "$ref": "#/$defs/duo_item" } },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["valid_to", "moratorium_until", "regions", "users", "projects", "institutions", "disease_ids"],
+          "properties": {
+            "valid_to": { "$ref": "#/$defs/date_or_null" },
+            "moratorium_until": { "$ref": "#/$defs/date_or_null" },
+            "regions": { "type": "array", "maxItems": 30, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
+            "users": { "type": "array", "maxItems": 50, "uniqueItems": true, "items": { "type": "string", "pattern": "^usr_[0-9a-z]{8,26}$" } },
+            "projects": { "type": "array", "maxItems": 50, "uniqueItems": true, "items": { "type": "string", "pattern": "^prj_[0-9a-z]{8,26}$" } },
+            "institutions": { "type": "array", "maxItems": 50, "uniqueItems": true, "items": { "type": "string", "pattern": "^org_[0-9a-z]{8,26}$" } },
+            "disease_ids": { "type": "array", "maxItems": 30, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{1,15}:[A-Za-z0-9_.-]{1,24}$" } }
+          }
+        }
+      }
+    },
+    "platform_uses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["research", "ancestry_stratification", "drug_development_research", "method_development", "operator_protocol_ref", "reanalysis_watch", "sharing_level"],
+      "properties": {
+        "research": { "type": "boolean" },
+        "ancestry_stratification": { "type": "boolean" },
+        "drug_development_research": { "type": "boolean" },
+        "method_development": { "type": "boolean" },
+        "operator_protocol_ref": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{2,63}$" },
+        "reanalysis_watch": { "type": "boolean" },
+        "sharing_level": { "enum": [0, 1, 2] }
+      }
+    },
+    "egress_ceiling": { "enum": ["E0", "E1", "E2", "E3"] },
+    "processors_allowed": {
+      "type": "array", "maxItems": 40, "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,39}$" }
+    },
+    "generative_model_use": { "enum": ["none", "local_only", "platform_hosted", "third_party_hosted"] },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "purge_after_days", "determination_ref"],
+      "properties": {
+        "class": { "enum": ["R0", "R1", "R2", "R3"] },
+        "purge_after_days": { "type": "integer", "minimum": 0, "maximum": 1095 },
+        "determination_ref": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{2,63}$" }
+      }
+    },
+    "licence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["licence_mode", "class_c_evidence", "use_sector"],
+      "properties": {
+        "licence_mode": { "enum": ["open_only", "academic_nc", "byo"] },
+        "class_c_evidence": { "enum": ["excluded", "included_by_researcher"] },
+        "use_sector": { "enum": ["academic_nonprofit", "government", "commercial_org", "unknown"] }
+      }
+    },
+    "controlled_access": { "type": "boolean" },
+    "access_register": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/access_item" } },
+    "attestations": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/attestation" } },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prev_hash", "entry_hash"],
+      "properties": {
+        "prev_hash": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "entry_hash": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "INV-01 C0 is synthetic or public data: no review reference, no de-identification method",
+      "if": { "properties": { "data_class": { "const": "C0" } }, "required": ["data_class"] },
+      "then": { "properties": {
+        "deid_method": { "const": "not_applicable" },
+        "legal_basis": { "properties": {
+          "basis": { "enum": ["synthetic", "public_data_no_review"] },
+          "determination_ref": { "type": "null" },
+          "determined_by": { "const": "not_applicable" } } } } }
+    },
+    {
+      "$comment": "INV-02 C1 de-identified: an ethics basis, a stated method, at least one use limit",
+      "if": { "properties": { "data_class": { "const": "C1" } }, "required": ["data_class"] },
+      "then": { "properties": {
+        "deid_method": { "enum": ["safe_harbor", "expert_determination", "other_documented"] },
+        "legal_basis": { "properties": { "basis": { "enum": ["non_human_subjects_determination", "irb_exempt_determination", "irb_approved", "other_ethics_approval"] } } },
+        "use_limits": { "properties": { "duo": { "minItems": 1 } } } } }
+    },
+    {
+      "$comment": "INV-03 C2 limited data set or coded data: an ethics basis, limited or coded method, at least one use limit",
+      "if": { "properties": { "data_class": { "const": "C2" } }, "required": ["data_class"] },
+      "then": { "properties": {
+        "deid_method": { "enum": ["limited_data_set", "coded_key_held_elsewhere"] },
+        "legal_basis": { "properties": { "basis": { "enum": ["non_human_subjects_determination", "irb_exempt_determination", "irb_approved", "other_ethics_approval"] } } },
+        "use_limits": { "properties": { "duo": { "minItems": 1 } } } } }
+    },
+    {
+      "$comment": "INV-04 C3 identifiable: an ethics basis, no de-identification, at least one use limit",
+      "if": { "properties": { "data_class": { "const": "C3" } }, "required": ["data_class"] },
+      "then": { "properties": {
+        "deid_method": { "const": "none" },
+        "legal_basis": { "properties": { "basis": { "enum": ["non_human_subjects_determination", "irb_exempt_determination", "irb_approved", "other_ethics_approval"] } } },
+        "use_limits": { "properties": { "duo": { "minItems": 1 } } } } }
+    },
+    {
+      "$comment": "INV-05 any ethics basis needs a determination reference and a named kind of determiner",
+      "if": { "properties": { "legal_basis": { "properties": { "basis": { "enum": ["non_human_subjects_determination", "irb_exempt_determination", "irb_approved", "other_ethics_approval"] } }, "required": ["basis"] } }, "required": ["legal_basis"] },
+      "then": { "properties": { "legal_basis": { "properties": {
+        "determination_ref": { "type": "string" },
+        "determined_by": { "enum": ["institution_irb", "institution_designee", "external_ethics_committee"] } } } } }
+    },
+    {
+      "$comment": "INV-06 hosted prototype keeps C2 and C3 local: egress at most E1 and nothing retained",
+      "if": { "properties": { "deployment_kind": { "const": "hosted_public" }, "data_class": { "enum": ["C2", "C3"] } }, "required": ["deployment_kind", "data_class"] },
+      "then": { "properties": { "egress_ceiling": { "enum": ["E0", "E1"] }, "retention": { "properties": { "class": { "const": "R0" } } } } }
+    },
+    {
+      "$comment": "INV-07 hosted prototype caps C1 at E2",
+      "if": { "properties": { "deployment_kind": { "const": "hosted_public" }, "data_class": { "const": "C1" } }, "required": ["deployment_kind", "data_class"] },
+      "then": { "properties": { "egress_ceiling": { "enum": ["E0", "E1", "E2"] } } }
+    },
+    {
+      "$comment": "INV-08a R0 means no server persistence",
+      "if": { "properties": { "retention": { "properties": { "class": { "const": "R0" } }, "required": ["class"] } }, "required": ["retention"] },
+      "then": { "properties": { "retention": { "properties": { "purge_after_days": { "const": 0 } } } } }
+    },
+    {
+      "$comment": "INV-08b R1 is at most 30 days",
+      "if": { "properties": { "retention": { "properties": { "class": { "const": "R1" } }, "required": ["class"] } }, "required": ["retention"] },
+      "then": { "properties": { "retention": { "properties": { "purge_after_days": { "minimum": 1, "maximum": 30 } } } } }
+    },
+    {
+      "$comment": "INV-08c R2 is at most 365 days",
+      "if": { "properties": { "retention": { "properties": { "class": { "const": "R2" } }, "required": ["class"] } }, "required": ["retention"] },
+      "then": { "properties": { "retention": { "properties": { "purge_after_days": { "minimum": 1, "maximum": 365 } } } } }
+    },
+    {
+      "$comment": "INV-08d R3 is at most 1095 days",
+      "if": { "properties": { "retention": { "properties": { "class": { "const": "R3" } }, "required": ["class"] } }, "required": ["retention"] },
+      "then": { "properties": { "retention": { "properties": { "purge_after_days": { "minimum": 1, "maximum": 1095 } } } } }
+    },
+    {
+      "$comment": "INV-09a R2 is for C0 or C1 only",
+      "if": { "properties": { "retention": { "properties": { "class": { "const": "R2" } }, "required": ["class"] } }, "required": ["retention"] },
+      "then": { "properties": { "data_class": { "enum": ["C0", "C1"] } } }
+    },
+    {
+      "$comment": "INV-09b R3 is for C0 only",
+      "if": { "properties": { "retention": { "properties": { "class": { "const": "R3" } }, "required": ["class"] } }, "required": ["retention"] },
+      "then": { "properties": { "data_class": { "const": "C0" } } }
+    },
+    {
+      "$comment": "INV-09c R2 on C1 needs a retention determination reference",
+      "if": { "properties": { "retention": { "properties": { "class": { "const": "R2" } }, "required": ["class"] }, "data_class": { "const": "C1" } }, "required": ["retention", "data_class"] },
+      "then": { "properties": { "retention": { "properties": { "determination_ref": { "type": "string" } } } } }
+    },
+    {
+      "$comment": "INV-10 controlled-access data: register entry, not hosted public, E0, R0, no hosted models, no processors, no sharing",
+      "if": { "properties": { "controlled_access": { "const": true } }, "required": ["controlled_access"] },
+      "then": { "properties": {
+        "deployment_kind": { "enum": ["institution_hosted", "local_only"] },
+        "access_register": { "minItems": 1 },
+        "egress_ceiling": { "const": "E0" },
+        "retention": { "properties": { "class": { "const": "R0" } } },
+        "generative_model_use": { "enum": ["none", "local_only"] },
+        "processors_allowed": { "maxItems": 0 },
+        "platform_uses": { "properties": { "sharing_level": { "const": 0 } } } } }
+    },
+    {
+      "$comment": "INV-11 a register entry forces the controlled-access flag",
+      "if": { "properties": { "access_register": { "minItems": 1 } }, "required": ["access_register"] },
+      "then": { "properties": { "controlled_access": { "const": true } } }
+    },
+    {
+      "$comment": "INV-12a onward sharing of non-public data needs the consent element or ethics decision to say yes",
+      "if": { "properties": { "platform_uses": { "properties": { "sharing_level": { "minimum": 1 } }, "required": ["sharing_level"] }, "data_class": { "enum": ["C1", "C2", "C3"] } }, "required": ["platform_uses", "data_class"] },
+      "then": { "properties": { "legal_basis": { "properties": { "consent_elements": { "properties": { "data_sharing": { "const": "yes" } } } } } } }
+    },
+    {
+      "$comment": "INV-12b level 1 sharing needs a level 1 or level 2 attestation on the record",
+      "if": { "properties": { "platform_uses": { "properties": { "sharing_level": { "const": 1 } }, "required": ["sharing_level"] } }, "required": ["platform_uses"] },
+      "then": { "properties": { "attestations": { "contains": { "properties": { "scope": { "enum": ["level1_terms", "level2_phenotype_variant"] } }, "required": ["scope"] } } } }
+    },
+    {
+      "$comment": "INV-12c level 2 sharing needs a level 2 attestation on the record",
+      "if": { "properties": { "platform_uses": { "properties": { "sharing_level": { "const": 2 } }, "required": ["sharing_level"] } }, "required": ["platform_uses"] },
+      "then": { "properties": { "attestations": { "contains": { "properties": { "scope": { "const": "level2_phenotype_variant" } }, "required": ["scope"] } } } }
+    },
+    {
+      "$comment": "INV-13 an active record carries a human intake attestation",
+      "if": { "properties": { "status": { "const": "active" } }, "required": ["status"] },
+      "then": { "properties": { "attestations": { "contains": { "properties": { "scope": { "const": "intake" } }, "required": ["scope"] } } } }
+    },
+    {
+      "$comment": "INV-14 commercial operator or any charging excludes the academic non-commercial licence mode",
+      "if": { "anyOf": [
+        { "properties": { "operator": { "properties": { "operator_profile": { "const": "commercial" } }, "required": ["operator_profile"] } }, "required": ["operator"] },
+        { "properties": { "operator": { "properties": { "charged": { "const": true } }, "required": ["charged"] } }, "required": ["operator"] } ] },
+      "then": { "properties": { "licence": { "properties": { "licence_mode": { "enum": ["open_only", "byo"] } } } } }
+    },
+    {
+      "$comment": "INV-15 operator use of non-public cases for method development needs a protocol reference",
+      "if": { "properties": { "platform_uses": { "properties": { "method_development": { "const": true } }, "required": ["method_development"] }, "data_class": { "enum": ["C1", "C2", "C3"] } }, "required": ["platform_uses", "data_class"] },
+      "then": { "properties": { "platform_uses": { "properties": { "operator_protocol_ref": { "type": "string" } } } } }
+    },
+    {
+      "$comment": "INV-16 hosted generative models count as E3 egress",
+      "if": { "properties": { "generative_model_use": { "enum": ["platform_hosted", "third_party_hosted"] } }, "required": ["generative_model_use"] },
+      "then": { "properties": { "egress_ceiling": { "const": "E3" } } }
+    },
+    {
+      "$comment": "INV-17 the first version has no predecessor hash, later versions must have one",
+      "if": { "properties": { "record_version": { "const": 1 } }, "required": ["record_version"] },
+      "then": { "properties": { "audit": { "properties": { "prev_hash": { "type": "null" } } } } },
+      "else": { "properties": { "audit": { "properties": { "prev_hash": { "type": "string" } } } } }
+    }
+  ],
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "datetime": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "date_or_null": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "tri": { "enum": ["yes", "no", "unknown", "not_applicable"] },
+    "duo_term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": { "id": { "type": "string", "pattern": "^DUO:[0-9]{7,8}$" } }
+    },
+    "duo_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "modifiers"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^DUO:[0-9]{7,8}$" },
+        "version": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "modifiers": { "type": "array", "maxItems": 12, "items": { "$ref": "#/$defs/duo_term" } }
+      }
+    },
+    "access_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource_id", "access_type", "approval_ref", "recorded_by", "valid_from", "valid_to", "duo",
+                   "security_attestation", "third_party_compute_attested", "ai_use", "obligations", "status"],
+      "properties": {
+        "resource_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,47}$" },
+        "access_type": { "enum": ["dbgap_data_access_request", "ega_data_access_agreement", "institutional_dua", "other_agreement"] },
+        "approval_ref": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{2,63}$" },
+        "recorded_by": { "type": "string", "pattern": "^usr_[0-9a-z]{8,26}$" },
+        "valid_from": { "$ref": "#/$defs/date" },
+        "valid_to": { "$ref": "#/$defs/date" },
+        "duo": { "type": "array", "maxItems": 10, "items": { "$ref": "#/$defs/duo_item" } },
+        "security_attestation": { "enum": ["nist_sp_800_171", "iso_27001", "none", "unknown"] },
+        "third_party_compute_attested": { "type": "boolean" },
+        "ai_use": { "enum": ["permitted", "prohibited", "unknown"] },
+        "obligations": {
+          "type": "array", "maxItems": 8, "uniqueItems": true,
+          "items": { "enum": ["publication_notice", "collaboration", "return_derived_data", "retention_limit", "deposit_notice", "no_recontact"] }
+        },
+        "status": { "enum": ["pending", "active", "expired", "revoked"] }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attestation_id", "attested_by", "attested_at", "scope", "consent_basis", "jurisdiction",
+                   "ethics_ref", "expires_at", "revoked_at", "statement_sha256", "wording_version", "session_kind"],
+      "properties": {
+        "attestation_id": { "type": "string", "pattern": "^att_[0-9a-z]{8,26}$" },
+        "attested_by": { "type": "string", "pattern": "^usr_[0-9a-z]{8,26}$" },
+        "attested_at": { "$ref": "#/$defs/datetime" },
+        "scope": { "enum": ["intake", "amendment_widen", "level1_terms", "level2_phenotype_variant"] },
+        "consent_basis": { "enum": ["explicit_consent", "ethics_committee_decision", "other_documented"] },
+        "jurisdiction": { "type": "string", "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$" },
+        "ethics_ref": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{2,63}$" },
+        "expires_at": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+        "revoked_at": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+        "statement_sha256": { "$ref": "#/$defs/sha256" },
+        "wording_version": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "session_kind": { "const": "interactive_human" }
+      }
+    }
+  }
+}
