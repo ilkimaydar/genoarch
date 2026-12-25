@@ -342,3 +342,19 @@ def test_the_output_model_enforces_its_invariants():
         edit(bad)
         with pytest.raises(ValueError, match=rule):
             S11Output.model_validate(bad)
+
+
+def test_distinct_documents_equal_n_independent_documents_for_every_row():
+    # S11 acceptance test 2, on the fixture (one target here; the spec's 50 real targets need live data)
+    out = run_one()
+    rows = [r for r in out.compounds + out.below_floor if r.activity is not None]
+    assert rows
+    for row in rows:
+        assert len({e.doc_key for e in row.evidence}) == row.activity.n_independent_documents, row.compound.parent_chembl
+
+
+def test_no_listed_row_is_opposed_and_no_evidence_reaches_the_as_of_year():
+    # S11 acceptance test 5, on the fixture
+    out = run_one()
+    assert all(r.direction_match != "opposed" for r in out.compounds + out.below_floor + out.context)
+    assert all(e.year is None or e.year < 2022 for r in out.compounds + out.below_floor for e in r.evidence)
