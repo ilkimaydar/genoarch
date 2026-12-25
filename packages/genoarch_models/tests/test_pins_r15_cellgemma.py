@@ -11,7 +11,7 @@ from genoarch_models import AdapterInputError, ResponseParseError, get_adapter
 from ._helpers import FIXTURE_REVISION, TODAY, example
 
 GOOD_SYMBOLS = ["A", "A" * 25, "GENE-A.1_B", "A" + "0" * 24, "G9"]
-BAD_SYMBOLS = ["", "A" * 26, "a", "1A", "_A", "-A", ".A", "GENE A", "GENE/A", "GENE\u00c9"]
+BAD_SYMBOLS = ["", "A" * 26, "a", "1A", "_A", "-A", ".A", "GENEa", "GENE A", "GENE/A", "GENE\u00c9"]
 GOOD_CHEMBL = ["CHEMBL1", "CHEMBL25", "CHEMBL" + "1" * 10, "CHEMBL9999999999"]
 BAD_CHEMBL = ["CHEMBL", "CHEMBL0", "CHEMBL01", "CHEMBL" + "1" * 11, "chembl25", "CHEMBL25a", "CHEMBL-25", " CHEMBL25"]
 
