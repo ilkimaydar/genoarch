@@ -7,12 +7,13 @@ name = "genoarch-runpolicy"
 version = "0.1.0"
 description = "Genoarch run policy (F6a), shared output-class guard with refusal accounting (F2b) and local derived-only profile (F6d); research use only"
 requires-python = ">=3.10"
-# genoarch-schema, genoarch-dag, genoarch-prov, genoarch-resources and genoarch-interop are sibling packages of this repository; conftest.py puts them on sys.path in the tests
+# Sibling packages of this repository (not on PyPI): genoarch-schema, genoarch-resources, genoarch-interop and genoarch-prov are imported by the library;
+# genoarch-dag only by the optional adapter genoarch_runpolicy.gate. conftest.py puts them on sys.path in the tests.
 dependencies = ["pydantic>=2.5"]
 
 [project.optional-dependencies]
 # tests and tooling only
-test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+test = ["pytest>=8", "hypothesis>=6"]
 
 [tool.setuptools.packages.find]
 include = ["genoarch_runpolicy*"]

@@ -75,7 +75,7 @@ def test_importing_the_library_loads_no_network_module_that_its_dependencies_had
         f"sys.path[:0] = {[str(PACKAGE_DIR.parent / name) for name in SIBLINGS] + [str(PACKAGE_DIR)]!r}\n"
         "import pydantic, genoarch_schema, genoarch_resources, genoarch_interop\n"
         "before = set(sys.modules)\n"
-        "import genoarch_runpolicy\n"
+        "import genoarch_runpolicy, genoarch_runpolicy.gate\n"
         "new = sorted(set(sys.modules) - before)\n"
         f"bad = {sorted(NETWORK_MODULES)!r}\n"
         "hits = [m for m in new if any(m == b or m.startswith(b + '.') for b in bad)]\n"

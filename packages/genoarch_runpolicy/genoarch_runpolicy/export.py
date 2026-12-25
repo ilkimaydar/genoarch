@@ -7,9 +7,10 @@ fields, sample identifiers and free text are dropped and counted in a loss manif
 
 Before anything is released the finished export is checked again (`check_export`): every key at every level is in the allow-list for its place, no key
 names a variant, genotype, zygosity, HGVS string, sample or VCF, no string value looks like a variant key or an HGVS expression (shapes from
-`genoarch_interop`), the content hash recomputes, and no canary derived from the local case (its variant keys, HGVS strings, sample ids, case id and free
-text) appears in any of its six encodings. A hit stops the export with LOCAL_EXPORT_BLOCKED and writes nothing. The findings name a kind and a path, never
-the value. The file is written to a temporary name and renamed, so a full disk leaves nothing behind.
+`genoarch_interop`), no string looks like an address or a credential (`genoarch_prov.sensitive_paths`), the content hash recomputes, and no canary
+derived from the local case (its variant keys, HGVS strings, sample ids, case id and free text) appears in any of its six encodings. A hit stops the
+export with LOCAL_EXPORT_BLOCKED and writes nothing. The findings name a kind and a path, never the value. The file is written to a temporary name and
+renamed, so a full disk leaves nothing behind.
 
 What the check does not prove: it cannot tell that a candidate gene name was chosen because of a genotype, and a canary in an encoding other than the six
 (or split across fields) passes. The level-1 profile here is the flat dictionary of the SX2 example; wrapping it as an RO-Crate (SX2-15 "crate", which
@@ -25,6 +26,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 from genoarch_interop import A10_HGVS_G_PATTERN, KEY_PATTERN
+from genoarch_prov import sensitive_paths
 from genoarch_schema import canonical_json, sha256_hex
 from pydantic import field_validator
 
@@ -209,6 +211,8 @@ def check_export(export: Mapping[str, Any], canaries: Sequence[str] = ()) -> Lis
     for where, text in _walk_strings(export, ""):
         if _variant_like(text):
             findings.append(ExportFinding("VALUE_VARIANT_LIKE", where))
+    for where in sensitive_paths(dict(export)):  # genoarch_prov's backstop: a string shaped like an e-mail address or a well-known credential
+        findings.append(ExportFinding("VALUE_SENSITIVE", where))
     if isinstance(export.get("content_sha256"), str):
         body = {k: v for k, v in export.items() if k != "content_sha256"}
         if not _HEX64.match(export["content_sha256"]) or export["content_sha256"] != sha256_hex(body):
