@@ -1,0 +1,26 @@
+{
+  "licence_status": "UNVERIFIED",
+  "sets": [
+    {
+      "assay_class": "SYNTH deep mutational scan",
+      "calibration": {
+        "abnormal_at_or_below": -0.5,
+        "n_b_abnormal": 1,
+        "n_b_normal": 12,
+        "n_p_abnormal": 10,
+        "n_p_normal": 1,
+        "normal_at_or_above": 0.5,
+        "provenance": "thresholds typed in by the example author, not fitted"
+      },
+      "gene": "SYNTHG2",
+      "scores": {
+        "p.Arg123Cys": -1.2,
+        "p.Arg123Ser": 0.9,
+        "p.Gly45Asp": 0.1
+      },
+      "set_id": "SYNTH-SET-0001"
+    }
+  ],
+  "snapshot_date": "2026-06-01",
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

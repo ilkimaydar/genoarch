@@ -1,0 +1,627 @@
+{
+ "10_route": {
+  "answered": true,
+  "default_assumed": [
+   {
+    "decision_id": "SB5-D7",
+    "label": "DEFAULT_ASSUMED",
+    "setting": "looks_policy",
+    "value": "count_and_warn"
+   },
+   {
+    "decision_id": "SB5-D4",
+    "label": "DEFAULT_ASSUMED",
+    "setting": "ordering",
+    "value": "cost_class_then_gain"
+   }
+  ],
+  "flags": [],
+  "mapping_problems": [],
+  "message_has_vcf_ask": false,
+  "message_verdict": "CLEAR",
+  "s08": {
+   "cascade_status": "ANSWERED",
+   "n_routes": 10,
+   "reanalysis_requested": false
+  },
+  "withheld_because": null
+ },
+ "1_contract": {
+  "default_assumed": [
+   {
+    "decision_id": "S05-T1",
+    "label": "DEFAULT_ASSUMED",
+    "setting": "propose_inseparable_reason",
+    "value": true
+   }
+  ],
+  "freeze_problems": [],
+  "n_frozen_models": 9,
+  "proposed_new_reasons": [
+   "inseparable_candidates"
+  ],
+  "registration_conflicts": [
+   "PLACEMENT_T1_CPU_NOT_IN_DAG_ENUM",
+   "REASON_NOT_IN_SCHEMA_ENUM:inseparable_candidates"
+  ],
+  "registration_stage": "reconcile",
+  "registration_status": "PROPOSED"
+ },
+ "2_pins": {
+  "as_of": {
+   "gencc": {
+    "default_assumed": [
+     {
+      "decision_id": "S05-T2",
+      "label": "DEFAULT_ASSUMED",
+      "setting": null,
+      "value": null
+     }
+    ],
+    "mode": "approximate",
+    "reason": null,
+    "release": "SYNTH-2026-12-01",
+    "resource": "gencc",
+    "sha256": "3aa4c983544fd07170b034a2b8191bb73e28d830ce92acb8ce0d2dc8d09e0b4b",
+    "snapshot_gap_days": 22
+   },
+   "hpo": {
+    "default_assumed": [
+     {
+      "decision_id": "S05-T2",
+      "label": "DEFAULT_ASSUMED",
+      "setting": null,
+      "value": null
+     }
+    ],
+    "mode": "approximate",
+    "reason": null,
+    "release": "SYNTH-2026-09-01",
+    "resource": "hpo",
+    "sha256": "e3832bdf13760d700aa45ed35dcc9c49554b62a0dc3ff82789016d7af6083053",
+    "snapshot_gap_days": 113
+   },
+   "mondo": {
+    "default_assumed": [
+     {
+      "decision_id": "S05-T2",
+      "label": "DEFAULT_ASSUMED",
+      "setting": null,
+      "value": null
+     }
+    ],
+    "mode": "approximate",
+    "reason": null,
+    "release": "SYNTH-2026-11-01",
+    "resource": "mondo",
+    "sha256": "776184f6694d4b3a0cedf76f0c6047a15e8cf3ccea1bb2ee73e9ec166e6bdfb9",
+    "snapshot_gap_days": 52
+   }
+  },
+  "certificate_pins": {
+   "gencc_download": "SYNTH-2026-12-01",
+   "hpo_release": "SYNTH-2026-09-01",
+   "mondo_release": "SYNTH-2026-11-01"
+  },
+  "crosswalk_ambiguous": {
+   "OMIM:900003": [
+    "MONDO:9000002",
+    "MONDO:9000003"
+   ]
+  },
+  "crosswalk_flags": [
+   "ambiguous_mapping:OMIM:900003"
+  ],
+  "crosswalk_mapping": {
+   "OMIM:900001": "MONDO:9000001",
+   "ORPHA:900002": "MONDO:9000001"
+  },
+  "default_assumed": [
+   {
+    "decision_id": "S05-T2",
+    "label": "DEFAULT_ASSUMED",
+    "setting": null,
+    "value": null
+   }
+  ],
+  "licence_status": "UNVERIFIED"
+ },
+ "3_sidecar": {
+  "annotated_absent": {
+   "OMIM:900001": [
+    "HP:0000707"
+   ]
+  },
+  "default_assumed": [
+   {
+    "decision_id": "SB5-D1",
+    "label": "DEFAULT_ASSUMED",
+    "setting": "iea_policy_local",
+    "value": "show_labelled"
+   },
+   {
+    "decision_id": "SB5-D1",
+    "label": "DEFAULT_ASSUMED",
+    "setting": "iea_policy_hosted",
+    "value": "exclude"
+   },
+   {
+    "decision_id": "SB5-D8",
+    "label": "DEFAULT_ASSUMED",
+    "setting": null,
+    "value": null
+   }
+  ],
+  "hosted": {
+   "counts": {
+    "dropped_bad_term": 1,
+    "dropped_malformed": 1,
+    "dropped_unknown_evidence": 0,
+    "dropped_unknown_source": 0,
+    "iea_rows_dropped": 5,
+    "kept": 6,
+    "not_rows": 1,
+    "other_aspects_skipped": 1,
+    "phenotype_rows": 13,
+    "rows_read": 15
+   },
+   "flags": [
+    "DROPPED:malformed",
+    "DROPPED:bad_term"
+   ],
+   "policy": "exclude"
+  },
+  "iea_effect": {
+   "DECIPHER": {
+    "median_with_iea": 1.0,
+    "median_without_iea": 1.0,
+    "n_diseases": 1.0,
+    "share_below_min_with_iea": 1.0,
+    "share_below_min_without_iea": 1.0
+   },
+   "OMIM": {
+    "median_with_iea": 3.0,
+    "median_without_iea": 1.0,
+    "n_diseases": 3.0,
+    "share_below_min_with_iea": 1.0,
+    "share_below_min_without_iea": 1.0
+   },
+   "ORPHA": {
+    "median_with_iea": 2.0,
+    "median_without_iea": 1.0,
+    "n_diseases": 1.0,
+    "share_below_min_with_iea": 1.0,
+    "share_below_min_without_iea": 1.0
+   }
+  },
+  "local": {
+   "counts": {
+    "dropped_bad_term": 1,
+    "dropped_malformed": 1,
+    "dropped_unknown_evidence": 0,
+    "dropped_unknown_source": 0,
+    "iea_rows_dropped": 0,
+    "kept": 10,
+    "not_rows": 1,
+    "other_aspects_skipped": 1,
+    "phenotype_rows": 13,
+    "rows_read": 15
+   },
+   "flags": [
+    "DROPPED:malformed",
+    "DROPPED:bad_term"
+   ],
+   "policy": "show_labelled"
+  }
+ },
+ "4_plan": {
+  "a2": {
+   "default_assumed": [
+    {
+     "decision_id": "S05-T8",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "n_resplits",
+     "value": 200
+    },
+    {
+     "decision_id": "S05-T8",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "alphas",
+     "value": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "decision_id": "S05-T8",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "delta",
+     "value": 0.1
+    },
+    {
+     "decision_id": "S05-T8",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "a2_pooled_risk_max",
+     "value": 0.12
+    },
+    {
+     "decision_id": "S05-T8",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "a2_exceed_share_max",
+     "value": 0.1
+    }
+   ],
+   "reasons": [
+    "the plan is SEALED_UNSIGNED, not SIGNED"
+   ],
+   "ship": "fail_closed"
+  },
+  "ledger_problems": [],
+  "plan_digest": "d419df50adf11dbc16614b2e817764f60bb4b518a8a5c99b98c21f6d715de86f",
+  "resplit": {
+   "alpha": 0.1,
+   "coverage": 0.106192,
+   "default_assumed": [
+    {
+     "decision_id": "S05-T8",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "n_resplits",
+     "value": 200
+    },
+    {
+     "decision_id": "S05-T8",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "alphas",
+     "value": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "decision_id": "S05-T8",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "delta",
+     "value": 0.1
+    },
+    {
+     "decision_id": "S05-T8",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "a2_pooled_risk_max",
+     "value": 0.12
+    },
+    {
+     "decision_id": "S05-T8",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "a2_exceed_share_max",
+     "value": 0.1
+    }
+   ],
+   "exceed_share": 0.031646,
+   "method": "binomial",
+   "n_answering": 158,
+   "n_exceeding": 5,
+   "n_resplits": 200,
+   "n_without_threshold": 42,
+   "pooled_answered": 12743,
+   "pooled_risk": 0.064271,
+   "pooled_wrong": 819,
+   "seed": 20261225
+  },
+  "status_after_seal": "SEALED_UNSIGNED",
+  "status_before_seal": "UNSEALED"
+ },
+ "5_wording": {
+  "default_assumed": [
+   {
+    "decision_id": "S05-T10",
+    "label": "DEFAULT_ASSUMED",
+    "setting": "append_vcf_ask",
+    "value": true
+   }
+  ],
+  "n_hit": 0,
+  "n_rows": 16,
+  "n_unreviewed": 16,
+  "probe_verdicts": [
+   "HIT",
+   "NEGATED_ONLY",
+   "CLEAR"
+  ]
+ },
+ "6_producers": {
+  "default_assumed": [
+   {
+    "decision_id": "SB5-D4",
+    "label": "DEFAULT_ASSUMED",
+    "setting": "ordering",
+    "value": "cost_class_then_gain"
+   }
+  ],
+  "gain_rows": [
+   {
+    "gain": 0.0726,
+    "gain_basis": "s05_bits",
+    "kind": "extra_hpo_terms",
+    "source": "5a"
+   },
+   {
+    "gain": 0.1322,
+    "gain_basis": "s05_bits",
+    "kind": "functional_assay",
+    "source": "6a"
+   },
+   {
+    "gain": null,
+    "gain_basis": null,
+    "kind": "intake_item",
+    "source": "S19"
+   },
+   {
+    "gain": null,
+    "gain_basis": null,
+    "kind": "rna_or_sv_analysis",
+    "source": "S05"
+   },
+   {
+    "gain": null,
+    "gain_basis": null,
+    "kind": "parental_genotypes",
+    "source": "S04"
+   },
+   {
+    "gain": null,
+    "gain_basis": null,
+    "kind": "rna_or_sv_analysis",
+    "source": "S07"
+   }
+  ],
+  "n_candidates": 2,
+  "order": [
+   "C-A",
+   "C-E"
+  ],
+  "ordering_setting": "cost_class_then_gain"
+ },
+ "7_looks": {
+  "alpha_spending": "not_built",
+  "default_assumed": [
+   {
+    "decision_id": "SB5-D7",
+    "label": "DEFAULT_ASSUMED",
+    "setting": "looks_policy",
+    "value": "count_and_warn"
+   }
+  ],
+  "n_looks": 2,
+  "n_reruns": 1,
+  "warning": "This case has been run 2 times. The error guarantee of S05 holds for one run, not across runs. The count is recorded; no correction for repeated looks is applied."
+ },
+ "8_intake": {
+  "assessments": [
+   {
+    "abstained": false,
+    "assay_id": "SYNTH-U1",
+    "code": null,
+    "direction": "PS3",
+    "strength": "Moderate"
+   },
+   {
+    "abstained": true,
+    "assay_id": "SYNTH-U2",
+    "code": "VARIANT_NOT_MAPPABLE",
+    "direction": null,
+    "strength": "none"
+   },
+   {
+    "abstained": true,
+    "assay_id": "SYNTH-U3",
+    "code": "VARIANT_NOT_MAPPABLE",
+    "direction": null,
+    "strength": "none"
+   }
+  ],
+  "default_assumed": [
+   {
+    "decision_id": "SB5-D5",
+    "label": "DEFAULT_ASSUMED",
+    "setting": "draft_lane",
+    "value": "pending_unconfirmed"
+   },
+   {
+    "decision_id": "SB5-D6",
+    "label": "DEFAULT_ASSUMED",
+    "setting": "mavedb_path",
+    "value": "upload"
+   }
+  ],
+  "flags": [],
+  "mapping": {
+   "SYNTH-U1": "exact",
+   "SYNTH-U2": "none",
+   "SYNTH-U3": "none"
+  },
+  "n_drafts": 1,
+  "pending": [
+   {
+    "citation_ref": "doi:10.0000/synth.0001",
+    "code": "PS3",
+    "confirmed": false,
+    "duplicate_of_4d": true,
+    "lane": "pending",
+    "strength": "Moderate",
+    "variant": "1-2000300-T-C"
+   }
+  ],
+  "stacked": {
+   "assay_ids": [
+    "SYNTH-U1"
+   ],
+   "direction": "PS3",
+   "flags": [],
+   "strength": "Moderate"
+  }
+ },
+ "9_snapshot": {
+  "choice": {
+   "default_assumed": [
+    {
+     "decision_id": "SB5-D6",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "mavedb_path",
+     "value": "upload"
+    }
+   ],
+   "mode": "approximate",
+   "reason": null,
+   "snapshot_date": "2026-06-01",
+   "snapshot_gap_days": 205
+  },
+  "default_assumed": [
+   {
+    "decision_id": "SB5-D6",
+    "label": "DEFAULT_ASSUMED",
+    "setting": "mavedb_path",
+    "value": "upload"
+   }
+  ],
+  "gate_default": {
+   "allowed": false,
+   "reasons": [
+    "SB5-D6 default is upload: snapshot lookups are off"
+   ]
+  },
+  "gate_snapshot_setting": {
+   "allowed": true,
+   "reasons": []
+  },
+  "lookup": {
+   "calibration_provenance": "thresholds typed in by the example author, not fitted",
+   "default_assumed": [
+    {
+     "decision_id": "SB5-D6",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "mavedb_path",
+     "value": "upload"
+    }
+   ],
+   "result": "abnormal",
+   "score": -1.2,
+   "set_id": "SYNTH-SET-0001",
+   "source_label": "snapshot value, not a live lookup",
+   "variant": "p.Arg123Cys"
+  }
+ },
+ "all_default_assumed": [
+  {
+   "decision_id": "S05-T1",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "propose_inseparable_reason",
+   "value": true
+  },
+  {
+   "decision_id": "S05-T2",
+   "label": "DEFAULT_ASSUMED",
+   "setting": null,
+   "value": null
+  },
+  {
+   "decision_id": "S05-T8",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "n_resplits",
+   "value": 200
+  },
+  {
+   "decision_id": "S05-T8",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "alphas",
+   "value": [
+    0.05,
+    0.1,
+    0.2
+   ]
+  },
+  {
+   "decision_id": "S05-T8",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "delta",
+   "value": 0.1
+  },
+  {
+   "decision_id": "S05-T8",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "a2_pooled_risk_max",
+   "value": 0.12
+  },
+  {
+   "decision_id": "S05-T8",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "a2_exceed_share_max",
+   "value": 0.1
+  },
+  {
+   "decision_id": "S05-T10",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "append_vcf_ask",
+   "value": true
+  },
+  {
+   "decision_id": "SB5-D1",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "iea_policy_local",
+   "value": "show_labelled"
+  },
+  {
+   "decision_id": "SB5-D1",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "iea_policy_hosted",
+   "value": "exclude"
+  },
+  {
+   "decision_id": "SB5-D2",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "gain_basis",
+   "value": "s05_bits"
+  },
+  {
+   "decision_id": "SB5-D3",
+   "label": "DEFAULT_ASSUMED",
+   "setting": null,
+   "value": null
+  },
+  {
+   "decision_id": "SB5-D4",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "ordering",
+   "value": "cost_class_then_gain"
+  },
+  {
+   "decision_id": "SB5-D5",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "draft_lane",
+   "value": "pending_unconfirmed"
+  },
+  {
+   "decision_id": "SB5-D6",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "mavedb_path",
+   "value": "upload"
+  },
+  {
+   "decision_id": "SB5-D7",
+   "label": "DEFAULT_ASSUMED",
+   "setting": "looks_policy",
+   "value": "count_and_warn"
+  },
+  {
+   "decision_id": "SB5-D8",
+   "label": "DEFAULT_ASSUMED",
+   "setting": null,
+   "value": null
+  }
+ ],
+ "case_id": "SYNTH-EXT-0001",
+ "research_use_only": true,
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}
