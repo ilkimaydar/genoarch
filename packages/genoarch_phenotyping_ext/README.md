@@ -12,9 +12,9 @@ harness, and a report of abstention by annotation depth.
 
 | Task | Status | Module | What it adds |
 | --- | --- | --- | --- |
-| S01-03 provenance stamping | BUILT (R12 had none: "`provenance` belongs to other tasks") | `provenance.py`, `models.py` | the stamp of S01 section 2, the as-of guard, the run as `genoarch_prov` events |
-| S01-05 1b module | PARTIAL_IN_R12: the `Normaliser` is BUILT_IN_R12 (dropped); the input side is built here | `inputs.py` | typed terms with `excluded` and `source` at confidence 1, the mixed text and terms rule, the confidence tables |
-| S01-12 marginalisation, latency benchmark | BUILT | `marginalise.py`, `bench.py`, `step1.py` | the `s1c` block with 50 seeded draws and `rank_stability`; a benchmark that takes its clock from the caller |
+| S01-03 provenance stamping | BUILT (R12 left the `provenance` block to other tasks, as its `models.py` says) | `provenance.py`, `models.py` | the stamp of S01 section 2, the as-of guard, the run as `genoarch_prov` events |
+| S01-05 1b module | BUILT (the remainder: R12 had the `Normaliser` core, BUILT_IN_R12; the input side is built here) | `inputs.py` | typed terms with `excluded` and `source` at confidence 1, the mixed text and terms rule, the confidence tables |
+| S01-12 marginalisation, latency benchmark | PARTIAL (wrapper and timing harness built; draw probabilities wait for S01-10; no browser latency measured) | `marginalise.py`, `bench.py`, `step1.py` | the `s1c` block with 50 seeded draws and `rank_stability`; a benchmark that takes its clock from the caller |
 | S01-14 selection export | BUILT | `export.py` | `selection_record` as an L1 ledger row, `next_evidence` as L4 items, the S05 phenotype input |
 | S01-15 as-of evaluation harness | BUILT, DEFAULT_ASSUMED (decision D38) | `asof_eval.py` | per-release and latest-release tables, with and without the overlap-absent subset |
 | S01-17 abstention by depth tertile | BUILT | `depth_report.py` | abstention rates by annotation-depth tertile and by source |
@@ -24,16 +24,17 @@ import and export (S01-04, built under SF4 task 6), the OMIM and licence decisio
 
 ## What this does not do
 
-* **No accuracy claim.** Every test uses the 6-disease fixture of the repository or stub runners written for the test. The one run on the shipped
-  index is the worked example below, and it shows an abstention. When ranking accuracy is mentioned anywhere, the strict pair stands beside the
-  headline: with the case's own paper in the index, disease top-1 0.613 and gene top-1 0.658; with it withheld (E0b, provisional AI-agent run),
-  disease top-1 0.232 (95% interval 0.175 to 0.284) and gene top-1 0.305.
+* **No accuracy claim.** The tests use the 6-disease fixture of the repository, stub runners written for the test and, for the worked example below,
+  the shipped index; none of them measures ranking accuracy, and the example shows an abstention. When ranking accuracy is mentioned anywhere, the
+  strict pair stands beside the headline: with the case's own paper in the index, disease top-1 0.613 and gene top-1 0.658; with it withheld (E0b,
+  provisional AI-agent run), disease top-1 0.232 (95% interval 0.175 to 0.284) and gene top-1 0.305.
 * **The term confidences are not calibrated.** Marginalisation draws each text term with probability equal to the `conf` of 1a, which is a bounded sum
   of fixed weights (genoarch_phenotyping README). Until the term-confidence calibrator (S01-10) exists, `rank_stability` is arithmetic on those scores.
 * **No guarantee is claimed.** The L1 row says `guarantee: none` unless the caller names the run that supports a stronger one; S01 section 4 says the
   marginal conformal guarantee does not hold given a proceed verdict, and whether the rule meets the selection-conditional conditions is UNVERIFIED.
-* **No server path.** `consent.send_text_to_server` is read and recorded; only the lexical path exists. The text is held in memory for the call and is
-  left out of every serialised form; the input digest holds its hash only.
+* **No server path.** `consent.send_text_to_server` is a required field of the input; it is validated and not acted on, because only the lexical path
+  exists (a test shows that `true` opens no server path). The text is held in memory for the call and is left out of every serialised form; the
+  input digest holds its hash only.
 * **Not measured here:** browser latency and the cost of 50-draw marginalisation in a browser (S01 section 9 lists them UNVERIFIED). The benchmark
   harness exists; a number from this machine would describe this machine under load, not the product.
 * **No release registry.** `ReleaseInfo` rows are handed in. Without them `releases_behind` is null and the as-of guard says `not_checked`.
@@ -58,15 +59,19 @@ Walk-through of the output:
 
 1. `provenance` is the stamp: ontology release `v2026-09-01`, annotation release `2026-09-02`, the SHA-256 of the shipped index (the same value as the S01
    worked example), engine `0.1.0`, the synthetic calibration run, the lexical matcher at rules version 1, as-of date `2026-12-23`, `releases_behind` 1
-   (one registry release is newer than the index and not after the as-of date). A test compares the block with the specification's example.
+   (one registry release is newer than the index and not after the as-of date). A test compares six fields (the two releases, the index digest, the
+   engine, the as-of date and `releases_behind`), the model names and the key order with the specification's example; the calibration run and the model
+   revision differ because they are synthetic here.
 2. `run` holds the section 6 extras: the lexical path, the as-of check (`checked`), the marginalisation settings (50 draws asked, 50 used, 5 uncertain
    terms, the derived seed) and the input digest.
 3. `s1a` found five terms in the text; the negated one (hearing impairment) is held for review, and `--accept HP:0000365` stands for a reviewer accepting it.
 4. `s1b` keeps four present terms, one excluded term and the onset term as metadata, and flags three terms as over-general (the specification's example
    shows no flags; the phenotyping report lists this difference).
 5. `s1c` is the ranking averaged over the draws. The posteriors are flat (top-1 posterior 0.002161), `rank_stability` is 0.58, and the open-world test
-   found the phenotypes no better than random sets (`abstain: true`). The next findings come from the whole-profile run.
-6. `s1d` abstains with `SET_EMPTY`: no disease reaches the confidence the synthetic calibration asks for. Its message names three findings to examine.
+   reports `abstain: true` (p 0.584, z 3.344468): the profile is not set apart from random phenotype sets. The next findings come from the
+   whole-profile run.
+6. `s1d` abstains with `SET_EMPTY`: the conformal set at alpha 0.1 holds no disease (size 0, stratum `text|n4-6|mid`). Its message names three findings
+   to examine.
 7. `export.l1_row` spends no budget and claims no guarantee (an abstention); `export.l4_items` are the three findings as L4 items.
 
 Python use, through the same functions:
@@ -127,5 +132,6 @@ From the repository root, with the dev requirements installed (they include `hyp
     python -m pytest -q -p no:cacheprovider packages/genoarch_phenotyping_ext
 
 Tests refuse network access unless `GENOARCH_ALLOW_NETWORK=1` (none needs it). Tests that need the shipped index skip when it is not built.
-`GENOARCH_SPEC_DIR` (the plan folder) enables one more test, that the copy of the specification's example has not drifted. To regenerate the golden file
+`GENOARCH_SPEC_DIR` (the folder that holds the stage specifications and their `S01_examples` folder) enables one more test, that the copy of the
+specification's example has not drifted. To regenerate the golden file
 after an approved change in behaviour, rerun the command above with `> packages/genoarch_phenotyping_ext/examples/golden_output.json` and review the diff.
