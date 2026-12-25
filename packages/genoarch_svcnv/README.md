@@ -110,7 +110,7 @@ normalisation, `convert_to_abstention`), `genoarch_prov` (`ProvenanceLog`, `veri
 
 | Task | Status | Reason |
 | --- | --- | --- |
-| S20-01 | PARTIAL | event id, typed models, strict input validation and fixtures from `S20_examples/`; no JSON Schema files are shipped |
+| S20-01 | BUILT | event id, typed models, strict input validation, fixtures from `S20_examples/` and two JSON Schema files in `schemas/` (IMP88; edited, unverified): `s20_input.schema.json` restates `S20Input.from_dict`, `s20_output.schema.json` names the required output fields and types the event, abstention and ledger items; `tests/test_json_schemas.py` pins both to the code constants and needs `jsonschema` (skipped when it is absent). An identifier-shaped case id or citation and a repeated file name are not expressible in a schema and stay checks of `from_dict`; the output schema stays open at the top level and inside `dosage`, `sections` and `points_to` |
 | S20-02 | PARTIAL | build from header lengths only (`verified: false`, `tier_cap: B`) and a local `S02Sex`; no S02 routing, `counts.sv` or `permits` edit |
 | S20-03 | NOT BUILT | contract edits to S03 to S06 are owner decision D-S20-6; those step packages do not exist here |
 | S20-04 | BUILT | VCF and BED or TSV parsers, intervals, breakend pairing, seeded fuzz tests |
@@ -132,7 +132,7 @@ normalisation, `convert_to_abstention`), `genoarch_prov` (`ProvenanceLog`, `veri
 | Where | Spec wording | Here |
 | --- | --- | --- |
 | `S20_worked_example.synthetic.json`, `output.handoffs.to_S03` vs S20 §2 | a single sentence string | a list of objects (`event`, `variant`, `gene`, `from_model`, `relabel`, `flag`) |
-| same file, `input.pedigree` vs S20 §2 `pedigree?: PED` | prose: "trio; proband affected, ..." | a roles map to sample names (shim) |
+| same file, `input.pedigree` vs S20 §2 `pedigree?: PED` | prose: "trio; proband affected, ..." | a roles map to sample names (shim); the input schema and `from_dict` both refuse the prose form (`tests/test_json_schemas.py`) |
 | same file, `abstentions[].resolves_with[].action` vs `genoarch_schema.ResolveWith` | free text | a lower-case token plus `text`; the platform's closed token list was not read (UNVERIFIED) |
 | S20 §5 abstention table vs a file set that yields no call | four codes, none for an empty result | `NO_CALLS` with the A10 reason `no_evidence_found` (a PICK, UNVERIFIED as a decision, VER11-013): header-only, all-dropped or only unbuilt kinds give verdict `abstained`, not `partial` |
 | same file, `risk_ledger.stratum` | one string | `strata`, a list with an event count each, because a run holds several strata |

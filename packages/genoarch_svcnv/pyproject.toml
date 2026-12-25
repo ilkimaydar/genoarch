@@ -12,7 +12,7 @@ dependencies = ["pydantic>=2.5", "genoarch-schema>=0.1.0", "genoarch-interop>=0.
 
 [project.optional-dependencies]
 # tests only; the floors are the major versions the tests ran with
-test = ["pytest>=8", "hypothesis>=6"]
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
 
 [tool.setuptools.packages.find]
 include = ["genoarch_svcnv*"]
