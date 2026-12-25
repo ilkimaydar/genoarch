@@ -1,0 +1,60 @@
+{
+  "_label": "SYNTHETIC EXAMPLE for the S08 spec. Run R1 on 2026-11-06 after a watch fired: the cascade now answers and the delta report names the release that did it. Invented pins and hashes.",
+  "status": "ANSWERED",
+  "cascade_status": "ANSWERED",
+  "abstention": null,
+  "exports": {},
+  "dossier": {
+    "gene_symbol": "SYNTHG1",
+    "label": "Informal evidence inventory. Not a ClinGen classification. No points, no tier.",
+    "counts": {
+      "case_level": 1,
+      "segregation": 0,
+      "case_control": 0,
+      "function": 0,
+      "functional_alteration": 0,
+      "model_or_rescue": 0,
+      "context": 1
+    },
+    "items": [
+      {"category": "case_level", "evidence_edge_id": "prov_event:2001", "pin_id": null,
+       "note": "Rare variant in the proband that passes the S03 filters (placeholder)."},
+      {"category": "context", "evidence_edge_id": "prov_event:2002", "pin_id": null,
+       "note": "S06 verdict plausible: expressed in an affected tissue (placeholder)."}
+    ],
+    "novel_at": "2026-11-06",
+    "novelty_checks": [
+      {"resource": "hpo_genes_to_disease", "pin_id": 44, "gene_absent": true},
+      {"resource": "clinvar", "pin_id": 57, "gene_absent": false},
+      {"resource": "gencc", "pin_id": 60, "gene_absent": true}
+    ],
+    "gaps": [
+      "Gene is no longer novel in ClinVar at the new pin: the case moves back to S05 reporting.",
+      "No segregation data: parents not sequenced."
+    ]
+  },
+  "watch_id": "watch_SYN_0001",
+  "delta": {
+    "run_from": "run_SYN_0001_R0",
+    "run_to": "run_SYN_0001_R1",
+    "transition": "abstain_to_answer",
+    "changed": [
+      {"resource": "hpo", "from_pin": 41, "to_pin": 44, "published_at": "2026-09-03"},
+      {"resource": "clinvar", "from_pin": 52, "to_pin": 57, "published_at": "2026-11-05"}
+    ],
+    "minimal_sets": [[57]],
+    "necessary_pins": [57],
+    "chronological_flip_pin": 57,
+    "method": "exhaustive",
+    "code_only_replay": "same",
+    "unattributable": [],
+    "integrity": "reproduced"
+  },
+  "pins": [
+    {"pin_id": 44, "resource": "hpo", "version_label": "v2026-09-01", "published_at": "2026-09-03", "date_quality": "release"},
+    {"pin_id": 57, "resource": "clinvar", "version_label": "2026-11-05", "published_at": "2026-11-05", "date_quality": "release"},
+    {"pin_id": 60, "resource": "gencc", "version_label": "file-2026-09-14", "published_at": "2026-09-14", "date_quality": "observed"}
+  ],
+  "knowledge_asof": null,
+  "output_hash": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+}

@@ -1,0 +1,26 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SB7 row 8h. Proposals are suggestions; no run was started. Ranked as of 2026-12-13, before the consent withdrawal.",
+ "status": "ANSWERED",
+ "cascade_status": "ANSWERED",
+ "abstention": null,
+ "log_counts": {
+  "logged": 9,
+  "duplicates_ignored": 1,
+  "ignored_after_disarm": 1
+ },
+ "proposals_as_of": "2026-12-13",
+ "proposals": [{"proposal_id": "pr_1", "case_id": "SYN-0001", "rank": 1, "restart_stage": "S01", "class": 1, "state": "open"}, {"proposal_id": "pr_2", "case_id": "SYN-0002", "rank": 2, "restart_stage": "S03", "class": 3, "state": "open"}, {"proposal_id": "pr_3", "case_id": "SYN-0003", "rank": 3, "restart_stage": "S04", "class": 4, "state": "open"}, {"proposal_id": "pr_4", "case_id": "SYN-0004", "rank": 4, "restart_stage": "S03", "class": 5, "state": "open"}],
+ "after_withdrawal": {
+  "SYN-0001": {
+   "armed": false,
+   "proposal_state": "expired",
+   "reason": "consent_withdrawn"
+  }
+ },
+ "digest": {
+  "SYN-0001": [{"iso_week": "2026-W47", "event_kinds": ["phenotype_update"]}, {"iso_week": "2026-W49", "event_kinds": ["release_pin", "reclassification", "retraction_or_correction"]}, {"iso_week": "2026-W50", "event_kinds": ["method_version", "pedigree_change"]}]
+ },
+ "pins": [{"pin_id": 58, "resource": "clinvar", "version_label": "2026-12-01", "published_at": "2026-12-02", "date_quality": "release"}],
+ "knowledge_asof": null,
+ "output_hash": "sha256:2921d1c6a1a11125efc1512456567cba957dc85a0ace7e137b454a6460f5018a"
+}

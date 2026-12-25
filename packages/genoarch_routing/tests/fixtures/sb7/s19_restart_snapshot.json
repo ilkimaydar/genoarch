@@ -1,0 +1,4 @@
+{
+  "_label": "SNAPSHOT of three restart-stage mappings read from the S19 specification on 2026-12-23; used only when that file is not beside this folder",
+  "table": {"ELAPSED_OVER_1Y": "S03", "PHENOTYPE_UPDATED_SINCE_TEST": "S01", "VARIANTS_REPORTED": "S04"}
+}

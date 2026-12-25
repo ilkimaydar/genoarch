@@ -1,0 +1,29 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SB7 row 8e. Twelve invented trios: the test abstains and a descriptive recurrence list is shown instead. No p-values.",
+ "status": "ABSTAINED",
+ "abstention": {
+  "reason": "cohort_too_small",
+  "detail": "11 families after the consent filter; the test needs at least 30. No gene-level result is shown.",
+  "statistic": {
+   "families": 11.0,
+   "min_families": 30.0
+  },
+  "next_action": "Add families, or pool through a consented route.",
+  "resolves_with": "more_families"
+ },
+ "cohort": {
+  "families_in": 11,
+  "excluded": {
+   "no_linkage": 1
+  },
+  "syn_ratio": null
+ },
+ "genes": [],
+ "recurrence": [{"gene_symbol": "SYNTHG1", "families": 3}, {"gene_symbol": "SYNTHG6", "families": 2}],
+ "recurrence_label": "Descriptive only. No test was run.",
+ "summary_export": [],
+ "handoff_8a": [],
+ "pins": [],
+ "knowledge_asof": null,
+ "output_hash": "sha256:6c356094a13235435321165dee7bfa9ab8abfe0adf7112fc68c98de95d0375cd"
+}

@@ -1,0 +1,24 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SB7 row 8g. Worksheet rows in rank order. Drafts are text for a person to copy; nothing was sent.",
+ "status": "ANSWERED",
+ "cascade_status": "ANSWERED",
+ "abstention": null,
+ "rows": [{"match_id": "m1", "node": "SYN-NODE-A", "tier": 1, "percentile": 96, "node_score": {"value": 0.91, "note": "node-specific, not a probability"}, "missing": [], "duplicate_of": null}, {"match_id": "m2", "node": "SYN-NODE-A", "tier": 2, "percentile": 71, "node_score": {"value": 0.64, "note": "node-specific, not a probability"}, "missing": [], "duplicate_of": null}, {"match_id": "m5", "node": "SYN-NODE-B", "tier": 2, "percentile": 71, "node_score": {"value": 0.66, "note": "node-specific, not a probability"}, "missing": [], "duplicate_of": "m2"}, {"match_id": "m3", "node": "SYN-NODE-B", "tier": 3, "percentile": null, "node_score": {"value": 0.58, "note": "node-specific, not a probability"}, "missing": ["phenotype", "inheritance", "variant"], "duplicate_of": null}, {"match_id": "m4", "node": "SYN-NODE-B", "tier": 4, "percentile": 40, "node_score": {"value": 0.55, "note": "node-specific, not a probability"}, "missing": [], "duplicate_of": null}],
+ "row_abstentions": {
+  "m3": {
+   "reason": "insufficient_detail",
+   "detail": "Not enough detail to rank this match. Missing: phenotype, inheritance, variant.",
+   "statistic": {
+    "missing_fields": 3.0
+   },
+   "next_action": "Ask the sender for them.",
+   "resolves_with": "sender_detail"
+  }
+ },
+ "drafts": [{"match_id": "m1", "template_id": "t_followup_basic", "beyond_export": []}, {"match_id": "m3", "template_id": "t_ask_phenotype", "beyond_export": []}],
+ "outcome_log": [{"gene_symbol": "SYNTHG1", "matches": 3, "followed_up": 1, "collaboration": 0}, {"gene_symbol": "SYNTHG2", "matches": 1, "followed_up": 1, "collaboration": 0}],
+ "outbound_calls": 0,
+ "pins": [{"pin_id": 44, "resource": "hpo", "version_label": "v2026-09-01", "published_at": "2026-09-03", "date_quality": "release"}],
+ "knowledge_asof": null,
+ "output_hash": "sha256:0948dce3c9c6dd47c178167012300f27fbed7109dc7cc773877e48ee047c39cb"
+}

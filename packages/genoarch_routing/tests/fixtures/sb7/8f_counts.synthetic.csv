@@ -1,0 +1,10 @@
+dimension,value,solved,unsolved,in_progress,other_final,not_reported
+case_type,trio_exome,<5,5,<5,0,<5
+case_type,singleton_exome,<5,<5,0,<5,<5
+case_type,trio_genome,<5,0,<5,0,0
+client_label,client_A,<5,<5,<5,<5,<5
+client_label,client_B,<5,<5,<5,0,<5
+route,step_4,<5,NA,NA,NA,NA
+route,8c,<5,NA,NA,NA,NA
+route,8a,<5,NA,NA,NA,NA
+route,step_5,<5,NA,NA,NA,NA
