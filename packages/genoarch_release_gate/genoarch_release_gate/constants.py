@@ -39,8 +39,9 @@ class GateSettings:
     r1_without_test: str = "no_row_without_test"
 
     def __post_init__(self) -> None:
-        if self.min_approvers < 1:
-            raise ValueError("min_approvers must be at least 1")
+        # VER20-17: a bool is an int in Python (True would mean one approver), and a float or text is not a count of people either.
+        if isinstance(self.min_approvers, bool) or not isinstance(self.min_approvers, int) or self.min_approvers < 1:
+            raise ValueError("min_approvers must be a whole number of at least 1")
         if self.accuracy_before_e0b not in ACCURACY_POLICIES:
             raise ValueError("accuracy_before_e0b is one of: " + ", ".join(ACCURACY_POLICIES))
         if self.reference_date_rule not in REFERENCE_DATE_RULES:
