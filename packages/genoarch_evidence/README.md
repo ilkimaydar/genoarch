@@ -198,6 +198,9 @@ It does not fetch anything (no network, no service call); it does not run a pred
 issue a firm tier without a validated table; it does not assert any criterion that needs a person's judgement; it is not a clinical classification and is not
 validated for use in care. Not built from the backlog: S4-05, S4-06, S4-07 (clients and workers), S4-11 (CSpec client), the AT18 strength tree, PS1 and PM5, the v1 value-of-information engine.
 
+The text of `vep.hgvsc`, `vep.hgvsp` and `vep.mane_select` is data: it is copied unchanged into `variants[].hgvs` and nowhere else, and this package does not check its
+shape (review VER12-022). A consumer shows it in a data field, never as prose or as a message.
+
 ## Owner decisions
 
 O1 (S04 3.1): whether charging credits or persisting class D-derived points makes a run commercial; the gate follows the default (no credits on `academic_nc`).
