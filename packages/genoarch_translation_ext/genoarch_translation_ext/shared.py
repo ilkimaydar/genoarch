@@ -43,11 +43,13 @@ def _escape_part(part: str) -> str:
 
 
 def item_key(stage: str, subject: str, predicate: str, obj: str | Sequence[str], source: str) -> str:
-    """SL08 item key: sha256 of `stage|subject|predicate|object|source`. No pin, value or label enters it, so a re-run keeps its key. A part that holds a
-    pipe or a backslash is escaped first (VER14-F21); `obj` may be a sequence of parts that the recipe joins itself. The copy in genoarch_translation
-    uses the same recipe."""
-    object_part = _escape_part(obj) if isinstance(obj, str) else "|".join(_escape_part(part) for part in obj)
-    return sha_text("|".join([_escape_part(stage), _escape_part(subject), _escape_part(predicate), object_part, _escape_part(source)]))
+    """SL08 item key: sha256 of `stage|subject|predicate|object|source`. No pin, value or label enters it, so a re-run keeps its key. Parts without a pipe
+    give the plain join, as they always did (a backslash alone changes nothing); when any part holds a pipe, every part is escaped first (VER14-F21).
+    `obj` may be a sequence of parts that the recipe joins itself. The copy in genoarch_translation uses the same recipe."""
+    parts = [stage, subject, predicate, *([obj] if isinstance(obj, str) else obj), source]
+    if any("|" in part for part in parts):
+        parts = [_escape_part(part) for part in parts]
+    return sha_text("|".join(parts))
 
 
 # ------------------------------------------------------------------ text normalisation

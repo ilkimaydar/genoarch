@@ -185,13 +185,15 @@ def test_item_keys_of_two_different_part_lists_never_meet_even_when_a_part_holds
     assert all(len(pairs) == 1 for pairs in keys.values()) and len(keys) == len(alphabet) ** 2
 
 
-def test_an_item_key_without_the_separator_or_the_escape_character_is_still_the_digest_of_the_plain_join():
+def test_an_item_key_without_a_pipe_is_still_the_digest_of_the_plain_join_even_with_a_backslash():
     import hashlib
 
     assert item_key("S15f", "SYNTH:D1", "funding:opportunity", "RFA-XX-25-001", "grants.gov") == (
         "sha256:" + hashlib.sha256(b"S15f|SYNTH:D1|funding:opportunity|RFA-XX-25-001|grants.gov").hexdigest()
     )
-    # the escaped form is fixed by value so that the sibling package, which keeps its own copy, can be held to the same recipe
+    # a backslash alone changes nothing: other packages keep copies of the recipe that take a backslash as it is, so the keys must still agree
+    assert item_key("S15n", "reg", "c\\d", "e\\", "f") == "sha256:" + hashlib.sha256(b"S15n|reg|c\\d|e\\|f").hexdigest()
+    # the escaped form (a pipe somewhere, so every part is escaped) is fixed by value, so the sibling package can be held to the same recipe
     assert item_key("S15n", "reg", "a|b", "c\\d", "e") == "sha256:" + hashlib.sha256(b"S15n|reg|a\\|b|c\\\\d|e").hexdigest()
     # a composite object (15b: normalised measure, then time frame) is joined by the recipe itself; a pipe inside one part cannot pass for that join
     assert item_key("S15b", "N1", "outcome:primary", ("m", "t"), "ctgov") == digest("S15b|N1|outcome:primary|m|t|ctgov")

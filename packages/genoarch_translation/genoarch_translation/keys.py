@@ -47,11 +47,14 @@ def _escape_part(part: str) -> str:
 
 
 def item_key(stage: str, subject: str, predicate: str, obj: Union[str, Sequence[str]], source: str) -> str:
-    """The SL08 item key: a digest of ``stage|subject|predicate|object|source`` (no pin, value or label). A part that holds a pipe or a backslash is
-    escaped first (VER14-F21), so every part list has its own key; a part without either gives the plain join. ``obj`` may be a sequence of parts that the
-    recipe joins itself (15b: normalised measure, then time frame). The sibling copy in genoarch_translation_ext must use the same recipe."""
-    object_part = _escape_part(obj) if isinstance(obj, str) else "|".join(_escape_part(part) for part in obj)
-    return digest("|".join([_escape_part(stage), _escape_part(subject), _escape_part(predicate), object_part, _escape_part(source)]))
+    """The SL08 item key: a digest of ``stage|subject|predicate|object|source`` (no pin, value or label). Parts without a pipe give the plain join, as they
+    always did (a backslash alone changes nothing, so a copy of the recipe elsewhere still agrees). When any part holds a pipe, every part is escaped first
+    (VER14-F21), so ("a|b", "c") and ("a", "b|c") no longer share a key. ``obj`` may be a sequence of parts that the recipe joins itself (15b: normalised
+    measure, then time frame). The sibling copy in genoarch_translation_ext must use the same recipe."""
+    parts = [stage, subject, predicate, *([obj] if isinstance(obj, str) else obj), source]
+    if any("|" in part for part in parts):
+        parts = [_escape_part(part) for part in parts]
+    return digest("|".join(parts))
 
 
 def item_hash(item: Any) -> str:

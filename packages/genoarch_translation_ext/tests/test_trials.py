@@ -308,6 +308,7 @@ def test_item_keys_of_two_different_part_lists_never_meet_even_when_a_part_holds
     assert T.item_key("S15f", "SYNTH:D1", "funding:opportunity", "RFA-XX-25-001", "grants.gov") == (
         "sha256:" + hashlib.sha256(b"S15f|SYNTH:D1|funding:opportunity|RFA-XX-25-001|grants.gov").hexdigest()
     )
-    assert T.item_key("S15n", "reg", "a|b", "c\\d", "e") == "sha256:" + hashlib.sha256(b"S15n|reg|a\\|b|c\\\\d|e").hexdigest()
+    assert T.item_key("S15n", "reg", "c\\d", "e\\", "f") == "sha256:" + hashlib.sha256(b"S15n|reg|c\\d|e\\|f").hexdigest()  # a backslash alone changes nothing
+    assert T.item_key("S15n", "reg", "a|b", "c\\d", "e") == "sha256:" + hashlib.sha256(b"S15n|reg|a\\|b|c\\\\d|e").hexdigest()  # a pipe: every part escaped
     assert T.item_key("S15b", "N1", "outcome:primary", ("m", "t"), "ctgov") == "sha256:" + hashlib.sha256(b"S15b|N1|outcome:primary|m|t|ctgov").hexdigest()
     assert T.item_key("S15b", "N1", "outcome:primary", ("m", "t"), "ctgov") != T.item_key("S15b", "N1", "outcome:primary", "m|t", "ctgov")
