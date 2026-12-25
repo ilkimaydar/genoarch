@@ -1,0 +1,31 @@
+{
+  "example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+  "note": "17e. Invented stages, numbers and sources. No figure here describes a real step. The strict-pair rule (project decision D-130) is exercised on invented values.",
+  "release_id": "rel-synth-0.1",
+  "registry": {
+    "SYN1": {"stage_version": "0.3.0", "registry_sha256_input": "synthetic-registry-row-syn1", "intended_use_id": "IU-RANK", "inputs": ["terms"], "pins": [{"resource_id": "HPO", "release_id": "2026-09-01", "released_at": "2026-09-01", "sha256_12": "a1b2c3d4e5f6"}], "release_class": "R1", "failure_class_ids": ["FC-SYN-1", "FC-SYN-2"], "limit_ids": ["AL-SYN-1"]},
+    "SYN2": {"stage_version": "0.1.0", "registry_sha256_input": "synthetic-registry-row-syn2", "intended_use_id": "IU-RETRIEVE", "inputs": ["gene_id"], "pins": [], "release_class": "R1", "failure_class_ids": [], "limit_ids": ["AL-SYN-2"]},
+    "SYN3": {"stage_version": "0.1.0", "registry_sha256_input": "synthetic-registry-row-syn3", "intended_use_id": "IU-RETRIEVE", "inputs": ["gene_id"], "pins": [], "release_class": "R1", "failure_class_ids": ["FC-SYN-3"], "limit_ids": ["AL-SYN-2"]}
+  },
+  "texts": {
+    "IU-RANK": "Ranks invented candidates from invented terms for hypothesis generation.",
+    "IU-RETRIEVE": "Retrieves invented public records for a gene identifier.",
+    "FC-SYN-1": "Cases with very few terms are ranked from little evidence.",
+    "FC-SYN-2": "A case whose source paper is in the index is ranked more easily than a new one.",
+    "FC-SYN-3": "Genes with no public record return nothing.",
+    "AL-SYN-1": "Not validated for cases outside the invented test population.",
+    "AL-SYN-2": "Reads public records only; says nothing about a person."
+  },
+  "gate_rows": [
+    {"criterion_id": "SYN1-A1", "stage": "SYN1", "status": "PASS", "metric": "top-1 rate", "kind": "headline", "value": 0.5, "set_id": "SET-SYN-A", "set_date": "2026-12-01", "label_type": "latest_release", "leakage_record_id": "LR-1"},
+    {"criterion_id": "SYN1-A1S", "stage": "SYN1", "status": "PASS", "metric": "top-1 rate", "kind": "strict", "value": 0.2, "set_id": "SET-SYN-A", "set_date": "2026-12-01", "label_type": "latest_release", "leakage_record_id": "LR-1"},
+    {"criterion_id": "SYN1-A2", "stage": "SYN1", "status": "PASS", "metric": "gene top-1 rate", "kind": "headline", "value": 0.6, "set_id": "SET-SYN-A", "set_date": "2026-12-01", "label_type": "latest_release", "leakage_record_id": null},
+    {"criterion_id": "SYN1-A3", "stage": "SYN1", "status": "NOT_RUN", "metric": "as-of top-1 rate", "kind": "asof", "value": null, "set_id": null, "set_date": null, "label_type": "as_of", "leakage_record_id": null, "reason_code": "NOT_RUN"},
+    {"criterion_id": "SYN1-A4", "stage": "SYN1", "status": "PASS", "metric": "disease top-1 rate", "kind": "headline", "value": 0.7, "set_id": "SET-SYN-A", "set_date": "2026-12-01", "label_type": "latest_release", "leakage_record_id": "LR-1"},
+    {"criterion_id": "SYN3-B1", "stage": "SYN3", "status": "PASS", "metric": "records found", "kind": "count", "value": 12, "set_id": "SET-SYN-B", "set_date": "2026-12-02", "label_type": "as_of", "leakage_record_id": "LR-2"}
+  ],
+  "leakage_records": {
+    "LR-1": {"strata_present": true, "overlap_pct": 70.0, "unit": "case", "label_type": "latest_release"},
+    "LR-2": {"strata_present": true, "overlap_pct": 0.0, "unit": "gene", "label_type": "as_of"}
+  }
+}

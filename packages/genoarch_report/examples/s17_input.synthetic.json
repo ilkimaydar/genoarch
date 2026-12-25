@@ -1,0 +1,574 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for the S17 spec. Invented genes (GENE_A to GENE_C), placeholder coordinates and accessions, invented numbers, hashes and reviewers. Not a real case. No validator, database or person was involved.",
+ "case_id": "SYNTH-CASE-0001",
+ "run_id": "SYNTH-RUN-0001",
+ "profile": "phase_a",
+ "knowledge_asof": "2026-12-23",
+ "assembled_at": "2026-12-23T12:00:00Z",
+ "config": {
+  "allow_causative": false,
+  "require_second_reviewer": false,
+  "secondary_findings": "not_sought"
+ },
+ "pins": [
+  {
+   "pin_id": 41,
+   "resource": "hpo",
+   "version_label": "v2026-09-01",
+   "published_at": "2026-09-01",
+   "retrieved_at": "2026-12-01",
+   "date_quality": "exact",
+   "licence_class": "B",
+   "attribution_req": "Human Phenotype Ontology, release v2026-09-01 (synthetic attribution string)"
+  },
+  {
+   "pin_id": 52,
+   "resource": "clinvar",
+   "version_label": "2026-11 monthly release (synthetic label)",
+   "published_at": "2026-11-02",
+   "retrieved_at": "2026-12-01",
+   "date_quality": "exact",
+   "licence_class": "B",
+   "attribution_req": "ClinVar, NCBI (synthetic attribution string)"
+  }
+ ],
+ "envelopes": [
+  {
+   "stage": "S01",
+   "status": "SUCCEEDED",
+   "research_use_only": true,
+   "abstentions": [],
+   "risk_ledger": {
+    "stage": "S01",
+    "guarantee": "none",
+    "stratum": null,
+    "n_cal": null,
+    "alpha_spent": null
+   },
+   "pins": [
+    41
+   ],
+   "prov_events": [
+    1001
+   ],
+   "model_version": "phenotype-ranker 0.1.0-spec (synthetic)",
+   "payload": {
+    "n_hpo_terms": 5
+   }
+  },
+  {
+   "stage": "S02",
+   "status": "SUCCEEDED",
+   "research_use_only": true,
+   "abstentions": [],
+   "risk_ledger": {
+    "stage": "S02",
+    "guarantee": "none",
+    "stratum": null,
+    "n_cal": null,
+    "alpha_spent": null
+   },
+   "pins": [],
+   "prov_events": [
+    1101
+   ],
+   "model_version": null,
+   "payload": {
+    "qc": "passed (synthetic)"
+   }
+  },
+  {
+   "stage": "S03",
+   "status": "SUCCEEDED",
+   "research_use_only": true,
+   "abstentions": [],
+   "risk_ledger": {
+    "stage": "S03",
+    "guarantee": "none",
+    "stratum": null,
+    "n_cal": null,
+    "alpha_spent": null
+   },
+   "pins": [
+    52
+   ],
+   "prov_events": [
+    1201
+   ],
+   "model_version": null,
+   "payload": {
+    "n_retained": 3
+   }
+  },
+  {
+   "stage": "S04",
+   "status": "SUCCEEDED",
+   "research_use_only": true,
+   "abstentions": [],
+   "risk_ledger": {
+    "stage": "S04",
+    "guarantee": "none",
+    "stratum": null,
+    "n_cal": null,
+    "alpha_spent": null
+   },
+   "pins": [
+    52
+   ],
+   "prov_events": [
+    2001,
+    2002,
+    2003
+   ],
+   "model_version": "points ruleset tavtigian2020_points v1 (synthetic)",
+   "payload": {
+    "verdict": "complete",
+    "variants": [
+     {
+      "id": "1-1000100-G-A",
+      "gene": "GENE_A",
+      "hgvs": {
+       "transcript": "NM_SYNTH0001.1",
+       "c": "c.100G>A",
+       "p": "p.Gly34Arg"
+      },
+      "evidence": [
+       {
+        "code": "PM2",
+        "status": "met"
+       },
+       {
+        "code": "PP3",
+        "status": "met"
+       }
+      ],
+      "points": {
+       "pathogenic": 4,
+       "benign": 0,
+       "total": 4
+      },
+      "call": {
+       "points_tier": "VUS",
+       "tier": "VUS",
+       "status": "issued"
+      }
+     },
+     {
+      "id": "2-2000200-C-T",
+      "gene": "GENE_B",
+      "hgvs": {
+       "transcript": "NM_SYNTH0002.1",
+       "c": "c.250C>T",
+       "p": "p.Arg84Cys"
+      },
+      "evidence": [
+       {
+        "code": "PM2",
+        "status": "met"
+       },
+       {
+        "code": "PP3",
+        "status": "met"
+       },
+       {
+        "code": "PS2",
+        "status": "met"
+       }
+      ],
+      "points": {
+       "pathogenic": 7,
+       "benign": 0,
+       "total": 7
+      },
+      "call": {
+       "points_tier": "LP",
+       "tier": "LP",
+       "status": "issued"
+      }
+     },
+     {
+      "id": "1-1000900-T-C",
+      "gene": "GENE_A",
+      "hgvs": {
+       "transcript": "NM_SYNTH0001.1",
+       "c": "c.900T>C",
+       "p": "p.Leu300Pro"
+      },
+      "evidence": [
+       {
+        "code": "PM2",
+        "status": "met"
+       }
+      ],
+      "points": {
+       "pathogenic": 2,
+       "benign": 0,
+       "total": 2
+      },
+      "call": {
+       "points_tier": "VUS",
+       "tier": "VUS",
+       "status": "issued"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "stage": "S05",
+   "status": "SUCCEEDED",
+   "research_use_only": true,
+   "abstentions": [],
+   "risk_ledger": {
+    "stage": "S05",
+    "guarantee": "marginal",
+    "stratum": "SYNTH-stratum",
+    "n_cal": 500,
+    "alpha_spent": 0.0
+   },
+   "pins": [
+    41,
+    52
+   ],
+   "prov_events": [
+    3001,
+    3002,
+    3003
+   ],
+   "model_version": "reconcile 0.1.0-spec (no trained weights)",
+   "payload": {
+    "mode": "phenotype_and_genotype",
+    "hypotheses": [
+     {
+      "rank": 1,
+      "disease_id": "SYNTH:0001",
+      "gene_symbol": "GENE_A",
+      "variants": [
+       "1-1000100-G-A",
+       "1-1000900-T-C"
+      ],
+      "posterior": 0.86,
+      "evidence_ids": [
+       "prov_event:3001",
+       "prov_event:3002"
+      ]
+     },
+     {
+      "rank": 2,
+      "disease_id": "SYNTH:0002",
+      "gene_symbol": "GENE_B",
+      "variants": [
+       "2-2000200-C-T"
+      ],
+      "posterior": 0.08,
+      "evidence_ids": [
+       "prov_event:3001",
+       "prov_event:3003"
+      ]
+     },
+     {
+      "rank": 3,
+      "disease_id": "SYNTH:0003",
+      "gene_symbol": "GENE_C",
+      "variants": [],
+      "posterior": 0.03,
+      "evidence_ids": [
+       "prov_event:3001"
+      ]
+     }
+    ],
+    "nota_mass": 0.03,
+    "gate": {
+     "answered": true,
+     "confidence": 0.86,
+     "margin": 0.78,
+     "threshold": 0.78,
+     "target_risk": 0.1,
+     "calibration_id": "SYNTH-CAL-0001",
+     "withheld_because": null
+    },
+    "next_evidence": [
+     {
+      "kind": "parental_genotypes",
+      "source": "S04",
+      "target_ranks": [
+       1
+      ],
+      "detail": "Parental genotypes would show whether the rank-1 variant is de novo (S04 resolving test).",
+      "gain": 0.22
+     }
+    ],
+    "carry_forward": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "stage": "S06",
+   "status": "SUCCEEDED",
+   "research_use_only": true,
+   "abstentions": [],
+   "risk_ledger": {
+    "stage": "S06",
+    "guarantee": "none",
+    "stratum": null,
+    "n_cal": null,
+    "alpha_spent": null
+   },
+   "pins": [
+    41
+   ],
+   "prov_events": [
+    4001
+   ],
+   "model_version": null,
+   "payload": {
+    "verdicts": [
+     {
+      "gene": "GENE_A",
+      "verdict": "plausible",
+      "llr": 3.1,
+      "abstentions": []
+     },
+     {
+      "gene": "GENE_B",
+      "verdict": "unassessable",
+      "llr": null,
+      "abstentions": [
+       {
+        "reason": "no_evidence_found",
+        "detail": "No consulted dataset covers the tissue implied by the phenotype (synthetic).",
+        "statistic": null,
+        "next_action": "supply_tissue_expression"
+       }
+      ]
+     },
+     {
+      "gene": "GENE_C",
+      "verdict": "plausible",
+      "llr": 1.2,
+      "abstentions": []
+     }
+    ]
+   }
+  },
+  {
+   "stage": "S07",
+   "status": "SUCCEEDED",
+   "research_use_only": true,
+   "abstentions": [
+    {
+     "reason": "below_threshold",
+     "detail": "c1 allelic lane: 8 reads at the variant site; calibrated power below gate",
+     "statistic": {
+      "power_model": 0.1678,
+      "gate": 0.5
+     },
+     "next_action": "deeper_rna_coverage"
+    }
+   ],
+   "risk_ledger": {
+    "stage": "S07",
+    "guarantee": "cell",
+    "stratum": "expr|LoF_NMD|cultured_fibroblast",
+    "n_cal": 40,
+    "alpha_spent": null
+   },
+   "pins": [],
+   "prov_events": [
+    5001,
+    5002
+   ],
+   "model_version": null,
+   "payload": {
+    "verdict": "partial",
+    "candidates": [
+     {
+      "id": "c1",
+      "rank": 1,
+      "label": "contradicted",
+      "strength": "supporting_against",
+      "posterior": 0.703,
+      "lanes": [
+       {
+        "lane": "expression",
+        "outcome": "no_hit",
+        "power_cal_lo": 0.93,
+        "calibrated": true,
+        "reason": null
+       },
+       {
+        "lane": "allelic",
+        "outcome": "not_testable",
+        "power_cal_lo": 0.0,
+        "calibrated": false,
+        "reason": "calibrated power below gate 0.5"
+       }
+      ]
+     },
+     {
+      "id": "c2",
+      "rank": 2,
+      "label": "uninformative",
+      "strength": "indeterminate",
+      "posterior": 0.216,
+      "lanes": [
+       {
+        "lane": "all",
+        "outcome": "not_testable",
+        "power_cal_lo": null,
+        "calibrated": false,
+        "reason": "mechanism has no expected RNA or protein signature; absence cannot contradict"
+       }
+      ]
+     }
+    ],
+    "next_evidence": [
+     {
+      "kind": "deeper_rna_coverage",
+      "target_ranks": [
+       1
+      ],
+      "detail": "c1 allelic lane: at least 40 reads at the variant site",
+      "power_model": 0.9568,
+      "eig_bits": 0.1722
+     }
+    ]
+   }
+  },
+  {
+   "stage": "S08",
+   "status": "SUCCEEDED",
+   "research_use_only": true,
+   "abstentions": [],
+   "risk_ledger": {
+    "stage": "S08",
+    "guarantee": "none",
+    "stratum": null,
+    "n_cal": null,
+    "alpha_spent": null
+   },
+   "pins": [
+    41
+   ],
+   "prov_events": [
+    6001
+   ],
+   "model_version": null,
+   "payload": {
+    "status": "ANSWERED",
+    "cascade_status": "ANSWERED",
+    "abstention": null,
+    "exports": {}
+   }
+  }
+ ],
+ "coverage": {
+  "source": "S02c (synthetic)",
+  "rows": [
+   {
+    "gene": "GENE_C",
+    "state": "assessed_with_gaps",
+    "ref": "S02c:synthetic-0009",
+    "detail": "exons 2 and 5 below the run's depth threshold (synthetic)"
+   }
+  ]
+ },
+ "hgvs_checks": [
+  {
+   "check_id": "hv-1",
+   "variant_id": "1-1000100-G-A",
+   "input": "NM_SYNTH0001.1:c.100G>A",
+   "validator": {
+    "name": "SYNTHETIC-validator",
+    "version": "0.0",
+    "run_on": "2026-12-23"
+   },
+   "status": "valid"
+  },
+  {
+   "check_id": "hv-2",
+   "variant_id": "1-1000100-G-A",
+   "input": "NM_SYNTH0001.1:p.Gly34Arg",
+   "validator": {
+    "name": "SYNTHETIC-validator",
+    "version": "0.0",
+    "run_on": "2026-12-23"
+   },
+   "status": "valid"
+  },
+  {
+   "check_id": "hv-3",
+   "variant_id": "2-2000200-C-T",
+   "input": "NM_SYNTH0002.1:c.250C>T",
+   "validator": {
+    "name": "SYNTHETIC-validator",
+    "version": "0.0",
+    "run_on": "2026-12-23"
+   },
+   "status": "valid"
+  },
+  {
+   "check_id": "hv-4",
+   "variant_id": "2-2000200-C-T",
+   "input": "NM_SYNTH0002.1:p.Arg84Cys",
+   "validator": {
+    "name": "SYNTHETIC-validator",
+    "version": "0.0",
+    "run_on": "2026-12-23"
+   },
+   "status": "valid"
+  }
+ ],
+ "signoffs": [
+  {
+   "signoff_id": "so-0001",
+   "case_id": "SYNTH-CASE-0001",
+   "subject": {
+    "kind": "variant",
+    "id": "1-1000100-G-A"
+   },
+   "decision": "candidate",
+   "acmg_class": "uncertain_significance",
+   "reason_code": "evidence_reviewed",
+   "reviewer": {
+    "account_id": "acct-synth-01",
+    "display_name": "Synthetic Reviewer A",
+    "orcid": null,
+    "orcid_authenticated": false,
+    "kind": "person"
+   },
+   "actor_type": "human_session",
+   "decided_at": "2026-12-22T15:04:00Z",
+   "evidence_sha256": "sha256:0fcfb8a777c4cb7b6f75949e25d4806cd31b8423760c636875cc2424b30c8b4c",
+   "wording_sha256": "sha256:3e1fcb326f5fd262d9230612a863e4c1729e9de3fa611b717ac841a782f553d7",
+   "status": "active",
+   "supersedes": null
+  },
+  {
+   "signoff_id": "so-0002",
+   "case_id": "SYNTH-CASE-0001",
+   "subject": {
+    "kind": "variant",
+    "id": "2-2000200-C-T"
+   },
+   "decision": "candidate",
+   "acmg_class": "not_provided",
+   "reason_code": "segregation_pending",
+   "reviewer": {
+    "account_id": "acct-synth-02",
+    "display_name": "Synthetic Reviewer B",
+    "orcid": null,
+    "orcid_authenticated": false,
+    "kind": "person"
+   },
+   "actor_type": "human_session",
+   "decided_at": "2026-12-10T09:30:00Z",
+   "evidence_sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000001",
+   "wording_sha256": "sha256:3e1fcb326f5fd262d9230612a863e4c1729e9de3fa611b717ac841a782f553d7",
+   "status": "active",
+   "supersedes": null
+  }
+ ]
+}
