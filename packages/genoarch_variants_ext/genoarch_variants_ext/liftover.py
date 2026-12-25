@@ -191,7 +191,8 @@ def lift_variants(
     count = {k: sum(1 for r in results if r["status"] == k) for k in ("lifted", "swapped", "failed", "ref_mismatch_unrecovered", "held_out")}
     n = len(results) - count["held_out"]
     bad = count["failed"] + count["ref_mismatch_unrecovered"]
-    rate = round(bad / n, 6) if n else 0.0
+    share = bad / n if n else 0.0
+    rate = round(share, 6)  # reported rounded to six places; the limit below is tested on the share itself (VER20-24)
     out["unlifted"] = [{"id": r["id"], "reason": r["reason"], "status": r["status"]} for r in results if r["status"] not in ("lifted", "swapped")]
     out["counts"] = {"attempted": n, **count}
     out["rates"] = {
@@ -201,7 +202,7 @@ def lift_variants(
         "total": rate,
     }
     out["lift"] = {"chain_sha256": chain_sha256, "failed": count["failed"], "rate": rate, "ref_mismatch_unrecovered": count["ref_mismatch_unrecovered"]}
-    if rate > th.lift_fail_max:
+    if share > th.lift_fail_max:
         fields = {"k": bad, "n": n, "pct": f"{100 * rate:.2f}", "src": src, "dst": dst, "limit": f"{100 * th.lift_fail_max:g}"}
         out["abstention"] = make_abstention("LIFT_FAILURE", **fields).model_dump(mode="json")
         return {**out, "status": "abstained"}
