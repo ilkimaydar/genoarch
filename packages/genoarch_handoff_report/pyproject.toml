@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-handoff-report"
+version = "0.1.0"
+description = "Genoarch hand-off adapters for the reasoning, routing and reporting stages (S05 to S08, S06 to S07, S07 and S08 to S17, SX records, SL08 and SL11): pure functions, research use only"
+requires-python = ">=3.10"
+# the sibling packages are in this repository and are found through conftest.py in the tests; they must be installed or on the path elsewhere
+dependencies = [
+    "genoarch-dag>=0.1.0",
+    "genoarch-dossier>=0.1.0",
+    "genoarch-entry>=0.1.0",
+    "genoarch-interop>=0.1.0",
+    "genoarch-mechanism>=0.1.0",
+    "genoarch-omics>=0.1.0",
+    "genoarch-prov>=0.1.0",
+    "genoarch-reconcile>=0.1.0",
+    "genoarch-replay>=0.1.0",
+    "genoarch-report>=0.1.0",
+    "genoarch-resources>=0.1.0",
+    "genoarch-review>=0.1.0",
+    "genoarch-routing>=0.1.0",
+    "genoarch-runpolicy>=0.1.0",
+    "genoarch-schema>=0.1.0",
+    "genoarch-training>=0.1.0",
+    "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_handoff_report*"]

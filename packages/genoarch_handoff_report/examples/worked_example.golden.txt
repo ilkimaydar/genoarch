@@ -1,0 +1,10 @@
+SYNTHETIC, not a real person
+Worked example: hand-off adapters to the research findings report (research use only).
+
+Rank link (S07 candidate id to S05 rank): c1=1, c2=2, c3=3
+Report input digest: sha256:5905a770a0b78c327a60dc0908940d811b26fed920c8b91b5a445f9861dca6cb
+Decisions built under a default: DEFAULT_ASSUMED TH01, DEFAULT_ASSUMED TH04, DEFAULT_ASSUMED TH10, DEFAULT_ASSUMED TH11, DEFAULT_ASSUMED TH12, DEFAULT_ASSUMED TH13, DEFAULT_ASSUMED TH14, DEFAULT_ASSUMED TH15, DEFAULT_ASSUMED TH20, DEFAULT_ASSUMED TH21, DEFAULT_ASSUMED TH26
+Report refusals: none
+Composed status: candidate (answer withheld: True); downgraded by: {'stage': 'S07', 'label': 'contradicted'}
+Hypotheses: 1 GENE_A s06=plausible s07=contradicted; 2 GENE_B s06=unassessable s07=uninformative; 3 GENE_C s06=plausible s07=corroborated
+Review states: 3-50000200-G-A: not_reviewed; 5-70000300-C-T: not_reviewed; 9-30000400-A-G: live
