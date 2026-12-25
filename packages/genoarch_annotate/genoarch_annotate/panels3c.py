@@ -67,7 +67,7 @@ class PanelInputError(ValueError):
     (UNVERIFIED naming) and `path` says where."""
 
     def __init__(self, code: str, path: str, detail: str = ""):
-        super().__init__("%s at %s%s" % (code, path, (": " + detail) if detail else ""))
+        super().__init__("%s at %s" % (code, path))  # the message names the code and the place only; typed words stay out of it (VER11-027)
         self.code, self.path, self.detail = code, path, detail
 
 
