@@ -59,6 +59,13 @@ def _measured(value: float, unit: str, prov: Sequence[str], label: str = "report
     return Measured(value=value, unit=unit, prov=sorted(set(prov)), label=label, ledger_ref=ledger_ref)  # type: ignore[arg-type]
 
 
+def _answered_below_threshold(gate: Mapping[str, Any]) -> bool:
+    """S05 section 5: a gate answers only if the top posterior reaches tau, so ``answered`` with a lower confidence contradicts itself (equality passes)."""
+    confidence, threshold = gate.get("confidence"), gate.get("threshold")
+    real = all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (confidence, threshold))
+    return bool(gate.get("answered")) and real and confidence < threshold  # type: ignore[operator]
+
+
 def _content_digest(doc: Mapping[str, Any]) -> str:
     """The digest that excludes ``assembled_at``, the lint block and itself, so a reassembly of the same input is byte-stable."""
     body = {k: v for k, v in doc.items() if k != "lint"}
@@ -189,6 +196,9 @@ def assemble(inp: DossierInput, assembler_version: str = ASSEMBLER_VERSION) -> D
                 )
             ]
         )
+    if _answered_below_threshold(gate):
+        detail = "stage S05 reports an answered gate whose confidence is below its threshold"
+        raise DossierRefused([Refusal("S15-REFUSE-INPUT", texts.s15_refusal_text("INPUT", detail=detail), "/envelopes/S05/payload/gate", "gate")])
     hypotheses = _hypotheses(inp, envs, allow_variants)
     if len(hypotheses) < 3:
         fixed_ids.append("fewer3")

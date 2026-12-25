@@ -316,3 +316,40 @@ def test_the_example_dossier_has_no_forbidden_key_and_no_url_in_a_number(dossier
 
 def test_assemble_takes_the_model_as_well_as_the_dict(example_input):
     assert isinstance(assemble(DossierInput.model_validate(example_input)), Dossier)
+
+
+
+def _answered_gate(doc, confidence):
+    """An S05 envelope that says it answered, with every other field an answer would carry, and the given confidence."""
+    s05 = next(e for e in doc["envelopes"] if e["stage"] == "S05")
+    s05["status"] = "SUCCEEDED"
+    gate = s05["payload"]["gate"]
+    gate.update(answered=True, withheld_because=None, confidence=confidence)
+    return gate
+
+
+def test_an_answered_gate_below_its_own_threshold_is_refused_as_a_contradictory_input(doc):
+    # VER14-F10: answered true, SUCCEEDED, confidence 0.384 and threshold 0.78 assembled without a refusal (S05 section 5: answer only if c1 >= tau).
+    gate = _answered_gate(doc, 0.384)
+    assert gate["confidence"] < gate["threshold"]
+    err = refused(doc)
+    assert err.code == "S15-REFUSE-INPUT" and err.pointer == "/envelopes/S05/payload/gate" and err.rule == "gate"
+    assert "S05 reports an answered gate whose confidence is below its threshold" in err.message
+    assert "0.384" not in err.message and "0.78" not in err.message
+
+
+def test_the_answered_gate_boundary_is_confidence_equal_to_threshold(doc):
+    gate = _answered_gate(doc, 0.384)
+    gate["confidence"] = gate["threshold"]
+    assert assemble_from_dict(copy.deepcopy(doc)).header.case_id == doc["case_id"]
+    gate["confidence"] = gate["threshold"] - 0.001
+    assert refused(doc).code == "S15-REFUSE-INPUT"
+    gate["confidence"] = gate["threshold"] + 0.001
+    assert assemble_from_dict(doc).header.case_id == doc["case_id"]
+
+
+def test_a_withheld_gate_below_its_threshold_is_not_a_contradiction(doc):
+    s05 = next(e for e in doc["envelopes"] if e["stage"] == "S05")
+    gate = s05["payload"]["gate"]
+    assert gate["answered"] is False and gate["confidence"] < gate["threshold"]
+    assert assemble_from_dict(doc).header.case_id == doc["case_id"]
