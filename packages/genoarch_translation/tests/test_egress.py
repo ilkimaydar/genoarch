@@ -96,3 +96,12 @@ def test_outbound_keys_are_the_ten_closed_keys():
         "page_size",
         "page_token",
     }
+
+
+def test_the_page_size_cap_is_1000_at_both_edges():
+    # VER14-F20: the cap changed to 100000 left every test green; only 0 and 10**6 were tried.
+    assert egress.MAX_PAGE_SIZE == 1000
+    for size in (1, 999, 1000):
+        assert egress.outbound_findings({"page_size": size}) == []
+    for size in (0, -1, 1001, 1024):
+        assert egress.outbound_findings({"page_size": size}) == [("page_size", "value_shape")]
