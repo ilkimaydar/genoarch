@@ -150,7 +150,7 @@ All five sit in `AdapterPolicy` (`policy.py`), are stamped into every assessment
 | Where | One side | Other side |
 |---|---|---|
 | S19 section 2 and `genoarch_schema` | the output object is called `S19Output` | the package calls it `TriageResult` |
-| S19 section 2 and `genoarch_schema` | prior tests sit in the intake | `CaseSpec` already holds them |
+| S19 section 2 and `genoarch_schema` | `CaseSpec` stays unchanged and prior tests sit in the sibling `CaseIntake` | the shipped `CaseSpec` already holds `prior_tests_status` and `prior_tests` |
 | S19 section 2 feeds and the S01 package | feeds give counts and flags | S01 takes term lists, so `s01` builds them |
 | S19 section 2 and S04 | S19 feeds S04 prior reports | S04 has no slot for them |
 | S19 section 5 and S05 | kind `intake_item`, source `S19` are proposed values | the S05 kind list has the kind, the source list lacks S19 |

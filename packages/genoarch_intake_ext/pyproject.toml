@@ -22,7 +22,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # tests only; the floors are the major versions the tests ran with
-test = ["pytest>=8"]
+test = ["pytest>=8", "hypothesis>=6"]
 
 [tool.setuptools.packages.find]
 include = ["genoarch_intake_ext*"]
