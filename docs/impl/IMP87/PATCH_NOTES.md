@@ -115,6 +115,10 @@ targets met on SYNTHETIC fixtures, not measured performance:
 A row that fails item 3 is not ready to start under ENG01; the rows above are built as drafts under recorded defaults, so the integration agent should read the
 "Ready" column as a status of the decisions, not as a clearance to send or submit anything.
 
+**Archive id (VER22-006, open register row OWN05-176).** The built attestation row has no archive id yet, so the store cannot tell one attestation per package from one per
+archive. The README of `genoarch_routing_ext` and the docstring of `ScopePolicy` now say so. Which of the options of that row the platform follows is the owner's choice; this wave
+changes no behaviour for it.
+
 ## 3. Nothing else is proposed
 
 No golden file changed in this wave. No test of another package was added or edited. The README of `genoarch_routing_ext` carries the exact run command for its

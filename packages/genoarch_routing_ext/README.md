@@ -151,6 +151,9 @@ the symmetric form of the similarity are not read or not checked here. Each is w
 It does not diagnose, advise on care, call a variant, or say that anything is safe. A label in a table is the text a person signed, copied unchanged. It does
 not register, sign up, accept terms, submit, send, poll a node, run a tool or fetch a release. A refusal is never reported as an absence of risk.
 
+The attestation row has no archive id yet (VER22-006; the register row OWN05-176 is open), so the store cannot tell one attestation per package from one per archive. The default
+`new_scope` is built as one attestation per package.
+
 ## Tests
 
 ```text
