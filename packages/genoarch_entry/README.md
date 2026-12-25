@@ -132,7 +132,11 @@ generated from the synthetic governance records of `genoarch_gov` and from copie
 
 ## Composition
 
-Imported: `genoarch_schema` (`canonical_json`, `sha256_hex`, `GovernanceRecord`, the governance submodels, denial codes), `genoarch_gov` (`check`, `check_amendment`, `seal`, `GovernanceLog`), `genoarch_prov` (`ProvenanceLog`). Imported by tests only: `genoarch_connectors` (cross-check of the variant-like screen; the package loads a live transport, so the library does not import it). Not imported, and why: `genoarch_intake` (it is the `enter_case` way out named in the dossier, not a dependency), `genoarch_dag`, `genoarch_resources`, `genoarch_interop`, `genoarch_phenotyping`, `genoarch_privacy`, `genoarch_qa` (no F1b or F1c task needs them).
+Imported by the library: `genoarch_schema` (`canonical_json`, `sha256_hex`, `GovernanceRecord`, the governance submodels, denial codes), `genoarch_gov` (`check`, `check_amendment`, `seal`, `GovernanceLog`), `genoarch_prov` (`ProvenanceLog`).
+
+Imported by tests only: `genoarch_connectors` (cross-check of the variant-like screen; that package loads a live transport, so the library does not import it) and `genoarch_intake` (Step 19). The intake engine is the destination of the `enter_case` way out that every case-bound step of a question dossier names; `tests/test_intake_composition.py` runs the intake engine on its own SYNTHETIC example after a question run and shows that the question dossier is unchanged and has no case. The library does not import it because SX1 section 2 has no call into Step 19 and the engine loads a YAML reader that a question run does not need.
+
+Not imported, and why: `genoarch_dag`, `genoarch_resources`, `genoarch_interop`, `genoarch_phenotyping`, `genoarch_privacy`, `genoarch_qa` (no F1b or F1c task needs them).
 
 ## Integration shims
 
