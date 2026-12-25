@@ -1,0 +1,361 @@
+[
+  {
+    "abstentions": [],
+    "as_of": "2022-01-01",
+    "below_floor": [
+      {
+        "action_type": null,
+        "activity": {
+          "earliest_year": 2020,
+          "flags": [],
+          "formats": [],
+          "mad": null,
+          "median_pchembl": 6.05,
+          "n_independent_documents": 1,
+          "p_noise": 0.537,
+          "p_repro": null
+        },
+        "compound": {
+          "inchikey": null,
+          "name": null,
+          "parent_chembl": "SYN-D"
+        },
+        "direction_match": "unknown",
+        "evidence": [
+          {
+            "doc_key": "aid:900001",
+            "licence_class": "A",
+            "pin": "SYN-PUBCHEM-1",
+            "ref": "r8",
+            "source": "pubchem",
+            "year": 2020
+          }
+        ],
+        "maturity": {
+          "max_phase": null,
+          "us": null
+        },
+        "mechanism_flags": [],
+        "tier": null
+      }
+    ],
+    "case_id": "SYN-001",
+    "compounds": [
+      {
+        "action_type": "INHIBITOR",
+        "activity": {
+          "earliest_year": 2008,
+          "flags": [],
+          "formats": [
+            "SYN_FORMAT_BIOCHEMICAL",
+            "SYN_FORMAT_CELL"
+          ],
+          "mad": 0.2,
+          "median_pchembl": 7.8,
+          "n_independent_documents": 3,
+          "p_noise": 1.0,
+          "p_repro": null
+        },
+        "compound": {
+          "inchikey": null,
+          "name": null,
+          "parent_chembl": "SYN-A"
+        },
+        "direction_match": "compatible",
+        "evidence": [
+          {
+            "doc_key": "doi:10.0000/syn.d1",
+            "licence_class": "C",
+            "pin": "SYN-CHEMBL-1",
+            "ref": "r1",
+            "source": "chembl",
+            "year": 2008
+          },
+          {
+            "doc_key": "doi:10.0000/syn.d1",
+            "licence_class": "C",
+            "pin": "SYN-BINDINGDB-1",
+            "ref": "r2",
+            "source": "bindingdb",
+            "year": 2008
+          },
+          {
+            "doc_key": "doi:10.0000/syn.d2",
+            "licence_class": "C",
+            "pin": "SYN-CHEMBL-1",
+            "ref": "r3",
+            "source": "chembl",
+            "year": 2012
+          },
+          {
+            "doc_key": "doi:10.0000/syn.d3",
+            "licence_class": "B",
+            "pin": "SYN-BINDINGDB-1",
+            "ref": "r4",
+            "source": "bindingdb",
+            "year": 2019
+          }
+        ],
+        "maturity": {
+          "max_phase": 4,
+          "us": {
+            "application": "NDA000001",
+            "first_approval": "2005-03-01",
+            "status": "status_not_asof"
+          }
+        },
+        "mechanism_flags": [],
+        "tier": "T1"
+      },
+      {
+        "action_type": "INHIBITOR",
+        "activity": {
+          "earliest_year": 2012,
+          "flags": [],
+          "formats": [
+            "SYN_FORMAT_BIOCHEMICAL"
+          ],
+          "mad": 0.1,
+          "median_pchembl": 7.0,
+          "n_independent_documents": 2,
+          "p_noise": 0.996,
+          "p_repro": null
+        },
+        "compound": {
+          "inchikey": null,
+          "name": null,
+          "parent_chembl": "SYN-B"
+        },
+        "direction_match": "compatible",
+        "evidence": [
+          {
+            "doc_key": "doi:10.0000/syn.d2",
+            "licence_class": "C",
+            "pin": "SYN-CHEMBL-1",
+            "ref": "r5",
+            "source": "chembl",
+            "year": 2012
+          },
+          {
+            "doc_key": "doi:10.0000/syn.d4",
+            "licence_class": "C",
+            "pin": "SYN-CHEMBL-1",
+            "ref": "r6",
+            "source": "chembl",
+            "year": 2021
+          }
+        ],
+        "maturity": {
+          "max_phase": 2,
+          "us": null
+        },
+        "mechanism_flags": [],
+        "tier": "T1"
+      },
+      {
+        "action_type": "MODULATOR",
+        "activity": {
+          "earliest_year": 2013,
+          "flags": [],
+          "formats": [
+            "SYN_FORMAT_BIOCHEMICAL",
+            "SYN_FORMAT_CELL"
+          ],
+          "mad": 0.1,
+          "median_pchembl": 6.9,
+          "n_independent_documents": 2,
+          "p_noise": 0.991,
+          "p_repro": null
+        },
+        "compound": {
+          "inchikey": null,
+          "name": null,
+          "parent_chembl": "SYN-I"
+        },
+        "direction_match": "unknown",
+        "evidence": [
+          {
+            "doc_key": "doi:10.0000/syn.d10",
+            "licence_class": "C",
+            "pin": "SYN-CHEMBL-1",
+            "ref": "r13",
+            "source": "chembl",
+            "year": 2013
+          },
+          {
+            "doc_key": "doi:10.0000/syn.d11",
+            "licence_class": "C",
+            "pin": "SYN-CHEMBL-1",
+            "ref": "r14",
+            "source": "chembl",
+            "year": 2017
+          }
+        ],
+        "maturity": {
+          "max_phase": null,
+          "us": null
+        },
+        "mechanism_flags": [],
+        "tier": "T3"
+      }
+    ],
+    "context": [
+      {
+        "action_type": "INHIBITOR",
+        "compound": {
+          "inchikey": null,
+          "name": null,
+          "parent_chembl": "SYN-J"
+        },
+        "direction_match": "compatible",
+        "evidence": [],
+        "flags": [
+          "weak_mechanism_reference"
+        ],
+        "maturity": {
+          "max_phase": 3,
+          "us": null
+        },
+        "tier": "T4"
+      }
+    ],
+    "decision": "ranked",
+    "excluded": [
+      {
+        "compound": "SYN-C",
+        "ref": null,
+        "why": "direction_opposed"
+      },
+      {
+        "compound": "SYN-E",
+        "ref": "r9@chembl",
+        "why": "validity_flag"
+      },
+      {
+        "compound": "SYN-F",
+        "ref": "r10@chembl",
+        "why": "after_asof"
+      },
+      {
+        "compound": "SYN-G",
+        "ref": "r11@bindingdb",
+        "why": "not_a_measurement"
+      },
+      {
+        "compound": "SYN-H",
+        "ref": "r12@chembl",
+        "why": "variant_specific"
+      }
+    ],
+    "gene_symbol": "GENE_X",
+    "graph_edges": [],
+    "handoff": {
+      "s12": {
+        "assay_ids": [
+          "as1",
+          "as11",
+          "as12",
+          "as2",
+          "as3",
+          "as4",
+          "as6"
+        ],
+        "rows_ref": [
+          "aid:900001",
+          "doi:10.0000/syn.d1",
+          "doi:10.0000/syn.d10",
+          "doi:10.0000/syn.d11",
+          "doi:10.0000/syn.d2",
+          "doi:10.0000/syn.d3",
+          "doi:10.0000/syn.d4"
+        ],
+        "scaffold_keys": []
+      },
+      "s14": {
+        "approved": [
+          {
+            "application": "NDA000001",
+            "parent_chembl": "SYN-A"
+          }
+        ]
+      },
+      "s15": {
+        "trial_ids_opaque": [
+          "SYN-NCT-0002"
+        ]
+      }
+    },
+    "lanes": {
+      "graph": "OFF_PARAM",
+      "open": "RAN",
+      "share_alike": "RAN",
+      "signature": "OFF_PARAM"
+    },
+    "negative_evidence": [
+      {
+        "as_of": "2022-01-01",
+        "claim": "no_measured_actives",
+        "resources": [
+          "bindingdb",
+          "chembl",
+          "drugs_fda",
+          "pubchem"
+        ],
+        "status": "PRESENT"
+      }
+    ],
+    "notice": "Research use only; not a treatment recommendation. These are existing published records, not suggestions. They are grouped by evidence category, never by expected benefit, and say nothing about any person.",
+    "resources": [
+      {
+        "endpoint": "synthetic:replay/bindingdb",
+        "licence_class": "B",
+        "name": "bindingdb",
+        "released": null,
+        "retrieved_utc": "2026-12-25",
+        "version": "SYN-BINDINGDB-1"
+      },
+      {
+        "endpoint": "synthetic:replay/chembl",
+        "licence_class": "C",
+        "name": "chembl",
+        "released": "2021-06-01",
+        "retrieved_utc": "2026-12-25",
+        "version": "SYN-CHEMBL-1"
+      },
+      {
+        "endpoint": "synthetic:replay/drugsatfda",
+        "licence_class": "A",
+        "name": "drugs_fda",
+        "released": "2026-12-22",
+        "retrieved_utc": "2026-12-25",
+        "version": "SYN-DRUGSFDA-1"
+      },
+      {
+        "endpoint": "synthetic:replay/pubchem",
+        "licence_class": "A",
+        "name": "pubchem",
+        "released": null,
+        "retrieved_utc": "2026-12-25",
+        "version": "SYN-PUBCHEM-1"
+      }
+    ],
+    "risk_ledger": {
+      "alpha_spent": null,
+      "guarantee": "none",
+      "lambda_hat": null,
+      "n_cal": 0,
+      "stage": "S11",
+      "stratum": null
+    },
+    "run_flags": {
+      "asof_exactness": "approximate",
+      "licence_taint": true
+    },
+    "stats": {
+      "duplicate_rows_collapsed": 1,
+      "rows_in": 14,
+      "rows_kept": 10
+    },
+    "watermark": "Contains ChEMBL-derived rows (CC BY-SA 3.0, share-alike). Attribution: ChEMBL, release as pinned under resources. Exports of this output carry the same licence."
+  }
+]
