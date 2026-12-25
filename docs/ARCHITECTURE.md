@@ -50,6 +50,8 @@
 | `tests/guards/`, `infra/drafts/` | Guard tests (secret scan, workflows, lock files, identifiers, no network) and inert workflow drafts with `infra/drafts/ACTIVATION.md`; nothing in `infra/drafts/` runs (IMP09) |
 | `requirements.lock`, `requirements-dev.lock` | Hash-pinned installs for Python 3.12 on Linux (`make install-locked`); regenerate when a requirements file changes |
 
+The table names a first set of packages only. Every other folder under `packages/` has its own README, and `docs/user/WHAT_IS_BUILT.md` lists every folder under `packages/`, built by a script; a test fails for a folder that has no row there.
+
 ## Data flow
 
 ```
