@@ -26,7 +26,7 @@
       "status": "SUCCEEDED"
     },
     "notice": "Research use only. Not a clinical report and not medical advice. Research triage for a person to review; evidence candidates are labels and carry no points.",
-    "output_digest": "1f3a49cf3a8d2c47b2d7ddbbbf443b686106784afebb7f1378cebb34f0156f97",
+    "output_digest": "335b3d2fc12cc0da4b117510d47ed5779c2f58f07aa49f50376473597c25922b",
     "qc": {
       "contamination": "none",
       "haplogroup": {
@@ -210,7 +210,7 @@
             "code": "BP4",
             "points": null,
             "reasons": [
-              "no predictor is recommended for locus unknown (BP4 stays unscored)"
+              "no predictor is listed for locus unknown (BP4 stays unscored)"
             ],
             "source": "SYN:2003",
             "status": "rejected",

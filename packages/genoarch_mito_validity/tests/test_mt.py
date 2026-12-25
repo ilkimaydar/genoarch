@@ -96,7 +96,7 @@ def test_forms_accept_complete_entries():
 
 def test_forms_reject_missing_fields_and_wrong_predictor():
     assert validate_form("PS2", {}) == ["maternity_confirmed is required for PS2", "tissues is required for PS2"]
-    assert validate_form("PP3", {"predictor": "MitoTIP"}, "protein") == ["the recommended predictor for a protein variant is APOGEE"]
+    assert validate_form("PP3", {"predictor": "MitoTIP"}, "protein") == ["the listed predictor for a protein variant is APOGEE"]
     assert validate_form("PP1", {"affected": 5, "tested": 3})
 
 

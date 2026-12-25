@@ -193,7 +193,7 @@
         "variant": "DEL-3100-3300"
       }
     ],
-    "digest_under_gnomad_setting": "f6da37df10b7cd0e8519dcda63e483e85752a11605f8e6b4e541de3c088d7a4d",
+    "digest_under_gnomad_setting": "7b8ade2c89e7ec05915b1851a3bdbabc80059697fb82143a985f40858210bf10",
     "forms": [
       "BA1",
       "BP4",
@@ -210,7 +210,7 @@
       "PS3",
       "PS4"
     ],
-    "output_digest": "1c7b2dadaea0e0bd625f1755d8f333eaf764ba3f958a8cff87b1139a56be030a",
+    "output_digest": "1ac6dff5e40189cc9238713a04ef2837a35d23899998f8d49e19d9339bdb7e19",
     "request_variants": [
       "MT-3500-A-G",
       "MT-5300-C-T",

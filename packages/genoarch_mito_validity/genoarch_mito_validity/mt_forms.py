@@ -79,9 +79,9 @@ def validate_form(code: str, form: Mapping[str, Any], locus: Optional[str] = Non
     if code in ("PP3", "BP4") and "predictor" in form and not problems:
         wanted = PREDICTOR_FOR_LOCUS.get(locus or "")
         if wanted is None:
-            problems.append(f"no predictor is recommended for locus {locus or 'unknown'} ({code} stays unscored)")
+            problems.append(f"no predictor is listed for locus {locus or 'unknown'} ({code} stays unscored)")
         elif form["predictor"] != wanted:
-            problems.append(f"the recommended predictor for a {locus} variant is {wanted}")
+            problems.append(f"the listed predictor for a {locus} variant is {wanted}")
     if code == "PP1" and not problems and form["maternal_relatives_affected"] > form["maternal_relatives_tested"]:
         problems.append("maternal_relatives_affected cannot exceed maternal_relatives_tested")
     return problems
