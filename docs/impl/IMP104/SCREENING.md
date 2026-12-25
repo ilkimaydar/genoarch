@@ -29,11 +29,13 @@ Rows 011 and 021 are PINNED through a second member of the same table: the first
 * `ERA_FORMAT` (`ledger.py`) and the onset `TABLE_FORMAT` (`onset.py`) are read nowhere in the package; each format literal is repeated in a model type and in a data file.
 * `COMPARISONS` (`expr.py`): the members `in` and `not in` are never matched, because the operator token pattern holds symbols only and the parser reads the keywords on a separate path. Dropping `not in` left the suite green.
 
-## Tables flipped in one or two members only
+## Tables with several members
 
-Rows 009, 011, 012, 014, 017, 018, 021, 032, 033 and 049 name a table or tuple with several members. One or two members were flipped (second-member flips are
-labelled b to e in the working notes). A member that was not flipped is not shown to be pinned. Where a new test pins a whole table (011, 021, 026, 027, 028,
-051 to 054) the docstring says so.
+A first round flipped one or two members of each table. A last round (groups I5 and P7, section below) added sixteen more members. Now every member was
+flipped for STATUS_LETTER (4 of 4), PROVENANCE_KEYS (3 of 3), PER_VARIANT_KEYS (2 of 2), ASPECT_NAMES (3 of 3), ASPECT_ROOTS (3 of 3), REASON_OF_CLASS (6 of 6) and
+PHENOTYPING_RULES (3 of 3). Not every member was flipped for PER_TEST_KEYS (3 of 5), KEY_RULE (5 of 24; the new test pins the whole table), N_TERMS_BINS (the first bin was
+not), IC_TERTILES (`high` was not), COMPARISONS (3 of 8; two are unreachable) and UNIT_NAMES (1 of 4). A member that was not flipped is not shown to be pinned. The
+new tests for 011, 019, 021, 026, 027, 028, 035, 038 and 051 to 054 cover every member of their table.
 
 ## Rows
 
@@ -93,3 +95,27 @@ labelled b to e in the working notes). A member that was not flipped is not show
 | phenotyping-052 | `SPELLING_RULES` (phenotyping, `text.py:27`) | one spelling rule removed | PINNED. Old suite green under the flip (P3: 325 passed, 2 skipped in 7.99s). New test `test_pins_r15_text.py::test_the_spelling_table_has_fifteen_rules` fails under it (1 failed, 23 passed in 0.04s). Commit 88886c3d97. |
 | phenotyping-053 | `IRREGULAR` (phenotyping, `text.py:32`) | one irregular plural removed | PINNED. Old suite green under the flip (P3: 325 passed, 2 skipped in 7.99s). New test `test_pins_r15_text.py::test_the_three_irregular_plurals_stem_to_their_singular[teeth-tooth]` fails under it (1 failed, 40 passed in 0.13s). Commit 88886c3d97. |
 | phenotyping-054 | `ABBREVIATION_DOTS` (phenotyping, `text.py:33`) | one abbreviation removed from the list | PINNED. Old suite green under the flip (P4: 325 passed, 2 skipped in 10.16s). New test `test_pins_r15_text.py::test_the_abbreviation_list_is_the_current_one` fails under it (1 failed, 43 passed in 0.07s). Commit 88886c3d97. |
+
+## Last round: sixteen more members, all caught
+
+Run after the 25 pins were committed. Group I5 (intake) printed `136 failed, 1547 passed, 6 skipped in 24.57s`; group P7 (phenotyping) printed
+`85 failed, 333 passed, 2 skipped in 8.34s`; each flip was then re-run alone and failed the test named. Eleven are caught by old tests, five by the new pins.
+
+| Group | Flip | Table | Change | Caught by |
+| --- | --- | --- | --- | --- |
+| I5 | 012c | STATUS_LETTER | letter of PRESENT changed | old: test_corpus.py::test_compact_form_reproduces_the_s19_expected_block_for_every_converted_case |
+| I5 | 012d | STATUS_LETTER | letter of MISSING changed | old: the same test |
+| I5 | 017c | PER_TEST_KEYS | test_coverage removed | old: test_engine_properties.py::test_the_ledger_has_one_entry_per_item_and_a_decline_never_changes_the_triage_result |
+| I5 | 009c | PROVENANCE_KEYS | hpo_ontology_version removed | old: test_bridge.py::test_convert_text_round_trip |
+| I5 | 019b | KEY_RULE | onset R05 -> R04 | new: test_pins_r15_ledger_rules.py::test_the_rule_of_every_item_is_the_current_one |
+| I5 | 019c | KEY_RULE | prior_variants R12 -> R11 | new: the same test |
+| I5 | 019d | KEY_RULE | parents R14 -> R13 | new: test_pins_r15_ledger_rules.py::test_a_rule_that_covers_several_items_keeps_all_of_them_in_item_order[R13-keys0] |
+| I5 | 019e | KEY_RULE | ancestry R18 -> R17 | old: test_ledger.py::test_a_declined_item_moves_its_request_to_the_suppressed_list_and_the_others_stay |
+| P7 | 032c | ASPECT_NAMES | onset removed | old: test_phen_golden.py::test_a_golden_file_alone_reproduces_its_output[g01_worked_example] |
+| P7 | 033f | REASON_OF_CLASS | neg_pre mapped to uncertain | old: test_phen_assertion.py::test_a_negation_covers_a_list |
+| P7 | 039b | N_TERMS_BINS | second bin (4, 6) -> (4, 7) | old: test_phen_gate.py::test_n_terms_bins[7-n7-12] |
+| P7 | 039c | N_TERMS_BINS | third bin (7, 12) -> (8, 12) | old: the same test |
+| P7 | 040b | IC_TERTILES | low -> lo | old: test_phen_gate.py::test_ic_mass_tertiles[0-low] |
+| P7 | 044b | ASPECT_ROOTS | inheritance id: last digit changed | new: test_pins_r15_hpo_tables.py::test_both_tables_carry_version_one_and_their_format_name |
+| P7 | 044c | ASPECT_ROOTS | modifier id: last digit changed | new: the same test |
+| P7 | 038b | ANTONYM_PREFIX_PAIRS | the first pair removed | old: test_phen_golden.py::test_a_golden_file_alone_reproduces_its_output[g06_typed_ids] |
