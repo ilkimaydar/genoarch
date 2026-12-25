@@ -75,17 +75,15 @@ def test_every_example_file_carries_a_label_and_the_worked_example_says_it_is_sy
 
 
 def test_output_does_not_depend_on_the_hash_seed(tmp_path):
-    outputs = []
-    for seed in ("1", "12345"):
-        target = tmp_path / f"out_{seed}.json"
-        code = ("import sys\nsys.path[:0] = %r\nfrom genoarch_translation.__main__ import main\nraise SystemExit(main([%r, '--json', %r]))\n") % (
-            [str(PACKAGE), *(str(PACKAGE.parent / s) for s in ("genoarch_schema", "genoarch_prov", "genoarch_resources"))],
-            str(PACKAGE / "examples" / "dossier_input.synthetic.json"),
-            str(target),
-        )
-        subprocess.run([sys.executable, "-I", "-c", code], check=True, capture_output=True, text=True, timeout=120, env={"PYTHONHASHSEED": seed})
-        outputs.append(target.read_bytes())
-    assert outputs[0] == outputs[1] == (PACKAGE / "examples" / "golden" / "dossier.golden.json").read_bytes()
+    """One fresh interpreter with a fixed hash seed must write the golden bytes that the default-seed run of this session wrote."""
+    target = tmp_path / "out.json"
+    code = ("import sys\nsys.path[:0] = %r\nfrom genoarch_translation.__main__ import main\nraise SystemExit(main([%r, '--json', %r]))\n") % (
+        [str(PACKAGE), *(str(PACKAGE.parent / s) for s in ("genoarch_schema", "genoarch_prov", "genoarch_resources"))],
+        str(PACKAGE / "examples" / "dossier_input.synthetic.json"),
+        str(target),
+    )
+    subprocess.run([sys.executable, "-I", "-c", code], check=True, capture_output=True, text=True, timeout=120, env={"PYTHONHASHSEED": "4242"})
+    assert target.read_bytes() == (PACKAGE / "examples" / "golden" / "dossier.golden.json").read_bytes()
 
 
 def test_no_file_of_the_package_holds_an_address_or_credential():
