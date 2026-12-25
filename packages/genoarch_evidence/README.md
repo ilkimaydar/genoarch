@@ -161,7 +161,7 @@ and `genoarch_dag` (wiring is the integration agent's), `genoarch_phenotyping` (
 
 | integration shim | stands in for | what it is |
 | --- | --- | --- |
-| `S03Variant`, `S03Vep`, `S03Freq`, `S03Clinvar` (module `models`) | the S03 output model (no package exists) | only the fields S04 reads; `lof`, `nmd`, `in_repeat_region` are UNVERIFIED names |
+| `S03Variant`, `S03Vep`, `S03Freq`, `S03Clinvar` (module `models`) | the S03 output model (`genoarch_annotate` is the Step 3 package; this package does not import it) | only the fields S04 reads; `lof`, `nmd`, `in_repeat_region` are UNVERIFIED names |
 | `GeneContext`, `Params`, `S04Input` | the S04 input contract of section 2 | the fields this build uses; `pvs1_allowed` and `pp3_cap` are extension fields for sub-step 4e |
 | plain output dict | the downstream S05 and later readers | no shared model exists yet; `to_stage_result` wraps it |
 
