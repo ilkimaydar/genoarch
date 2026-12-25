@@ -62,9 +62,12 @@ The choice sits in `ExtSettings`; a test in this package shows that another valu
 
 ## Worked example
 
-Run from this package directory with the sibling packages on the path (the tests do this through `conftest.py`):
+Run from the repository root with this package and the sibling packages it imports on `PYTHONPATH` (nothing is installed; the tests do this through `conftest.py`,
+and a test runs the line below in an environment that holds only that variable):
 
-`python -m genoarch_collab_training_ext.example examples/session.synthetic.json`
+```text
+PYTHONPATH=packages/genoarch_collab_training_ext:packages/genoarch_training:packages/genoarch_review:packages/genoarch_schema:packages/genoarch_prov:packages/genoarch_qa:packages/genoarch_gov:packages/genoarch_interop:packages/genoarch_resources:packages/genoarch_routing python -m genoarch_collab_training_ext.example packages/genoarch_collab_training_ext/examples/session.synthetic.json
+```
 
 The input is `examples/session.synthetic.json` (SYNTHETIC, with its notice field). It imports a panel file, stamps a run, imports a reply that a person pasted in, moves one
 match through triage, prepares a node file, posts an inbox message, prepares a mail draft and builds a kind C case. The golden output is `examples/session.golden.txt`,
