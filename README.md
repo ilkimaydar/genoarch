@@ -271,6 +271,7 @@ package runs its own tests in its own pytest session (`make test`). The integrat
 | --- | --- |
 | `packages/genoarch_schema` | typed case, completeness-triage, stage-result and abstention records as pydantic models, JSON Schema files, canonical JSON and hashing, a Phenopacket converter for the Step 1 subset |
 | `packages/genoarch_phenotyping` | Step 1, deterministic parts: a lexical text-to-HPO proposer, id normalisation, and a specificity gate that proceeds or abstains |
+| `packages/genoarch_phenotyping_ext` | Step 1 leftovers around that package: the provenance stamp, typed-term input and its confidence tables, seeded marginalisation over uncertain terms, the selection export for the risk ledger and next-evidence lists, an as-of evaluation harness and an abstention-by-depth report (research use only) |
 | `packages/genoarch_dag` | stage registry, planner and in-process runner with the stage state machine, and replay of a run record |
 | `packages/genoarch_prov` | append-only hash-chained provenance log and a run-crate exporter with its validator |
 | `packages/genoarch_resources` | resource register read from the licence registers, licence classes (unknown fails closed), version pins and a verifying cache; generates `docs/LICENCE_REGISTER.md` |
