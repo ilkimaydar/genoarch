@@ -72,14 +72,24 @@ class DiseaseRef(Frozen):
         return value
 
 
-class S09Modalities(Frozen):
+class S09View(Frozen):
+    """Base of the views of a Step 9 object: the same as `Frozen`, but unknown fields are ignored, not refused.
+
+    S09 emits more than S11 reads (audit, conditional, facts, not_applicable, not_offered, mechanism, panels ...), so a view that forbade them refused
+    every real S09 output (VER16-08). Only the parts S11 reads are kept, and their own rules (closed words, direction agreement) still apply.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="ignore", str_strip_whitespace=False)
+
+
+class S09Modalities(S09View):
     """The part of S09's `modalities` block that S11 reads (S11 M3)."""
 
     supported: List[str] = Field(default_factory=list)
     blocked: List[str] = Field(default_factory=list)
 
 
-class S09HandoffS11(Frozen):
+class S09HandoffS11(S09View):
     """S09 `handoff.s11` (S09 section 2): `mode`, `direction`, `blocked_rows`."""
 
     mode: Literal["direction_conditioned", "none"]
@@ -87,12 +97,12 @@ class S09HandoffS11(Frozen):
     blocked_rows: List[str] = Field(default_factory=list)
 
 
-class S09Handoff(Frozen):
+class S09Handoff(S09View):
     """S09 `handoff` (S09 section 2); only the part for Step 11 is read."""
     s11: S09HandoffS11
 
 
-class S09Output(Frozen):
+class S09Output(S09View):
     """INTEGRATION SHIM for Step 9 (no package exists): the fields of S09Output that S11 reads, written from S09 section 2.
 
     S11 requires `direction` and `handoff.s11`; an S09 abstention (`decision: abstain`) SKIPs S11 with `upstream_abstained` (S11 section 2).
