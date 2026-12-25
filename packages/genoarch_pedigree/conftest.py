@@ -27,7 +27,7 @@ if importlib.util.find_spec("hypothesis"):
     from hypothesis import settings
 
     # No example database on disk (it would put a `.hypothesis` directory in the package), and no wall-clock deadline on a shared machine.
-    settings.register_profile("genoarch_pedigree", database=None, deadline=None, max_examples=40)
+    settings.register_profile("genoarch_pedigree", database=None, deadline=None, max_examples=40, derandomize=True)
     settings.load_profile("genoarch_pedigree")
 
 

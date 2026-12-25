@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 import pytest
+from genoarch_pedigree import S16InputError
 from genoarch_pedigree.calibration import calibration_summary, exact_distribution, markov_holds
 from genoarch_pedigree.engine import LikelihoodEngine, Model
 
@@ -58,6 +59,14 @@ def test_the_markov_bound_holds_in_all_36_rows() -> None:
 def test_markov_check_detects_a_violation() -> None:
     assert markov_holds({"table": [{"P_null_bf_ge_c": 0.1, "markov_bound_1_over_c": 0.5}]})
     assert not markov_holds({"table": [{"P_null_bf_ge_c": 0.6, "markov_bound_1_over_c": 0.5}]})
+
+
+def test_a_proband_whose_phenotype_is_impossible_under_the_model_is_refused() -> None:
+    people = [person("a", sex="M"), person("b", sex="F"), person("c", "a", "b", "U", "N")]
+    model = Model("AD", 1e-4, 0.0, {"adult": (0.0, 1.0, 1.0)})  # a carrier is always affected, so an unaffected proband cannot be a carrier
+    with pytest.raises(S16InputError) as error:
+        exact_distribution(LikelihoodEngine(ped(*people, proband="c"), model), "c", ["a", "b"])
+    assert error.value.code == "E_PROBAND_IMPOSSIBLE" and error.value.path == "proband"
 
 
 def test_the_analytic_bound_says_nothing_is_calibrated_empirically() -> None:

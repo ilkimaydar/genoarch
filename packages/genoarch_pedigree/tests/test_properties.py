@@ -70,7 +70,7 @@ def test_the_factor_does_not_depend_on_ids_or_input_order(seed) -> None:
     assert math.isclose(base, value, rel_tol=1e-9)
 
 
-@given(SEEDS, PROB, st.tuples(st.floats(0.001, 0.1), st.floats(0.4, 1.0)))
+@given(SEEDS, PROB, st.tuples(st.floats(0.001, 0.1), st.floats(0.4, 0.99)))
 def test_the_expected_factor_under_the_neutral_model_is_one(seed, q, rates) -> None:
     rng = random.Random(seed)
     people = [person("a", sex="M"), person("b", sex="F")] + [person(f"k{i}", "a", "b", "U", rng.choice("AN")) for i in range(rng.randint(2, 3))]

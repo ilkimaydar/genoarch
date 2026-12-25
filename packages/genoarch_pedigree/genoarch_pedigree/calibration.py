@@ -13,6 +13,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any, Optional
 
 from .engine import LikelihoodEngine, Model
+from .model import S16InputError
 
 DEFAULT_THRESHOLDS = (2.0797, 4.3253, 8.0, 18.7083, 32.0, 350.0)  # the c values of the spec's calibration table (calibration_exact.csv)
 
@@ -25,6 +26,8 @@ def exact_distribution(engine: LikelihoodEngine, proband: str, tested: Sequence[
     only = {proband: proband_call}
     b_truth, b_assumed = truth_engine.likelihood(only), engine.likelihood(only)
     n_p = engine.likelihood(only, phenotypes=False)
+    if b_truth <= 0 or b_assumed <= 0 or n_p <= 0:  # the proband's own phenotype and call cannot happen together under the model: no factor is defined
+        raise S16InputError("E_PROBAND_IMPOSSIBLE", "proband")
     rows = []
     for pattern in itertools.product(states, repeat=len(tested)):
         g: dict[str, str] = dict(zip(tested, pattern))

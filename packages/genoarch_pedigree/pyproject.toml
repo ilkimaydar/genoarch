@@ -7,8 +7,7 @@ name = "genoarch-pedigree"
 version = "0.1.0"
 description = "Genoarch Step 16 (S16): pedigree records and validators, genotype and relatedness checks, segregation analysis on synthetic families as research triage items, and drawing data (research use only)"
 requires-python = ">=3.10"
-# genoarch-schema, genoarch-interop and genoarch-prov are sibling packages in this repository; they are found through conftest.py in the tests and must be installed or on the path elsewhere
-dependencies = ["pydantic>=2.5"]  # the repository's own floor, needed by genoarch-schema; this package itself uses the standard library only
+dependencies = ["genoarch-schema>=0.1.0", "genoarch-interop>=0.1.0", "genoarch-prov>=0.1.0", "pydantic>=2.5"]  # the three siblings are in this repository (packages/); conftest.py puts them on the path for the tests
 
 [project.optional-dependencies]
 # tests and tooling only
