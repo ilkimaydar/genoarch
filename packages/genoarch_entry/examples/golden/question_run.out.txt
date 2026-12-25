@@ -1,0 +1,20 @@
+SYNTHETIC question q_synth00001, audience owner, allow-list al-1
+S01 SKIPPED no_case
+S02 SKIPPED no_case
+S03 SKIPPED no_case
+S04 SKIPPED no_case
+S05 SKIPPED no_case
+S06 SUCCEEDED ok
+S07 SKIPPED no_case
+S08 SKIPPED no_case
+S09 SUCCEEDED ok
+S10 SKIPPED not_offered
+S11 DENIED GOV_USE_NOT_PERMITTED
+S12 SKIPPED not_offered
+S13 SKIPPED not_offered
+S14 SUCCEEDED ok
+sub_blocks 4c
+sent 4 payloads, identifiers only: S06, S09, S14, 4c
+governance question C0 E1
+No patient case was analysed.
+dossier_digest f865cee2e8c05d89287f60a93d1b9dd37e6063846e6de3216dc842cec3e9cdb1

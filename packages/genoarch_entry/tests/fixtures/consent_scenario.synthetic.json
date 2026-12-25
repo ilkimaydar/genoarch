@@ -1,0 +1,185 @@
+{
+  "example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+  "note": "F1c. One invented case with one artefact of each kind. Field names follow the SF1 case governance record (cgr/1.0); only the fields the events touch are shown. No person, name or contact detail exists anywhere in this file.",
+  "cgr": {
+    "schema_version": "cgr/1.0",
+    "governance_id": "gov_synth00002",
+    "case_id": "case_synth00002",
+    "record_version": 3,
+    "status": "active",
+    "data_class": "C1",
+    "egress_ceiling": "E2",
+    "retention": {
+      "class": "R1",
+      "purge_after_days": 30,
+      "determination_ref": null
+    },
+    "legal_basis": {
+      "basis": "synthetic",
+      "consent_elements": {
+        "data_linkage": "no",
+        "data_sharing": "yes",
+        "familial_participation": "yes",
+        "recontact_for_matching": "yes",
+        "return_of_results_to_family": "unknown"
+      }
+    },
+    "platform_uses": {
+      "research": true,
+      "ancestry_stratification": false,
+      "drug_development_research": false,
+      "method_development": false,
+      "operator_protocol_ref": null,
+      "reanalysis_watch": true,
+      "sharing_level": 1
+    }
+  },
+  "artefacts": [
+    {
+      "id": "art_case_run_01",
+      "kind": "case_run",
+      "state": "live"
+    },
+    {
+      "id": "art_cache_01",
+      "kind": "derived_cache",
+      "state": "live"
+    },
+    {
+      "id": "art_export_prepared_01",
+      "kind": "export_prepared",
+      "state": "prepared_not_sent"
+    },
+    {
+      "id": "art_export_sent_01",
+      "kind": "export_sent",
+      "state": "user_says_sent"
+    },
+    {
+      "id": "art_watch_01",
+      "kind": "watch",
+      "state": "active"
+    },
+    {
+      "id": "art_grant_01",
+      "kind": "grant",
+      "state": "live",
+      "flags": [
+        "see"
+      ]
+    },
+    {
+      "id": "art_grant_02",
+      "kind": "grant",
+      "state": "live",
+      "flags": [
+        "see",
+        "run",
+        "export"
+      ]
+    },
+    {
+      "id": "art_signoff_01",
+      "kind": "signoff",
+      "state": "live"
+    },
+    {
+      "id": "art_relative_m3",
+      "kind": "relative_linked",
+      "state": "live",
+      "relative_ref": "m3"
+    },
+    {
+      "id": "art_relative_m4",
+      "kind": "relative_linked",
+      "state": "live",
+      "relative_ref": "m4"
+    }
+  ],
+  "actors": {
+    "human_admin": {
+      "type": "human_session",
+      "aal": 2,
+      "caps": [
+        "admin"
+      ]
+    },
+    "human_viewer": {
+      "type": "human_session",
+      "aal": 2,
+      "caps": [
+        "see"
+      ]
+    },
+    "script": {
+      "type": "service",
+      "aal": 1,
+      "caps": [
+        "admin"
+      ]
+    },
+    "system": {
+      "type": "system",
+      "aal": 0,
+      "caps": []
+    }
+  },
+  "events": {
+    "withdrawn": {
+      "event_id": "ce_synth01",
+      "kind": "withdrawn",
+      "record_version": 3,
+      "effective_at": "2026-12-23T12:00:00Z"
+    },
+    "scope_watch": {
+      "event_id": "ce_synth02",
+      "kind": "scope_changed",
+      "record_version": 3,
+      "effective_at": "2026-12-23T12:00:00Z",
+      "scope_removed": [
+        "reanalysis_watch"
+      ]
+    },
+    "scope_sharing": {
+      "event_id": "ce_synth03",
+      "kind": "scope_changed",
+      "record_version": 3,
+      "effective_at": "2026-12-23T12:00:00Z",
+      "scope_removed": [
+        "sharing"
+      ]
+    },
+    "recontact": {
+      "event_id": "ce_synth04",
+      "kind": "recontact_changed",
+      "record_version": 3,
+      "effective_at": "2026-12-23T12:00:00Z",
+      "recontact": "no"
+    },
+    "expired": {
+      "event_id": "ce_synth05",
+      "kind": "expired",
+      "record_version": 3,
+      "effective_at": "2026-12-23T12:00:00Z"
+    },
+    "relative": {
+      "event_id": "ce_synth06",
+      "kind": "relative_withdrawn",
+      "record_version": 3,
+      "effective_at": "2026-12-23T12:00:00Z",
+      "relative_ref": "m3"
+    },
+    "stale_version": {
+      "event_id": "ce_synth07",
+      "kind": "withdrawn",
+      "record_version": 2,
+      "effective_at": "2026-12-23T12:00:00Z"
+    },
+    "unknown_kind": {
+      "event_id": "ce_synth08",
+      "kind": "deceased",
+      "record_version": 3,
+      "effective_at": "2026-12-23T12:00:00Z"
+    }
+  }
+}
