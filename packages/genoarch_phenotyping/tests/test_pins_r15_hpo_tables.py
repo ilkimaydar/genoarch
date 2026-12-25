@@ -2,7 +2,7 @@
 
 PIN15-phenotyping-044 (ASPECT_ROOTS) and -047 (TABLE_VERSION).
 
-The module text of `hpo_tables.py` names the three branches (inheritance, onset, clinical modifier) but not their ids, and the table version is a
+The module text of `hpo_tables.py` names the three branches (inheritance, onset, modifier) but not their ids, and the table version is a
 bare 1; neither is stated by a spec I could read, so the tests pin the current values. Whether those three ids are the right roots of the HPO release is
 UNVERIFIED here (no ontology file is read). A change is a spec or owner decision, not a bug fix. The graph below is SYNTHETIC: node labels are made up and
 the child ids are not HPO ids. Found by a flip: changing the onset root id, and changing the version to 2, left the old suite green.

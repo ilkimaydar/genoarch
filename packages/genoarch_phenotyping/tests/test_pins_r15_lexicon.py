@@ -1,4 +1,4 @@
-"""R15 pin (IMP104, tranche A) for the longest single capital word that the lexicon treats as an abbreviation.
+"""R15 pin (IMP104, tranche A) for the longest single capital word that the lexicon counts as an abbreviation.
 
 PIN15-phenotyping-030 (MAX_ABBREVIATION_LETTERS = 6).
 
