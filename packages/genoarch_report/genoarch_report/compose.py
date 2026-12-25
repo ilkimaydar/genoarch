@@ -7,6 +7,7 @@ to `candidate`; nothing raises it. S17 never re-evaluates S05's gate with S07's 
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Optional
 
@@ -16,6 +17,8 @@ from .model import S05Hypothesis
 from .templates import TemplateSet
 
 STATUS_RANK = {"abstained": 0, "candidate": 1, "answered": 2}
+_PLAIN_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,39}")  # one token of this shape cannot form a sentence (the shape genoarch_reconcile lets stand bare)
+SLOT_QUOTE_LIMIT = 80  # characters of a quoted value; a longer one is cut and ends with three dots
 
 
 @dataclass(frozen=True)
@@ -98,6 +101,18 @@ def _num(value: float) -> str:
     return f"{value:g}"
 
 
+def sentence_slot(value: str, label: str) -> str:
+    """A gene symbol or a disease id for a slot of the report's own verdict sentence: bare when it is one plain token, otherwise labelled quoted data, so that
+    a typed name never stands inside the package's own voice (VER21-011, VER27-004). This copies the rule of `genoarch_reconcile.reconcile.quote_input`
+    because this package does not import it; a test holds the two apart. A double quote becomes a single quote, a control character a space."""
+    if _PLAIN_TOKEN.fullmatch(value):
+        return value
+    cleaned = " ".join("".join(ch if ch.isprintable() else " " for ch in str(value)).split()).replace('"', "'")
+    if len(cleaned) > SLOT_QUOTE_LIMIT:
+        cleaned = cleaned[: SLOT_QUOTE_LIMIT - 3].rstrip() + "..."
+    return f'{label}: "{cleaned}"'
+
+
 def verdict_message(views: Views, comp: Composition, templates: TemplateSet) -> str:
     """The exact message of S17 section 5, filled by rule from the S05 record."""
     gate = views.s05.gate
@@ -106,8 +121,8 @@ def verdict_message(views: Views, comp: Composition, templates: TemplateSet) -> 
         return templates.render("verdict.upstream_not_run", next_evidence=next_evidence)
     top = top_hypothesis(views)
     slots = {
-        "gene": top.gene_symbol if top else "none",
-        "disease": top.disease_id if top else "none",
+        "gene": sentence_slot(top.gene_symbol, "gene from the input") if top else "none",
+        "disease": sentence_slot(top.disease_id, "disease id from the input") if top else "none",
         "p1": _num(gate.confidence),
         "tau": _num(gate.threshold),
         "alpha": _num(gate.target_risk),
@@ -121,4 +136,4 @@ def verdict_message(views: Views, comp: Composition, templates: TemplateSet) -> 
     return templates.render("verdict.withheld", next_evidence=next_evidence, **slots)
 
 
-__all__ = ["RULE_ID", "STATUS_RANK", "Composition", "compose_verdict", "s06_view", "s07_view", "top_hypothesis", "verdict_message"]
+__all__ = ["RULE_ID", "STATUS_RANK", "Composition", "compose_verdict", "s06_view", "s07_view", "sentence_slot", "top_hypothesis", "verdict_message"]
