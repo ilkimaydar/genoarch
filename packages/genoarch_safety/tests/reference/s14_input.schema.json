@@ -1,0 +1,209 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "s14_input.schema.json",
+ "title": "S14 safety and liability screen: input (SYNTHETIC examples only in this folder)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "case_id",
+  "subjects"
+ ],
+ "properties": {
+  "case_id": {
+   "type": "string"
+  },
+  "as_of": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+  },
+  "alpha": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Accepted and ignored: S14 spends none."
+  },
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "loeuf_tolerance_min": {
+     "type": "number",
+     "default": 0.6,
+     "description": "Inherited from S09; gnomAD v4 recommended cut-off, starting value."
+    },
+    "expr_min_tpm": {
+     "type": "number",
+     "default": 1.0,
+     "description": "My pick; a display threshold, not a risk threshold."
+    },
+    "phewas_mlogp_min": {
+     "type": "number",
+     "default": 7.3,
+     "description": "FinnGen's genome-wide threshold, p below 5e-8."
+    },
+    "faers_min_reports": {
+     "type": "integer",
+     "default": 3,
+     "description": "My pick, after the minimum case count of Evans 2001."
+    },
+    "vital_panel": {
+     "type": "string",
+     "default": "v1"
+    },
+    "share_alike_panel": {
+     "type": "boolean",
+     "default": false
+    },
+    "include_trials": {
+     "type": "boolean",
+     "default": true
+    }
+   }
+  },
+  "subjects": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "target",
+       "compound"
+      ]
+     },
+     "gene": {
+      "type": "object",
+      "required": [
+       "ensembl",
+       "symbol"
+      ],
+      "properties": {
+       "ensembl": {
+        "type": "string",
+        "pattern": "^(ENSG[0-9]{11}|SYNTH:.+)$"
+       },
+       "symbol": {
+        "type": "string"
+       }
+      }
+     },
+     "disease": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       }
+      }
+     },
+     "direction": {
+      "enum": [
+       "increase",
+       "decrease",
+       "undetermined"
+      ],
+      "description": "From S09; absent in standalone mode, treated as undetermined."
+     },
+     "modality_rows": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "compound": {
+      "type": "object",
+      "required": [
+       "names"
+      ],
+      "properties": {
+       "chembl_id": {
+        "type": "string"
+       },
+       "names": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "string"
+        }
+       },
+       "inchikey": {
+        "type": "string"
+       },
+       "unii": {
+        "type": "string"
+       },
+       "application_numbers": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "role": {
+        "enum": [
+         "repurposing",
+         "class_exemplar",
+         "user_supplied"
+        ]
+       }
+      }
+     }
+    },
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "kind": {
+         "const": "target"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "gene"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "kind": {
+         "const": "compound"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "compound"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "upstream": {
+   "type": "object",
+   "properties": {
+    "s09": {
+     "type": "object"
+    },
+    "s11": {
+     "type": "object"
+    },
+    "s06_expression": {
+     "type": "array"
+    }
+   }
+  }
+ }
+}

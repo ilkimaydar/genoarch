@@ -1,0 +1,100 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "s14_drugsfda_synthamide",
+  "adapter": "s14.drugsfda",
+  "note": "SYNTHETIC, not a real person or a real record. Invented identifiers and numbers for contract testing; no live response was read.",
+  "plan_sections": [
+    "S14 3",
+    "S14 4",
+    "S14_examples/S14_worked_example.synthetic.json"
+  ],
+  "unverified_fields": [
+    "envelope: pin, released, release, total_rows, join, state, context",
+    "blocks: submissions (field names beyond the ones the specification names)"
+  ],
+  "request_key": "rk1:162555531044bbe86617269b7832c9f5faa6a9dba97be6dd07435ca802cf688d",
+  "request": {
+    "method": "GET",
+    "url": "https://api.fda.gov/drug/drugsfda.json",
+    "params": [
+      [
+        "s14_source",
+        "drugsfda"
+      ],
+      [
+        "application_number",
+        "SYNTH:NDA000001"
+      ],
+      [
+        "name",
+        "SYNTHAMIDE"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "pin": "openFDA drugsfda endpoint, last_updated 2026-12-22 (SYNTHETIC pin)",
+        "released": "2026-12-22",
+        "total_rows": 1,
+        "join": "exact_id",
+        "blocks": {
+          "submissions": [
+            {
+              "application_number": "SYNTH:NDA000001",
+              "class_code": "REMS",
+              "date": "2019-01-10"
+            },
+            {
+              "application_number": "SYNTH:NDA000001",
+              "class_code": "REMS",
+              "date": "2020-02-11"
+            },
+            {
+              "application_number": "SYNTH:NDA000001",
+              "class_code": "REMS",
+              "date": "2021-03-12"
+            },
+            {
+              "application_number": "SYNTH:NDA000001",
+              "class_code": "REMS",
+              "date": "2022-04-13"
+            },
+            {
+              "application_number": "SYNTH:NDA000001",
+              "class_code": "REMS",
+              "date": "2023-05-14"
+            },
+            {
+              "application_number": "SYNTH:NDA000001",
+              "class_code": "REMS",
+              "date": "2024-06-15"
+            },
+            {
+              "application_number": "SYNTH:NDA000001",
+              "class_code": "REMS",
+              "date": "2025-07-16"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
