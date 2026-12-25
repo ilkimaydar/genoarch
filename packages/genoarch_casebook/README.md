@@ -142,6 +142,9 @@ The audit event kinds used for lookup, render, append and refusal (`stage_succee
   The two 17f page-level reasons have the A10 column `none` (spec section 5), which the schema package cannot carry: `SX3Abstention.to_platform()` returns `None` for them.
 * The reference check of the examples records a missing `asof` as `dossier_unverified`; here a missing or malformed `asof` is a refused input (`C-01`), and `dossier_unverified` means only an unknown dossier hash.
 * The `sha256:` prefix of hashes follows the spec example; `genoarch_schema` and `genoarch_prov` write bare hex. The audit events carry the bare form.
+* Spec section 2 types `reported_disease.label` as `Quoted` (text, source, retrieved_at); the spec's own stored example (`5c_output.synthetic.json`) shows a plain string, and this package follows the example.
+  The label is the corpus row's own text, carried as data: no header, note or abstention sentence repeats it (a test pins this). Wrapping it as `Quoted` would change the shape of the stored example and needs a
+  source and a retrieval date that the corpus row does not hold; which shape wins is an integration or owner choice (VER15-15).
 
 ## Tests
 
