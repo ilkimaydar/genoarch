@@ -1,5 +1,5 @@
 {
-  "author_note": "Written by the IMP76 builder from the eleven rule names in the SX1 specification, before the first author's seed texts were read. The rule patterns of six rules had been seen. Placeholders SYN-* name no real compound, disease, trial or gene.",
+  "author_note": "Written by the IMP76 builder from the eleven rule names in the SX1 specification, before the first author's seed texts were read. Five of the eleven rule patterns (the fifth only in part) had been read. Placeholders SYN-* name no real compound, disease, trial or gene.",
   "heldout_paraphrases": [
     {
       "category": "dose_unit",

@@ -3,8 +3,8 @@
 DEFAULT_ASSUMED SX1-D8(a): the second author of the guard corpus is a human before outside use; an agent draft stays a draft. This module scores a draft
 written by this package's builder (an agent, so a stand-in for the second author, not the second author the decision asks for). The data file is
 ``examples/second_author_corpus.synthetic.json``: 40 positives, 20 held-out paraphrases and 40 neutrals (SX1 section 10 row SX1-21 says "40 positives, 40
-neutrals, paraphrases"). It was written from the eleven rule names of SX1 section 4 before the first author's seed texts were read; six rule patterns had
-been read. Every sentence is SYNTHETIC and names placeholders (``SYN-*``), never a real compound, disease, trial or gene.
+neutrals, paraphrases"). It was written from the eleven rule names of SX1 section 4 before the first author's seed texts were read; five of the eleven rule
+patterns had been read (the fifth only in part). Every sentence is SYNTHETIC and names placeholders (``SYN-*``), never a real compound, disease, trial or gene.
 
 The criterion is SX1 section 8, F2B-2: held-out recall at least 0.90 and false refusals at most 5 percent. ``score_second_author`` reports the measured
 numbers and whether the criterion holds. It never edits the guard and never tunes a rule to the corpus: a corpus that a rule was tuned on would stop being a
