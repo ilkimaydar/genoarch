@@ -58,5 +58,9 @@ RUO_EXPORT_NOTICE = "Research use only. Derived data; no genotypes."
 
 
 def render(code: str, **slots: object) -> str:
-    """Return the fixed text for `code` with its slots filled; an unknown code or a missing slot is an error, never a guess."""
-    return TEXTS[code].format(**slots)
+    """Return the fixed text for `code` with its slots filled; an unknown code or a missing slot is an error, never a guess. The error for an unknown code has
+    a fixed text: it does not repeat the code (VER15-27)."""
+    template = TEXTS.get(code) if isinstance(code, str) else None
+    if template is None:
+        raise KeyError("no fixed text for this code")
+    return template.format(**slots)

@@ -74,8 +74,12 @@ def alpha_floor(n: int) -> Fraction:
 
 
 def floor_text(floor: Fraction) -> str:
-    """The floor as printed in the refusal text: three decimals, nearest (SX1 section 8 shows 0.077 and 0.024)."""
-    return "%.3f" % float(floor)
+    """The floor as printed in the refusal text: three decimals, nearest (SX1 section 8 shows 0.077 and 0.024). A value that is not a number is a
+    ValueError with a fixed text: it does not repeat the value (VER15-27)."""
+    try:
+        return "%.3f" % float(floor)
+    except (TypeError, ValueError):
+        raise ValueError("the floor must be a number") from None
 
 
 def _refuse(stage_id: str, code: str, floor_exact: Optional[str] = None, **slots: Any) -> BudgetResult:
