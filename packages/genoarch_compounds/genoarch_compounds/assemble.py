@@ -109,7 +109,7 @@ def _t5_rows(
                 excluded.append(Excluded(ref=pred.source_ref, compound=pred.compound, why="kg_cutoff_after_asof"))  # S11 section 6: DENIED before the cutoff
                 continue
             ref = f"txgnn:{pred.source_ref}:kg_cutoff={pred.kg_cutoff}"
-            by_compound.setdefault(pred.compound, []).append(Evidence(source="txgnn", ref=ref, licence_class="D", pin=pred.pin))
+            by_compound.setdefault(pred.compound, []).append(Evidence(source="txgnn", ref=ref, year=int(pred.kg_cutoff[:4]), licence_class="D", pin=pred.pin))
     if params.signature_lane:
         for hit in inputs.signature_hits:
             ref = f"signature_reversal:permutation_null_exceeded={str(hit.permutation_null_exceeded).lower()}"

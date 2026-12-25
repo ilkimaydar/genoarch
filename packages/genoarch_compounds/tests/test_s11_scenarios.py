@@ -275,6 +275,9 @@ def test_display_only_lanes_are_off_by_default_and_listed_as_t5_when_on():
     assert ("SYN-N", "kg_cutoff_after_asof") in {(e.compound, e.why) for e in out.excluded}  # a snapshot newer than the as-of date is refused
     assert "hops=2" in t5[0].evidence[0].ref and "sign=agrees" in t5[0].evidence[0].ref and "kg_cutoff=2021-06-01" in t5[1].evidence[0].ref
     assert [r.tier for r in out.compounds[:3]] == ["T1", "T1", "T3"]  # display-only rows come after the evidence tiers
+    # every display-only row carries a source pin, a licence class and (for a knowledge-graph prediction) the year of its cutoff; none has a probability
+    assert all(e.pin and e.licence_class for r in t5 for e in r.evidence)
+    assert t5[1].evidence[0].year == 2021 and t5[0].evidence[0].year is None
 
 
 def test_t5_rows_alone_never_make_a_ranked_list():
