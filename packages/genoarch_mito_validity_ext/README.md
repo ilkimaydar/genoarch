@@ -13,11 +13,11 @@ or runs a model. The tests run offline; the socket of every test is closed.
 |---|---|---|---|
 | SB3-04 pinned tables | PARTIAL | `pins` | Readers for fixtures of the four tables, pins with digests, licence classes, as-of states. No real table was read. OWNER and LICENCE flagged. |
 | SB3-05 S04 hook | PARTIAL | `hook` | Hook request, entry forms, combining under an injected table, admission dry run. Default: no chrM frequency source (SB3-D2). |
-| SB3-06 edits to other files | NOT BUILT as edits | `edits`, `docs/impl/IMP63/PATCH_NOTES.md` | Edits stay proposals (SB3-D1); the table is rendered to PATCH_NOTES.md. |
+| SB3-06 edits to other files | PARTIAL (proposals only, nothing edited) | `edits`, `docs/impl/IMP63/PATCH_NOTES.md` | Edits stay proposals (SB3-D1); the table with anchors is rendered to PATCH_NOTES.md. |
 | SB3-08 GenCC pin, open-only | PARTIAL | `gencc` | Open-only filter, pair store, dosage through the S20 snapshot, guards. LICENCE flagged. |
 | SB3-10 consumers | PARTIAL | `consumers` | Flag display, gate hint, S05 and S08 views, cross-check with the shipped 9d gate. |
 | SB3-11 clients | PARTIAL | `clients` | Limiter, back-off, cache, Europe PMC, PubMed ids and Crossref clients over injected transports. |
-| SB3-12 text mining | PARTIAL | `textmining` | Name forms, normalised mentions and adapters that stay off until terms are read (SB3-D7). LICENCE flagged. |
+| SB3-12 text mining | PARTIAL | `textmining` | Name forms (also `mt_target`, which gives the 4d engine an HGVS name for a chrM id), normalised mentions and adapters that stay off until terms are read (SB3-D7). LICENCE flagged. |
 | SB3-14 literature views | BUILT_IN_R12, plus views | `views4d` | The 4d engine is in the base package; only the reader views and the no-model rule are added here. |
 
 ## Run
@@ -155,6 +155,7 @@ The output is `synthetic_case.golden.json`, byte-stable.
 | `missing_from` | function | clients | PubMed ids that the dated records do not hold |
 | `mitomap_beside` | function | pins | One entry per gene name, in the order given. |
 | `mt_forms` | function | textmining | Forms of a chrM id `MT-<pos>-<ref>-<alt>` |
+| `mt_target` | function | textmining | A 4d target for a chrM id, with the variant written as HGVS `m.<pos><ref>><alt>`. |
 | `no_model_attestation` | function | views4d | What 4d does and does not use (SB3-D8) |
 | `parse_litvar_fixture` | function | textmining | Mentions from a LitVar 2 fixture in the normalised shape. |
 | `pin_asof` | function | pins | `current` without an as-of date |
@@ -211,6 +212,10 @@ for an empty gene list or table, finding VER12-015), DOSAGE_ASOF_REFUSED (no dos
 - `NormalisedMention` is this package's own shape for text-mining output; the mapping from a real response is UNVERIFIED.
 - The Crossref adapter is this package's own, because the connectors package has none.
 
+## Note on chrM ids in 4d
+
+The base package has no name forms for an id of the form `MT-<pos>-<ref>-<alt>`: a 4d target built from the id alone matches no text. `mt_target(gene, variant_id)` writes the variant as HGVS (`m.<pos><ref>><alt>`), which the base engine does match, and `all_forms` adds the other written forms for the query.
+
 ## Spec conflicts
 
 | File and section | Wording A | Wording B |
@@ -234,4 +239,4 @@ that were applied. Edits to other files are proposals in `docs/impl/IMP63/PATCH_
 ## Dependencies on open review findings
 
 See `docs/impl/IMP63/PATCH_NOTES.md`, section C. In short: VER12-012, 014, 015, 016, 017, 018 and 019 (the base package), VER13-012 (S05 variant ids) and VER16-01 (9d models).
-Two are mitigated here without touching the base package (015 by the guards, 016 by `validate_input`); 012 stays open for the owner.
+Four are mitigated or tested here without touching the base package (014 by `flag_display`, 015 by the guards, 016 by `validate_input`, 017 by boundary tests); 018 is reported as an open finding by the A4 harness; 012 stays open for the owner.

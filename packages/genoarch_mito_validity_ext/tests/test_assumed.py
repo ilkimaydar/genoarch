@@ -45,6 +45,9 @@ def test_d2_frequency_source_changes_the_output():
     a = ext.run_4a_default(case["s4a"], ext.DEFAULT_SETTINGS, frequency=freq)
     b = ext.run_4a_default(case["s4a"], ext.Settings(freq_source="gnomad_v3.1"), frequency=freq)
     assert a.output_digest != b.output_digest
+    deviations = lambda r: {d for v in r.base.variants for d in v.deviations}  # noqa: E731
+    assert "FREQUENCY_PERSON_ENTERED_UNTIL_O3" in deviations(a) and "FREQ_SOURCE_DEVIATION" not in deviations(a)
+    assert "FREQ_SOURCE_DEVIATION" in deviations(b)
     assert {r.decision_id: r.label for r in a.assumptions}["SB3-D2"] == "DEFAULT_ASSUMED"
     assert {r.decision_id: r.label for r in b.assumptions}["SB3-D2"] == "NOT_DEFAULT"
 

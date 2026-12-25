@@ -61,3 +61,18 @@ def test_apply_mentions_raises_the_basis_and_never_lowers_it():
     assert [r.match_basis for r in ext.apply_mentions([gene_only, full], mentions, variant_ids=["MT-3243-A-G"])] == ["gene_only", "fulltext_results"]
     other = ext.apply_mentions([gene_only], mentions, variant_ids=["MT-1-A-C"], settings=on)
     assert other[0].match_basis == "gene_only" and other[0].text == gene_only.text
+
+
+def test_mt_target_lets_the_4d_engine_match_a_chrm_variant():
+    from genoarch_mito_validity import FunctionSource, S4dInput, run_4d
+
+    target = ext.mt_target("SYN_G", "MT-3243-A-G")
+    assert target == {"gene": "SYN_G", "variant": {"hgvs": "m.3243A>G"}}
+    rec = LiteratureRecord(id="PMID:1", first_index="2020-01-01", first_pub="2020-01-01", match_basis="abstract", text="Carriers of m.3243A>G were described.")
+    inp = S4dInput(case_id="syn", targets=[target], params={"egress": "E2"}, egress_consent={"ledger_id": "led_syn_0001"}, cgr_ceiling="E2")
+    out = run_4d(inp, FunctionSource("synthetic", lambda q: [rec]))
+    assert "m.3243A>G" in out.records[0].match.forms
+    for bad in ("MT-3243-A", "1-100-A-G", "", "MT-3243-A-G; extra"):
+        with pytest.raises(ValueError) as caught:
+            ext.mt_target("SYN_G", bad)
+        assert bad not in str(caught.value) or bad == ""

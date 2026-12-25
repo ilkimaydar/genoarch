@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
-from typing import Dict, List, Literal, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Literal, Optional, Sequence, Tuple
 
 from genoarch_connectors import ConnectorResult
 from genoarch_connectors.adapters.base import Adapter, as_str, require_list, require_mapping
@@ -43,6 +43,19 @@ def mt_forms(variant_id: str) -> List[str]:
         return []
     pos, ref, alt = match.groups()
     return sorted({f"m.{pos}{ref}>{alt}", f"NC_012920.1:m.{pos}{ref}>{alt}", f"{pos}{ref}>{alt}", f"{ref}{pos}{alt}"})
+
+
+def mt_target(gene: str, variant_id: str) -> Dict[str, Any]:
+    """A 4d target for a chrM id, with the variant written as HGVS `m.<pos><ref>><alt>`.
+
+    The base package has no name forms for an id of the form `MT-<pos>-<ref>-<alt>` (its `variant_forms` gives none), so a target built from the id alone would
+    match no text. Raises ValueError for any other shape; the message does not repeat the input.
+    """
+    match = _MT_ID.match(variant_id.strip())
+    if not match:
+        raise ValueError("a chrM id looks like MT-<position>-<ref>-<alt>")
+    pos, ref, alt = match.groups()
+    return {"gene": gene, "variant": {"hgvs": f"m.{pos}{ref}>{alt}"}}
 
 
 def all_forms(variant: str, aliases: Sequence[str] = ()) -> List[str]:

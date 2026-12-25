@@ -139,6 +139,7 @@ from .textmining import (
     apply_mentions,
     match_text,
     mt_forms,
+    mt_target,
     parse_litvar_fixture,
 )
 from .views4d import (
@@ -260,6 +261,7 @@ __all__ = [
     "missing_from",
     "mitomap_beside",
     "mt_forms",
+    "mt_target",
     "no_model_attestation",
     "parse_litvar_fixture",
     "pin_asof",
