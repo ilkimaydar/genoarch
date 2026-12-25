@@ -70,8 +70,9 @@ Assumed defaults (DEFAULT_ASSUMED while the default stands, SET_BY_CALLER when a
 What to read in it, in this order:
 
 1. The assumed defaults come first, each with its decision id and label.
-2. The licence wiring comes next. Under the default (the register wins) three sources are not read, and each coverage row says why: the ClinGen table and
-   FinnGen have an unresolved class in the register, and DailyMed has no register row. A gap is not a finding.
+2. The licence wiring comes next. Under the default (the register wins) three sources are not read because of the register, and each coverage row says
+   why: the ClinGen table and FinnGen have an unresolved class there, and DailyMed has no row. The ChEMBL rows stay off under `S14:D1` (share-alike
+   panel off). A gap is not a finding.
 3. Each subject then shows the Step 15 text of `genoarch_safety` (notice, headline, coverage first, flags in level order) and the extension blocks:
    the as-of fields, the locus context, the trial ledger, the review sample, and the label-history state.
 4. GENE_D has no flag. Its headline says that this does not show safety, and the coverage list shows which sources were not assessed.
