@@ -24,6 +24,7 @@ from .model import (
     Person,
     S16InputError,
 )
+from .validate import echo_safe
 
 PED_PARSE_CODES: dict[str, str] = {code: PED_CODES[code][0] for code in ("E_PED_EMPTY", "E_PED_COLUMNS", "E_PED_MULTIPLE_FAMILIES", "E_PED_INPUT_TYPE")}
 FAMILY_PARSE_CODES: dict[str, str] = {
@@ -199,7 +200,8 @@ def apply_ext(pedigree: Pedigree, ext: Optional[Mapping[str, Any]]) -> tuple[Ped
     persons = tuple(replace(p, **updates.get(p.id, {})) for p in pedigree.persons)
     checks = []
     if unknown:
-        checks.append(Check("W_EXT_UNKNOWN_ID", "warn", tuple(sorted(unknown)), "extension data names an id that is not in the pedigree; it was skipped",
+        shown = tuple(sorted(set(echo_safe(unknown))))
+        checks.append(Check("W_EXT_UNKNOWN_ID", "warn", shown, "extension data names an id that is not in the pedigree; it was skipped",
                             "check the ids in ext against the family block"))
     return Pedigree(pedigree.family_id, persons, pedigree.proband, pedigree.declared_consanguinity), checks
 

@@ -102,10 +102,19 @@ CHECK_TABLE: dict[str, tuple[str, str, str]] = {
 }
 
 
+UNUSABLE_ID = "(id of unusable shape)"
+
+
+def echo_safe(ids: Iterable[str]) -> tuple[str, ...]:
+    """Ids as a check may print them: one that fails the shape rule (name, date or identifier look) is replaced by a fixed token, never echoed."""
+    return tuple(i if ID_PATTERN.match(i) and not DATE_SHAPE.match(i) and identifier_shape(i) is None else UNUSABLE_ID for i in ids)
+
+
 def make_check(code: str, ids: Iterable[str] = ()) -> Check:
-    """Build a `Check` from `CHECK_TABLE` (a code outside the table is a programming error)."""
+    """Build a `Check` from `CHECK_TABLE` (a code outside the table is a programming error). Ids are made echo-safe, except the row names of E_ID_SHAPE."""
     severity, message, hint = CHECK_TABLE[code]
-    return Check(code, severity, tuple(sorted(set(ids))), message, hint)
+    shown = tuple(ids) if code == "E_ID_SHAPE" else echo_safe(ids)
+    return Check(code, severity, tuple(sorted(set(shown))), message, hint)
 
 
 def ancestors(by_id: dict, person_id: str) -> set[str]:
