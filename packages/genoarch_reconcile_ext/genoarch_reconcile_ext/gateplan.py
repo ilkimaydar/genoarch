@@ -5,8 +5,10 @@ of acceptance test A2 (S05 section 8), the plan as data with one digest, an appe
 registered, and the A2 decision (a failed A2 ships the gate fail-closed, section 8 last line).
 
 Built under the default `S05-T8` (flag OWNER, plan sign-off): the plan is the one the spec states, `PROPOSED`, and it counts as signed only when a person's
-`Signoff` for the same digest is passed in. No function here creates a `Signoff` (a sign-off is a human act). Only synthetic cases are used in the tests;
-nothing here has been run on real reference data, so no coverage or risk figure from this module is a result about Step 1 or Step 5.
+`Signoff` for the same digest is recorded in the plan ledger, with its role token and a day. `plan_status` reads the ledger and nothing else, so a `Signoff`
+object that is merely passed around signs nothing. No function here creates a `Signoff` (a sign-off is a human act); the ledger is a hash chain, which shows
+what was recorded and in which order, not who recorded it. Only synthetic cases are used in the tests; nothing here has been run on real reference data,
+so no coverage or risk figure from this module is a result about Step 1 or Step 5.
 
 UNVERIFIED picks: the bound (`binomial`: the Hoeffding form needs thousands of articles, see genoarch_reconcile.calibration), a 50/50 split of articles
 per resplit (the spec does not give the split share), and the simplicity order of the five models (the order of the S05 section 4 table).
@@ -14,6 +16,8 @@ per resplit (the spec does not give the split share), and the simplicity order o
 
 from __future__ import annotations
 
+import re
+from datetime import date
 from typing import Any, Literal, Optional, Sequence
 
 import numpy as np
@@ -94,18 +98,37 @@ class LedgerRecord(Strict):
     """One record of the plan ledger (part of the integration shim `PlanLedger`)."""
 
     seq: int = Field(ge=1)
-    kind: Literal["plan_sealed", "test_file_registered"]
-    subject: Id  # the plan digest, or the name of a test file
-    subject_digest: str
+    kind: Literal["plan_sealed", "test_file_registered", "plan_signed"]
+    subject: Id  # the plan digest, the name of a test file, or the role token of a sign-off
+    subject_digest: str  # the plan digest, the digest of a test file, or the plan digest that the sign-off names
     prev_digest: str
     record_digest: str
+    day: Optional[str] = None  # a sign-off only: the calendar day the caller states, YYYY-MM-DD (never read from a clock)
 
 
 GENESIS = "0" * 64
+_DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
-def _record(seq: int, kind: str, subject: str, subject_digest: str, prev: str) -> LedgerRecord:
-    body = {"seq": seq, "kind": kind, "subject": subject, "subject_digest": subject_digest, "prev_digest": prev}
+def _is_day(text: str) -> bool:
+    if not _DAY.fullmatch(text):
+        return False
+    try:
+        date.fromisoformat(text)
+    except ValueError:
+        return False
+    return True
+
+
+def _body(seq: int, kind: str, subject: str, subject_digest: str, prev: str, day: Optional[str]) -> dict[str, Any]:
+    body: dict[str, Any] = {"seq": seq, "kind": kind, "subject": subject, "subject_digest": subject_digest, "prev_digest": prev}
+    if day is not None:
+        body["day"] = day  # only a sign-off carries a day, so the digest of every other record is what it was before
+    return body
+
+
+def _record(seq: int, kind: str, subject: str, subject_digest: str, prev: str, day: Optional[str] = None) -> LedgerRecord:
+    body = _body(seq, kind, subject, subject_digest, prev, day)
     return LedgerRecord(**body, record_digest=digest(body))
 
 
@@ -131,18 +154,32 @@ class PlanLedger(Strict):
             raise PlanError("no plan is sealed, so a test file cannot be registered")
         return PlanLedger(records=(*self.records, _record(len(self.records) + 1, "test_file_registered", name, file_digest, self._head())))
 
+    def record_signoff(self, signoff: "Signoff", day: str) -> "PlanLedger":
+        """Record a person's sign-off (a form filled in outside this package) with its role token and the calendar day the caller states, YYYY-MM-DD.
+        Refused when no plan is sealed or when the day is not a calendar date; the refusal text never repeats the day. A sign-off that names another plan
+        digest is recorded as it stands, and `plan_status` then reports the mismatch."""
+        if not any(r.kind == "plan_sealed" for r in self.records):
+            raise PlanError("no plan is sealed, so a sign-off cannot be recorded")
+        if not _is_day(day):
+            raise PlanError("the day of a sign-off must be a calendar date written YYYY-MM-DD")
+        return PlanLedger(records=(*self.records, _record(len(self.records) + 1, "plan_signed", signoff.role, signoff.plan_digest, self._head(), day)))
+
     def problems(self) -> list[str]:
-        """Chain and order checks: sequence numbers, the previous-digest links, each record digest, one plan, and the plan first."""
+        """Chain and order checks: sequence numbers, the previous-digest links, each record digest, one plan, the plan first, and a day on a sign-off only."""
         out: list[str] = []
         prev = GENESIS
         for i, r in enumerate(self.records, 1):
-            body = {"seq": r.seq, "kind": r.kind, "subject": r.subject, "subject_digest": r.subject_digest, "prev_digest": r.prev_digest}
+            body = _body(r.seq, r.kind, r.subject, r.subject_digest, r.prev_digest, r.day)
             if r.seq != i:
                 out.append(f"record {i}: sequence number is {r.seq}")
             if r.prev_digest != prev:
                 out.append(f"record {i}: previous digest does not match")
             if r.record_digest != digest(body):
                 out.append(f"record {i}: record digest does not match its content")
+            if (r.kind == "plan_signed") != (r.day is not None):
+                out.append(f"record {i}: a day belongs on a sign-off and on nothing else")
+            elif r.day is not None and not _is_day(r.day):
+                out.append(f"record {i}: the day is not a calendar date")
             prev = r.record_digest
         sealed = [r.seq for r in self.records if r.kind == "plan_sealed"]
         if len(sealed) > 1:
@@ -151,6 +188,10 @@ class PlanLedger(Strict):
             out.append("a test file is registered before the plan")
         if not sealed and any(r.kind == "test_file_registered" for r in self.records):
             out.append("test files are registered but no plan is sealed")
+        if sealed and any(r.kind == "plan_signed" and r.seq < sealed[0] for r in self.records):
+            out.append("a sign-off is recorded before the plan")
+        if not sealed and any(r.kind == "plan_signed" for r in self.records):
+            out.append("a sign-off is recorded but no plan is sealed")
         return out
 
     def plan_digest(self) -> Optional[str]:
@@ -158,25 +199,26 @@ class PlanLedger(Strict):
 
 
 class Signoff(Strict):
-    """A person's sign-off of one plan digest. Built from outside (a form a person fills in); nothing in this package creates one."""
+    """A person's sign-off of one plan digest. Built from outside (a form a person fills in); nothing in this package creates one. It counts only once
+    `PlanLedger.record_signoff` has put it in the ledger with a day."""
 
     plan_digest: str
     role: Id
     person_attested: Literal[True]
 
 
-def plan_status(
-    plan: Plan, ledger: PlanLedger, signoff: Optional[Signoff] = None
-) -> Literal["UNSEALED", "SEALED_UNSIGNED", "SIGNED", "SIGNOFF_DIGEST_MISMATCH", "LEDGER_PROBLEM"]:
-    """Where the plan stands. The gate may ship only at SIGNED."""
+def plan_status(plan: Plan, ledger: PlanLedger) -> Literal["UNSEALED", "SEALED_UNSIGNED", "SIGNED", "SIGNOFF_DIGEST_MISMATCH", "LEDGER_PROBLEM"]:
+    """Where the plan stands, read from the ledger alone. The gate may ship only at SIGNED. The latest sign-off in the ledger decides: one that names the
+    sealed digest gives SIGNED, one that names another digest gives SIGNOFF_DIGEST_MISMATCH (fail closed), and none gives SEALED_UNSIGNED."""
     if ledger.problems():
         return "LEDGER_PROBLEM"
     sealed = ledger.plan_digest()
     if sealed is None or sealed != plan_digest(plan):
         return "UNSEALED"
-    if signoff is None:
+    signed = [r for r in ledger.records if r.kind == "plan_signed"]
+    if not signed:
         return "SEALED_UNSIGNED"
-    return "SIGNED" if signoff.plan_digest == sealed else "SIGNOFF_DIGEST_MISMATCH"
+    return "SIGNED" if signed[-1].subject_digest == sealed else "SIGNOFF_DIGEST_MISMATCH"
 
 
 # ---------------------------------------------------------------------------------------------------------------- resplit check (A2)

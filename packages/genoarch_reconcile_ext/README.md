@@ -121,7 +121,7 @@ An integration shim is a small local model named after the stage it stands in fo
 
 - No download, no network call, no live access to any source; every source is read from text the caller passes in. Licence terms of the sources are UNVERIFIED and no fixture is real data.
 - No training or calibration run: those are Colab briefs. Thresholds and calibration figures are supplied by a person and never fitted here.
-- No sign-off, attestation or acceptance is ever set by a function of this package; the four assay attestations, the plan sign-off and the row 4g acceptance are a person's acts.
+- No sign-off, attestation or acceptance is ever set by a function of this package; the four assay attestations, the plan sign-off and the row 4g acceptance are a person's acts. `PlanLedger.record_signoff` only writes down a `Signoff` that a form outside this package built, with its role token and a day; `plan_status` reads the ledger alone, and the ledger is a hash chain that shows what was recorded and in which order, not who recorded it.
 - The Orphadata reader (SB5-01), the browser upload page (SB5-12), the live MaveDB route (SB5-13) and alpha spending (SB5-15) are not built.
 - No file of another package is edited. Lines the shared files need are in `docs/impl/IMP64/PATCH_NOTES.md`.
 
