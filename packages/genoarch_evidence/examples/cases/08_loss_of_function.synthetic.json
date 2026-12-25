@@ -1,0 +1,37 @@
+{
+  "_synthetic": "SYNTHETIC, not a real person. Invented values for a worked example; not a real variant, gene, patient or measurement. Research use only.",
+  "_case": "PVS1 needs an established loss-of-function mechanism, a high-confidence flag and a predicted NMD consequence; here all hold.",
+  "case_id": "SYN-0108",
+  "build": "GRCh38",
+  "variants": [
+    {
+      "id": "12-100000100-G-A",
+      "vep": {
+        "gene": "GENE_B",
+        "consequence": "stop_gained",
+        "lof": "HC",
+        "nmd": true
+      },
+      "scores": {},
+      "freq": {
+        "dataset": "gnomad_r4",
+        "state": "RARE_RESOLVED",
+        "pm2_eligible": true,
+        "ba1_candidate": false,
+        "bs1_candidate": false
+      }
+    }
+  ],
+  "user_evidence": [],
+  "params": {
+    "primary_predictor": "alphamissense",
+    "second_predictor": "esm1b",
+    "licence_mode": "open_only"
+  },
+  "gene_context": {
+    "GENE_B": {
+      "moi": "AD",
+      "mechanism": "LoF"
+    }
+  }
+}

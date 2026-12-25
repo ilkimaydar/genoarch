@@ -1,0 +1,51 @@
+{
+  "_synthetic": "SYNTHETIC, not a real person. Invented values for a worked example; not a real variant, gene, patient or measurement. Research use only.",
+  "_case": "Strong evidence in opposite directions: no tier, a reviewer is asked.",
+  "case_id": "SYN-0105",
+  "build": "GRCh38",
+  "variants": [
+    {
+      "id": "12-100000100-G-A",
+      "vep": {
+        "gene": "GENE_B",
+        "consequence": "missense_variant"
+      },
+      "scores": {
+        "alphamissense": 0.93,
+        "esm1b": -13.0
+      },
+      "freq": {
+        "dataset": "gnomad_r4",
+        "state": "RARE_RESOLVED",
+        "pm2_eligible": true,
+        "ba1_candidate": false,
+        "bs1_candidate": false
+      }
+    }
+  ],
+  "user_evidence": [
+    {
+      "variant": "12-100000100-G-A",
+      "code": "PS3",
+      "strength": "strong",
+      "citation": "pmid:1000001",
+      "as_of": "2026-01-15",
+      "origin": "person",
+      "asserted_by_ref": "rev_a"
+    },
+    {
+      "variant": "12-100000100-G-A",
+      "code": "BS2",
+      "strength": "strong",
+      "citation": "pmid:1000002",
+      "as_of": "2026-01-15",
+      "origin": "person",
+      "asserted_by_ref": "rev_a"
+    }
+  ],
+  "params": {
+    "primary_predictor": "alphamissense",
+    "second_predictor": "esm1b",
+    "licence_mode": "open_only"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "_synthetic": "SYNTHETIC, not a real person. Invented values for a worked example; not a real variant, gene, patient or measurement. Research use only.",
+  "_case": "A run dated before the earliest calibration table: PP3/BP4 is withheld and the table date is named.",
+  "case_id": "SYN-0107",
+  "build": "GRCh38",
+  "variants": [
+    {
+      "id": "12-100000100-G-A",
+      "vep": {
+        "gene": "GENE_B",
+        "consequence": "missense_variant"
+      },
+      "scores": {
+        "alphamissense": 0.93,
+        "esm1b": -13.0
+      },
+      "freq": {
+        "dataset": "gnomad_r4",
+        "state": "RARE_RESOLVED",
+        "pm2_eligible": true,
+        "ba1_candidate": false,
+        "bs1_candidate": false
+      }
+    }
+  ],
+  "user_evidence": [],
+  "params": {
+    "primary_predictor": "alphamissense",
+    "second_predictor": "esm1b",
+    "licence_mode": "open_only"
+  },
+  "as_of": "2024-01-04"
+}

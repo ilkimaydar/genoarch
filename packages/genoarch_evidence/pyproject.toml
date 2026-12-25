@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-evidence"
+version = "0.1.0"
+description = "Genoarch Step 4 research triage of variant evidence (S04, IMP25): evidence items, computational-evidence combiners, a rule engine with abstention, and person-entered items (research use only)"
+requires-python = ">=3.10"
+dependencies = ["genoarch-schema>=0.1.0", "genoarch-interop>=0.1.0", "genoarch-prov>=0.1.0", "pydantic>=2.5"]  # the first three are sibling packages in packages/
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_evidence*"]

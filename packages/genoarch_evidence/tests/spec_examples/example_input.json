@@ -1,0 +1,54 @@
+{
+  "_synthetic": "SYNTHETIC: invented values for specification purposes. Not a real variant, gene, patient or measurement.",
+  "case_id": "SYN-0001",
+  "as_of": null,
+  "build": "GRCh38",
+  "variants": [
+    {
+      "id": "12-100000100-G-A",
+      "vep": {
+        "gene": "GENE_B",
+        "mane_select": "NM_SYNTH0001.1",
+        "consequence": "missense_variant",
+        "impact": "MODERATE",
+        "hgvsc": "c.1234G>A",
+        "hgvsp": "p.Arg412His"
+      },
+      "freq": {
+        "dataset": "gnomad_r4",
+        "state": "RARE_RESOLVED",
+        "pm2_eligible": true,
+        "ba1_candidate": false,
+        "bs1_candidate": false
+      },
+      "clinvar": null
+    }
+  ],
+  "models": {
+    "de_novo": [],
+    "ad_inherited": [],
+    "ar_hom": [],
+    "ar_comp_het": [],
+    "xl": [],
+    "mt": []
+  },
+  "gene_context": {
+    "GENE_B": {
+      "moi": "AD",
+      "mechanism": "unknown"
+    }
+  },
+  "user_evidence": [],
+  "params": {
+    "ruleset": "tavtigian2020_points@1",
+    "primary_predictor": "alphamissense",
+    "second_predictor": "esm1b",
+    "licence_mode": "open_only",
+    "prior": 0.1,
+    "c": 350,
+    "fixture_scores": {
+      "alphamissense": 0.93,
+      "esm1b": -13.0
+    }
+  }
+}

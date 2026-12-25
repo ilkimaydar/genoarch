@@ -1,0 +1,31 @@
+{
+  "_synthetic": "SYNTHETIC, not a real person. Invented values for a worked example; not a real variant, gene, patient or measurement. Research use only.",
+  "_case": "REVEL is the declared primary predictor in an open_only run: refused, with the licence reason.",
+  "case_id": "SYN-0103",
+  "build": "GRCh38",
+  "variants": [
+    {
+      "id": "12-100000100-G-A",
+      "vep": {
+        "gene": "GENE_B",
+        "consequence": "missense_variant"
+      },
+      "scores": {
+        "revel": 0.95
+      },
+      "freq": {
+        "dataset": "gnomad_r4",
+        "state": "RARE_RESOLVED",
+        "pm2_eligible": true,
+        "ba1_candidate": false,
+        "bs1_candidate": false
+      }
+    }
+  ],
+  "user_evidence": [],
+  "params": {
+    "primary_predictor": "revel",
+    "second_predictor": null,
+    "licence_mode": "open_only"
+  }
+}
