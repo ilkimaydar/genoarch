@@ -18,6 +18,20 @@ The command writes six files that match `examples/golden` byte for byte: the acc
 (for a trial methodologist, a registry partner and a qualified reviewer, plus a reader-study stimulus list). The package is not installed by this
 command, so the path list above is needed (review finding VER14 F19 for the sibling package asked for the same note).
 
+### Walk-through of the example
+
+The inputs are the files in `examples/data` (invented ids only: a ClinicalTrials.gov-shaped snapshot of five studies, directory sources, a regulatory
+table with its criteria, a patent-source response, a Grants.gov-shaped response and a lint corpus) and `examples/ext_example_input.synthetic.json`
+(lexicon, person labels, gold items, aggregate counts, a link-out file with defects, terms records and resource records). One run writes:
+
+1. `acceptance_checks.txt`: one PASS or FAIL line per machine-checkable gate of AT-15B to AT-15F and two of AT-15G, ending in `SUMMARY: 42 PASS, 0 FAIL`.
+2. `ext_report.synthetic.json`: one section per task area, all under the recommended defaults (`acceptance`, `at15b`, `cards`, `classification`, `defaults`,
+   `directory`, `grants`, `lint_gate`, `outcomes_block`, `outcomes_run`, `patents`, `programmes`, `resources`, `scope`). It shows, for example, that the lint
+   gate stays open because the corpus author is not independent, that no outcome class is applied, that 15c moves to release 2, that no patent source has a
+   terms record and that probe records are excluded.
+3. Four tab-separated draft worksheets, each starting with the SYNTHETIC line, for the people who do the human halves of the tests: a trial methodologist
+   (a 20-row sample), a registry partner, a qualified reviewer (criteria in the reviewer's own words) and a reader-study stimulus list. Nothing is sent.
+
 ## Tasks of the pool (SB12 leftovers)
 
 | Task | Module | What is built | State |
