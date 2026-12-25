@@ -1,0 +1,5 @@
+SYNTHETIC, not a real person
+name	start	end	kind
+SYN_G1	3000	3900	protein
+SYN_G2	5200	6100	protein
+SYN_G3	16000	200	tRNA
