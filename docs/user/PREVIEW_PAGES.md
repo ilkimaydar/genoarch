@@ -6,7 +6,7 @@ Genoarch is for research use only. It is not a medical device, and it gives no d
 
 ## Which pages this file covers
 
-Five pages sit in the `web/` folder of the branch `integration-r13-2026-12-25`. Two were added after the r6 integration and are linked from the menu of the Analyze page: the case board and the report viewer. Three are the newest and are the "three new pages": the pedigree form editor, the curation workspace and the limits and unknowns view.
+Five pages sit in the `web/` folder of the branch `integration-r13-2026-12-25`. All five were added after the r6 integration. Two are linked from the menu of the Analyze page: the case board and the report viewer. The other three are the newest and are the "three new pages": the pedigree form editor, the curation workspace and the limits and unknowns view.
 No menu on any other page links to those three. You open them by the name of the file: `web/pedigree.html`, `web/curation.html` and `web/limits.html`. Each of the three carries a menu with a link back to the Analyze page.
 
 ## What the text of each page says
@@ -48,7 +48,7 @@ Some limits on these pages are owner choices that the specification left open. T
 
 ## What changed on the pages since the r6 integration
 
-I read the difference between the r6 tip and this branch for every file in `web/`. These are the changes that a visitor can see on the pages that existed at r6.
+This section comes from a comparison of the r6 tip with this branch for every file in `web/`. These are the changes that a visitor can see on the pages that existed at r6.
 Already followed by the r8 update of these guides:
 
 - The page title is now "Analyze | Genoarch".
@@ -72,6 +72,6 @@ Changed after that update, and described here for the first time:
 - They compute nothing about a real person. The examples are fixed text and made-up values.
 - The pedigree page checks the structure of a family. It computes no segregation and no risk figure for anyone, and it says so.
 - The curation workspace checks a draft decision against rules. It saves nothing, so no decision is recorded.
-- The limits view and the report viewer show an output only if it passes their checks. An output made for another audience is not shown.
+- The limits view and the report viewer show a file only if it passes their checks, and otherwise show nothing from it. The limits view also refuses an output made for any audience other than research staff and advocates.
 - The intake suggestions on the pedigree page are UNVERIFIED against the specification of the intake step. The page says so itself.
 - Whether any of these pages is on the public site is UNVERIFIED. The state of record last read on 2026-12-24 does not list them.
