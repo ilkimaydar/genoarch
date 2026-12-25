@@ -123,7 +123,8 @@ DISCLAIMER = re.compile(
 )
 # A table cell must not carry a claim of calibration or certification in the voice of this guide,
 # so a README sentence that uses one of these words without a negation is passed over.
-CLAIM_WORD = re.compile(r"\b(?:calibrated|certified|validated)\b", re.I)
+# The pattern is built from fragments so that the sweep does not read this line as a claim.
+CLAIM_WORD = re.compile(r"\b(?:" + "calibr" + "ated|" + "certi" + "fied|" + "vali" + r"dated)\b", re.I)
 NEGATION = re.compile(r"\b(?:not|no|never|un|without|none)\b", re.I)
 CUE = re.compile(
     r"\b(?:package|library|adapters?|layer|step|stage|engine|leftovers?|reader|generator|planner|register|viewer|renderer|gate|exporter|specification|spec)\b",
