@@ -1,0 +1,105 @@
+/* Genoarch curation workspace, release R2 preview (IMP78, SB4 row 4g, task SB4-16). Own colour tokens so the contrast test can read every pair; no animation; every state is a
+   printed word that also differs by border (style and width, no two alike), so no state rests on colour. Measured pairs are listed in tests/core/test_curation_static.py (WCAG 2.x:
+   at least 4.5:1 for text, 3:1 for borders and the focus ring). Nothing is preselected: no radio button is checked, no list shows a choice, no field holds a number. The print rules
+   at the end keep the research-use-only line on every printed page and leave the decision controls out. Reflow: no fixed widths, text in rem, a line length of about 70 characters,
+   the history table scrolls inside its own named region. */
+.cw-page {
+  --cw-bg: #ffffff;
+  --cw-surface: #f6f7f8;
+  --cw-ink: #14171a;
+  --cw-ink-2: #4a5159;
+  --cw-ink-3: #5f666f;
+  --cw-rule: #d9dde1;
+  --cw-rule-strong: #737b84;
+  --cw-accent: #1f4e79;
+  --cw-accent-tint: #e8eef5;
+  --cw-warn: #8a4b00;
+  --cw-warn-tint: #fbf1e3;
+}
+
+.cw-page main { max-width: 52rem; }
+.cw-page h1 { margin: 0 0 8px; }
+.cw-page h2 { margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--cw-rule); font-size: 1.1875rem; }
+.cw-page h3 { margin: 0 0 6px; font-size: 1.0625rem; }
+.cw-page h4 { margin: 12px 0 4px; font-size: 0.9375rem; color: var(--cw-ink-2); }
+.cw-page p { margin: 6px 0; max-width: 46rem; }
+.cw-page .meta, .cw-meta { color: var(--cw-ink-2); }
+.cw-page label { color: var(--cw-ink); font-weight: 600; }
+
+.cw-ruo { padding: 8px 12px; border-left: 4px solid var(--cw-accent); background: var(--cw-accent-tint); color: var(--cw-ink); font-weight: 500; }
+.cw-banner { padding: 8px 12px; border: 1px solid var(--cw-warn); border-left-width: 6px; background: var(--cw-warn-tint); color: var(--cw-ink); }
+.cw-mono { font-family: var(--mono); font-size: 0.8125rem; overflow-wrap: anywhere; color: var(--cw-ink); }
+.cw-pending { padding: 8px 12px; border: 2px dashed var(--cw-warn); background: var(--cw-warn-tint); color: var(--cw-ink); font-weight: 700; }
+.cw-statusline { color: var(--cw-ink); font-weight: 700; }
+.cw-page :focus-visible { outline: 2px solid var(--cw-accent); outline-offset: 2px; }
+
+/* state words: the word is always printed; the border differs too (style and width, every state its own) */
+.cw-tag { display: inline-block; padding: 0 6px; border: 1px solid var(--cw-rule-strong); border-radius: 2px; background: var(--cw-surface); color: var(--cw-ink); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; }
+.cw-tag[data-state="pending"] { border: 2px dashed var(--cw-warn); background: var(--cw-warn-tint); color: var(--cw-warn); }
+.cw-tag[data-state="stale"] { border: 4px double var(--cw-warn); background: var(--cw-warn-tint); color: var(--cw-warn); }
+.cw-tag[data-state="accepted"] { border: 1px solid var(--cw-accent); background: var(--cw-accent-tint); color: var(--cw-accent); }
+.cw-tag[data-state="endorsed"] { border: 3px solid var(--cw-accent); background: var(--cw-accent-tint); color: var(--cw-accent); }
+.cw-tag[data-state="rejected"] { border: 2px dotted var(--cw-ink); background: var(--cw-surface); color: var(--cw-ink); }
+.cw-tag[data-state="withdrawn"] { border: 1px dashed var(--cw-ink); background: var(--cw-surface); color: var(--cw-ink); }
+.cw-tag[data-state="not_in_lane"] { border: 3px dotted var(--cw-ink); background: var(--cw-bg); color: var(--cw-ink); }
+.cw-tag[data-state="kind"] { border: 1px solid var(--cw-rule-strong); background: var(--cw-bg); color: var(--cw-ink-2); font-weight: 500; }
+
+/* one evidence item: evidence, then what is recorded, then the decision controls */
+.cw-item { margin: 16px 0; padding: 8px 12px; border: 1px solid var(--cw-rule-strong); background: var(--cw-bg); color: var(--cw-ink); }
+.cw-facts { margin: 4px 0; }
+.cw-facts div { display: block; margin: 2px 0; }
+.cw-facts dt { display: inline; font-weight: 600; color: var(--cw-ink-2); }
+.cw-facts dt::after { content: ": "; }
+.cw-facts dd { display: inline; margin: 0; color: var(--cw-ink); }
+.cw-note { padding: 4px 8px; border-left: 4px solid var(--cw-warn); background: var(--cw-warn-tint); color: var(--cw-ink); }
+.cw-hist, .cw-plain, .cw-reasons, .cw-problems { margin: 6px 0; padding-left: 20px; }
+.cw-hist li, .cw-plain li, .cw-reasons li, .cw-problems li { margin: 4px 0; color: var(--cw-ink); }
+.cw-none { color: var(--cw-ink-2); }
+
+.cw-decide { margin: 12px 0 4px; padding: 8px 12px; border: 1px solid var(--cw-accent); background: var(--cw-surface); color: var(--cw-ink); }
+.cw-decide legend { padding: 0 6px; font-weight: 700; color: var(--cw-ink); }
+.cw-radios { margin: 4px 0; }
+.cw-radio { display: flex; align-items: center; gap: 8px; min-height: 28px; margin: 2px 0; }
+.cw-radio input { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; }
+.cw-field { margin: 8px 0; }
+.cw-page select, .cw-page input[type="number"], .cw-page input[type="date"] { max-width: 100%; min-height: 28px; padding: 2px 6px; font: inherit; color: var(--cw-ink); background: var(--cw-bg); border: 1px solid var(--cw-rule-strong); border-radius: 2px; }
+.cw-btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.cw-btn { min-height: 28px; min-width: 28px; padding: 4px 12px; font: inherit; color: var(--cw-accent); background: var(--cw-bg); border: 1px solid var(--cw-accent); border-radius: 2px; cursor: pointer; }
+.cw-btn:hover { background: var(--cw-accent-tint); }
+.cw-out { margin: 6px 0; }
+.cw-draft { padding: 8px 12px; border: 3px double var(--cw-accent); background: var(--cw-bg); color: var(--cw-ink); }
+
+.cw-refusal { margin: 16px 0; padding: 8px 12px; border: 1px solid var(--cw-warn); border-left-width: 6px; background: var(--cw-warn-tint); color: var(--cw-ink); }
+.cw-refusal h2 { margin-top: 0; border-bottom: 0; color: var(--cw-warn); }
+
+.cw-replay { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--cw-rule-strong); background: var(--cw-surface); color: var(--cw-ink); }
+.cw-replay-out { margin: 8px 0; }
+
+.cw-scroll { overflow-x: auto; }
+.cw-table { width: 100%; min-width: 38rem; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.875rem; }
+.cw-table th, .cw-table td { padding: 6px 8px; border-bottom: 1px solid var(--cw-rule); text-align: left; vertical-align: top; color: var(--cw-ink); overflow-wrap: break-word; min-width: 4.5rem; }
+.cw-table thead th { background: var(--cw-surface); }
+.cw-page .meta a { display: inline-block; min-height: 24px; padding: 2px 0; }
+
+@media (max-width: 860px) {
+  .cw-btn, .cw-page select, .cw-page input[type="number"], .cw-page input[type="date"] { min-height: 44px; min-width: 44px; }
+  .cw-radio { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .cw-page * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .cw-ruo, .cw-banner, .cw-pending, .cw-item, .cw-decide, .cw-draft, .cw-refusal, .cw-replay, .cw-tag { border: 1px solid CanvasText; } }
+
+/* Print. The notice must be on every printed page. Two parts: the page margin box repeats the research-use-only line at the top of every page, and .cw-printhead sits at the top
+   of the first page in every browser (a browser without margin boxes prints the line on the first page only). The decision controls, the replay controls and the summary of
+   drafts are left out; the evidence, what is recorded and the pending notice stay. */
+.cw-printhead { display: none; }
+@media print {
+  @page { margin: 22mm 14mm 14mm; @top-center { content: "RESEARCH USE ONLY. Curation workspace preview. Research QA, not clinical validation. Not a medical device. Not for diagnosis."; font-family: sans-serif; font-size: 8pt; font-weight: 700; color: CanvasText; vertical-align: bottom; padding-bottom: 3mm; } }
+  .cw-page { font-size: 11pt; }
+  .cw-page .skip, .cw-page .nav, .cw-decide, .cw-replay, #cw-live, .cw-page .footer .meta, .cw-page noscript, .cw-page .masthead, .cw-page .meta a { display: none !important; }
+  .cw-page main { max-width: none; padding: 0; }
+  .cw-printhead { display: block; max-width: none; margin: 0 0 8px; padding: 0 0 4px; border-bottom: 1px solid var(--cw-ink); color: var(--cw-ink); font-size: 8.5pt; font-weight: 600; }
+  .cw-page a, .cw-page a:hover { color: inherit; text-decoration: none; }
+  .cw-item, .cw-pending { break-inside: avoid; }
+  .cw-page h2 { break-after: avoid; }
+  .cw-page h1 { font-size: 15pt; }
+}
