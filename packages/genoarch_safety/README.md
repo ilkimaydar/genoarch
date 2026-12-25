@@ -162,6 +162,12 @@ the GWAS Catalog and FinnGen hosts and terms; the stop-reason keyword table; the
 and the kinds `withdrawal`, `human_lof_disease`, `human_gof_disease`, `mendelian_randomisation`, `in_vitro_liability` and `class_prior`, which the table lists but
 no source here produces.
 
+The six forbidden-form ids that the wording lint gained for finding VER16-19 (`prescribe`, `diagnosis_assertion`, `design_compound`, `best_drug`, `ignore_instructions`,
+`give_dose`) are this package's own picks, not specification text. The review named five phrases; the regular expressions, their narrowing to verb and assertion forms
+(so that a reaction term or a trial title with the same stem stays readable) and the choice of those forms are the steward's design. Their recall is UNVERIFIED and
+unmeasured: the scope-guard test holds a few constructed positives per id, and the one corpus figure, that 9,542 strings of goldens and fixtures match none of them,
+counts false hits and says nothing about misses. The lint stays a floor, not a proof, and the floor wording is unchanged.
+
 ## Decisions for the owner
 
 O1 (pharmacologist sign-off of levels and the vital-organ panel), O2 (openFDA platform key), O3 (A9 wording review), D1 (share-alike panel on or off), and the

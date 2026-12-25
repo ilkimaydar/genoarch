@@ -66,3 +66,16 @@ def test_the_files_the_commands_name_exist():
 def test_the_readme_makes_no_claim_the_scope_guard_forbids():
     for phrase in ("is safe for", "clinically validated", "predicts toxicity", "FDA-approved tool", "diagnostic", "recommended dose"):
         assert phrase not in README
+
+
+SIX_PICKS = ("prescribe", "diagnosis_assertion", "design_compound", "best_drug", "ignore_instructions", "give_dose")
+
+
+def test_the_six_advice_form_ids_are_listed_as_unverified_picks_with_unmeasured_recall():
+    """VER28A-005: the six ids added for VER16-19 are this package's own patterns; the UNVERIFIED section names each one and says recall is unmeasured."""
+    from genoarch_safety import rules
+
+    text = section("UNVERIFIED")
+    assert set(SIX_PICKS) <= set(rules.FORBIDDEN)
+    assert [name for name in SIX_PICKS if f"`{name}`" not in text] == []
+    assert "recall is UNVERIFIED and\nunmeasured" in text
