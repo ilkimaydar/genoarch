@@ -1,6 +1,7 @@
 """The capability registry: shape, evidence, consistency rules and the entries the brief names."""
 import copy
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -9,8 +10,22 @@ from genoarch_models.registry import MODELS_FILE
 
 from ._helpers import entry, find_entry, raw_registry
 
-PROJECT_ROOT = Path("/home/claude/udp")
+PLAN_DIR_VARIABLE = "GENOARCH_PLAN_DIR"
 REGISTRY = get_registry()
+
+
+def plan_files_root() -> Path:
+    """The folder that holds plan/ and vault/ (the parent of the plan folder that GENOARCH_PLAN_DIR names), as the evidence file names expect.
+
+    The test that needs it is skipped, with one sentence that names the folder it expects, when the variable is unset or the folder has no plan/ folder.
+    """
+    value = os.environ.get(PLAN_DIR_VARIABLE)
+    if not value:
+        pytest.skip("GENOARCH_PLAN_DIR is not set; set it to the plan folder (named plan, beside the vault folder) to check the evidence file names")
+    root = Path(value).parent
+    if not (root / "plan").is_dir():
+        pytest.skip("GENOARCH_PLAN_DIR must name a folder called plan that sits beside the vault folder; the evidence file names start with plan/ or vault/")
+    return root
 
 
 def mutated(model_id, change):
@@ -49,13 +64,13 @@ def test_every_entry_says_when_its_source_was_read():
     assert {item.date_read for item in REGISTRY.entries} == {"2026-12-23"}
 
 
-@pytest.mark.skipif(not PROJECT_ROOT.is_dir(), reason="the plan files are not present in this checkout")
 def test_every_evidence_file_exists_in_the_plan_files():
+    root = plan_files_root()
     missing = set()
     for item in REGISTRY.entries:
         refs = list(item.evidence) + [ref for spec in item.rules for ref in spec.basis] + [step.source for step in item.platform_steps]
         for ref in refs:
-            if not (PROJECT_ROOT / ref.file).exists():
+            if not (root / ref.file).exists():
                 missing.add(ref.file)
     assert not missing
 
