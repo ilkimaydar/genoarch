@@ -33,6 +33,12 @@ The input `examples/synthetic_single_grch38.vcf` is one invented sample on the i
 records (a failed filter, low depth, a symbolic allele, a wrong REF, a duplicate, an unknown contig, one multiallelic record, one indel in a repeat).
 The register `examples/synthetic_register.tsv` pins the three synthetic assets by SHA-256; a changed byte leaves that asset out and caps the tier at B.
 
+Run the two examples below from the repository root, with this package and the six siblings that it imports on the path (the tests put them there in `conftest.py`; outside pytest set it yourself):
+
+```bash
+export PYTHONPATH=packages/genoarch_variants:packages/genoarch_schema:packages/genoarch_prov:packages/genoarch_resources:packages/genoarch_interop:packages/genoarch_gov:packages/genoarch_privacy
+```
+
 ```python
 from pathlib import Path
 
