@@ -98,3 +98,15 @@ def test_a_stage_that_names_no_placement_is_placed_on_the_api_tier():
     """Placement defaults to T1_API. Source: the StageSpec field default only; the README does not state it, so this pins the current value and a
     change is a spec decision. The old suite never asserted the default (a default of T3_JOB stayed green)."""
     assert spec().placement is Placement.T1_API
+
+
+# ---- declarations that are not text ------------------------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("overrides", [
+    {"name": 5}, {"name": None}, {"version": 1}, {"version": None}, {"container": 5}, {"requires": (5,)}, {"produces": (5,)}, {"resources": (5,)},
+], ids=["name-int", "name-none", "version-int", "version-none", "container-int", "requires-int", "produces-int", "resources-int"])
+def test_a_declaration_value_that_is_not_text_is_a_registry_error_and_not_a_type_error(overrides):
+    """A stage name, version, container, artifact entry or resource entry that is not text is refused with RegistryError, like any other bad
+    declaration, and never with the TypeError that a pattern match on a non-string raises. Source: the isinstance checks of registry.py. The old suite
+    refused bad text only (removing any one of those four checks stayed green)."""
+    with pytest.raises(RegistryError):
+        spec(**overrides)
