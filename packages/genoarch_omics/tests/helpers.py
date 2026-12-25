@@ -18,6 +18,11 @@ def read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def golden_output() -> dict[str, Any]:
+    """The golden S07 output without its SYNTHETIC header (the strict output model has no header field)."""
+    return {key: value for key, value in read_json(EXAMPLES / "S07_output.golden.json").items() if key not in ("_label", "_synthetic")}
+
+
 def example_input_raw() -> dict[str, Any]:
     return read_json(EXAMPLES / "S07_input.synthetic.json")
 

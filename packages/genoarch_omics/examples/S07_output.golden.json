@@ -1,4 +1,6 @@
 {
+  "_label": "SYNTHETIC, not a real person. Golden output of the worked example (case SYN-0007); every input value is invented.",
+  "_synthetic": true,
   "abstentions": [
     {
       "code": "S07-ABSTAIN-POWER",

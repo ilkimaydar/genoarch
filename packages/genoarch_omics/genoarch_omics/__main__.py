@@ -27,6 +27,17 @@ def _read(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+GOLDEN_HEADER = {
+    "_label": "SYNTHETIC, not a real person. Golden output of the worked example (case SYN-0007); every input value is invented.",
+    "_synthetic": True,
+}
+
+
+def golden_json_text(output: dict[str, Any]) -> str:
+    """The text of `examples/S07_output.golden.json`: the output of the example under the SYNTHETIC header (keys sorted, final newline)."""
+    return json.dumps({**GOLDEN_HEADER, **output}, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
 def pretty(value: Any) -> str:
     """Stable text for golden files: sorted keys, two-space indent, final newline."""
     return json.dumps(value, indent=2, sort_keys=True) + "\n"

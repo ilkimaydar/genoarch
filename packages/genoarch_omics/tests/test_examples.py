@@ -7,7 +7,7 @@ import pytest
 from genoarch_omics import S07Output
 from genoarch_omics.__main__ import worked_example
 from genoarch_omics.export import MODELS, check_schemas, render
-from helpers import EXAMPLES, FIXTURES, PACKAGE_DIR, read_json
+from helpers import EXAMPLES, FIXTURES, PACKAGE_DIR, golden_output, read_json
 
 jsonschema = pytest.importorskip("jsonschema")
 SCHEMAS = PACKAGE_DIR / "schemas"
@@ -30,17 +30,16 @@ def test_every_json_example_and_fixture_is_labelled_synthetic():
         raw = read_json(path)
         if path.name.endswith(".golden.json"):
             assert path.name == "S07_output.golden.json" and raw["research_use_only"] is True and raw["case_id"].startswith("SYN-")
-            continue
         label = raw.get("_label", "SYNTHETIC")  # the copy of the S07 spec example carries `_synthetic: true` and no label
         assert (raw.get("_synthetic") is True or raw.get("synthetic") is True) and label.startswith("SYNTHETIC"), path.name
-        assert ".synthetic." in path.name
+        assert ".synthetic." in path.name or path.name.endswith(".golden.json")
 
 
 def test_golden_summary_is_what_the_engine_prints():
     text, output = worked_example(EXAMPLES)
     assert (EXAMPLES / "worked_example.golden.txt").read_text(encoding="utf-8") == text
     assert text.startswith("SYNTHETIC worked example, not a real person. Research use only.")
-    assert read_json(EXAMPLES / "S07_output.golden.json") == output
+    assert golden_output() == output
 
 
 def test_committed_schemas_match_the_models():
@@ -62,8 +61,10 @@ def test_inputs_validate_against_the_json_schemas_and_extra_fields_fail(filename
 
 def test_golden_output_validates_against_the_output_schema():
     schema = read_json(SCHEMAS / "S07Output.schema.json")
-    golden = read_json(EXAMPLES / "S07_output.golden.json")
+    golden = golden_output()
     jsonschema.validate(golden, schema)
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(read_json(EXAMPLES / "S07_output.golden.json"), schema)  # the header is for readers; the strict model has no field for it
     assert S07Output.model_validate(golden).to_json_dict() == golden
 
 

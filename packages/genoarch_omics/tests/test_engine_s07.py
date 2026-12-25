@@ -1,6 +1,5 @@
 """S07 engine: the worked example, the calibrated-power rule, LR conversion, gates, as-of mode, determinism and the AT9 / AT10 behaviours."""
 
-import json
 from datetime import date
 
 import pytest
@@ -21,6 +20,7 @@ from genoarch_omics import (
     run_s07,
     update_posterior,
 )
+from genoarch_omics.__main__ import golden_json_text
 from genoarch_schema import sha256_hex
 from helpers import (
     EXAMPLES,
@@ -29,6 +29,7 @@ from helpers import (
     example_calibration_raw,
     example_input_raw,
     flat_calibration,
+    golden_output,
     load_bundle,
     load_calibration,
     read_json,
@@ -339,16 +340,15 @@ def test_posterior_is_normalised_and_none_of_the_above_is_fixed():
 def test_at9_identical_inputs_give_an_identical_hash_and_match_the_golden():
     first, second = run(cal=example_calibration_raw()), run(cal=example_calibration_raw())
     assert first.output_hash() == second.output_hash() and len(first.output_hash()) == 64
-    golden = read_json(EXAMPLES / "S07_output.golden.json")
+    golden = golden_output()
     assert first.to_json_dict() == golden and sha256_hex(golden) == first.output_hash()
     assert S07Output.model_validate(golden).output_hash() == first.output_hash()
-    (EXAMPLES / "S07_output.golden.json").read_bytes().decode("utf-8")
 
 
 def test_golden_file_is_byte_stable():
     out = run(cal=example_calibration_raw())
-    text = json.dumps(out.to_json_dict(), indent=2, sort_keys=True, ensure_ascii=False) + "\n"
-    assert (EXAMPLES / "S07_output.golden.json").read_text(encoding="utf-8") == text
+    assert (EXAMPLES / "S07_output.golden.json").read_text(encoding="utf-8") == golden_json_text(out.to_json_dict())
+    assert read_json(EXAMPLES / "S07_output.golden.json")["_label"].startswith("SYNTHETIC")
 
 
 def test_every_output_string_passes_the_wording_lint():

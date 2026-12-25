@@ -3,7 +3,7 @@
 import json
 
 from genoarch_omics.__main__ import main
-from helpers import EXAMPLES, read_json
+from helpers import EXAMPLES, golden_output, read_json
 
 
 def test_example_prints_the_golden_summary(capsys):
@@ -13,13 +13,13 @@ def test_example_prints_the_golden_summary(capsys):
 
 def test_example_json_is_the_golden_output(capsys):
     assert main(["example", "--json"]) == 0
-    assert json.loads(capsys.readouterr().out) == read_json(EXAMPLES / "S07_output.golden.json")
+    assert json.loads(capsys.readouterr().out) == golden_output()
 
 
 def test_s07_command_runs_an_input_file(capsys):
     argv = ["s07", str(EXAMPLES / "S07_input.synthetic.json"), "--calibration", str(EXAMPLES / "S07_calibration.synthetic.json"), "--synthetic-header"]
     assert main(argv) == 0
-    assert json.loads(capsys.readouterr().out) == read_json(EXAMPLES / "S07_output.golden.json")
+    assert json.loads(capsys.readouterr().out) == golden_output()
 
 
 def test_a_header_without_the_flag_and_a_bad_bundle_are_refused_without_a_trace(capsys, tmp_path):

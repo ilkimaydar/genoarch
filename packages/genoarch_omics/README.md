@@ -36,7 +36,7 @@ calibrated power lower bound 0.93 (injected power map), cell sensitivity 34 of 4
 bound is 0.0331, so `LR- = (1 - 0.6989) / (1 - 0.0331) = 0.3114`. (3) c1 allelic: 8 reads give model power 0.1678 and a calibrated bound of 0, below the gate 0.5,
 so the lane is `not_testable` with LR 1 and the exact message. (4) c2 is `GoF_DN`: no expected signature, LR 1 always (S07 AT6). (5) c3 splicing is a hit,
 `LR+ = 0.7354 / 0.0655 = 11.23`. (6) The posterior is `prior x LR`, normalised with none-of-the-above fixed at LR 1. (7) The risk ledger carries
-`1 - s_lo = 0.3011` for the strongest contradiction in force. The golden JSON is `examples/S07_output.golden.json`.
+`1 - s_lo = 0.3011` for the strongest contradiction in force. The golden JSON is `examples/S07_output.golden.json` (the output under a SYNTHETIC header; the strict output model itself has no header field).
 
 ## Public API
 
