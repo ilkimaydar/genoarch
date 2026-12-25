@@ -64,7 +64,8 @@ and the corpus pin (two of three cases kept; the excluded feature, age, sex and 
 
 The caller-file shape and the `disease_hpo` field of the repeat module, its gap rule and call cap; the gnomAD query text and the openFDA and ClinicalTrials.gov response shapes and identifier patterns; the retention periods
 other than the 30 days quoted for C2; the 50-nucleotide NMD boundary rule (not applied: only the last-exon reading of the S20 reference script); the event-id type spelling (three capitals) and the S05 id pattern stand-in.
-Each is marked in the module docstring that uses it.
+Each is marked in the module docstring that uses it. The three refusal codes of the withdrawal plan, `CASE_REF_INVALID`, `ENTRIES_INVALID` and `ENTRY_INVALID` (VER23-022), are this
+package's own picks, UNVERIFIED: no specification or register row names them.
 
 ## Integration shims
 

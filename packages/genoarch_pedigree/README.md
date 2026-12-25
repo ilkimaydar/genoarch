@@ -101,6 +101,9 @@ No package exists yet for Steps 2 to 5, so `shims.py` holds small local models n
 
 Codes that appear in the spec's examples are used as written. Codes the spec does not name are this package's own picks and are **UNVERIFIED** names: `E_ID_SHAPE`, `E_MZ_TWIN`, `E_EXT_VALUE`, `E_SEX_REQUIRED_XL`, `W_EXT_UNKNOWN_ID`, `I_CONSANGUINITY_DECLARED_MISMATCH`, `E_PLOIDY_MISMATCH`, `E_MZ_TWIN_DISCORDANT`, `W_GENOTYPE_CODE_UNKNOWN`, `W_GENOTYPE_UNKNOWN_PERSON`, `E_RELATEDNESS_MISMATCH`, `W_RELATEDNESS_UNKNOWN_SAMPLE`, `I_IDENTITY_NOT_CHECKED` (shown as the flag `pedigree.identity_checked`), `W_ENGINE_LIMIT`. The sixth abstention code `PROBAND_GENOTYPE_UNUSABLE` is also a package pick.
 
+The multi-family combiner `multi_family.combine_families` (IMP88) refuses with six codes of the same kind: `E_COMBINE_FIGURE`, `E_COMBINE_BASIS`, `E_COMBINE_COUNT`, `E_COMBINE_NOT_SCORED`,
+`E_COMBINE_FAMILY` and `E_COMBINE_RULESET`. They are this package's own picks and UNVERIFIED names: no specification or register row names them (VER28C-006).
+
 ## Spec conflicts and differences
 
 * S05's `NextEvidence.source` is a Literal of `S01`, `S03`, `S04`, `S05`, so the value `S16` that the spec expects does not fit; the shim keeps `S16` and the conflict is for the owner.
