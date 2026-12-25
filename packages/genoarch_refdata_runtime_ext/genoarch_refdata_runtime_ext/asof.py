@@ -9,7 +9,6 @@ Dates and rules: `on_or_before` takes releases dated <= D, `strictly_before` (th
 
 from __future__ import annotations
 
-import re
 from datetime import date
 from typing import Any, Optional
 
@@ -17,7 +16,7 @@ from ._common import gap_days, parse_date
 from .decisions import Settings
 from .licence import effective_class, mirror_ok
 from .models import AsOfRequest, AsOfResolution, Pin, Registry, Release, Resource, Withheld
-from .texts import ASOF_NO_SNAPSHOT, no_snapshot_message, replay_impossible_message
+from .texts import ASOF_NO_SNAPSHOT, NOT_AN_ID, SAFE_ID, no_snapshot_message, replay_impossible_message
 
 
 class AsOfDateRequired(ValueError):
@@ -79,13 +78,9 @@ def resolve_one(resource: Resource, asof: date, rule: str, allow_approximate: bo
     return {"refused": "no_release_before_asof", "earliest": first.released_at}
 
 
-_SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}\Z")
-NOT_AN_ID = "(not a resource id)"
-
-
 def _abstention(resource_id: str, asof: str, rule: str, refused: str, earliest: Optional[str]) -> dict[str, Any]:
     # VER20-58-4: an unregistered id is caller text; a string that is not shaped like an id is never put into the package's own sentence or its resolve hints.
-    if not isinstance(resource_id, str) or _SAFE_ID.match(resource_id) is None:
+    if not isinstance(resource_id, str) or SAFE_ID.match(resource_id) is None:
         resource_id = NOT_AN_ID
     if refused == "unregistered_resource":
         resolves = [{"kind": "register_resource", "resource_id": resource_id}]
