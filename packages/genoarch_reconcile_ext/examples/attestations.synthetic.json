@@ -1,0 +1,18 @@
+{
+  "by_assay": {
+    "SYNTH-U1": {
+      "assay_class_applicable": true,
+      "controls_independent": true,
+      "human_confirmed": true,
+      "mechanism_match": true
+    },
+    "SYNTH-U2": {
+      "assay_class_applicable": true,
+      "controls_independent": true,
+      "human_confirmed": true,
+      "mechanism_match": true
+    }
+  },
+  "note": "Stands in for a person's own entries; no function of the package fills these.",
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

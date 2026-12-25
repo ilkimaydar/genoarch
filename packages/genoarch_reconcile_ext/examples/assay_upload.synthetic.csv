@@ -1,0 +1,5 @@
+SYNTHETIC, not a real person
+assay_id,citation,origin,licence,result_date,gene,variant,assay_variant,target_transcript,assay_class,result,plate_negative,plate_positive,replicates,n_p_abnormal,n_p_normal,n_b_abnormal,n_b_normal,n_indeterminate,dynamic_range_attested,route,oddspath_supplied
+SYNTH-U1,"SYNTH report, doi:10.0000/synth.0001",published,CC-BY,2026-10-02,SYNTHG2,1-2000300-T-C,p.Arg123Cys,NM_SYNTH0002.1,SYNTH electrophysiology-type assay,abnormal,true,true,true,11,1,1,17,0,false,control_count,
+SYNTH-U2,"SYNTH in-house results, 2026-11 (unpublished)",in_house,user_supplied,2026-11-20,SYNTHG2,1-2000300-T-C,p.Arg123Cys,NM_SYNTH0099.1,SYNTH electrophysiology-type assay,abnormal,true,true,true,11,1,1,17,0,false,control_count,
+SYNTH-U3,"SYNTH report, doi:10.0000/synth.0003",published,CC-BY,2026-09-15,SYNTHG2,1-2000300-T-C,p.Arg123Ser,NM_SYNTH0002.1,SYNTH binding-type assay,normal,true,false,true,3,2,2,4,0,false,control_count,

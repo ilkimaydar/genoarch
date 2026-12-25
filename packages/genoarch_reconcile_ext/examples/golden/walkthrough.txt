@@ -1,0 +1,15 @@
+SYNTHETIC, not a real person
+case SYNTH-EXT-0001 (research use only)
+
+1 contract    9 frozen models, freeze problems 0; registration PROPOSED as stage reconcile
+2 pins        as-of modes gencc=approximate, hpo=approximate, mondo=approximate; ambiguous crosswalk ids OMIM:900003; licence UNVERIFIED
+3 sidecar     local keeps 10 rows, hosted keeps 6 (IEA left out: 5)
+4 plan        UNSEALED -> SEALED_UNSIGNED; pooled risk 0.064271, answering resplits 158 of 200; ship fail_closed
+5 wording     16 messages in the register, 0 lexical hits, 16 awaiting a person's review; probes HIT, NEGATED_ONLY, CLEAR
+6 producers   2 rule items added; likelihood items in order C-A, C-E (cost_class_then_gain)
+7 looks       2 looks recorded; alpha spending not_built
+8 intake      mapping SYNTH-U1=exact, SYNTH-U2=none, SYNTH-U3=none; pending drafts 1; duplicates of a 4d candidate 1
+9 snapshot    default gate allowed=False; with the snapshot setting allowed=True; read as abnormal
+10 route      S05 answered=True; S08 routes 10; message CLEAR
+
+17 DEFAULT_ASSUMED entries in the table of decisions (see the README).
