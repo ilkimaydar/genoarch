@@ -1,4 +1,4 @@
-"""Replay of the composed status over a set of cases (S17 task 14): counts for metrics 6 and 7, verification, and the counts behind metric 9. Synthetic cases only."""
+"""Replay of the composed status over a set of cases (S17 task 14): counts for metrics 6 and 7, verification, counts behind metric 9. Synthetic cases only."""
 
 from __future__ import annotations
 
@@ -63,7 +63,8 @@ def test_a_grid_of_twenty_four_cases_replays_with_the_status_of_the_rule_and_nev
         assert by_id[key]["status"] == expected_status(state, label), key
         assert STATUS_ORDER.index(by_id[key]["status"]) <= STATUS_ORDER.index(by_id[key]["ceiling"]), key
     counts = result["status_counts"]
-    assert sum(counts.values()) == 24 and counts == {s: [expected_status(st, lb) for st, lb in itertools.product(S05_STATES, S07_LABELS)].count(s) for s in STATUS_ORDER}
+    expected = [expected_status(state, label) for state, label in itertools.product(S05_STATES, S07_LABELS)]
+    assert sum(counts.values()) == 24 and counts == {status: expected.count(status) for status in STATUS_ORDER}
 
 
 def test_a_refused_case_is_counted_as_refused_with_its_codes_and_not_in_the_other_totals():
@@ -78,7 +79,8 @@ def test_a_refused_case_is_counted_as_refused_with_its_codes_and_not_in_the_othe
 
 def test_the_ceiling_is_read_from_the_raw_input_for_every_gate_state():
     for state in S05_STATES:
-        assert ceiling_of(case_for(state, "corroborated")) == ("answered" if state[1] else ("candidate" if state[3] and state[2] != "nota_leads" else "abstained"))
+        withheld_with_carry = bool(state[3]) and state[2] != "nota_leads"
+        assert ceiling_of(case_for(state, "corroborated")) == ("answered" if state[1] else ("candidate" if withheld_with_carry else "abstained"))
     no_gate = load_input()
     envelope(no_gate, "S05")["payload"]["gate"] = None
     assert ceiling_of(no_gate) == "abstained" and ceiling_of({}) == "abstained" and top_gene_of({}) is None

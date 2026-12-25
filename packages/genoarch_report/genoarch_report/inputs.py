@@ -97,7 +97,8 @@ def parse_views(by: Mapping[str, Envelope]) -> tuple[Optional[Views], list[Refus
     problems: list[Refusal] = [
         refusal(
             "FORBIDDEN",
-            f"stage {stage} sent a payload with the key {word}. This report states no diagnosis, dose, eligibility or recommendation, so the payload is refused.",
+            f"stage {stage} sent a payload with the key {word}. This report states no diagnosis, dose, eligibility or recommendation, "
+            "so the payload is refused.",
             f"{stage}/payload",
         )
         for stage in VIEWED_STAGES
@@ -190,7 +191,8 @@ def _check_stage_agreement(views: Views) -> list[Refusal]:
         if gate.answered and not views.s05.hypotheses:
             out.append(refusal("INPUT", "S05 answered but lists no hypothesis.", "S05/payload/hypotheses"))
         if gate.answered and gate.confidence < gate.threshold:  # S05 section 5: answer only if the top posterior reaches tau (VER14-F09)
-            out.append(refusal("INPUT", "S05 reports answered, but its own confidence is below its own threshold; the gate record contradicts itself.", "S05/payload/gate"))
+            message = "S05 reports answered, but its own confidence is below its own threshold; the gate record contradicts itself."
+            out.append(refusal("INPUT", message, "S05/payload/gate"))
     ranks = [h.rank for h in views.s05.hypotheses]
     if len(set(ranks)) != len(ranks) or any(r < 1 for r in ranks):
         out.append(refusal("INPUT", "S05 hypothesis ranks must be distinct positive integers.", "S05/payload/hypotheses"))

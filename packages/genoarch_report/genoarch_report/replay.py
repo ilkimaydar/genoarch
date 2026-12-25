@@ -1,4 +1,4 @@
-"""Replay of the composed status over a set of cases (S17 task 14; section 8 metrics 6 and 7, the checks inside `verify_report`, and the counts behind metric 9).
+"""Replay of the composed status over a set of cases (S17 task 14; section 8 metrics 6 and 7, the checks of `verify_report`, the counts behind metric 9).
 
 `replay(cases)` assembles every case twice and reports, per case and in total: whether it built, whether the two assemblies give one content hash (metric 6),
 whether the composed status never exceeds the status that S05's gate alone allows (metric 7; the ceiling is written here from the raw input, never taken from
