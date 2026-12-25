@@ -1,0 +1,3 @@
+##fileformat=VCFv4.2
+##INFO=<ID=SYNTHETIC,Number=0,Type=Flag,Description="SYNTHETIC test header, invented">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE_X

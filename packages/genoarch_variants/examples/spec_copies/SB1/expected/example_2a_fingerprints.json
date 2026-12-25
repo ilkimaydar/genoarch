@@ -1,0 +1,242 @@
+{
+ "A": {
+  "caller_family": "SYN_CALLER_A",
+  "calling_mode": "single_sample",
+  "consequences": {
+   "denovo_permit": "ok",
+   "stratum_caller_family": "SYN_CALLER_A"
+  },
+  "discarded": {
+   "command_line": 1,
+   "other_unlisted": 0,
+   "path_like": 1,
+   "sample_like": 2
+  },
+  "file_format": "VCFv4.5",
+  "gvcf": {
+   "banded": true,
+   "present": true
+  },
+  "n_sample_columns": 1,
+  "platform": {
+   "evidence": "declared",
+   "value": "short_read"
+  },
+  "raw_data_pointers": [
+   {
+    "handle": "R1",
+    "held_by": "user",
+    "kind": "CRAM_OR_BAM"
+   }
+  ],
+  "recommendations": [
+   {
+    "match_codes": [
+     "PLATFORM_MATCH",
+     "BUILD_MATCH"
+    ],
+    "registry_id": "SYN_PIPELINE_1"
+   },
+   {
+    "match_codes": [
+     "PLATFORM_MATCH",
+     "BUILD_MATCH"
+    ],
+    "registry_id": "SYN_PIPELINE_2"
+   }
+  ],
+  "ref_call_support": {
+   "basis": "share_with_dp_gt_0",
+   "n_hom_ref": 1000,
+   "value": 1.0
+  },
+  "reference_flavour": {
+   "contig_set_id": null,
+   "evidence": "file_header",
+   "value": "SYN_REF_FLAVOUR_1"
+  },
+  "schema": "sb1-pipeline-fingerprint/1.0",
+  "stamps": [
+   {
+    "evidence": "file_header",
+    "role": "aligner",
+    "tool": "SYN_ALIGNER_X",
+    "version": "0.7"
+   },
+   {
+    "evidence": "file_header",
+    "role": "caller",
+    "tool": "SYN_CALLER_A",
+    "version": "3.2"
+   }
+  ],
+  "state": "complete",
+  "synthetic": true
+ },
+ "B": {
+  "caller_family": "SYN_CALLER_B",
+  "calling_mode": "merged_single_sample",
+  "consequences": {
+   "denovo_permit": "limited",
+   "stratum_caller_family": "SYN_CALLER_B"
+  },
+  "discarded": {
+   "command_line": 1,
+   "other_unlisted": 0,
+   "path_like": 0,
+   "sample_like": 1
+  },
+  "file_format": "VCFv4.2",
+  "gvcf": {
+   "banded": false,
+   "present": false
+  },
+  "n_sample_columns": 3,
+  "platform": {
+   "evidence": "none",
+   "value": "unknown"
+  },
+  "raw_data_pointers": [],
+  "recommendations": [],
+  "ref_call_support": {
+   "basis": "share_with_dp_gt_0",
+   "n_hom_ref": 1000,
+   "value": 0.1
+  },
+  "reference_flavour": {
+   "contig_set_id": null,
+   "evidence": "file_header",
+   "value": "SYN_REF_FLAVOUR_2"
+  },
+  "schema": "sb1-pipeline-fingerprint/1.0",
+  "stamps": [
+   {
+    "evidence": "file_header",
+    "role": "caller",
+    "tool": "SYN_CALLER_B",
+    "version": "1.9"
+   },
+   {
+    "evidence": "file_header",
+    "role": "merger",
+    "tool": "SYN_MERGER",
+    "version": "1.2"
+   }
+  ],
+  "state": "partial",
+  "synthetic": true
+ },
+ "C": {
+  "abstention": {
+   "code": "PIPELINE_UNDECLARED",
+   "message": "No pipeline information was found in the file header or in what you declared, so quality checks have no matching reference group (tier B at most) and de novo calls are limited until read support is shown. Nothing was sent off your device.",
+   "resolves_with": [
+    {
+     "action": "declare the platform and caller, or provide the pipeline's own run record",
+     "quantity": null
+    }
+   ]
+  },
+  "fingerprint": {
+   "caller_family": "unknown",
+   "calling_mode": "single_sample",
+   "consequences": {
+    "denovo_permit": "not_assessed",
+    "stratum_caller_family": "unknown"
+   },
+   "discarded": {
+    "command_line": 0,
+    "other_unlisted": 0,
+    "path_like": 0,
+    "sample_like": 1
+   },
+   "file_format": "VCFv4.2",
+   "gvcf": {
+    "banded": false,
+    "present": false
+   },
+   "n_sample_columns": 1,
+   "platform": {
+    "evidence": "none",
+    "value": "unknown"
+   },
+   "raw_data_pointers": [],
+   "recommendations": [],
+   "ref_call_support": {
+    "basis": "not_computed",
+    "n_hom_ref": 0,
+    "value": null
+   },
+   "reference_flavour": {
+    "contig_set_id": null,
+    "evidence": "none",
+    "value": "unknown"
+   },
+   "schema": "sb1-pipeline-fingerprint/1.0",
+   "stamps": [],
+   "state": "absent",
+   "synthetic": true
+  }
+ },
+ "D": {
+  "caller_family": "SYN_CALLER_A",
+  "calling_mode": "single_sample",
+  "consequences": {
+   "denovo_permit": "not_assessed",
+   "stratum_caller_family": "SYN_CALLER_A"
+  },
+  "discarded": {
+   "command_line": 0,
+   "other_unlisted": 1,
+   "path_like": 0,
+   "sample_like": 1
+  },
+  "file_format": "VCFv4.4",
+  "gvcf": {
+   "banded": false,
+   "present": false
+  },
+  "n_sample_columns": 1,
+  "platform": {
+   "evidence": "declared",
+   "value": "short_read"
+  },
+  "raw_data_pointers": [],
+  "recommendations": [
+   {
+    "match_codes": [
+     "PLATFORM_MATCH"
+    ],
+    "registry_id": "SYN_PIPELINE_1"
+   },
+   {
+    "match_codes": [
+     "PLATFORM_MATCH"
+    ],
+    "registry_id": "SYN_PIPELINE_2"
+   }
+  ],
+  "ref_call_support": {
+   "basis": "not_computed",
+   "n_hom_ref": 0,
+   "value": null
+  },
+  "reference_flavour": {
+   "contig_set_id": "hmac12:81d81078c060",
+   "evidence": "file_header",
+   "value": "unlisted"
+  },
+  "schema": "sb1-pipeline-fingerprint/1.0",
+  "stamps": [
+   {
+    "evidence": "file_header",
+    "role": "caller",
+    "tool": "SYN_CALLER_A",
+    "version": "4"
+   }
+  ],
+  "state": "partial",
+  "synthetic": true
+ },
+ "_note": "SYNTHETIC. Invented headers; see data/synthetic_headers_*.txt."
+}

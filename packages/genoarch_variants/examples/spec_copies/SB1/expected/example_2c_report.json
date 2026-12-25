@@ -1,0 +1,768 @@
+{
+ "abstentions": [
+  {
+   "code": "GENE_NOT_RESOLVED",
+   "message": "1 candidate gene(s) are not in the pinned exon table. Nothing was sent off your device.",
+   "resolves_with": [
+    {
+     "action": "check the gene symbols against the pinned gene list",
+     "quantity": 1
+    }
+   ]
+  },
+  {
+   "code": "COVERAGE_UNKNOWN",
+   "message": "Coverage is unknown for 1 candidate gene(s) in RUN. Nothing was sent off your device.",
+   "resolves_with": [
+    {
+     "action": "add a coverage file or a coded coverage statement for this test",
+     "quantity": 1
+    }
+   ]
+  },
+  {
+   "code": "COVERAGE_UNKNOWN",
+   "message": "Coverage is unknown for 1 candidate gene(s) in T01. Nothing was sent off your device.",
+   "resolves_with": [
+    {
+     "action": "add a coverage file or a coded coverage statement for this test",
+     "quantity": 1
+    }
+   ]
+  },
+  {
+   "code": "COVERAGE_UNKNOWN",
+   "message": "Coverage is unknown for 1 candidate gene(s) in T02. Nothing was sent off your device.",
+   "resolves_with": [
+    {
+     "action": "add a coverage file or a coded coverage statement for this test",
+     "quantity": 1
+    }
+   ]
+  },
+  {
+   "code": "COVERAGE_UNKNOWN",
+   "message": "Coverage is unknown for 2 candidate gene(s) in T03. Nothing was sent off your device.",
+   "resolves_with": [
+    {
+     "action": "add a coverage file or a coded coverage statement for this test",
+     "quantity": 2
+    }
+   ]
+  }
+ ],
+ "assembly": "GRCh38",
+ "exon_table_pin": {
+  "release": "syn-0",
+  "resource": "SYN_EXON_TABLE",
+  "sha256": "57fb486918dfa4335e4429f83e7a1f16b77eb8bf4ad1f623c5e44940b2072f1e"
+ },
+ "lenses": [
+  {
+   "assurance": "measured_here",
+   "callable_fraction": 0.6536,
+   "exons": [
+    {
+     "callable_fraction": 0.7843,
+     "rank": 2,
+     "state": "PARTIAL",
+     "unknown_fraction": 0.0
+    },
+    {
+     "callable_fraction": 1.0,
+     "rank": 3,
+     "state": "FULL",
+     "unknown_fraction": 0.0
+    },
+    {
+     "callable_fraction": 0.0,
+     "rank": 4,
+     "state": "NONE",
+     "unknown_fraction": 0.0
+    }
+   ],
+   "flags": [
+    "NONCODING_EXONS_SKIPPED"
+   ],
+   "gene": "SYN_GENE_A",
+   "source_kinds": [
+    "GVCF_BLOCKS"
+   ],
+   "state": "assessed_with_gaps",
+   "test_id": "RUN",
+   "transcript": "SYN_TX_A.1",
+   "unknown_fraction": 0.0
+  },
+  {
+   "assurance": "measured_here",
+   "callable_fraction": 0.2719,
+   "exons": [
+    {
+     "callable_fraction": 1.0,
+     "rank": 1,
+     "state": "FULL",
+     "unknown_fraction": 0.0
+    },
+    {
+     "callable_fraction": 0.0,
+     "rank": 2,
+     "state": "NONE",
+     "unknown_fraction": 0.0
+    },
+    {
+     "callable_fraction": 0.0,
+     "rank": 3,
+     "state": "UNKNOWN",
+     "unknown_fraction": 1.0
+    }
+   ],
+   "flags": [],
+   "gene": "SYN_GENE_B",
+   "source_kinds": [
+    "GVCF_BLOCKS"
+   ],
+   "state": "assessed_with_gaps",
+   "test_id": "RUN",
+   "transcript": "SYN_TX_B.1",
+   "unknown_fraction": 0.2719
+  },
+  {
+   "assurance": "measured_here",
+   "callable_fraction": 1.0,
+   "exons": [
+    {
+     "callable_fraction": 1.0,
+     "rank": 1,
+     "state": "FULL",
+     "unknown_fraction": 0.0
+    },
+    {
+     "callable_fraction": 1.0,
+     "rank": 2,
+     "state": "FULL",
+     "unknown_fraction": 0.0
+    }
+   ],
+   "flags": [
+    "DEPTH_NOT_MIN"
+   ],
+   "gene": "SYN_GENE_C",
+   "source_kinds": [
+    "GVCF_BLOCKS"
+   ],
+   "state": "assessed_adequately",
+   "test_id": "RUN",
+   "transcript": "SYN_TX_C.1",
+   "unknown_fraction": 0.0
+  },
+  {
+   "assurance": "none",
+   "callable_fraction": null,
+   "exons": [
+    {
+     "callable_fraction": 0.0,
+     "rank": 1,
+     "state": "UNKNOWN",
+     "unknown_fraction": 1.0
+    }
+   ],
+   "flags": [
+    "CONTIG_NOT_OBSERVED"
+   ],
+   "gene": "SYN_GENE_D",
+   "source_kinds": [
+    "GVCF_BLOCKS"
+   ],
+   "state": "coverage_unknown",
+   "test_id": "RUN",
+   "transcript": "SYN_TX_D.1",
+   "unknown_fraction": 1.0
+  },
+  {
+   "assurance": "attested",
+   "callable_fraction": 0.97,
+   "exons": [
+    {
+     "callable_fraction": 0.0,
+     "rank": 2,
+     "state": "UNKNOWN",
+     "unknown_fraction": 1.0
+    },
+    {
+     "callable_fraction": 0.0,
+     "rank": 3,
+     "state": "UNKNOWN",
+     "unknown_fraction": 1.0
+    },
+    {
+     "callable_fraction": 0.0,
+     "rank": 4,
+     "state": "UNKNOWN",
+     "unknown_fraction": 1.0
+    }
+   ],
+   "flags": [
+    "NONCODING_EXONS_SKIPPED"
+   ],
+   "gene": "SYN_GENE_A",
+   "source_kinds": [
+    "PER_GENE_TABLE",
+    "TARGET_DESIGN_BED"
+   ],
+   "state": "assessed_with_gaps",
+   "test_id": "T01",
+   "transcript": "SYN_TX_A.1",
+   "unknown_fraction": null
+  },
+  {
+   "assurance": "attested",
+   "callable_fraction": null,
+   "exons": [
+    {
+     "callable_fraction": 0.0,
+     "rank": 1,
+     "state": "UNKNOWN",
+     "unknown_fraction": 1.0
+    },
+    {
+     "callable_fraction": 0.0,
+     "rank": 2,
+     "state": "UNKNOWN",
+     "unknown_fraction": 1.0
+    },
+    {
+     "callable_fraction": 0.0,
+     "rank": 3,
+     "state": "NONE",
+     "unknown_fraction": 0.0
+    }
+   ],
+   "flags": [
+    "DESIGN_GAP_EXONS",
+    "LAB_THRESHOLD_BELOW_RULE"
+   ],
+   "gene": "SYN_GENE_B",
+   "source_kinds": [
+    "PER_GENE_TABLE",
+    "TARGET_DESIGN_BED"
+   ],
+   "state": "coverage_unknown",
+   "test_id": "T01",
+   "transcript": "SYN_TX_B.1",
+   "unknown_fraction": 0.7281
+  },
+  {
+   "assurance": "design_only",
+   "callable_fraction": 0.0,
+   "exons": [
+    {
+     "callable_fraction": 0.0,
+     "rank": 1,
+     "state": "NONE",
+     "unknown_fraction": 0.0
+    },
+    {
+     "callable_fraction": 0.0,
+     "rank": 2,
+     "state": "NONE",
+     "unknown_fraction": 0.0
+    }
+   ],
+   "flags": [],
+   "gene": "SYN_GENE_C",
+   "source_kinds": [
+    "PER_GENE_TABLE",
+    "TARGET_DESIGN_BED"
+   ],
+   "state": "not_assessed",
+   "test_id": "T01",
+   "transcript": "SYN_TX_C.1",
+   "unknown_fraction": 0.0
+  },
+  {
+   "assurance": "design_only",
+   "callable_fraction": null,
+   "exons": [
+    {
+     "callable_fraction": 0.0,
+     "rank": 1,
+     "state": "NONE",
+     "unknown_fraction": 0.0
+    }
+   ],
+   "flags": [],
+   "gene": "SYN_GENE_D",
+   "source_kinds": [
+    "PER_GENE_TABLE",
+    "TARGET_DESIGN_BED"
+   ],
+   "state": "not_assessed",
+   "test_id": "T01",
+   "transcript": "SYN_TX_D.1",
+   "unknown_fraction": 0.0
+  },
+  {
+   "assurance": "attested",
+   "callable_fraction": 0.676,
+   "exons": [
+    {
+     "callable_fraction": 1.0,
+     "rank": 2,
+     "state": "FULL",
+     "unknown_fraction": 0.0
+    },
+    {
+     "callable_fraction": 0.9091,
+     "rank": 3,
+     "state": "PARTIAL",
+     "unknown_fraction": 0.0
+    },
+    {
+     "callable_fraction": 0.0,
+     "rank": 4,
+     "state": "NONE",
+     "unknown_fraction": 0.0
+    }
+   ],
+   "flags": [
+    "NONCODING_EXONS_SKIPPED"
+   ],
+   "gene": "SYN_GENE_A",
+   "source_kinds": [
+    "REGION_THRESHOLDS"
+   ],
+   "state": "assessed_with_gaps",
+   "test_id": "T02",
+   "transcript": "SYN_TX_A.1",
+   "unknown_fraction": 0.0
+  },
+  {
+   "assurance": "attested",
+   "callable_fraction": 0.9474,
+   "exons": [
+    {
+     "callable_fraction": 1.0,
+     "rank": 1,
+     "state": "FULL",
+     "unknown_fraction": 0.0
+    },
+    {
+     "callable_fraction": 1.0,
+     "rank": 2,
+     "state": "FULL",
+     "unknown_fraction": 0.0
+    },
+    {
+     "callable_fraction": 0.8065,
+     "rank": 3,
+     "state": "PARTIAL",
+     "unknown_fraction": 0.0
+    }
+   ],
+   "flags": [],
+   "gene": "SYN_GENE_B",
+   "source_kinds": [
+    "REGION_THRESHOLDS"
+   ],
+   "state": "assessed_with_gaps",
+   "test_id": "T02",
+   "transcript": "SYN_TX_B.1",
+   "unknown_fraction": 0.0
+  },
+  {
+   "assurance": "attested",
+   "callable_fraction": 1.0,
+   "exons": [
+    {
+     "callable_fraction": 1.0,
+     "rank": 1,
+     "state": "FULL",
+     "unknown_fraction": 0.0
+    },
+    {
+     "callable_fraction": 1.0,
+     "rank": 2,
+     "state": "FULL",
+     "unknown_fraction": 0.0
+    }
+   ],
+   "flags": [],
+   "gene": "SYN_GENE_C",
+   "source_kinds": [
+    "REGION_THRESHOLDS"
+   ],
+   "state": "assessed_adequately",
+   "test_id": "T02",
+   "transcript": "SYN_TX_C.1",
+   "unknown_fraction": 0.0
+  },
+  {
+   "assurance": "none",
+   "callable_fraction": null,
+   "exons": [
+    {
+     "callable_fraction": 0.0,
+     "rank": 1,
+     "state": "UNKNOWN",
+     "unknown_fraction": 1.0
+    }
+   ],
+   "flags": [],
+   "gene": "SYN_GENE_D",
+   "source_kinds": [
+    "REGION_THRESHOLDS"
+   ],
+   "state": "coverage_unknown",
+   "test_id": "T02",
+   "transcript": "SYN_TX_D.1",
+   "unknown_fraction": 1.0
+  },
+  {
+   "assurance": "attested",
+   "callable_fraction": null,
+   "exons": [],
+   "flags": [
+    "ATTESTED_ONLY",
+    "LAB_THRESHOLD_UNSTATED"
+   ],
+   "gene": "SYN_GENE_A",
+   "source_kinds": [
+    "REPORT_STATEMENT"
+   ],
+   "state": "assessed_with_gaps",
+   "test_id": "T03",
+   "transcript": "SYN_TX_A.1",
+   "unknown_fraction": null
+  },
+  {
+   "assurance": "none",
+   "callable_fraction": null,
+   "exons": [],
+   "flags": [],
+   "gene": "SYN_GENE_B",
+   "source_kinds": [
+    "REPORT_STATEMENT"
+   ],
+   "state": "coverage_unknown",
+   "test_id": "T03",
+   "transcript": "SYN_TX_B.1",
+   "unknown_fraction": null
+  },
+  {
+   "assurance": "attested",
+   "callable_fraction": null,
+   "exons": [],
+   "flags": [
+    "ATTESTED_ONLY"
+   ],
+   "gene": "SYN_GENE_C",
+   "source_kinds": [
+    "REPORT_STATEMENT"
+   ],
+   "state": "assessed_adequately",
+   "test_id": "T03",
+   "transcript": "SYN_TX_C.1",
+   "unknown_fraction": null
+  },
+  {
+   "assurance": "none",
+   "callable_fraction": null,
+   "exons": [],
+   "flags": [],
+   "gene": "SYN_GENE_D",
+   "source_kinds": [
+    "REPORT_STATEMENT"
+   ],
+   "state": "coverage_unknown",
+   "test_id": "T03",
+   "transcript": "SYN_TX_D.1",
+   "unknown_fraction": null
+  }
+ ],
+ "limitations": [
+  {
+   "gene": "SYN_GENE_A",
+   "payload": {
+    "assurance": "measured_here",
+    "d_neg": 20,
+    "gap_exon_ranks": [
+     2,
+     4
+    ],
+    "n_exons": 3,
+    "q_neg": 20
+   },
+   "template": "LIM_WITH_GAPS",
+   "test_id": "RUN",
+   "text": "SYN_GENE_A (SYN_TX_A.1): 2 of 3 assessed coding exons did not fully meet the depth rule in RUN; a variant in those exons may have been missed."
+  },
+  {
+   "gene": "SYN_GENE_B",
+   "payload": {
+    "assurance": "measured_here",
+    "d_neg": 20,
+    "gap_exon_ranks": [
+     2,
+     3
+    ],
+    "n_exons": 3,
+    "q_neg": 20
+   },
+   "template": "LIM_WITH_GAPS",
+   "test_id": "RUN",
+   "text": "SYN_GENE_B (SYN_TX_B.1): 2 of 3 assessed coding exons did not fully meet the depth rule in RUN; a variant in those exons may have been missed."
+  },
+  {
+   "gene": "SYN_GENE_C",
+   "payload": {
+    "assurance": "measured_here",
+    "d_neg": 20,
+    "gap_exon_ranks": [],
+    "n_exons": 2,
+    "q_neg": 20
+   },
+   "template": "LIM_ADEQUATE",
+   "test_id": "RUN",
+   "text": "SYN_GENE_C (SYN_TX_C.1): every assessed coding exon met the depth rule in RUN; variant types outside this analysis were not assessed."
+  },
+  {
+   "gene": "SYN_GENE_D",
+   "payload": {
+    "assurance": "none",
+    "d_neg": 20,
+    "gap_exon_ranks": [
+     1
+    ],
+    "n_exons": 1,
+    "q_neg": 20
+   },
+   "template": "LIM_UNKNOWN",
+   "test_id": "RUN",
+   "text": "SYN_GENE_D: coverage in RUN is unknown, so it cannot be said whether a variant was not seen or not covered."
+  },
+  {
+   "gene": "SYN_GENE_A",
+   "payload": {
+    "assurance": "attested",
+    "d_neg": 20,
+    "gap_exon_ranks": [
+     2,
+     3,
+     4
+    ],
+    "n_exons": 3,
+    "q_neg": 20
+   },
+   "template": "LIM_WITH_GAPS",
+   "test_id": "T01",
+   "text": "SYN_GENE_A (SYN_TX_A.1): 3 of 3 assessed coding exons did not fully meet the depth rule in T01; a variant in those exons may have been missed."
+  },
+  {
+   "gene": "SYN_GENE_B",
+   "payload": {
+    "assurance": "attested",
+    "d_neg": 20,
+    "gap_exon_ranks": [
+     1,
+     2,
+     3
+    ],
+    "n_exons": 3,
+    "q_neg": 20
+   },
+   "template": "LIM_UNKNOWN",
+   "test_id": "T01",
+   "text": "SYN_GENE_B: coverage in T01 is unknown, so it cannot be said whether a variant was not seen or not covered."
+  },
+  {
+   "gene": "SYN_GENE_C",
+   "payload": {
+    "assurance": "design_only",
+    "d_neg": 20,
+    "gap_exon_ranks": [
+     1,
+     2
+    ],
+    "n_exons": 2,
+    "q_neg": 20
+   },
+   "template": "LIM_NOT_ASSESSED",
+   "test_id": "T01",
+   "text": "SYN_GENE_C (SYN_TX_C.1): not assessed in T01; no assessed coding base met the depth rule."
+  },
+  {
+   "gene": "SYN_GENE_D",
+   "payload": {
+    "assurance": "design_only",
+    "d_neg": 20,
+    "gap_exon_ranks": [
+     1
+    ],
+    "n_exons": 1,
+    "q_neg": 20
+   },
+   "template": "LIM_NOT_ASSESSED",
+   "test_id": "T01",
+   "text": "SYN_GENE_D (SYN_TX_D.1): not assessed in T01; no assessed coding base met the depth rule."
+  },
+  {
+   "gene": "SYN_GENE_A",
+   "payload": {
+    "assurance": "attested",
+    "d_neg": 20,
+    "gap_exon_ranks": [
+     3,
+     4
+    ],
+    "n_exons": 3,
+    "q_neg": 20
+   },
+   "template": "LIM_WITH_GAPS",
+   "test_id": "T02",
+   "text": "SYN_GENE_A (SYN_TX_A.1): 2 of 3 assessed coding exons did not fully meet the depth rule in T02; a variant in those exons may have been missed."
+  },
+  {
+   "gene": "SYN_GENE_B",
+   "payload": {
+    "assurance": "attested",
+    "d_neg": 20,
+    "gap_exon_ranks": [
+     3
+    ],
+    "n_exons": 3,
+    "q_neg": 20
+   },
+   "template": "LIM_WITH_GAPS",
+   "test_id": "T02",
+   "text": "SYN_GENE_B (SYN_TX_B.1): 1 of 3 assessed coding exons did not fully meet the depth rule in T02; a variant in those exons may have been missed."
+  },
+  {
+   "gene": "SYN_GENE_C",
+   "payload": {
+    "assurance": "attested",
+    "d_neg": 20,
+    "gap_exon_ranks": [],
+    "n_exons": 2,
+    "q_neg": 20
+   },
+   "template": "LIM_ADEQUATE",
+   "test_id": "T02",
+   "text": "SYN_GENE_C (SYN_TX_C.1): every assessed coding exon met the depth rule in T02; variant types outside this analysis were not assessed."
+  },
+  {
+   "gene": "SYN_GENE_D",
+   "payload": {
+    "assurance": "none",
+    "d_neg": 20,
+    "gap_exon_ranks": [
+     1
+    ],
+    "n_exons": 1,
+    "q_neg": 20
+   },
+   "template": "LIM_UNKNOWN",
+   "test_id": "T02",
+   "text": "SYN_GENE_D: coverage in T02 is unknown, so it cannot be said whether a variant was not seen or not covered."
+  },
+  {
+   "gene": "SYN_GENE_A",
+   "payload": {
+    "assurance": "attested",
+    "d_neg": 20,
+    "gap_exon_ranks": [],
+    "n_exons": 0,
+    "q_neg": 20
+   },
+   "template": "LIM_WITH_GAPS_GENE_LEVEL",
+   "test_id": "T03",
+   "text": "SYN_GENE_A: T03 reports gaps in this gene at gene level only; exon-level detail was not available, so a variant may have been missed."
+  },
+  {
+   "gene": "SYN_GENE_B",
+   "payload": {
+    "assurance": "none",
+    "d_neg": 20,
+    "gap_exon_ranks": [],
+    "n_exons": 0,
+    "q_neg": 20
+   },
+   "template": "LIM_UNKNOWN",
+   "test_id": "T03",
+   "text": "SYN_GENE_B: coverage in T03 is unknown, so it cannot be said whether a variant was not seen or not covered."
+  },
+  {
+   "gene": "SYN_GENE_C",
+   "payload": {
+    "assurance": "attested",
+    "d_neg": 20,
+    "gap_exon_ranks": [],
+    "n_exons": 0,
+    "q_neg": 20
+   },
+   "template": "LIM_ADEQUATE_GENE_LEVEL",
+   "test_id": "T03",
+   "text": "SYN_GENE_C: T03 reports adequate coverage at gene level only; exon-level detail was not available."
+  },
+  {
+   "gene": "SYN_GENE_D",
+   "payload": {
+    "assurance": "none",
+    "d_neg": 20,
+    "gap_exon_ranks": [],
+    "n_exons": 0,
+    "q_neg": 20
+   },
+   "template": "LIM_UNKNOWN",
+   "test_id": "T03",
+   "text": "SYN_GENE_D: coverage in T03 is unknown, so it cannot be said whether a variant was not seen or not covered."
+  }
+ ],
+ "next_evidence": [
+  {
+   "gene": "SYN_GENE_A",
+   "kind": "coverage_gap_fill",
+   "test_id": "RUN"
+  },
+  {
+   "gene": "SYN_GENE_B",
+   "kind": "coverage_gap_fill",
+   "test_id": "RUN"
+  },
+  {
+   "gene": "SYN_GENE_B",
+   "kind": "prior_test_coverage_request",
+   "test_id": "T01"
+  },
+  {
+   "gene": "SYN_GENE_D",
+   "kind": "prior_test_coverage_request",
+   "test_id": "T02"
+  },
+  {
+   "gene": "SYN_GENE_B",
+   "kind": "prior_test_coverage_request",
+   "test_id": "T03"
+  },
+  {
+   "gene": "SYN_GENE_D",
+   "kind": "prior_test_coverage_request",
+   "test_id": "T03"
+  }
+ ],
+ "params": {
+  "d_neg": 20,
+  "flank_bp": 2,
+  "min_fraction": 1.0,
+  "q_neg": 20
+ },
+ "risk_ledger": {
+  "alpha_spent": 0,
+  "guarantee": "none",
+  "n_cal": null,
+  "stage": "SB1-2c",
+  "stratum": null
+ },
+ "schema": "sb1-coverage-report/1.0",
+ "synthetic": true,
+ "verdict": "partial"
+}

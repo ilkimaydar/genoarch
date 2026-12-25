@@ -1,0 +1,15 @@
+##fileformat=VCFv4.5
+##INFO=<ID=SYNTHETIC,Number=0,Type=Flag,Description="SYNTHETIC test header, invented">
+##fileDate=20261201
+##source=SynCallerA v3.2.1
+##SYN_AlignerX=0.7.4
+##reference=file:///data/PATIENT_CANARY_7731/ref/SYN_ref.fa
+##commandline="SynCallerA -I /home/PATIENT_CANARY_7731/sample.cram -R /data/ref.fa -O out.vcf.gz"
+##SAMPLE=<ID=PATIENT_CANARY_7731,Source=lab>
+##contig=<ID=chrSYN1,length=1000000>
+##contig=<ID=chrSYN2,length=800000>
+##contig=<ID=chrSYN3,length=600000>
+##ALT=<ID=NON_REF,Description="synthetic">
+##GVCFBlock0-20=minGQ=0(inclusive),maxGQ=20(exclusive)
+##INFO=<ID=DP,Number=1,Type=Integer,Description="CANARY_INFO_TEXT must never be copied">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	PATIENT_CANARY_7731

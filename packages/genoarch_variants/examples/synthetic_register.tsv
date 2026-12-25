@@ -1,0 +1,4 @@
+dataset_id	name	kind	series	release_or_version	release_date	licence	licence_class	cost	commercial_use	status	verified_on	verified_by	genome_build	pins
+SYN-V01	SYNTHETIC reference slices	data	syn-reference	SYN-0	2026-12-25	SYNTHETIC test asset	OPEN_CC0	FREE	YES	VERIFIED_OPEN	2026-12-25	SYNTHETIC	GRCh38	synthetic_reference.tsv|40d0f3b59fd03696d008fd256a57991f55437250a040636d3974e30a5a1947a0|2496
+SYN-V02	SYNTHETIC build probe panel	data	syn-panel	SYN-0	2026-12-25	SYNTHETIC test asset	OPEN_CC0	FREE	YES	VERIFIED_OPEN	2026-12-25	SYNTHETIC		synthetic_panel.tsv|a69700cad89eb7ee8f51d3f99afc4d295145f6e5f12f441dfc173b89a89570f2|2945
+SYN-V03	SYNTHETIC QC reference cohort	data	syn-qc-reference	SYN-0	2026-12-25	SYNTHETIC test asset	OPEN_CC0	FREE	YES	VERIFIED_OPEN	2026-12-25	SYNTHETIC		synthetic_qc_reference.json|e9200a63887fb83e9570a0c092a586ccc9b48f1423835d7a1e29d66819b7c426|15101
