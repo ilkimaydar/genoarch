@@ -1,8 +1,11 @@
-"""Static checks for the pedigree form editor (IMP77, S16-10): no network, nothing stored, no export, no credential, contrast, wording, builds, Node and jsdom, and parity with the package.
+"""Static checks for the pedigree form editor (IMP77, S16-10): no network, nothing stored, no export, no credential, contrast, wording, builds, Node and
+jsdom, and parity with the package.
 
-The page is a release-R1 preview that holds one SYNTHETIC family and connects to nothing. Most tests read files only. The last sections start Node for the pure checks and the jsdom checks
-(the jsdom ones are skipped with a message when jsdom is not installed; see tests/js/conftest.py) and compare the page's structural validator and its CaseSpec member builder with
-packages/genoarch_pedigree on the same families (one child process, the package directories put on its path; this process imports nothing from the packages).
+The page is a release-R1 preview that holds one SYNTHETIC family and connects to nothing. Most tests read files only. The last sections start Node for
+the pure checks and the jsdom checks (the jsdom ones are skipped with a message when jsdom is not installed; see tests/js/conftest.py) and compare the
+page's structural validator and its CaseSpec member builder with packages/genoarch_pedigree on the same families (one child process, the package
+directories put on its path; this process imports nothing from the packages). The join section loads the PED files that the producing packages ship
+into the page, and the PED text the page writes into the package.
 """
 from __future__ import annotations
 
@@ -29,7 +32,8 @@ NODE_RUN = ROOT / "tests" / "js" / "pedigree_parity_run.mjs"
 THIS_FILE = Path(__file__).resolve()
 PACKAGES = ROOT / "packages"
 DOC_SUFFIXES = {".md", ".py", ".mjs", ".json", ".tsv", ".txt", ".patch"}
-OWN_FILES = [PAGE, SCRIPT, CSS, NODE_PURE, NODE_DOM, NODE_RUN, THIS_FILE,
+NODE_INTAKE = ROOT / "tests" / "js" / "intake_s19_form_check.mjs"
+OWN_FILES = [PAGE, SCRIPT, CSS, NODE_PURE, NODE_DOM, NODE_RUN, NODE_INTAKE, THIS_FILE, ROOT / "tests" / "core" / "test_intake_static.py",
              *sorted(p for p in DOCS.rglob("*") if p.is_file() and p.suffix in DOC_SUFFIXES and "__pycache__" not in p.parts)]
 FOOTER_LINE = "Research use only. Not a medical device. Not for diagnosis."
 SYNTHETIC = "SYNTHETIC, not a real person"
@@ -110,7 +114,10 @@ def test_every_page_part_the_script_requires_is_in_the_page():
     assert used <= needed, used - needed
     assert needed <= ids, needed - ids
     assert len(needed) >= 20
-    assert {"pd-rows", "pd-checks", "pd-verdict", "pd-diagram", "pd-ped", "pd-casespec", "pd-idmap", "pd-intake", "pd-import-text", "pd-attest", "pd-confirm"} <= ids
+    assert {
+        "pd-rows", "pd-checks", "pd-verdict", "pd-diagram", "pd-ped", "pd-casespec", "pd-idmap",
+        "pd-intake", "pd-import-text", "pd-attest", "pd-confirm",
+    } <= ids
 
 
 def test_the_research_use_only_lines_are_exact_and_stand_before_everything_else():
@@ -129,8 +136,10 @@ BANNED_IN_SCRIPT = [
     r"\bsessionStorage\b", r"\bindexedDB\b", r"document\s*\.\s*cookie", r"\bhistory\s*\.", r"\bconsole\s*\.", r"\bpostMessage\s*\(", r"\binnerHTML\b",
     r"\bouterHTML\b", r"\binsertAdjacentHTML\b", r"document\s*\.\s*write", r"\beval\s*\(", r"new\s+Function\b", r"setAttribute\(\s*[\"']style[\"']",
     r"\.style\b", r"location\s*\.\s*(?:hash|search|href|assign|replace)\b", r"\bwindow\.open\b", r"\.submit\s*\(\s*\)", r"\bnavigator\s*\.\s*sendBeacon\b",
-    r"\bnew\s+Image\b", r"\bnew\s+Worker\b", r"\bserviceWorker\b", r"\bimportScripts\b", r"\.readText\s*\(", r"\.writeText\s*\(", r"\bclipboard\b", r"\bFormData\b",
-    r"\bURL\.createObjectURL\b", r"\bBlob\b", r"\bFileReader\b", r"\bexecCommand\b", r"\.download\b", r"\bsetTimeout\s*\(", r"\bsetInterval\s*\(", r"\brequestAnimationFrame\b",
+    r"\bnew\s+Image\b", r"\bnew\s+Worker\b", r"\bserviceWorker\b", r"\bimportScripts\b", r"\.readText\s*\(", r"\.writeText\s*\(", r"\bclipboard\b",
+    r"\bFormData\b",
+    r"\bURL\.createObjectURL\b", r"\bBlob\b", r"\bFileReader\b", r"\bexecCommand\b", r"\.download\b", r"\bsetTimeout\s*\(", r"\bsetInterval\s*\(",
+    r"\brequestAnimationFrame\b",
     r"\bcreateElement\(\s*[\"'](?:script|link|img|iframe|a|form)[\"']",
 ]
 
@@ -146,7 +155,8 @@ def test_script_has_no_network_api_no_storage_no_console_no_markup_building_and_
 
 
 def test_the_ban_list_finds_constructed_violations():
-    for bad in ("fetch('x')", "localStorage.x", "el.innerHTML = 1", "a.download = 'f'", "new Blob([])", "navigator.clipboard.writeText(1)", "setTimeout(f, 1)", "el.style.color = 'red'"):
+    for bad in ("fetch('x')", "localStorage.x", "el.innerHTML = 1", "a.download = 'f'", "new Blob([])", "navigator.clipboard.writeText(1)",
+                "setTimeout(f, 1)", "el.style.color = 'red'"):
         assert [rx for rx in BANNED_IN_SCRIPT if re.search(rx, bad)], bad
     assert not [rx for rx in BANNED_IN_SCRIPT if re.search(rx, "node.textContent = 'a';")]
 
@@ -309,14 +319,17 @@ def test_the_page_text_and_the_strings_of_the_script_say_nothing_clinical_withou
 
 def test_no_page_text_gives_a_figure_a_call_or_advice_about_a_person():
     text = strip_html(PAGE.read_text(encoding="utf-8")) + " " + SCRIPT.read_text(encoding="utf-8")
-    assert not re.search(r"(?i)\bpathogenic\b|\bpatient-ready\b|\brecurrence risk\b|\bcarrier status\b|\breproductive\b|\bsafe\b|\bproven\b|\bcure\b|\bdose\b", text)
+    assert not re.search(
+        r"(?i)\bpathogenic\b|\bpatient-ready\b|\brecurrence risk\b|\bcarrier status\b"
+        r"|\breproductive\b|\bsafe\b|\bproven\b|\bcure\b|\bdose\b", text)
     assert "no risk figure for any person and no advice" in text
 
 
 # ------------------------------------------------------------------ the shared files stay untouched; the lines they need are written down
 def test_the_shared_files_are_untouched_and_the_lines_they_need_are_in_the_patch_notes():
     notes = (DOCS / "PATCH_NOTES.md").read_text(encoding="utf-8")
-    for needle in ("node --check web/js/pedigree.js", 'href="pedigree.html"', "Makefile", ".github/workflows/ci.yml", "infra/drafts/ci.yml", "scripts/build_static.py"):
+    for needle in ("node --check web/js/pedigree.js", 'href="pedigree.html"', "Makefile", ".github/workflows/ci.yml", "infra/drafts/ci.yml",
+                   "scripts/build_static.py"):
         assert needle in notes, needle
     index = (WEB / "index.html").read_text(encoding="utf-8")
     assert index.count('href="pedigree.html"') in (0, 1), "the nav link is added by the integration step, at most once"
@@ -338,14 +351,18 @@ def test_the_page_files_ship_in_both_site_builds_and_the_committed_files_are_unc
             assert (target / rel).read_bytes() == (WEB / rel).read_bytes()
         checked += 1
     assert checked == 2, "the site and the Space builds"
+    # VER17 (V17-INT-002): the single file holds no page of its own, so it must hold no link to one. This fails, by design, if the nav line
+    # is added to index.html and the one build_static.py line of the patch notes is not.
+    # one build_static.py line of the patch notes is not.
+    single = (out / "genoarch.html").read_text(encoding="utf-8")
+    assert 'href="pedigree.html"' not in single, (
+        "scripts/build_static.py must strip the pedigree.html nav line from the single file (see docs/impl/IMP77/PATCH_NOTES.md)")
 
 
 # ------------------------------------------------------------------ Node and jsdom
 def jsdom_prefix() -> str | None:
-    for prefix in (os.environ.get("GENOARCH_JSDOM_PREFIX", ""), str(ROOT / "tests" / "js"), "/tmp/imp08_jsdom", "/tmp/genoarch_jsdom"):
-        if prefix and (Path(prefix) / "node_modules" / "jsdom" / "package.json").is_file():
-            return prefix
-    return None
+    """The folder that holds node_modules/jsdom, found the way tests/js/conftest.py finds it (GENOARCH_JSDOM_PREFIX first, then its defaults)."""
+    return _load(ROOT / "tests" / "js" / "conftest.py", "_imp77_js_conftest")._jsdom_prefix()
 
 
 def run_node_tests(node: str, script: Path, env: dict | None = None) -> dict:
@@ -372,7 +389,7 @@ def test_the_structural_validator_the_form_rules_the_member_builder_and_the_draw
 def test_the_page_in_jsdom_edits_checks_diagram_import_confirmation_focus_and_silence(node):
     prefix = jsdom_prefix()
     if prefix is None:
-        pytest.skip("jsdom not found: run `npm install --prefix /tmp/imp08_jsdom jsdom` (outside the repository) or set GENOARCH_JSDOM_PREFIX")
+        pytest.skip("jsdom not found: run `npm ci --prefix tests/js --ignore-scripts` or set GENOARCH_JSDOM_PREFIX (see tests/js/conftest.py)")
     c = run_node_tests(node, NODE_DOM, dict(os.environ, GENOARCH_JSDOM_PREFIX=prefix))
     assert c["returncode"] == 0, c["tail"]
     assert c["fail"] == 0 and c["cancelled"] == 0, c["tail"]
@@ -384,7 +401,8 @@ def test_the_golden_output_and_the_static_demo_input_are_what_the_script_produce
     assert proc.returncode == 0, proc.stderr
     assert proc.stdout.encode("utf-8") == (DOCS / "pedigree_demo.golden.json").read_bytes(), "regenerate with: node tests/js/pedigree_parity_run.mjs golden"
     demo = json.loads((DOCS / "pedigree_demo.synthetic.json").read_text(encoding="utf-8"))
-    probe = subprocess.run([node, "-e", "const P = require(process.argv[1]); process.stdout.write(JSON.stringify({ped: P.DEMO.ped_text, proband: P.DEMO.proband, family: P.DEMO.family_id}))",
+    probe = subprocess.run([node, "-e", "const P = require(process.argv[1]); "
+                            "process.stdout.write(JSON.stringify({ped: P.DEMO.ped_text, proband: P.DEMO.proband, family: P.DEMO.family_id}))",
                             str(SCRIPT)], capture_output=True, text=True, timeout=60)
     assert probe.returncode == 0, probe.stderr
     got = json.loads(probe.stdout)
@@ -417,7 +435,8 @@ def trio(**changes):
 
 
 def parity_cases() -> list[dict]:
-    demo_rows = [("S1", None, None, "M", "?"), ("S2", None, None, "F", "A"), ("S3", "S1", "S2", "F", "A"), ("S4", "S1", "S2", "M", "N"), ("S9", "S1", "S2", "F", "N"),
+    demo_rows = [("S1", None, None, "M", "?"), ("S2", None, None, "F", "A"), ("S3", "S1", "S2", "F", "A"), ("S4", "S1", "S2", "M", "N"), ("S9", "S1",
+    "S2", "F", "N"),
                  ("S5", None, None, "M", "N"), ("S6", "S5", "S3", "F", "A"), ("S7", "S5", "S3", "M", "A"), ("S8", "S5", "S3", "F", "N")]
     demo = [person(*row) for row in demo_rows]
     cases = [case("demo", demo, "S6", family_id="SYN-F1"), case("demo_without_proband", demo, None, family_id="SYN-F1"), case("trio", trio(), "S3")]
@@ -453,8 +472,10 @@ def parity_cases() -> list[dict]:
     cousins = [person("S1", sex="M", status="N"), person("S2", sex="F", status="N"), person("S3", "S1", "S2", "M", "N"), person("S4", "S1", "S2", "F", "N"),
                person("S8", sex="F", status="N"), person("S9", sex="M", status="N"), person("S5", "S3", "S8", "M", "N"), person("S6", "S9", "S4", "F", "N"),
                person("S7", "S5", "S6", "F", "A")]
-    cases += [case("first_cousins", cousins, "S7"), case("first_cousins_declared_no", cousins, "S7", declared=False), case("first_cousins_declared_yes", cousins, "S7", declared=True)]
-    ancestors = [person("S1", sex="M", status="N"), person("S2", "S1", None, "F", "N"), person("S3", "S1", "S2", "F", "A")]  # a child of a father and his daughter
+    cases += [case("first_cousins", cousins, "S7"), case("first_cousins_declared_no", cousins, "S7", declared=False),
+    case("first_cousins_declared_yes", cousins, "S7", declared=True)]
+    # a child of a father and his daughter
+    ancestors = [person("S1", sex="M", status="N"), person("S2", "S1", None, "F", "N"), person("S3", "S1", "S2", "F", "A")]
     cases.append(case("father_and_daughter", ancestors, "S3"))
     return cases
 
@@ -470,7 +491,8 @@ out = []
 for c in json.load(open(sys.argv[2], encoding="utf-8")):
     people = tuple(Person(id=p["id"], father=p["father"], mother=p["mother"], sex=p["sex"], status=p["status"], mz_twin_of=p["mz"]) for p in c["persons"])
     ped = Pedigree(c["family_id"], people, proband=c["proband"], declared_consanguinity=c["declared"])
-    checks = [{"code": k.code, "severity": k.severity, "ids": list(k.ids), "message": k.message, "hint": k.hint} for k in validate(ped, max_persons=12, require_proband=True)]
+    checks = [{"code": k.code, "severity": k.severity, "ids": list(k.ids), "message": k.message, "hint": k.hint}
+              for k in validate(ped, max_persons=12, require_proband=True)]
     try:
         built = to_casespec_members(ped)
         cs = {"ok": True, "members": built.members, "id_map": built.id_map, "lost": list(built.lost_fields)}
@@ -500,7 +522,8 @@ def both_sides(node, tmp_path_factory):
 def test_the_parity_set_covers_every_structural_code_of_the_page(both_sides, node):
     js, _ = both_sides
     seen = {c["code"] for row in js for c in row["checks"]}
-    table = subprocess.run([node, "-e", "process.stdout.write(JSON.stringify(Object.keys(require(process.argv[1]).CHECK_TABLE)))", str(SCRIPT)], capture_output=True, text=True).stdout
+    table = subprocess.run([node, "-e", "process.stdout.write(JSON.stringify(Object.keys(require(process.argv[1]).CHECK_TABLE)))", str(SCRIPT)],
+                           capture_output=True, text=True).stdout
     assert seen == set(json.loads(table)), set(json.loads(table)) - seen
     assert len(js) >= 30
 
@@ -544,3 +567,86 @@ def test_the_members_the_page_writes_are_accepted_by_the_shipped_schema(both_sid
         pytest.skip("pydantic is not installed here")
     assert run.returncode == 0, run.stderr[-1500:]
     assert json.loads(run.stdout) == []
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# The join (VER17 lesson): the PED files that the producing packages ship are loaded into the page as they are,
+# and what the page writes back is read by the package.
+
+SAMPLE_FILES = [
+    "packages/genoarch_pedigree/examples/syn_f1.ped",
+    "packages/genoarch_pedigree/tests/fixtures/example.ped",
+    "packages/genoarch_interop/tests/fixtures/ped/quartet_two_affected.synthetic.ped",
+    "packages/genoarch_interop/tests/fixtures/ped/trio.synthetic.ped",
+    "packages/genoarch_interop/tests/fixtures/ped/trio_with_genotype_columns.synthetic.ped",
+    "packages/genoarch_interop/tests/fixtures/ped/two_families.synthetic.ped",
+]
+# The page reads only coded member ids (S1 to S99), so it refuses the three interop samples whose ids are made-up words (E_ID_SHAPE). The package accepts them.
+# This is a known, fail-closed gap, pinned here so that a change on either side shows. The owner decision is named in docs/impl/IMP77/PATCH_NOTES.md.
+KNOWN_JOIN_GAP = {
+    "quartet_two_affected.synthetic.ped": ["E_ID_SHAPE"],
+    "trio.synthetic.ped": ["E_ID_SHAPE"],
+    "trio_with_genotype_columns.synthetic.ped": ["E_ID_SHAPE"],
+}
+SAMPLES_CHILD = r'''
+import json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+for name in ("genoarch_prov", "genoarch_interop", "genoarch_schema", "genoarch_pedigree"):
+    sys.path.insert(0, str(root / "packages" / name))
+from genoarch_pedigree import PedigreeParseError, parse_ped, validate
+def rows(text):
+    ped = parse_ped(text).pedigree
+    return [[p.id, p.father, p.mother, p.sex, p.status] for p in ped.persons], ped
+out = []
+for item in json.load(open(sys.argv[2], encoding="utf-8")):
+    row = {"name": Path(item["file"]).name}
+    try:
+        got, ped = rows(Path(root / item["file"]).read_text(encoding="utf-8"))
+        row.update(ok=True, persons=len(got), rows=got, checks=[k.code for k in validate(ped, max_persons=12, require_proband=False)])
+        if item.get("written_ped"):
+            back, _ = rows(item["written_ped"])
+            row["written_rows"] = back
+    except PedigreeParseError as error:
+        row.update(ok=False, code=error.code)
+    out.append(row)
+print(json.dumps(out))
+'''
+
+
+def test_the_ped_files_that_the_producing_packages_ship_are_read_by_the_page_as_pinned_and_what_the_page_writes_is_read_back_by_the_package(node, tmp_path):
+    for rel in SAMPLE_FILES:
+        assert (ROOT / rel).is_file(), rel
+    js = subprocess.run([node, str(NODE_RUN), "samples", *[str(ROOT / rel) for rel in SAMPLE_FILES]], capture_output=True, text=True, timeout=120, cwd=ROOT)
+    assert js.returncode == 0, js.stderr
+    page = {row["name"]: row for row in json.loads(js.stdout)}
+    assert len(page) == len(SAMPLE_FILES)
+    spec = tmp_path / "samples.json"
+    spec.write_text(json.dumps([{"file": rel, "written_ped": page[Path(rel).name].get("written_ped")} for rel in SAMPLE_FILES]), encoding="utf-8")
+    child = tmp_path / "samples_child.py"
+    child.write_text(SAMPLES_CHILD, encoding="utf-8")
+    run = subprocess.run([sys.executable, "-I", str(child), str(ROOT), str(spec)], capture_output=True, text=True, timeout=120)
+    if run.returncode != 0 and "ModuleNotFoundError" in run.stderr:
+        pytest.skip("the package's own dependencies are not installed here: " + run.stderr.strip().splitlines()[-1])
+    assert run.returncode == 0, run.stderr[-2000:]
+    package = {row["name"]: row for row in json.loads(run.stdout)}
+    assert set(page) == set(package)
+    accepted = 0
+    for name, row in page.items():
+        other = package[name]
+        if row["ok"]:
+            accepted += 1
+            assert other["ok"], name
+            assert row["persons"] == other["persons"] == len(row["rows"]), name
+            assert row["rows"] == other["rows"], name  # the same people, parents, sex and status
+            assert row["checks"] == other["checks"], name  # the same structural findings
+            assert other["written_rows"] == other["rows"], name  # the package reads the page's own PED text back to the same people
+            assert row["written_ped"].startswith("# " + SYNTHETIC), name
+        elif name in KNOWN_JOIN_GAP:
+            assert other["ok"], name  # the gap: the package reads it, the page does not
+            assert row["codes"] == KNOWN_JOIN_GAP[name], name
+        else:
+            assert not other["ok"], name
+            assert row["codes"] == [other["code"]] == ["E_PED_MULTIPLE_FAMILIES"], name  # both sides refuse the two-family file with the same code
+    assert accepted == 2 and set(KNOWN_JOIN_GAP) <= set(page)
+    assert all(not page[n]["ok"] for n in KNOWN_JOIN_GAP)

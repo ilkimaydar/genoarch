@@ -1,6 +1,7 @@
 // Runner for the parity and golden tests of the pedigree form editor (IMP77); it is not a test by itself.
 //   node tests/js/pedigree_parity_run.mjs parity <cases.json>   prints the structural findings and the CaseSpec members of each case, as the page computes them
 //   node tests/js/pedigree_parity_run.mjs golden                prints the page's output for the synthetic example family (the golden file of docs/impl/IMP77)
+//   node tests/js/pedigree_parity_run.mjs samples <file>...     prints how the page reads each PED file that a producing package ships (accepted, or refused with codes only), and the PED text the page writes back
 // tests/core/test_pedigree_static.py runs the same cases through packages/genoarch_pedigree and compares. Every family is made up (SYNTHETIC, not a real person).
 import { createRequire } from "node:module";
 import fs from "node:fs";
@@ -51,7 +52,21 @@ if (mode === "parity") {
     couples: layout.couples,
   };
   process.stdout.write(JSON.stringify(golden, null, 1) + "\n");
+} else if (mode === "samples") {
+  const out = process.argv.slice(3).map((file) => {
+    const text = fs.readFileSync(file, "utf8");
+    const read = P.importPed(text);
+    const row = { name: path.basename(file), ok: read.ok };
+    if (read.ok) {
+      row.persons = read.family.persons.length;
+      row.checks = read.checks.map((k) => k.code);
+      row.rows = read.family.persons.map((p) => [p.id, p.father, p.mother, p.sex, p.status]);
+      row.written_ped = P.toPed(read.family, P.SYNTHETIC_NOTICE);
+    } else row.codes = read.errors.map((e) => e.code);
+    return row;
+  });
+  process.stdout.write(JSON.stringify(out) + "\n");
 } else {
-  process.stderr.write("usage: parity <cases.json> | golden\n");
+  process.stderr.write("usage: parity <cases.json> | golden | samples <file>...\n");
   process.exit(2);
 }
