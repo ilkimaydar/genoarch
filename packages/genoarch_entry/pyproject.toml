@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-entry"
+version = "0.1.0"
+description = "Genoarch entry and consent additions (SX1 rows F1b and F1c): question-first entry without a patient case, and the consent lifecycle events with their propagation receipts (research use only)"
+requires-python = ">=3.10"
+dependencies = ["genoarch-schema>=0.1.0", "genoarch-gov>=0.1.0", "genoarch-prov>=0.1.0", "pydantic>=2.5"]  # the three siblings are in-repository packages (packages/genoarch_schema, genoarch_gov, genoarch_prov)
+
+[project.optional-dependencies]
+# tests and tooling only; the tests also import the sibling genoarch_connectors (a cross-check of the variant-like screen), which conftest.py finds on the path
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_entry*"]
