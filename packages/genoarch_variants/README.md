@@ -124,6 +124,7 @@ assessed bases callable; gene D lies on a contig with no record, so its coverage
 | `make_abstention`, `to_stage_abstention`, `TEMPLATES`, `A10_REASON` | abstention records with the fixed texts |
 | `lint_report`, `screen_report`, `assert_egress_safe`, `EgressViolation` | the egress screen |
 | `S02Report`, `S02Variant`, `VariantSet`, `Declared`, `PedMember`, `LabQc` | models; `VariantSet` refuses pickling and serialising |
+| module `schema_export` (`s02_report_schema`, `s02_report_schema_text`); file `schemas/s02_report.schema.json` | the JSON Schema of the S02 report, exported from the model (S02 T-01); model-derived, not the spec's own wording (UNVERIFIED); `tests/test_var_schema_export.py` checks it against the model and the three golden reports |
 
 ## Integration shims
 

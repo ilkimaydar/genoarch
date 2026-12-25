@@ -19,7 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # tests and tooling only
-test = ["pytest>=8", "hypothesis>=6"]
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
 
 [tool.setuptools.packages.find]
 include = ["genoarch_variants*"]

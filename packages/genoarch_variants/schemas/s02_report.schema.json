@@ -1,0 +1,838 @@
+{
+  "$defs": {
+    "AbstentionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "resolves_with": {
+          "items": {
+            "$ref": "#/$defs/ResolvesWith"
+          },
+          "title": "Resolves With",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "AbstentionRecord",
+      "type": "object"
+    },
+    "BuildDesign": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "title": "Alpha",
+          "type": "number"
+        },
+        "eps0": {
+          "title": "Eps0",
+          "type": "number"
+        },
+        "n_min": {
+          "title": "N Min",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "eps0",
+        "alpha",
+        "n_min"
+      ],
+      "title": "BuildDesign",
+      "type": "object"
+    },
+    "BuildEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "hits": {
+          "title": "Hits",
+          "type": "integer"
+        },
+        "mismatches": {
+          "title": "Mismatches",
+          "type": "integer"
+        },
+        "p_reject": {
+          "title": "P Reject",
+          "type": "number"
+        },
+        "supported": {
+          "title": "Supported",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hits",
+        "mismatches",
+        "p_reject",
+        "supported"
+      ],
+      "title": "BuildEvidence",
+      "type": "object"
+    },
+    "BuildReport": {
+      "additionalProperties": false,
+      "properties": {
+        "declared": {
+          "anyOf": [
+            {
+              "enum": [
+                "GRCh37",
+                "GRCh38",
+                "CHM13"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Declared"
+        },
+        "declared_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Declared From"
+        },
+        "design": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BuildDesign"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "determined": {
+          "anyOf": [
+            {
+              "enum": [
+                "GRCh37",
+                "GRCh38",
+                "CHM13"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Determined"
+        },
+        "evidence": {
+          "additionalProperties": {
+            "$ref": "#/$defs/BuildEvidence"
+          },
+          "title": "Evidence",
+          "type": "object"
+        },
+        "header_agrees": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Header Agrees"
+        },
+        "verified": {
+          "default": false,
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "title": "BuildReport",
+      "type": "object"
+    },
+    "Counts": {
+      "additionalProperties": false,
+      "properties": {
+        "indel": {
+          "default": 0,
+          "title": "Indel",
+          "type": "integer"
+        },
+        "mnv": {
+          "default": 0,
+          "title": "Mnv",
+          "type": "integer"
+        },
+        "records": {
+          "default": 0,
+          "title": "Records",
+          "type": "integer"
+        },
+        "snv": {
+          "default": 0,
+          "title": "Snv",
+          "type": "integer"
+        },
+        "split_multiallelic": {
+          "default": 0,
+          "title": "Split Multiallelic",
+          "type": "integer"
+        },
+        "unnormalisable": {
+          "default": 0,
+          "title": "Unnormalisable",
+          "type": "integer"
+        }
+      },
+      "title": "Counts",
+      "type": "object"
+    },
+    "Degraded": {
+      "additionalProperties": false,
+      "description": "Package addition: a pinned asset that could not be used (S02 section 7: hash mismatch or missing asset caps the tier at B).",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "text"
+      ],
+      "title": "Degraded",
+      "type": "object"
+    },
+    "Egress": {
+      "additionalProperties": false,
+      "properties": {
+        "ledger": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Ledger",
+          "type": "array"
+        },
+        "requests": {
+          "default": 0,
+          "title": "Requests",
+          "type": "integer"
+        }
+      },
+      "title": "Egress",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "text"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "QcRow": {
+      "additionalProperties": false,
+      "properties": {
+        "gated": {
+          "default": true,
+          "title": "Gated",
+          "type": "boolean"
+        },
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "n_ref": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Ref"
+        },
+        "p": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P"
+        },
+        "sample": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample"
+        },
+        "state": {
+          "enum": [
+            "ok",
+            "flagged",
+            "unassessable",
+            "unreferenced"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "stratum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stratum"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "why": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Why"
+        }
+      },
+      "required": [
+        "metric",
+        "state"
+      ],
+      "title": "QcRow",
+      "type": "object"
+    },
+    "RecordQcSummary": {
+      "additionalProperties": false,
+      "description": "Package addition: how many records were kept, flagged or dropped, by reason code. No coordinate, no key, no sample.",
+      "properties": {
+        "by_reason": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "By Reason",
+          "type": "object"
+        },
+        "dropped": {
+          "default": 0,
+          "title": "Dropped",
+          "type": "integer"
+        },
+        "flagged": {
+          "default": 0,
+          "title": "Flagged",
+          "type": "integer"
+        },
+        "kept": {
+          "default": 0,
+          "title": "Kept",
+          "type": "integer"
+        },
+        "thresholds_hash": {
+          "title": "Thresholds Hash",
+          "type": "string"
+        },
+        "thresholds_name": {
+          "title": "Thresholds Name",
+          "type": "string"
+        },
+        "thresholds_version": {
+          "title": "Thresholds Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "thresholds_name",
+        "thresholds_version",
+        "thresholds_hash"
+      ],
+      "title": "RecordQcSummary",
+      "type": "object"
+    },
+    "Relatedness": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "title": "A",
+          "type": "string"
+        },
+        "b": {
+          "title": "B",
+          "type": "string"
+        },
+        "kinship": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kinship"
+        },
+        "mendel_error_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mendel Error Rate"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "state"
+      ],
+      "title": "Relatedness",
+      "type": "object"
+    },
+    "ResolvesWith": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "ResolvesWith",
+      "type": "object"
+    },
+    "ResourceRow": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "released": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Released"
+        },
+        "retrieved_utc": {
+          "title": "Retrieved Utc",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "retrieved_utc"
+      ],
+      "title": "ResourceRow",
+      "type": "object"
+    },
+    "RiskLedger": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha_spent": {
+          "default": 0.0,
+          "title": "Alpha Spent",
+          "type": "number"
+        },
+        "guarantee": {
+          "default": "none",
+          "enum": [
+            "stratum",
+            "marginal",
+            "none"
+          ],
+          "title": "Guarantee",
+          "type": "string"
+        },
+        "n_cal": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Cal"
+        },
+        "stage": {
+          "default": "S02",
+          "title": "Stage",
+          "type": "string"
+        },
+        "stratum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stratum"
+        }
+      },
+      "title": "RiskLedger",
+      "type": "object"
+    },
+    "SexReport": {
+      "additionalProperties": false,
+      "properties": {
+        "declared": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Declared"
+        },
+        "f_x_nonpar": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "F X Nonpar"
+        },
+        "inferred": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inferred"
+        },
+        "state": {
+          "default": "unassessable",
+          "title": "State",
+          "type": "string"
+        },
+        "y_calls": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Y Calls"
+        }
+      },
+      "title": "SexReport",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The egress-safe aggregate (S02 section 2). It has no coordinates, names, per-sample vectors or digests of a person's data.",
+  "properties": {
+    "abstentions": {
+      "items": {
+        "$ref": "#/$defs/AbstentionRecord"
+      },
+      "title": "Abstentions",
+      "type": "array"
+    },
+    "assay": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Assay"
+    },
+    "build": {
+      "$ref": "#/$defs/BuildReport"
+    },
+    "counts": {
+      "$ref": "#/$defs/Counts"
+    },
+    "degraded": {
+      "items": {
+        "$ref": "#/$defs/Degraded"
+      },
+      "title": "Degraded",
+      "type": "array"
+    },
+    "egress": {
+      "$ref": "#/$defs/Egress"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "lift": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lift"
+    },
+    "notice": {
+      "default": "Research use only. Not a clinical result. Technical triage of a variant file; it says nothing about a person's health.",
+      "title": "Notice",
+      "type": "string"
+    },
+    "permits": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "enum": [
+              "n/a",
+              "limited"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "title": "Permits",
+      "type": "object"
+    },
+    "pipeline": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pipeline"
+    },
+    "qc": {
+      "items": {
+        "$ref": "#/$defs/QcRow"
+      },
+      "title": "Qc",
+      "type": "array"
+    },
+    "qc_scope": {
+      "const": "vcf-derived only",
+      "default": "vcf-derived only",
+      "title": "Qc Scope",
+      "type": "string"
+    },
+    "qc_tier": {
+      "anyOf": [
+        {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Qc Tier"
+    },
+    "record_qc": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecordQcSummary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "relatedness": {
+      "items": {
+        "$ref": "#/$defs/Relatedness"
+      },
+      "title": "Relatedness",
+      "type": "array"
+    },
+    "resources": {
+      "items": {
+        "$ref": "#/$defs/ResourceRow"
+      },
+      "title": "Resources",
+      "type": "array"
+    },
+    "risk_ledger": {
+      "$ref": "#/$defs/RiskLedger"
+    },
+    "sex": {
+      "$ref": "#/$defs/SexReport"
+    },
+    "stage": {
+      "default": "S02",
+      "title": "Stage",
+      "type": "string"
+    },
+    "synthetic": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Synthetic"
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "abstained"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "verdict",
+    "build",
+    "counts",
+    "sex"
+  ],
+  "title": "S02Report",
+  "type": "object"
+}
