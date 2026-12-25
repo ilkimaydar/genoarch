@@ -107,6 +107,7 @@ Errors carry a closed code (`FormatError`, `ExportError`, `UpstreamShapeError`, 
 | S21 section 3 against `FormatContract` | epidemiology, names and genes in several files | one stand-in file | one parser; the real split changes only the contract |
 | S21 section 4.8 | counts per variant | no rule for several variants of one target | the label of the largest lower bound; `TargetFrame.to_plain()['counts']` (unit, lower-bound flag, two counts) takes the largest lower bound of each count the same way (UNVERIFIED reading; VER23-011) |
 | R12 README against R12 code | names `triage_routes`, `assess_maturity` | code has `triage.triage`, `maturity.assess` | the code names are used |
+| S21 B6, size of the treatable seed | the table is complete at the 116 rows the spec reports | a longer table is complete too | a table longer than 116 rows is reported as not complete: a pick that no document decides (UNVERIFIED), pinned by `test_116_rows_are_complete_and_115_and_117_are_not` |
 
 ## What this does not do
 
