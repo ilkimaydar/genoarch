@@ -37,6 +37,7 @@ REFUSALS = (
     "basis_unknown",
     "jurisdiction_invalid",
     "identifier_in_field",
+    "ethics_ref_not_a_reference",
     "wording_missing",
     "expiry_not_after_attestation",
     "unknown_attestation",
@@ -44,6 +45,9 @@ REFUSALS = (
 )
 _ACCOUNT = re.compile(r"^usr_[0-9a-z]{8,26}$")
 _JURISDICTION = re.compile(r"^[A-Z]{2}(-[A-Z0-9]{1,3})?$")
+# VER22-033, an IMP87 pick (UNVERIFIED: real ethics reference formats differ by institution): a reference code of letters, digits and . _ / -, at most 64
+# characters, with no space, so that a sentence of free text cannot be stored in the field.
+_ETHICS_REF = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$")
 
 
 @dataclass(frozen=True)
@@ -108,6 +112,8 @@ class AttestationStore:
             problem = "jurisdiction_invalid"
         if problem is None and (identifier_shape(ethics_ref or "") is not None or identifier_shape(session.account_id) is not None):
             problem = "identifier_in_field"
+        if problem is None and not _ETHICS_REF.fullmatch(ethics_ref or ""):
+            problem = "ethics_ref_not_a_reference"
         if problem is None and not (wording_text or "").strip():
             problem = "wording_missing"
         if problem is None and parse_day(expires_at) <= parse_day(attested_at):
