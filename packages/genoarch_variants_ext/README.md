@@ -100,6 +100,11 @@ self-check on synthetic files finds no wrong build. WGS is routed to the compani
 Not here: positional combination of gene-level and exon-level evidence (SB1-13), a real MANE table, real chain files, real panel sites, an AES-GCM
 implementation, a container image, any network call.
 
+Known limits, each pinned by a test:
+
+- `run_job` turns any runner error into the refusal `RUNNER_FAILED` with fixed text (VER20-20,
+  `test_a_pipeline_error_of_any_kind_becomes_one_fixed_refusal_that_repeats_nothing`); the code name is this package's own and UNVERIFIED in the spec.
+
 ## UNVERIFIED
 
 The chain file layout (written from memory); the Docker flag spellings; the `denovo_permit` to `permits.denovo` mapping (IFC01-X_SB1); the word-to-kind mapping
