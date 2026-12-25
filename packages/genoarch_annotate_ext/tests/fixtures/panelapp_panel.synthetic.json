@@ -1,0 +1,35 @@
+{
+  "genes": [
+    {
+      "confidence_level": "High",
+      "hgnc_symbol": "SYNGENE1",
+      "mode_of_inheritance": "monoallelic"
+    },
+    {
+      "confidence_level": "Moderate",
+      "hgnc_symbol": "SYNGENE2",
+      "mode_of_inheritance": "biallelic"
+    },
+    {
+      "confidence_level": "LowEvidence",
+      "hgnc_symbol": "SYNGENE3",
+      "mode_of_inheritance": "monoallelic"
+    },
+    {
+      "confidence_level": "Provisional",
+      "hgnc_symbol": "SYNGENE6",
+      "mode_of_inheritance": ""
+    },
+    {
+      "confidence_level": "High",
+      "hgnc_symbol": "SYNGENE9",
+      "mode_of_inheritance": "monoallelic"
+    }
+  ],
+  "id": 9001,
+  "label": "SYNTHETIC. An invented panel in this package's flat fixture shape; the real response shape is UNVERIFIED.",
+  "name": "SYNTHETIC panel",
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "version": "2.0",
+  "version_created": "2026-12-01T00:00:00Z"
+}
