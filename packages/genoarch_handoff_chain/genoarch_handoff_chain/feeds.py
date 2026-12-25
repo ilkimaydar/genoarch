@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from typing import Any, Optional
 
 from .errors import HandoffRefused
-from .settings import DEFAULT_PERMIT_POLICY, PermitPolicy
+from .settings import DEFAULT_PERMIT_POLICY, PermitPolicy, assumed_label
 
 # S19 universe list (genoarch_schema CaseSpec.universe, sorted and unique) to the S01 word (S01 section 2: "all" or "omim"; IFC01-S01UNIV).
 _UNIVERSE = {("OMIM",): "omim", ("DECIPHER", "OMIM", "ORPHA"): "all"}
@@ -87,11 +87,13 @@ def permit_allows(permits: Any, name: str, policy: PermitPolicy = DEFAULT_PERMIT
 
 @dataclass(frozen=True)
 class PermitResult:
-    """`models` is the S03 `models` object with the families dropped that a permit does not allow; `dropped` lists (family, permit) for each; `notes` words."""
+    """`models` is the S03 `models` object with the families dropped that a permit does not allow; `dropped` lists (family, permit) for each; `notes` words;
+    `default_assumed` names the pick that shaped `dropped` (TH17, label DEFAULT_ASSUMED), also when nothing was dropped (finding VER18-010)."""
 
     models: dict[str, list[Any]]
     dropped: tuple[tuple[str, str], ...]
     notes: tuple[str, ...]
+    default_assumed: tuple[str, ...] = ()
 
 
 def permit_gate(models: Mapping[str, Sequence[Any]], permits: Any, policy: PermitPolicy = DEFAULT_PERMIT_POLICY) -> PermitResult:
@@ -116,7 +118,7 @@ def permit_gate(models: Mapping[str, Sequence[Any]], permits: Any, policy: Permi
             kept[family] = list(entries)
         else:
             dropped.append((family, permit))
-    return PermitResult(kept, tuple(sorted(dropped)), tuple(sorted(notes)))
+    return PermitResult(kept, tuple(sorted(dropped)), tuple(sorted(notes)), (assumed_label(policy),))
 
 
 __all__ = ["PermitResult", "ancestry_for_s03", "permit_allows", "permit_gate", "s01_universe"]

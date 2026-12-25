@@ -22,7 +22,7 @@ from genoarch_evidence.models import CITATION, Direction, Strength
 from genoarch_interop import is_canonical_key
 
 from .errors import HandoffRefused
-from .settings import DEFAULT_SEGREGATION_POLICY, SegregationPolicy
+from .settings import DEFAULT_SEGREGATION_POLICY, SegregationPolicy, assumed_label
 from .vocab import as_of_date
 
 STRENGTH_WORDS = tuple(member.value for member in Strength)
@@ -69,11 +69,13 @@ class EvidenceDraft:
 
 @dataclass(frozen=True)
 class DraftBatch:
-    """`drafts` are the proposals; `held` lists each source item that was not turned into one, as (reference, reason code); `notes` are batch-level words."""
+    """`drafts` are the proposals; `held` lists each source item that was not turned into one, as (reference, reason code); `notes` are batch-level words;
+    `default_assumed` names the pick that shaped the strength or the held row (D-S16-4, label DEFAULT_ASSUMED; empty for a batch no pick shaped)."""
 
     drafts: tuple[EvidenceDraft, ...]
     held: tuple[tuple[str, str], ...] = ()
     notes: tuple[str, ...] = field(default_factory=tuple)
+    default_assumed: tuple[str, ...] = ()
 
 
 def complete_draft(
@@ -107,7 +109,7 @@ def draft_from_segregation(variant: str, segregation: Any, *, policy: Segregatio
         return DraftBatch((), (("S16", "SEGREGATION_NOT_OK"),))
     mode = segregation["model"].get("mode")
     if mode not in policy.allowed_modes:
-        return DraftBatch((), (("S16", "SEGREGATION_MODE_NOT_SANCTIONED"),))
+        return DraftBatch((), (("S16", "SEGREGATION_MODE_NOT_SANCTIONED"),), (), (assumed_label(policy),))
     key = "strength_tavtigian" if policy.strength_source == "tavtigian" else "strength_jarvik2016_single_family"
     label = segregation.get(key)
     code = segregation["criterion"]
@@ -118,7 +120,7 @@ def draft_from_segregation(variant: str, segregation: Any, *, policy: Segregatio
         notes.append("PP4_COUPLED_NOT_FORWARDED")
     if segregation.get("human_confirmation_required"):
         notes.append("HUMAN_CONFIRMATION_REQUIRED")
-    return DraftBatch((EvidenceDraft("S16", variant, code, label.lower(), notes=tuple(sorted(notes))),), (), ())
+    return DraftBatch((EvidenceDraft("S16", variant, code, label.lower(), notes=tuple(sorted(notes))),), (), (), (assumed_label(policy),))
 
 
 # ---- 4a (mitochondrial) ----------------------------------------------------------------------------------------------------------

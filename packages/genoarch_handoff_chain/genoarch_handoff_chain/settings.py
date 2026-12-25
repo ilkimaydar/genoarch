@@ -6,9 +6,18 @@ Nothing here is a threshold taken from a source: where a number would be needed 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 DEFAULT_ASSUMED = "DEFAULT_ASSUMED"
+
+
+def assumed_label(policy: Any) -> str:
+    """The text that an output carries when a pick of `policy` shaped it: the object's own `label` and `decision`, then UNVERIFIED (finding VER18-010).
+
+    It is the form that the reason origins of TH13 already use (`DEFAULT_ASSUMED TH13 (UNVERIFIED)`); it is read from the object, so renaming a decision or a
+    label there changes every output at once, and it never changes a value of the output it sits beside.
+    """
+    return f"{policy.label} {policy.decision} (UNVERIFIED)"
 
 
 @dataclass(frozen=True)
@@ -98,5 +107,5 @@ DEFAULT_PERMIT_POLICY = PermitPolicy()
 
 __all__ = [
     "DEFAULT_ASSUMED", "DEFAULT_FREQUENCY_POLICY", "DEFAULT_PERMIT_POLICY", "DEFAULT_REASON_PICKS", "DEFAULT_SEGREGATION_POLICY", "FrequencyFlagPolicy",
-    "PermitPolicy", "ReasonPicks", "SegregationPolicy",
+    "PermitPolicy", "ReasonPicks", "SegregationPolicy", "assumed_label",
 ]

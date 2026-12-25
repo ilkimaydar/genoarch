@@ -41,6 +41,7 @@ from .settings import (
     PermitPolicy,
     ReasonPicks,
     SegregationPolicy,
+    assumed_label,
 )
 from .vocab import BuildDecision, as_of_date, call_from_genotype, chain_build, moi_for_s05, moi_to_schema, ped_rows
 
@@ -49,7 +50,8 @@ __all__ = [
     "DraftBatch", "EvidenceDraft", "FrequencyFlagPolicy", "HandoffRefused", "IdSplit", "Normalised", "PermitPolicy", "PermitResult", "PhenotypeInput",
     "ReasonPicks",
     "ReasonRow", "S04Variants", "S05Build", "S05IdGate", "S05Variants", "SampleMembers", "SegregationPolicy", "SvEventParts", "__version__", "action_token",
-    "ancestry_for_s03", "as_of_date", "build_s04_input", "build_s05_input", "call_from_genotype", "case_id_for", "case_id_table", "chain_build",
+    "ancestry_for_s03", "as_of_date", "assumed_label", "build_s04_input", "build_s05_input", "call_from_genotype", "case_id_for", "case_id_table",
+    "chain_build",
     "classify_variant_id", "complete_draft", "draft_from_segregation", "drafts_from_curation", "drafts_from_mito", "flatten_variants", "frequency_flags",
     "gene_moi_for_s05", "moi_for_s05", "moi_to_schema", "normalise_abstention", "parse_sv_event", "ped_rows", "permit_allows", "permit_gate", "phenotype_input",
     "qualify_hgvsc", "reason_register", "reason_table", "s01_universe", "s04_variants", "s05_accepts", "s05_id_gate", "s05_models", "sample_members",

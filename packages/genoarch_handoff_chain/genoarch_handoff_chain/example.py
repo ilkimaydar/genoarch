@@ -59,9 +59,10 @@ def run_example(data: Mapping[str, Any]) -> dict[str, Any]:
         "s03_ancestry": ancestry_for_s03(data["ancestry_status"]),
         "build": {"word": build.build, "supported": build.supported},
         "members": {"sample_to_member": members.sample_to_member, "unmapped": list(members.unmapped), "ped_rows": ped_rows(members.members)},
-        "permits": {"dropped_families": [list(pair) for pair in gated.dropped], "notes": list(gated.notes)},
+        "permits": {"default_assumed": list(gated.default_assumed), "dropped_families": [list(pair) for pair in gated.dropped], "notes": list(gated.notes)},
         "s04": {
-            "flags": {row["id"]: row["freq"] for row in chosen.variants}, "withheld": [list(pair) for pair in chosen.withheld], "notes": list(chosen.notes),
+            "default_assumed": list(chosen.default_assumed), "flags": {row["id"]: row["freq"] for row in chosen.variants},
+            "withheld": [list(pair) for pair in chosen.withheld], "notes": list(chosen.notes),
             "criteria": {v["id"]: [e["code"] for e in v["evidence"]] for v in s04_output["variants"]},
         },
         "s05": {
@@ -70,7 +71,7 @@ def run_example(data: Mapping[str, Any]) -> dict[str, Any]:
             "gene_moi": s05.input.gene_moi, "notes": list(s05.notes),
         },
         "s05_id_gate": {"accepted": list(gate.accepted), "held": [list(pair) for pair in gate.held]},
-        "s16_evidence": {"notes": list(draft.drafts[0].notes), "item": asserted.to_item()},
+        "s16_evidence": {"default_assumed": list(draft.default_assumed), "notes": list(draft.drafts[0].notes), "item": asserted.to_item()},
         "abstentions": [
             _abstention(data["s03_abstention"], "S03"), *[_abstention(entry, "S20") for entry in data["s20_abstentions"]],
             _abstention(build.abstention, "S03"),

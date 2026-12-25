@@ -67,6 +67,11 @@ Each sits in one frozen object in `settings.py`, and a test shows another value 
 | TH17, permits | `PermitPolicy` | a family is dropped when its permit is not true, and a permit that S02 does not list counts as not true (S02's own example gives "n/a" to the permits of a case without parents) | `drop_when="false_only"`, `when_missing="keep"` |
 | D-S16-4, S16 evidence | `SegregationPolicy` | the Tavtigian label; autosomal-dominant results only; points never forwarded | `strength_source="jarvik"`, `allowed_modes` |
 
+The label travels with the data it shaped: `PermitResult.default_assumed` and `S05Build.default_assumed` (TH17), `S04Variants.default_assumed` (TH18) and
+`DraftBatch.default_assumed` of an S16 draft (D-S16-4) hold the text `DEFAULT_ASSUMED <decision id> (UNVERIFIED)` (function `assumed_label`, read from the pick
+object; the abstention reasons of TH13 carry the same text in `reason_origin`). The worked example prints it as `default_assumed` in its `permits`, `s04` and
+`s16_evidence` blocks. The label is beside the data and changes no value of it (finding VER18-010).
+
 Other behaviour that is a refusal, not a pick: a bare `XL` is refused (never read as XLR), ancestry declared from a lab report is refused, a universe other than
 OMIM only or all three sources is refused, a genome build of T2T-CHM13 ends the case with the S03 `BUILD_UNSUPPORTED` abstention, and a missing frequency is
 never read as rare.

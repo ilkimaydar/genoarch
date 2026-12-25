@@ -16,7 +16,7 @@ from genoarch_interop import is_canonical_key
 from pydantic import ValidationError
 
 from .errors import HandoffRefused
-from .settings import DEFAULT_FREQUENCY_POLICY, FrequencyFlagPolicy
+from .settings import DEFAULT_FREQUENCY_POLICY, FrequencyFlagPolicy, assumed_label
 
 FREQ_STATES = ("COMMON", "RARE_RESOLVED", "UNRESOLVED_ANCESTRY", "UNRESOLVED_SPARSE")
 PIN_FLAG = "frequency_conflict"  # S03 section 4.2 pin rule; the flag name as the shipped S03 writes it
@@ -59,11 +59,13 @@ def frequency_flags(variant: Mapping[str, Any], policy: FrequencyFlagPolicy = DE
 
 @dataclass(frozen=True)
 class S04Variants:
-    """`variants` are the S04 records; `withheld` lists each S03 variant that was not passed on with its reason (id, reason): nothing disappears silently."""
+    """`variants` are the S04 records; `withheld` lists each S03 variant that was not passed on with its reason (id, reason): nothing disappears silently;
+    `default_assumed` names the pick behind the flags and the kept COMMON variants (TH18, label DEFAULT_ASSUMED; finding VER18-010)."""
 
     variants: tuple[dict[str, Any], ...]
     withheld: tuple[tuple[str, str], ...]
     notes: tuple[str, ...]
+    default_assumed: tuple[str, ...] = ()
 
 
 def _s04_record(variant: Mapping[str, Any], freq_block: Optional[dict[str, Any]], scores: Optional[Mapping[str, float]]) -> Optional[dict[str, Any]]:
@@ -110,7 +112,7 @@ def s04_variants(
             withheld.append((vid, "VEP_INCOMPLETE"))
             continue
         kept.append(record)
-    return S04Variants(tuple(kept), tuple(withheld), tuple(sorted(set(notes))))
+    return S04Variants(tuple(kept), tuple(withheld), tuple(sorted(set(notes))), (assumed_label(policy),))
 
 
 def build_s04_input(

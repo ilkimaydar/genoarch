@@ -150,13 +150,14 @@ def phenotype_input(
 
 @dataclass(frozen=True)
 class S05Build:
-    """The validated S05 input and what was left out on the way."""
+    """The validated S05 input and what was left out on the way; `default_assumed` names the permit pick (TH17) behind `dropped_families` when the gate ran."""
 
     input: S05Input
     held_variants: tuple[tuple[str, str], ...]
     held_models: tuple[tuple[str, str], ...]
     dropped_families: tuple[tuple[str, str], ...]
     notes: tuple[str, ...]
+    default_assumed: tuple[str, ...] = ()
 
 
 def build_s05_input(
@@ -169,10 +170,11 @@ def build_s05_input(
     flat = flatten_variants(s04_output, s03_output)
     models, held_models = s05_models(s03_output, [row["id"] for row in flat.variants])
     dropped: tuple[tuple[str, str], ...] = ()
+    labels: tuple[str, ...] = ()
     notes = set(flat.notes)
     if permits is not None:
         gated = permit_gate(models, permits, policy)
-        models, dropped = gated.models, gated.dropped
+        models, dropped, labels = gated.models, gated.dropped, gated.default_assumed
         notes |= set(gated.notes)
     raw: dict[str, Any] = {
         "case_id": case_id, "knowledge_asof": as_of_date(knowledge_asof), "phenotype": phenotype.model_dump() if phenotype is not None else None,
@@ -184,7 +186,7 @@ def build_s05_input(
         s05 = S05Input.model_validate(raw)
     except ValueError as error:
         raise HandoffRefused("S05_ROW_INVALID", cause=type(error).__name__) from None
-    return S05Build(s05, flat.held, held_models, dropped, tuple(sorted(notes)))
+    return S05Build(s05, flat.held, held_models, dropped, tuple(sorted(notes)), labels)
 
 
 __all__ = [
