@@ -7,8 +7,15 @@ name = "genoarch-mechanism"
 version = "0.1.0"
 description = "Genoarch Step 6 (S06): mechanism and functional evidence, per-family likelihood ratios with abstention (research use only)"
 requires-python = ">=3.10"
-# Sibling packages in this repository (genoarch-schema, genoarch-prov, genoarch-resources, genoarch-connectors, genoarch-interop) are found through conftest.py in the tests.
-dependencies = ["pydantic>=2.5"]
+# The genoarch-* packages are the repository's own (packages/...), not on an index; the tests find them through conftest.py.
+dependencies = [
+    "genoarch-schema>=0.1.0",
+    "genoarch-prov>=0.1.0",
+    "genoarch-resources>=0.1.0",
+    "genoarch-connectors>=0.1.0",
+    "genoarch-interop>=0.1.0",
+    "pydantic>=2.5",
+]
 
 [project.optional-dependencies]
 # tests and tooling only

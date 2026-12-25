@@ -14,6 +14,7 @@ from typing import Any, Optional
 
 from . import constants as C
 from .models_sb5 import AssayControls, Assessment, OddsPath, S04UserEvidenceDraft, S6aAssay, S6aInput, S6aOutput
+from .reconcile import _slot
 
 MESSAGES = {  # wording of the synthetic SB5 examples (SB5 section 5 gives the first in full); owner wording review is pending (SB5-04)
     "NO_VALIDATED_CONTROLS": "This assay result cannot be turned into an evidence strength: it lacks {what}. Without validated controls it is shown as "
@@ -98,7 +99,7 @@ def assess_assay(a: S6aAssay, asof: date, hosted_copy: bool = False) -> Assessme
     if not a.attest.human_confirmed:
         return _abstain(a, "AWAITING_ATTESTATION")
     if not a.attest.mechanism_match:
-        return _abstain(a, "MECHANISM_MISMATCH", gene=a.gene)
+        return _abstain(a, "MECHANISM_MISMATCH", gene=_slot(a.gene, "gene from the input"))
     if not a.attest.assay_class_applicable:
         return _abstain(a, "ASSAY_CLASS_NOT_APPLICABLE")
     n_var = c.n_p_abnormal + c.n_p_normal + c.n_b_abnormal + c.n_b_normal

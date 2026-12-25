@@ -103,6 +103,9 @@ def build_protein_lane(
             continue
         rows.append(LaneRow(candidate_id=call.candidate_id, p=call.p, effect=call.log2_ratio))
         used.append(call.candidate_id)
+    if not rows:  # an empty input, or every call dropped: nothing to read, so the lane abstains with a reason (review VER21-018)
+        reason = "no protein call was supplied" if not inp.calls else "every call was dropped as not testable (cut-off UNVERIFIED)"
+        return None, ProteinReport("abstained", (), tuple(dropped), None, f"input_out_of_domain: {reason}", labels)
     qc: dict[str, Any] = {**inp.qc, "observed_fraction_min": round(min((c.n_observed / c.n_samples for c in inp.calls), default=1.0), 4)}
     lane = parse_model(  # a refusal names places only (BundleInvalid), never a value
         Lane,

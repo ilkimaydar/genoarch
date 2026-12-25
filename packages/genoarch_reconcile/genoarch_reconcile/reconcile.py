@@ -242,8 +242,9 @@ def _next_evidence(rows: list[dict[str, Any]], mode: str, step1: Any, extended: 
             if kind in C.SB5_EXTRA_KINDS and not extended:
                 flags.append(f"NEXT_EVIDENCE_KIND_NOT_IN_S05:{kind}")
                 continue
+            shown = _slot(code, "evidence code from the input", _CODE) if code else "no code"  # a typed code is data (VER13-007)
             detail = ("Parental genotypes would show whether the rank-%d variant is de novo (S04 resolving test)." % rank if kind == "parental_genotypes"
-                      else f"S04 resolving test for the rank-{rank} variant ({code or 'no code'}).")
+                      else f"S04 resolving test for the rank-{rank} variant ({shown}).")
             gain = best.get("info_gain_bits")
             out.append(NextEvidence(kind=kind, source="S04", target_ranks=[rank], detail=detail, gain=None if gain is None else float(gain)))
     if step1 is not None and mode != "genotype_led" and len(rows) >= 2:
@@ -256,8 +257,9 @@ def _next_evidence(rows: list[dict[str, Any]], mode: str, step1: Any, extended: 
     for rank, row in enumerate(rows, 1):
         if "SECOND_ALLELE_NOT_SEEN" in row["flags"]:
             if extended:
+                shown_gene = _slot(row["gene"], "gene from the input")
                 out.append(NextEvidence(kind="second_allele_search", source="S05", target_ranks=[rank], gain=None,
-                                        detail=f"One qualifying allele in recessive gene {row['gene']}: look for a second allele in data already held."))
+                                        detail=f"One qualifying allele in recessive gene {shown_gene}: look for a second allele in data already held."))
             else:
                 flags.append("NEXT_EVIDENCE_KIND_NOT_IN_S05:second_allele_search")
     ranks = [i for i, r in enumerate(rows, 1) if "UNRESOLVED_ANCESTRY" in r["freq_states"]]
@@ -365,6 +367,7 @@ def _graph_edges(hyps: Sequence[Hypothesis], asof: date) -> list[dict[str, Any]]
 
 
 _IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,39}")  # one token with no space: it cannot form a sentence, so it may stand bare in a message
+_CODE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:+/-]{0,39}")  # the same for an evidence code, which may join codes with a slash or a plus sign (PS2/PM6)
 INPUT_QUOTE_LIMIT = 80  # characters of a quoted input value; a longer one is cut and ends with three dots
 
 
@@ -380,9 +383,10 @@ def quote_input(text: str, label: str, limit: int = INPUT_QUOTE_LIMIT) -> str:
     return f'{label}: "{cleaned}"'
 
 
-def _slot(value: str, label: str) -> str:
-    """An input value for a message slot: bare when it is one identifier-shaped token (a gene symbol, a disease id), quoted data otherwise."""
-    return value if _IDENTIFIER.fullmatch(value) else quote_input(value, label)
+def _slot(value: str, label: str, shape: "re.Pattern[str]" = _IDENTIFIER) -> str:
+    """An input value for a message slot: bare when it is one token of the given shape (a gene symbol, a disease id, an evidence code), quoted data
+    otherwise."""
+    return value if shape.fullmatch(value) else quote_input(value, label)
 
 
 def _message(withheld: Optional[str], lead: Optional[dict[str, Any]], hyp: Optional[Hypothesis], tau: Optional[float], alpha: float,

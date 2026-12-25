@@ -11,6 +11,7 @@ from typing import Annotated, Any, Literal, Optional
 
 from pydantic import Field
 
+from . import constants as C
 from ._base import HpoId, Prob, Strict, VariantId
 
 # ---------------------------------------------------------------------------------------------------------------- 5a
@@ -44,7 +45,7 @@ class S5aInput(Strict):
     recorded: list[RecordedTerm]
     age_years: Optional[Annotated[float, Field(ge=0)]] = None
     iea_policy: Literal["show_labelled", "exclude"] = "show_labelled"
-    min_terms: Annotated[int, Field(ge=1)] = 5
+    min_terms: Annotated[int, Field(ge=1)] = C.MIN_TERMS_5A
 
 
 class ChecklistItem(Strict):
@@ -137,9 +138,9 @@ class S5bInput(Strict):
     s05: S05Ref
     candidates: list[Candidate]
     ledger: Optional[Ledger] = Ledger()  # None: the ledger is missing (SB5 section 7, LEDGER_MISSING)
-    null_draws: Annotated[int, Field(ge=1)] = 2000
-    null_quantile: Annotated[float, Field(gt=0, lt=1)] = 0.95
-    seed: int = 20261223
+    null_draws: Annotated[int, Field(ge=1)] = C.NULL_DRAWS
+    null_quantile: Annotated[float, Field(gt=0, lt=1)] = C.NULL_QUANTILE
+    seed: int = C.NULL_SEED
     ordering: Literal["cost_class_then_gain", "gain_per_cost"] = "cost_class_then_gain"
     cost_weights: Optional[dict[str, float]] = None  # owner-set ordinal weights; none by default
 

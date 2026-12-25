@@ -15,7 +15,10 @@ pytestmark = pytest.mark.skipif(not SPEC_DIR, reason="GENOARCH_SPEC_DIR is not s
 
 
 def spec(name: str) -> str:
-    return (Path(SPEC_DIR or "") / name).read_text(encoding="utf-8")
+    path = Path(SPEC_DIR or "") / name
+    if not path.is_file():
+        pytest.skip(f"{name} is not in the folder that GENOARCH_SPEC_DIR names, which is expected to hold the stage specifications.")
+    return path.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("code", sorted(S06_CODE_REASONS))

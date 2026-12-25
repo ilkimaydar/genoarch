@@ -104,10 +104,11 @@ def test_plan_status_walks_unsealed_sealed_signed_and_mismatch():
     sealed = empty.seal(plan)
     assert gateplan.plan_status(plan, empty) == "UNSEALED"
     assert gateplan.plan_status(plan, sealed) == "SEALED_UNSIGNED"
-    # a sign-off is a person's act; the test builds one from outside, as a form would
+    # a sign-off is a person's act; the test builds one from outside, as a form would, and records it in the ledger (VER21-017: the status reads the ledger)
     so = gateplan.Signoff(plan_digest=gateplan.plan_digest(plan), role="owner", person_attested=True)
-    assert gateplan.plan_status(plan, sealed, so) == "SIGNED"
-    assert gateplan.plan_status(plan, sealed, so.model_copy(update={"plan_digest": "0" * 64})) == "SIGNOFF_DIGEST_MISMATCH"
+    assert gateplan.plan_status(plan, sealed.record_signoff(so, "2026-12-25")) == "SIGNED"
+    other = so.model_copy(update={"plan_digest": "0" * 64})
+    assert gateplan.plan_status(plan, sealed.record_signoff(other, "2026-12-25")) == "SIGNOFF_DIGEST_MISMATCH"
     with pytest.raises(ValidationError):
         gateplan.Signoff(plan_digest="x", role="owner", person_attested=False)
 

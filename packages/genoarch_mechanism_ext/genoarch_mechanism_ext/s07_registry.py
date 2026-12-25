@@ -142,6 +142,8 @@ def registry_class(resource_id: str, settings: AssumedDefaults = ASSUMED, human_
         raise KeyError("unknown resource id")
     row = REGISTRY[resource_id]
     if human_class is not None:
+        if not isinstance(human_class, str) or human_class not in ORDER:  # a refusal with a rule code; the value is not repeated (review VER21-023)
+            raise ResourceRefused("HUMAN_CLASS_INVALID", "a class recorded by a person is one of the platform letters A, B, C or D")
         return RegistryClass(resource_id, human_class, "human_read", None, row.ingest, ())
     if row.status == "UNVERIFIED":
         blocked = {"class_d": None, "block": "terms unread: blocked until a human records the class (OD-031)", "exclude": "excluded while unread (OD-031)"}[
