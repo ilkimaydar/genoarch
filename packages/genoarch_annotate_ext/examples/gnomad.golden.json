@@ -1,0 +1,80 @@
+{
+  "as_of_before_release": null,
+  "cache": {
+    "hits": 5,
+    "misses": 5
+  },
+  "default_assumed": [
+    {
+      "decision_id": "OD-018",
+      "label": "DEFAULT_ASSUMED",
+      "question": "gnomAD terms: ODbL share-alike (terms page), MIT (AWS registry) or CC0, and may derived frequency tables be redistributed",
+      "recommended_default": "A (class C until a person reads the policies page and counsel agrees; redistribute no derived tables), with C (live lookups only, nothing derived stored) for derived tables",
+      "source": "DEC01_decision_pack.md section 3.7; S03 section 3 (licence conflict); IFC04 theme TH09 (the register wins)",
+      "value": {
+        "licence_class": "C",
+        "persist_derived": false,
+        "redistribute_derived": false
+      }
+    }
+  ],
+  "label": "SYNTHETIC. Invented sequences, accessions, genes, panels and counts. No real person, sample or file is used.",
+  "records": {
+    "2-200000200-G-A": {
+      "mid": [
+        6,
+        9000
+      ],
+      "nfe": [
+        300,
+        120000
+      ]
+    },
+    "3-300000300-T-C": {
+      "mid": [
+        2,
+        9000
+      ]
+    },
+    "3-300000900-G-A": {
+      "mid": [
+        0,
+        9000
+      ]
+    },
+    "7-100000100-C-T": {
+      "mid": [
+        0,
+        9000
+      ],
+      "nfe": [
+        0,
+        1200000
+      ]
+    }
+  },
+  "requests_sent": [
+    "introspection",
+    "7-100000100-C-T",
+    "2-200000200-G-A",
+    "3-300000300-T-C",
+    "3-300000900-G-A",
+    "5-500000500-A-G"
+  ],
+  "second_lookup_equal": true,
+  "seconds_waited": 30.0,
+  "spacing_seconds": 6.0,
+  "stamp": {
+    "as_of": "2026-12-23",
+    "as_of_status": "exact",
+    "endpoint": "https://gnomad.broadinstitute.org/api",
+    "name": "gnomAD",
+    "origin": "replay:SYNTHETIC",
+    "released": "2024-04-19",
+    "retrieved_utc": "2026-12-25T00:00:00Z",
+    "source_id": "gnomad",
+    "version": "v4.1"
+  },
+  "synthetic": true,
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

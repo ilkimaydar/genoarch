@@ -1,0 +1,144 @@
+{
+  "case_id": "SYN-0003",
+  "coverage": {
+    "SYN-HGNC:0007": "assessed_with_gaps"
+  },
+  "label": "SYNTHETIC: every sequence, accession, gene, panel and case is invented; no real person, sample, accession or file is used.",
+  "models": {
+    "ad_inherited": [
+      {
+        "gene": "SYNGENE1",
+        "variants": [
+          "91-100-G-A"
+        ]
+      }
+    ],
+    "ar_comp_het": [
+      {
+        "gene": "SYNGENE4",
+        "phase": "unknown",
+        "variants": [
+          "91-120-T-C",
+          "91-125-A-G"
+        ]
+      }
+    ],
+    "ar_hom": [],
+    "de_novo": [
+      {
+        "gene": "SYNGENE2",
+        "variants": [
+          "92-160-T-C"
+        ]
+      }
+    ],
+    "mt": [],
+    "xl": []
+  },
+  "s01_genes": [
+    {
+      "hgnc_id": "SYN-HGNC:0001",
+      "rank": 1
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0002",
+      "rank": 2
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0003",
+      "rank": 3
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0005",
+      "rank": 4
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0006",
+      "rank": 5
+    }
+  ],
+  "shortlist": [
+    {
+      "id": "91-100-G-A",
+      "vep": {
+        "consequence": "stop_gained",
+        "gene": "SYNGENE1",
+        "impact": "HIGH"
+      }
+    },
+    {
+      "id": "91-110-C-T",
+      "vep": {
+        "consequence": "missense_variant",
+        "gene": "SYNGENE1",
+        "impact": "MODERATE"
+      }
+    },
+    {
+      "id": "92-160-T-C",
+      "vep": {
+        "consequence": "missense_variant",
+        "gene": "SYNGENE2",
+        "impact": "MODERATE"
+      }
+    },
+    {
+      "id": "92-120-A-G",
+      "vep": {
+        "consequence": "synonymous_variant",
+        "gene": "SYNGENE2",
+        "impact": "LOW"
+      }
+    },
+    {
+      "id": "91-150-C-T",
+      "vep": {
+        "consequence": "stop_gained",
+        "gene": "SYNGENE3",
+        "impact": "HIGH"
+      }
+    },
+    {
+      "id": "91-170-G-T",
+      "vep": {
+        "consequence": "frameshift_variant",
+        "gene": "SYNGENE5",
+        "impact": "HIGH"
+      }
+    },
+    {
+      "id": "92-100-C-G",
+      "vep": {
+        "consequence": "missense_variant",
+        "gene": "SYNGENE6",
+        "impact": "MODERATE"
+      }
+    },
+    {
+      "id": "92-60-A-C",
+      "vep": {
+        "consequence": "intergenic_variant",
+        "gene": null,
+        "impact": "MODIFIER"
+      }
+    },
+    {
+      "id": "91-120-T-C",
+      "vep": {
+        "consequence": "missense_variant",
+        "gene": "SYNGENE4",
+        "impact": "MODERATE"
+      }
+    },
+    {
+      "id": "91-125-A-G",
+      "vep": {
+        "consequence": "missense_variant",
+        "gene": "SYNGENE4",
+        "impact": "MODERATE"
+      }
+    }
+  ],
+  "synthetic": true,
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

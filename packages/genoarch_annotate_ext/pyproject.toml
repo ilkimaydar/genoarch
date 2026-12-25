@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-annotate-ext"
+version = "0.1.0"
+description = "Genoarch Step 3 leftovers (S3-04, S3-10, SB2-03, 08, 09, 13, 14, 15, 17) built under the specifications' recommended defaults, each output labelled DEFAULT_ASSUMED; research use only"
+requires-python = ">=3.10"
+# Sibling packages in this repository (found through conftest.py in the tests): genoarch-annotate, genoarch-connectors, genoarch-gov, genoarch-interop, genoarch-prov and genoarch-schema.
+dependencies = ["pydantic>=2.5", "genoarch-annotate>=0.1.0", "genoarch-connectors>=0.1.0", "genoarch-gov>=0.1.0", "genoarch-interop>=0.1.0", "genoarch-prov>=0.1.0", "genoarch-schema>=0.1.0"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_annotate_ext*"]

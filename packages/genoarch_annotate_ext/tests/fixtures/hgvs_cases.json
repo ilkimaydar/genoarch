@@ -1,0 +1,538 @@
+{
+  "case_build": "SYN1",
+  "cases": [
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.4C>T",
+        "codes": [],
+        "key": "91-34-C-T",
+        "status": "VALID"
+      },
+      "id": "B01",
+      "note": "substitution, plus strand",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.4C>T"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_REF_MISMATCH"
+        ],
+        "status": "INVALID"
+      },
+      "id": "B02",
+      "note": "wrong reference base",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.4G>T"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.11del",
+        "codes": [],
+        "key": "91-35-TA-T",
+        "status": "VALID"
+      },
+      "id": "B03",
+      "note": "homopolymer deletion already at the 3' position",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.11del"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.11del",
+        "codes": [
+          "HGVS_NOT_3PRIME"
+        ],
+        "key": "91-35-TA-T",
+        "status": "VALID_NORMALIZED"
+      },
+      "id": "B04",
+      "note": "same allele written at the 5' end of the run",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.6del"
+    },
+    {
+      "expect": {
+        "canonical": "91-35-TA-T",
+        "codes": [],
+        "key": "91-35-TA-T",
+        "status": "VALID"
+      },
+      "id": "B05",
+      "note": "the VCF form of the same allele",
+      "origin": "patient",
+      "text": "91-35-TA-T"
+    },
+    {
+      "expect": {
+        "canonical": "SYNC_000001.1:g.41del",
+        "codes": [
+          "HGVS_NOT_3PRIME"
+        ],
+        "key": "91-35-TA-T",
+        "status": "VALID_NORMALIZED"
+      },
+      "id": "B06",
+      "note": "genomic form not at the 3' position",
+      "origin": "patient",
+      "text": "SYNC_000001.1:g.36del"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.20_21dup",
+        "codes": [
+          "HGVS_NOT_3PRIME"
+        ],
+        "key": "91-45-T-TCA",
+        "status": "VALID_NORMALIZED"
+      },
+      "id": "B07",
+      "note": "dinucleotide dup not at the 3' position",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.16_17dup"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.20_21dup",
+        "codes": [
+          "HGVS_INS_IS_DUP"
+        ],
+        "key": "91-45-T-TCA",
+        "status": "VALID_NORMALIZED"
+      },
+      "id": "B08",
+      "note": "insertion that is a duplication",
+      "origin": "public",
+      "text": "SYNT_000001.1:c.21_22insCA"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.4_5delinsAA",
+        "codes": [],
+        "key": "91-34-CT-AA",
+        "status": "VALID"
+      },
+      "id": "B09",
+      "note": "two-base delins",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.4_5delinsAA"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_IDENTITY"
+        ],
+        "status": "NOT_AN_ALLELE"
+      },
+      "id": "B10",
+      "note": "identity is not an allele",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.4="
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.-3C>T",
+        "codes": [],
+        "key": "91-28-C-T",
+        "status": "VALID"
+      },
+      "id": "B11",
+      "note": "5' UTR position",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.-3C>T"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.30+2A>G",
+        "codes": [],
+        "key": "91-62-A-G",
+        "status": "VALID"
+      },
+      "id": "B12",
+      "note": "intronic, donor side",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.30+2A>G"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.31-1G>A",
+        "codes": [],
+        "key": "91-90-G-A",
+        "status": "VALID"
+      },
+      "id": "B13",
+      "note": "intronic, acceptor side",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.31-1G>A"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.*2G>A",
+        "codes": [],
+        "key": "91-163-G-A",
+        "status": "VALID"
+      },
+      "id": "B14",
+      "note": "3' UTR position",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.*2G>A"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.4C>T",
+        "codes": [
+          "HGVS_GENE_ONLY_MANE_SELECT"
+        ],
+        "key": "91-34-C-T",
+        "status": "VALID_ASSUMED"
+      },
+      "id": "B15",
+      "note": "gene symbol only: MANE Select assumed and flagged",
+      "origin": "patient",
+      "text": "SYNGENE1:c.4C>T"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_UNVERSIONED"
+        ],
+        "status": "UNRESOLVED"
+      },
+      "id": "B16",
+      "note": "unversioned accession is not guessed",
+      "origin": "patient",
+      "text": "SYNT_000001:c.4C>T"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_NOT_PINNED"
+        ],
+        "status": "UNRESOLVED"
+      },
+      "id": "B17",
+      "note": "version outside the pinned set",
+      "origin": "patient",
+      "text": "SYNT_000001.2:c.4C>T"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_NOT_PINNED"
+        ],
+        "status": "UNRESOLVED"
+      },
+      "id": "B18",
+      "note": "transcript outside the pinned set (service lane demo)",
+      "origin": "patient",
+      "text": "SYNT_000003.1:c.5G>A"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_NOT_PINNED"
+        ],
+        "status": "UNRESOLVED"
+      },
+      "id": "B19",
+      "note": "non-coding numbering is outside the offline set",
+      "origin": "patient",
+      "text": "SYNT_000001.1:n.4C>T"
+    },
+    {
+      "expect": {
+        "candidates": [
+          "91-35-T-C"
+        ],
+        "codes": [
+          "HGVS_PROTEIN_ONLY"
+        ],
+        "status": "NOT_AN_ALLELE"
+      },
+      "id": "B20",
+      "note": "protein only, one single-base candidate",
+      "origin": "patient",
+      "text": "SYNT_000001.1:p.Leu2Pro"
+    },
+    {
+      "expect": {
+        "candidates": [],
+        "codes": [
+          "HGVS_PROTEIN_ONLY"
+        ],
+        "status": "NOT_AN_ALLELE"
+      },
+      "id": "B21",
+      "note": "protein only, no single-base candidate",
+      "origin": "patient",
+      "text": "SYNT_000001.1:p.Leu2Ser"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_REF_MISMATCH"
+        ],
+        "status": "INVALID"
+      },
+      "id": "B22",
+      "note": "protein reference residue differs",
+      "origin": "patient",
+      "text": "SYNT_000001.1:p.Val2Pro"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_OUT_OF_DOMAIN"
+        ],
+        "status": "OUT_OF_DOMAIN"
+      },
+      "id": "B23",
+      "note": "repeat notation is out of domain",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.16_21CA[4]"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_OUT_OF_DOMAIN"
+        ],
+        "status": "OUT_OF_DOMAIN"
+      },
+      "id": "B24",
+      "note": "inversion is out of domain",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.4_20inv"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_SYNTAX"
+        ],
+        "status": "INVALID"
+      },
+      "id": "B25",
+      "note": "syntax error",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.4C>"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_SYNTAX"
+        ],
+        "status": "INVALID"
+      },
+      "id": "B26",
+      "note": "not an accession",
+      "origin": "patient",
+      "text": "NOT_AN_ACCESSION:c.4C>T"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_POSITION_OUT_OF_RANGE"
+        ],
+        "status": "INVALID"
+      },
+      "id": "B27",
+      "note": "position beyond the transcript",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.200A>G"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_POSITION_OUT_OF_RANGE"
+        ],
+        "status": "INVALID"
+      },
+      "id": "B28",
+      "note": "there is no c.0",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.0A>G"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_OFFSET_NOT_AT_EXON_EDGE"
+        ],
+        "status": "INVALID"
+      },
+      "id": "B29",
+      "note": "offset on a base that is not an exon edge",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.5+1G>A"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_OFFSET_INSIDE_EXON"
+        ],
+        "status": "INVALID"
+      },
+      "id": "B30",
+      "note": "offset lands inside the next exon",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.30+40A>G"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.33del",
+        "codes": [
+          "HGVS_NOT_3PRIME",
+          "HGVS_SHIFT_AT_EXON_EDGE"
+        ],
+        "key": "91-87-TG-T",
+        "status": "VALID_NORMALIZED"
+      },
+      "id": "B31",
+      "note": "run that crosses an exon edge, written at its 5' end",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.31del"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000001.1:c.33del",
+        "codes": [
+          "HGVS_SHIFT_AT_EXON_EDGE"
+        ],
+        "key": "91-87-TG-T",
+        "status": "VALID"
+      },
+      "id": "B32",
+      "note": "same run at the exonic 3' end",
+      "origin": "patient",
+      "text": "SYNT_000001.1:c.33del"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000002.1:c.11del",
+        "codes": [],
+        "key": "92-149-GT-G",
+        "status": "VALID"
+      },
+      "id": "B33",
+      "note": "minus strand: 3' of transcript is left on the genome",
+      "origin": "patient",
+      "text": "SYNT_000002.1:c.11del"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000002.1:c.11del",
+        "codes": [
+          "HGVS_NOT_3PRIME"
+        ],
+        "key": "92-149-GT-G",
+        "status": "VALID_NORMALIZED"
+      },
+      "id": "B34",
+      "note": "minus strand, written at the 5' end of the run",
+      "origin": "patient",
+      "text": "SYNT_000002.1:c.6del"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000002.1:c.70+3del",
+        "codes": [
+          "HGVS_NOT_3PRIME",
+          "HGVS_SHIFT_AT_EXON_EDGE"
+        ],
+        "key": "92-67-AC-A",
+        "status": "VALID_NORMALIZED"
+      },
+      "id": "B35",
+      "note": "minus strand run that leaves the exon (intronic offsets)",
+      "origin": "patient",
+      "text": "SYNT_000002.1:c.70del"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000002.1:c.4T>C",
+        "codes": [],
+        "key": "92-157-A-G",
+        "status": "VALID"
+      },
+      "id": "B36",
+      "note": "substitution, minus strand",
+      "origin": "patient",
+      "text": "SYNT_000002.1:c.4T>C"
+    },
+    {
+      "expect": {
+        "canonical": "SYNT_000002.1:c.13dup",
+        "codes": [
+          "HGVS_INS_IS_DUP"
+        ],
+        "key": "92-147-A-AT",
+        "status": "VALID_NORMALIZED"
+      },
+      "id": "B37",
+      "note": "insertion, minus strand",
+      "origin": "patient",
+      "text": "SYNT_000002.1:c.12_13insA"
+    },
+    {
+      "expect": {
+        "canonical": "SYNM_000001.1:m.8A>G",
+        "codes": [],
+        "key": "MT-8-A-G",
+        "status": "VALID"
+      },
+      "id": "B38",
+      "note": "mitochondrial substitution",
+      "origin": "patient",
+      "text": "SYNM_000001.1:m.8A>G"
+    },
+    {
+      "expect": {
+        "codes": [
+          "HGVS_REF_MISMATCH"
+        ],
+        "status": "INVALID"
+      },
+      "id": "B39",
+      "note": "mitochondrial reference differs",
+      "origin": "patient",
+      "text": "SYNM_000001.1:m.8G>A"
+    },
+    {
+      "expect": {
+        "canonical": "SYNC_000001.1:g.34C>T",
+        "codes": [],
+        "key": "91-34-C-T",
+        "status": "VALID"
+      },
+      "id": "B40",
+      "note": "genomic form of B01",
+      "origin": "patient",
+      "text": "SYNC_000001.1:g.34C>T"
+    },
+    {
+      "expect": {
+        "canonical": "91-34-C-T",
+        "codes": [],
+        "key": "91-34-C-T",
+        "status": "VALID"
+      },
+      "id": "B41",
+      "note": "VCF-style key of B01 from a public source",
+      "origin": "public",
+      "text": "91-34-C-T"
+    },
+    {
+      "expect": {
+        "canonical": "91-100-T-C",
+        "codes": [],
+        "key": "91-100-T-C",
+        "status": "VALID"
+      },
+      "id": "B42",
+      "note": "purely public allele",
+      "origin": "public",
+      "text": "91-100-T-C"
+    }
+  ],
+  "label": "SYNTHETIC: every sequence, accession, gene, panel and case is invented; no real person, sample, accession or file is used.",
+  "synthetic": true,
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}
