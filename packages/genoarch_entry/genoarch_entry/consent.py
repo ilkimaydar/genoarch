@@ -57,7 +57,7 @@ def format_time(moment: datetime) -> str:
 class ConsentEvent(BaseModel):
     """One consent change (SX1 section 2). `scope_removed`, `recontact` and `relative_ref` are used only by the kinds that need them."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     event_id: str
     kind: str
@@ -112,7 +112,7 @@ class Actor(BaseModel):
     """Who sent the event. `type` is `human_session`, `service` or `system`; `aal` is the authenticator assurance level of the session; `caps` its
     capabilities."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     type: str
     aal: int = 0
@@ -150,7 +150,7 @@ def human_gate(actor: Actor, *, system_ok: bool = False) -> Optional[str]:
 class Receipt(BaseModel):
     """One receipt for one artefact (or for the record itself, artefact kind `cgr`): what was done, its outcome and the audit row that says so."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     receipt_id: str
     event_id: str
@@ -164,7 +164,7 @@ class Receipt(BaseModel):
 class ConsentResult(BaseModel):
     """The answer to one event: applied (`ok`), replayed (`code` IDEMPOTENT) or refused (a code and its fixed text). A refused event changed nothing."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     ok: bool
     code: Optional[str] = None
@@ -178,7 +178,10 @@ class ConsentResult(BaseModel):
 
 def build_notice(kind: str, when: str, n_acted: int, n_sent: int) -> str:
     """The automated, content-free notice: counts and a closed kind label (SX1 section 4 F1c). `when` is a date, not a time."""
-    text = f1c_text("NOTICE", kind_label=KIND_LABELS[kind], date=when, n_acted=n_acted)
+    label = KIND_LABELS.get(kind) if isinstance(kind, str) else None
+    if label is None:
+        raise KeyError("the notice kind is not a consent event kind")  # fixed text: the caller's value is not repeated (VER15-26)
+    text = f1c_text("NOTICE", kind_label=label, date=when, n_acted=n_acted)
     if n_sent:
         text += " " + f1c_text("NOTICE_SENT", n_sent=n_sent)
     return text

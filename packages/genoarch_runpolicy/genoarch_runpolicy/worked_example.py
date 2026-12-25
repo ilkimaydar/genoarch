@@ -22,13 +22,14 @@ from .dispatch import DispatchContext, dispatch, release_dates
 from .export import ExportBlocked, LocalCase, build_level1_export, check_export, derive_canaries, write_export
 from .guard import check_invariants
 from .harness import canary_rows
-from .header import budget_lines, header_lines, run_start_detail, settings_tried, stamp_request
+from .header import budget_lines, release_header, run_start_detail, settings_tried, stamp_request
 from .importcheck import recheck_import
 from .local import EgressGuard, LocalProfile, NetworkProbe, start_guard
 from .policy import RunPolicy
 from .refusal import Actor, guarded_release, refuse, reinstate, review_message, review_state
 
 DEFAULT_INPUT = Path(__file__).resolve().parent.parent / "examples" / "worked_example_input.synthetic.json"
+SYNTHETIC_HEADER = "SYNTHETIC, not a real person"  # the label every input and the first line of the report carry
 
 
 def load_input(path: Optional[Path] = None) -> Dict[str, Any]:
@@ -82,7 +83,12 @@ def _f6a(data: Mapping[str, Any], lines: List[str]) -> None:
     tried_case = settings_tried(log, spec["case_id"])
     lines.append(f"settings tried: version aaaaaaaaaaaa {tried_version}, whole case {tried_case} ({len(spec['run_plan'])} runs, one of them a rename)")
     lines.append("run header:")
-    lines.extend("  " + text for text in header_lines(base, tried_version, budget_lines(base, stages, bindings)))
+    # the header goes through the guard because the policy name is user text (VER15-25)
+    released, header = release_header(log, base, tried_version, budget_lines(base, stages, bindings), spec["at"])
+    if released:
+        lines.extend("  " + text for text in header)
+    else:
+        lines.append("  " + header["message"])
     bundle = BundleManifest.model_validate(
         {"bundle_asof": data["f6d"]["bundle_asof"], "files": [{"name": "x.tsv", "sha256": "0" * 64, "licence_class": "A", "source": "platform_mirror"}]}
     )
@@ -182,7 +188,9 @@ def _f6d(data: Mapping[str, Any], lines: List[str]) -> None:
 
 
 def build_report(data: Mapping[str, Any]) -> str:
-    """The full report text for a worked-example input (a final newline included)."""
+    """The full report text for a worked-example input (a final newline included). An input without the exact header label is refused (VER15-13)."""
+    if not isinstance(data, Mapping) or data.get("label") != SYNTHETIC_HEADER:
+        raise ValueError(f"the input must carry the label {SYNTHETIC_HEADER!r}")
     stamp = format_utc(parse_utc(data["f6a"]["at"]))
     lines: List[str] = [str(data["label"]), "Research use only. Nothing below is a finding about a person.", f"fixed reference time: {stamp}"]
     _f6a(data, lines)

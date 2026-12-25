@@ -14,7 +14,7 @@ Detail values are short tokens only; the registered detail keys per action are c
 """
 import hashlib
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Dict, FrozenSet, List, Mapping, Optional, Sequence, Tuple
 
 from genoarch_schema import canonical_json
@@ -41,11 +41,19 @@ class Anchor:
 
 @dataclass(frozen=True)
 class ChainResult:
-    """Outcome of verifying a chain: `ok`, and when not ok the `seq` of the first bad row and a code."""
+    """Outcome of verifying a chain: `ok`, and when not ok the `seq` of the first bad row and a code (`NOT_A_LIST` when the input is not a list of rows,
+    `BAD_ROW` when a row is not a mapping). `checked` is the number of rows that were read and verified: an `ok` result with `checked` 0 is an empty chain,
+    which has nothing to check, not a chain that was verified (VER15-14). It is information and does not take part in equality."""
 
     ok: bool
     bad_seq: Optional[int] = None
     code: Optional[str] = None
+    checked: int = field(default=0, compare=False)
+
+    @property
+    def nothing_checked(self) -> bool:
+        """True when no row was read, so an `ok` says nothing about any row."""
+        return self.checked == 0
 
 
 def row_hash(previous: str, body: Mapping[str, Any]) -> str:
@@ -55,9 +63,16 @@ def row_hash(previous: str, body: Mapping[str, Any]) -> str:
 
 
 def verify_chain(rows: Sequence[Mapping[str, Any]], anchor: Optional[Anchor] = None) -> ChainResult:
-    """Check numbering, links and hashes from the first row; with an `anchor`, also that the chain still has that many rows with that head hash."""
+    """Check numbering, links and hashes from the first row; with an `anchor`, also that the chain still has that many rows with that head hash.
+
+    An input that is not a list or tuple (a mapping, a string, None) is refused as `NOT_A_LIST` and a row that is not a mapping as `BAD_ROW`; an empty list
+    verifies with `checked == 0` (a fresh chain has no row)."""
+    if not isinstance(rows, (list, tuple)):
+        return ChainResult(False, None, "NOT_A_LIST")
     previous = GENESIS_HASH
     for index, row in enumerate(rows, start=1):
+        if not isinstance(row, Mapping):
+            return ChainResult(False, index, "BAD_ROW")
         if row.get("seq") != index:
             return ChainResult(False, index, "BAD_SEQ")
         if row.get("prev_hash") != previous:
@@ -70,7 +85,7 @@ def verify_chain(rows: Sequence[Mapping[str, Any]], anchor: Optional[Anchor] = N
             return ChainResult(False, len(rows) + 1, "TRUNCATED")
         if anchor.count and rows[anchor.count - 1]["row_hash"] != anchor.head_hash:
             return ChainResult(False, anchor.count, "ANCHOR_MISMATCH")
-    return ChainResult(True)
+    return ChainResult(True, checked=len(rows))
 
 
 class LocalAuditChain:

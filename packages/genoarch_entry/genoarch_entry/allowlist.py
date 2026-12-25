@@ -30,13 +30,13 @@ class AllowEntry:
 
     def __init__(self, key: str, raw: Mapping[str, Any]) -> None:
         if not isinstance(raw, Mapping) or set(raw) - _ENTRY_KEYS or raw.get("kind") not in ENTRY_KINDS:
-            raise AllowListError("allow-list entry %r is not a closed object of a known kind" % key)
+            raise AllowListError("an allow-list entry is not a closed object of a known kind")
         requires = raw.get("outside_requires", [])
         if not isinstance(requires, list) or any(r not in GATE_IDS for r in requires):
-            raise AllowListError("allow-list entry %r names a gate record that is not SG-1 to SG-5" % key)
+            raise AllowListError("an allow-list entry names a gate record that is not SG-1 to SG-5")
         capable = raw.get("question_capable", True)
         if not isinstance(capable, bool):
-            raise AllowListError("allow-list entry %r: question_capable must be true or false" % key)
+            raise AllowListError("an allow-list entry has a question_capable that is not true or false")
         self.key = key
         self.kind = raw["kind"]
         self.envelope = raw.get("envelope")

@@ -25,7 +25,7 @@ REFUSAL_CODES = ("QS_FIELD_REFUSED", "QS_VARIANT_R1", "QS_NOT_ONE_ID", "QS_TOO_M
 class QuestionSpec(BaseModel):
     """An accepted question. Lists are tuples in the order given (stages are sorted and unique); there is no field for a person, a sample or a variant."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     question_id: str
     spec_version: str = SPEC_VERSION
@@ -44,7 +44,7 @@ class QuestionSpec(BaseModel):
 class QuestionCheck(BaseModel):
     """The verdict on one raw question: `ok` with a `question`, or a refusal with a fixed `code` and `text`. Nothing was run in either case."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     ok: bool
     code: Optional[str] = None

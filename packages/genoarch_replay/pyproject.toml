@@ -8,7 +8,9 @@ version = "0.1.0"
 description = "Genoarch cohort batch runs, third-party run verification, replay and diff, and group usage rollup (SX2 rows F6b, F6c, F2a; research use only)"
 requires-python = ">=3.10"
 # the sibling packages are in this repository (packages/); conftest.py puts them on the path for the tests
-dependencies = ["genoarch-schema>=0.1.0", "genoarch-dag>=0.1.0", "pydantic>=2.5"]  # pydantic is needed by genoarch-schema; this package imports only the standard library and the siblings
+# genoarch-gov, genoarch-privacy and genoarch-connectors are imported inside functions (the gate, the display-name check, the worked example); they are listed
+# here too so that those functions work after a plain install (VER15-11), and the three extras below stay so that existing install lines still resolve
+dependencies = ["genoarch-schema>=0.1.0", "genoarch-dag>=0.1.0", "genoarch-gov>=0.1.0", "genoarch-privacy>=0.1.0", "genoarch-connectors>=0.1.0", "pydantic>=2.5"]  # pydantic is needed by genoarch-schema; this package imports only the standard library and the siblings
 
 [project.optional-dependencies]
 gov = ["genoarch-gov>=0.1.0"]  # gov_case_gate (the per-case governance gate)

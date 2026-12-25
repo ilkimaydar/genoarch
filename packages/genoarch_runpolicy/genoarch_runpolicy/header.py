@@ -46,7 +46,10 @@ def budget_lines(policy: RunPolicy, stages: Sequence[str], bindings: Mapping[str
 
 
 def header_lines(policy: RunPolicy, tried: int, budgets: Mapping[str, str]) -> List[str]:
-    """The policy block printed in every output header: the summary line, the counter, the budget note, then one line per stage in stage-id order."""
+    """The policy block printed in every output header: the summary line, the counter, the budget note, then one line per stage in stage-id order.
+
+    This is the raw builder: it prints the policy name as given, and the name is user text. Anything that leaves the process goes through `release_header`,
+    which runs the shared guard first (VER15-25)."""
     body = policy.normalised()
     alpha_text = "stage defaults" if policy.alpha == STAGE_DEFAULT else policy.alpha
     summary = render(

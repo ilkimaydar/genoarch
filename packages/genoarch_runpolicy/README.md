@@ -62,7 +62,9 @@ compares the two byte for byte on Python 3.12 and 3.13, and runs the module as a
   run records cannot lower it. A rename adds none; a retry writes no row.
 * **Guard.** NFKC, zero-width and bidi characters removed, ten look-alike letters folded, case folded; eleven rules; a negator within three tokens with no clause
   break exempts the negatable rules (never the dose rules, never eligibility). A `Quoted{text<=500, source, retrieved_at}` value skips the phrase rules only, and
-  it is a `Quoted` only when it has exactly those three keys. Blocked keys are refused whatever the value. A value that is not JSON fails closed.
+  it is a `Quoted` only when it has exactly those three keys. Blocked keys are refused whatever the value. A value that is not JSON fails closed, and so does a top-level value with nothing to read (None, a number,
+  an empty or blank string, an empty list or mapping): rule `NOTHING_CHECKED`. `verify_chain` refuses an input that is not a list of rows (`NOT_A_LIST`) or a row
+  that is not a mapping (`BAD_ROW`); an empty chain verifies with `checked == 0` (`nothing_checked`), so an empty pass is never read as a verified one (VER15-14).
 * **Refusals.** One event per refusal with `stage`, `rule`, `target`, `library` (short tokens, never the text). A failed audit write is not swallowed, so nothing
   is released. `review_required`: 3 `scope_guard.deny` in 24 hours or 5 `lint.refuse` in 7 days (V04 picks, SX1-D7 option a). Only an operator in a human session at
   assurance level 2 reinstates, which writes `scope_guard.reinstate` and restarts the count.
@@ -85,6 +87,9 @@ fetches publisher files (needs the network; LICENCE OD-018, OWNER SX2-D5). The R
 * `genoarch_runpolicy/audit.py` is an **integration shim** for SF2's audit registry (28 actions read from `sf2_governance.draft.sql`, the SX1 additions, the two new
   `run.start` keys `policy` and `spec`, and `local.export`). Replace it when the real audit module exists.
 * The import re-check takes `assess` (F3) and `verify_seal` (F6c, IMP33) as injected functions: **integration shims**. Without them an import is not accepted.
+  `verify_seal` must return the bool `True` to pass; a report object or any other value reads as a failed check. The export carries a hash summary of the
+  run record (`run_id`, `status`, `record_hash`, stage hashes), not the sealed record that `genoarch_replay.verify_record` reads, so an adapter between the
+  two is the orchestrator's to design (INT09 CF-15; UNVERIFIED how the summary is to be checked).
 * `run_record_summary` reads the sealed-record shape of the SX2 example (`seal.record_hash`, `stage_runs[*].stage_hash`), not a production F6c record.
 * `genoarch_schema.RunRecord` has no `policy` or `settings_tried` field: `record_addendum` returns them as a block, and `docs/impl/IMP32/PATCH_NOTES.md` proposes the change.
 

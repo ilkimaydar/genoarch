@@ -50,7 +50,11 @@ DEFAULT_THRESHOLDS = Thresholds()
 def review_state_for(
     rows: Sequence[Mapping[str, Any]], now: str, thresholds: Thresholds = DEFAULT_THRESHOLDS, last_reinstate: Optional[str] = None
 ) -> Dict[str, Any]:
-    """``{review_required, basis}``. The default thresholds go to ``review_state`` itself; other values are counted here, after the last reinstatement."""
+    """``{review_required, basis}``. The default thresholds go to ``review_state`` itself; other values are counted here, after the last reinstatement.
+
+    A log row that is not a mapping with a text ``action`` is a ValueError with a fixed text that does not repeat the row (VER23-023)."""
+    if any(not isinstance(row, Mapping) or not isinstance(row.get("action"), str) for row in rows):
+        raise ValueError("an audit row must be a mapping with an action")
     if thresholds == DEFAULT_THRESHOLDS:
         return review_state(rows, now, last_reinstate)
     current = parse_utc(now)

@@ -33,7 +33,7 @@ INVARIANTS = {
 class QuestionAttestation(BaseModel):
     """The per-run human attestation `no_patient_data` (SX1-D3 default a: one click per run, human session). It carries no person id."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     scope: Literal["no_patient_data"] = "no_patient_data"
     wording_version: int = 1
@@ -41,7 +41,7 @@ class QuestionAttestation(BaseModel):
 
 
 class QuestionLegalBasis(BaseModel):
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
 
     basis: Literal["public_data_no_review"] = "public_data_no_review"
 
@@ -49,7 +49,7 @@ class QuestionLegalBasis(BaseModel):
 class QuestionRecord(BaseModel):
     """One record per question (`cgr/1.1`, kind question). Construction fails when an INV-Q rule is broken."""
 
-    model_config = ConfigDict(frozen=True, extra="forbid", populate_by_name=True)
+    model_config = ConfigDict(frozen=True, extra="forbid", populate_by_name=True, hide_input_in_errors=True)
 
     schema_version: Literal["cgr/1.1"] = SCHEMA_VERSION
     kind: Literal["question"] = "question"

@@ -4,12 +4,16 @@ from __future__ import annotations
 
 import contextlib
 import io
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import genoarch_entry as ge
 
 PACKAGE_DIR = Path(__file__).resolve().parent.parent
+REPO_ROOT = PACKAGE_DIR.parent.parent
 README = (PACKAGE_DIR / "README.md").read_text(encoding="utf-8")
 
 
@@ -77,3 +81,25 @@ def test_the_readme_says_which_sibling_packages_are_composed_and_which_are_not()
     text = section("Composition")
     for name in ("genoarch_schema", "genoarch_gov", "genoarch_prov", "genoarch_connectors", "genoarch_intake"):
         assert name in text
+
+
+def readme_environment() -> dict:
+    """A clean environment holding only what the README's `export PYTHONPATH` line sets; `$PWD` there means the repository root (VER15-08)."""
+    match = re.search(r'^export PYTHONPATH="?([^"\n]+)"?$', README, re.MULTILINE)
+    assert match is not None, "the README gives no PYTHONPATH line"
+    return {"PATH": os.environ.get("PATH", ""), "PYTHONPATH": match.group(1).replace("$PWD", str(REPO_ROOT)), "PYTHONHASHSEED": "0"}
+
+
+def run_clean(args: list) -> "subprocess.CompletedProcess[str]":
+    return subprocess.run([sys.executable] + args, cwd=PACKAGE_DIR, env=readme_environment(), capture_output=True, text=True, timeout=120, check=False)
+
+
+def test_the_readme_path_line_is_enough_for_the_example_and_every_command_in_a_clean_interpreter():
+    done = run_clean(["-c", block("python")])
+    assert done.returncode == 0 and done.stderr == "", done.stderr[-300:]
+    assert done.stdout == block("text", 0)
+    commands = re.findall(r"^python -m genoarch_entry (.+)$", README, re.MULTILINE)
+    assert len(commands) == 5
+    for command in commands:  # the last one is refused on purpose (a script may not withdraw consent) and exits 1
+        done = run_clean(["-m", "genoarch_entry"] + command.split())
+        assert "ModuleNotFoundError" not in done.stderr and done.returncode in (0, 1) and done.stdout, command
