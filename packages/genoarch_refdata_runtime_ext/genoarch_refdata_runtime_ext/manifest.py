@@ -123,7 +123,7 @@ def privacy_issues(manifest: Mapping[str, Any]) -> list[Issue]:
             for index, value in enumerate(node):
                 walk(value, f"{path}[{index}]")
         elif isinstance(node, str) and is_canonical_key(node):
-            found.append(Issue("MANIFEST_VARIANT_KEY", path, "a variant key is a coordinate; manifests carry none"))
+            found.append(Issue("MANIFEST_VARIANT_COORDINATE", path, "a variant key is a coordinate; manifests carry none"))
 
     walk(manifest, "$")
     return found

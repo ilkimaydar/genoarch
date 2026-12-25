@@ -1,0 +1,441 @@
+{
+  "asof": {
+    "abstention": null,
+    "contract_issues": [],
+    "mode": "approximate",
+    "newest_pin_gap_days": 36,
+    "oldest_pin_gap_days": 3805,
+    "pins": [
+      {
+        "direction": null,
+        "licence_class": "B",
+        "mirror_allowed": true,
+        "release_id": "v2024-04-26",
+        "resource_id": "hpo.ontology",
+        "snapshot_gap_days": 36,
+        "status": "exact"
+      },
+      {
+        "direction": null,
+        "licence_class": "U",
+        "mirror_allowed": false,
+        "release_id": "v2024-04-26",
+        "resource_id": "hpo.annotations",
+        "snapshot_gap_days": 36,
+        "status": "exact"
+      },
+      {
+        "direction": null,
+        "licence_class": "U",
+        "mirror_allowed": false,
+        "release_id": "v4.1",
+        "resource_id": "gnomad.release",
+        "snapshot_gap_days": 43,
+        "status": "exact"
+      },
+      {
+        "direction": "stale",
+        "licence_class": "D",
+        "mirror_allowed": false,
+        "release_id": "replaced-file",
+        "resource_id": "ucsc.chain.hg19ToHg38",
+        "snapshot_gap_days": 3805,
+        "status": "approximate"
+      }
+    ],
+    "replay": "possible",
+    "withheld": [
+      {
+        "reason": "no_release_before_asof",
+        "resource_id": "gencc.submissions"
+      }
+    ]
+  },
+  "case_label": "SYNTHETIC case 0001: no real person, no real variant, no real reads",
+  "default_assumed": [
+    {
+      "assumed_choice": "a",
+      "decision_id": "D-SF5-1",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "operator profile for chain files: non-commercial research behind a profile switch"
+    },
+    {
+      "assumed_choice": "c",
+      "decision_id": "D-SF5-2",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "licence class U stays U until a person records class, date and evidence"
+    },
+    {
+      "assumed_choice": "a",
+      "decision_id": "D-SF5-3",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "mirror classes A and B only"
+    },
+    {
+      "assumed_choice": "a",
+      "decision_id": "D-SF5-4",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "row-date gate: recall and precision both at least 0.98"
+    },
+    {
+      "assumed_choice": "a",
+      "decision_id": "D-SF5-5",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "exact, approximate, refused with adapters; RO-Crate 1.3 and Provenance Run Crate 0.6"
+    },
+    {
+      "assumed_choice": "a",
+      "decision_id": "D-SF5-6",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "no Allele Registry lookups for patient-derived variants"
+    },
+    {
+      "assumed_choice": "a",
+      "decision_id": "D-SF6-2",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "credits are quota units, no purchase rail"
+    },
+    {
+      "assumed_choice": "b",
+      "decision_id": "D-SF6-6",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "Free replays its own runs within the 30-day retention; as-of date selection stays paid"
+    },
+    {
+      "assumed_choice": "none",
+      "decision_id": "F6-07 caps",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "no member cap unless one is set (the spec gives no figure)"
+    },
+    {
+      "assumed_choice": "no key",
+      "decision_id": "F6-04 NCBI",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "3 requests a second; the 10 a second row needs a platform key, which a person must register (not done here)"
+    },
+    {
+      "assumed_choice": "apart",
+      "decision_id": "F6-05 D1",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "share-alike responses sit in a separate partition and are never served to another user until a person decides"
+    }
+  ],
+  "liftover": {
+    "abstention": {
+      "code": "LIFT_FAILURE",
+      "detail": "failure rate 0.4 is above 0.02",
+      "reason": "failure_rate_above_limit"
+    },
+    "chain_pin_mismatch_refused": true,
+    "per_variant_outcomes_stay_local": [
+      "mapped",
+      "unmapped",
+      "mapped_ref_swapped",
+      "mapped",
+      "unmapped"
+    ],
+    "report": {
+      "abstain": true,
+      "chain_sha256": "de548e887cfadd5c3b47d8b3fb85278848be33a6e80c8ea51e18ff5bba468b8e",
+      "dst_build": "GRCh38",
+      "failure_rate": 0.4,
+      "n_in": 5,
+      "note": "per-locus outcomes stay in the local variant-level report; this aggregate carries counts only",
+      "outcome": {
+        "contig_not_in_target": 0,
+        "mapped": 2,
+        "mapped_ref_swapped": 1,
+        "multi_hit": 0,
+        "partial": 0,
+        "ref_mismatch_unrecovered": 0,
+        "unmapped": 2
+      },
+      "route": "ucsc_chain",
+      "src_build": "GRCh37",
+      "strand_flipped": 1,
+      "tool_version": "genoarch_refdata_runtime_ext-0.1.0"
+    },
+    "route_closed_under_other_setting": {
+      "code": "LIFT_FAILURE",
+      "detail": "no permitted route between these builds under the declared profile",
+      "reason": "route_closed"
+    }
+  },
+  "manifest": {
+    "calibration_gap_days": 183,
+    "complete": {
+      "complete": true,
+      "flag": null,
+      "missing": [],
+      "run_status": "COMPLETE"
+    },
+    "digest": "1ec8c3b044e76dc9eceaf9ac04485fd2c414ed286fd19d141c9ea29d086a2282",
+    "export_has_inputs": false,
+    "gate_demo": {
+      "removed": "prompts",
+      "result": {
+        "complete": false,
+        "flag": "MANIFEST_INCOMPLETE",
+        "missing": [
+          "M08 prompts"
+        ],
+        "run_status": "PARTIAL"
+      }
+    },
+    "items": 14,
+    "local_copy_has_inputs": true,
+    "privacy_issues": [],
+    "record_status": "COMPLETE",
+    "run_taint": "C"
+  },
+  "replay": {
+    "coverage": {
+      "ARCHIVE_BY_US": 0,
+      "EXACT_REPLAY": 3,
+      "NOT_REPLAYABLE": 1,
+      "ROW_DATE_FILTER": 0
+    },
+    "lost_message": "This stored run cannot be re-run exactly. ucsc.chain.hg19ToHg38 release replaced-file is no longer available from its publisher and no copy is held. The stored result is unchanged. Supply a file whose SHA-256 starts 06a3d57afb2f, or accept a new run on the nearest release, labelled approximate.",
+    "output_compare": {
+      "extra": [
+        "c"
+      ],
+      "match": [
+        "a"
+      ],
+      "mismatch": [
+        "b"
+      ],
+      "missing": []
+    },
+    "pin_diff": {
+      "changed": [
+        "hpo.annotations:bytes_changed_same_release"
+      ],
+      "in_place_replacements": [
+        "hpo.annotations"
+      ],
+      "unchanged": 3
+    },
+    "readiness": {
+      "fetch_needed": [
+        "hpo.annotations"
+      ],
+      "replay": "replay_impossible",
+      "states": {
+        "gnomad.release": "hash_mismatch",
+        "hpo.annotations": "fetch_needed",
+        "hpo.ontology": "held",
+        "ucsc.chain.hg19ToHg38": "lost"
+      }
+    }
+  },
+  "research_use_only": "Research use only. This output is a research record and is not medical advice.",
+  "runtime": {
+    "cache": {
+      "fetched": 1,
+      "hit": 99,
+      "persistent_entries": 1,
+      "requests": 100,
+      "upstream_calls": 1
+    },
+    "claims": {
+      "invariants": [],
+      "reaped": [
+        "ready_again",
+        "ready_again"
+      ],
+      "rows": 2,
+      "same_seed_on_second_attempt": true,
+      "second_attempt": 2,
+      "stale_token_refused": true
+    },
+    "edge_rule_default": "skip",
+    "limiter": {
+      "alerts": [
+        "LIMITER_RATE_HALVED",
+        "LIMITER_RATE_HALVED",
+        "LIMITER_RATE_HALVED",
+        "LIMITER_BLOCKED",
+        "LIMITER_KILLED"
+      ],
+      "rate_after": 1.0
+    },
+    "preview": {
+      "ceiling_rule": "dispatch refuses any stage whose reserve would push the run above hard_ceiling_credits; the user sees the range before confirming",
+      "denied_if_run_now": [],
+      "hard_ceiling_credits": 419,
+      "monthly_credits": 4000,
+      "share_of_monthly_allowance_at_ceiling": 0.1047,
+      "stages": [
+        {
+          "credits": {
+            "likely": 3,
+            "max": 3,
+            "min": 3
+          },
+          "note": "",
+          "stage": "variant_consequence",
+          "tier": "t1_cpu",
+          "wall_clock_s": [
+            5,
+            20,
+            60
+          ]
+        },
+        {
+          "credits": {
+            "likely": 3,
+            "max": 3,
+            "min": 3
+          },
+          "note": "",
+          "stage": "variant_frequency",
+          "tier": "t1_cpu",
+          "wall_clock_s": [
+            5,
+            20,
+            60
+          ]
+        },
+        {
+          "credits": {
+            "likely": 3,
+            "max": 3,
+            "min": 3
+          },
+          "note": "",
+          "stage": "clinical_assertion",
+          "tier": "t1_cpu",
+          "wall_clock_s": [
+            5,
+            20,
+            60
+          ]
+        },
+        {
+          "credits": {
+            "likely": 10,
+            "max": 10,
+            "min": 10
+          },
+          "note": "",
+          "stage": "expression_evidence",
+          "tier": "t1_cpu",
+          "wall_clock_s": [
+            5,
+            30,
+            90
+          ]
+        },
+        {
+          "credits": {
+            "likely": 10,
+            "max": 10,
+            "min": 10
+          },
+          "note": "",
+          "stage": "mechanism_context",
+          "tier": "t1_cpu",
+          "wall_clock_s": [
+            5,
+            30,
+            90
+          ]
+        },
+        {
+          "credits": {
+            "likely": 10,
+            "max": 10,
+            "min": 10
+          },
+          "note": "",
+          "stage": "target_assessment",
+          "tier": "t1_cpu",
+          "wall_clock_s": [
+            5,
+            30,
+            90
+          ]
+        },
+        {
+          "credits": {
+            "likely": 5,
+            "max": 5,
+            "min": 5
+          },
+          "note": "",
+          "stage": "structure_resolve",
+          "tier": "t1_cpu",
+          "wall_clock_s": [
+            5,
+            15,
+            45
+          ]
+        },
+        {
+          "credits": {
+            "likely": 15,
+            "max": 15,
+            "min": 15
+          },
+          "note": "",
+          "stage": "repurposing_hypotheses",
+          "tier": "t1_cpu",
+          "wall_clock_s": [
+            5,
+            30,
+            90
+          ]
+        },
+        {
+          "credits": {
+            "likely": 90,
+            "max": 240,
+            "min": 0
+          },
+          "note": "runs only if structure_resolve abstains; ceiling 240 (A10)",
+          "stage": "structure_predict",
+          "tier": "t2_gpu",
+          "wall_clock_s": [
+            0,
+            60,
+            240
+          ]
+        },
+        {
+          "credits": {
+            "likely": 120,
+            "max": 120,
+            "min": 0
+          },
+          "note": "40-minute Job at CPU-s / 20 = 120 credits (A10)",
+          "stage": "pocket_and_ligand",
+          "tier": "t3_batch",
+          "wall_clock_s": [
+            0,
+            2400,
+            2400
+          ]
+        }
+      ],
+      "tier": "Researcher",
+      "totals_credits": {
+        "likely": 269,
+        "max": 419,
+        "min": 59
+      },
+      "totals_wall_clock_s": {
+        "likely": 2655,
+        "max": 3225,
+        "min": 40
+      }
+    },
+    "retry_same_group_same_seed": {
+      "group": "g1",
+      "new_group": false,
+      "next_attempt": 2
+    }
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

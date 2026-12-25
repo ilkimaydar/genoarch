@@ -1,0 +1,157 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "_synthetic": "SYNTHETIC FIXTURE (SF5). Digests hash label strings, not real files; placeholders are marked.",
+  "run": {
+    "run_id": "run-synthetic-0001",
+    "started_at": "2026-12-23T10:00:00Z",
+    "finished_at": "2026-12-23T10:00:07Z"
+  },
+  "asof": {
+    "requested": "2024-06-01",
+    "rule": "on_or_before",
+    "mode": "approximate",
+    "replay": "possible"
+  },
+  "pins": [
+    {
+      "resource_id": "hpo.ontology",
+      "release_id": "v2024-04-26",
+      "sha256": "0c22cd9b5363c953ca87baa4a8eb7cb05b5f580b401547ad03cc535f5fee2a74",
+      "released_at": "2024-04-26",
+      "date_quality": "release",
+      "source_url": "https://example.invalid/udp-synthetic/hpo.ontology/v2024-04-26",
+      "licence_class": "B",
+      "snapshot_gap_days": 36,
+      "status": "exact",
+      "direction": null
+    },
+    {
+      "resource_id": "hpo.annotations",
+      "release_id": "v2024-04-26",
+      "sha256": "e61c0d12941569f90ee6c555ea2896dce914915abaf1fb39895f1fef33af85f6",
+      "released_at": "2024-04-26",
+      "date_quality": "release",
+      "source_url": "https://example.invalid/udp-synthetic/hpo.annotations/v2024-04-26",
+      "licence_class": "U",
+      "snapshot_gap_days": 36,
+      "status": "exact",
+      "direction": null
+    },
+    {
+      "resource_id": "gnomad.release",
+      "release_id": "v4.1",
+      "sha256": "ae37613a4057978f7ce8813c414ea02cf924a65095262be2b4dc7f619c28b04e",
+      "released_at": "2024-04-19",
+      "date_quality": "release",
+      "source_url": "https://example.invalid/udp-synthetic/gnomad.release/v4.1",
+      "licence_class": "U",
+      "snapshot_gap_days": 43,
+      "status": "exact",
+      "direction": null
+    },
+    {
+      "resource_id": "ucsc.chain.hg19ToHg38",
+      "release_id": "replaced-file",
+      "sha256": "06a3d57afb2f13a69af28140045361336c5202f224434ba57188e7a8d04ea00e",
+      "released_at": "2013-12-31",
+      "date_quality": "release",
+      "source_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz.replaced",
+      "licence_class": "D",
+      "snapshot_gap_days": 3805,
+      "status": "approximate",
+      "direction": "stale"
+    }
+  ],
+  "build": {
+    "declared": "GRCh37",
+    "determined": "GRCh37",
+    "lift_route": "ucsc_chain",
+    "chain_sha256": "06a3d57afb2f13a69af28140045361336c5202f224434ba57188e7a8d04ea00e",
+    "lift_report_sha256": "ff988a42e363a9261a8a6c84492df0781daaa74500d86056486e5643c75e7277"
+  },
+  "code": {
+    "platform_git_sha": "ecda65343ef7f6608a049fce7411c34610cfb7fc",
+    "lockfile_sha256": "24d6bfde298c13486c393321b3229348326e38160d0a44384a8f714e619cf45e",
+    "stage_versions": {
+      "S02": "0.0.0-synthetic",
+      "SF5": "0.0.0-synthetic"
+    }
+  },
+  "containers": {
+    "S03-worker": "sha256:1d8b81336efed14aae58df90bba34930ea0a80bf9c2ca8391879cd7cba21d5d8",
+    "S02-browser": "not_applicable"
+  },
+  "models": [
+    {
+      "model_id": "not_applicable",
+      "revision": "not_applicable"
+    }
+  ],
+  "prompts": [
+    {
+      "prompt_id": "not_applicable",
+      "version": "not_applicable",
+      "sha256": "not_applicable"
+    }
+  ],
+  "random": {
+    "seeds": {
+      "S02": 20261223
+    },
+    "decoding": "not_applicable"
+  },
+  "config": {
+    "operator_profile": "noncommercial_research",
+    "decisions": [
+      "D-SF5-1:a (synthetic assumption)"
+    ],
+    "profile_sha256": "c9114c47f9e09e8b7af36edc6f6862912d4fae6e8f807df182edd6b717f71f66",
+    "calibration_artefacts": [
+      {
+        "id": "synthetic-calibrator-1",
+        "fit_asof": "2023-06-06"
+      }
+    ],
+    "calibration_gap_days": 361
+  },
+  "determinism": [
+    {
+      "stage": "S02-lift",
+      "deterministic": true,
+      "replay_mode": "recompute"
+    },
+    {
+      "stage": "S03-annotate",
+      "deterministic": true,
+      "replay_mode": "recompute"
+    }
+  ],
+  "licence": {
+    "run_taint": "C",
+    "withheld": [
+      {
+        "resource_id": "gencc.submissions",
+        "reason": "no_release_before_asof"
+      }
+    ],
+    "attributions": [
+      "HPO: cite the consortium; show release date (synthetic string)"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "dossier.json",
+      "sha256": "9017c28a1d16eb4fb50e2b07a806a4a720a68bc608762dc7777f510f3c3e3973"
+    }
+  ],
+  "prov": {
+    "event_seq_first": 1,
+    "event_seq_last": 42
+  },
+  "inputs": [
+    {
+      "name": "case.vcf.gz",
+      "sha256": "5c3954fe2b42190bff8a13e3d01bd96fc26fe9f27495f81b2b113dd6b39fcf47"
+    }
+  ]
+}

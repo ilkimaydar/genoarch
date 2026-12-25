@@ -1,0 +1,17 @@
+SYNTHETIC, not a real person
+source,source_state,platform_stage_status,failure_class,retry_rule,charge_rule,note
+GA4GH WES 1.1.0,QUEUED,READY,,none,reservation held and nothing settled,stage is waiting for a worker or a client lease
+GA4GH WES 1.1.0,INITIALIZING,RUNNING,,none,accrues from RUNNING,lease taken and the worker is preparing (image pull or input staging); heartbeat required
+GA4GH WES 1.1.0,RUNNING,RUNNING,,none,accrues,heartbeat extends lease_until; a missed heartbeat returns the stage to READY after expiry
+GA4GH WES 1.1.0,PAUSED,RUNNING,,none,accrues,platform offers no pause at R1; flag paused=true is recorded and the stage timeout still applies
+GA4GH WES 1.1.0,COMPLETE,SUCCEEDED or ABSTAINED,,none,settle measured use,the stage output decides: an Abstention object present means ABSTAINED; the engine cannot say this
+GA4GH WES 1.1.0,EXECUTOR_ERROR,FAILED,stage_error,retry up to max_attempts only if the stage is declared idempotent,refund in full,task exited non-zero or its output failed schema validation
+GA4GH WES 1.1.0,SYSTEM_ERROR,FAILED,infrastructure,retry with backoff in the same attempt_group,refund in full,lease expired or worker lost or Space restart or Job start failure; Retry-After honoured for 429
+GA4GH WES 1.1.0,CANCELING,CANCELLING,,none,settle measured use so far,new transient stage status proposed by SF6 (A10 has no stage-level cancel status)
+GA4GH WES 1.1.0,CANCELED,CANCELLED,,no retry; the user starts a new run,settle measured use so far,new terminal stage status proposed by SF6; dependants become SKIPPED with reason cancelled
+GA4GH WES 1.1.0,PREEMPTED,READY then FAILED,preempted,requeue in the same attempt_group without consuming an attempt up to 3 times then FAILED,refund in full,the limit of 3 is an SF6 default to be tuned
+GA4GH WES 1.1.0,UNKNOWN,FAILED,infrastructure,probe status twice then FAILED,refund in full,raw engine state is kept in engine_state_raw
+platform only,(no WES equivalent),ABSTAINED,abstention (not a failure),not retried,settle measured use,analysis ran and found insufficient evidence or the input was out of domain; reason is an enum; terminal success
+platform only,(no WES equivalent),DENIED,denial (not a failure),not retried; message names resolves_with,nothing charged and nothing sent,policy refused before work: licence or tier or quota or egress ceiling or consent
+platform only,(no WES equivalent),SKIPPED,,none,none,optional upstream absent or branch not taken or cancelled upstream
+platform only,(no WES equivalent),BLOCKED,,none,none,a required upstream is FAILED or DENIED; blocked_by lists the upstream stage and its class

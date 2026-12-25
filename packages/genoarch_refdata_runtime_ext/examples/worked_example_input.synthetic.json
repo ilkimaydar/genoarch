@@ -1,0 +1,160 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "case_label": "SYNTHETIC case 0001: no real person, no real variant, no real reads",
+  "run": {
+    "run_id": "run_synthetic_0001",
+    "started_at": "2026-12-25T08:00:00Z",
+    "finished_at": "2026-12-25T08:04:30Z"
+  },
+  "decisions": [
+    {
+      "resource_id": "ucsc.chain.hg19ToHg38",
+      "class": "D",
+      "decision_id": "D-SF5-1",
+      "choice": "a",
+      "evidence": "SYNTHETIC ASSUMPTION: the recommended default, not an owner decision"
+    }
+  ],
+  "asof_request": {
+    "knowledge_asof": "2024-06-01",
+    "rule": "on_or_before",
+    "today": "2026-12-25",
+    "resources": [
+      {
+        "resource_id": "hpo.ontology"
+      },
+      {
+        "resource_id": "hpo.annotations"
+      },
+      {
+        "resource_id": "gnomad.release"
+      },
+      {
+        "resource_id": "ucsc.chain.hg19ToHg38",
+        "allow_approximate": true
+      },
+      {
+        "resource_id": "gencc.submissions",
+        "required": false
+      }
+    ]
+  },
+  "execution": {
+    "stage_versions": {
+      "synthetic_stage_a": "1.0.0",
+      "synthetic_stage_b": "1.0.0"
+    },
+    "stages": [
+      "synthetic_stage_a",
+      "synthetic_stage_b"
+    ],
+    "seeds": {
+      "synthetic_stage_a": 11,
+      "synthetic_stage_b": 22
+    },
+    "determinism": [
+      {
+        "stage": "synthetic_stage_a",
+        "deterministic": true,
+        "replay_mode": "recompute"
+      },
+      {
+        "stage": "synthetic_stage_b",
+        "deterministic": false,
+        "replay_mode": "stored_output"
+      }
+    ],
+    "outputs": [
+      "synthetic_stage_a",
+      "synthetic_stage_b"
+    ],
+    "event_seq_first": 1,
+    "event_seq_last": 14
+  },
+  "labels": {
+    "platform_git_sha": "synthetic platform build 1",
+    "lockfile": "synthetic lockfile 1",
+    "model": "synthetic model revision 1",
+    "prompt": "synthetic prompt text 1",
+    "profile": "synthetic analysis profile 1",
+    "chain": "synthetic chain bytes 1",
+    "lift_report": "synthetic lift report 1",
+    "input": "synthetic input file 1"
+  },
+  "calibration_artefacts": [
+    {
+      "id": "synthetic_calibration_a",
+      "fit_asof": "2023-12-01"
+    }
+  ],
+  "liftover": {
+    "src_build": "GRCh37",
+    "dst_build": "GRCh38",
+    "chain_text": "chain 1000 1 1000 + 0 1000 1 1000 + 0 1000 1\n300 100 100\n500\nchain 900 2 800 + 0 800 2 800 - 0 800 2\n800\n",
+    "target_reference": {
+      "1": {
+        "100": "A",
+        "700": "A"
+      },
+      "2": {
+        "701": "T"
+      }
+    },
+    "variants": [
+      [
+        "1",
+        100,
+        "A",
+        "G"
+      ],
+      [
+        "1",
+        350,
+        "C",
+        "T"
+      ],
+      [
+        "1",
+        700,
+        "G",
+        "A"
+      ],
+      [
+        "2",
+        100,
+        "A",
+        "C"
+      ],
+      [
+        "3",
+        5,
+        "A",
+        "T"
+      ]
+    ]
+  },
+  "replay": {
+    "held": [
+      "hpo.ontology"
+    ],
+    "mismatch_held": [
+      "gnomad.release"
+    ],
+    "lost": [
+      "ucsc.chain.hg19ToHg38"
+    ],
+    "replaced_in_place": [
+      "hpo.annotations"
+    ]
+  },
+  "runtime": {
+    "tier": "Researcher",
+    "n_variants": 3,
+    "n_genes": 5,
+    "n_proteins": 5,
+    "identical_cache_calls": 100,
+    "limiter_resource": "ensembl_rest",
+    "root_seed": 7,
+    "timeout_s": 120
+  }
+}
