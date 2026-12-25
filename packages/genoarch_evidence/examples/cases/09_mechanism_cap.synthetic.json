@@ -1,0 +1,38 @@
+{
+  "_synthetic": "SYNTHETIC, not a real person. Invented values for a worked example; not a real variant, gene, patient or measurement. Research use only.",
+  "_case": "A gain-of-function mechanism caps PP3 at Supporting and shows a banner.",
+  "case_id": "SYN-0109",
+  "build": "GRCh38",
+  "variants": [
+    {
+      "id": "12-100000100-G-A",
+      "vep": {
+        "gene": "GENE_B",
+        "consequence": "missense_variant"
+      },
+      "scores": {
+        "alphamissense": 0.995,
+        "esm1b": -30.0
+      },
+      "freq": {
+        "dataset": "gnomad_r4",
+        "state": "RARE_RESOLVED",
+        "pm2_eligible": true,
+        "ba1_candidate": false,
+        "bs1_candidate": false
+      }
+    }
+  ],
+  "user_evidence": [],
+  "params": {
+    "primary_predictor": "alphamissense",
+    "second_predictor": "esm1b",
+    "licence_mode": "open_only"
+  },
+  "gene_context": {
+    "GENE_B": {
+      "moi": "AD",
+      "mechanism": "GoF"
+    }
+  }
+}

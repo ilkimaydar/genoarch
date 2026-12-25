@@ -1,0 +1,147 @@
+{
+  "abstentions": [
+    {
+      "code": "PREDICTOR_NOT_SUPPLIED",
+      "message": "No score from AlphaMissense was supplied for this variant; computational evidence (PP3/BP4) was not used.",
+      "resolves_with": [
+        {
+          "action": "supply_score"
+        }
+      ],
+      "variant": "12-100000100-G-A"
+    },
+    {
+      "code": "NO_EVIDENCE",
+      "message": "No criterion could be evaluated for this variant from public data, so no classification was made. This is not a VUS result.",
+      "resolves_with": [
+        {
+          "action": "enter_user_evidence"
+        }
+      ],
+      "variant": "12-100000100-G-A"
+    }
+  ],
+  "as_of": null,
+  "banners": [],
+  "case_id": "SYN-0102",
+  "graph_edges": [],
+  "licence": {
+    "denied": [],
+    "mode": "open_only",
+    "used": [
+      "alphamissense"
+    ]
+  },
+  "notice": "Research use only. This is a research triage of computed and person-entered evidence for a variant. It is not a clinical classification, is not validated for use in care, and must not be used to make decisions about any person.",
+  "refused_evidence": [],
+  "resources": [
+    {
+      "class": "B",
+      "licence": "CC BY 4.0",
+      "name": "alphamissense",
+      "version": "v3 (Zenodo 10813168)"
+    },
+    {
+      "class": "C_pending_owner_decision",
+      "name": "gnomad",
+      "version": "as stated by the frequency step (S03); not re-read here"
+    }
+  ],
+  "risk_ledger": {
+    "alpha_spent": null,
+    "calibration_asof": null,
+    "guarantee": "none",
+    "n_cal": null,
+    "reason": "calibration map not fitted",
+    "stage": "S04",
+    "stratum": null
+  },
+  "ruleset": {
+    "c": 350.0,
+    "id": "tavtigian2020_points",
+    "prior": 0.1,
+    "spec": "clingen-svi-general",
+    "version": 1
+  },
+  "stage": "S04",
+  "variants": [
+    {
+      "abstention_codes": [
+        "PREDICTOR_NOT_SUPPLIED",
+        "NO_EVIDENCE"
+      ],
+      "banners": [],
+      "call": {
+        "points_tier": null,
+        "status": "withheld",
+        "tier": null
+      },
+      "criteria_evaluated": [],
+      "evidence": [],
+      "gene": "GENE_B",
+      "hgvs": {},
+      "id": "12-100000100-G-A",
+      "mondrian_class": "missense|unknown|none",
+      "not_evaluated": [
+        {
+          "code": "PM2",
+          "needs": "ancestry-resolved frequency from the upstream step"
+        },
+        {
+          "code": "BA1/BS1",
+          "needs": "ancestry-resolved frequency from the upstream step"
+        },
+        {
+          "code": "PS2/PM6",
+          "needs": "parental genotypes"
+        },
+        {
+          "code": "PM3",
+          "needs": "phase and second-variant data"
+        },
+        {
+          "code": "PP1/BS4",
+          "needs": "segregation data"
+        },
+        {
+          "code": "PS3/BS3",
+          "needs": "calibrated functional assay"
+        },
+        {
+          "code": "PS4",
+          "needs": "case counts"
+        },
+        {
+          "code": "BS2",
+          "needs": "observations in unaffected adults"
+        }
+      ],
+      "points": {
+        "benign": 0,
+        "pathogenic": 0,
+        "total": 0
+      },
+      "points_to": null,
+      "probability": {
+        "c": 350.0,
+        "calibration_status": "map_not_fitted",
+        "p_bayes": null,
+        "p_calibrated": null,
+        "p_insilico_only": null,
+        "prior": 0.1,
+        "prior_sensitivity": []
+      },
+      "route": "missense",
+      "user_message": "Research triage only (not a clinical classification). No tier was issued for this variant; see the abstentions and the evidence list.",
+      "vus_resolution": [],
+      "withheld_by_design": [
+        "PP2",
+        "BP1",
+        "PP4",
+        "PP5",
+        "BP6"
+      ]
+    }
+  ],
+  "verdict": "abstained"
+}

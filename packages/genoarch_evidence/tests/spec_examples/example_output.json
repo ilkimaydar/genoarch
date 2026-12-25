@@ -1,0 +1,226 @@
+{
+  "_synthetic": "SYNTHETIC: invented values for specification purposes. Not a real variant, gene, patient or measurement.",
+  "case_id": "SYN-0001",
+  "stage": "S04",
+  "verdict": "complete",
+  "ruleset": {
+    "id": "tavtigian2020_points",
+    "version": 1,
+    "spec": "clingen-svi-general",
+    "prior": 0.1,
+    "c": 350
+  },
+  "abstentions": [],
+  "variants": [
+    {
+      "id": "12-100000100-G-A",
+      "gene": "GENE_B",
+      "hgvs": {
+        "transcript": "NM_SYNTH0001.1",
+        "c": "c.1234G>A",
+        "p": "p.Arg412His"
+      },
+      "evidence": [
+        {
+          "code": "PM2",
+          "direction": "pathogenic",
+          "strength": "supporting",
+          "points": 1,
+          "status": "met",
+          "automation": "auto",
+          "source": "S03 freq.state RARE_RESOLVED"
+        },
+        {
+          "code": "PP3",
+          "direction": "pathogenic",
+          "strength": "moderate",
+          "points": 2,
+          "status": "met",
+          "automation": "auto",
+          "detail": {
+            "primary": {
+              "predictor": "alphamissense",
+              "score": 0.93,
+              "band": "[0.906,0.971]",
+              "points": 2
+            },
+            "concordance": {
+              "predictor": "esm1b",
+              "score": -13.0,
+              "band": "[-13.9,-12.2]",
+              "points": 2
+            },
+            "rule": "weaker magnitude of the two predictors"
+          }
+        }
+      ],
+      "not_evaluated": [
+        {
+          "code": "PS2/PM6",
+          "needs": "parental genotypes"
+        },
+        {
+          "code": "PS3/BS3",
+          "needs": "calibrated functional assay"
+        },
+        {
+          "code": "PP1",
+          "needs": "segregation data"
+        },
+        {
+          "code": "PS4",
+          "needs": "case counts"
+        }
+      ],
+      "withheld_by_design": [
+        "PP2",
+        "BP1",
+        "PP4",
+        "PP5",
+        "BP6"
+      ],
+      "points": {
+        "pathogenic": 3,
+        "benign": 0,
+        "total": 3
+      },
+      "call": {
+        "points_tier": "VUS",
+        "tier": "VUS",
+        "status": "issued"
+      },
+      "probability": {
+        "p_bayes": 0.4999,
+        "prior": 0.1,
+        "c": 350,
+        "p_insilico_only": 0.3246,
+        "p_calibrated": null,
+        "calibration_status": "map_not_fitted",
+        "prior_sensitivity": [
+          {
+            "prior": 0.1,
+            "c": 350.0,
+            "p": 0.4999,
+            "tier": "VUS"
+          },
+          {
+            "prior": 0.0441,
+            "c": 1124.0,
+            "p": 0.3913,
+            "tier": "VUS"
+          },
+          {
+            "prior": 0.0441,
+            "c": 350.0,
+            "p": 0.2933,
+            "tier": "VUS"
+          },
+          {
+            "prior": 0.2,
+            "c": 350.0,
+            "p": 0.6922,
+            "tier": "VUS"
+          },
+          {
+            "prior": 0.3,
+            "c": 350.0,
+            "p": 0.794,
+            "tier": "VUS"
+          }
+        ]
+      },
+      "constraint": {
+        "loeuf": 0.31,
+        "release": "gnomad_v4.1.1",
+        "cutoff": 0.45,
+        "context_only": true
+      },
+      "points_to": {
+        "LP": 3,
+        "LB": -4
+      },
+      "vus_resolution": [
+        {
+          "test": "Parental genotyping (de novo status)",
+          "evidence_code": "PS2/PM6",
+          "relative_cost": 1.0,
+          "info_gain_bits": 0.22,
+          "gain_per_cost": 0.22,
+          "p_reach_lp": 0.232,
+          "p_reach_lb": 0.0
+        },
+        {
+          "test": "Functional assay with published calibration",
+          "evidence_code": "PS3/BS3",
+          "relative_cost": 3.0,
+          "info_gain_bits": 0.483,
+          "gain_per_cost": 0.161,
+          "p_reach_lp": 0.37,
+          "p_reach_lb": 0.0
+        },
+        {
+          "test": "Segregation in additional relatives",
+          "evidence_code": "PP1",
+          "relative_cost": 2.0,
+          "info_gain_bits": 0.155,
+          "gain_per_cost": 0.077,
+          "p_reach_lp": 0.0,
+          "p_reach_lb": 0.0
+        }
+      ],
+      "user_message": "Variant of Uncertain Significance: 3 of the 6 points needed for Likely Pathogenic. Most informative next evidence per unit cost: parental genotyping (PS2/PM6)."
+    }
+  ],
+  "licence": {
+    "mode": "open_only",
+    "used": [
+      "alphamissense",
+      "esm1b"
+    ],
+    "denied": [
+      {
+        "id": "revel",
+        "reason": "non-commercial licence; mode open_only"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "name": "alphamissense",
+      "version": "Zenodo 10813168 (v3)",
+      "licence": "CC BY 4.0",
+      "class": "B"
+    },
+    {
+      "name": "esm1b",
+      "version": "biohub/esm1b_t33_650M_UR50S",
+      "licence": "MIT",
+      "class": "A"
+    },
+    {
+      "name": "pp3_bp4_calibration",
+      "version": "doi:10.1016/j.gim.2025.101402 Table 1",
+      "class": "B"
+    },
+    {
+      "name": "gnomad",
+      "version": "v4.1 via S03",
+      "class": "C_pending_owner_decision"
+    }
+  ],
+  "risk_ledger": {
+    "stage": "S04",
+    "alpha_spent": null,
+    "guarantee": "none",
+    "reason": "calibration map not fitted (prototype)"
+  },
+  "graph_edges": [
+    {
+      "from": "alphamissense:12-100000100-G-A",
+      "to": "PP3:12-100000100-G-A",
+      "type": "supports",
+      "source": "doi:10.1016/j.gim.2025.101402",
+      "stage": "S04"
+    }
+  ]
+}

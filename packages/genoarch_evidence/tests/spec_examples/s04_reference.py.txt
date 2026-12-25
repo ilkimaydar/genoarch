@@ -1,0 +1,208 @@
+"""S04 reference implementation (SYNTHETIC EXAMPLE CODE, research use only).
+
+Points -> posterior -> tier, evidence needed to reclassify, and value-of-information ranking of candidate
+resolving tests. Constants: Tavtigian 2018 (doi 10.1038/gim.2017.210), Tavtigian 2020 (doi 10.1002/humu.24088).
+BANDS: Bergquist 2025 Table 1 (doi 10.1016/j.gim.2025.101402), parsed from the NCBI efetch XML of PMC12208618
+on 2026-12-23. Each entry is (lower, upper, points); None means unbounded. ESM1b: more negative = more pathogenic.
+All demo inputs in the S04_examples folder are synthetic. Not for clinical use.
+"""
+
+BANDS = {'BayesDel': [(None, -0.52, -3),
+              (-0.519, -0.36, -2),
+              (-0.359, -0.18, -1),
+              (-0.179, 0.129, 0),
+              (0.13, 0.269, 1),
+              (0.27, 0.409, 2),
+              (0.41, 0.499, 3),
+              (0.5, None, 4)],
+ 'MutPred2': [(None, 0.01, -4),
+              (0.011, 0.031, -3),
+              (0.032, 0.197, -2),
+              (0.198, 0.391, -1),
+              (0.392, 0.736, 0),
+              (0.737, 0.828, 1),
+              (0.829, 0.894, 2),
+              (0.895, 0.931, 3),
+              (0.932, None, 4)],
+ 'REVEL': [(None, 0.016, -4),
+           (0.017, 0.052, -3),
+           (0.053, 0.183, -2),
+           (0.184, 0.29, -1),
+           (0.291, 0.643, 0),
+           (0.644, 0.772, 1),
+           (0.773, 0.878, 2),
+           (0.879, 0.931, 3),
+           (0.932, None, 4)],
+ 'VEST4': [(None, 0.077, -3),
+           (0.078, 0.302, -2),
+           (0.303, 0.449, -1),
+           (0.45, 0.763, 0),
+           (0.764, 0.86, 1),
+           (0.861, 0.908, 2),
+           (0.909, 0.964, 3),
+           (0.965, None, 4)],
+ 'AlphaMissense': [(None, 0.07, -3),
+                   (0.071, 0.099, -2),
+                   (0.1, 0.169, -1),
+                   (0.17, 0.791, 0),
+                   (0.792, 0.905, 1),
+                   (0.906, 0.971, 2),
+                   (0.972, 0.989, 3),
+                   (0.99, None, 4)],
+ 'ESM1b': [(8.8, None, -3),
+           (-3.1, 8.7, -2),
+           (-6.3, -3.2, -1),
+           (-10.6, -6.4, 0),
+           (-12.1, -10.7, 1),
+           (-13.9, -12.2, 2),
+           (-23.9, -14.0, 3),
+           (None, -24.0, 4)],
+ 'VARITY_R': [(None, 0.036, -4),
+              (0.037, 0.063, -3),
+              (0.064, 0.116, -2),
+              (0.117, 0.251, -1),
+              (0.252, 0.674, 0),
+              (0.675, 0.841, 1),
+              (0.842, 0.914, 2),
+              (0.915, 0.964, 3),
+              (0.965, None, 4)]}
+
+import math
+
+C = 350.0        # Tavtigian 2018: odds of pathogenicity for Very Strong evidence
+PRIOR = 0.10     # Tavtigian 2018/2020: prior probability of pathogenicity
+STRENGTH_POINTS = {"supporting": 1, "moderate": 2, "strong": 4, "very_strong": 8}
+TARGETS = {"P": 0.99, "LP_or_P": 0.90, "LB_or_B": 0.90, "B": 0.99}   # empirical precision targets (my pick)
+
+
+def lr(points, c=C):
+    """Likelihood ratio implied by a point total (Tavtigian 2020: OP = c ** (points / 8))."""
+    return c ** (points / 8.0)
+
+
+def posterior(points, prior=PRIOR, c=C):
+    odds = prior / (1.0 - prior) * lr(points, c)
+    return odds / (1.0 + odds)
+
+
+def tier_from_points(points):
+    """Published bands (Tavtigian 2020): P >= 10, LP 6..9, VUS 0..5, LB -1..-6, B <= -7."""
+    if points >= 10:
+        return "P"
+    if points >= 6:
+        return "LP"
+    if points >= 0:
+        return "VUS"
+    if points >= -6:
+        return "LB"
+    return "B"
+
+
+def tier_from_posterior(p, tol=1e-9):
+    """Posterior bands (Tavtigian 2018): P > 0.99, LP >= 0.90, VUS >= 0.10, LB >= 0.001, else B."""
+    if p > 0.99 + tol:
+        return "P"
+    if p >= 0.90 - tol:
+        return "LP"
+    if p >= 0.10 - tol:
+        return "VUS"
+    if p >= 0.001 - tol:
+        return "LB"
+    return "B"
+
+
+def points_to_reach(total, tier):
+    """Signed extra points needed to enter tier (positive: pathogenic direction); 0 if already there."""
+    need = {"P": 10 - total, "LP": 6 - total, "LB": -1 - total, "B": -7 - total}[tier]
+    return max(0, need) if tier in ("P", "LP") else min(0, need)
+
+
+def band_points(score, bands):
+    """Points for a score under one predictor's published closed intervals (open ends allowed).
+    A score in a rounding gap between two intervals takes the neighbour nearer zero points."""
+    inf = float("inf")
+    spans = [((-inf if lo is None else lo), (inf if hi is None else hi), p) for lo, hi, p in bands]
+    for lo, hi, p in spans:
+        if lo <= score <= hi:
+            return p
+    below = [s for s in spans if s[1] < score]
+    above = [s for s in spans if s[0] > score]
+    cand = []
+    if below:
+        cand.append(max(below, key=lambda s: s[1]))
+    if above:
+        cand.append(min(above, key=lambda s: s[0]))
+    return min(cand, key=lambda s: abs(s[2]))[2]
+
+
+def concordant_points(primary, secondary):
+    """Design choice (my pick, to be tested): a second predictor can only weaken PP3/BP4 evidence.
+    Same direction -> the weaker magnitude; opposite direction or indeterminate -> no computational evidence."""
+    if secondary is None or primary == 0:
+        return primary
+    if primary * secondary <= 0:
+        return 0
+    return int(math.copysign(min(abs(primary), abs(secondary)), primary))
+
+
+def combine(evidence, conflict_points=4):
+    """Sum points; flag CONFLICT when strong-or-more opposite evidence coexists (my pick)."""
+    pos = sum(e["points"] for e in evidence if e["points"] > 0)
+    neg = sum(e["points"] for e in evidence if e["points"] < 0)
+    total = pos + neg
+    return {"pathogenic_points": pos, "benign_points": neg, "points": total,
+            "conflict": pos >= conflict_points and -neg >= conflict_points,
+            "points_tier": tier_from_points(total)}
+
+
+def entropy_bits(p):
+    p = min(max(p, 1e-12), 1.0 - 1e-12)
+    return -(p * math.log2(p) + (1.0 - p) * math.log2(1.0 - p))
+
+
+def voi(p, outcomes, c=C, lp=0.90, lb=0.10):
+    """Value of one candidate test. outcomes: [{name, a: P(o | pathogenic), b: P(o | benign)}], each column sums to 1."""
+    assert abs(sum(o["a"] for o in outcomes) - 1) < 1e-9 and abs(sum(o["b"] for o in outcomes) - 1) < 1e-9
+    gain, p_lp, p_lb, rows = entropy_bits(p), 0.0, 0.0, []
+    for o in outcomes:
+        po = p * o["a"] + (1.0 - p) * o["b"]
+        post = p * o["a"] / po
+        gain -= po * entropy_bits(post)
+        p_lp += po if post >= lp else 0.0
+        p_lb += po if post < lb else 0.0
+        ratio = o["a"] / o["b"]
+        pts = max(-4, min(4, round(8.0 * math.log(ratio) / math.log(c))))
+        rows.append({"outcome": o["name"], "p_outcome": po, "lr": ratio, "posterior": post, "implied_points": pts})
+    return {"info_gain_bits": gain, "p_reach_lp": p_lp, "p_reach_lb": p_lb, "outcomes": rows}
+
+
+def rank_tests(p, tests, c=C):
+    out = []
+    for t in tests:
+        v = voi(p, t["outcomes"], c)
+        out.append({"test": t["name"], "evidence_code": t["code"], "cost": t["cost"],
+                    "info_gain_bits": v["info_gain_bits"], "p_reach_lp": v["p_reach_lp"], "p_reach_lb": v["p_reach_lb"],
+                    "gain_per_cost": v["info_gain_bits"] / t["cost"], "outcomes": v["outcomes"]})
+    return sorted(out, key=lambda r: -r["gain_per_cost"])
+
+
+def cp_lower(k, n, conf=0.95):
+    """One-sided Clopper-Pearson lower bound on a proportion (k successes in n)."""
+    from scipy.stats import beta
+    return 0.0 if k == 0 else float(beta.ppf(1.0 - conf, k, n - k + 1))
+
+
+def max_errors(n, target, conf=0.95):
+    """Most errors among n firm calls that still certify precision >= target at confidence conf (-1: none)."""
+    best = -1
+    for err in range(0, n + 1):
+        if cp_lower(n - err, n, conf) >= target:
+            best = err
+        else:
+            break
+    return best
+
+
+def n_zero_error(target, conf=0.95):
+    """Error-free firm calls needed to certify precision >= target at confidence conf."""
+    return math.ceil(math.log(1.0 - conf) / math.log(target))
