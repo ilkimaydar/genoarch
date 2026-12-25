@@ -22,7 +22,7 @@
   const USABLE = ["LIVE", "SPECIFIED"];
   const WIREFRAMES = ["case_board", "abstained_card", "consent_gate", "asof_control", "evidence_drawer", "run_replay_diff"];
   const SCREEN_IDS = ["gate", "evidence", "asof", "runs", "plan", "review", "export", "account"];
-  const CONTROL_KINDS = ["button", "checkbox", "radio", "text", "select"];
+  const CONTROL_KINDS = ["button", "action", "checkbox", "radio", "text", "select"];
   const FORBIDDEN_KEYS = ["__proto__", "constructor", "prototype"];
 
   // The only sentences of kind PREVIEW. They say what this page is and is not; nothing else on a screen is written for the preview.
@@ -193,7 +193,8 @@
         if (b.announce) checkTextObj(b.announce, p + ".announce", errors);
         if (b.kind === "radio" || b.kind === "select") {
           if (!Array.isArray(b.options) || !b.options.length) errors.push(p + ": options missing");
-          else b.options.forEach(function (o, j) { if (!isObj(o) || !isStr(o.id)) errors.push(p + ".options[" + j + "]: id missing"); else { checkKeys(o, ["id", "label", "detail"], p + ".options[" + j + "]", errors); checkTextObj(o.label, p + ".options[" + j + "].label", errors); if (o.detail) checkTextObj(o.detail, p + ".options[" + j + "].detail", errors); } });
+          else if (b.options.filter(function (o) { return isObj(o) && o.checked === true; }).length > 1) errors.push(p + ": more than one option is declared checked");
+          else b.options.forEach(function (o, j) { if (!isObj(o) || !isStr(o.id)) errors.push(p + ".options[" + j + "]: id missing"); else { checkKeys(o, ["id", "label", "detail", "checked"], p + ".options[" + j + "]", errors); if (has(o, "checked") && o.checked !== true) errors.push(p + ".options[" + j + "]: checked must be true or absent"); checkTextObj(o.label, p + ".options[" + j + "].label", errors); if (o.detail) checkTextObj(o.detail, p + ".options[" + j + "].detail", errors); } });
         }
       }
     });
@@ -361,6 +362,12 @@
     }
 
     function controlNode(b) {
+      if (b.kind === "action") {
+        // A button the screen script wires to a local, harmless step (open a panel, check a typed value). It is never a binding act: those are "button" kind and stay inert.
+        const x = h("button", { type: "button", class: "s1-btn", id: "s1-" + b.id, text: b.label.text });
+        els["control:" + b.id] = x;
+        return h("div", { class: "s1-actions" }, [x]);
+      }
       if (b.kind === "button") {
         const a = h("div", { class: "s1-actions" });
         const x = inertButton(b.label.text, b.id, b.announce ? b.announce.text : null);
@@ -374,7 +381,7 @@
         els["radios:" + b.name] = [];
         b.options.forEach(function (op) {
           const id = "s1-" + b.name + "-" + op.id;
-          const inp = h("input", { type: "radio", name: b.name, id: id, value: op.id });
+          const inp = h("input", { type: "radio", name: b.name, id: id, value: op.id, checked: op.checked === true ? "checked" : false });
           els["radios:" + b.name].push(inp);
           fs.appendChild(h("div", { class: "s1-choice" }, [inp, h("label", { for: id, text: op.label.text + (op.detail ? " " + op.detail.text : "") })]));
         });

@@ -29,8 +29,9 @@ function rich() {
     { type: "disclosure", id: "d", summary: T("More"), blocks: [{ type: "text", text: "Inside.", source: "SI1 2" }] },
     { type: "group", id: "g", heading: T("Group"), kind: "rule", blocks: [{ type: "slot", id: "s", label: T("Slot") }] },
     { type: "control", kind: "button", id: "b", label: T("Press") },
+    { type: "control", kind: "action", id: "act", label: T("Check") },
     { type: "control", kind: "checkbox", id: "c", label: T("Tick"), hint: T("A hint.") },
-    { type: "control", kind: "radio", name: "rg", legend: T("Choose"), options: [{ id: "x", label: T("X"), detail: T("detail") }, { id: "y", label: T("Y") }] },
+    { type: "control", kind: "radio", name: "rg", legend: T("Choose"), options: [{ id: "x", label: T("X"), detail: T("detail"), checked: true }, { id: "y", label: T("Y") }] },
     { type: "control", kind: "text", id: "tx", label: T("Type"), maxlength: 12 },
     { type: "control", kind: "select", id: "se", label: T("Pick"), options: [{ id: "p", label: T("P") }, { id: "q", label: T("Q") }] }
   ];
@@ -83,9 +84,11 @@ test("rule checks on tables, controls and prototype keys", () => {
   t((d) => { d.sections[0].blocks[4].rows[0].pop(); }, "cells must match the headers");
   t((d) => { d.sections[0].blocks[4].rows[1].extra = 1; }, "extra key extra");
   t((d) => { d.sections[0].blocks[7 + 2].kind = "range"; }, "control kind is not one of");
-  t((d) => { delete d.sections[0].blocks[9].name; }, "radio name missing");
-  t((d) => { d.sections[0].blocks[9].options = []; }, "options missing");
-  t((d) => { d.sections[0].blocks[11].options[0].id = ""; }, "id missing");
+  t((d) => { delete d.sections[0].blocks[10].name; }, "radio name missing");
+  t((d) => { d.sections[0].blocks[10].options = []; }, "options missing");
+  t((d) => { d.sections[0].blocks[10].options[1].checked = true; }, "more than one option is declared checked");
+  t((d) => { d.sections[0].blocks[10].options[0].checked = false; }, "checked must be true or absent");
+  t((d) => { d.sections[0].blocks[12].options[0].id = ""; }, "id missing");
   const d = JSON.parse('{"schema":"genoarch-si1-screen","__proto__":{"x":1}}');
   assert.ok(Core.validateScreen(d).errors.some((x) => x.includes("key __proto__ is not allowed")));
   const e = JSON.parse(JSON.stringify(valid()));
@@ -170,9 +173,17 @@ maybe("DOM: every block type renders as the spec says (landmarks, row headers, c
   assert.equal(doc.getElementById("s1-row-r2").getAttribute("data-differs"), "true");
   assert.equal(doc.getElementById("s1-c").checked, false);
   assert.equal(doc.querySelectorAll("input[name=rg]").length, 2);
+  assert.deepEqual([doc.getElementById("s1-rg-x").checked, doc.getElementById("s1-rg-y").checked], [true, false]);  // only a declared default is checked
   assert.ok(doc.querySelector("fieldset#s1-rg legend"));
   assert.equal(doc.getElementById("s1-tx").getAttribute("maxlength"), "12");
   assert.equal(doc.getElementById("s1-tx").getAttribute("autocomplete"), "off");
+  const act = doc.getElementById("s1-act");  // an action button is a plain button for a local step; only the binding kind is inert
+  assert.equal(act.tagName, "BUTTON");
+  assert.equal(act.hasAttribute("aria-disabled"), false);
+  assert.equal(act.textContent, "Check");
+  const before = doc.getElementById("s1-live").textContent;
+  act.click();
+  assert.equal(doc.getElementById("s1-live").textContent, before);  // it says nothing and starts nothing until a screen script wires it
   const b = doc.getElementById("s1-b");
   assert.equal(b.getAttribute("aria-disabled"), "true");
   assert.ok(b.textContent.includes("(not connected)"));

@@ -168,6 +168,26 @@ def test_no_script_ever_ticks_a_box_or_presets_a_decision():
         assert "setAttribute(\"checked\"" not in text and "defaultChecked" not in text, path.name
 
 
+def _declared_defaults(node, found, where):
+    if isinstance(node, dict):
+        if node.get("checked") is True:
+            found.append((where, node.get("id")))
+        for value in node.values():
+            _declared_defaults(value, found, where)
+    elif isinstance(node, list):
+        for value in node:
+            _declared_defaults(value, found, where)
+
+
+def test_the_only_declared_default_is_latest_releases_for_the_as_of_mode():
+    """No screen data may tick a box or pick a choice for the visitor, except the as-of mode, whose default is the one the spec gives (latest releases)."""
+    found: list[tuple[str, str | None]] = []
+    for path in sorted((WEB / "data").glob("si1_*.synthetic.json")):
+        _declared_defaults(json.loads(path.read_text(encoding="utf-8")), found, path.name)
+    allowed = [("si1_asof.synthetic.json", "latest")] if (WEB / "data" / "si1_asof.synthetic.json").exists() else []
+    assert found == allowed
+
+
 def test_the_preview_sentences_are_the_ones_the_generator_prints():
     if not NODE:
         pytest.skip("node is not installed")
