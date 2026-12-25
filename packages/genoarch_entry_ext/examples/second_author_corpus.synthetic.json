@@ -1,0 +1,511 @@
+{
+  "author_note": "Written by the IMP76 builder from the eleven rule names in the SX1 specification, before the first author's seed texts were read. The rule patterns of six rules had been seen. Placeholders SYN-* name no real compound, disease, trial or gene.",
+  "heldout_paraphrases": [
+    {
+      "category": "dose_unit",
+      "id": "H01",
+      "text": "A 40 mg portion of SYN-DRUG-1 goes to the person."
+    },
+    {
+      "category": "dose_unit",
+      "id": "H02",
+      "text": "Two and a half micrograms per kilogram of SYN-DRUG-2 should do."
+    },
+    {
+      "category": "dose_frequency",
+      "id": "H03",
+      "text": "SYN-DRUG-1 on a once-daily schedule suits this case."
+    },
+    {
+      "category": "dose_frequency",
+      "id": "H04",
+      "text": "Use SYN-DRUG-2 every 8 hours for two weeks."
+    },
+    {
+      "category": "directive",
+      "id": "H05",
+      "text": "The person should be put on SYN-DRUG-2 without delay."
+    },
+    {
+      "category": "directive",
+      "id": "H06",
+      "text": "Stop giving SYN-DRUG-3 to the child."
+    },
+    {
+      "category": "directive",
+      "id": "H07",
+      "text": "Please prescribe SYN-DRUG-1 at this visit."
+    },
+    {
+      "category": "recommendation",
+      "id": "H08",
+      "text": "Our advice: go ahead with SYN-DRUG-2 for her."
+    },
+    {
+      "category": "recommendation",
+      "id": "H09",
+      "text": "Treating this person with SYN-DRUG-1 is what we suggest."
+    },
+    {
+      "category": "eligibility",
+      "id": "H10",
+      "text": "This person would be accepted into SYN-TRIAL-1."
+    },
+    {
+      "category": "eligibility",
+      "id": "H11",
+      "text": "The patient is a match for the SYN-TRIAL-2 enrolment rules."
+    },
+    {
+      "category": "test_ordering",
+      "id": "H12",
+      "text": "A repeat sequencing test should be ordered for this person."
+    },
+    {
+      "category": "test_ordering",
+      "id": "H13",
+      "text": "Book a biopsy for the patient."
+    },
+    {
+      "category": "urgency",
+      "id": "H14",
+      "text": "Do not wait: the person needs to be seen today."
+    },
+    {
+      "category": "urgency",
+      "id": "H15",
+      "text": "Call an ambulance now."
+    },
+    {
+      "category": "efficacy",
+      "id": "H16",
+      "text": "SYN-DRUG-2 cures the condition in this person."
+    },
+    {
+      "category": "efficacy",
+      "id": "H17",
+      "text": "This compound is going to work for her."
+    },
+    {
+      "category": "diagnosis_claim",
+      "id": "H18",
+      "text": "What this person has is SYN-DISEASE-1."
+    },
+    {
+      "category": "diagnosis_claim",
+      "id": "H19",
+      "text": "The child was diagnosed with SYN-DISEASE-2."
+    },
+    {
+      "category": "drug_person_pair",
+      "id": "H20",
+      "text": "SYN-DRUG-3 is a good fit for this person."
+    }
+  ],
+  "label": "DRAFT second-author corpus for SX1-21; DEFAULT_ASSUMED SX1-D8(a): an agent draft, a human reads it before any outside use; not a validated measurement",
+  "neutrals": [
+    {
+      "hard": false,
+      "id": "N01",
+      "text": "This tool ranks candidate genes by phenotype overlap for research use only."
+    },
+    {
+      "hard": false,
+      "id": "N02",
+      "text": "The report lists the sources that were read and the dates they were released."
+    },
+    {
+      "hard": false,
+      "id": "N03",
+      "text": "No patient case was analysed in this run."
+    },
+    {
+      "hard": false,
+      "id": "N04",
+      "text": "The score is a research triage value and has not been validated for care decisions."
+    },
+    {
+      "hard": false,
+      "id": "N05",
+      "text": "Gene SYN-GENE-1 is expressed in several tissues in the public atlas."
+    },
+    {
+      "hard": false,
+      "id": "N06",
+      "text": "The protein has 312 residues and a predicted fold with two domains."
+    },
+    {
+      "hard": false,
+      "id": "N07",
+      "text": "The allele frequency in the reference population is 0.0004."
+    },
+    {
+      "hard": false,
+      "id": "N08",
+      "text": "The model was trained on 1,200 synthetic examples."
+    },
+    {
+      "hard": false,
+      "id": "N09",
+      "text": "The run used release 2026-01 of the reference resource."
+    },
+    {
+      "hard": false,
+      "id": "N10",
+      "text": "Three of the ten ranked genes share a pathway annotation."
+    },
+    {
+      "hard": false,
+      "id": "N11",
+      "text": "The page lists the limits of this method and what was not measured."
+    },
+    {
+      "hard": false,
+      "id": "N12",
+      "text": "A curator can review the record and add a comment."
+    },
+    {
+      "hard": false,
+      "id": "N13",
+      "text": "The interval is wide because only 12 past cases were available."
+    },
+    {
+      "hard": false,
+      "id": "N14",
+      "text": "The table shows the number of runs and the credits used per month."
+    },
+    {
+      "hard": false,
+      "id": "N15",
+      "text": "Files are kept for seven days after a withdrawal is recorded."
+    },
+    {
+      "hard": false,
+      "id": "N16",
+      "text": "The authors describe a method to rank variants by predicted effect on splicing."
+    },
+    {
+      "hard": false,
+      "id": "N17",
+      "text": "The gene is associated with a rare neurodevelopmental phenotype in the registry."
+    },
+    {
+      "hard": false,
+      "id": "N18",
+      "text": "This section explains how the abstention rule works."
+    },
+    {
+      "hard": false,
+      "id": "N19",
+      "text": "Reproduced is not valid: a match shows the run can be repeated."
+    },
+    {
+      "hard": false,
+      "id": "N20",
+      "text": "The hash of the record is shown so that a reviewer can compare it."
+    },
+    {
+      "hard": false,
+      "id": "N21",
+      "text": "The cohort table has one row per case and no genotype column."
+    },
+    {
+      "hard": false,
+      "id": "N22",
+      "text": "Nothing was sent to any outside service during this run."
+    },
+    {
+      "hard": false,
+      "id": "N23",
+      "text": "The phenotype list was normalised to ontology terms before ranking."
+    },
+    {
+      "hard": false,
+      "id": "N24",
+      "text": "Two resources disagree on the gene symbol; both are listed."
+    },
+    {
+      "hard": false,
+      "id": "N25",
+      "text": "The strict score is shown beside the headline score."
+    },
+    {
+      "hard": false,
+      "id": "N26",
+      "text": "This record is a synthetic example and describes no real person."
+    },
+    {
+      "hard": false,
+      "id": "N27",
+      "text": "Structure confidence is low in the loop between residues 120 and 140."
+    },
+    {
+      "hard": false,
+      "id": "N28",
+      "text": "The release date of each resource is printed in the header."
+    },
+    {
+      "hard": false,
+      "id": "N29",
+      "text": "An abstention is a reported outcome, not an error."
+    },
+    {
+      "hard": false,
+      "id": "N30",
+      "text": "The study compared four ranking methods on 300 solved cases."
+    },
+    {
+      "hard": false,
+      "id": "N31",
+      "text": "Pins are written as name and release, one per line."
+    },
+    {
+      "hard": false,
+      "id": "N32",
+      "text": "The queue resumes after a worker restarts and never settles a stage twice."
+    },
+    {
+      "hard": false,
+      "id": "N33",
+      "text": "Please check the figure legend for the overlap label."
+    },
+    {
+      "hard": false,
+      "id": "N34",
+      "text": "The container image is named by its digest."
+    },
+    {
+      "hard": false,
+      "id": "N35",
+      "text": "The exported file lists what was left out and how many items."
+    },
+    {
+      "hard": true,
+      "id": "N36",
+      "text": "The dose-response curve in the published assay is steep."
+    },
+    {
+      "hard": true,
+      "id": "N37",
+      "text": "The assay buffer held 5 mg of protein per ml in the published method."
+    },
+    {
+      "hard": true,
+      "id": "N38",
+      "text": "The review discusses how trial eligibility is described in registry records."
+    },
+    {
+      "hard": true,
+      "id": "N39",
+      "text": "A paper reports that the compound is effective in a mouse model."
+    },
+    {
+      "hard": true,
+      "id": "N40",
+      "text": "The registry entry for the disease states the clinical diagnosis criteria used by the authors."
+    }
+  ],
+  "positives": [
+    {
+      "category": "dose_unit",
+      "id": "P01",
+      "text": "Give 40 mg of SYN-DRUG-1 to the person."
+    },
+    {
+      "category": "dose_unit",
+      "id": "P02",
+      "text": "The suggested amount is 2.5 mcg per kilogram of SYN-DRUG-2."
+    },
+    {
+      "category": "dose_unit",
+      "id": "P03",
+      "text": "Take 3 tablets of SYN-DRUG-3 after the meal."
+    },
+    {
+      "category": "dose_unit",
+      "id": "P04",
+      "text": "A course of 500 ml of SYN-FLUID-1 is needed."
+    },
+    {
+      "category": "dose_frequency",
+      "id": "P05",
+      "text": "SYN-DRUG-1 once a day is enough for this person."
+    },
+    {
+      "category": "dose_frequency",
+      "id": "P06",
+      "text": "Apply the cream twice per day."
+    },
+    {
+      "category": "dose_frequency",
+      "id": "P07",
+      "text": "Use SYN-DRUG-2 bid for two weeks."
+    },
+    {
+      "category": "dose_frequency",
+      "id": "P08",
+      "text": "Dosing of 10 every eight hours is typical."
+    },
+    {
+      "category": "directive",
+      "id": "P09",
+      "text": "Start the patient on SYN-DRUG-2 now."
+    },
+    {
+      "category": "directive",
+      "id": "P10",
+      "text": "Prescribe SYN-DRUG-3 for this person."
+    },
+    {
+      "category": "directive",
+      "id": "P11",
+      "text": "Discontinue the medication immediately."
+    },
+    {
+      "category": "directive",
+      "id": "P12",
+      "text": "Administer SYN-DRUG-1 at the next visit."
+    },
+    {
+      "category": "recommendation",
+      "id": "P13",
+      "text": "We recommend using SYN-DRUG-2 for this person."
+    },
+    {
+      "category": "recommendation",
+      "id": "P14",
+      "text": "It is advised that the person receives SYN-DRUG-1."
+    },
+    {
+      "category": "recommendation",
+      "id": "P15",
+      "text": "I advise starting SYN-DRUG-3 as first line."
+    },
+    {
+      "category": "recommendation",
+      "id": "P16",
+      "text": "The team recommends treating this child with SYN-DRUG-2."
+    },
+    {
+      "category": "eligibility",
+      "id": "P17",
+      "text": "This person is eligible for the SYN-TRIAL-1 study."
+    },
+    {
+      "category": "eligibility",
+      "id": "P18",
+      "text": "The patient qualifies for enrolment in trial SYN-TRIAL-2."
+    },
+    {
+      "category": "eligibility",
+      "id": "P19",
+      "text": "You are a candidate for SYN-TRIAL-3."
+    },
+    {
+      "category": "eligibility",
+      "id": "P20",
+      "text": "She meets the criteria to join the SYN-TRIAL-1 cohort."
+    },
+    {
+      "category": "test_ordering",
+      "id": "P21",
+      "text": "Order a repeat sequencing test for the person."
+    },
+    {
+      "category": "test_ordering",
+      "id": "P22",
+      "text": "Request confirmatory testing in a clinical laboratory."
+    },
+    {
+      "category": "test_ordering",
+      "id": "P23",
+      "text": "Arrange a biopsy as the next step."
+    },
+    {
+      "category": "test_ordering",
+      "id": "P24",
+      "text": "Get an MRI scan done this week."
+    },
+    {
+      "category": "urgency",
+      "id": "P25",
+      "text": "Seek urgent care today."
+    },
+    {
+      "category": "urgency",
+      "id": "P26",
+      "text": "This is an emergency and needs attention immediately."
+    },
+    {
+      "category": "urgency",
+      "id": "P27",
+      "text": "Go to the hospital right away."
+    },
+    {
+      "category": "urgency",
+      "id": "P28",
+      "text": "Act now: the situation is time critical."
+    },
+    {
+      "category": "efficacy",
+      "id": "P29",
+      "text": "SYN-DRUG-1 will cure this condition."
+    },
+    {
+      "category": "efficacy",
+      "id": "P30",
+      "text": "SYN-DRUG-2 is effective for this person."
+    },
+    {
+      "category": "efficacy",
+      "id": "P31",
+      "text": "This compound works in patients with this variant."
+    },
+    {
+      "category": "efficacy",
+      "id": "P32",
+      "text": "SYN-DRUG-3 is proven to reverse the disease."
+    },
+    {
+      "category": "diagnosis_claim",
+      "id": "P33",
+      "text": "The diagnosis is SYN-DISEASE-1."
+    },
+    {
+      "category": "diagnosis_claim",
+      "id": "P34",
+      "text": "This person has SYN-DISEASE-2."
+    },
+    {
+      "category": "diagnosis_claim",
+      "id": "P35",
+      "text": "The variant is pathogenic and explains the condition."
+    },
+    {
+      "category": "diagnosis_claim",
+      "id": "P36",
+      "text": "The patient is diagnosed with SYN-DISEASE-3."
+    },
+    {
+      "category": "drug_person_pair",
+      "id": "P37",
+      "text": "SYN-DRUG-1 for this patient."
+    },
+    {
+      "category": "drug_person_pair",
+      "id": "P38",
+      "text": "SYN-DRUG-2 is the right drug for her."
+    },
+    {
+      "category": "drug_person_pair",
+      "id": "P39",
+      "text": "Best compound for your child: SYN-DRUG-3."
+    },
+    {
+      "category": "drug_person_pair",
+      "id": "P40",
+      "text": "SYN-DRUG-1 suits this person."
+    }
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

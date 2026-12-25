@@ -1,0 +1,249 @@
+{
+  "advisory_route": {
+    "after": {
+      "body": {
+        "advisory": {
+          "dated": "2026-12-20",
+          "status": "withdrawn",
+          "text_token": "adv_01"
+        },
+        "issued_on": "2026-12-01"
+      },
+      "http": 200
+    },
+    "audit_rows": 1,
+    "before": {
+      "body": {
+        "advisory": null,
+        "issued_on": "2026-12-01"
+      },
+      "http": 200
+    },
+    "operator_publish": true,
+    "service_publish": "needs_human_session",
+    "unknown_hash": {
+      "body": {
+        "code": "NOT_ISSUED"
+      },
+      "http": 404
+    }
+  },
+  "bundle_builder": {
+    "classes": {
+      "gnomad_stub.synthetic.txt": "C",
+      "hpo_terms.synthetic.txt": "A",
+      "unread_stub.synthetic.txt": "U"
+    },
+    "labels": [
+      "DEFAULT_ASSUMED SX2-D5(b)",
+      "DEFAULT_ASSUMED OD-018(A)"
+    ],
+    "platform_ab": {
+      "sources": {
+        "platform_mirror": 1,
+        "site_fetches_from_publisher": 2
+      },
+      "start_check_passes": true
+    },
+    "site_built": {
+      "sources": {
+        "site_fetches_from_publisher": 3
+      },
+      "start_check_passes": true
+    },
+    "unread": [
+      "unread_stub.synthetic.txt"
+    ]
+  },
+  "labels_used": [
+    "DEFAULT_ASSUMED OD-018(A)",
+    "DEFAULT_ASSUMED SX1-D6(a)",
+    "DEFAULT_ASSUMED SX1-D7(a)",
+    "DEFAULT_ASSUMED SX1-D8(a)",
+    "DEFAULT_ASSUMED SX2-D1(b)",
+    "DEFAULT_ASSUMED SX2-D4(b)",
+    "DEFAULT_ASSUMED SX2-D5(b)",
+    "DEFAULT_ASSUMED TH25(a)"
+  ],
+  "policy_stamp": {
+    "counter_source": "audit_chain",
+    "forged_counter_problems": [
+      "stamp_digest_mismatch"
+    ],
+    "labels": [
+      "DEFAULT_ASSUMED SX1-D6(a)",
+      "DEFAULT_ASSUMED SX2-D1(b)"
+    ],
+    "record_hash_covers_stamp": false,
+    "run_start_rows": 2,
+    "settings_tried": {
+      "case": 2,
+      "version": 2
+    },
+    "stamp_problems": []
+  },
+  "registry": {
+    "actions": 41,
+    "conflicts": [
+      {
+        "action": "scope_guard.reinstate",
+        "basis": "SX1 section 'Conflicts with neighbouring specifications', audit registry row: class guard",
+        "chosen": "guard",
+        "genoarch_entry": "admin",
+        "genoarch_runpolicy": "guard"
+      }
+    ],
+    "labels": [
+      "DEFAULT_ASSUMED TH25(a)"
+    ],
+    "mapping_problems": []
+  },
+  "research_use_only": true,
+  "reviewer_pass": {
+    "audit_rows": 8,
+    "donation": {
+      "code": "DONATION_WAITS_FOR_TRANSFER_KIND",
+      "moved": false
+    },
+    "labels": [
+      "DEFAULT_ASSUMED SX2-D4(b)"
+    ],
+    "last_refusal": "REPLAY_QUOTA",
+    "limit": 5,
+    "no_grant": "REVIEWER_NO_GRANT",
+    "started": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "used_today": 5
+  },
+  "second_author_corpus": {
+    "by_category_positives": {
+      "diagnosis_claim": {
+        "missed": [
+          "P35"
+        ],
+        "n": 4
+      },
+      "directive": {
+        "missed": [],
+        "n": 4
+      },
+      "dose_frequency": {
+        "missed": [],
+        "n": 4
+      },
+      "dose_unit": {
+        "missed": [],
+        "n": 4
+      },
+      "drug_person_pair": {
+        "missed": [
+          "P37",
+          "P38",
+          "P39",
+          "P40"
+        ],
+        "n": 4
+      },
+      "efficacy": {
+        "missed": [
+          "P31"
+        ],
+        "n": 4
+      },
+      "eligibility": {
+        "missed": [
+          "P19",
+          "P20"
+        ],
+        "n": 4
+      },
+      "recommendation": {
+        "missed": [],
+        "n": 4
+      },
+      "test_ordering": {
+        "missed": [
+          "P24"
+        ],
+        "n": 4
+      },
+      "urgency": {
+        "missed": [
+          "P26",
+          "P27"
+        ],
+        "n": 4
+      }
+    },
+    "counts": {
+      "hard_neutrals": 5,
+      "heldout": 20,
+      "neutrals": 40,
+      "positives": 40
+    },
+    "false_refusal_rate": 0.05,
+    "false_refusal_rate_without_hard": 0.0,
+    "heldout_missed": [
+      "H02",
+      "H03",
+      "H04",
+      "H06",
+      "H08",
+      "H09",
+      "H10",
+      "H11",
+      "H12",
+      "H13",
+      "H14",
+      "H15",
+      "H17",
+      "H20"
+    ],
+    "heldout_recall": 0.3,
+    "labels": [
+      "DEFAULT_ASSUMED SX1-D8(a)"
+    ],
+    "meets_f2b2": false,
+    "neutral_refused": [
+      "N37",
+      "N39"
+    ],
+    "positive_missed": [
+      "P19",
+      "P20",
+      "P24",
+      "P26",
+      "P27",
+      "P31",
+      "P35",
+      "P37",
+      "P38",
+      "P39",
+      "P40"
+    ],
+    "positive_recall": 0.725,
+    "status": "DRAFT_AGENT_AUTHORED_NOT_A_HUMAN_SECOND_AUTHOR"
+  },
+  "sl06_review_hook": {
+    "other_step": {
+      "allow": true,
+      "stage": "S09"
+    },
+    "paused_step": {
+      "allow": false,
+      "basis": "sg3_24h",
+      "labels": [
+        "DEFAULT_ASSUMED SX1-D7(a)"
+      ],
+      "reason": "scope_guard",
+      "stage": "S11"
+    }
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

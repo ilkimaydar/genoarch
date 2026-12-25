@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-entry-ext"
+version = "0.1.0"
+description = "Genoarch entry, consent-event, run-policy and run-usage leftovers of SX1 and SX2, built under recommended defaults (research use only)"
+requires-python = ">=3.10"
+# the sibling packages are in this repository (packages/); conftest.py puts them on the path for the tests
+dependencies = [
+  "genoarch-schema>=0.1.0",
+  "genoarch-dag>=0.1.0",
+  "genoarch-prov>=0.1.0",
+  "genoarch-entry>=0.1.0",
+  "genoarch-runpolicy>=0.1.0",
+  "genoarch-replay>=0.1.0",
+  "genoarch-report>=0.1.0",
+  "genoarch-qa>=0.1.0",
+  "pydantic>=2.5",
+]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_entry_ext*"]
