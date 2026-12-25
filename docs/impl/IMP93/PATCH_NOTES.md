@@ -52,3 +52,16 @@ one test that another value changes the output.
 
 No shared file needs a change from this wave: no web file is added (so no `node --check` line), no package is added, and the new module `genoarch_report/replay.py`
 sits inside an existing package.
+
+## 8. What the integration agent should know about the changes that are applied
+
+* No golden file and no visible page sentence changed. The F08 label change is covered on the page side by one added test in `tests/js/report_view_check.mjs`: the page
+  already lists `uncalibrated` among its measured labels, and the test fails if the word is removed.
+* VER14-F09: the hand-off package already refuses the same contradicting gate (`HR-GATE-CONTRADICTS` in `genoarch_handoff_report/s05_s17.py`). The report package now
+  refuses it too (`S17-REFUSE-INPUT` at `S05/payload/gate`), so the two agree and the adapter check can stay.
+* VER14-F22: a payload key of the closed forbidden list now refuses the whole report. A read of the code (not a run) found the words `route` and `eligible` as field names
+  only in the SB5 models of `genoarch_reconcile` and in `SplicingResult` of `genoarch_mechanism_ext`; none of them is dumped into a payload by the hand-off builders for S05
+  to S08. No S04 builder exists in the hand-off package, so S04 payloads built elsewhere are UNVERIFIED. A stage that adds a field with one of the 21 words later gets a
+  refusal at `STAGE/payload`, which is the intended fail-closed behaviour.
+* S17 task 14 (`genoarch_report/replay.py`, 106 lines) is above the "about 60 changed source lines" guide. It is one new module with its own commit and its own test file and
+  changes no existing behaviour; the integration agent may drop that single commit. The README paragraph on the F08, F09 and F22 rules is a separate commit.
