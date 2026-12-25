@@ -1,0 +1,40 @@
+{
+ "_synthetic": true,
+ "_note": "SYNTHETIC fixtures for row 4e: invented genes, diseases, source terms and snapshot dates. The term vocabulary below is made up for the test; the real G2P vocabulary is read at ingest and diffed by a person (UNVERIFIED). ClinGen haploinsufficiency score 3 meaning sufficient evidence follows S09.",
+ "moi_map": { "mono": "AD", "bi": "AR", "xl_dom": "XLD", "xl_rec": "XLR", "mito": "MT" },
+ "consequence_map": { "lof": "LoF", "gof": "GoF", "dn": "DN" },
+ "hi_map": { "3": "LoF" },
+ "forbidden_producers": ["S04", "S06", "S09"],
+ "genes": [
+  { "id": "g1", "symbol": "GENE_A",
+    "records": [ { "source": "g2p_syn", "producer": "external", "disease_id": "SYN:D1", "moi_term": "mono", "consequence_term": "lof" },
+                 { "source": "clingen_dosage_syn", "producer": "4c", "hi_score": 3 } ],
+    "expect": { "moi": ["AD"], "primary_moi": "AD", "moi_state": "CONCORDANT", "mechanism": "LoF", "mechanism_set": ["LoF"], "pvs1_allowed": true, "pp3_cap": null, "abstentions": [], "rejected": [] } },
+  { "id": "g2", "symbol": "GENE_B",
+    "records": [ { "source": "g2p_syn", "producer": "external", "disease_id": "SYN:D2", "moi_term": "mono", "consequence_term": "gof" },
+                 { "source": "g2p_syn", "producer": "external", "disease_id": "SYN:D3", "moi_term": "mono", "consequence_term": "lof" } ],
+    "expect": { "moi": ["AD"], "primary_moi": "AD", "moi_state": "CONCORDANT", "mechanism": "unknown", "mechanism_set": ["GoF", "LoF"], "pvs1_allowed": true, "pp3_cap": "supporting", "abstentions": [], "rejected": [] } },
+  { "id": "g3", "symbol": "GENE_C",
+    "records": [ { "source": "g2p_syn", "producer": "external", "disease_id": "SYN:D4", "moi_term": "mono", "consequence_term": "lof" },
+                 { "source": "gencc_syn", "producer": "4c", "disease_id": "SYN:D4", "moi_term": "bi" } ],
+    "expect": { "moi": ["AD", "AR"], "primary_moi": "unknown", "moi_state": "CONFLICT", "mechanism": "LoF", "mechanism_set": ["LoF"], "pvs1_allowed": true, "pp3_cap": null, "abstentions": ["MOI_CONFLICT"], "rejected": [] } },
+  { "id": "g4", "symbol": "GENE_D", "records": [],
+    "expect": { "moi": [], "primary_moi": "unknown", "moi_state": "UNKNOWN", "mechanism": "unknown", "mechanism_set": [], "pvs1_allowed": false, "pp3_cap": null, "abstentions": ["MECHANISM_UNKNOWN"], "rejected": [] } },
+  { "id": "g5", "symbol": "GENE_E",
+    "records": [ { "source": "g2p_syn", "producer": "external", "disease_id": "SYN:D5", "moi_term": "mono", "consequence_term": "lof" },
+                 { "source": "s09_tier1_syn", "producer": "S09", "disease_id": "SYN:D5", "moi_term": "bi", "consequence_term": "gof" } ],
+    "expect": { "moi": ["AD"], "primary_moi": "AD", "moi_state": "CONCORDANT", "mechanism": "LoF", "mechanism_set": ["LoF"], "pvs1_allowed": true, "pp3_cap": null, "abstentions": [], "rejected": ["CIRCULAR_INPUT:s09_tier1_syn"] } },
+  { "id": "g6", "symbol": "GENE_F",
+    "records": [ { "source": "clingen_dosage_syn", "producer": "4c", "hi_score": 40 } ],
+    "expect": { "moi": [], "primary_moi": "unknown", "moi_state": "UNKNOWN", "mechanism": "unknown", "mechanism_set": [], "pvs1_allowed": false, "pp3_cap": null, "abstentions": ["MECHANISM_UNKNOWN"], "rejected": [] } },
+  { "id": "g7", "symbol": "GENE_G",
+    "records": [ { "source": "g2p_syn", "producer": "external", "disease_id": "SYN:D7", "moi_term": "mono_x", "consequence_term": "dn" } ],
+    "expect": { "moi": [], "primary_moi": "unknown", "moi_state": "UNKNOWN", "mechanism": "DN", "mechanism_set": ["DN"], "pvs1_allowed": false, "pp3_cap": "supporting", "abstentions": [], "rejected": [], "unmapped": ["mono_x"] } }
+ ],
+ "archives": ["2026-01-05", "2026-06-01"],
+ "asof_expect": [
+  { "as_of": "2026-03-01", "quality": "exact", "snapshot": "2026-01-05" },
+  { "as_of": "2026-06-01", "quality": "exact", "snapshot": "2026-06-01" },
+  { "as_of": "2025-12-01", "quality": "refused", "snapshot": null }
+ ]
+}

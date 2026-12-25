@@ -1,0 +1,510 @@
+{
+ "_synthetic": true,
+ "_note": "SYNTHETIC fixtures for row 4f. The point tables below are PLACEHOLDERS invented for the test; they are NOT the ClinGen SVI tables (those documents were not read: UNVERIFIED). Levels L_high, L_mid and L_low are made-up labels. Dates 2023-12-15 and 2024-09-24 are PubMed e-publication dates of Biesecker 2024 and Rowlands 2024.",
+ "placeholder_tables": {
+  "PS2": {
+   "L_high": 4,
+   "L_mid": 2,
+   "L_low": 1
+  },
+  "PM6": {
+   "L_high": 2,
+   "L_mid": 1,
+   "L_low": 0
+  },
+  "PM3": {
+   "1": 1,
+   "2": 2,
+   "3": 4
+  }
+ },
+ "rule_dates": {
+  "PS4": "2024-09-24",
+  "PP1_clingen2024": "2023-12-15"
+ },
+ "cases": [
+  {
+   "id": "f01",
+   "note": "all gates pass, level stated",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": true,
+     "segregation": "n/a"
+    }
+   },
+   "s16": {
+    "origin": "de_novo_candidate",
+    "segregation": {
+     "status": "NOT_APPLICABLE"
+    }
+   },
+   "person": {
+    "phenotype_level": "L_mid"
+   },
+   "expect": {
+    "drafts": [
+     {
+      "code": "PS2",
+      "points": 2
+     }
+    ],
+    "needs": [],
+    "blocked": []
+   }
+  },
+  {
+   "id": "f02",
+   "note": "level not stated",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": true,
+     "segregation": "n/a"
+    }
+   },
+   "s16": {
+    "origin": "de_novo_candidate",
+    "segregation": {
+     "status": "NOT_APPLICABLE"
+    }
+   },
+   "person": {},
+   "expect": {
+    "drafts": [
+     {
+      "code": "PS2",
+      "points": null
+     }
+    ],
+    "needs": [
+     "PHENOTYPE_LEVEL_MISSING"
+    ],
+    "blocked": []
+   }
+  },
+  {
+   "id": "f03",
+   "note": "permits.denovo is n/a",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": "n/a",
+     "segregation": "n/a"
+    }
+   },
+   "s16": {
+    "origin": "de_novo_candidate",
+    "segregation": {
+     "status": "NOT_APPLICABLE"
+    }
+   },
+   "person": {
+    "phenotype_level": "L_high"
+   },
+   "expect": {
+    "drafts": [],
+    "needs": [],
+    "blocked": [
+     "GATE_PERMITS"
+    ]
+   }
+  },
+  {
+   "id": "f04",
+   "note": "scoped identity failure",
+   "s02": {
+    "state": "IDENTITY_FAILURE",
+    "permits": {
+     "denovo": false,
+     "segregation": false
+    }
+   },
+   "s16": {
+    "origin": "de_novo_candidate",
+    "segregation": {
+     "status": "NOT_APPLICABLE"
+    }
+   },
+   "person": {
+    "phenotype_level": "L_high"
+   },
+   "expect": {
+    "drafts": [],
+    "needs": [],
+    "blocked": [
+     "GATE_IDENTITY"
+    ]
+   }
+  },
+  {
+   "id": "f05",
+   "note": "contamination hard abstention upstream",
+   "s02": {
+    "state": "CONTAMINATION",
+    "permits": {
+     "denovo": false,
+     "segregation": false
+    }
+   },
+   "s16": {
+    "origin": "de_novo_candidate",
+    "segregation": {
+     "status": "NOT_APPLICABLE"
+    }
+   },
+   "person": {
+    "phenotype_level": "L_high"
+   },
+   "expect": {
+    "drafts": [],
+    "needs": [],
+    "blocked": [
+     "GATE_IDENTITY"
+    ]
+   }
+  },
+  {
+   "id": "f06",
+   "note": "possible de novo gives PM6",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": true,
+     "segregation": "n/a"
+    }
+   },
+   "s16": {
+    "origin": "possible_de_novo",
+    "segregation": {
+     "status": "NOT_APPLICABLE"
+    }
+   },
+   "person": {
+    "phenotype_level": "L_high"
+   },
+   "expect": {
+    "drafts": [
+     {
+      "code": "PM6",
+      "points": 2
+     }
+    ],
+    "needs": [],
+    "blocked": []
+   }
+  },
+  {
+   "id": "f07",
+   "note": "origin undetermined",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": true,
+     "segregation": "n/a"
+    }
+   },
+   "s16": {
+    "origin": "undetermined",
+    "segregation": {
+     "status": "NOT_APPLICABLE"
+    }
+   },
+   "person": {
+    "phenotype_level": "L_high"
+   },
+   "expect": {
+    "drafts": [],
+    "needs": [
+     "PARENTAL_GENOTYPES_MISSING"
+    ],
+    "blocked": []
+   }
+  },
+  {
+   "id": "f08",
+   "note": "PM3 with trans phase and classed second allele",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": "n/a",
+     "segregation": "n/a",
+     "recessive": true
+    }
+   },
+   "s03": {
+    "model": "ar_comp_het",
+    "phase": "trans_confirmed",
+    "second_allele_class": "LP"
+   },
+   "person": {
+    "n_trans": 2
+   },
+   "expect": {
+    "drafts": [
+     {
+      "code": "PM3",
+      "points": 2
+     }
+    ],
+    "needs": [],
+    "blocked": []
+   }
+  },
+  {
+   "id": "f09",
+   "note": "PM3 with cis phase",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": "n/a",
+     "segregation": "n/a",
+     "recessive": true
+    }
+   },
+   "s03": {
+    "model": "ar_comp_het",
+    "phase": "cis",
+    "second_allele_class": "LP"
+   },
+   "person": {
+    "n_trans": 2
+   },
+   "expect": {
+    "drafts": [],
+    "needs": [],
+    "blocked": [
+     "PHASE_NOT_TRANS"
+    ]
+   }
+  },
+  {
+   "id": "f10",
+   "note": "PM3 second allele unclassified",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": "n/a",
+     "segregation": "n/a",
+     "recessive": true
+    }
+   },
+   "s03": {
+    "model": "ar_comp_het",
+    "phase": "trans_confirmed",
+    "second_allele_class": "VUS"
+   },
+   "person": {
+    "n_trans": 2
+   },
+   "expect": {
+    "drafts": [],
+    "needs": [],
+    "blocked": [
+     "SECOND_ALLELE_UNCLASSED"
+    ]
+   }
+  },
+  {
+   "id": "f11",
+   "note": "S16 PP1 passes through unchanged",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": "n/a",
+     "segregation": true
+    }
+   },
+   "s16": {
+    "origin": "inherited_maternal",
+    "segregation": {
+     "status": "OK",
+     "points": 3.2,
+     "criterion": "PP1",
+     "ruleset": "clingen-2024",
+     "pp4_coupled": true,
+     "human_confirmation_required": true
+    }
+   },
+   "person": {},
+   "expect": {
+    "drafts": [
+     {
+      "code": "PP1",
+      "points": 3.2,
+      "ruleset": "clingen-2024",
+      "pp4_coupled": true,
+      "human_confirmation_required": true
+     }
+    ],
+    "needs": [],
+    "blocked": []
+   }
+  },
+  {
+   "id": "f12",
+   "note": "de novo candidate gets no PP1 draft",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": true,
+     "segregation": true
+    }
+   },
+   "s16": {
+    "origin": "de_novo_candidate",
+    "segregation": {
+     "status": "NOT_APPLICABLE"
+    }
+   },
+   "person": {
+    "phenotype_level": "L_low"
+   },
+   "expect": {
+    "drafts": [
+     {
+      "code": "PS2",
+      "points": 1
+     }
+    ],
+    "needs": [],
+    "blocked": [],
+    "no_codes": [
+     "PP1",
+     "BS4"
+    ]
+   }
+  },
+  {
+   "id": "f13",
+   "note": "PS4 counts unconfirmed",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": "n/a",
+     "segregation": "n/a"
+    }
+   },
+   "d4": [
+    {
+     "group": "G1",
+     "count": 3,
+     "status": "unconfirmed"
+    },
+    {
+     "group": "G1",
+     "count": 5,
+     "status": "unconfirmed"
+    }
+   ],
+   "person": {},
+   "expect": {
+    "drafts": [],
+    "needs": [
+     "COUNT_UNCONFIRMED"
+    ],
+    "blocked": []
+   }
+  },
+  {
+   "id": "f14",
+   "note": "PS4 confirmed counts: cohort counted once (max within group, sum across groups)",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": "n/a",
+     "segregation": "n/a"
+    }
+   },
+   "d4": [
+    {
+     "group": "G1",
+     "count": 3,
+     "status": "confirmed"
+    },
+    {
+     "group": "G1",
+     "count": 5,
+     "status": "confirmed"
+    },
+    {
+     "group": "G2",
+     "count": 2,
+     "status": "confirmed"
+    }
+   ],
+   "person": {},
+   "expect": {
+    "drafts": [
+     {
+      "code": "PS4",
+      "count": 7,
+      "points": null
+     }
+    ],
+    "needs": [],
+    "blocked": []
+   }
+  },
+  {
+   "id": "f15",
+   "note": "PS4 before PS4-LRCalc was published",
+   "as_of": "2024-01-01",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": "n/a",
+     "segregation": "n/a"
+    }
+   },
+   "d4": [
+    {
+     "group": "G1",
+     "count": 3,
+     "status": "confirmed"
+    }
+   ],
+   "person": {},
+   "expect": {
+    "drafts": [],
+    "needs": [],
+    "blocked": [
+     "RULE_NOT_YET_PUBLISHED"
+    ]
+   }
+  },
+  {
+   "id": "f16",
+   "note": "PM3 but permits.recessive is n/a",
+   "s02": {
+    "state": "OK",
+    "permits": {
+     "denovo": "n/a",
+     "segregation": "n/a",
+     "recessive": "n/a"
+    }
+   },
+   "s03": {
+    "model": "ar_comp_het",
+    "phase": "trans_confirmed",
+    "second_allele_class": "LP"
+   },
+   "person": {
+    "n_trans": 2
+   },
+   "expect": {
+    "drafts": [],
+    "needs": [],
+    "blocked": [
+     "GATE_PERMITS"
+    ]
+   }
+  }
+ ],
+ "needs_templates": {
+  "PHENOTYPE_LEVEL_MISSING": "A de novo candidate is present, but no phenotype-match level has been stated, so no PS2 or PM6 points were drafted.",
+  "PARENTAL_GENOTYPES_MISSING": "The origin of this variant is undetermined because parental genotypes are not on file, so no PS2 or PM6 draft was made.",
+  "COUNT_UNCONFIRMED": "Case counts from the literature list are unconfirmed, so no PS4 draft was made.",
+  "PHASE_NOT_TRANS": "The two variants are not confirmed in trans, so no PM3 draft was made."
+ }
+}
