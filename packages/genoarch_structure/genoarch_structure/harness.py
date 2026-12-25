@@ -10,7 +10,6 @@ targets (they need real reference data) and it does not call the 200-variant tes
 """
 
 import json
-import socket
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -169,6 +168,8 @@ def selfcheck(directory: Path = EXAMPLES_DIR) -> list[tuple[bool, str, str, str]
 
 def _no_socket_opened(cases: list[LoadedCase]) -> bool:
     """Run every case again with socket creation made to raise; True when none of them touched a socket."""
+    import socket  # here and not at the top: importing the library must load no network module (VER16-25); only this self-check needs it
+
     original = socket.socket
     touched: list[int] = []
 
