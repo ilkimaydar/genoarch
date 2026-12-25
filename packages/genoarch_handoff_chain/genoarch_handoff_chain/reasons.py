@@ -24,7 +24,7 @@ from genoarch_schema import Abstention
 
 from .errors import HandoffRefused
 from .ids import SV_EVENT
-from .settings import DEFAULT_REASON_PICKS, ReasonPicks
+from .settings import DEFAULT_REASON_PICKS, ReasonPicks, assumed_label
 
 _TOKEN = re.compile(r"^[a-z][a-z0-9_]{1,47}$")
 MAX_DETAIL = 300
@@ -56,7 +56,7 @@ def _register(picks: ReasonPicks) -> tuple[ReasonRow, ...]:
 
     rows = [ReasonRow("S01", code, _word(reason), "genoarch_phenotyping.bridge.REASON_OF_CODE") for code, reason in S01_REASONS.items()]
     rows += [ReasonRow("S02", code, _word(reason), "genoarch_variants.abstain.A10_REASON") for code, reason in S02_REASONS.items()]
-    rows += [ReasonRow("S03", code, reason, f"{picks.label} {picks.decision} (UNVERIFIED)") for code, reason in picks.s03]
+    rows += [ReasonRow("S03", code, reason, assumed_label(picks)) for code, reason in picks.s03]
     rows += [ReasonRow("S04", code, reason, source) for code, (reason, source) in S04_CODE_REASONS.items()]
     rows += [ReasonRow("S16", code, reason, source) for code, (reason, source) in S16_CODE_REASONS.items()]
     rows += [ReasonRow("S20", code, reason, source) for code, (reason, source) in S20_CODE_REASONS.items()]

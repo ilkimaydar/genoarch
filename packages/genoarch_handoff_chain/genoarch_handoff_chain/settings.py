@@ -5,19 +5,25 @@ Nothing here is a threshold taken from a source: where a number would be needed 
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from typing import Any, Literal, Optional
 
 DEFAULT_ASSUMED = "DEFAULT_ASSUMED"
+CALLER_SET = "CALLER_SET"
 
 
 def assumed_label(policy: Any) -> str:
-    """The text that an output carries when a pick of `policy` shaped it: the object's own `label` and `decision`, then UNVERIFIED (finding VER18-010).
+    """The text that an output carries when a pick of `policy` shaped it: the object's `label` and `decision`, then UNVERIFIED (finding VER18-010).
 
-    It is the form that the reason origins of TH13 already use (`DEFAULT_ASSUMED TH13 (UNVERIFIED)`); it is read from the object, so renaming a decision or a
-    label there changes every output at once, and it never changes a value of the output it sits beside.
+    It is the form that the reason origins of TH13 use (`DEFAULT_ASSUMED TH13 (UNVERIFIED)`); it is read from the object, so renaming a decision or a label
+    there changes every output at once, and it never changes a value of the output it sits beside. The label reads `CALLER_SET` instead of `DEFAULT_ASSUMED`
+    once any pick field of the object differs from the default of its class, as in `genoarch_routing_ext` (VER22-007, VER27-006); the decision id and a
+    label that the caller set explicitly are printed as given.
     """
-    return f"{policy.label} {policy.decision} (UNVERIFIED)"
+    default = type(policy)()
+    changed = any(getattr(policy, f.name) != getattr(default, f.name) for f in fields(policy) if f.name not in ("decision", "label"))
+    label = CALLER_SET if changed and policy.label == default.label else policy.label
+    return f"{label} {policy.decision} (UNVERIFIED)"
 
 
 @dataclass(frozen=True)
@@ -106,6 +112,6 @@ DEFAULT_REASON_PICKS = ReasonPicks()
 DEFAULT_PERMIT_POLICY = PermitPolicy()
 
 __all__ = [
-    "DEFAULT_ASSUMED", "DEFAULT_FREQUENCY_POLICY", "DEFAULT_PERMIT_POLICY", "DEFAULT_REASON_PICKS", "DEFAULT_SEGREGATION_POLICY", "FrequencyFlagPolicy",
-    "PermitPolicy", "ReasonPicks", "SegregationPolicy", "assumed_label",
+    "CALLER_SET", "DEFAULT_ASSUMED", "DEFAULT_FREQUENCY_POLICY", "DEFAULT_PERMIT_POLICY", "DEFAULT_REASON_PICKS", "DEFAULT_SEGREGATION_POLICY",
+    "FrequencyFlagPolicy", "PermitPolicy", "ReasonPicks", "SegregationPolicy", "assumed_label",
 ]

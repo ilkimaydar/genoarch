@@ -32,6 +32,7 @@ from .reasons import Normalised, ReasonRow, action_token, normalise_abstention, 
 from .s03_to_s04 import S04Variants, build_s04_input, frequency_flags, s04_variants
 from .s05_inputs import PhenotypeInput, S05Build, S05Variants, build_s05_input, flatten_variants, gene_moi_for_s05, phenotype_input, s05_models
 from .settings import (
+    CALLER_SET,
     DEFAULT_ASSUMED,
     DEFAULT_FREQUENCY_POLICY,
     DEFAULT_PERMIT_POLICY,
@@ -46,7 +47,8 @@ from .settings import (
 from .vocab import BuildDecision, as_of_date, call_from_genotype, chain_build, moi_for_s05, moi_to_schema, ped_rows
 
 __all__ = [
-    "DEFAULT_ASSUMED", "DEFAULT_FREQUENCY_POLICY", "DEFAULT_PERMIT_POLICY", "DEFAULT_REASON_PICKS", "DEFAULT_SEGREGATION_POLICY", "REFUSALS", "BuildDecision",
+    "CALLER_SET", "DEFAULT_ASSUMED", "DEFAULT_FREQUENCY_POLICY", "DEFAULT_PERMIT_POLICY", "DEFAULT_REASON_PICKS", "DEFAULT_SEGREGATION_POLICY", "REFUSALS",
+    "BuildDecision",
     "DraftBatch", "EvidenceDraft", "FrequencyFlagPolicy", "HandoffRefused", "IdSplit", "Normalised", "PermitPolicy", "PermitResult", "PhenotypeInput",
     "ReasonPicks",
     "ReasonRow", "S04Variants", "S05Build", "S05IdGate", "S05Variants", "SampleMembers", "SegregationPolicy", "SvEventParts", "__version__", "action_token",

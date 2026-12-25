@@ -64,7 +64,7 @@ def test_the_label_is_read_from_the_pick_object_so_one_edit_changes_the_output()
     assert permit_gate(MODELS, ALL_GRANTED, renamed).default_assumed == ("DEFAULT_ASSUMED TH17x (UNVERIFIED)",)
     assert permit_gate(MODELS, ALL_GRANTED, PermitPolicy(label="OWNER_SET")).default_assumed == ("OWNER_SET TH17 (UNVERIFIED)",)
     jarvik = draft_from_segregation(VARIANT, load("s16_segregation.synthetic.json")["segregation"], policy=SegregationPolicy(strength_source="jarvik"))
-    assert jarvik.default_assumed == (D_S16_4,)
+    assert jarvik.default_assumed == ("CALLER_SET D-S16-4 (UNVERIFIED)",)  # VER27-006: a pick the caller changed no longer reads DEFAULT_ASSUMED
 
 
 def test_a_batch_that_no_pick_shaped_carries_no_label():
