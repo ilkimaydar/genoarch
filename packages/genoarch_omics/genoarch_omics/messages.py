@@ -132,7 +132,7 @@ _FORBIDDEN_WORDS = (
     r"prescri\w*",
     r"\d+(\.\d+)?\s?(mg|mcg|ug|ml|iu)",
 )
-FORBIDDEN =re.compile(r"\b(" + "|".join(_FORBIDDEN_WORDS) + r")\b", re.IGNORECASE)
+FORBIDDEN = re.compile(r"\b(" + "|".join(_FORBIDDEN_WORDS) + r")\b", re.IGNORECASE)
 
 
 class _Safe(dict):
