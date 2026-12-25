@@ -24,7 +24,7 @@ Permit = Union[bool, Literal["n/a", "limited"]]  # "limited" is SB1-01's amendme
 
 
 class _M(BaseModel):
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)  # a validation error names the field, never the typed value (VER11-008)
 
 
 # --- thresholds ---------------------------------------------------------------------------------------------------------------------------------
