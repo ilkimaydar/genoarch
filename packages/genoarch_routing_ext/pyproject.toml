@@ -1,0 +1,4 @@
+[project]
+name = "genoarch-routing-ext"
+version = "0.1.0"
+dependencies = ["genoarch-routing>=0.1.0", "genoarch-schema>=0.1.0", "genoarch-interop>=0.1.0", "genoarch-gov>=0.1.0", "genoarch-prov>=0.1.0", "genoarch-privacy>=0.1.0", "genoarch-report>=0.1.0", "genoarch-pedigree>=0.1.0", "pydantic>=2.5"]

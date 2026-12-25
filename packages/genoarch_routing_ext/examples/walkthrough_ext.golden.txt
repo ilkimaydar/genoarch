@@ -1,0 +1,48 @@
+SYNTHETIC, not a real person
+Research use only. Drafts and counts for a person to review; nothing is submitted, sent or fetched.
+
+[1] S08 task 2, attestation store (DEFAULT_ASSUMED D-S08-1, OD-048)
+  signed-in investigator: accepted=true, live today=true
+  api-key session: accepted=false, refusal=not_a_human_session
+
+[2] SB7-03 and SB7-04, ClinVar table draft behind the gates (SB7-D1, SB7-D2, SB7-D3 DEFAULT_ASSUMED)
+  gates: target=pass, attestation=pass, governance=pass, privacy=pass, signoffs=pass, build=pass
+  draft file ext_clinvar_draft.synthetic.tsv (4 lines), held back: SYNTHG3 3:g.3000400G>A (signoff_missing)
+  connection attempts during the build: 0, submitted: false, template terms: UNVERIFIED
+  same input, record without a level-2 attestation: DENIED (consent_missing), refusal event: true
+
+[3] SB7-06, archive checklists (no archive terms recorded as read)
+  status=SKIPPED, held=dbgap_metadata, decipher_checklist, ega_metadata, reason=terms_not_read_by_person
+
+[4] SB7-07, cohort intake for 8e (SB7-D4 DEFAULT_ASSUMED: local_single_account)
+  families in: 36 of 40, related pairs flagged: cr_000001/cr_000002 first_degree
+  genes passing the declared multiplicity step: SYNTHG1
+
+[5] SB7-09, table from an external tool (columns UNVERIFIED)
+  rows read: 6, rows rejected: gene_symbol_invalid, p_not_in_unit_interval, duplicate_gene
+  passing: SYNTHG1 (bonferroni over 18000 tested genes)
+
+[6] SB7-13, match worksheet (SB7-D6 DEFAULT_ASSUMED: fold; null of 2000 synthetic profiles)
+  m2 tier 2, percentile 86.5, similarity 1.83333, missing: none
+  m5 tier 2, percentile 86.5, similarity 1.83333, missing: none, duplicate of m2
+  m1 tier 2, percentile 58.4, similarity 1.66667, missing: none
+  m3 tier 3, percentile None, similarity None, missing: phenotype, inheritance, variant
+  m4 tier 4, percentile 41.7, similarity 1.5, missing: none
+
+[7] SB7-17, reclassification monitor (SB7-D7 DEFAULT_ASSUMED: R2)
+  pins compared: 71, 72, 73, events logged locally: 3
+  vr_mhinmbdkbjhn changes=1 flip_flop=false differs_from_signoff=true
+  vr_mgijpoojoaac changes=2 flip_flop=true differs_from_signoff=true
+
+[8] S08 task 10, notices and look budget (NO_ID_S08_10_EMAIL_PROVIDER_DPA DEFAULT_ASSUMED: channel inapp, digest per iso_week)
+  alert abstain_to_answer: fire=true, looks left 35, notice sent=false, label: Automated notice. Research use only.
+  replay mismatch: status=ABSTAINED, notice kind watch_paused
+
+[9] S08 task 11, curator worksheet (NO_ID_S08_11_CLINGEN_SOP_LICENCE DEFAULT_ASSUMED, UNVERIFIED SOP)
+  rows: 2 (genetic, context), all not_started, no points or tier computed
+
+[10] S08 task 14, withdrawal (OD-144, OD-013 DEFAULT_ASSUMED)
+  guide: DRAFT. Legal review pending (OD-013). Not reviewed by counsel or an ethics body.
+  attestation live after withdrawal: false, consent event: withdrawn on 2026-12-23
+  exp_synth_1: user_says_sent -> withdrawn by_users_word, warning: Data that were already shared may be irretrievable.
+  exp_synth_2: prepared_not_sent -> withdrawn by_users_word

@@ -1,0 +1,48 @@
+{
+  "note": "Invented labels for invented variants; not read from ClinVar.",
+  "releases": [
+    {
+      "pin": {
+        "date_quality": "release",
+        "pin_id": 71,
+        "published_at": "2026-10-02",
+        "resource": "clinvar",
+        "version_label": "2026-10-01"
+      },
+      "table": {
+        "12:g.2000300C>T": "Likely benign",
+        "3:g.3000400G>A": "Uncertain significance",
+        "7:g.1000200G>A": "Uncertain significance"
+      }
+    },
+    {
+      "pin": {
+        "date_quality": "release",
+        "pin_id": 72,
+        "published_at": "2026-11-05",
+        "resource": "clinvar",
+        "version_label": "2026-11-01"
+      },
+      "table": {
+        "12:g.2000300C>T": "Likely benign",
+        "3:g.3000400G>A": "Uncertain significance",
+        "7:g.1000200G>A": "Likely pathogenic"
+      }
+    },
+    {
+      "pin": {
+        "date_quality": "release",
+        "pin_id": 73,
+        "published_at": "2026-12-03",
+        "resource": "clinvar",
+        "version_label": "2026-12-01"
+      },
+      "table": {
+        "12:g.2000300C>T": "Likely benign",
+        "3:g.3000400G>A": "Likely benign",
+        "7:g.1000200G>A": "Uncertain significance"
+      }
+    }
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}
