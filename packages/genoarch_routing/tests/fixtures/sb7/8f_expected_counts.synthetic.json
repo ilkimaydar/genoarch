@@ -1,0 +1,71 @@
+{
+ "_label": "SYNTHETIC expected counts for the 8f ledger, worked out by hand from the case table, not by the checker's code.",
+ "overall": {
+  "solved": 5,
+  "unsolved": 6,
+  "in_progress": 3,
+  "other_final": 1,
+  "not_reported": 5
+ },
+ "case_type": {
+  "trio_exome": {
+   "solved": 3,
+   "unsolved": 5,
+   "in_progress": 1,
+   "other_final": 0,
+   "not_reported": 3
+  },
+  "singleton_exome": {
+   "solved": 1,
+   "unsolved": 1,
+   "in_progress": 0,
+   "other_final": 1,
+   "not_reported": 2
+  },
+  "trio_genome": {
+   "solved": 1,
+   "unsolved": 0,
+   "in_progress": 2,
+   "other_final": 0,
+   "not_reported": 0
+  }
+ },
+ "client_label": {
+  "client_A": {
+   "solved": 3,
+   "unsolved": 3,
+   "in_progress": 1,
+   "other_final": 1,
+   "not_reported": 3
+  },
+  "client_B": {
+   "solved": 2,
+   "unsolved": 3,
+   "in_progress": 2,
+   "other_final": 0,
+   "not_reported": 2
+  }
+ },
+ "route_solved": {
+  "step_4": 2,
+  "8c": 1,
+  "8a": 1,
+  "step_5": 1
+ },
+ "as_of_2026-11-30": {
+  "solved": 4,
+  "unsolved": 4,
+  "in_progress": 3,
+  "other_final": 0,
+  "not_reported": 9
+ },
+ "stalled_at": {
+  "S03": 4,
+  "S04": 1,
+  "S05": 10
+ },
+ "bounds": {
+  "solved_over_all": 0.25,
+  "solved_over_reported": 0.4167
+ }
+}

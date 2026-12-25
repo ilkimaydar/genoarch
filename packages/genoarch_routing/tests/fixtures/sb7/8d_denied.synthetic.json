@@ -1,0 +1,30 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SB7 row 8d. The attestation was revoked after the first build; the package is refused and nothing is written.",
+ "status": "DENIED",
+ "cascade_status": "ANSWERED",
+ "abstention": {
+  "reason": "consent_missing",
+  "detail": "No live deposit attestation is recorded for this case.",
+  "statistic": {
+   "live_attestations": 0.0
+  },
+  "next_action": "A person must record one before a package can be built.",
+  "resolves_with": "new_attestation"
+ },
+ "package": null,
+ "pins": [],
+ "knowledge_asof": null,
+ "attestation_state": {
+  "attestation_id": "att_SYN_01",
+  "attested_by": "usr_SYN_01",
+  "attested_at": "2026-12-01T10:00:00Z",
+  "scope": "repository_deposit",
+  "consent_basis": "explicit_consent",
+  "jurisdiction": "US",
+  "ethics_ref": "SYN-ETHICS-001",
+  "expires_at": "2027-06-30",
+  "revoked_at": "2026-12-10T09:30:00Z",
+  "statement_sha256": "sha256:d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+ },
+ "output_hash": "sha256:705e66970fe161c078b578fe32bebe5262c7bc7b0ce492f28f62cf6e39abcc0a"
+}

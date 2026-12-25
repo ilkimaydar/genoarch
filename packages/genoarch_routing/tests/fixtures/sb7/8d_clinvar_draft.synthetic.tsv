@@ -1,0 +1,4 @@
+# SYNTHETIC. Column names are placeholders, NOT any archive's template (template UNVERIFIED).
+row	gene_symbol	variant_hgvsg	condition_mondo	allele_origin	classification_as_signed
+1	SYNTHG1	7:g.1000200G>A	MONDO:0000001	de_novo	LP
+2	SYNTHG2	12:g.2000300C>T	MONDO:0000001	unknown	VUS
