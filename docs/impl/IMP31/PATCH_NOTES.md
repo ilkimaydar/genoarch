@@ -7,7 +7,7 @@ tests, which run from the repository root with `python -m pytest -q packages/gen
 
 Same as the note of IMP04: the root `pytest` config collects `tests/` only, and `ci.yml` and the Makefile lint `core api scripts tests packages` or a shorter list.
 
-- `Makefile` target `test`: add `$(PY) -m pytest -q packages/genoarch_entry`. The package suite takes about 4 s (436 tests) on the shared machine, with no network, browser, GPU or
+- `Makefile` target `test`: add `$(PY) -m pytest -q packages/genoarch_entry`. The package suite is 441 tests and takes a few seconds on an idle machine (about 35 s under load), with no network, browser, GPU or
   environment variable.
 - The tests live in `packages/genoarch_entry/tests/` with relative imports (`from ._helpers import ...`) and a `tests/__init__.py`. Another package that also has a `tests`
   package would clash if both were collected in one pytest run, so run each package in its own invocation, as the line above does.
@@ -48,11 +48,13 @@ compares the two when `GENOARCH_SPEC_DIR` points at the folder that holds `sf2_g
 Two differences from the SQL function are deliberate and are listed in the report: the detail-token pattern here allows no `@` or `+` and no empty value (the SQL allows
 all three; SX1 F1C-5 says token only), and the row hash is the SHA-256 of canonical JSON, not the SQL text form. Decide which side moves before the two logs are joined.
 
-## 5. Step clients, the dossier layer and the text guard
+## 5. Step clients, the dossier layer, the intake engine and the text guard
 
 - `ReplayStepClient` is SYNTHETIC. S06, S09, S11, S14 and 4c have no client yet; the real clients must meet `StepClient` (one `call(stage, ids, knowledge_asof=..., mechanism_set=...)`
   per step) and must be called only through `guarded_call`, so the outbound check and the capture cannot be skipped.
 - The 14 dossier envelopes are built here as plain dictionaries because the S15 dossier layer has no package. When S15 lands, wrap `run.dossier["envelopes"]`.
+- `genoarch_intake` (Step 19) is imported by `tests/test_intake_composition.py` only: the `enter_case` way out of a question runs the intake engine on its own SYNTHETIC example. The
+  library does not import it. If the integration agent wants a library-level hand-over (for example a question seeding a case), that is a new SX1 decision, not in section 2.
 - `tests/_helpers.py` holds a small stand-in text lint. It is not the shared output guard (SX1-17, F2b, another agent's). When that guard exists, run it over
   `genoarch_entry.texts.all_texts()` in CI and delete the stand-in.
 
