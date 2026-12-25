@@ -1,0 +1,10 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "case_id": "SYNTH-001",
+  "clinical_text": "Male infant with generalized hypotonia and global developmental delay from birth, a seizure at 4 months, and microcephaly. No hearing impairment.",
+  "hpo_terms": [{"id": "HP:0003623", "source": "user"}],
+  "as_of_date": "2026-12-23",
+  "alpha": 0.1,
+  "consent": {"send_text_to_server": false},
+  "config": {"universe": "all", "null_samples": 100, "k_max": 10}
+}
