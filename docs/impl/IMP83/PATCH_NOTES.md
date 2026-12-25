@@ -94,9 +94,12 @@ then `from genoarch_variants.coverage import assessed_region, gene_state` in `ex
 
 ## 5. Larger than a steward fix
 
-- IMP83-N01 (E2 door): the digits and hyphens of the position part of an HGVS string cannot be told from a date shape by pattern alone, so `NM_000001.1:c.1980-01-01` still passes.
-  A position grammar (offsets, intronic and UTR forms, ranges) would close it; the strict expected failure
-  `test_a_date_shape_in_the_position_part_of_an_hgvs_string_is_refused` in `packages/genoarch_annotate_ext/tests/test_egress.py` records it.
+- IMP83-N01 (E2 door), narrowed after review (VER28C-001): the position part of an HGVS string took any digits and hyphens, so a date (`NM_000001.1:c.1980-01-01`), a date without
+  hyphens, a national-number shape, a phone shape, a zero-padded record number and a date with a change all passed. The door now refuses a number with a leading zero, a second offset
+  after the first, and a run of more than 7 digits in a c, n, r or p string or of more than 9 in a g or m string (the caps are picks, UNVERIFIED). The strict expected failure is gone;
+  `test_a_date_shape_in_the_position_part_of_an_hgvs_string_is_refused`, `test_a_digit_shape_that_is_no_position_is_refused` and `test_the_digit_cap_follows_the_type_letter_at_both_edges`
+  in `packages/genoarch_annotate_ext/tests/test_egress.py` pin it. Still open: a number that is also a valid position (up to 7 digits in a c, n, r or p string, up to 9 in a g or m
+  string, a year with one offset) passes, because a pattern cannot tell it from a record number; a position grammar (a position and a change) would close that.
 - VER20-19, second half: the local companion's argument list is a deny-list of a few docker flags. An allow-list (a fixed set of options and values, anything else refused) is a
   design of its own; only the image-name part was done.
 - VER11-015 and VER11-020 (IFC04 TH05 and TH16): the build vocabulary at the S02 boundary and the S03 relabel input need an adapter or a spec edit in other packages

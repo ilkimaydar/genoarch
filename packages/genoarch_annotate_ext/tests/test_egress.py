@@ -156,14 +156,117 @@ def test_every_refusal_that_held_before_the_gene_slot_was_closed_still_holds(tex
     assert caught.value.code == "E2_NON_VARIANT_CONTENT"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="IMP83-N01: the position part of an HGVS string takes digits and hyphens, so a date shape passes; telling them apart needs a position grammar, "
-    "which is larger than a steward fix. Remove this marker when the grammar is built.",
-)
 def test_a_date_shape_in_the_position_part_of_an_hgvs_string_is_refused():
+    # IMP83-N01 was a strict expected failure here; the position part is narrowed (VER28C-001), so the marker is gone.
     with pytest.raises(EgressRefused):
         strings_only({"variants": ["NM_000001.1:c.1980-01-01"]})
+
+
+# VER28C-001 (IMP83-N01): the position part of an HGVS string is a position, not a date, a national-number shape, a phone shape or a record number. Three rules
+# sit behind the type letter: no number with a leading zero, one offset per position, and a digit cap (7 digits in a c, n, r or p string, 9 in a g or m string;
+# the caps are this package's picks, UNVERIFIED against the nomenclature). Every string below is SYNTHETIC.
+@pytest.mark.parametrize(
+    "text",
+    [
+        pytest.param("NM_000001.1:c.1980-01-01", id="a-date"),
+        pytest.param("NM_000001.1:c.19800101", id="a-date-without-hyphens"),
+        pytest.param("NM_000001.1:c.123-45-6789", id="a-national-number-shape"),
+        pytest.param("NM_000001.1:c.555-123-4567", id="a-phone-shape"),
+        pytest.param("NM_000001.1:c.0012345", id="a-zero-padded-record-number"),
+        pytest.param("NM_000001.1:c.1980-01-01A>T", id="a-date-with-a-change"),
+        pytest.param("NM_000001.1:c.1980-1-1", id="a-date-without-zero-padding"),
+        pytest.param("NM_000001.1:c.12+5+85", id="two-offsets-with-plus-signs"),
+        pytest.param("NC_000001.11:g.1980-01-01", id="a-date-in-a-genomic-string"),
+        pytest.param("NC_000001.11:g.5551234567", id="a-ten-digit-number-in-a-genomic-string"),
+    ],
+)
+def test_a_digit_shape_that_is_no_position_is_refused(text):
+    with pytest.raises(EgressRefused) as caught:
+        strings_only({"variants": [text]})
+    assert caught.value.code == "E2_NON_VARIANT_CONTENT"
+    assert text not in str(caught.value)  # the refusal repeats nothing that was typed
+
+
+@pytest.mark.parametrize(
+    "template,cap",
+    [
+        pytest.param("NM_000001.1:c.%sA>G", 7, id="c"),
+        pytest.param("NR_000001.1:n.%sA>G", 7, id="n"),
+        pytest.param("NM_000001.1:r.%sA>G", 7, id="r"),
+        pytest.param("NP_000001.1:p.Arg%sTer", 7, id="p"),
+        pytest.param("NC_000001.11:g.%sA>G", 9, id="g"),
+        pytest.param("NC_012920.1:m.%sA>G", 9, id="m"),
+    ],
+)
+def test_the_digit_cap_follows_the_type_letter_at_both_edges(template, cap):
+    digits = "12345678901"
+    assert strings_only({"variants": [template % digits[:cap]]}) == [template % digits[:cap]]
+    with pytest.raises(EgressRefused) as caught:
+        strings_only({"variants": [template % digits[: cap + 1]]})
+    assert caught.value.code == "E2_NON_VARIANT_CONTENT"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        pytest.param("NM_000001.1:c.0100A>G", id="a-zero-before-the-position"),
+        pytest.param("NM_000001.1:c.100+01A>G", id="a-zero-before-the-offset"),
+        pytest.param("NM_000001.1:c.100_0101del", id="a-zero-before-the-second-position"),
+        pytest.param("NP_000001.1:p.Arg0100Ter", id="a-zero-before-a-protein-position"),
+        pytest.param("NM_000001.1:c.100+5-3A>G", id="a-second-offset-after-the-first"),
+        pytest.param("NM_000001.1:c.5-12-1985", id="a-day-month-year-shape"),
+    ],
+)
+def test_a_leading_zero_or_a_second_offset_is_refused(text):
+    with pytest.raises(EgressRefused) as caught:
+        strings_only({"variants": [text]})
+    assert caught.value.code == "E2_NON_VARIANT_CONTENT"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        pytest.param("NM_000001.1:c.100A>G", id="c-substitution"),
+        pytest.param("NM_000001.1:c.100+5G>A", id="c-splice-site"),
+        pytest.param("NM_000001.1:c.1589-1014G>A", id="c-deep-intronic-offset"),
+        pytest.param("NM_000001.1:c.4072-1234_5155-246del", id="c-intronic-range-with-one-offset-at-each-end"),
+        pytest.param("NM_000001.1:c.100+5_100+6insAC", id="c-range-with-plus-offsets"),
+        pytest.param("NM_000001.1:c.*10A>T", id="c-three-prime-utr"),
+        pytest.param("NM_000001.1:c.-15A>G", id="c-five-prime-utr"),
+        pytest.param("NM_000001.1:c.-15+2T>C", id="c-offset-in-the-five-prime-utr"),
+        pytest.param("NM_000001.1:c.*10+5_*11-3del", id="c-utr-range-with-offsets"),
+        pytest.param("NM_000001.1:c.16_21CA[4]", id="c-repeat"),
+        pytest.param("NM_000001.1:c.100=", id="c-no-change"),
+        pytest.param("NM_000001.1:c.0A>G", id="c-a-lone-zero"),
+        pytest.param("NR_000001.1:n.100A>G", id="n-substitution"),
+        pytest.param("NP_000001.1:p.Arg123Ter", id="p-three-letter"),
+        pytest.param("NP_000001.1:p.Met1ext-5", id="p-extension-with-a-sign"),
+        pytest.param("NP_000001.1:p.Arg100Glyfs*10", id="p-frameshift"),
+        pytest.param("NC_000001.11:g.248956422A>G", id="g-nine-digits"),
+        pytest.param("NC_000002.12:g.12345678A>G", id="g-eight-digits"),
+        pytest.param("NC_000007.14:g.100000100_100000101delinsAT", id="g-range"),
+        pytest.param("NC_012920.1:m.3243A>G", id="m-substitution"),
+        pytest.param("LRG_1t1:c.100A>G", id="lrg-transcript"),
+        pytest.param("ENST00000000001.1:c.100_101delinsAT", id="ensembl-transcript"),
+    ],
+)
+def test_a_valid_position_with_one_offset_still_passes(text):
+    assert strings_only({"variants": [text]}) == [text]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        pytest.param("NM_000001.1:c.1234567", id="seven-digits-in-a-c-string"),
+        pytest.param("NM_000001.1:c.1985-12", id="a-year-with-one-offset"),
+        pytest.param("NC_000001.11:g.19800101", id="an-eight-digit-date-in-a-g-string"),
+        pytest.param("NC_012920.1:m.123456789", id="nine-digits-in-an-m-string"),
+    ],
+)
+def test_a_number_that_is_also_a_valid_position_still_passes_the_documented_limit(text):
+    # README limit of IMP83-N01: shape alone cannot tell these from a position. A position grammar (a position and a change) would;
+    # if it is built, change this test and the README together.
+    assert strings_only({"variants": [text]}) == [text]
 
 
 def test_the_refusal_message_holds_no_string_that_was_offered():
