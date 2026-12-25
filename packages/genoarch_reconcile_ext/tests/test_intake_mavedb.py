@@ -181,6 +181,12 @@ def test_lookup_classes_by_the_supplied_thresholds_and_never_guesses():
     nocal = mavedb.lookup(s.model_copy(update={"calibration": None}), "p.Arg123Cys")
     assert nocal.result == "indeterminate" and nocal.calibration_provenance is None
     assert mavedb.lookup(s, "p.Arg123Cys").source_label == "snapshot value, not a live lookup"
+    on = defaults.DEFAULT_SETTINGS.model_copy(update={"mavedb_path": "snapshot"})
+    assert (
+        mavedb.lookup(s, "p.Arg123Cys").default_assumed[0]["decision_id"] == "SB5-D6"
+        and mavedb.lookup(s, "p.Arg123Cys", on).default_assumed[0]["label"] == "CALLER_SET"
+    )
+    assert mavedb.lookup(s, "p.Gly99Asp").default_assumed[0]["label"] == "DEFAULT_ASSUMED"
 
 
 @seed(20261225)
@@ -224,3 +230,13 @@ def test_a_calibration_cannot_claim_to_be_refitted():
 def test_sets_for_gene_and_field_map():
     assert [x.set_id for x in mavedb.sets_for_gene(snap(), "SYNTHG2")] == ["SYNTH-SET-0001"] and mavedb.sets_for_gene(snap(), "OTHER") == []
     assert set(mavedb.field_map()) == set(mavedb.FIELD_MAP)
+
+
+def test_snapshot_choice_carries_the_d6_label_and_follows_the_setting():
+    a = snap(snapshot_date="2026-06-01")
+    ch, _ = mavedb.select_snapshot([a], date(2026, 12, 23))
+    refused, none = mavedb.select_snapshot([a], date(2026, 1, 1))
+    on = defaults.DEFAULT_SETTINGS.model_copy(update={"mavedb_path": "snapshot"})
+    ch_on, _ = mavedb.select_snapshot([a], date(2026, 12, 23), settings=on)
+    assert ch.default_assumed[0]["label"] == "DEFAULT_ASSUMED" and refused.default_assumed[0]["decision_id"] == "SB5-D6" and none is None
+    assert ch_on.default_assumed[0]["label"] == "CALLER_SET"

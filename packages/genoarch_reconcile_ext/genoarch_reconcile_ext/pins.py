@@ -18,6 +18,7 @@ from typing import Any, Literal, Mapping, Optional, Sequence
 from genoarch_reconcile import S05Resources
 from genoarch_reconcile.models_s05 import GeneDiseaseLink
 from genoarch_resources import ON_OR_BEFORE, NoSnapshotError, Pin, Resource, select_release
+from pydantic import Field
 
 from ._base import Short, Strict, safe_id
 from .defaults import assumed
@@ -32,7 +33,8 @@ class PinError(ValueError):
 
 
 class PinnedFile(Strict):
-    """One pinned file: resource, release label, release date and a `genoarch_resources.Pin` (path, sha256, size). Licence status is never read here."""
+    """Integration shim for the S01 and S05 pin record. One pinned file: resource, release label, release date and a `genoarch_resources.Pin` (path,
+    sha256, size). Licence status is never read here."""
 
     resource: Literal["hpo", "gencc", "mondo"]
     release: Short  # HPO release tag, GenCC download date, MONDO release (S05 section 6)
@@ -63,6 +65,7 @@ class AsofChoice(Strict):
     sha256: Optional[str] = None
     snapshot_gap_days: Optional[int] = None
     reason: Optional[Short] = None
+    default_assumed: list[dict[str, Any]] = Field(default_factory=lambda: assumed("S05-T2"))
 
 
 def _as_resource(p: PinnedFile) -> Resource:
@@ -103,7 +106,8 @@ def resource_pins(choices: Mapping[str, AsofChoice]) -> dict[str, str]:
 
 # ---------------------------------------------------------------------------------------------------------------- MONDO crosswalk
 class Crosswalk(Strict):
-    """Disease id -> MONDO id for OMIM and Orphanet ids, and the ids claimed by more than one MONDO term (kept apart, flagged `ambiguous_mapping`)."""
+    """Integration shim for the MONDO merge table of S01. Disease id -> MONDO id for OMIM and Orphanet ids, and the ids claimed by more than one MONDO
+    term (kept apart, flagged `ambiguous_mapping`)."""
 
     mapping: dict[str, str]
     ambiguous: dict[str, list[str]]

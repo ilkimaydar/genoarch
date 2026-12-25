@@ -109,6 +109,7 @@ class GuardedText(Strict):
     text: str
     verdict: Literal["CLEAR", "NEGATED_ONLY", "HIT"]
     replaced: bool
+    default_assumed: list[dict[str, Any]] = []
 
 
 def guard(text: str, window: int = NEGATION_WINDOW) -> GuardedText:
@@ -133,7 +134,7 @@ def with_vcf_ask(result: S05Result, settings: ExtSettings = DEFAULT_SETTINGS) ->
     base = result.message or ""
     if settings.append_vcf_ask and result.output.mode == "phenotype_only" and "NO_VCF_ASK_FOR_ONE" in result.flags and base:
         base = f"{base} {VCF_ASK}"
-    return guard(base)
+    return guard(base).model_copy(update={"default_assumed": assumed("S05-T10", settings)})
 
 
 # ---------------------------------------------------------------------------------------------------------------- next-evidence mapping

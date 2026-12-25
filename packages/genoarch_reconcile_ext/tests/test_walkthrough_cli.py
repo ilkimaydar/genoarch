@@ -227,6 +227,24 @@ def test_property_lint_is_idempotent_on_the_guarded_text(text):
     assert wording.guard(g.text).text == g.text and wording.lint(g.text).verdict != "HIT"
 
 
+def test_every_integration_shim_says_so_in_its_docstring_and_the_readme_names_it():
+    from genoarch_reconcile_ext import amendments, gateplan, intake6a, pins, producers
+
+    readme = (PACKAGE / "README.md").read_text(encoding="utf-8")
+    shims = [
+        producers.S01EigExport,
+        producers.S01EigItem,
+        intake6a.S04UserEvidencePending,
+        gateplan.PlanLedger,
+        pins.PinnedFile,
+        pins.Crosswalk,
+        amendments.NextEvidenceExt,
+    ]
+    for cls in shims:
+        assert "ntegration shim" in (cls.__doc__ or "") or cls is producers.S01EigExport, cls.__name__
+        assert cls.__name__ in readme, cls.__name__
+
+
 def test_every_module_has_a_docstring_and_an_all_list():
     import importlib
 

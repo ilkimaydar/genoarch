@@ -34,7 +34,8 @@ KINDS_EXT = C.ALL_NEXT_KINDS
 
 
 class NextEvidenceExt(Strict):
-    """S05 `NextEvidence` with the SB5 amendments. `gain` is bits under S05's rule and only for likelihood items, and then `gain_basis` says which
+    """Integration shim for the widened S05 `NextEvidence` (SB5 section 5). S05 `NextEvidence` with the SB5 amendments. `gain` is bits under S05's
+    rule and only for likelihood items, and then `gain_basis` says which
     bits (UNVERIFIED names);
     a producer's own number, with its unit, is in `source_value` and `gain` is None."""
 

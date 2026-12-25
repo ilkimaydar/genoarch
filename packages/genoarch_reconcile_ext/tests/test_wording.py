@@ -86,6 +86,7 @@ def test_with_vcf_ask_appends_only_for_a_phenotype_only_run_and_obeys_the_switch
     )
     on = wording.with_vcf_ask(forced)
     off = wording.with_vcf_ask(forced, defaults.DEFAULT_SETTINGS.model_copy(update={"append_vcf_ask": False}))
+    assert on.default_assumed[0]["label"] == "DEFAULT_ASSUMED" and off.default_assumed[0]["label"] == "CALLER_SET"
     assert wording.VCF_ASK in on.text and wording.VCF_ASK not in off.text and on.text.startswith("Ranked list of candidate diseases.")
     no_flag = forced.model_copy(update={"flags": []})
     assert wording.VCF_ASK not in wording.with_vcf_ask(no_flag).text

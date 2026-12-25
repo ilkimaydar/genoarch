@@ -24,7 +24,7 @@ from typing import Any, Literal, Optional
 from genoarch_resources import ON_OR_BEFORE, NoSnapshotError, Resource, select_release
 
 from ._base import SYNTHETIC_NOTICE, Id, Short, Strict
-from .defaults import DEFAULT_SETTINGS, ExtSettings, assumed_all
+from .defaults import DEFAULT_SETTINGS, ExtSettings, assumed, assumed_all
 
 FIELD_MAP = {
     "snapshot_date": "snapshot_date",
@@ -91,21 +91,25 @@ class SnapshotChoice(Strict):
     snapshot_date: Optional[date] = None
     snapshot_gap_days: Optional[int] = None
     reason: Optional[Short] = None
+    default_assumed: list[dict[str, Any]] = []
 
 
-def select_snapshot(snapshots: Sequence[Snapshot], asof: date, rule: str = ON_OR_BEFORE) -> tuple[SnapshotChoice, Optional[Snapshot]]:
+def select_snapshot(
+    snapshots: Sequence[Snapshot], asof: date, rule: str = ON_OR_BEFORE, settings: ExtSettings = DEFAULT_SETTINGS
+) -> tuple[SnapshotChoice, Optional[Snapshot]]:
     """The newest snapshot dated on or before `asof` (S05's replay rule); none, and the answer is `refused`, never a later snapshot."""
     by_id = {f"mave-{s.snapshot_date.isoformat()}": s for s in snapshots}
     resources = [
         Resource(id=k, name="score-snapshot", series="score-snapshot", release_or_version=k, release_date=s.snapshot_date, pins=()) for k, s in by_id.items()
     ]
+    labels = assumed("SB5-D6", settings)
     try:
         sel = select_release(resources, asof, rule, require_pins=False, label="score-snapshot")
     except NoSnapshotError:
-        return SnapshotChoice(mode="refused", reason="no snapshot is dated on or before the as-of date"), None
+        return SnapshotChoice(mode="refused", reason="no snapshot is dated on or before the as-of date", default_assumed=labels), None
     chosen = by_id[sel.resource.release_or_version]
     mode: Literal["exact", "approximate"] = "exact" if sel.snapshot_gap_days == 0 else "approximate"
-    return SnapshotChoice(mode=mode, snapshot_date=chosen.snapshot_date, snapshot_gap_days=sel.snapshot_gap_days), chosen
+    return SnapshotChoice(mode=mode, snapshot_date=chosen.snapshot_date, snapshot_gap_days=sel.snapshot_gap_days, default_assumed=labels), chosen
 
 
 class Gate(Strict):
@@ -131,6 +135,7 @@ class ScoreLookup(Strict):
     result: Literal["abnormal", "normal", "indeterminate", "not_in_set"]
     source_label: Short = "snapshot value, not a live lookup"
     calibration_provenance: Optional[Short] = None
+    default_assumed: list[dict[str, Any]] = []
 
 
 def classify(score: float, cal: Calibration) -> Literal["abnormal", "normal", "indeterminate"]:
@@ -141,10 +146,10 @@ def classify(score: float, cal: Calibration) -> Literal["abnormal", "normal", "i
     return "indeterminate"
 
 
-def lookup(sc: ScoreSet, variant_protein: str) -> ScoreLookup:
+def lookup(sc: ScoreSet, variant_protein: str, settings: ExtSettings = DEFAULT_SETTINGS) -> ScoreLookup:
     """The score of one protein change in a set and its class by the supplied thresholds; without thresholds the class is `indeterminate`, never guessed."""
     if variant_protein not in sc.scores:
-        return ScoreLookup(set_id=sc.set_id, variant=variant_protein, score=None, result="not_in_set")
+        return ScoreLookup(set_id=sc.set_id, variant=variant_protein, score=None, result="not_in_set", default_assumed=assumed("SB5-D6", settings))
     s = sc.scores[variant_protein]
     cal = sc.calibration
     return ScoreLookup(
@@ -153,6 +158,7 @@ def lookup(sc: ScoreSet, variant_protein: str) -> ScoreLookup:
         score=s,
         result=classify(s, cal) if cal else "indeterminate",
         calibration_provenance=cal.provenance if cal else None,
+        default_assumed=assumed("SB5-D6", settings),
     )
 
 

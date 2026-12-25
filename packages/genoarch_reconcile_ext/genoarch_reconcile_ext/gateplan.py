@@ -91,6 +91,8 @@ class PlanError(ValueError):
 
 
 class LedgerRecord(Strict):
+    """One record of the plan ledger (part of the integration shim `PlanLedger`)."""
+
     seq: int = Field(ge=1)
     kind: Literal["plan_sealed", "test_file_registered"]
     subject: Id  # the plan digest, or the name of a test file
@@ -108,7 +110,8 @@ def _record(seq: int, kind: str, subject: str, subject_digest: str, prev: str) -
 
 
 class PlanLedger(Strict):
-    """Append-only: every method returns a new ledger. Order is the sequence number, never a clock."""
+    """Integration shim for a provenance-log event (no event kind of `genoarch_prov` fits plan sealing). Append-only: every method returns a new ledger.
+    Order is the sequence number, never a clock."""
 
     records: tuple[LedgerRecord, ...] = ()
 

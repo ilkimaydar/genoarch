@@ -50,6 +50,14 @@
  "2_pins": {
   "as_of": {
    "gencc": {
+    "default_assumed": [
+     {
+      "decision_id": "S05-T2",
+      "label": "DEFAULT_ASSUMED",
+      "setting": null,
+      "value": null
+     }
+    ],
     "mode": "approximate",
     "reason": null,
     "release": "SYNTH-2026-12-01",
@@ -58,6 +66,14 @@
     "snapshot_gap_days": 22
    },
    "hpo": {
+    "default_assumed": [
+     {
+      "decision_id": "S05-T2",
+      "label": "DEFAULT_ASSUMED",
+      "setting": null,
+      "value": null
+     }
+    ],
     "mode": "approximate",
     "reason": null,
     "release": "SYNTH-2026-09-01",
@@ -66,6 +82,14 @@
     "snapshot_gap_days": 113
    },
    "mondo": {
+    "default_assumed": [
+     {
+      "decision_id": "S05-T2",
+      "label": "DEFAULT_ASSUMED",
+      "setting": null,
+      "value": null
+     }
+    ],
     "mode": "approximate",
     "reason": null,
     "release": "SYNTH-2026-11-01",
@@ -441,6 +465,14 @@
  },
  "9_snapshot": {
   "choice": {
+   "default_assumed": [
+    {
+     "decision_id": "SB5-D6",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "mavedb_path",
+     "value": "upload"
+    }
+   ],
    "mode": "approximate",
    "reason": null,
    "snapshot_date": "2026-06-01",
@@ -466,6 +498,14 @@
   },
   "lookup": {
    "calibration_provenance": "thresholds typed in by the example author, not fitted",
+   "default_assumed": [
+    {
+     "decision_id": "SB5-D6",
+     "label": "DEFAULT_ASSUMED",
+     "setting": "mavedb_path",
+     "value": "upload"
+    }
+   ],
    "result": "abnormal",
    "score": -1.2,
    "set_id": "SYNTH-SET-0001",

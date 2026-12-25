@@ -33,6 +33,7 @@ def test_resolve_asof_exact_approximate_and_refused():
     rows = [pinned("hpo", "H1", date(2026, 9, 1)), pinned("hpo", "H2", date(2026, 12, 23)), pinned("gencc", "G1", date(2026, 12, 1))]
     got = pins.resolve_asof(rows, date(2026, 12, 23))
     assert got["hpo"].mode == "exact" and got["hpo"].release == "H2" and got["hpo"].snapshot_gap_days == 0
+    assert got["mondo"].default_assumed == [{"label": "DEFAULT_ASSUMED", "decision_id": "S05-T2", "setting": None, "value": None}]
     assert got["gencc"].mode == "approximate" and got["gencc"].snapshot_gap_days == 22
     assert got["mondo"].mode == "refused" and got["mondo"].release is None and got["mondo"].reason
     early = pins.resolve_asof(rows, date(2026, 8, 1))
