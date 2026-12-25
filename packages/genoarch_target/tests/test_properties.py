@@ -2,7 +2,7 @@
 
 import pytest
 
-hypothesis = pytest.importorskip("hypothesis")
+hypothesis = pytest.importorskip("hypothesis", reason="the dev dependency hypothesis is not installed; the property tests need it")
 
 from genoarch_target.conformal import prediction_set, qhat  # noqa: E402
 from genoarch_target.modality import fit  # noqa: E402
