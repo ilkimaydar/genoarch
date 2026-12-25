@@ -198,3 +198,29 @@ def test_the_adapter_policy_says_class_c_e2_and_lists_what_is_unverified():
 def test_an_error_from_the_upstream_keeps_the_status_for_the_retry_policy():
     err = UpstreamUnavailableError("gnomad", 429, 3)
     assert err.status == 429 and err.retry_after_s == 3
+
+
+def test_provenance_events_hold_digests_and_counts_never_a_variant_string():
+    from genoarch_annotate_ext.events import Emitter
+
+    events = []
+
+    def sink(kind, **fields):
+        events.append((kind, fields))
+
+    transport = GraphqlReplayTransport(REPLAY["schema"], REPLAY["variants"])
+    time = FakeTime()
+    client = gn.GnomadClient(
+        transport,
+        clock=lambda: NOW,
+        monotonic=time.monotonic,
+        sleeper=time.sleep,
+        egress_gate_passed=True,
+        emitter=Emitter(sink, lambda: "2026-12-25T00:00:00Z", "run-1", "annotate_ext_gnomad"),
+    )
+    client.lookup(KEYS[:2], "GRCh38", None)
+    client.lookup(KEYS[:2], "GRCh38", None)
+    kinds = [kind for kind, _ in events]
+    assert kinds.count("resource_called") == 3 and kinds.count("cache_hit") == 2  # the introspection and two variants, then two cache hits
+    text = json.dumps(events, sort_keys=True)
+    assert "request_digest" in text and "request_key" not in text and not any(key in text for key in KEYS)

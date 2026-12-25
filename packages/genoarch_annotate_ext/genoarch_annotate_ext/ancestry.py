@@ -7,7 +7,7 @@ of
   self, inferred, unknown.
 * The RepresentationMap is the curated table that S03 section 4.2 names for v0: a fine ancestry label to the gnomAD group or groups that stand in for it,
 and a
-  coverage class. Its content is NOT given by the spec, so the file in `examples/` is SYNTHETIC and a real map is a curation task for a person. The names
+  coverage class. Its content is NOT given by the spec, so the file in `tests/fixtures/` is SYNTHETIC and a real map is a curation task for a person. The names
   of the
   coverage classes (`direct`, `proxy`, `none`) are this package's own (UNVERIFIED). The map matters to the frequency rule: counts cannot reveal a reference
   group that

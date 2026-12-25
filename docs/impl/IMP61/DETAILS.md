@@ -26,7 +26,7 @@ Research use only. Everything here describes SYNTHETIC fixtures and offline code
 5. `S03_examples` trio output against S03 section 5: inherited from `IMP24_report.md`; not touched here.
 6. A10 section 2.3 lists the reason `licence_forbids`; SF6 section 4.1 (2) moves it to the denial codes (said in `genoarch_dag/enums.py`), and `genoarch_schema.AbstentionReason` has seven values without it. Followed: the card for `PANEL_TERMS_REFUSED` proposes no reason and says why.
 7. SYNTHETIC contigs 91 and 92 of the SB2 examples fail `genoarch_interop.is_canonical_key` by design (canonical contigs only). The 3b lanes use contig 91 keys through the offline analyser only; the gnomAD adapter accepts canonical keys only.
-8. SB2 section 6 names no decision id for SB2-03 (flag LICENCE) and SB2-17 (flag OWNER). The stamp says `NO_DECISION_ID_IN_SPEC`.
+8. SB2 section 10 (backlog rows SB2-03 with flag LICENCE and SB2-17 with flag OWNER) names no decision id, and the "Owner decisions" list of SB2 (D1 onward) has no entry for either. The stamp says `NO_DECISION_ID_IN_SPEC`.
 
 ## 3. Decisions for the owner
 

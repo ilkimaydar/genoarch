@@ -410,7 +410,7 @@ class GnomadClient:
         self.queue.wait()
         request = adapter.build_request()
         result = adapter.parse_response(request, self.transport.send(request), retrieved_at=self._now())
-        self._emit.emit("resource_called", activity="gnomad.introspection", detail={"request_key": result.request_key, "origin": result.origin})
+        self._emit.emit("resource_called", activity="gnomad.introspection", detail={"request_digest": result.request_key, "origin": result.origin})
         missing = schema_missing(result.schema)
         self.schema_missing = tuple(missing)
         if missing:
@@ -421,14 +421,14 @@ class GnomadClient:
         """One variant: from the cache, or one queued request."""
         cached = self.cache.get(DATASET, variant_id)
         if cached is not None:
-            self._emit.emit("cache_hit", activity="gnomad.variant", detail={"request_key": cached.request_key})
+            self._emit.emit("cache_hit", activity="gnomad.variant", detail={"request_digest": cached.request_key})
             return cached
         self.ensure_schema()
         request = self._adapter.build_request(variant_id=variant_id, egress_gate_passed=self._egress_gate_passed)
         self.queue.wait()
         response = self.transport.send(request)
         result = self._adapter.parse_response(request, response, retrieved_at=self._now())
-        detail = {"request_key": result.request_key, "origin": result.origin, "found": result.found}
+        detail = {"request_digest": result.request_key, "origin": result.origin, "found": result.found}
         self._emit.emit("resource_called", activity="gnomad.variant", detail=detail)
         self.cache.put(result)
         return result
