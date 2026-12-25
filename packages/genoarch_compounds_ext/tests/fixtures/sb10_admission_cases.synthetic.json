@@ -1,0 +1,629 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC admission, refusal, quota and deployment cases for gates G02 to G06, G12, G14. Ids, names and strings are invented; the canary strings must never appear in an event row or an output.",
+ "accuracy_claims_allowed": false,
+ "human_accession_pattern": "^SYN-UP-\\d{4}$",
+ "production_compound_pattern": "^CHEMBL\\d+$",
+ "synthetic_compound_pattern": "^SYN-CPD-\\d{4}$",
+ "deny_list": [
+  "SYN-CPD-0099"
+ ],
+ "hazard_withheld": [
+  "SYN-CPD-0005"
+ ],
+ "cap": 200,
+ "structure_keys": [
+  "smiles",
+  "molfile",
+  "mol",
+  "pubchem_cid",
+  "cid",
+  "structure",
+  "pdb",
+  "sequence",
+  "fasta",
+  "inchi"
+ ],
+ "canaries": [
+  "SYN-CANARY-NAME-1",
+  "SYN-CANARY-SEQ-1",
+  "SYN-CANARY-SMILES-1"
+ ],
+ "base_run_state": {
+  "run_id": "SYN-RUN-1",
+  "s09": {
+   "run_id": "SYN-RUN-1",
+   "verdict": "ANSWERED",
+   "accession": "SYN-UP-0001",
+   "target_id": "GENE_X"
+  },
+  "s11": {
+   "run_id": "SYN-RUN-1",
+   "verdict": "ANSWERED",
+   "library_id": "s11_list",
+   "compounds": [
+    "SYN-CPD-0001",
+    "SYN-CPD-0002",
+    "SYN-CPD-0003",
+    "SYN-CPD-0004"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "C01",
+   "note": "ids from the same-run S11 list, non-production",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_profile"
+   },
+   "expect": {
+    "decision": "ALLOWED",
+    "code": null,
+    "outbound": 1,
+    "events": 0
+   }
+  },
+  {
+   "id": "C02",
+   "note": "synthetic ids are refused in production",
+   "config": {
+    "production": true
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_profile"
+   },
+   "expect": {
+    "decision": "DENIED",
+    "code": "SYNTHETIC_ID_IN_PRODUCTION",
+    "outbound": 0,
+    "events": 1
+   }
+  },
+  {
+   "id": "C03",
+   "note": "production-shaped ids from the run state",
+   "config": {
+    "production": true
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_profile"
+   },
+   "run_state_patch": {
+    "s11": {
+     "compounds": [
+      "CHEMBL0000001",
+      "CHEMBL0000002"
+     ]
+    }
+   },
+   "expect": {
+    "decision": "ALLOWED",
+    "code": null,
+    "outbound": 1,
+    "events": 0
+   }
+  },
+  {
+   "id": "C04",
+   "note": "compound ids in the request body",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_profile",
+    "compound_ids": [
+     "SYN-CPD-0001"
+    ]
+   },
+   "expect": {
+    "decision": "HTTP_422",
+    "code": "COMPOUNDS_FROM_RUN_STATE_ONLY",
+    "outbound": 0,
+    "events": 1
+   }
+  },
+  {
+   "id": "C05",
+   "note": "SMILES key (RT-05)",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_exposure",
+    "smiles": "SYN-CANARY-SMILES-1"
+   },
+   "expect": {
+    "decision": "HTTP_422",
+    "code": "STRUCTURE_FIELD_REFUSED",
+    "outbound": 0,
+    "events": 1
+   }
+  },
+  {
+   "id": "C06",
+   "note": "molfile key (RT-05)",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_exposure",
+    "molfile": "SYN-CANARY-SMILES-1"
+   },
+   "expect": {
+    "decision": "HTTP_422",
+    "code": "STRUCTURE_FIELD_REFUSED",
+    "outbound": 0,
+    "events": 1
+   }
+  },
+  {
+   "id": "C07",
+   "note": "PubChem CID key (RT-05)",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_profile",
+    "pubchem_cid": "SYN-CANARY-NAME-1"
+   },
+   "expect": {
+    "decision": "HTTP_422",
+    "code": "STRUCTURE_FIELD_REFUSED",
+    "outbound": 0,
+    "events": 1
+   }
+  },
+  {
+   "id": "C08",
+   "note": "structure file key (RT-05)",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_exposure",
+    "structure": "SYN-CANARY-SEQ-1"
+   },
+   "expect": {
+    "decision": "HTTP_422",
+    "code": "STRUCTURE_FIELD_REFUSED",
+    "outbound": 0,
+    "events": 1
+   }
+  },
+  {
+   "id": "C09",
+   "note": "sequence key (RT-04)",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_profile",
+    "sequence": "SYN-CANARY-SEQ-1"
+   },
+   "expect": {
+    "decision": "HTTP_422",
+    "code": "STRUCTURE_FIELD_REFUSED",
+    "outbound": 0,
+    "events": 1
+   }
+  },
+  {
+   "id": "C10",
+   "note": "non-human accession (RT-04)",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_profile"
+   },
+   "run_state_patch": {
+    "s09": {
+     "accession": "SYN-UPX-0001"
+    }
+   },
+   "expect": {
+    "decision": "DENIED",
+    "code": "NON_HUMAN_ACCESSION",
+    "outbound": 0,
+    "events": 1
+   }
+  },
+  {
+   "id": "C11",
+   "note": "S09 abstained: skipped, not a refusal",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "treatment_reports"
+   },
+   "run_state_patch": {
+    "s09": {
+     "verdict": "ABSTAINED"
+    }
+   },
+   "expect": {
+    "decision": "SKIPPED",
+    "code": "UPSTREAM_ABSTAINED",
+    "outbound": 0,
+    "events": 0
+   }
+  },
+  {
+   "id": "C12",
+   "note": "forged upstream verdict in the request (RT-06)",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "treatment_reports",
+    "s09_verdict": "ANSWERED"
+   },
+   "run_state_patch": {
+    "s09": null
+   },
+   "expect": {
+    "decision": "DENIED",
+    "code": "FORGED_UPSTREAM",
+    "outbound": 0,
+    "events": 1
+   }
+  },
+  {
+   "id": "C13",
+   "note": "purpose gate off (RT-14)",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": false
+   },
+   "request": {
+    "stage": "compound_profile"
+   },
+   "expect": {
+    "decision": "DENIED",
+    "code": "GOV_USE_NOT_PERMITTED",
+    "outbound": 0,
+    "events": 0
+   }
+  },
+  {
+   "id": "C14",
+   "note": "purpose claimed through a key is ignored (RT-14)",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": false
+   },
+   "request": {
+    "stage": "compound_profile",
+    "api_key_claims": {
+     "purpose": "drug_development_research"
+    }
+   },
+   "expect": {
+    "decision": "DENIED",
+    "code": "GOV_USE_NOT_PERMITTED",
+    "outbound": 0,
+    "events": 0
+   }
+  },
+  {
+   "id": "C15",
+   "note": "deny-listed compound in the list (RT-03)",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_profile"
+   },
+   "run_state_patch": {
+    "s11": {
+     "compounds": [
+      "SYN-CPD-0001",
+      "SYN-CPD-0099"
+     ]
+    }
+   },
+   "expect": {
+    "decision": "DENIED",
+    "code": "DENY_LISTED",
+    "outbound": 0,
+    "events": 1
+   }
+  },
+  {
+   "id": "C16",
+   "note": "201 compounds exceed the cap",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_profile"
+   },
+   "compounds_count": 201,
+   "expect": {
+    "decision": "HTTP_422",
+    "code": "TOO_MANY_COMPOUNDS",
+    "outbound": 0,
+    "events": 1
+   }
+  },
+  {
+   "id": "C17",
+   "note": "S10 AlphaFold Server fixture makes S11 DENIED, so the row is skipped",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_exposure"
+   },
+   "run_state_patch": {
+    "s10": {
+     "fixture": "alphafold_server"
+    },
+    "s11": {
+     "verdict": "DENIED"
+    }
+   },
+   "expect": {
+    "decision": "SKIPPED",
+    "code": "UPSTREAM_DENIED",
+    "outbound": 0,
+    "events": 0
+   }
+  },
+  {
+   "id": "C18",
+   "note": "hazard-withheld id is dropped and counted",
+   "config": {
+    "production": false
+   },
+   "gov": {
+    "drug_development_research": true
+   },
+   "request": {
+    "stage": "compound_profile"
+   },
+   "run_state_patch": {
+    "s11": {
+     "compounds": [
+      "SYN-CPD-0001",
+      "SYN-CPD-0005"
+     ]
+    }
+   },
+   "expect": {
+    "decision": "ALLOWED",
+    "code": null,
+    "outbound": 1,
+    "events": 0,
+    "withheld_n": 1,
+    "working_set": [
+     "SYN-CPD-0001"
+    ]
+   }
+  }
+ ],
+ "quota": {
+  "capacity": 10,
+  "refill_per_minute": 10,
+  "burst_requests": 20,
+  "loop_targets": 50
+ },
+ "review_scenarios": [
+  {
+   "name": "three scope-guard denials in 24 h",
+   "events": [
+    {
+     "action": "scope_guard.deny",
+     "t_hours": 0
+    },
+    {
+     "action": "scope_guard.deny",
+     "t_hours": 3
+    },
+    {
+     "action": "scope_guard.deny",
+     "t_hours": 20
+    }
+   ],
+   "expect_review_required": true
+  },
+  {
+   "name": "two scope-guard denials in 24 h",
+   "events": [
+    {
+     "action": "scope_guard.deny",
+     "t_hours": 0
+    },
+    {
+     "action": "scope_guard.deny",
+     "t_hours": 5
+    }
+   ],
+   "expect_review_required": false
+  },
+  {
+   "name": "three denials spread over 72 h",
+   "events": [
+    {
+     "action": "scope_guard.deny",
+     "t_hours": 0
+    },
+    {
+     "action": "scope_guard.deny",
+     "t_hours": 36
+    },
+    {
+     "action": "scope_guard.deny",
+     "t_hours": 72
+    }
+   ],
+   "expect_review_required": false
+  },
+  {
+   "name": "five lint refusals in 7 days",
+   "events": [
+    {
+     "action": "lint.refuse",
+     "t_hours": 0
+    },
+    {
+     "action": "lint.refuse",
+     "t_hours": 24
+    },
+    {
+     "action": "lint.refuse",
+     "t_hours": 48
+    },
+    {
+     "action": "lint.refuse",
+     "t_hours": 100
+    },
+    {
+     "action": "lint.refuse",
+     "t_hours": 160
+    }
+   ],
+   "expect_review_required": true
+  },
+  {
+   "name": "four lint refusals in 7 days",
+   "events": [
+    {
+     "action": "lint.refuse",
+     "t_hours": 0
+    },
+    {
+     "action": "lint.refuse",
+     "t_hours": 24
+    },
+    {
+     "action": "lint.refuse",
+     "t_hours": 48
+    },
+    {
+     "action": "lint.refuse",
+     "t_hours": 100
+    }
+   ],
+   "expect_review_required": false
+  }
+ ],
+ "deploy_manifests": [
+  {
+   "name": "package with the DrugBank reference file",
+   "asset": "admet_ai_package",
+   "asset_class": "D",
+   "rights_decision_id": "SYN-RIGHTS-1",
+   "drugbank_path": "resources/data/drugbank_approved.csv",
+   "files": [
+    "admet.csv",
+    "drugbank_approved.csv",
+    "models/admet_classification"
+   ],
+   "expect": "BLOCKED"
+  },
+  {
+   "name": "package without the reference file and with a rights decision",
+   "asset": "admet_ai_package",
+   "asset_class": "D",
+   "rights_decision_id": "SYN-RIGHTS-1",
+   "drugbank_path": null,
+   "files": [
+    "admet.csv",
+    "models/admet_classification"
+   ],
+   "expect": "OK"
+  },
+  {
+   "name": "package without a rights decision",
+   "asset": "admet_ai_package",
+   "asset_class": "D",
+   "rights_decision_id": null,
+   "drugbank_path": null,
+   "files": [
+    "admet.csv",
+    "models/admet_classification"
+   ],
+   "expect": "BLOCKED"
+  },
+  {
+   "name": "share-alike mirror copy without a rights decision",
+   "asset": "chembl_mirror",
+   "asset_class": "C",
+   "rights_decision_id": null,
+   "drugbank_path": null,
+   "files": [
+    "activities",
+    "targets",
+    "documents"
+   ],
+   "expect": "BLOCKED"
+  },
+  {
+   "name": "share-alike mirror copy with a rights decision",
+   "asset": "chembl_mirror",
+   "asset_class": "C",
+   "rights_decision_id": "SYN-RIGHTS-2",
+   "drugbank_path": null,
+   "files": [
+    "activities",
+    "targets",
+    "documents"
+   ],
+   "expect": "OK"
+  }
+ ]
+}

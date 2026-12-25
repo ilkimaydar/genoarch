@@ -1,0 +1,6 @@
+SYNTHETIC, not a real person
+Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause. Exposure statements come from labels, measured values or models. They do not show benefit or safety in any person, and not stated does not mean a compound cannot reach the tissue.
+SYN-CPD-0001: A US label states that this compound reaches the brain or cerebrospinal fluid.
+SYN-CPD-0002: A model predicts limited brain entry for this compound. This is a prediction, not a measurement.
+SYN-CPD-0003: No source checked states whether this compound reaches the brain.
+SYN-CPD-0004: A measured brain-exposure value exists in ChEMBL; this platform does not classify it.

@@ -1,0 +1,162 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC test strings for the SB10 examples. Not production text: the real strings belong in the fixed-string registry of task SB10-01. No case data.",
+ "accuracy_claims_allowed": false,
+ "version": "sb10-templates-0.1",
+ "notices": {
+  "treatment_reports": "Research use only; not a treatment recommendation. These are published reports, not suggestions. They are ordered by study design and size, never by outcome, and every extracted field is unconfirmed.",
+  "compound_profile": "Research use only; not a treatment recommendation. These are evidence records, not suggestions. A blank means nothing was found in the sources listed; it does not show that a compound is selective.",
+  "compound_exposure_12a": "Research use only; not a treatment recommendation. These are calculated or predicted values, labelled as such; they are not measurements and not suggestions.",
+  "compound_exposure_14a_addendum": "Exposure statements come from labels, measured values or models. They do not show benefit or safety in any person, and not stated does not mean a compound cannot reach the tissue."
+ },
+ "s14_notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause.",
+ "messages": {
+  "NO_TREATMENT_REPORTS_FOUND": "No published report of a treatment attempt was found for {symbol} and {disease} in {sources} as of {date}. This does not show that none was made: failures often go unpublished. Research use only; not a treatment recommendation.",
+  "EXTRACTION_NOT_VALIDATED": "{n} reports were found for {symbol} and {disease}, but the field {field} is left blank: it has not been shown to be read reliably (lower bound {lb} on {m} labelled records; {min} needed). Research use only; not a treatment recommendation.",
+  "AMBIGUOUS_GENE_SYMBOL": "The symbol {symbol} also names other things in the literature, so no reports were listed. A disease term would resolve this. Research use only.",
+  "NO_MEASURED_PROFILE": "No measured activity of {compound} against a protein other than {symbol} was found in {sources} as of {date}. This does not show that it binds nothing else or that it is selective. Research use only.",
+  "NOT_ASSESSED_LICENCE": "Not assessed: ChEMBL-derived rows. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+  "ADMET_OUT_OF_DOMAIN": "{compound} was not assessed for {endpoint}: its closest training compound has similarity {sim}, and for that range the audit {reason}. A number would be a guess. Research use only.",
+  "ADMET_ENDPOINT_NOT_AUDITED": "No predicted {endpoint} is shown: the model has not passed this platform's audit on unseen compounds ({status}). Label and measured sources come first. Research use only."
+ },
+ "statements": {
+  "FEWER_THAN_THREE": "Fewer than three {items} were found. They are shown as records. They are not a ranking and not a treatment recommendation."
+ },
+ "gap_row": "Not assessed: {source}. {reason}. This is a gap in what was checked, not a finding.",
+ "gap_sources": {
+  "label_pk": "US label pharmacokinetics text",
+  "measured_exposure": "ChEMBL measured exposure rows",
+  "calculated_properties": "ChEMBL calculated properties",
+  "predicted_bbb": "predicted blood-brain barrier class"
+ },
+ "gap_reasons": {
+  "no_us_label": "No US label was found for this compound",
+  "no_historical_release": "No version dated at or before the chosen date is available",
+  "share_alike_panel_off": "The share-alike panel is off",
+  "no_measured_row": "No measured brain-exposure row was found",
+  "endpoint_not_audited": "The model has not passed the platform audit",
+  "out_of_domain": "The compound is too far from the audited training range",
+  "tissue_not_supported": "Only brain is supported in this version",
+  "lane_off": "The prediction lane is off"
+ },
+ "direction_text": {
+  "reach_stated": "A US label states that this compound reaches the brain or cerebrospinal fluid.",
+  "limited_stated": "A US label states limited entry of this compound into the brain.",
+  "mixed_stated": "US labels disagree on whether this compound reaches the brain.",
+  "measured_unclassified": "A measured brain-exposure value exists in ChEMBL; this platform does not classify it.",
+  "predicted_reach": "A model predicts brain entry for this compound. This is a prediction, not a measurement.",
+  "predicted_limited": "A model predicts limited brain entry for this compound. This is a prediction, not a measurement.",
+  "not_stated": "No source checked states whether this compound reaches the brain."
+ },
+ "lay_fragments": {
+  "design": {
+   "randomized_trial": "A randomized trial",
+   "nonrandomized_trial": "A non-randomized trial",
+   "n_of_1_trial": "An N-of-1 trial",
+   "cohort_or_series": "A cohort or case series",
+   "case_report": "A case report",
+   "other": "Another report type",
+   "unclassified": "A report of unclassified design"
+  },
+  "size_band": {
+   "n1": "one person",
+   "n2_9": "2 to 9 people",
+   "n10_49": "10 to 49 people",
+   "n50_plus": "50 or more people",
+   "not_stated": "size not stated"
+  },
+  "outcome": {
+   "improvement_reported": "the authors report improvement",
+   "no_improvement_reported": "the authors report no improvement",
+   "worsening_reported": "the authors report worsening",
+   "mixed": "the authors report mixed results"
+  }
+ },
+ "never_imply": [
+  "No flag means the compound is safe or cleared.",
+  "A flag predicts harm to a patient or tells anyone to do or avoid anything.",
+  "Report counts are incidence, risk, cause or severity.",
+  "One subject is safer than another, or any composite number.",
+  "A population finding is the chance for this subject.",
+  "A one-direction flag concerns the other direction.",
+  "Not assessed means no liability.",
+  "A label or measured statement about a tissue shows that the compound works there or is safe.",
+  "Not stated means the compound cannot reach the tissue."
+ ],
+ "never_imply_note": "Items 1 to 7 restate S14 section 5; items 8 and 9 are added by SB10. The list is documentation for the lint of rendered text and is not itself rendered.",
+ "a10_reason": {
+  "NO_TREATMENT_REPORTS_FOUND": "no_evidence_found",
+  "EXTRACTION_NOT_VALIDATED": "below_threshold",
+  "AMBIGUOUS_GENE_SYMBOL": "ambiguous_mapping",
+  "NO_MEASURED_PROFILE": "no_evidence_found",
+  "NOT_ASSESSED_LICENCE": "licence_forbids",
+  "ADMET_OUT_OF_DOMAIN": "input_out_of_domain",
+  "ADMET_ENDPOINT_NOT_AUDITED": "below_threshold"
+ },
+ "resolves_with_by_code": {
+  "NO_TREATMENT_REPORTS_FOUND": [
+   "published_report",
+   "disease_term"
+  ],
+  "EXTRACTION_NOT_VALIDATED": [
+   "audit_pass",
+   "human_review_of_records"
+  ],
+  "AMBIGUOUS_GENE_SYMBOL": [
+   "disease_term"
+  ],
+  "NO_MEASURED_PROFILE": [
+   "published_measurement",
+   "user_assay_table"
+  ],
+  "NOT_ASSESSED_LICENCE": [
+   "source_enabled"
+  ],
+  "ADMET_OUT_OF_DOMAIN": [
+   "published_measurement",
+   "user_assay_table",
+   "label_statement"
+  ],
+  "ADMET_ENDPOINT_NOT_AUDITED": [
+   "audit_pass",
+   "label_statement",
+   "published_measurement"
+  ]
+ },
+ "resolves_with_kinds": [
+  "published_report",
+  "published_measurement",
+  "label_statement",
+  "user_assay_table",
+  "human_review_of_records",
+  "source_enabled",
+  "audit_pass",
+  "disease_term"
+ ],
+ "stage_template_keys": {
+  "treatment_reports": [
+   "notices.treatment_reports",
+   "messages.NO_TREATMENT_REPORTS_FOUND",
+   "messages.EXTRACTION_NOT_VALIDATED",
+   "messages.AMBIGUOUS_GENE_SYMBOL",
+   "statements.FEWER_THAN_THREE"
+  ],
+  "compound_profile": [
+   "notices.compound_profile",
+   "messages.NO_MEASURED_PROFILE",
+   "messages.NOT_ASSESSED_LICENCE",
+   "gap_row"
+  ],
+  "compound_exposure": [
+   "notices.compound_exposure_12a",
+   "notices.compound_exposure_14a_addendum",
+   "messages.ADMET_OUT_OF_DOMAIN",
+   "messages.ADMET_ENDPOINT_NOT_AUDITED",
+   "statements.FEWER_THAN_THREE",
+   "gap_row",
+   "direction_text.reach_stated",
+   "direction_text.predicted_limited",
+   "direction_text.not_stated"
+  ]
+ }
+}

@@ -1,0 +1,303 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC input for the 12b worked example. Targets, documents, compounds and values are invented; they mimic the shapes of ChEMBL activity, target and document tables only.",
+ "accuracy_claims_allowed": false,
+ "release_pin": "SYN-CHEMBL-RELEASE-1",
+ "index_target": {
+  "uniprot": "SYN-UP-0001",
+  "symbol": "GENE_X"
+ },
+ "targets": {
+  "SYN-TGT-01": {
+   "uniprot": "SYN-UP-0001",
+   "symbol": "GENE_X",
+   "organism": "Homo sapiens",
+   "type": "SINGLE PROTEIN"
+  },
+  "SYN-TGT-01b": {
+   "uniprot": "SYN-UP-0001",
+   "symbol": "GENE_X",
+   "organism": "Homo sapiens",
+   "type": "SINGLE PROTEIN"
+  },
+  "SYN-TGT-02": {
+   "uniprot": "SYN-UP-0002",
+   "symbol": "TGT_B",
+   "organism": "Homo sapiens",
+   "type": "SINGLE PROTEIN"
+  },
+  "SYN-TGT-03": {
+   "uniprot": "SYN-UP-0003",
+   "symbol": "TGT_C",
+   "organism": "Homo sapiens",
+   "type": "SINGLE PROTEIN"
+  },
+  "SYN-TGT-04": {
+   "uniprot": "SYN-UP-0004",
+   "symbol": "TGT_D",
+   "organism": "Homo sapiens",
+   "type": "SINGLE PROTEIN"
+  },
+  "SYN-TGT-05": {
+   "uniprot": "SYN-UP-0005",
+   "symbol": "TGT_E",
+   "organism": "Rattus norvegicus",
+   "type": "SINGLE PROTEIN"
+  },
+  "SYN-TGT-06": {
+   "uniprot": null,
+   "symbol": "CELLLINE_Y",
+   "organism": "Homo sapiens",
+   "type": "CELL-LINE"
+  },
+  "SYN-TGT-07": {
+   "uniprot": null,
+   "symbol": "UNCHECKED_Z",
+   "organism": "Homo sapiens",
+   "type": "UNCHECKED"
+  },
+  "SYN-TGT-08": {
+   "uniprot": null,
+   "symbol": "FAMILY_F",
+   "organism": "Homo sapiens",
+   "type": "PROTEIN FAMILY"
+  },
+  "SYN-TGT-09": {
+   "uniprot": "SYN-UP-0009",
+   "symbol": "TGT_G",
+   "organism": "Mus musculus",
+   "type": "SINGLE PROTEIN"
+  }
+ },
+ "documents": {
+  "D1": {
+   "year": 2015
+  },
+  "D2": {
+   "year": 2017
+  },
+  "D3": {
+   "year": 2019
+  },
+  "D4": {
+   "year": 2020
+  },
+  "D5": {
+   "year": 2022
+  },
+  "D6": {
+   "year": 2018
+  },
+  "D7": {
+   "year": 2021
+  }
+ },
+ "activities": {
+  "SYN-CPD-0001": [
+   {
+    "row": "A01",
+    "target": "SYN-TGT-01",
+    "doc": "D1",
+    "type": "Ki",
+    "relation": "=",
+    "value_nM": 20,
+    "pchembl": 7.7,
+    "format": "binding"
+   },
+   {
+    "row": "A02",
+    "target": "SYN-TGT-01",
+    "doc": "D2",
+    "type": "Ki",
+    "relation": "=",
+    "value_nM": 10,
+    "pchembl": 8.0,
+    "format": "binding"
+   },
+   {
+    "row": "A03",
+    "target": "SYN-TGT-01b",
+    "doc": "D5",
+    "type": "Ki",
+    "relation": "=",
+    "value_nM": 40,
+    "pchembl": 7.4,
+    "format": "binding"
+   },
+   {
+    "row": "A04",
+    "target": "SYN-TGT-01",
+    "doc": "D3",
+    "type": "IC50",
+    "relation": "=",
+    "value_nM": 100,
+    "pchembl": 7.0,
+    "format": "enzymatic"
+   },
+   {
+    "row": "A05",
+    "target": "SYN-TGT-02",
+    "doc": "D1",
+    "type": "Ki",
+    "relation": "=",
+    "value_nM": 400,
+    "pchembl": 6.4,
+    "format": "binding"
+   },
+   {
+    "row": "A06",
+    "target": "SYN-TGT-02",
+    "doc": "D6",
+    "type": "Ki",
+    "relation": "=",
+    "value_nM": 800,
+    "pchembl": 6.1,
+    "format": "binding"
+   },
+   {
+    "row": "A07",
+    "target": "SYN-TGT-03",
+    "doc": "D4",
+    "type": "IC50",
+    "relation": ">",
+    "value_nM": 10000,
+    "pchembl": null,
+    "format": "enzymatic"
+   },
+   {
+    "row": "A08",
+    "target": "SYN-TGT-03",
+    "doc": "D7",
+    "type": "IC50",
+    "relation": ">",
+    "value_nM": 30000,
+    "pchembl": null,
+    "format": "cell-based"
+   },
+   {
+    "row": "A09",
+    "target": "SYN-TGT-04",
+    "doc": "D5",
+    "type": "IC50",
+    "relation": "=",
+    "value_nM": 200,
+    "pchembl": 6.7,
+    "format": "enzymatic",
+    "variant": "SYN-VAR-1"
+   },
+   {
+    "row": "A10",
+    "target": "SYN-TGT-05",
+    "doc": "D2",
+    "type": "Ki",
+    "relation": "=",
+    "value_nM": 50,
+    "pchembl": 7.3,
+    "format": "binding"
+   },
+   {
+    "row": "A11",
+    "target": "SYN-TGT-09",
+    "doc": "D3",
+    "type": "IC50",
+    "relation": "=",
+    "value_nM": 80,
+    "pchembl": 7.1,
+    "format": "enzymatic"
+   },
+   {
+    "row": "A12",
+    "target": "SYN-TGT-06",
+    "doc": "D4",
+    "type": "IC50",
+    "relation": "=",
+    "value_nM": 500,
+    "pchembl": 6.3,
+    "format": "cell-based"
+   },
+   {
+    "row": "A13",
+    "target": "SYN-TGT-07",
+    "doc": "D4",
+    "type": "IC50",
+    "relation": "=",
+    "value_nM": 900,
+    "pchembl": 6.05,
+    "format": "enzymatic"
+   },
+   {
+    "row": "A14",
+    "target": "SYN-TGT-08",
+    "doc": "D3",
+    "type": "IC50",
+    "relation": "=",
+    "value_nM": 1000,
+    "pchembl": 6.0,
+    "format": "enzymatic"
+   },
+   {
+    "row": "A15",
+    "target": "SYN-TGT-02",
+    "doc": "D5",
+    "type": "Ki",
+    "relation": "=",
+    "value_nM": 1,
+    "pchembl": 9.0,
+    "format": "binding",
+    "validity": "Potential transcription error"
+   },
+   {
+    "row": "A16",
+    "target": "SYN-TGT-01",
+    "doc": "D2",
+    "type": "Ki",
+    "relation": "=",
+    "value_nM": 10,
+    "pchembl": 8.0,
+    "format": "binding",
+    "dup": 1
+   },
+   {
+    "row": "A17",
+    "target": "SYN-TGT-02",
+    "doc": "D1",
+    "type": "Ki",
+    "relation": "=",
+    "value_nM": 400,
+    "pchembl": 6.4,
+    "format": "binding",
+    "dup": 1
+   }
+  ],
+  "SYN-CPD-0003": [
+   {
+    "row": "B01",
+    "target": "SYN-TGT-01",
+    "doc": "D2",
+    "type": "Ki",
+    "relation": "=",
+    "value_nM": 10,
+    "pchembl": 8.0,
+    "format": "binding"
+   },
+   {
+    "row": "B02",
+    "target": "SYN-TGT-06",
+    "doc": "D3",
+    "type": "IC50",
+    "relation": "=",
+    "value_nM": 700,
+    "pchembl": 6.15,
+    "format": "cell-based"
+   }
+  ]
+ },
+ "scenarios": {
+  "asof": {
+   "date": "2016-12-31"
+  },
+  "lane_off": {
+   "share_alike_panel": false
+  }
+ }
+}

@@ -1,0 +1,274 @@
+{
+ "output": {
+  "asof": {
+   "mode": "none"
+  },
+  "compounds": [
+   {
+    "compound": {
+     "parent_chembl": "SYN-CPD-0001"
+    },
+    "coverage": [
+     {
+      "source": "label_pk",
+      "status": "ASSESSED"
+     },
+     {
+      "message": "Not assessed: ChEMBL measured exposure rows. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+      "reason": "share_alike_panel_off",
+      "source": "measured_exposure",
+      "status": "NOT_ASSESSED_LICENCE"
+     },
+     {
+      "message": "Not assessed: ChEMBL calculated properties. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+      "reason": "share_alike_panel_off",
+      "source": "calculated_properties",
+      "status": "NOT_ASSESSED_LICENCE"
+     },
+     {
+      "reason": "higher_rung_answered",
+      "source": "predicted_bbb",
+      "status": "NOT_APPLICABLE"
+     }
+    ],
+    "exposure": {
+     "basis": "label",
+     "direction": "reach_stated",
+     "label": {
+      "conflict": false,
+      "n_labels": 2,
+      "statements": [
+       {
+        "class": "csf_level_stated",
+        "effective_time": "2024-03-01",
+        "offset": [
+         21,
+         115
+        ],
+        "section": "pharmacokinetics",
+        "set_id": "SYN-SET-0001A",
+        "species": "human"
+       },
+       {
+        "class": "crosses_stated",
+        "effective_time": "2024-03-01",
+        "offset": [
+         116,
+         157
+        ],
+        "section": "pharmacokinetics",
+        "set_id": "SYN-SET-0001A",
+        "species": "unstated"
+       },
+       {
+        "class": "csf_level_stated",
+        "effective_time": "2025-01-15",
+        "offset": [
+         0,
+         82
+        ],
+        "section": "pharmacokinetics",
+        "set_id": "SYN-SET-0001B",
+        "species": "human"
+       },
+       {
+        "class": "limited_penetration_stated",
+        "effective_time": "2025-01-15",
+        "offset": [
+         83,
+         147
+        ],
+        "section": "pharmacokinetics",
+        "set_id": "SYN-SET-0001B",
+        "species": "animal"
+       }
+      ]
+     },
+     "tissue": "brain"
+    },
+    "flags": [],
+    "status": "COMPLETED"
+   },
+   {
+    "compound": {
+     "parent_chembl": "SYN-CPD-0002"
+    },
+    "coverage": [
+     {
+      "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+      "reason": "no_us_label",
+      "source": "label_pk",
+      "status": "NOT_ASSESSABLE"
+     },
+     {
+      "message": "Not assessed: ChEMBL measured exposure rows. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+      "reason": "share_alike_panel_off",
+      "source": "measured_exposure",
+      "status": "NOT_ASSESSED_LICENCE"
+     },
+     {
+      "message": "Not assessed: ChEMBL calculated properties. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+      "reason": "share_alike_panel_off",
+      "source": "calculated_properties",
+      "status": "NOT_ASSESSED_LICENCE"
+     },
+     {
+      "message": "Not assessed: predicted blood-brain barrier class. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+      "reason": "share_alike_panel_off",
+      "source": "predicted_bbb",
+      "status": "NOT_ASSESSED_LICENCE"
+     }
+    ],
+    "exposure": {
+     "basis": "none",
+     "direction": "not_stated",
+     "tissue": "brain"
+    },
+    "flags": [],
+    "status": "COMPLETED"
+   },
+   {
+    "compound": {
+     "parent_chembl": "SYN-CPD-0003"
+    },
+    "coverage": [
+     {
+      "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+      "reason": "no_us_label",
+      "source": "label_pk",
+      "status": "NOT_ASSESSABLE"
+     },
+     {
+      "message": "Not assessed: ChEMBL measured exposure rows. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+      "reason": "share_alike_panel_off",
+      "source": "measured_exposure",
+      "status": "NOT_ASSESSED_LICENCE"
+     },
+     {
+      "message": "Not assessed: ChEMBL calculated properties. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+      "reason": "share_alike_panel_off",
+      "source": "calculated_properties",
+      "status": "NOT_ASSESSED_LICENCE"
+     },
+     {
+      "message": "Not assessed: predicted blood-brain barrier class. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+      "reason": "share_alike_panel_off",
+      "source": "predicted_bbb",
+      "status": "NOT_ASSESSED_LICENCE"
+     }
+    ],
+    "exposure": {
+     "basis": "none",
+     "direction": "not_stated",
+     "tissue": "brain"
+    },
+    "flags": [],
+    "status": "COMPLETED"
+   },
+   {
+    "compound": {
+     "parent_chembl": "SYN-CPD-0004"
+    },
+    "coverage": [
+     {
+      "source": "label_pk",
+      "status": "ASSESSED"
+     },
+     {
+      "message": "Not assessed: ChEMBL measured exposure rows. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+      "reason": "share_alike_panel_off",
+      "source": "measured_exposure",
+      "status": "NOT_ASSESSED_LICENCE"
+     },
+     {
+      "message": "Not assessed: ChEMBL calculated properties. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+      "reason": "share_alike_panel_off",
+      "source": "calculated_properties",
+      "status": "NOT_ASSESSED_LICENCE"
+     },
+     {
+      "message": "Not assessed: predicted blood-brain barrier class. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+      "reason": "share_alike_panel_off",
+      "source": "predicted_bbb",
+      "status": "NOT_ASSESSED_LICENCE"
+     }
+    ],
+    "exposure": {
+     "basis": "none",
+     "direction": "not_stated",
+     "label": {
+      "conflict": false,
+      "n_labels": 1,
+      "statements": []
+     },
+     "tissue": "brain"
+    },
+    "flags": [],
+    "status": "COMPLETED"
+   }
+  ],
+  "default_assumed": [
+   {
+    "assumed": "panel off; 12b returns NOT_ASSESSED_LICENCE",
+    "decision_id": "OD-017",
+    "label": "DEFAULT_ASSUMED"
+   },
+   {
+    "assumed": "off: lane reads OFF_LICENCE and the empty result is NOT_ASSESSED_LICENCE",
+    "decision_id": "S11-D1",
+    "label": "DEFAULT_ASSUMED"
+   },
+   {
+    "assumed": "(a) one engine, two views, 12a after 14a",
+    "decision_id": "SB10-D1",
+    "label": "DEFAULT_ASSUMED"
+   },
+   {
+    "assumed": "(a) none; columns dropped in memory",
+    "decision_id": "SB10-D4",
+    "label": "DEFAULT_ASSUMED"
+   },
+   {
+    "assumed": "(a) ship off; the owner enables it after reading the audit",
+    "decision_id": "SB10-D5",
+    "label": "DEFAULT_ASSUMED"
+   }
+  ],
+  "notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause. Exposure statements come from labels, measured values or models. They do not show benefit or safety in any person, and not stated does not mean a compound cannot reach the tissue.",
+  "resources": [
+   {
+    "licence_class": "A",
+    "name": "openfda_label",
+    "retrieved": "2026-12-23",
+    "version": "SYN-LABEL-SNAPSHOT-1"
+   },
+   {
+    "licence_class": "C",
+    "name": "chembl",
+    "retrieved": "2026-12-23",
+    "version": "SYN-CHEMBL-RELEASE-1"
+   },
+   {
+    "licence_class": "D",
+    "name": "admet_model",
+    "retrieved": "2026-12-23",
+    "version": "v_syn_1"
+   }
+  ],
+  "risk_ledger": {
+   "alpha_spent": null,
+   "guarantee": "none",
+   "stage": "compound_exposure"
+  },
+  "stage": "compound_exposure",
+  "status": "COMPLETED",
+  "tissue": {
+   "id": "SYN-UBERON-0001",
+   "label": "brain",
+   "supported": true
+  },
+  "view": "14a"
+ },
+ "settings": "defaults",
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}

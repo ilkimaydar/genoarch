@@ -1,0 +1,314 @@
+{
+ "output": {
+  "asof": {
+   "mode": "none"
+  },
+  "compounds": [
+   {
+    "compound": {
+     "parent_chembl": "SYN-CPD-0001"
+    },
+    "coverage": [
+     {
+      "source": "label_pk",
+      "status": "ASSESSED"
+     },
+     {
+      "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+      "reason": "no_measured_row",
+      "source": "measured_exposure",
+      "status": "NOT_ASSESSABLE"
+     },
+     {
+      "source": "calculated_properties",
+      "status": "ASSESSED"
+     },
+     {
+      "reason": "higher_rung_answered",
+      "source": "predicted_bbb",
+      "status": "NOT_APPLICABLE"
+     }
+    ],
+    "exposure": {
+     "basis": "label",
+     "calculated": {
+      "alogp": 2.1,
+      "hba": 3,
+      "hbd": 1,
+      "kind": "calculated",
+      "mw": 236.3,
+      "psa": 49.3,
+      "ro5_violations": 0,
+      "rtb": 4
+     },
+     "direction": "reach_stated",
+     "label": {
+      "conflict": false,
+      "n_labels": 2,
+      "statements": [
+       {
+        "class": "csf_level_stated",
+        "effective_time": "2024-03-01",
+        "offset": [
+         21,
+         115
+        ],
+        "section": "pharmacokinetics",
+        "set_id": "SYN-SET-0001A",
+        "species": "human"
+       },
+       {
+        "class": "crosses_stated",
+        "effective_time": "2024-03-01",
+        "offset": [
+         116,
+         157
+        ],
+        "section": "pharmacokinetics",
+        "set_id": "SYN-SET-0001A",
+        "species": "unstated"
+       },
+       {
+        "class": "csf_level_stated",
+        "effective_time": "2025-01-15",
+        "offset": [
+         0,
+         82
+        ],
+        "section": "pharmacokinetics",
+        "set_id": "SYN-SET-0001B",
+        "species": "human"
+       },
+       {
+        "class": "limited_penetration_stated",
+        "effective_time": "2025-01-15",
+        "offset": [
+         83,
+         147
+        ],
+        "section": "pharmacokinetics",
+        "set_id": "SYN-SET-0001B",
+        "species": "animal"
+       }
+      ]
+     },
+     "tissue": "brain"
+    },
+    "flags": [],
+    "status": "COMPLETED"
+   },
+   {
+    "compound": {
+     "parent_chembl": "SYN-CPD-0002"
+    },
+    "coverage": [
+     {
+      "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+      "reason": "no_us_label",
+      "source": "label_pk",
+      "status": "NOT_ASSESSABLE"
+     },
+     {
+      "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+      "reason": "no_measured_row",
+      "source": "measured_exposure",
+      "status": "NOT_ASSESSABLE"
+     },
+     {
+      "source": "calculated_properties",
+      "status": "ASSESSED"
+     },
+     {
+      "source": "predicted_bbb",
+      "status": "ASSESSED"
+     }
+    ],
+    "exposure": {
+     "basis": "predicted_only",
+     "calculated": {
+      "alogp": 3.2,
+      "hba": 8,
+      "hbd": 3,
+      "kind": "calculated",
+      "mw": 410.5,
+      "psa": 112.5,
+      "ro5_violations": 0,
+      "rtb": 7
+     },
+     "direction": "predicted_limited",
+     "predicted": {
+      "audit": {
+       "pin": "SYN-AUDIT-1",
+       "status": "passed"
+      },
+      "class": "BBB-",
+      "domain": {
+       "band": "0.50-0.70",
+       "max_sim": 0.62,
+       "served": true
+      },
+      "endpoint": "bbb",
+      "kind": "predicted",
+      "model": {
+       "name": "SYN-ADMET-MODEL",
+       "pin": "SYN-MODEL-PIN-1",
+       "version": "v_syn_1"
+      }
+     },
+     "tissue": "brain"
+    },
+    "flags": [],
+    "status": "COMPLETED"
+   },
+   {
+    "compound": {
+     "parent_chembl": "SYN-CPD-0003"
+    },
+    "coverage": [
+     {
+      "message": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This is a gap in what was checked, not a finding.",
+      "reason": "no_us_label",
+      "source": "label_pk",
+      "status": "NOT_ASSESSABLE"
+     },
+     {
+      "message": "Not assessed: ChEMBL measured exposure rows. No measured brain-exposure row was found. This is a gap in what was checked, not a finding.",
+      "reason": "no_measured_row",
+      "source": "measured_exposure",
+      "status": "NOT_ASSESSABLE"
+     },
+     {
+      "source": "calculated_properties",
+      "status": "ASSESSED"
+     },
+     {
+      "message": "Not assessed: predicted blood-brain barrier class. The compound is too far from the audited training range. This is a gap in what was checked, not a finding.",
+      "reason": "out_of_domain",
+      "source": "predicted_bbb",
+      "status": "NOT_ASSESSABLE"
+     }
+    ],
+    "exposure": {
+     "basis": "calculated_only",
+     "calculated": {
+      "alogp": 5.4,
+      "hba": 9,
+      "hbd": 4,
+      "kind": "calculated",
+      "mw": 512.6,
+      "psa": 140.1,
+      "ro5_violations": 2,
+      "rtb": 11
+     },
+     "direction": "not_stated",
+     "tissue": "brain"
+    },
+    "flags": [],
+    "status": "COMPLETED"
+   },
+   {
+    "compound": {
+     "parent_chembl": "SYN-CPD-0004"
+    },
+    "coverage": [
+     {
+      "source": "label_pk",
+      "status": "ASSESSED"
+     },
+     {
+      "source": "measured_exposure",
+      "status": "ASSESSED"
+     },
+     {
+      "source": "calculated_properties",
+      "status": "ASSESSED"
+     },
+     {
+      "reason": "higher_rung_answered",
+      "source": "predicted_bbb",
+      "status": "NOT_APPLICABLE"
+     }
+    ],
+    "exposure": {
+     "basis": "measured",
+     "calculated": {
+      "alogp": 1.7,
+      "hba": 5,
+      "hbd": 2,
+      "kind": "calculated",
+      "mw": 301.4,
+      "psa": 62.0,
+      "ro5_violations": 0,
+      "rtb": 5
+     },
+     "direction": "measured_unclassified",
+     "label": {
+      "conflict": false,
+      "n_labels": 1,
+      "statements": []
+     },
+     "measured": [
+      {
+       "assay_class": "SYN-BBB-CLASS-1",
+       "doc_keys": [
+        "D9"
+       ],
+       "n_documents": 1
+      }
+     ],
+     "tissue": "brain"
+    },
+    "flags": [],
+    "status": "COMPLETED"
+   }
+  ],
+  "default_assumed": [
+   {
+    "assumed": "(a) one engine, two views, 12a after 14a",
+    "decision_id": "SB10-D1",
+    "label": "DEFAULT_ASSUMED"
+   },
+   {
+    "assumed": "(a) none; columns dropped in memory",
+    "decision_id": "SB10-D4",
+    "label": "DEFAULT_ASSUMED"
+   }
+  ],
+  "notice": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause. Exposure statements come from labels, measured values or models. They do not show benefit or safety in any person, and not stated does not mean a compound cannot reach the tissue.",
+  "resources": [
+   {
+    "licence_class": "A",
+    "name": "openfda_label",
+    "retrieved": "2026-12-23",
+    "version": "SYN-LABEL-SNAPSHOT-1"
+   },
+   {
+    "licence_class": "C",
+    "name": "chembl",
+    "retrieved": "2026-12-23",
+    "version": "SYN-CHEMBL-RELEASE-1"
+   },
+   {
+    "licence_class": "D",
+    "name": "admet_model",
+    "retrieved": "2026-12-23",
+    "version": "v_syn_1"
+   }
+  ],
+  "risk_ledger": {
+   "alpha_spent": null,
+   "guarantee": "none",
+   "stage": "compound_exposure"
+  },
+  "stage": "compound_exposure",
+  "status": "COMPLETED",
+  "tissue": {
+   "id": "SYN-UBERON-0001",
+   "label": "brain",
+   "supported": true
+  },
+  "view": "14a"
+ },
+ "settings": "share_alike_panel on; prediction_lane on",
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}
