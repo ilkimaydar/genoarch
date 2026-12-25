@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Pedigree form editor (preview) - Genoarch</title>
+<meta name="description" content="Preview of the pedigree form editor: build a family structure from coded choices, see its structural checks and diagram, in your browser. No names, no dates, no free text, nothing stored or sent. Research use only.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 28V15a9 9 0 0 1 18 0v13' fill='none' stroke='%2314171a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pedigree.css">
+</head>
+<body class="pd-page">
+<a class="skip" href="#pd-main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">Genoarch</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#analyze">Analyze</a>
+      <a href="intake.html">Case intake</a>
+      <a href="pedigree.html" aria-current="page">Pedigree editor</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#literature">Literature</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#legal">Legal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="pd-main" tabindex="-1">
+  <h1>Pedigree form editor</h1>
+  <p class="pd-ruo" id="pd-ruo">Research use only. This page builds a family structure from coded choices and checks that structure. It gives no diagnosis, no risk figure for any person and no advice, and it is not a medical device.</p>
+  <p class="pd-banner" id="pd-preview">Preview with one SYNTHETIC family (SYN-F1: made up, not a real person). The page is connected to nothing: it makes no network request, stores nothing, and has no download or copy button. Reloading the page clears the form.</p>
+  <noscript><p class="status error">This page needs JavaScript: the form and the structure checks run in your browser. Nothing is sent anywhere.</p></noscript>
+
+  <nav class="pd-toc" aria-label="On this page">
+    <ul>
+      <li><a href="#pd-h-people">People</a></li>
+      <li><a href="#pd-h-import">Read PED text</a></li>
+      <li><a href="#pd-h-checks">Checks</a></li>
+      <li><a href="#pd-h-diagram">Diagram</a></li>
+      <li><a href="#pd-h-blocks">Family block</a></li>
+      <li><a href="#pd-h-intake">For the intake form</a></li>
+      <li><a href="#pd-h-limits">What this page does not do</a></li>
+    </ul>
+  </nav>
+
+  <div id="pd-confirm" class="pd-confirm" role="group" aria-labelledby="pd-confirm-text" hidden>
+    <p id="pd-confirm-text"></p>
+    <p><button type="button" class="pd-btn" id="pd-confirm-yes">Replace</button> <button type="button" class="pd-btn" id="pd-confirm-no">Keep what I have</button></p>
+  </div>
+
+  <section class="pd-section" aria-labelledby="pd-h-people">
+    <h2 id="pd-h-people">People</h2>
+    <p class="meta">Add a person, then choose its sex, affected status and parents from the lists. The page names each person S1, S2 and so on; there is no field for a name, a birth date or free text. Unknown is not unaffected: leave a status as Unknown when it is not known.</p>
+    <p class="pd-actions">
+      <button type="button" class="pd-btn" id="pd-demo">Load the synthetic example (SYN-F1)</button>
+      <button type="button" class="pd-btn" id="pd-clear">Clear the form</button>
+    </p>
+    <div class="pd-field">
+      <label for="pd-proband">Proband (the person this family was brought in for)</label>
+      <select id="pd-proband"></select>
+    </div>
+    <div class="pd-field">
+      <label for="pd-consang">Parents of the proband are related (as declared in the case intake)</label>
+      <select id="pd-consang" aria-describedby="pd-consang-help">
+        <option value="UNKNOWN">Not stated</option>
+        <option value="YES">Yes</option>
+        <option value="NO">No</option>
+      </select>
+      <p class="meta" id="pd-consang-help">Used only to compare with what the listed people show. A finding is a note, not an error.</p>
+    </div>
+    <div class="pd-scroll" role="region" aria-label="People table, scrolls sideways on a narrow screen" tabindex="0">
+      <table class="pd-table">
+        <caption>People in this family, one row each</caption>
+        <thead>
+          <tr><th scope="col">Person</th><th scope="col">Sex</th><th scope="col">Affected status</th><th scope="col">Father</th><th scope="col">Mother</th><th scope="col">Identical twin of</th><th scope="col">Remove</th></tr>
+        </thead>
+        <tbody id="pd-rows"></tbody>
+      </table>
+    </div>
+    <p><button type="button" class="pd-btn" id="pd-add" aria-describedby="pd-cap-note">Add a person</button></p>
+    <p class="meta" id="pd-cap-note"></p>
+  </section>
+
+  <section class="pd-section" aria-labelledby="pd-h-import">
+    <h2 id="pd-h-import">Read PED text</h2>
+    <p class="meta" id="pd-import-help">Paste one family in the six-column PED layout: family, person, father, mother, sex (1 male, 2 female, 0 not stated) and phenotype (2 affected, 1 unaffected, -9 or 0 unknown). Write 0 for a parent who is not in the family. Every person must be P, F, M or S1 to S99. Text that looks like a name, a date or an identifier is refused, and a refusal names row numbers and codes, never the text.</p>
+    <p class="pd-field" id="pd-attest-row"><input type="checkbox" id="pd-attest"> <label for="pd-attest">I confirm that this family is made up, or that I may share these people's data here, and that I have removed names, dates and free text.</label></p>
+    <div class="pd-field">
+      <label for="pd-import-text">PED text</label>
+      <textarea id="pd-import-text" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="pd-import-help" translate="no"></textarea>
+    </div>
+    <p><button type="button" class="pd-btn" id="pd-import-go">Read this PED text</button></p>
+    <div id="pd-import-msg" class="pd-msg" tabindex="-1" aria-live="polite"></div>
+  </section>
+
+  <section class="pd-section" aria-labelledby="pd-h-checks">
+    <h2 id="pd-h-checks">Checks</h2>
+    <p class="pd-verdict" id="pd-verdict" data-state="empty"></p>
+    <ul class="pd-checks" id="pd-checks"></ul>
+    <h3>Summary</h3>
+    <dl class="pd-facts" id="pd-summary"></dl>
+  </section>
+
+  <section class="pd-section" aria-labelledby="pd-h-diagram">
+    <h2 id="pd-h-diagram">Diagram</h2>
+    <p class="meta">Square male, circle female, diamond sex not stated. A filled symbol is affected, an open one is unaffected, a question mark means the status is unknown. A double line joins parents who share an ancestor. The people table above is the text version of the diagram.</p>
+    <div class="pd-scroll" role="region" aria-label="Pedigree diagram, scrolls sideways on a narrow screen" tabindex="0">
+      <div id="pd-diagram"></div>
+    </div>
+  </section>
+
+  <section class="pd-section" aria-labelledby="pd-h-blocks">
+    <h2 id="pd-h-blocks">Family block</h2>
+    <p class="meta">What the family would look like to a later step. Shown on screen only: this page has no download or copy button.</p>
+    <h3>PED text</h3>
+    <pre class="pd-pre" id="pd-ped" tabindex="0" aria-label="PED text of the family"></pre>
+    <h3>CaseSpec members</h3>
+    <p class="meta" id="pd-casespec-note"></p>
+    <pre class="pd-pre" id="pd-casespec" tabindex="0" aria-label="CaseSpec members of the family"></pre>
+    <table class="pd-table pd-small">
+      <caption>Which page id became which member id (this map stays on the page)</caption>
+      <thead><tr><th scope="col">Page id</th><th scope="col">Member id</th></tr></thead>
+      <tbody id="pd-idmap"></tbody>
+    </table>
+  </section>
+
+  <section class="pd-section" aria-labelledby="pd-h-intake">
+    <h2 id="pd-h-intake">For the intake form</h2>
+    <p class="meta">What this pedigree suggests for the family questions of the case intake page. You still answer each question there. This mapping is the page's own and is UNVERIFIED against the S19 specification, which names the questions but not how to derive them.</p>
+    <dl class="pd-facts" id="pd-intake"></dl>
+    <p><a href="intake.html#s-family">Open the family section of the case intake page</a></p>
+  </section>
+
+  <section class="pd-section" aria-labelledby="pd-h-limits">
+    <h2 id="pd-h-limits">What this page does not do</h2>
+    <ul class="pd-plain">
+      <li>It computes no segregation result, no Bayes factor and no points for any evidence rule, and it reads no genotypes.</li>
+      <li>It has no field for a name, a birth date or free text, no age in years, and no download, copy or share control (export off).</li>
+      <li>It is a form, not a canvas editor: you cannot drag symbols. The diagram is drawn from the form and cannot be edited.</li>
+      <li>It uses no third-party pedigree library and no code under the GPL.</li>
+      <li>It checks structure only. A swapped sample or a wrong parent that keeps the structure valid cannot be found from a pedigree alone.</li>
+    </ul>
+    <p class="meta" id="pd-settings-note"></p>
+  </section>
+</main>
+
+<div id="pd-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<footer class="footer">
+  <div class="inner">
+    <p class="ruo-footer">Research use only. Not a medical device. Not for diagnosis.</p>
+    <p class="meta">Preview. Connected to nothing.</p>
+  </div>
+</footer>
+<script src="js/pedigree.js"></script>
+</body>
+</html>
