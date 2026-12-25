@@ -127,8 +127,12 @@ _FORBIDDEN_WORDS = (
     "benign",
     "patient" + "-ready",
     r"dos(e|ing)",
+    r"treat\w*",  # treatment and dose-quantity words (VER13-008): a free tissue label that is repeated in a message must not read as advice
+    r"therap\w*",
+    r"prescri\w*",
+    r"\d+(\.\d+)?\s?(mg|mcg|ug|ml|iu)",
 )
-FORBIDDEN = re.compile(r"\b(" + "|".join(_FORBIDDEN_WORDS) + r")\b", re.IGNORECASE)
+FORBIDDEN =re.compile(r"\b(" + "|".join(_FORBIDDEN_WORDS) + r")\b", re.IGNORECASE)
 
 
 class _Safe(dict):
