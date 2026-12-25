@@ -7,8 +7,18 @@ name = "genoarch-phenotyping-ext"
 version = "0.1.0"
 description = "Genoarch Step 1 leftovers on top of genoarch-phenotyping: provenance stamp, input side of 1b, marginalisation, selection export, as-of harness, depth report; research use only"
 requires-python = ">=3.10"
-# pydantic is the repository's own floor; the genoarch-* packages and genoarch-core (numpy only) are the repository's packages, not on an index.
-dependencies = ["pydantic>=2.5", "numpy>=1.24"]
+# pydantic is the repository's own floor. The genoarch-* distributions are packages of this repository (packages/), found by conftest.py without installing; the source
+# imports each of them (VER19-008). genoarch_core is the repository's root distribution (core/, numpy only) and is not listed here.
+dependencies = [
+    "pydantic>=2.5",
+    "numpy>=1.24",
+    "genoarch-schema>=0.1.0",
+    "genoarch-dag>=0.1.0",
+    "genoarch-phenotyping>=0.1.0",
+    "genoarch-prov>=0.1.0",
+    "genoarch-reconcile>=0.1.0",
+    "genoarch-resources>=0.1.0",
+]
 
 [tool.setuptools.packages.find]
 include = ["genoarch_phenotyping_ext*"]

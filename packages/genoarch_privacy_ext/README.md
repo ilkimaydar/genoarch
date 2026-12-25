@@ -5,7 +5,7 @@ Nothing here labels a payload de-identified, and nothing here sends anything: th
 statement about a person.
 
 `genoarch_privacy` (IMP15) already holds the models, the detectors, the scorer, the field policy and the keyed-token functions. This package imports it and adds what its report listed as
-missing. Python 3.10 or later; the only dependency is `pydantic` (through `genoarch_privacy`). Run the tests from this folder with `python -m pytest -q -p no:cacheprovider`.
+missing. Python 3.10 or later; it needs `pydantic` and the sibling packages `genoarch-privacy`, `genoarch-gov`, `genoarch-prov` and `genoarch-variants` of this repository (declared in `pyproject.toml`; the tests find them through `conftest.py`). Run the tests from this folder with `python -m pytest -q -p no:cacheprovider`.
 
 ## What was built, by task
 

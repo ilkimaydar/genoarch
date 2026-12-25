@@ -6,7 +6,14 @@ build-backend = "setuptools.build_meta"
 name = "genoarch-privacy-ext"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["pydantic>=2.5"]  # plus the sibling packages genoarch-schema, genoarch-privacy, genoarch-gov and genoarch-prov (import by name; never copied)
+# The genoarch-* distributions are packages of this repository (packages/), found by conftest.py without installing; the source imports each of them (VER19-008).
+dependencies = [
+    "pydantic>=2.5",
+    "genoarch-privacy>=0.1.0",
+    "genoarch-gov>=0.1.0",
+    "genoarch-prov>=0.1.0",
+    "genoarch-variants>=0.1.0",
+]
 
 [tool.setuptools]
 packages = ["genoarch_privacy_ext"]
