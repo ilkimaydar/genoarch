@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from collections.abc import Mapping, Sequence
 from typing import Any, Literal, Optional
 
@@ -71,6 +72,21 @@ MATCH_CODES = (
 _HPO = re.compile(r"^HP:\d{7}$")
 _SYMBOL = re.compile(r"^[A-Za-z][A-Za-z0-9-]{0,24}$")  # the shape of a gene symbol, not a lookup (same pick as the panel module)
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
+CONTACT_NAME_MAX = 120
+# VER24-IMP81-011: the contact link is a `mailto:` or `https://` link with no space, quote, markup or backslash; the name is one line without markup.
+_LINK = re.compile(r"(?:mailto:|https://)[^\s<>\"'`\\]{1,500}", re.I)
+
+
+def _plain(value: str) -> bool:
+    """True when no character is a control, format (zero-width, direction override) or unassigned character: nothing that hides text or breaks a line."""
+    return not any(unicodedata.category(c).startswith("C") for c in value)
+
+
+def _contact_ok(contact: object) -> bool:
+    if not isinstance(contact, Mapping) or set(contact) != {"name", "href"} or not all(isinstance(v, str) and v.strip() for v in contact.values()):
+        return False
+    name, href = contact["name"].strip(), contact["href"].strip()
+    return len(name) <= CONTACT_NAME_MAX and "<" not in name and ">" not in name and _plain(name) and _LINK.fullmatch(href) is not None and _plain(href)
 _MAX_RESULTS = 200  # a pasted reply larger than this is refused (this package's pick, UNVERIFIED)
 
 
@@ -254,7 +270,8 @@ def build_node_payload(
 ) -> Outcome:
     """The file a person takes to a node: the SL08 section 3 `patient` fields with `test` always true, the notices and the release sentence.
 
-    `contact` is the submitter's own, typed for this one export (SL08 4.7): both `name` and `href` must be given and nothing here stores them. The payload
+    `contact` is the submitter's own, typed for this one export (SL08 4.7): both `name` (one line, no markup) and `href` (a `mailto:` or `https://`
+    link) must be given and nothing here stores them. The payload
     goes to
     `genoarch_review.ExportLedger.prepare` (kind `node_file`, destination `third_party_node`) for the action token and the `prepared_not_sent` record; this
     function only builds and checks it. `record` of the Outcome is `{payload, what_leaves, notices}`.
@@ -267,8 +284,10 @@ def build_node_payload(
         return _refuse("BAD_PAYLOAD", "The file needs at least one HPO term or one gene symbol.")
     if not all(isinstance(h, str) and _HPO.match(h) for h in hpo_ids) or not all(isinstance(g, str) and _SYMBOL.match(g) for g in gene_symbols):
         return _refuse("BAD_PAYLOAD", "A term or a symbol is not in the allowed form (HP: and seven digits; letters, digits, hyphen).")
-    if not isinstance(contact, Mapping) or set(contact) != {"name", "href"} or not all(isinstance(v, str) and v.strip() for v in contact.values()):
-        return _refuse("BAD_PAYLOAD", "The contact is the submitter's own: give a name and a link, typed for this export.")
+    if not _contact_ok(contact):
+        return _refuse(
+            "BAD_PAYLOAD", "The contact is the submitter's own: give a one-line name and a link that starts with https:// or mailto:, typed for this export."
+        )
     payload = {
         "patient": {
             "id": case_ref,
