@@ -1,0 +1,35 @@
+SYNTHETIC, not a real person
+<OrphadataRelease>
+  <Release version="SYNTHETIC-2026-07" released="2026-07"/>
+  <DisorderList>
+    <Disorder>
+      <OrphaId>SYNTH:ORPHA_1001</OrphaId>
+      <Name>Synthetic vitamin-responsive disorder A</Name>
+      <GeneAssociation>true</GeneAssociation>
+      <PrevalenceList>
+        <Prevalence>
+          <PrevalenceType>Point prevalence</PrevalenceType>
+          <PrevalenceClass>1-9/100,000</PrevalenceClass>
+          <PrevalenceGeographic>Worldwide</PrevalenceGeographic>
+          <ValidationStatus>Validated</ValidationStatus>
+        </Prevalence>
+      </PrevalenceList>
+    </Disorder>
+    <Disorder>
+      <OrphaId>SYNTH:ORPHA_2001</OrphaId>
+      <Name>Synthetic channelopathy B</Name>
+      <SynonymList>
+        <Synonym>Synthetic channelopathy type B</Synonym>
+      </SynonymList>
+      <GeneAssociation>true</GeneAssociation>
+      <PrevalenceList>
+        <Prevalence>
+          <PrevalenceType>Prevalence at birth</PrevalenceType>
+          <PrevalenceClass>Unknown</PrevalenceClass>
+          <PrevalenceGeographic>Worldwide</PrevalenceGeographic>
+          <ValidationStatus>Not validated</ValidationStatus>
+        </Prevalence>
+      </PrevalenceList>
+    </Disorder>
+  </DisorderList>
+</OrphadataRelease>

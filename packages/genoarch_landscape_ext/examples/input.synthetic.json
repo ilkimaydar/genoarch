@@ -1,0 +1,168 @@
+{
+  "landscape": {
+    "as_of": "2026-12-23",
+    "candidates": [
+      {
+        "disease": {
+          "id": "SYNTH:DIS_A",
+          "label": "Synthetic vitamin-responsive disorder A"
+        },
+        "genes": [
+          {
+            "ensembl": "SYNTH:GENE_A",
+            "symbol": "GENE_A"
+          }
+        ],
+        "moi": "AR",
+        "origin": "S05",
+        "rank": 1
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_B",
+          "label": "Synthetic channelopathy B"
+        },
+        "genes": [
+          {
+            "ensembl": "SYNTH:GENE_B",
+            "symbol": "GENE_B"
+          }
+        ],
+        "moi": "AD",
+        "origin": "S05",
+        "rank": 2
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_C_GROUP",
+          "label": "Synthetic syndrome group C"
+        },
+        "genes": [],
+        "moi": "unknown",
+        "origin": "S08",
+        "rank": 3
+      }
+    ],
+    "case_id": "SYNTH-CASE-0001",
+    "mode": "case",
+    "node": "indication_landscape",
+    "params": {
+      "drugcentral": false,
+      "eu_designations": false,
+      "max_candidates": 3,
+      "treatable_seed": true,
+      "us_designations": true
+    }
+  },
+  "population": {
+    "as_of": "2026-12-23",
+    "case_id": "SYNTH-CASE-0001",
+    "node": "addressable_population",
+    "targets": [
+      {
+        "disease": {
+          "id": "SYNTH:DIS_B",
+          "label": "Synthetic channelopathy B"
+        },
+        "gene": {
+          "ensembl": "SYNTH:GENE_B",
+          "symbol": "GENE_B"
+        },
+        "s09": {
+          "decision": "proceed_with_flags",
+          "mechanism_set": [
+            "GoF"
+          ],
+          "modalities_supported": [
+            "allele_selective_reduction"
+          ]
+        },
+        "variants": [
+          {
+            "consequence": "missense_variant",
+            "id": "SYNTH-VAR-1"
+          }
+        ]
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_D",
+          "label": "Synthetic disorder D"
+        },
+        "gene": {
+          "ensembl": "SYNTH:GENE_D",
+          "symbol": "GENE_D"
+        },
+        "s09": {
+          "decision": "proceed",
+          "mechanism_set": [
+            "LoF"
+          ],
+          "modalities_supported": [
+            "augment_or_replace"
+          ]
+        },
+        "variants": [
+          {
+            "consequence": "frameshift_variant",
+            "id": "SYNTH-VAR-2"
+          }
+        ]
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_E",
+          "label": "Synthetic disorder E"
+        },
+        "gene": {
+          "ensembl": "SYNTH:GENE_E",
+          "symbol": "GENE_E"
+        },
+        "s09": {
+          "decision": "proceed_with_flags",
+          "mechanism_set": [
+            "GoF"
+          ],
+          "modalities_supported": [
+            "allele_selective_reduction"
+          ]
+        },
+        "variants": [
+          {
+            "consequence": "missense_variant",
+            "id": "SYNTH-VAR-3"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_files": {
+    "held_out_ids": "raw/held_out_ids.synthetic.tsv",
+    "oopd_export": {
+      "exported_on": "2026-12-20",
+      "file": "raw/oopd_export.synthetic.tsv"
+    },
+    "orphadata_releases": [
+      {
+        "file": "raw/orphadata_2026-07.synthetic.xml",
+        "listed_release": "2026-07"
+      },
+      {
+        "file": "raw/orphadata_2026-12.synthetic.xml",
+        "listed_release": "2026-12"
+      }
+    ],
+    "seed_first_keying": "raw/treatable_seed.synthetic.tsv",
+    "seed_second_keying": "raw/treatable_seed_second_keying.synthetic.tsv"
+  },
+  "retrieved_date": "2026-12-23",
+  "retrieved_utc": "2026-12-23T10:00:00Z",
+  "settings": {
+    "cluster_max": 9,
+    "individualized_max": 2,
+    "oopd_acquisition": "manual_export",
+    "seed_policy": "static_dated_table",
+    "stop_mode": "soft"
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}
