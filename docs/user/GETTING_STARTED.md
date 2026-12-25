@@ -4,16 +4,16 @@
 - **What it returns.** A ranking, a model confidence for each row, and an abstention flag that can answer "no answer".
 - **Research use only.** Genoarch is not a medical device. It gives no diagnosis, and it gives no treatment or examination orders.
 - **What it is not.** It has not been tested on undiagnosed patients, and no person has yet reproduced its evaluation.
-- **How much exists.** Only the ranking part of Step 1 runs today. Every later step in the roadmap is a first-draft specification.
+- **How much exists.** Only the ranking part of Step 1 runs today as a working page. Later steps are first-draft specifications. Some have a package or a preview page on a local branch, and none has been run on a real case.
 
-This is a draft guide, written by an AI assistant for the project owner to review. It sits on a local branch and is not on the public site.
+This is a draft guide. One AI model family (Anthropic Claude) wrote it for the project owner to review, and no person has reviewed it. It sits on a local branch and is not on the public site.
 The accuracy figures in this guide are provisional runs by AI agents. Read [HOW_TO_READ_A_RESULT.md](HOW_TO_READ_A_RESULT.md) before you quote any of them.
 
 ## Which version this guide describes
 
-This guide describes the integrated Step 1 page on the branch `integration-r8-2026-12-24`, which is built on the r7 tip 3b121a0b45d64292a19bf0a8b9e03589155e63c0 (`integration-r7-2026-12-24`). A guide cannot hold the hash of the commit that contains it, so the r8 tip is named in the integration report and not here.
-The state of record read on 2026-12-24 says the public Analyze page was older: it still used the old wording for its confidence and showed no strict figures.
-If the page you see differs from this guide, trust the page's own Method view for its numbers and use [LIMITATIONS.md](LIMITATIONS.md) for what they mean.
+This guide describes the Step 1 page and the preview pages on the branch `integration-r13-2026-12-25`. The tip of that branch was c8f2d3e6a9e8e7b8557b18fae2ebcce37baaa145 when this guide was written. The branch holds 67 packages and is built on the commit 29403589707a0429a0e534c8d0909d931737e7e0, which is 175 commits below that tip. A guide cannot hold the hash of the commit that contains it, so the commit of this guide is named in the integration report and not here.
+The state of record read on 2026-12-24 says the public Analyze page was older: it still used the old wording for its confidence and showed no strict figures. Whether the public site has changed since then is UNVERIFIED.
+If the page you see differs from this guide, trust the page's own Method view for its numbers and use [LIMITATIONS.md](LIMITATIONS.md) for what they mean. [PREVIEW_PAGES.md](PREVIEW_PAGES.md) lists what changed on the pages since the r6 integration.
 
 ## What you need
 
@@ -134,4 +134,6 @@ An abstention is a result. It means these terms match no disease better than ran
 - [HOW_TO_READ_A_RESULT.md](HOW_TO_READ_A_RESULT.md): every label on the result, and what a number does and does not say.
 - [LIMITATIONS.md](LIMITATIONS.md): what was measured, what was not, and what Genoarch cannot say.
 - [FAQ.md](FAQ.md) and [GLOSSARY.md](GLOSSARY.md): quick answers and plain definitions.
+- [WHAT_IS_BUILT.md](WHAT_IS_BUILT.md): every package on the branch, with what its README says and how many unconfirmed owner choices it names.
+- [PREVIEW_PAGES.md](PREVIEW_PAGES.md): the case board, the report viewer and the three newest preview pages.
 - [INDEX.md](INDEX.md): the reading order for all the user documents.

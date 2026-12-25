@@ -1,0 +1,64 @@
+# The preview pages: what each shows and what it refuses
+
+Genoarch is for research use only. It is not a medical device, and it gives no diagnosis. One AI model family (Anthropic Claude) wrote this file, and no person has reviewed it.
+
+**What a preview page is.** A preview page shows one SYNTHETIC example in your browser and is connected to nothing. It runs no step of the platform and works on no real case. Seeing a page here is not evidence that the step behind it works. Words that are new to you are explained in [GLOSSARY.md](GLOSSARY.md).
+
+## Which pages this file covers
+
+Five pages sit in the `web/` folder of the branch `integration-r13-2026-12-25`. Two were added after the r6 integration and are linked from the menu of the Analyze page: the case board and the report viewer. Three are the newest and are the "three new pages": the pedigree form editor, the curation workspace and the limits and unknowns view.
+No menu on any other page links to those three. You open them by the name of the file: `web/pedigree.html`, `web/curation.html` and `web/limits.html`. Each of the three carries a menu with a link back to the Analyze page.
+
+## What the text of each page says
+
+The table below is made by a script. The script reads the page's HTML and its script file. It copies sentences from there and does not paraphrase them. Where a cell is empty, the page has nothing to copy for it.
+
+<!-- pages-run:start -->
+| Page (file) | What the page says it is, in its own words | What it refuses or does not do, in its own words | Status words in the page or its script | Codes in its script |
+| --- | --- | --- | --- | --- |
+| Pedigree form editor (`web/pedigree.html`) | Preview with one SYNTHETIC family (SYN-F1: made up, not a real person). The page is connected to nothing: it makes no network request, stores nothing, and has no download or copy button. | Text that looks like a name, a date or an identifier is refused, and a refusal names row numbers and codes, never the text. It has no field for a name, a birth date or free text, no age in years, and no download, copy or share control (export off). | DEFAULT_ASSUMED, UNVERIFIED, SYNTHETIC | 24 check and refusal codes, such as E_CAP_PEDIGREE, E_CYCLE, E_DUPLICATE_ID |
+| Curation workspace (`web/curation.html`) | Preview. This page shows SYNTHETIC evidence items and a SYNTHETIC history in this browser tab. | There is no free-text note on this page. A draft decision is only checked against the rules and shown here; it is not saved, not sent and does not change any count. | DEFAULT_ASSUMED, UNVERIFIED, SYNTHETIC | ACTION_NOT_ALLOWED_IN_STATE, MODIFIED_POINTS_INVALID, NOT_ACCEPTED, NOT_IN_LANE, NO_ACTION_CHOSEN, POINTS_MISSING, RAISE_NOT_ALLOWED, REASON_NOT_IN_LIST, RULESET_MAX_UNKNOWN, STALE_BOUND_HASH, UNKNOWN_ACTION, UNKNOWN_ITEM |
+| Limits and unknowns view (`web/limits.html`) | Preview. This page joins one SYNTHETIC example (fixed sentences, plain-language cards and a made-up list of limits) in this browser tab. | An output made for any other audience is not shown. Wording check refused: a template sentence fails the wording check, so no page is built. An output is shown only if it passes the checks below; otherwise nothing from it is shown. | DEFAULT_ASSUMED, ABSTAINED, ANSWERED, SYNTHETIC | S17F-NOCARD (a card is missing), S17F-LINT (the wording check refused) |
+| Report viewer (`web/report.html`) | Preview. This page shows one SYNTHETIC example report by default. | Nothing is uploaded, saved or sent. A report is shown only if it passes the checks below; otherwise nothing from it is shown. | ANSWERED, SYNTHETIC | none |
+<!-- pages-run:end -->
+
+## The case board
+
+The case board shows one card for each step, for one SYNTHETIC case called SYN-0001. Its own text says that the page is connected to nothing and that every name, count and figure on it is invented. It gives each card one of these labels: Ready, Waiting, Not needed, Not run, Cancelled, Running, Cancelling, Answered, Declined to answer, Not allowed, Error, Out of date, and Replaced by a newer run.
+The page says that every state has a text label, that the border style is a second cue and that the colour is a third. A card labelled "Declined to answer" is a finished result and not an error.
+The run buttons on the board are inactive and say so. Nothing can start, be cancelled or be retried there. The board's data are in `web/js/board_data.js`.
+
+## What the pages have in common
+
+- **No request leaves the page.** The HTML of each of the five pages carries a content security rule with `connect-src 'none'` and `form-action 'none'`. That rule tells a browser to refuse a request made by the page's script and to refuse a form submission.
+- **No network call and no storage in the scripts.** A static test for each page reads its script and fails on a network call or on storage. The test for the pedigree page also fails on an export. The test for the case board also fails on a timer and a clock. [PRIVACY_DRAFT.md](PRIVACY_DRAFT.md) names the tests.
+- **Two pages read a file you choose.** The limits view and the report viewer read a JSON file from your computer, inside the browser tab. The largest file the limits view opens is 2,000,000 bytes.
+- **Reloading clears the page.** The pedigree page says that reloading clears the form.
+- **This file did not run the pages in a browser.** The statements above are about the code and its static tests. They are not a recorded network trace.
+
+## Choices built in that nobody has confirmed
+
+Some limits on these pages are owner choices that the specification left open. The page code builds the recommended default and marks it DEFAULT_ASSUMED. A default is not a result, and no owner has confirmed it.
+
+| Page | Choice built in | Decision | Script file |
+| --- | --- | --- | --- |
+| Pedigree form editor | At most 12 people in a family; an attestation before a PED text is read; form and import first; no download or copy; no segregation computed in the page | D-S16-8, D-S16-7, D-S16-6 | `web/js/pedigree.js` |
+| Curation workspace | One reviewer's acceptance counts (policy single); a reviewer may lower a strength and not raise it | SB4-D6, SB4-D7 | `web/js/curation.js` |
+| Limits and unknowns view | A limit with no plain-language card gives a fixed line, marks the page a draft and blocks release | SX3-D7 | `web/js/limits.js` |
+
+## What changed on the pages since the r6 integration
+
+- The Analyze menu gained two links, "Case board" and "Report viewer". It has no link to the pedigree, curation or limits page.
+- The Method view prints "not measured in E0b" in its first column for the rows that the E0b run does not measure. Those rows are the negative log-likelihood, the expected calibration error before temperature scaling, and the gene expected calibration error. [HOW_TO_READ_A_RESULT.md](HOW_TO_READ_A_RESULT.md) explains the two columns.
+- The first-use explanation no longer prints a gene expected calibration error. It says that this value was not measured in E0b.
+- The Models page words the CellGemma adapter differently. It now says that the adapter takes a ChEMBL identifier or a gene symbol and nothing else, and that it looks nothing up.
+- The five pages above were added, with their style sheets and scripts.
+
+## What these pages cannot do
+
+- They compute nothing about a real person. The examples are fixed text and made-up values.
+- The pedigree page checks the structure of a family. It computes no segregation and no risk figure for anyone, and it says so.
+- The curation workspace checks a draft decision against rules. It saves nothing, so no decision is recorded.
+- The limits view and the report viewer show an output only if it passes their checks. An output made for another audience is not shown.
+- The intake suggestions on the pedigree page are UNVERIFIED against the specification of the intake step. The page says so itself.
+- Whether any of these pages is on the public site is UNVERIFIED. The state of record last read on 2026-12-24 does not list them.

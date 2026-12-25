@@ -1,11 +1,11 @@
 # Frequently asked questions
 
-Genoarch is for research use only. It is not a medical device and gives no diagnosis. These answers come from the project's own files. Where a file does not say, the answer says UNVERIFIED. Words that are new to you are explained in [GLOSSARY.md](GLOSSARY.md).
+Genoarch is for research use only. It is not a medical device and gives no diagnosis. One AI model family (Anthropic Claude) wrote this file, and no person has reviewed it. These answers come from the project's own files. Where a file does not say, the answer says UNVERIFIED. Words that are new to you are explained in [GLOSSARY.md](GLOSSARY.md).
 
 ## About the tool
 
 ### What is Genoarch?
-Genoarch is a research tool that ranks candidate diseases and genes from Human Phenotype Ontology (HPO) terms. It runs in your browser. Only the ranking part of Step 1 exists today, and every later step in the roadmap is a first-draft specification.
+Genoarch is a research tool that ranks candidate diseases and genes from Human Phenotype Ontology (HPO) terms. It runs in your browser. Only the ranking part of Step 1 runs as a working page today. Later steps are first-draft specifications, and some have a package or a preview page on a local branch.
 
 ### Who is it for?
 It is written for bioresearchers and clinician-scientists who study undiagnosed and rare disease. It is a research aid for forming hypotheses. It is not for patients or families to use on their own.
@@ -93,6 +93,32 @@ The website is free to use and has no accounts, sign-in or payment. Accounts, pl
 ### What are the free and paid plans I have seen?
 They belong to a separate simulation on another branch of the repository, labelled as a simulation on every screen. It shows a Free plan with 300 credits a month, a Researcher plan at 12 US dollars a month with 4,000 credits, and a Lab plan at 45 US dollars a month with 20,000 credits and 5 seats. No account service or payment provider exists and no real payment is taken. The figures are those shown in the simulation's own catalogue file, and the planning notes that file cites were not read for this guide (UNVERIFIED).
 
+## Packages, previews and labels
+
+### What does "built" mean in WHAT_IS_BUILT.md?
+It means that code and tests for a package exist on a local branch that is not published, and that its inputs are synthetic. It does not mean that the package is accurate, that it runs on real cases, or that it is connected to the Step 1 page. [WHAT_IS_BUILT.md](WHAT_IS_BUILT.md) has one row for each package.
+
+### Can the steps be chained into one run today?
+Not without help. Five direct hand-offs between steps are refused, and small adapter packages are needed to change one step's output into the shape of the next. In the last integration run, two of the five hand-offs composed in full, two in part and one did not. See [LIMITATIONS.md](LIMITATIONS.md).
+
+### What does DEFAULT_ASSUMED mean?
+It marks a choice that a specification left to the project owner and that nobody has confirmed. The package builds the recommended default and labels its output. A default is not a result and not a tested choice.
+
+### What do ABSTAINED and SKIPPED mean?
+ABSTAINED means that a step gave no answer on purpose, and SKIPPED means that it was not run. The hand-off package uses ABSTAINED by default for steps 12 and 13, which have no package, and the specification text says SKIPPED. The owner has not confirmed either word.
+
+### What does NOT_CALIBRATED_V0 mean?
+It is a fixed word in the output of the intake triage. It means that the triage rules have not been fitted to data or checked against outcomes. It is separate from the Step 1 confidence, which has a fitted temperature and the strict figures beside it.
+
+### What are the pedigree, curation and limits pages?
+They are preview pages that show one made-up example in your browser tab and are connected to nothing. The pedigree page checks the structure of a family, the curation page checks a draft decision against rules, and the limits view lists the limits of one example analysis. No menu links to them, and [PREVIEW_PAGES.md](PREVIEW_PAGES.md) says what each shows and refuses.
+
+### Do the preview pages send what I type anywhere?
+Their code says no. The HTML of each page carries a rule against requests from the page's script, and a static test of each script finds no network call and no storage. This guide did not run the pages in a browser, so it holds no network trace, and [PRIVACY_DRAFT.md](PRIVACY_DRAFT.md) lists the files.
+
+### Why does a case with no declared ancestry get no variant answer?
+When ancestry is not declared, the hand-off gives the frequency step no group weights, and in the integration run the later evidence step abstained on every variant. An abstention is a result and not an error. The run record is outside the repository, and [LIMITATIONS.md](LIMITATIONS.md) names the files that show the rule.
+
 ## Reuse and reporting
 
 ### How do I cite it?
@@ -108,4 +134,4 @@ The repository is the project owner's. The code, documentation and evaluation sc
 Use the issue tracker of the source repository, which `README.md` and `CITATION.cff` link, and put no patient data or identifiers in it. Security problems follow `SECURITY.md` and not a public issue.
 
 ### Will Genoarch design drugs?
-No. The roadmap extends toward existing-compound and repurposing hypotheses from public data. The platform designs no compounds, discovers no drugs, and gives no clinical advice. None of that part is built.
+No. The roadmap extends toward existing-compound and repurposing hypotheses from public data. The platform designs no compounds, discovers no drugs, and gives no clinical advice. Only retrieval code exists for that part, on a local branch, and it has been run on synthetic inputs only (see [WHAT_IS_BUILT.md](WHAT_IS_BUILT.md)).

@@ -203,15 +203,27 @@ def test_f15_the_privacy_draft_row_says_what_the_scan_found():
 
 
 # ------------------------------------------------------------------------------------------------ F17: which version
+def _git(*args: str):
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+
+
 def test_f17_the_guide_names_the_branch_and_a_commit_that_is_in_this_history():
+    """DOC02 (2026-12-25) moved the pin from the r8 branch to the r13 branch: the guide names the integration tip it was written against and the commit under it,
+    and the test checks that both are in this history, that the packages folder holds the number of packages the guide states, and that the commit count holds."""
     text = flat(read("GETTING_STARTED.md"))
-    m = re.search(r"on the branch `(integration-r\d+-2026-12-24)`, which is built on the r7 tip ([0-9a-f]{40}) \(`integration-r7-2026-12-24`\)", text)
-    assert m and m.group(1) == "integration-r8-2026-12-24", text[:600]
+    m = re.search(r"on the branch `(integration-r13-2026-12-25)`\. The tip of that branch was ([0-9a-f]{40}) when this guide was written\. "
+                  r"The branch holds (\d+) packages and is built on the commit ([0-9a-f]{40}), which is (\d+) commits below that tip\.", text)
+    assert m, text[:900]
     assert "A guide cannot hold the hash of the commit that contains it" in text
-    probe = subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", m.group(2), "HEAD"], capture_output=True, text=True)
-    if probe.returncode == 128 or "not a valid commit" in probe.stderr or "Not a valid" in probe.stderr:
-        pytest.skip("this checkout has no git history that holds the named commit")
-    assert probe.returncode == 0, "the commit named in the guide is not an ancestor of this checkout"
+    folders = [p for p in (ROOT / "packages").iterdir() if p.is_dir() and not p.name.startswith((".", "_"))]
+    assert int(m.group(3)) == len(folders), (m.group(3), len(folders))
+    for sha in (m.group(2), m.group(4)):
+        probe = _git("merge-base", "--is-ancestor", sha, "HEAD")
+        if probe.returncode == 128 or "not a valid commit" in probe.stderr or "Not a valid" in probe.stderr:
+            pytest.skip("this checkout has no git history that holds the named commit")
+        assert probe.returncode == 0, f"the commit {sha} named in the guide is not an ancestor of this checkout"
+    count = _git("rev-list", "--count", f"{m.group(4)}..{m.group(2)}")
+    assert count.returncode == 0 and count.stdout.strip() == m.group(5), (count.stdout, m.group(5))
 
 
 def test_f17_the_sentence_about_the_older_public_page_matches_the_state_of_record_row():
