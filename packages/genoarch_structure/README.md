@@ -132,7 +132,10 @@ k = ceil((n+1)(1-alpha)), vacuous (0) when k exceeds n; p and p_lower are rounde
 artefact; the licence class of an output is the most restrictive class of the sources used (SF5 section 4.2 not read); the lDDT-Cα parameters (15 A
 radius, thresholds 0.5, 1, 2, 4 A, missing residues count as not kept) are from memory; "local lDDT" is read as per-residue lDDT; the real shapes of the
 SIFTS, RCSB, AlphaFold DB, P2Rank and fpocket outputs were not read; predictor cutoffs for Boltz-2, Chai-1 and ESMFold are not on record and OpenFold3
-has no day; the resource ids in pins are slugs of this package.
+has no day; the resource ids in pins are slugs of this package. The spec gives exact message text only for the structure stop (`low_structural_confidence`,
+`disordered_region`) and the site stop (`no_site_above_threshold`); the wording of the other stops (`no_structure`, `coverage_gap_unpredictable`,
+`variant_residue_mismatch`, `input_out_of_domain`, `use_restricted_input`) is this package's, and so is the stand-in wording lint (`lint.py`), which is
+not the production scope guard.
 
 ## Decisions for the owner
 
