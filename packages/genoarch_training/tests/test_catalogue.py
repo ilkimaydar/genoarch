@@ -127,9 +127,18 @@ def test_a_malformed_catalogue_is_refused():
         Catalogue(None)  # type: ignore[arg-type]
 
 
+# The three phrases SL11 section 4.2 names, written out here so that deleting one from the code's own tuple fails this test (the loop below used to walk
+# the tuple it was meant to guard, so a deleted phrase also left the test).
+SPEC_BANNED_PHRASES = ("ruled out", "healthy", "negative result")
+
+
+def test_the_phrases_the_spec_bans_are_in_the_banned_list():
+    assert set(SPEC_BANNED_PHRASES) <= set(BANNED_IN_WHAT_HAPPENED)
+
+
 def test_banned_phrases_are_flagged_in_what_happened_too():
     cat = fresh()
-    for phrase in BANNED_IN_WHAT_HAPPENED:
+    for phrase in sorted(set(BANNED_IN_WHAT_HAPPENED) | set(SPEC_BANNED_PHRASES)):
         card = find_card(cat, "*", "no_evidence_found")
         original = card["plain"]["what_happened"]
         card["plain"]["what_happened"] = f"We found {phrase} here."
