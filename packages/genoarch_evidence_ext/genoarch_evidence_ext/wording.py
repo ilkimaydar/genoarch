@@ -85,6 +85,7 @@ TEMPLATES: Mapping[str, str] = {
     "DERIVED_POINTS_NOT_STORED": "Points derived from {predictor} were not stored: values from a restricted predictor are not persisted under this setting.",
     # constraint context (S4-09)
     "ASOF_BEFORE_FIRST_RELEASE": "No {source} release was published by {as_of}, so no context was returned for this run.",
+    "NO_RELEASE_LISTED": "No dated {source} release is listed for this run, so no context was returned.",
     "NO_ROW_FOR_GENE": "No row for {gene} was found in {release}, so no value is shown.",
     "CONTRADICTORY_ROWS": "Two rows for {gene} in {release} give different values, so no value is shown.",
     "NO_CUTOFF_FOR_RELEASE": "The specification states no constraint cut-off for {release}, so the value is shown without a reading.",

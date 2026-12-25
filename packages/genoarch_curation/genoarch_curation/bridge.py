@@ -21,6 +21,7 @@ from genoarch_schema import sha256_hex
 
 from .s04_shim import strength_label
 from .shims import TOKEN, ContractError, D4Count, Person, S02Gate, S03Model, S16Evidence, S20Evidence
+from .snapshots import _day
 from .vocab import RESOLVES_WITH, RULE_DATES, RUO_NOTICE, render, risk_ledger
 
 DE_NOVO_ORIGINS = ("de_novo_candidate", "possible_de_novo")
@@ -71,7 +72,7 @@ class BridgeInput:
         if self.gene is not None and not TOKEN.match(self.gene):
             raise ContractError("NOT_A_TOKEN", "gene")
         if self.as_of is not None:
-            date.fromisoformat(self.as_of)
+            _day(self.as_of, "as_of")
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "BridgeInput":

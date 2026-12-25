@@ -20,6 +20,7 @@ from genoarch_resources import Pin
 
 from .lanes import DEFAULT_SOURCES, SourceSpec, lane_table, refusal_reason
 from .shims import ContractError, S03Variant
+from .snapshots import _day
 from .vocab import (
     DEFAULT_ROUTES,
     LICENCE_MODES,
@@ -198,7 +199,7 @@ def score_variant(
         "abstentions": [],
         "flags": [],
     }
-    if route == "splice_scoring" and as_of and date.fromisoformat(as_of) < date.fromisoformat(rule_dates["walker2023"]):
+    if route == "splice_scoring" and as_of and _day(as_of, "as_of") < date.fromisoformat(rule_dates["walker2023"]):
         out["abstentions"].append(make_abstention("RULE_NOT_YET_PUBLISHED", detail="walker2023"))
         return out
     mine = [r for r in rows if r.variant == variant.id]
@@ -272,7 +273,7 @@ def score_variants(
     if operator_profile not in OPERATOR_PROFILES:
         raise ContractError("NOT_IN_LIST", "operator_profile")
     if as_of is not None:
-        date.fromisoformat(as_of)
+        _day(as_of, "as_of")
     for r in rows:
         if r.source not in sources and not (r.byo and not r.tool):  # a BYO row with no tool is told what is missing, not refused as unknown
             raise ContractError("UNKNOWN_SOURCE", "rows.source")

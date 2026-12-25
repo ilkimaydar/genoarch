@@ -17,12 +17,12 @@ a reading otherwise.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
 from typing import Any, Collection, Mapping, Optional, Sequence
 
 from genoarch_curation.snapshots import snapshot_for
 from genoarch_resources import NoSnapshotError, Resource, select_release
 
+from .cspec import _day
 from .licence_gate import DATA_ROWS
 from .settings import DEFAULT_SETTINGS, ExtSettings
 from .wording import RUO_NOTICE, render
@@ -78,13 +78,36 @@ def _by_key(pairs: Sequence[tuple[tuple[str, str], Any]]) -> tuple[dict[tuple[st
     return table, clashes
 
 
+def _as_of_day(as_of: Optional[str]) -> Any:
+    """The `date` of an as-of text, None when there is no as-of text. Only YYYY-MM-DD is read, through the strict reader of the CSpec detector, because
+    `date.fromisoformat` of Python 3.11 and later also takes 20260101 and 2026-W01-1 (3.10 refuses them); the message holds no input text (review VER21-012)."""
+    if as_of is None:
+        return None
+    day = _day(as_of)
+    if day is None:
+        raise ValueError("as_of must be a calendar date written YYYY-MM-DD")
+    return day
+
+
 def choose_release(as_of: Optional[str], releases: Sequence[ReleaseInfo] = GNOMAD_RELEASES) -> dict[str, Any]:
-    """The gnomAD release of a run: the newest published by `as_of` (or the newest dated one without a date). Undatable releases are listed as refused in a
-    dated run. Returns `{release, refused, abstention}`; `release` is a `ReleaseInfo` or None."""
-    dated = [r for r in releases if r.published is not None]
-    refused = [r.label for r in releases if r.published is None] if as_of is not None else []
-    rows = [Resource(id=f"gnomad-{r.label}", name="gnomad", series="gnomad", release_date=date.fromisoformat(r.published or "")) for r in dated]
-    wanted = date.fromisoformat(as_of) if as_of else max(r.release_date for r in rows if r.release_date is not None)
+    """The gnomAD release of a run: the newest published by `as_of` (or the newest dated one without a date). Releases without a date written YYYY-MM-DD are
+    listed as refused in a dated run. Returns `{release, refused, abstention}`; `release` is a `ReleaseInfo` or None. `as_of` must be written YYYY-MM-DD, else
+    ValueError; an empty list of dated releases in a run without an as-of date is an abstention, not an error."""
+    as_of_day = _as_of_day(as_of)
+    dated = [r for r in releases if _day(r.published) is not None]
+    refused = [r.label for r in releases if _day(r.published) is None] if as_of is not None else []
+    rows = [Resource(id=f"gnomad-{r.label}", name="gnomad", series="gnomad", release_date=_day(r.published)) for r in dated]
+    if as_of_day is None and not rows:
+        return {
+            "release": None,
+            "refused": refused,
+            "abstention": {
+                "code": "NO_RELEASE_LISTED",
+                "message": render("NO_RELEASE_LISTED", source="gnomad"),
+                "resolves_with": ["supply_release_list"],
+            },
+        }
+    wanted = as_of_day or max(r.release_date for r in rows if r.release_date is not None)
     try:
         chosen = select_release(rows, wanted, label="gnomad").resource
     except NoSnapshotError:
@@ -149,8 +172,7 @@ def gene_context(
 ) -> dict[str, Any]:
     """Context for each gene (HGNC id): the constraint reading in the release chosen for the as-of date and the haploinsufficiency score in the archive chosen
     for it. Neither adds points. The output names the gnomAD licence class under decision S04:O3."""
-    if as_of is not None:
-        date.fromisoformat(as_of)
+    _as_of_day(as_of)
     chosen = choose_release(as_of, releases)
     table, table_clashes = _by_key([((r.hgnc_id, r.release), r.oe_lof_upper) for r in constraint_rows])
     archives = sorted({h.archive_date for h in haplo_rows})

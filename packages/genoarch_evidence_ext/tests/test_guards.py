@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import re
 import subprocess
 import sys
@@ -249,11 +250,25 @@ def test_importing_the_package_loads_no_network_module_beyond_its_siblings():
     assert done.returncode == 0 and json.loads(done.stdout) == []
 
 
+@pytest.mark.skipif(os.environ.get("GENOARCH_ALLOW_NETWORK") == "1", reason="GENOARCH_ALLOW_NETWORK=1 lifts the refusal of the conftest on purpose")
 def test_a_socket_connect_is_refused_during_the_tests():
+    """Review VER21-024: the four calls that the conftest replaces must raise its own error, a plain OSError with its fixed message. A bare `Exception` would
+    also pass when the connection merely failed (a timeout, no route) and so said nothing about the fixture."""
     import socket
 
-    with pytest.raises(Exception):
-        socket.create_connection(("192.0.2.1", 9), timeout=1)
+    refusal = "the genoarch_evidence_ext tests refuse network access (GENOARCH_ALLOW_NETWORK=1 lifts this)"
+    address = ("192.0.2.1", 9)  # a documentation address: even without the fixture nothing answers there
+    with socket.socket() as sock:
+        calls = (
+            lambda: socket.create_connection(address, timeout=1),
+            lambda: socket.getaddrinfo("example.invalid", 80),
+            lambda: sock.connect(address),
+            lambda: sock.connect_ex(address),
+        )
+        for call in calls:
+            with pytest.raises(OSError) as caught:
+                call()
+            assert type(caught.value) is OSError and str(caught.value) == refusal
 
 
 # ---- README, golden file, public API --------------------------------------------------------------------------------------------------------------

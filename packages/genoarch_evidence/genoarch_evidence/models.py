@@ -158,7 +158,10 @@ class EvidenceItem(Base):
 
 class S03Vep(Base):
     """`vep` block of an S03 variant (S03 section 2: gene, mane_select, consequence, impact, hgvsc, hgvsp). `lof`, `nmd` and `in_repeat_region` are
-    not in S03's list: they stand for the VEP `LoF` and `NMD` flags (S04 section 3.2) and for a repeat-region annotation; UNVERIFIED as field names."""
+    not in S03's list: they stand for the VEP `LoF` and `NMD` flags (S04 section 3.2) and for a repeat-region annotation; UNVERIFIED as field names.
+
+    `mane_select`, `hgvsc` and `hgvsp` are data: their text is copied unchanged into `variants[].hgvs` and is not checked here; show it as a data field,
+    never as prose or as a message (review VER12-022)."""
 
     gene: str
     mane_select: Optional[str] = None

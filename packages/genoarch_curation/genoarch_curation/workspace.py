@@ -27,6 +27,7 @@ from genoarch_schema import canonical_json, sha256_hex
 from .lint import detail_tokens_ok, screen_note
 from .s04_shim import strength_label
 from .shims import TOKEN, ContractError
+from .snapshots import _day
 from .vocab import (
     AUDIT_ACTIONS,
     AUDIT_CLASS,
@@ -108,10 +109,7 @@ def make_item(item_id: str, kind: str, payload: Mapping[str, Any]) -> Item:
         raise ContractError("NOT_A_NUMBER", "payload.points")
     if not isinstance(payload["evidence_date"], str):
         raise ContractError("NOT_A_DATE", "payload.evidence_date")
-    try:
-        date.fromisoformat(payload["evidence_date"])
-    except ValueError:
-        raise ContractError("NOT_A_DATE", "payload.evidence_date") from None
+    _day(payload["evidence_date"], "payload.evidence_date")
     clean = dict(payload)
     return Item(item_id=item_id, kind=kind, payload=clean, payload_sha256=sha256_hex(clean))
 

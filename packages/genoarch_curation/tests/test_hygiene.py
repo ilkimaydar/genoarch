@@ -25,6 +25,9 @@ SECRET_SHAPES = (
 )
 WORD_LISTS = ("test_hygiene.py", "test_vocab_lint_shims.py", "test_docs_example.py")  # test files that name the forbidden words in order to test for them
 FORBIDDEN_WORDS = ("diagnosis", "diagnostic", "pathogenic call for care", "patient-ready", "treatment recommendation")
+# built from pieces, so that an identifier scan of the package does not match its own test (review VER12-020); the scan below covers this file too
+MACHINE_PATHS = ("/ro" + "ot/", "/home" + "/claude")
+RELAY_HOST_WORD = "pro" + "xy"
 EMOJI = re.compile("[\U0001f300-\U0001faff\u2600-\u27bf\u2b50\u2705\u274c]")
 # the field-name rule of the repository's secret scan: no field whose name holds one of these words may carry a long value
 SECRET_NAME = re.compile(r"(api|key|secret|token|password|passwd|auth|credential|access)", re.IGNORECASE)
@@ -55,8 +58,7 @@ def test_no_shipped_file_holds_an_address_a_secret_shape_forbidden_wording_or_an
     if path.name not in WORD_LISTS:
         assert not any(w in low for w in FORBIDDEN_WORDS), [w for w in FORBIDDEN_WORDS if w in low]
     assert not EMOJI.search(text)
-    if path.name != "test_hygiene.py":
-        assert "/root/" not in text and "/home/claude" not in text and "proxy" not in low, "a machine path or a proxy name"
+    assert not any(word in text for word in MACHINE_PATHS) and RELAY_HOST_WORD not in low, "a machine path or a relay-host word"
 
 
 def test_every_json_example_and_fixture_is_marked_synthetic():

@@ -92,10 +92,8 @@ class CspecSpecifications(Adapter):
             spec = CspecSpec(*(as_str(item.get(k)) for k in ("spec_id", "gene", "version", "published", "status")))
             if not (spec.spec_id and spec.gene and spec.version and spec.published):
                 raise ParseError("a specification lacks an id, gene, version or date")
-            try:
-                date.fromisoformat(spec.published)
-            except ValueError:
-                raise ParseError("a specification date is not a day") from None
+            if _day(spec.published) is None:
+                raise ParseError("a specification date is not a day")
             specs.append(spec)
         return CspecResult(**self._envelope(request, response, retrieved_at, returned_count=len(specs), total_count=len(specs)), specifications=tuple(specs))
 
