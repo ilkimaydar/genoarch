@@ -130,7 +130,7 @@ assessed bases callable; gene D lies on a contig with no record, so its coverage
 
 | Shim | Why | Where |
 |---|---|---|
-| `S02Variant`, `SampleCall`, `VariantSet` (local models) | the S03 package does not exist yet, so S02 hands over this shape (S02 section 2, `VariantSet.variants`); replace by the S03 type when it lands | `models.py` |
+| `S02Variant`, `SampleCall`, `VariantSet` (local models) | the S03 package (`genoarch_annotate`) exists but this package does not import it, so S02 hands over this shape (S02 section 2, `VariantSet.variants`); replace by the S03 type when it is wired in | `models.py` |
 | `StageResult` stage token `variant_ingest_qc` | the stage token is this package's choice (the specs name no token) | `pipeline.py` |
 | synthetic reference slices, probe panel and QC cohort | the real assets need licence checks (S02 T-04, T-09) | `examples/` |
 
