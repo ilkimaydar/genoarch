@@ -1,0 +1,34 @@
+{
+ "authors": [
+  "AUTHORS NAME"
+ ],
+ "data_scope": "synthetic",
+ "date_published": "2026-12-25",
+ "description": "A synthetic example package for the release builder; no case data.",
+ "environment": {
+  "container_digests": [
+   {
+    "image_digest": "sha256:abababababababababababababababababababababababababababababababab",
+    "name": "example-image"
+   }
+  ],
+  "model_revisions": [],
+  "prompt_versions": [
+   {
+    "name": "example-prompt",
+    "version": "1"
+   }
+  ],
+  "seeds": [
+   {
+    "name": "example-run",
+    "value": 7
+   }
+  ]
+ },
+ "license": "MIT",
+ "name": "Synthetic release example",
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "title": "Synthetic release example",
+ "version": "0.1.0"
+}
