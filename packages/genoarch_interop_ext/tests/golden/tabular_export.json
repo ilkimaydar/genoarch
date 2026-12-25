@@ -1,0 +1,49 @@
+{
+ "artefact": {
+  "files": {
+   "dictionary.json": "{\n  \"phenotypes.tsv\": [\n    {\n      \"description\": \"HPO term id\",\n      \"name\": \"hpo_id\",\n      \"type\": \"text\"\n    },\n    {\n      \"description\": \"present or excluded\",\n      \"name\": \"status\",\n      \"type\": \"text\"\n    }\n  ],\n  \"variants.tsv\": [\n    {\n      \"description\": \"chromosome-position-reference-alternate on the stated assembly\",\n      \"name\": \"variant_key\",\n      \"type\": \"text\"\n    },\n    {\n      \"description\": \"GRCh37 or GRCh38\",\n      \"name\": \"assembly\",\n      \"type\": \"text\"\n    }\n  ]\n}\n",
+   "phenotypes.tsv": "# Research use only. Not medical advice. Output is triage for research and says nothing about a person.\n# spec_hash sha256:e7d36f433ca4f290eb38d2a8a223892f7fdd56c090c74bc07ee92757e47ee2b2\n# hpo_resource_version 2026-12-09\n# profile tsv/out/1\nhpo_id\tstatus\nHP:0001250\tpresent\nHP:0001252\texcluded\nHP:0001263\tpresent\n",
+   "variants.tsv": "# Research use only. Not medical advice. Output is triage for research and says nothing about a person.\n# spec_hash sha256:e7d36f433ca4f290eb38d2a8a223892f7fdd56c090c74bc07ee92757e47ee2b2\n# hpo_resource_version 2026-12-09\n# profile tsv/out/1\nvariant_key\tassembly\n7-100000100-C-T\tGRCh38\n"
+  }
+ },
+ "content_sha256": "857379b61c6487ae54c4403f08a8d3518ef922925b6e886815678213b90b8bb5",
+ "files": {
+  "dictionary.json": "{\n  \"phenotypes.tsv\": [\n    {\n      \"description\": \"HPO term id\",\n      \"name\": \"hpo_id\",\n      \"type\": \"text\"\n    },\n    {\n      \"description\": \"present or excluded\",\n      \"name\": \"status\",\n      \"type\": \"text\"\n    }\n  ],\n  \"variants.tsv\": [\n    {\n      \"description\": \"chromosome-position-reference-alternate on the stated assembly\",\n      \"name\": \"variant_key\",\n      \"type\": \"text\"\n    },\n    {\n      \"description\": \"GRCh37 or GRCh38\",\n      \"name\": \"assembly\",\n      \"type\": \"text\"\n    }\n  ]\n}\n",
+  "phenotypes.tsv": "# Research use only. Not medical advice. Output is triage for research and says nothing about a person.\n# spec_hash sha256:e7d36f433ca4f290eb38d2a8a223892f7fdd56c090c74bc07ee92757e47ee2b2\n# hpo_resource_version 2026-12-09\n# profile tsv/out/1\nhpo_id\tstatus\nHP:0001250\tpresent\nHP:0001252\texcluded\nHP:0001263\tpresent\n",
+  "variants.tsv": "# Research use only. Not medical advice. Output is triage for research and says nothing about a person.\n# spec_hash sha256:e7d36f433ca4f290eb38d2a8a223892f7fdd56c090c74bc07ee92757e47ee2b2\n# hpo_resource_version 2026-12-09\n# profile tsv/out/1\nvariant_key\tassembly\n7-100000100-C-T\tGRCh38\n"
+ },
+ "loss_manifest": [
+  {
+   "field": "genotype_calls",
+   "reason": "default_no_genotypes"
+  },
+  {
+   "field": "pedigree",
+   "reason": "no_column"
+  }
+ ],
+ "ruo_notice": "Research use only. Not medical advice. Output is triage for research and says nothing about a person.",
+ "sidecar": {
+  "files": [
+   {
+    "name": "dictionary.json",
+    "sha256": "51cc57ace234d101f72c64b7505ac5ed6ce335580ea67183433c2aed6f6898f7"
+   },
+   {
+    "name": "phenotypes.tsv",
+    "sha256": "ef8071921a6df1464b472c8c4b8920172583a040758c8fc771ba30a109e293ec"
+   },
+   {
+    "name": "variants.tsv",
+    "sha256": "4cf42e7d5638dc6d4204bac61610df5c1e7962272f00d99244a1cbd014c7fb4d"
+   }
+  ],
+  "hpo_resource_version": "2026-12-09",
+  "includes_genotypes": false,
+  "includes_variants": true,
+  "profile": "tsv/out/1",
+  "ruo": true,
+  "spec_hash": "sha256:e7d36f433ca4f290eb38d2a8a223892f7fdd56c090c74bc07ee92757e47ee2b2"
+ },
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}
