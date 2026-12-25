@@ -222,7 +222,7 @@ It does not show MITOMAP's confirmed or reported status beside a mitochondrial g
 
 ## Codes and fields added by this package
 
-Codes: `MT_NO_CALLS`, `MT_REFERENCE_UNKNOWN`, `GENCC_TERM_UNMAPPED`, `GENCC_HEADER_UNKNOWN`, `LIT_EGRESS_CEILING`, `LIT_EGRESS_DECLINED`, `CONTAMINATION_UNKNOWN`, `CONTAMINATION_SUSPECTED_WARNING`, `GENE_TABLE_ABSENT`, `OVERLAPPING_GENES`, `FREQ_TABLE_UNAVAILABLE`, `FREQ_ASOF_REFUSED`, `HF_UNKNOWN`. Fields: `Abstention.subject`, `Evidence.reasons`, `GeneOut.gene_levels`, `S4dOutput.groups` and `S4dOutput.truncation`, `S4aInput.reference_length`, `output_digest` and `notice` on every output.
+Codes: `MT_NO_CALLS`, `MT_REFERENCE_UNKNOWN`, `GENCC_TERM_UNMAPPED`, `GENCC_HEADER_UNKNOWN`, `LIT_EGRESS_CEILING`, `LIT_EGRESS_DECLINED`, `CONTAMINATION_UNKNOWN`, `CONTAMINATION_SUSPECTED_WARNING`, `GENE_TABLE_ABSENT`, `OVERLAPPING_GENES`, `FREQ_TABLE_UNAVAILABLE`, `FREQ_ASOF_REFUSED`, `HF_UNKNOWN`, `GENES_MISSING`, `GENCC_TABLE_EMPTY` (4c: an empty gene list or a table with no row abstains instead of calling every gene uncurated; the names are the reviewer's proposal VER12-015, UNVERIFIED against any spec). Fields: `Abstention.subject`, `Evidence.reasons`, `GeneOut.gene_levels`, `S4dOutput.groups` and `S4dOutput.truncation`, `S4aInput.reference_length`, `output_digest` and `notice` on every output.
 
 ## Tests
 

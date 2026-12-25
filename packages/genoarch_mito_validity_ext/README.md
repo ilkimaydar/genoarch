@@ -202,8 +202,8 @@ the value differs. A test per decision shows that another value changes the outp
 
 ## Codes added here
 
-COMBINING_TABLE_NOT_SUPPLIED (no table was injected, so criteria are counted and not combined), GENES_MISSING and GENCC_TABLE_EMPTY (the base resolver answers complete
-for an empty gene list or table, finding VER12-015), DOSAGE_ASOF_REFUSED (no dosage snapshot on or before the date). The base package's codes are unchanged.
+COMBINING_TABLE_NOT_SUPPLIED (no table was injected, so criteria are counted and not combined), GENES_MISSING and GENCC_TABLE_EMPTY (raised here before the resolver runs, so the open-only step is covered too; the base resolver
+abstains with the same two codes for an empty gene list or table since the VER12-015 fix of IMP85), DOSAGE_ASOF_REFUSED (no dosage snapshot on or before the date). The base package's codes are unchanged.
 
 ## Integration shims
 

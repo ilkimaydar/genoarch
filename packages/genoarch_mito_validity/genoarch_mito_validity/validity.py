@@ -402,7 +402,8 @@ def _gene_out(ref: GeneRef, rows: Sequence[GenCCRow], ctx: Context, quality: str
 
 
 def run_4c(inp: S4cInput, store: ValidityStore) -> S4cOutput:
-    """Resolve validity and dosage for the asked genes from one pinned table. Pure; abstains on an unmapped term or an as-of date it cannot place."""
+    """Resolve validity and dosage for the asked genes from one pinned table. Pure; abstains on an unmapped term, an as-of date it cannot place, an empty gene
+    list or a table with no row (an empty table cannot say that a gene is uncurated)."""
     as_of = parse_date(inp.as_of, "as_of") if inp.as_of else None
     quality, view_rows, view_pin = select_view(store, as_of)
     excluded = set(inp.params.exclude_submitters)
@@ -432,6 +433,23 @@ def run_4c(inp: S4cInput, store: ValidityStore) -> S4cOutput:
         return _finish_4c("abstained", abstentions, notices, resources, [])
     assert view_pin is not None
     resources["gencc"].update({"pin": view_pin.pin, "last_modified": view_pin.last_modified, "sha256": view_pin.sha256})
+    if not inp.genes:
+        abstentions.append(
+            make_abstention("GENES_MISSING", "No gene was asked about, so nothing was resolved. This is not a result for any gene.", "supply_genes")
+        )
+        return _finish_4c("abstained", abstentions, notices, resources, [])
+    # the table the view is read from, before a row-date filter or a submitter exclusion
+    table_rows = store.rows if quality in ("current", "approximate") else view_rows
+    if not table_rows:
+        abstentions.append(
+            make_abstention(
+                "GENCC_TABLE_EMPTY",
+                "The GenCC table for this run holds no row, so no gene was resolved. A gene is called uncurated only when the table has rows "
+                "and none names it; this is not a result for any gene.",
+                "supply_gencc_table",
+            )
+        )
+        return _finish_4c("abstained", abstentions, notices, resources, [])
     bad = sorted({r.term for r in rows if normalise_term(r.term) == UNMAPPED})
     if bad:
         abstentions.append(
