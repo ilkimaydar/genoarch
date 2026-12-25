@@ -338,7 +338,7 @@ def stage_envelope(
             ran_for=None if ran_for is None else list(ran_for),
         )
     except ValidationError as exc:
-        raise refuse("HO_BAD_SHAPE", f"S15 rejected the {stage} envelope: {type(exc).__name__}", rows=("IFC03-L064", "IFC03-L065")) from exc
+        raise refuse("HO_BAD_SHAPE", f"S15 rejected the envelope: {type(exc).__name__}", rows=("IFC03-L064", "IFC03-L065")) from exc
 
 
 def envelope_from_s09(

@@ -68,3 +68,22 @@ def test_a_real_envelope_for_s12_is_kept_and_a_duplicate_or_a_gap_is_refused():
     with pytest.raises(HandoffRefused) as caught:
         complete_envelopes([e for e in everything if e.stage != "S09" and e.stage not in ("S12", "S13")], DAY)
     assert caught.value.refusal.code == "HO_ENVELOPE_MISSING"
+
+
+CANARY = "CANARY-Q7Z-should-never-be-repeated"
+
+
+def test_a_refusal_for_a_bad_stage_word_never_repeats_the_word_it_was_given():
+    """Review VER18: the README says a refusal detail never repeats an input value; the stage argument of three adapters used to be echoed."""
+    from genoarch_handoff_target.to_s15 import skipped_envelope, stage_envelope
+
+    calls = (
+        lambda: not_built_envelope(CANARY, DAY),
+        lambda: stage_envelope(CANARY, status="SUCCEEDED", version="v1", case_date=DAY),
+        lambda: skipped_envelope(CANARY, "HO_UPSTREAM_ABSTAINED", "no direction", version="v1", case_date=DAY),
+    )
+    for call in calls:
+        with pytest.raises(HandoffRefused) as caught:
+            call()
+        assert CANARY not in str(caught.value) and CANARY not in caught.value.refusal.detail
+        assert CANARY not in repr(caught.value.refusal) and caught.value.refusal.to_abstention().detail == caught.value.refusal.detail

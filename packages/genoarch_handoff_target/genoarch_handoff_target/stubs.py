@@ -28,7 +28,7 @@ STUB_ACTION = "build_stage"
 def not_built_envelope(stage: str, case_date: date, settings: Settings = Settings()) -> StageEnvelope:
     """One stub envelope for S12 or S13."""
     if stage not in NOT_BUILT_STAGES:
-        raise refuse("HO_ENVELOPE_MISSING", f"{stage} is not one of the two stages without a package", rows=("IFC03-L094",))
+        raise refuse("HO_ENVELOPE_MISSING", "the stage given is not one of the two stages without a package (S12, S13)", rows=("IFC03-L094",))
     return stage_envelope(
         stage,
         status=settings.stub_status,
