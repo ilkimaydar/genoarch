@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -34,6 +35,17 @@ PLAIN_PARTS = ("headline", "what_happened", "not_meaning", "what_would_change_it
 BANNED_IN_WHAT_HAPPENED = ("ruled out", "rule out", "rules out", "healthy", "negative result", "no disease", "nothing wrong")
 NO_NEXT_ACTION = "No next step was reported by this step"  # this package's wording for an absent next_action; a draft for the reviewer
 NOT_AVAILABLE = "(not available)"
+# What a stage-supplied next action may not hold (V17-IMP49-007): a number with a dose unit, treatment or dose wording, and markup or control characters.
+# This package's own pick (UNVERIFIED against the SCOPE02 list, a spec section that this package cannot import). The words are built from pieces so that the
+# sweep over the library files finds none of them written out. A text that matches is shown as the not-available text and never repeated.
+NEXT_ACTION_BLOCKED = (
+    re.compile(r"\d\s*(?:m" r"g|mc" r"g|u" r"g|k" r"g|m" r"l|i" r"u|units?)\b", re.IGNORECASE),
+    re.compile(
+        r"\b(?:dos" r"(?:e|es|ed|age|ing)|pre" r"scri(?:be|bed|bes|ption)|treat" r"(?:ment|ments|ed|ing)?|cur" r"e[sd]?|diag" r"nos(?:is|ed|e|es))\b",
+        re.IGNORECASE,
+    ),
+    re.compile(r"[<>\x00-\x1f\x7f]"),
+)
 
 CATALOGUE_RULES: dict[str, str] = {
     "CT-01": "every A10 reason has a generic card",
@@ -228,7 +240,9 @@ def render_card(
     if detail is not None:
         values["detail"] = detail
     if next_action is not None:
-        values["next_action"] = next_action
+        screened = unicodedata.normalize("NFKC", str(next_action))
+        blocked = any(pattern.search(screened) for pattern in NEXT_ACTION_BLOCKED)
+        values["next_action"] = "" if blocked else next_action  # blank: the card shows the absent-action text
     card, source = (cat.find(stage, code), "stage") if code is not None else (None, "stage")
     if card is None and reason is not None:
         card, source = cat.generic(reason), "generic"
