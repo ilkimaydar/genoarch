@@ -40,6 +40,19 @@ class Shim(BaseModel):
     model_config = ConfigDict(extra="ignore", frozen=True)
 
 
+ID_TOKEN = r"^[A-Za-z0-9][A-Za-z0-9_.:@\-]{0,63}$"  # a gene symbol, disease id or gene key: an identifier, never a sentence (VER14-F05)
+LABEL_TOKEN = r"^[a-z][a-z0-9_]{1,47}$"  # a stage vocabulary word such as `weakly_against`
+
+
+def _unit_interval(value: Any) -> Any:
+    """A probability lies in [0, 1]; NaN fails the comparison and is refused too (VER14-F06)."""
+    if value is None:
+        return value
+    if isinstance(value, bool) or not (0 <= value <= 1):
+        raise ValueError("a probability lies in [0, 1]")
+    return value
+
+
 # ---------------------------------------------------------------------------------------------------------------------------------- input
 class Measured(Strict):
     """A number with its unit, the evidence ids it cites and a label that says what kind of number it is (S17 section 2)."""
@@ -221,11 +234,16 @@ class S05Hypothesis(Shim):
     """INTEGRATION SHIM: one ranked hypothesis of S05."""
 
     rank: int
-    disease_id: str
-    gene_symbol: str
+    disease_id: str = Field(pattern=ID_TOKEN)
+    gene_symbol: str = Field(pattern=ID_TOKEN)
     variants: list[str] = Field(default_factory=list)
     posterior: Union[float, int]
     evidence_ids: list[str] = Field(default_factory=list)
+
+    @field_validator("posterior")
+    @classmethod
+    def _posterior_in_range(cls, value: Any) -> Any:
+        return _unit_interval(value)
 
 
 class S05Gate(Shim):
@@ -239,6 +257,11 @@ class S05Gate(Shim):
     calibration_id: Optional[str] = None
     withheld_because: Optional[str] = None
 
+    @field_validator("confidence", "threshold", "target_risk", "margin")
+    @classmethod
+    def _numbers_in_range(cls, value: Any) -> Any:
+        return _unit_interval(value)
+
 
 class S05Payload(Shim):
     hypotheses: list[S05Hypothesis] = Field(default_factory=list)
@@ -248,8 +271,8 @@ class S05Payload(Shim):
 
 
 class S06Verdict(Shim):
-    gene: str
-    verdict: str
+    gene: str = Field(pattern=ID_TOKEN)
+    verdict: str = Field(pattern=LABEL_TOKEN)
     abstentions: list[dict[str, Any]] = Field(default_factory=list)
 
 
@@ -260,7 +283,7 @@ class S06Payload(Shim):
 class S07Candidate(Shim):
     id: str
     rank: Optional[int] = None
-    label: str
+    label: str = Field(pattern=LABEL_TOKEN)
     lanes: list[dict[str, Any]] = Field(default_factory=list)
 
 
