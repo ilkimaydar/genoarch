@@ -71,6 +71,18 @@ def test_every_contains_flag_is_false_and_the_seven_names_are_the_shipped_ones()
     assert set(CONTAINS_FLAGS) == set(data["contains"]) and not any(data["contains"].values())
 
 
+def test_a_contains_flag_that_is_missing_or_not_a_real_false_breaks_inv_q3():
+    # VER15 edge test: INV-Q3 asks for an explicit false on every flag, so a missing flag, None, 0 or "" is not enough.
+    for flag in CONTAINS_FLAGS:
+        for value in ("<missing>", None, 0, ""):
+            data = _data(_record())
+            if value == "<missing>":
+                del data["contains"][flag]
+            else:
+                data["contains"][flag] = value
+            assert check_question_invariants(data) == ["INV-Q3"], (flag, value)
+
+
 def test_the_shipped_cgr_1_0_model_rejects_a_question_record_which_is_the_conflict_of_the_spec():
     """SX1 conflicts table, row 1: cgr/1.0 has a constant version and requires a case id, so a question cannot be a GovernanceRecord until cgr/1.1 is frozen."""
     with pytest.raises(ValidationError):
