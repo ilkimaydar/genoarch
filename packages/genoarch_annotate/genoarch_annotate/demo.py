@@ -20,6 +20,9 @@ from .pipeline import Sources, run_s03
 from .sources import load_fixture
 
 RUN_UTC_3B = "2026-12-23T00:00:00Z"  # the SYNTHETIC examples are stamped with this day
+LABEL = (
+    "SYNTHETIC: invented genes, transcripts, counts and panels; no real person, sample or file. Added by the demo after the run (not part of output_digest)."
+)
 
 
 def _load(path: str) -> Any:
@@ -27,12 +30,17 @@ def _load(path: str) -> Any:
         return json.load(handle)
 
 
+def _labelled(result: Dict[str, Any]) -> Dict[str, Any]:
+    """The example outputs say they are synthetic."""
+    return dict(result, synthetic=True, label=LABEL)
+
+
 def run_s03_example(input_path: str, fixture_path: str) -> Dict[str, Any]:
     """S03 on the SYNTHETIC trio with the replay fixture. The input file's `_header` says it is not a real person."""
     inp = S03Input.from_dict(_load(input_path))
     with open(fixture_path, encoding="utf-8") as handle:
         replay = load_fixture(handle.read(), inp.build)
-    return run_s03(inp, Sources(**replay))
+    return _labelled(run_s03(inp, Sources(**replay)))
 
 
 def run_3b_example(reference_path: str, cases_path: str) -> Dict[str, Any]:
@@ -40,7 +48,7 @@ def run_3b_example(reference_path: str, cases_path: str) -> Dict[str, Any]:
     reference = Reference(_load(reference_path))
     cases = _load(cases_path)
     items = [{"ref": case["id"], "text": case["text"], "origin": case.get("origin", "patient")} for case in cases["cases"]]
-    return run_3b(reference, items, case_id="SYN-0002", build=cases["case_build"], run_utc=RUN_UTC_3B)
+    return _labelled(run_3b(reference, items, case_id="SYN-0002", build=cases["case_build"], run_utc=RUN_UTC_3B))
 
 
 def run_3c_example(panels_path: str, case_path: str, use: Optional[List[str]] = None, mode: str = "tier") -> Dict[str, Any]:
@@ -51,7 +59,7 @@ def run_3c_example(panels_path: str, case_path: str, use: Optional[List[str]] = 
         if snapshot["panel_id"] == "SYN-PA-100":
             snapshot["terms_recorded"] = True
     genes = _load(case_path.replace("case_3c_input.json", "synthetic_reference.json"))["genes"]
-    return run_3c(snapshots, genes, _load(case_path), use=use or ["SYN-PA-100", "SYN-GC-0001"], run_utc=RUN_UTC_3B, mode=mode)
+    return _labelled(run_3c(snapshots, genes, _load(case_path), use=use or ["SYN-PA-100", "SYN-GC-0001"], run_utc=RUN_UTC_3B, mode=mode))
 
 
 def main(argv: List[str]) -> int:

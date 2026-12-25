@@ -131,6 +131,7 @@
   "inputs_origin": [
     "replay:SYNTHETIC"
   ],
+  "label": "SYNTHETIC: invented genes, transcripts, counts and panels; no real person, sample or file. Added by the demo after the run (not part of output_digest).",
   "models": {
     "ad_inherited": [],
     "ar_comp_het": [
@@ -253,6 +254,7 @@
     "stage": "S03",
     "stratum": "de_novo"
   },
+  "synthetic": true,
   "unconfirmed_views": [],
   "variants": [
     {

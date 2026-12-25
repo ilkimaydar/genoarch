@@ -5,6 +5,7 @@
 * The hypothesis property tests are skipped at collection time when hypothesis is not installed.
 * Every test runs with outgoing connections refused, unless the environment sets GENOARCH_ALLOW_NETWORK=1 (no test here needs it).
 """
+
 import importlib.util
 import os
 import socket

@@ -116,6 +116,7 @@
       "type": "panel_member"
     }
   ],
+  "label": "SYNTHETIC: invented genes, transcripts, counts and panels; no real person, sample or file. Added by the demo after the run (not part of output_digest).",
   "notice": "Research use only. Not a diagnosis, not clinical advice.",
   "panel_genes_without_variants": [
     {
@@ -221,6 +222,7 @@
     ],
     "rule": "overlap_top4_v0"
   },
+  "synthetic": true,
   "variants": [
     {
       "gene": "SYNGENE1",
