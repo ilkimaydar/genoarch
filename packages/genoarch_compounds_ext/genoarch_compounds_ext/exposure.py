@@ -243,7 +243,9 @@ def _lane_state(settings: Settings) -> bool:
 
 def rungs(inp: ExposureInput, compound: str, *, asof: Optional[str], settings: Settings) -> Dict[str, Any]:
     """The four rungs for one compound as plain states (the views read these)."""
-    item = inp.compounds[compound]
+    item = inp.compounds.get(compound)
+    if item is None:
+        raise ExposureError("COMPOUND_NOT_IN_INPUT")  # a closed code: the id is not repeated (VER22-020); 14a answers with a typed record before this point
     lane = _lane_state(settings)
     rule = inp.serving_rule
     res: Dict[str, Any] = {}
@@ -316,16 +318,21 @@ def coverage_row(source: str, status: str, reason: Optional[str] = None) -> Dict
     return row
 
 
+def gap_record_14a(compound: str, tissue: TissueIn, reason: str) -> Dict[str, Any]:
+    """A 14a record with no basis and a typed gap row for each source: a tissue that is not supported, or a compound that the input does not hold."""
+    return {
+        "compound": {"parent_chembl": compound},
+        "status": "COMPLETED",
+        "flags": [],
+        "exposure": {"tissue": tissue.label, "basis": "none", "direction": "not_stated"},
+        "coverage": [coverage_row(s, "NOT_ASSESSABLE", reason) for s in vocab.COVERAGE_SOURCES],
+    }
+
+
 def view_14a_compound(res: Dict[str, Any], compound: str, tissue: TissueIn) -> Dict[str, Any]:
     """The 14a record of one compound from its rungs (the basis is the highest rung that answered; nothing is combined)."""
     if not tissue.supported:
-        return {
-            "compound": {"parent_chembl": compound},
-            "status": "COMPLETED",
-            "flags": [],
-            "exposure": {"tissue": tissue.label, "basis": "none", "direction": "not_stated"},
-            "coverage": [coverage_row(s, "NOT_ASSESSABLE", "tissue_not_supported") for s in vocab.COVERAGE_SOURCES],
-        }
+        return gap_record_14a(compound, tissue, "tissue_not_supported")
     lab, mea, cal, pre = res["label"], res["measured"], res["calculated"], res["predicted"]
     exp: Dict[str, Any] = {"tissue": tissue.label}
     label_direction_value = lab.get("direction") if lab["state"] == "read" else None
@@ -425,7 +432,12 @@ def build_14a(
     out = _header("14a", asof, inp, pins)
     out["status"] = "COMPLETED"
     out["tissue"] = inp.tissue.model_dump()
-    out["compounds"] = [view_14a_compound(rungs(inp, c, asof=asof, settings=settings), c, inp.tissue) for c in sorted(set(working_set))]
+    out["compounds"] = [
+        view_14a_compound(rungs(inp, c, asof=asof, settings=settings), c, inp.tissue)
+        if c in inp.compounds
+        else gap_record_14a(c, inp.tissue, "tissue_not_supported" if not inp.tissue.supported else "compound_not_in_input")
+        for c in sorted(set(working_set))
+    ]
     if len(out["compounds"]) < 3:
         out["statement"] = registry.statement("compounds")
     out["default_assumed"] = assumption_rows(settings, ("share_alike_panel", "prediction_lane", "toxicity_in_12a", "engine_shape"))

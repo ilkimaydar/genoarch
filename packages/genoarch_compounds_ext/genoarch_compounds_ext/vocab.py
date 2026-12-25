@@ -64,6 +64,7 @@ COVERAGE_REASONS = (
     "labels_disagree",
     "higher_rung_answered",
     "lane_error",
+    "compound_not_in_input",
 )  # the first eight are the closed table of sb10_templates.json (gap_reasons); the rest are used by the reference outputs or proposed here
 ENDPOINT_STATUSES = ("audited_served", "audit_failed", "not_audited")
 ENDPOINT_IDS = ("bbb",)  # SB10 section 2: brain only in v1; no toxicity id exists (G13)

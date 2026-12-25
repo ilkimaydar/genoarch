@@ -83,6 +83,7 @@ _ENTRIES: Dict[str, Tuple[str, str]] = {
     "gap_reasons.lane_off": ("The prediction lane is off", SPEC),
     "gap_reasons.labels_disagree": ("US labels disagree on whether this compound reaches the brain", PROPOSED),
     "gap_reasons.lane_error": ("A source could not be read, which is not the same as nothing being found", PROPOSED),
+    "gap_reasons.compound_not_in_input": ("This compound has no entry in the inputs of this run", PROPOSED),
     "direction_text.reach_stated": ("A US label states that this compound reaches the brain or cerebrospinal fluid.", SPEC),
     "direction_text.limited_stated": ("A US label states limited entry of this compound into the brain.", SPEC),
     "direction_text.mixed_stated": ("US labels disagree on whether this compound reaches the brain.", SPEC),
