@@ -8,7 +8,7 @@ See README.md."""
 from ._version import __version__
 from .audit import QueryAuditTransport, audit_requests, lint_strict, safe_label, scan_emitted
 from .clinvar import ClinVarTransportSources, TargetFrame, fetch_gene_list, frame_for_target
-from .defaults import DECISIONS, DEFAULT_ASSUMED, Settings
+from .defaults import APPLIED_DECISIONS, DECISIONS, DEFAULT_ASSUMED, Settings, applied_labels
 from .oopd import acquire, apply_reviews, parse_export, review_queue
 from .orphadata import check_contract, diff_releases, parse_release, select_release
 from .seed import held_out_comparison, parse_seed, second_person_check, to_replay_seed
@@ -16,6 +16,7 @@ from .stopgate import Acknowledgement, gate_candidate, gate_run
 from .upstream import candidates_from_s05, population_target_from_s09
 
 __all__ = [
+    "APPLIED_DECISIONS",
     "DECISIONS",
     "DEFAULT_ASSUMED",
     "Acknowledgement",
@@ -25,6 +26,7 @@ __all__ = [
     "TargetFrame",
     "__version__",
     "acquire",
+    "applied_labels",
     "apply_reviews",
     "audit_requests",
     "candidates_from_s05",

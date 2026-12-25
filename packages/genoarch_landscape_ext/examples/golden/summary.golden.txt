@@ -20,3 +20,6 @@ decision D-S21-2 (OD-086) stop_mode=soft DEFAULT_ASSUMED
 decision D-S21-4 (OD-087) oopd_acquisition=manual_export DEFAULT_ASSUMED
 decision D-S21-5 (OD-088) seed_policy=static_dated_table DEFAULT_ASSUMED
 decision D-S21-7 (OD-089) cluster_max=9 DEFAULT_ASSUMED
+decision D-S21-1 (OD-044;OD-050) node_placement=addressable_population+indication_landscape DEFAULT_ASSUMED
+decision D-S21-3 (OD-017) class_c_source=False DEFAULT_ASSUMED
+decision D-S21-6 (OD-089) strata_thresholds=discordance_ratio:5,pubs_min:5 DEFAULT_ASSUMED

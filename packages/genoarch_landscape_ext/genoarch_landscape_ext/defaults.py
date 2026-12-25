@@ -11,10 +11,19 @@ Nothing here is an owner decision: DEFAULT_ASSUMED means the owner has not decid
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from typing import Any
+from typing import Any, Mapping, Optional
+
+from genoarch_landscape import epidemiology, maturity
+from genoarch_landscape.models import LandscapeParams
+from genoarch_landscape.registry import build_registry
 
 DEFAULT_ASSUMED = "DEFAULT_ASSUMED"
 OVERRIDDEN = "OVERRIDDEN"
+
+# Decisions that the R12 package applies, built there without a label (finding VER23-006). One named constant per decision holds the recommended value.
+RECOMMENDED_NODES = ("addressable_population", "indication_landscape")  # D-S21-1: two registry nodes (spec section 1), as `StageRegistry.names()` lists them
+RECOMMENDED_CLASS_C_SOURCE = False  # D-S21-3: no class C source is used, so `LandscapeParams.drugcentral` stays False
+RECOMMENDED_STRATA_THRESHOLDS = {"pubs_min": 5, "discordance_ratio": 5}  # D-S21-6: the spec author's own picks (K1 needs 5 hits; a ratio beyond 5 is flagged)
 
 STOP_MODES = ("soft", "hard")  # OD-086: (a) soft stop, (b) hard stop with researcher acknowledgement
 OOPD_ACQUISITIONS = (
@@ -118,3 +127,103 @@ class Settings:
     def labels(self, *decision_ids: str) -> list[dict[str, Any]]:
         """Label records in the order given (all decisions when none is named)."""
         return [self.label(d) for d in (decision_ids or tuple(DECISIONS))]
+
+
+# ---- decisions applied inside the R12 package (finding VER23-006) -----------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class AppliedDecision:
+    """An owner decision that `genoarch_landscape` applies with its own constant: its ids, what it names, the recommended value and where it is applied.
+
+    It is not a `Settings` field: the R12 engine keeps its own constants (PATCH_NOTES), so a setting here could not change what the engine does."""
+
+    decision_id: str
+    register_id: str
+    setting: str
+    recommended: Any
+    meaning: str
+    applied_in: str
+    source: str
+
+
+APPLIED_DECISIONS: dict[str, AppliedDecision] = {
+    "D-S21-1": AppliedDecision(
+        "D-S21-1",
+        "OD-044;OD-050",
+        "node_placement",
+        list(RECOMMENDED_NODES),
+        "Step 21 is registered as two nodes, the landscape and the addressable population, because the second one waits for Step 9.",
+        "genoarch_landscape.registry.build_registry",
+        "S21 section 10 (D-S21-1); DEC01_decision_map rows OD-044 and OD-050 both name it (which one decides is UNVERIFIED)",
+    ),
+    "D-S21-3": AppliedDecision(
+        "D-S21-3",
+        "OD-017",
+        "class_c_source",
+        RECOMMENDED_CLASS_C_SOURCE,
+        "No class C source is used: the DrugCentral route is not requested unless the caller sets the parameter, and then it is not assessed (licence).",
+        "genoarch_landscape.models.LandscapeParams.drugcentral",
+        "S21 section 10 (D-S21-3); DEC01_decision_map row OD-017",
+    ),
+    "D-S21-6": AppliedDecision(
+        "D-S21-6",
+        "OD-089",
+        "strata_thresholds",
+        dict(RECOMMENDED_STRATA_THRESHOLDS),
+        "K1 needs at least 5 PubMed hits and a literature-count ratio beyond 5 is flagged; both are the spec author's own picks until a reviewer checks them.",
+        "genoarch_landscape.maturity.PUBS_MIN and genoarch_landscape.epidemiology.DISCORDANCE_RATIO",
+        "S21 section 4.3 and 4.6 (D-S21-6); DEC01_decision_map row OD-089",
+    ),
+}
+
+
+def _plain(value: Any) -> Any:
+    """A JSON-shaped copy: tuples become lists, dictionaries are sorted by key."""
+    if isinstance(value, (list, tuple)):
+        return [_plain(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _plain(value[key]) for key in sorted(value)}
+    return value
+
+
+def applied_values() -> dict[str, Any]:
+    """What the R12 package holds now for each applied decision, read at call time (a changed constant there shows up here)."""
+    return {
+        "D-S21-1": sorted(build_registry(lambda _: None, lambda _: None).names()),
+        "D-S21-3": LandscapeParams().drugcentral,
+        "D-S21-6": {"discordance_ratio": epidemiology.DISCORDANCE_RATIO, "pubs_min": maturity.PUBS_MIN},
+    }
+
+
+def applied_labels(observed: Optional[Mapping[str, Any]] = None) -> list[dict[str, Any]]:
+    """Label records for D-S21-1, D-S21-3 and D-S21-6, in that order: DEFAULT_ASSUMED while the R12 package holds the recommended value, OVERRIDDEN otherwise.
+
+    `observed` replaces what is read from the R12 package for the decisions it names (a caller that ran the engine with another value says so here); an
+    unknown decision id is refused without echoing it."""
+    given = dict(observed or {})
+    if set(given) - set(APPLIED_DECISIONS):
+        raise ValueError("observed names a decision that is not an applied decision")
+    values = {**applied_values(), **given}
+    records = []
+    for decision in APPLIED_DECISIONS.values():
+        value = _plain(values[decision.decision_id])
+        records.append(
+            {
+                "label": DEFAULT_ASSUMED if value == decision.recommended else OVERRIDDEN,
+                "decision_id": decision.decision_id,
+                "register_id": decision.register_id,
+                "setting": decision.setting,
+                "value": value,
+                "recommended": decision.recommended,
+                "applied_in": decision.applied_in,
+            }
+        )
+    return records
+
+
+def value_text(value: Any) -> str:
+    """One line form of a label value: a list joined by plus signs, a dictionary as key:value pairs, anything else as it prints."""
+    if isinstance(value, list):
+        return "+".join(str(item) for item in value)
+    if isinstance(value, dict):
+        return ",".join(f"{key}:{value[key]}" for key in sorted(value))
+    return str(value)

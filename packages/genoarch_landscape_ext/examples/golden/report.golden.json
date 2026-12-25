@@ -63,6 +63,47 @@
       "value": 9
     }
   ],
+  "decisions_applied_in_r12": [
+    {
+      "applied_in": "genoarch_landscape.registry.build_registry",
+      "decision_id": "D-S21-1",
+      "label": "DEFAULT_ASSUMED",
+      "recommended": [
+        "addressable_population",
+        "indication_landscape"
+      ],
+      "register_id": "OD-044;OD-050",
+      "setting": "node_placement",
+      "value": [
+        "addressable_population",
+        "indication_landscape"
+      ]
+    },
+    {
+      "applied_in": "genoarch_landscape.models.LandscapeParams.drugcentral",
+      "decision_id": "D-S21-3",
+      "label": "DEFAULT_ASSUMED",
+      "recommended": false,
+      "register_id": "OD-017",
+      "setting": "class_c_source",
+      "value": false
+    },
+    {
+      "applied_in": "genoarch_landscape.maturity.PUBS_MIN and genoarch_landscape.epidemiology.DISCORDANCE_RATIO",
+      "decision_id": "D-S21-6",
+      "label": "DEFAULT_ASSUMED",
+      "recommended": {
+        "discordance_ratio": 5,
+        "pubs_min": 5
+      },
+      "register_id": "OD-089",
+      "setting": "strata_thresholds",
+      "value": {
+        "discordance_ratio": 5,
+        "pubs_min": 5
+      }
+    }
+  ],
   "frames": [
     {
       "combination_rule": "largest_lower_bound",

@@ -22,7 +22,7 @@ from genoarch_landscape.sources import SourceError
 from . import oopd, orphadata, seed, synthetic
 from .audit import QueryAuditTransport, audit_requests
 from .clinvar import ClinVarTransportSources, frame_for_target
-from .defaults import Settings
+from .defaults import Settings, applied_labels, value_text
 from .files import SYNTHETIC_HEADER, ExampleFileError, strip_synthetic_header
 from .stopgate import Acknowledgement, GateDecision, gate_run
 
@@ -166,6 +166,7 @@ def run_pipeline(input_path: Path, settings: Optional[Settings] = None, acknowle
     ]
     report["gate"] = [d.to_plain() for d in gate]
     report["decisions"] = settings.labels()
+    report["decisions_applied_in_r12"] = applied_labels()
     return PipelineResult(landscape, population, gate, report)
 
 
@@ -198,6 +199,7 @@ def summary_lines(result: PipelineResult) -> list[str]:
     for d in result.gate:
         lines.append(f"gate rank={d.rank} {d.disease_id} outcome={d.outcome} mode={d.mode} step9_may_run={d.step9_may_run}")
     lines += [f"decision {d['decision_id']} ({d['register_id']}) {d['setting']}={d['value']} {d['label']}" for d in r["decisions"]]
+    lines += [f"decision {d['decision_id']} ({d['register_id']}) {d['setting']}={value_text(d['value'])} {d['label']}" for d in r["decisions_applied_in_r12"]]
     return lines
 
 

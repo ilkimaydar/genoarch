@@ -40,12 +40,12 @@ Regenerate the example files with `python3 -m genoarch_landscape_ext.synthetic -
 
 | Task | Status | Module | Note |
 | --- | --- | --- | --- |
-| B1 edges and models | PARTIAL | `upstream` | S09 nested names to the flat S21 block (IFC03-A08, TH29); S05 hypotheses to candidates with a caller-supplied symbol-to-Ensembl table (TH04, option a). NOT built: the S08 edge (no S08 output names a candidate list; `candidate_from_ranked` is the shim), the `optional` flag of `StageSpec` (PATCH_NOTES). D-S21-1: DEFAULT_ASSUMED (two nodes), no setting because the adapters do not depend on the placement |
+| B1 edges and models | PARTIAL | `upstream` | S09 nested names to the flat S21 block (IFC03-A08, TH29); S05 hypotheses to candidates with a caller-supplied symbol-to-Ensembl table (TH04, option a). NOT built: the S08 edge (no S08 output names a candidate list; `candidate_from_ranked` is the shim), the `optional` flag of `StageSpec` (PATCH_NOTES). D-S21-1: DEFAULT_ASSUMED (two nodes), no setting because the adapters do not depend on the placement; labelled in the report and the summary (`applied_labels`, VER23-006) |
 | B2 Orphadata ingest | PARTIAL | `orphadata`, `files` | parser, format contract test, release pin, diff of two releases, fall back to the older release with its age. Element names are a stand-in (UNVERIFIED); the real December 2026 format and the AI-use statement are unread (LICENCE) |
 | B4 designation export | PARTIAL | `oopd` | parser on a stand-in layout, hash, drift refusal, review queue as TSV, applier of a reviewer's decisions, acquisition modes (D-S21-4 DEFAULT_ASSUMED). Real columns, date fields and terms unread (LICENCE) |
 | B6 treatable seed | PARTIAL | `seed` | keyed-table parser, second-person check, held-out comparison, completeness against 116, leakage guard date, policy (D-S21-5 DEFAULT_ASSUMED). Tables 2 and 3 not read (LICENCE, UNVERIFIED) |
-| B7 triage 21a | BUILT_IN_R12 | `genoarch_landscape.triage` | dropped; D-S21-3 (no class C source, `drugcentral=false`) was built there without a label and is named here as DEFAULT_ASSUMED |
-| B8 strata engine | BUILT_IN_R12 | `genoarch_landscape.maturity` | dropped; D-S21-6 thresholds (5 hits, factor 5) are the spec's own picks, DEFAULT_ASSUMED (OD-089), built there without a label |
+| B7 triage 21a | BUILT_IN_R12 | `genoarch_landscape.triage` | dropped; D-S21-3 (no class C source, `drugcentral=false`) was built there without a label; it is now labelled here in the report and the summary (`applied_labels`, VER23-006) |
+| B8 strata engine | BUILT_IN_R12 | `genoarch_landscape.maturity` | dropped; D-S21-6 thresholds (5 hits, factor 5) are the spec's own picks, DEFAULT_ASSUMED (OD-089), built there without a label; now labelled here in the report and the summary (`applied_labels`, VER23-006) |
 | B9 stop rule | PARTIAL | `stopgate` | hard stop with acknowledgement and context text (D-S21-2 DEFAULT_ASSUMED); the soft stop and the runner guard are R12. The A10 runner change is a proposed diff only |
 | B10 node 2 | PARTIAL | `clinvar` | gene-level fetch through `genoarch_connectors`, local join for several variants, cut-offs from settings (D-S21-7 DEFAULT_ASSUMED). ClinVar field names and spellings UNVERIFIED; replay only |
 | B13 wording and audit | PARTIAL | `audit` | request audit, stricter lint after Unicode normalisation, label guard, scan of emitted words. Templates, banner and statements are R12; A9 review pending |
@@ -62,6 +62,17 @@ the output.
 | D-S21-5 treatable seed | OD-088 | `seed_policy` | `static_dated_table` | `drop_seed` removes the route; `maintained_feed` is refused |
 | D-S21-7 "few" cut-offs | OD-089 | `individualized_max`, `cluster_max` | 2 and 9 | other cut-offs move the frame label |
 | echo of a free-text label | none registered (VER16-05, VER16-06) | `safe_label` | use the identifier when the label trips the lint | open question for the owner |
+
+Three more decisions are applied inside the R12 package `genoarch_landscape` with its own constants, so they are not `Settings` fields (the engine would not read
+one). Each has one named constant for the recommended value in `defaults`, and `applied_labels()` reads what the R12 package holds now: the label is
+`DEFAULT_ASSUMED` while the two agree and `OVERRIDDEN` when they do not. The report prints the records as `decisions_applied_in_r12` and the summary prints one
+`decision` line each (finding VER23-006). Which register row decides D-S21-1 (OD-044 or OD-050) is UNVERIFIED.
+
+| Decision | Register | Constant | Recommended | Where applied | Another value changes |
+| --- | --- | --- | --- | --- | --- |
+| D-S21-1 two-node placement | OD-044;OD-050 | `RECOMMENDED_NODES` | two nodes: `addressable_population`, `indication_landscape` | `registry.build_registry` | the node names the registry lists |
+| D-S21-3 class C source | OD-017 | `RECOMMENDED_CLASS_C_SOURCE` | `False` (no DrugCentral route) | `LandscapeParams.drugcentral` | `True` requests the route, and a candidate with no other therapy row reads NOT_ASSESSED_LICENCE |
+| D-S21-6 strata thresholds | OD-089 | `RECOMMENDED_STRATA_THRESHOLDS` | `pubs_min` 5, `discordance_ratio` 5 | `maturity.PUBS_MIN`, `epidemiology.DISCORDANCE_RATIO` | a disease with 3 hits moves from K0 to K1 at `pubs_min` 3 |
 
 ## Public API
 
@@ -107,6 +118,6 @@ Errors carry a closed code (`FormatError`, `ExportError`, `UpstreamShapeError`, 
 
 ## Tests
 
-`python3 -m pytest -q -p no:cacheprovider packages/genoarch_landscape_ext` runs 189 tests on Python 3.12 and 3.13 (under 20 seconds); every test refuses sockets, a
+`python3 -m pytest -q -p no:cacheprovider packages/genoarch_landscape_ext` runs 211 tests on Python 3.12 and 3.13 (under 20 seconds); every test refuses sockets, a
 fresh interpreter runs the whole example with connection attempts recorded (none), and a scan finds no scope word, address, key, proxy host or workspace path in
 the files. Lint: ruff 0.17.8 and 0.4.0 clean (line length 160; rules E, F, W, I).
