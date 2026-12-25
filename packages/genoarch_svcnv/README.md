@@ -25,7 +25,7 @@ PYTHONPATH=.:../genoarch_schema:../genoarch_interop:../genoarch_prov python -m p
 
 `examples/case.synthetic.json` wraps the spec's worked example: the header `SYNTHETIC, not a real person`, the input `SYN-0020` (a trio, as-of 2026-12-23, four calls in
 `synthetic_sv.vcf`), and the tables it names (`toy_genes.tsv`, `synthetic_dosage_snapshot.tsv`, `synthetic_gnomad_sv_replay.tsv`). `synthetic_sv.vcf`, `synthetic_dosage_snapshot.tsv` and
-`s20_reference.py.txt` (the spec's `s20_reference.py`, renamed so that no linter edits it) are byte-identical copies of the spec's `S20_examples/` files (a test compares them while the spec folder is on the machine). The `summary` command prints:
+`s20_reference.py.txt` (the spec's `s20_reference.py`, renamed so that no linter edits it) are byte-identical copies of the spec's `S20_examples/` files (a test compares them when the environment variable `GENOARCH_SPEC_DIR` names that folder, and skips otherwise). The `summary` command prints:
 
 <!-- BEGIN worked-example-summary -->
 ```
