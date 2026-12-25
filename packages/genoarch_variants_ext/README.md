@@ -104,6 +104,10 @@ Known limits, each pinned by a test:
 
 - `run_job` turns any runner error into the refusal `RUNNER_FAILED` with fixed text (VER20-20,
   `test_a_pipeline_error_of_any_kind_becomes_one_fixed_refusal_that_repeats_nothing`); the code name is this package's own and UNVERIFIED in the spec.
+- `docker_run_argv` is a deny list: it refuses the network and privilege flags it names and an image whose name starts with a dash
+  (`test_an_image_name_that_starts_with_a_dash_is_refused_because_docker_would_read_it_as_a_flag`), and it does NOT refuse other flags such as `-v`, `--cap-add` or `--pid`.
+  An allow list of the flags the companion needs is the proposed fix (VER20-19) and is not built, because the list of flags is a design choice. Nothing in this package
+  runs the argument list.
 
 ## UNVERIFIED
 

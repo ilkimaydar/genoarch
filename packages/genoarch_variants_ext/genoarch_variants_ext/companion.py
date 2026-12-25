@@ -63,8 +63,8 @@ def docker_run_argv(image: str, input_dir: str, output_dir: str, *, extra: Seque
     for item in extra:
         if item.split("=")[0] in _FORBIDDEN_FLAGS:
             raise IngestError("DOCKER_FLAG_REFUSED", "the job may not change the network or privilege flags")
-    if not image or any(c in image for c in " \t\n"):
-        raise IngestError("DOCKER_IMAGE_INVALID", "the image name is empty or holds white space")
+    if not image or image.startswith("-") or any(c in image for c in " \t\n"):  # an image named like a flag would be read as one (VER20-19)
+        raise IngestError("DOCKER_IMAGE_INVALID", "the image name is empty, starts with a dash or holds white space")
     return [
         "docker", "run", "--rm", "--network", "none", "--read-only",
         "-v", f"{input_dir}:/data/in:ro", "-v", f"{output_dir}:/data/out",
