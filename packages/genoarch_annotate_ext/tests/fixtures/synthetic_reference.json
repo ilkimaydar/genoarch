@@ -1,0 +1,113 @@
+{
+  "build": "SYN1",
+  "contigs": [
+    {
+      "accession": "SYNC_000001.1",
+      "key_name": "91",
+      "length": 180,
+      "sequence": "GAAGTATAATTTTAGAGTTGGGGCGTTCCCGGTCTAAAAAACGTTCACACAGTGGCTCCAGATCCATGGGCGGCCATACATACCCGTGGGGGGCAATATTGCTGCTCCCCAGCCAGTCCATTTAATCTTTTGATAATCACGTGAAACAGAAGCTTCATTGTAGCAATCTATAATCGACTT"
+    },
+    {
+      "accession": "SYNC_000002.1",
+      "key_name": "92",
+      "length": 180,
+      "sequence": "TACACGTCTAGTGGCGTTTGCTTCTCAAACTAGTTGAGCGTGCCATAGTATGGTAGAGGCAGGGGTACCCCCCTCTCACTTCGAACAGAGCCAATTCATAGAATAACACATTATATTCAACCCAGCCCCCCTACCAGTGAAATAAGATGTTTTTTCAGATAACGAACGCATAGACGCGTC"
+    },
+    {
+      "accession": "SYNM_000001.1",
+      "key_name": "MT",
+      "length": 60,
+      "mito": true,
+      "sequence": "CAGGGAAAGACTGCCAAATGACTAAAGTGCAGGACACCGAACGATCCTACTAACCTGAAC"
+    }
+  ],
+  "genes": [
+    {
+      "hgnc_id": "SYN-HGNC:0001",
+      "symbol": "SYNGENE1"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0002",
+      "symbol": "SYNGENE2"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0003",
+      "symbol": "SYNGENE3"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0004",
+      "symbol": "SYNGENE4"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0005",
+      "symbol": "SYNGENE5"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0006",
+      "symbol": "SYNGENE6"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0007",
+      "symbol": "SYNGENE7"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0008",
+      "symbol": "SYNGENE8"
+    }
+  ],
+  "label": "SYNTHETIC: every sequence, accession, gene, panel and case is invented; no real person, sample, accession or file is used.",
+  "pinned_set": [
+    "SYNT_000001.1",
+    "SYNT_000002.1"
+  ],
+  "synthetic": true,
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "transcripts": [
+    {
+      "accession": "SYNT_000001.1",
+      "cds_end_tx": 91,
+      "cds_start_tx": 11,
+      "contig": "SYNC_000001.1",
+      "exons": [
+        [
+          21,
+          60
+        ],
+        [
+          91,
+          130
+        ],
+        [
+          151,
+          170
+        ]
+      ],
+      "gene": "SYNGENE1",
+      "mane": "select",
+      "strand": "+"
+    },
+    {
+      "accession": "SYNT_000002.1",
+      "cds_end_tx": 91,
+      "cds_start_tx": 11,
+      "contig": "SYNC_000002.1",
+      "exons": [
+        [
+          31,
+          50
+        ],
+        [
+          71,
+          110
+        ],
+        [
+          131,
+          170
+        ]
+      ],
+      "gene": "SYNGENE2",
+      "mane": "select",
+      "strand": "-"
+    }
+  ]
+}

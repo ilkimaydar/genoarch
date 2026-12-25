@@ -1,0 +1,35 @@
+{
+  "entries": [
+    {
+      "coverage": "direct",
+      "group_weights": {
+        "nfe": 1.0
+      },
+      "label": "SYN_LABEL_A"
+    },
+    {
+      "coverage": "direct",
+      "group_weights": {
+        "mid": 1.0
+      },
+      "label": "SYN_LABEL_B"
+    },
+    {
+      "coverage": "proxy",
+      "group_weights": {
+        "eas": 0.5,
+        "sas": 0.5
+      },
+      "label": "SYN_LABEL_C"
+    },
+    {
+      "coverage": "none",
+      "group_weights": {
+        "afr": 1.0
+      },
+      "label": "SYN_LABEL_D"
+    }
+  ],
+  "label": "SYNTHETIC. Invented mapping from coarse labels to the groups of the frequency source, with invented coverage classes.",
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}
