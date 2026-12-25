@@ -464,7 +464,7 @@ def test_the_faq_holds_the_questions_that_the_new_pages_and_labels_create():
 
 def test_the_privacy_draft_names_the_branch_and_the_new_data_flow_rows_and_each_names_files_that_exist():
     text = read("PRIVACY_DRAFT.md")
-    assert "`integration-r14-2026-12-25`" in text and "integration-r6" not in text
+    assert "`integration-r15-2026-12-25`" in text and "integration-r6" not in text
     rows = [ln for ln in text.split("\n") if ln.startswith("| ")]
     for lead in (
         "The five preview pages: network requests",

@@ -4,7 +4,7 @@ Genoarch is for research use only. It is not a medical device, and it gives no d
 
 **What "built" means here.** A package is built when its code and its tests exist on a local branch that is not published. Its inputs are synthetic. No accuracy claim and no clinical claim follows from a package being built.
 
-This file lists every folder under `packages/` on the integration branch `integration-r14-2026-12-25`. A script builds the table from those folders. A test fails if a folder has no row, so a package cannot be left out unseen. The pages that run in a browser are described in [PREVIEW_PAGES.md](PREVIEW_PAGES.md). What the packages cannot do together is in [LIMITATIONS.md](LIMITATIONS.md).
+This file lists every folder under `packages/` on the integration branch `integration-r15-2026-12-25`. A script builds the table from those folders. A test fails if a folder has no row, so a package cannot be left out unseen. The pages that run in a browser are described in [PREVIEW_PAGES.md](PREVIEW_PAGES.md). What the packages cannot do together is in [LIMITATIONS.md](LIMITATIONS.md).
 
 ## What the table shows
 

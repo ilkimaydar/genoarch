@@ -22,10 +22,11 @@ def flat(text: str) -> str:
     return re.sub(r"\s+", " ", text)
 
 
-def test_every_guide_that_names_a_branch_names_the_r14_integration_branch():
+def test_every_guide_that_names_a_branch_names_the_r15_integration_branch():
     for name in ("GETTING_STARTED.md", "PREVIEW_PAGES.md", "PRIVACY_DRAFT.md", "WHAT_IS_BUILT.md"):
         text = read(name)
-        assert "`integration-r14-2026-12-25`" in text, name
+        assert "`integration-r15-2026-12-25`" in text, name
+        assert "integration-r14-2026-12-25" not in text, name
         assert "integration-r13-2026-12-25" not in text, name
 
 
