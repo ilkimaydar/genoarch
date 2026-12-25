@@ -1,0 +1,63 @@
+{
+  "_label": "SYNTHETIC. Invented case; no real person, gene result or sample. Row 7e: comparison of a short-read set with long-read sets.",
+  "synthetic": true,
+  "case_id": "SYN-0044",
+  "registry": {
+    "registry_version": "syn-0.1",
+    "supported_builds": ["GRCh37", "GRCh38"],
+    "pipelines": [{"platform": "long_read", "caller": "syn-lr-caller", "versions": ["2.1"], "source": "SYN-SRC-20"}],
+    "min_identity": 0.95,
+    "sv_match": {"max_start_diff_bp": 500, "min_size_ratio": 0.7, "_note": "fixture values only; the real values come from S20"}
+  },
+  "short_read": {"build": "GRCh38"},
+  "genes_of_interest": ["GENEZ1"],
+  "candidates": [
+    {"id": "v01", "chrom": "chr1", "pos": 1000, "ref": "A", "alt": "T", "gene": "GENEP1", "class": "snv"},
+    {"id": "v02", "chrom": "chr1", "pos": 5000, "ref": "G", "alt": "C", "gene": "GENEP1", "class": "snv"},
+    {"id": "v03", "chrom": "chr3", "pos": 300, "ref": "C", "alt": "G", "gene": "GENEQ1", "class": "snv"},
+    {"id": "v04", "chrom": "chr4", "pos": 700, "ref": "T", "alt": "A", "gene": "GENER1", "class": "snv"},
+    {"id": "v05", "chrom": "chr5", "pos": 100, "ref": "G", "alt": "A", "gene": "GENES1", "class": "snv"},
+    {"id": "v06", "chrom": "chr6", "pos": 100, "ref": "T", "alt": "C", "gene": "GENET1", "class": "snv"},
+    {"id": "v07", "chrom": "chr6", "pos": 900, "ref": "A", "alt": "G", "gene": "GENET1", "class": "snv"},
+    {"id": "v08", "chrom": "chr7", "pos": 100, "ref": "C", "alt": "T", "gene": "GENEU1", "class": "snv"},
+    {"id": "v09", "chrom": "chr7", "pos": 900, "ref": "G", "alt": "A", "gene": "GENEU1", "class": "snv"},
+    {"id": "v10", "chrom": "chr8", "pos": 100, "ref": "A", "alt": "C", "gene": "GENEV1", "class": "snv"},
+    {"id": "v11", "chrom": "chr8", "pos": 900, "ref": "T", "alt": "G", "gene": "GENEV1", "class": "snv"},
+    {"id": "v12", "chrom": "chr9", "pos": 100, "ref": "G", "alt": "T", "gene": "GENEW1", "class": "snv"},
+    {"id": "v13", "chrom": "chr9", "pos": 900, "ref": "C", "alt": "A", "gene": "GENEW1", "class": "snv"},
+    {"id": "v14", "chrom": "chr10", "pos": 1000, "end": 3000, "svtype": "DEL", "gene": "GENEX1", "class": "sv"},
+    {"id": "v15", "chrom": "chr11", "pos": 1000, "end": 3000, "svtype": "DEL", "gene": "GENEY1", "class": "sv"}
+  ],
+  "pairs": [
+    {"id": "p1", "a": "v01", "b": "v02"},
+    {"id": "p2", "a": "v06", "b": "v07"},
+    {"id": "p3", "a": "v08", "b": "v09"},
+    {"id": "p4", "a": "v10", "b": "v11"},
+    {"id": "p5", "a": "v12", "b": "v13"}
+  ],
+  "long_read_sets": [
+    {"set_id": "LR-1", "build": "GRCh38", "pipeline": {"platform": "long_read", "caller": "syn-lr-caller", "version": "2.1"},
+     "identity_concordance": 0.99,
+     "callable": [["chr1", 1, 10000], ["chr2", 1, 100000], ["chr3", 1, 1000], ["chr4", 1, 1000], ["chr6", 1, 1000], ["chr7", 1, 1000], ["chr8", 1, 1000], ["chr9", 1, 1000], ["chr10", 1, 10000], ["chr11", 1, 10000]],
+     "calls": [
+       {"id": "l01", "chrom": "chr1", "pos": 1000, "ref": "A", "alt": "T", "gt": "0|1", "ps": 900, "class": "snv", "gene": "GENEP1"},
+       {"id": "l02", "chrom": "chr1", "pos": 5000, "ref": "G", "alt": "C", "gt": "1|0", "ps": 900, "class": "snv", "gene": "GENEP1"},
+       {"id": "l03", "chrom": "chr3", "pos": 300, "ref": "C", "alt": "G", "gt": "0|1", "ps": 250, "class": "snv", "gene": "GENEQ1"},
+       {"id": "l04", "chrom": "chr6", "pos": 100, "ref": "T", "alt": "C", "gt": "0|1", "ps": 50, "class": "snv", "gene": "GENET1"},
+       {"id": "l05", "chrom": "chr6", "pos": 900, "ref": "A", "alt": "G", "gt": "0|1", "ps": 50, "class": "snv", "gene": "GENET1"},
+       {"id": "l06", "chrom": "chr7", "pos": 100, "ref": "C", "alt": "T", "gt": "0|1", "ps": 70, "class": "snv", "gene": "GENEU1"},
+       {"id": "l07", "chrom": "chr7", "pos": 900, "ref": "G", "alt": "A", "gt": "1|0", "ps": 800, "class": "snv", "gene": "GENEU1"},
+       {"id": "l08", "chrom": "chr8", "pos": 100, "ref": "A", "alt": "C", "gt": "0/1", "ps": null, "class": "snv", "gene": "GENEV1"},
+       {"id": "l09", "chrom": "chr8", "pos": 900, "ref": "T", "alt": "G", "gt": "0/1", "ps": null, "class": "snv", "gene": "GENEV1"},
+       {"id": "l10", "chrom": "chr9", "pos": 100, "ref": "G", "alt": "T", "gt": "0|1", "ps": null, "class": "snv", "gene": "GENEW1"},
+       {"id": "l11", "chrom": "chr9", "pos": 900, "ref": "C", "alt": "A", "gt": "1|0", "ps": null, "class": "snv", "gene": "GENEW1"},
+       {"id": "l12", "chrom": "chr10", "pos": 1100, "end": 3050, "svtype": "DEL", "gt": "0/1", "ps": null, "class": "sv", "gene": "GENEX1"},
+       {"id": "l13", "chrom": "chr11", "pos": 1000, "end": 1300, "svtype": "DEL", "gt": "0/1", "ps": null, "class": "sv", "gene": "GENEY1"},
+       {"id": "l14", "chrom": "chr2", "pos": 20000, "end": 24000, "svtype": "DEL", "gt": "0/1", "ps": null, "class": "sv", "gene": "GENEZ1"}
+     ]},
+    {"set_id": "LR-2", "build": "GRCh38", "pipeline": {"platform": "long_read", "caller": "syn-lr-other", "version": "0.9"}, "identity_concordance": 0.99, "callable": [], "calls": []},
+    {"set_id": "LR-3", "build": "T2T-CHM13", "pipeline": {"platform": "long_read", "caller": "syn-lr-caller", "version": "2.1"}, "identity_concordance": 0.99, "callable": [], "calls": []},
+    {"set_id": "LR-4", "build": "GRCh38", "pipeline": {"platform": "long_read", "caller": "syn-lr-caller", "version": "2.1"}, "identity_concordance": 0.62, "callable": [], "calls": []},
+    {"set_id": "LR-5", "build": "GRCh37", "pipeline": {"platform": "long_read", "caller": "syn-lr-caller", "version": "2.1"}, "identity_concordance": 0.99, "callable": [], "calls": []}
+  ]
+}

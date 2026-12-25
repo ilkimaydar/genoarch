@@ -1,0 +1,187 @@
+{
+  "$defs": {
+    "Signature": {
+      "additionalProperties": false,
+      "description": "SB6 section 2 `Signature`. The SYNTHETIC example registry names the source `source`; the contract names it `source_doi` (a listed conflict).",
+      "properties": {
+        "classifier_versions": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Classifier Versions",
+          "type": "array"
+        },
+        "controls_n": {
+          "minimum": 1,
+          "title": "Controls N",
+          "type": "integer"
+        },
+        "disorder_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+          "title": "Disorder Id",
+          "type": "string"
+        },
+        "fp_k": {
+          "minimum": 0,
+          "title": "Fp K",
+          "type": "integer"
+        },
+        "genes": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Genes",
+          "type": "array"
+        },
+        "mechanisms": {
+          "items": {
+            "enum": [
+              "LoF_NMD",
+              "LoF_other",
+              "splice",
+              "dosage",
+              "GoF_DN",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Mechanisms",
+          "type": "array"
+        },
+        "min_controls": {
+          "minimum": 0,
+          "title": "Min Controls",
+          "type": "integer"
+        },
+        "platforms": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Platforms",
+          "type": "array"
+        },
+        "published_at": {
+          "format": "date",
+          "title": "Published At",
+          "type": "string"
+        },
+        "sens_k": {
+          "minimum": 0,
+          "title": "Sens K",
+          "type": "integer"
+        },
+        "sens_n": {
+          "minimum": 1,
+          "title": "Sens N",
+          "type": "integer"
+        },
+        "series": {
+          "anyOf": [
+            {
+              "enum": [
+                "defining",
+                "independent"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Series"
+        },
+        "shared": {
+          "title": "Shared",
+          "type": "boolean"
+        },
+        "signature_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+          "title": "Signature Id",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "source_doi": {
+          "anyOf": [
+            {
+              "pattern": "^10\\.[0-9]{4,9}/[^\\s]{1,100}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Doi"
+        },
+        "tissues": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Tissues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "signature_id",
+        "disorder_id",
+        "genes",
+        "shared",
+        "mechanisms",
+        "tissues",
+        "platforms",
+        "classifier_versions",
+        "min_controls",
+        "sens_k",
+        "sens_n",
+        "fp_k",
+        "controls_n",
+        "published_at"
+      ],
+      "title": "Signature",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "registry_version": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+      "title": "Registry Version",
+      "type": "string"
+    },
+    "signatures": {
+      "items": {
+        "$ref": "#/$defs/Signature"
+      },
+      "title": "Signatures",
+      "type": "array"
+    }
+  },
+  "required": [
+    "registry_version",
+    "signatures"
+  ],
+  "title": "SignatureRegistry",
+  "type": "object"
+}

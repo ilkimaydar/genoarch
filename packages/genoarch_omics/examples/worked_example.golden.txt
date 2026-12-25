@@ -1,0 +1,31 @@
+SYNTHETIC worked example, not a real person. Research use only. Case SYN-0007, as of 2026-12-23.
+S07 verdict: partial; K = 3 pre-specified tests; calibration table syn-cal-0.1 (SYNTHETIC).
+  c1 GENE_A (LoF_NMD): prior 0.45 -> LR 0.3114 (supporting_against; contradicted) -> posterior 0.063; rank 1 -> 3; lanes: expression no_hit, allelic not_testable
+  c2 GENE_B (GoF_DN): prior 0.3 -> LR 1.0 (indeterminate; uninformative) -> posterior 0.1349; rank 2 -> 2; lanes: all not_testable
+  c3 GENE_C (splice): prior 0.15 -> LR 11.2251 (moderate_for; corroborated) -> posterior 0.7571; rank 3 -> 1; lanes: splicing hit
+  none of the above: prior 0.1 -> posterior 0.045
+  abstention (below_threshold): S07-ABSTAIN-POWER: allelic of cultured_fibroblast cannot test GENE_A for LoF_NMD. A 60% change would be detected with probability at least 0; the gate is 0.5. This is not evidence for or against GENE_A; its rank is unchanged. To test it: deeper_rna_coverage. Research use only.
+  next evidence deeper_rna_coverage for rank [1]: c1 allelic lane: at least 40 reads at the variant site; model power 0.9568; EIG 0.1757 bits
+  risk ledger: cell, down-rank risk upper 0.3011; output hash aec52090647b9c21
+7d methylation (SYNTHETIC registry, 14 candidates): hits and non-matches by candidate, calibrated release flag on, then v1 (off)
+  c01 GENEA: flag on hit LR 18.7 corroborated -; v1 hit LR 4.3 corroborated -
+  c02 GENEA: flag on not_testable LR 1.0 uninformative SCOPE; v1 not_testable LR 1.0 uninformative SCOPE
+  c03 GENEB1: flag on hit LR 13.02 corroborated -; v1 hit LR 4.3 corroborated -
+  c04 GENEC: flag on not_testable LR 1.0 uninformative POWER; v1 no_hit LR 1.0 uninformative UNCAL
+  c05 GENED: flag on hit LR 4.3 corroborated -; v1 hit LR 4.3 corroborated -
+  c06 GENEE: flag on not_testable LR 1.0 uninformative NOSIG; v1 not_testable LR 1.0 uninformative NOSIG
+  c07 GENEH: flag on not_testable LR 1.0 uninformative NOSIG; v1 not_testable LR 1.0 uninformative NOSIG
+  c08 GENEF: flag on not_testable LR 1.0 uninformative PLATFORM; v1 not_testable LR 1.0 uninformative PLATFORM
+  c09 GENEG: flag on not_testable LR 1.0 uninformative TISSUE; v1 not_testable LR 1.0 uninformative TISSUE
+  c10 GENEI: flag on not_testable LR 1.0 uninformative REF; v1 not_testable LR 1.0 uninformative REF
+  c11 GENEJ: flag on not_testable LR 1.0 uninformative QC; v1 not_testable LR 1.0 uninformative QC
+  c12 GENEK: flag on not_testable LR 1.0 uninformative VERSION; v1 not_testable LR 1.0 uninformative VERSION
+  c13 GENEL: flag on no_hit LR 0.133 contradicted -; v1 no_hit LR 1.0 uninformative UNCAL
+  c14 GENEM2: flag on not_testable LR 1.0 uninformative ROW; v1 not_testable LR 1.0 uninformative ROW
+7e long-read evidence (SYNTHETIC, 15 candidates, 5 sets)
+  LR-1 compared: {'concordant': 12, 'not_comparable': 1, 'short_read_only': 2}; phase: p1 trans_confirmed, p2 cis, p3 unknown, p4 unknown, p5 unknown; long-read-only calls: 2
+  LR-2 abstained PIPE
+  LR-3 abstained BUILD
+  LR-4 abstained ID
+  LR-5 abstained BUILD
+No score is produced for 7e (p_calibrated null, guarantee none).
