@@ -29,7 +29,8 @@ needed a new test; each is closed NOT_DONE, reason "exercised without being name
 The pool had nothing left to pin, so the rule code of both packages was swept under the group note "pin stage-registry and chain rules": 98 text flips
 of patterns, limits and defaults, and 404 mutants of comparisons, booleans, integers and `not` in `chain.py`, `registry.py`, `planner.py`, `crate.py`,
 `validate.py`, `gate.py`, `ledger.py` and `hashing.py`. Each rule below stayed green in the old suite under its flip. Each new test passes on the
-unchanged source and fails under every flip listed for it.
+unchanged source and fails under every flip listed for it. Of the 98 text flips, 39 turned the old suite red (the 14 pool leads and 25 others) and
+59 stayed green; `PROOF_LOG.tsv` lists every flip with the old-suite result and, where run, the result of the new tests under the flip.
 
 | Rows | Rule pinned | New file | Where a source states it |
 |---|---|---|---|
