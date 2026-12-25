@@ -9,7 +9,6 @@ import genoarch_compounds.models as c11
 import pytest
 from genoarch_handoff_target import HandoffRefused
 from genoarch_handoff_target.gate import UNDECLARED_EDGES, chain_inputs, s11_gate, s11_input, s11_target, s14_subject, s21_decision
-from pydantic import ValidationError
 
 from .helpers import s09_mondo, s09_outputs
 
@@ -37,10 +36,15 @@ def test_an_abstaining_s09_output_stops_s11_and_not_s14():
     assert subject.modality_rows in (None, [])
 
 
-def test_the_real_s09_object_is_not_accepted_by_the_s11_shim_as_it_is():
-    """VER16-08: the shim has no tolerance for the keys S09 really writes; the adapter projects the shared keys."""
-    with pytest.raises(ValidationError):
-        c11.S09Output.model_validate(s09_mondo(0))
+def test_the_real_s09_object_is_accepted_by_the_s11_view_since_the_ver16_08_fix():
+    """VER16-08 (patch applied by INT09): the S11 view ignores the S09 keys it does not read, so the real object validates as it is.
+
+    IMP52 was built before that fix and pinned the refusal (the adapter projected the shared keys); INT10 turned the pin into this check
+    (test-only change, row in INT10_conflicts.tsv). The projection in `gate.py` stays and is harmless: it yields the same view."""
+    out = s09_mondo(0)
+    view = c11.S09Output.model_validate(out)
+    assert view.direction == out["direction"] == "increase" and view.decision == out["decision"] != "abstain"
+    assert c11.S09Output.model_config["extra"] == "ignore"
 
 
 def test_a_synthetic_disease_prefix_is_refused_with_the_domain_code():
