@@ -155,3 +155,31 @@ def test_a_larger_window_never_turns_a_negated_text_into_a_hit(window):
     base = wording.lint("This is not a diagnosis.", window=window).verdict
     wider = wording.lint("This is not a diagnosis.", window=window + 1).verdict
     assert not (base == "NEGATED_ONLY" and wider == "HIT")
+
+
+def test_no_string_in_the_modules_holds_a_scope_word_except_the_lexicon_and_the_one_probe():
+    """Every non-docstring string constant of every module goes through the lint. The lexicon of `wording` and the deliberate probe line are the only hits."""
+    import ast
+
+    from _ext_util import PACKAGE
+
+    allowed = {s for pair in (*wording._STEMS, *wording._PHRASES) for s in pair}
+    allowed |= {wording._DOSE_UNITS.pattern, "dose_word", "dose unit", "Start treatment with 50 mg daily."}
+    seen = 0
+    for path in sorted((PACKAGE / "genoarch_reconcile_ext").glob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        docs = set()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.body:
+                first = node.body[0]
+                if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                    docs.add(id(first.value))
+        for node in ast.walk(tree):  # the names listed in `__all__` are not emitted text
+            if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "__all__" for t in node.targets):
+                docs.update(id(c) for c in ast.walk(node.value) if isinstance(c, ast.Constant))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docs:
+                seen += 1
+                if wording.lint(node.value).verdict == "HIT":
+                    assert node.value in allowed, (path.name, node.lineno)
+    assert seen > 500  # the scan really walked the modules
