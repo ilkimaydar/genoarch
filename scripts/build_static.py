@@ -134,6 +134,8 @@ def main() -> int:
         raise SystemExit("no link to roadmap.html found in index.html")
     html = html.replace('      <a href="structure.html">Structure viewer</a>\n', "")  # IMP20: the viewer is a separate page, not part of the single file
     html = html.replace('      <a href="models.html">Models and services</a>\n', "")  # IMP21: separate page, not in the single file
+    html = html.replace('      <a href="board.html">Case board</a>\n', "")  # IMP35: separate page, not in the single file
+    html = html.replace('      <a href="report.html">Report viewer</a>\n', "")  # IMP36: separate page, not in the single file
     css, n_fonts = embed_fonts((web / "css" / "app.css").read_text(), web / "fonts")
     eng_js = (web / "js" / "engine.js").read_text().replace("</script", "<\\/script")
     app_js = (web / "js" / "app.js").read_text().replace("</script", "<\\/script")
