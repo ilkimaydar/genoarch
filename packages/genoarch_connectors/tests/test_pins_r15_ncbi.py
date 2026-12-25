@@ -1,4 +1,4 @@
-"""R15 pins for the two database lists of the NCBI adapters (rows PIN15-connectors-030 and -031).
+"""R15 pins for the two database lists and the id cap of the NCBI adapters (rows PIN15-connectors-030, -031 and -024).
 
 `DATABASES` is the set of NCBI databases that esearch and esummary accept (PubMed and ClinVar); `EFETCH_DATABASES` is the set that efetch accepts (PubMed
 only, because the efetch request for ClinVar is not built and is flagged UNVERIFIED in the adapter). The refusal text lists the allowed names, and
@@ -11,7 +11,7 @@ from __future__ import annotations
 import pytest
 from genoarch_connectors import NcbiEFetch, NcbiESearch, NcbiESummary
 from genoarch_connectors.adapters import ncbi
-from genoarch_connectors.errors import InvalidArgumentError
+from genoarch_connectors.errors import EgressRefusedError, InvalidArgumentError
 
 OTHER_DATABASES = ["gene", "protein", "snp", "ClinVar"]
 
@@ -43,3 +43,17 @@ def test_efetch_builds_a_request_for_pubmed_only() -> None:
             NcbiEFetch().build_request(db=db, ids=["1"])
         assert str(raised.value) == "database must be one of: pubmed" and db not in str(raised.value)
     assert ncbi.EFETCH_DATABASES == ("pubmed",)
+
+
+@pytest.mark.parametrize("adapter", [NcbiESummary(), NcbiEFetch()], ids=["esummary", "efetch"])
+def test_esummary_and_efetch_carry_200_ids_and_refuse_201(adapter) -> None:
+    """`MAX_IDS` (ncbi.py) is how many ids one esummary or efetch request may carry: 200 are joined with commas, the 201st is refused.
+
+    The old suite refuses 201 ids but never builds a request with 200, so a cap of 199 went unseen. No source states the number except the name of that old test
+    (one to 200), so this test pins the current value.
+    """
+    assert ncbi.MAX_IDS == 200
+    ids = [str(number) for number in range(1, 201)]
+    assert dict(adapter.build_request(db="pubmed", ids=ids).params)["id"] == ",".join(ids)
+    with pytest.raises(EgressRefusedError):
+        adapter.build_request(db="pubmed", ids=[*ids, "201"])
