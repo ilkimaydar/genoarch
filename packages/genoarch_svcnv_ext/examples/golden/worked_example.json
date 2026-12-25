@@ -1,0 +1,159 @@
+{
+  "corpus": {
+    "default_assumed": [
+      {
+        "basis": "SX3 \u00a710 SX3-D3 default (b) until counsel reads the case-data terms",
+        "decision": "SX3-D3",
+        "default": "browser_local",
+        "label": "DEFAULT_ASSUMED",
+        "owner_record": null,
+        "setting": "corpus_handling",
+        "value": "browser_local"
+      }
+    ],
+    "excluded_features_dropped": 1,
+    "fields_dropped": {
+      "notes": 1,
+      "subject": 2
+    },
+    "n_cases": 2,
+    "n_terms_dropped": 1,
+    "n_without_usable_term": 1,
+    "pin": {
+      "date_quality": "release",
+      "release_id": "synthetic-store-0.0.1",
+      "released_at": "2026-06-09",
+      "resource_id": "synthetic_phenopacket_store",
+      "sha256": "sha256:ad8bac29fa6b68461ca869ff35b133ab8b7cdc294c2e8cdc179faceee1dd4fe2"
+    },
+    "placement": "built in the browser from the pinned release; no derived index is shipped"
+  },
+  "gene_overlap": {
+    "default_assumed": [
+      {
+        "basis": "DEC01 pack 3.1 OD-031 option A (treat as class D until a person records the class)",
+        "decision": "OD-031",
+        "default": "class_d_until_read",
+        "label": "DEFAULT_ASSUMED",
+        "owner_record": null,
+        "setting": "unread_terms",
+        "value": "class_d_until_read"
+      }
+    ],
+    "genes": [
+      {
+        "nmd": "gene_removed",
+        "part": "whole",
+        "symbol": "GENE_A"
+      },
+      {
+        "nmd": "gene_removed",
+        "part": "whole",
+        "symbol": "GENE_B"
+      },
+      {
+        "nmd": "gene_removed",
+        "part": "whole",
+        "symbol": "GENE_C"
+      },
+      {
+        "nmd": "gene_removed",
+        "part": "whole",
+        "symbol": "GENE_L"
+      }
+    ],
+    "protein_coding_count": 4,
+    "region": [
+      "3",
+      1000000,
+      1180000,
+      "DEL"
+    ],
+    "section3_points": 0,
+    "skipped_non_select_rows": 1
+  },
+  "label": "research triage",
+  "notice": "Research use only. Research triage output from supplied tables and fixtures: not a diagnosis, not clinical advice, and not a treatment recommendation. Every table and example shipped here is synthetic.",
+  "repeats": {
+    "abstentions": [],
+    "default_assumed": [
+      {
+        "basis": "S20 \u00a73 tool table (import output files; a v5.0.0 worker needs counsel) and DEC01 pack OD-027 option A",
+        "decision": "D-S20-4",
+        "default": "import_only",
+        "label": "DEFAULT_ASSUMED",
+        "owner_record": null,
+        "setting": "expansionhunter_route",
+        "value": "import_only"
+      }
+    ],
+    "dropped_calls": 1,
+    "hidden_count": 2,
+    "hidden_note": "Loci that do not match the phenotype are computed and not shown (predictive findings); opt in to list them.",
+    "label": "research triage",
+    "no_catalogue_row": 1,
+    "notice": "Research use only. Research triage output from supplied tables and fixtures: not a diagnosis, not clinical advice, and not a treatment recommendation. Every table and example shipped here is synthetic.",
+    "repeats": [
+      {
+        "alleles": [
+          {
+            "ci": [
+              18,
+              20
+            ],
+            "size": 19
+          },
+          {
+            "ci": [
+              42,
+              47
+            ],
+            "size": 44
+          }
+        ],
+        "catalogue": {
+          "benign_max": 26,
+          "disease": "synthetic disorder one",
+          "inheritance": "AD",
+          "intermediate_min": 27,
+          "pathogenic_min": 40,
+          "source": "synthetic STRchive-style row"
+        },
+        "gene": "GENE_R",
+        "locus": "SYN_STR1",
+        "matched_terms": [
+          "HP:0001250"
+        ],
+        "message": "Caller estimate only. Confirm with an orthogonal assay: in 11,631 patients, 68 of 81 expansion calls were confirmed as full pathogenic (figures as quoted in S20 section 4.5).",
+        "needs_confirmation": true,
+        "opted_in": false,
+        "phenotype_flag": true,
+        "threshold_status": [
+          "within_normal",
+          "pathogenic_range"
+        ]
+      }
+    ],
+    "route": {
+      "abstention": null,
+      "allowed": true,
+      "decision": "D-S20-4",
+      "default_assumed": [
+        {
+          "basis": "S20 \u00a73 tool table (import output files; a v5.0.0 worker needs counsel) and DEC01 pack OD-027 option A",
+          "decision": "D-S20-4",
+          "default": "import_only",
+          "label": "DEFAULT_ASSUMED",
+          "owner_record": null,
+          "setting": "expansionhunter_route",
+          "value": "import_only"
+        }
+      ],
+      "executes": false,
+      "reason": null,
+      "route": "import_output",
+      "tool": "expansionhunter"
+    }
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

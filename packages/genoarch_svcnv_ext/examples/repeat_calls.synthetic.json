@@ -1,0 +1,60 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "caller": "synthetic caller-style output, not produced by any caller",
+  "calls": [
+    {
+      "locus_id": "SYN_STR1",
+      "alleles": [
+        {
+          "size": 19,
+          "ci": [
+            18,
+            20
+          ]
+        },
+        {
+          "size": 44,
+          "ci": [
+            42,
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "locus_id": "SYN_STR2",
+      "alleles": [
+        {
+          "size": 55
+        }
+      ]
+    },
+    {
+      "locus_id": "SYN_STR3",
+      "alleles": [
+        {
+          "size": 12
+        },
+        {
+          "size": 13
+        }
+      ]
+    },
+    {
+      "locus_id": "SYN_STR9",
+      "alleles": [
+        {
+          "size": 20
+        }
+      ]
+    },
+    {
+      "locus_id": "SYN_BAD",
+      "alleles": [
+        {
+          "size": -4
+        }
+      ]
+    }
+  ]
+}
