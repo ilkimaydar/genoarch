@@ -14,6 +14,7 @@ from typing import Optional
 from . import constants as C
 from .models_sb5 import AnnRow, ChecklistItem, Interval, S5aInput, S5aOutput
 from .ontology import OntologyView
+from .reconcile import _slot
 
 _FRACTION = re.compile(r"(\d+)\s*/\s*(\d+)")
 _PERCENT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
@@ -76,7 +77,8 @@ def build_checklist(inp: S5aInput, ontology: OntologyView, *, hosted_copy: bool 
     base = dict(hypothesis_rank=inp.hypothesis_rank, disease_id=inp.disease_id, annotation_release=inp.annotation_release, knowledge_asof=inp.knowledge_asof,
                 n_annotated_terms=len(by_term), n_iea_rows_dropped=n_iea, n_terms_dropped=dropped)
     if len(by_term) < inp.min_terms:
-        return S5aOutput(abstained=True, code="ANNOTATION_SPARSE", message=MSG_SPARSE.format(disease=inp.disease_id, n=len(by_term), k=inp.min_terms),
+        disease = _slot(inp.disease_id, "disease id from the input")
+        return S5aOutput(abstained=True, code="ANNOTATION_SPARSE", message=MSG_SPARSE.format(disease=disease, n=len(by_term), k=inp.min_terms),
                          resolves_with=[{"action": "intake_item", "source": "5a", "quantity": "distinct terms"}, {"action": "reanalysis_later"}], **base)
     items = []
     for term, rows in by_term.items():

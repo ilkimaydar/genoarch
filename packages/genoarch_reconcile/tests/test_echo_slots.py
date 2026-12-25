@@ -1,6 +1,7 @@
 """VER13-007: input values that the package puts inside its own sentences (the evidence code of a next-evidence line, a gene in a second-allele line, the source
-of a rejected outcome table, a candidate id in the noise message, the gene of an assay message) show as labelled, quoted data when they are not one
-identifier-shaped token, exactly as the gate message does since VER21-011 (decision ids V21-T01 and V21-T02: the quoting lives here, in the base package).
+of a rejected outcome table, a candidate id in the noise message, the gene of an assay message, the disease id of the sparse-annotation message) show as
+labelled, quoted data when they are not one identifier-shaped token, exactly as the gate message does since VER21-011 (decision ids V21-T01 and V21-T02: the
+quoting lives here, in the base package).
 
 The probe value is the reviewer's own, a sentence of advice that no package template holds. Values that are one token with no space stay bare, so every
 shipped example and every spec text is unchanged. Not covered here: the `basis` of an assay mapping, which the spec's own 6a example prints inside a fixed
@@ -9,8 +10,8 @@ import copy
 from types import SimpleNamespace
 
 import pytest
-from _util import certificate, example, resources
-from genoarch_reconcile import S05Input, S5bInput, S6aInput, rank_candidates, reconcile, run_6a, second_allele_candidates
+from _util import certificate, example, ontology, resources
+from genoarch_reconcile import S05Input, S5aInput, S5bInput, S6aInput, build_checklist, rank_candidates, reconcile, run_6a, second_allele_candidates
 
 ADVICE = "Start treatment with 50 mg of drugX daily"
 
@@ -85,3 +86,20 @@ def test_the_gene_of_an_assay_message_is_quoted_when_it_is_a_sentence():
     assert message.replace(f'"{ADVICE}"', "").count(ADVICE) == 0
     doc["assays"][0]["gene"] = "SYNTHG2"
     assert "recorded for SYNTHG2, so no strength is given." in run_6a(S6aInput(**doc)).assessments[0].message
+
+
+def sparse_message(disease_id: str) -> str:
+    rows = [
+        {"source_db": "OMIM", "hpo_id": term, "qualifier": "", "evidence": "PCS", "frequency": "", "onset": None, "reference": "PMID:SYNTH"}
+        for term in ("HP:0001166", "HP:0000098")
+    ]
+    out = build_checklist(S5aInput(**{**example("5a.input.json"), "disease_id": disease_id, "annotations": rows}), ontology())
+    assert out.abstained and out.code == "ANNOTATION_SPARSE"
+    return out.message
+
+
+def test_the_disease_id_of_the_sparse_annotation_message_is_quoted_when_it_is_a_sentence():
+    message = sparse_message(ADVICE)
+    assert f"The annotation for {quoted('disease id from the input', ADVICE)} lists only 2 distinct features" in message
+    assert message.replace(f'"{ADVICE}"', "").count(ADVICE) == 0
+    assert sparse_message("SYNTH:0002").startswith("The annotation for SYNTH:0002 lists only 2 distinct features")
