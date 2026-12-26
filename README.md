@@ -39,7 +39,7 @@ Only part of Step 1 exists today in the released site. Three more items have a p
 
 | ID | Name | Phase | Status | Release target | Specification | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Deep phenotyping and candidate prioritization | Phase A: diagnosis | Built (ranking only) | R1 | S01 (18 tasks) | HPO terms to ranked candidate diseases and genes, with a model confidence, an open-world flag, next-phenotype suggestions and gene hypotheses, runs in the browser today. Of the four sub-steps in the register only candidate ranking (1c) is built; 1a (clinical text to HPO terms), 1b (phenotype normalisation) and 1d (specificity gate) are specified, not built. |
+| 1 | Deep phenotyping and candidate prioritization | Phase A: diagnosis | Built (ranking only) | R1 | S01 (18 tasks) | HPO terms to ranked candidate diseases and genes, with a model confidence, an open-world flag, the terms that would most change the ranking (a research hypothesis) and gene hypotheses, runs in the browser today. Of the four sub-steps in the register only candidate ranking (1c) is built; 1a (clinical text to HPO terms), 1b (phenotype normalisation) and 1d (specificity gate) are specified, not built. |
 | 2 | Variant ingestion and quality control | Phase A: diagnosis | Specified | R1 | S02 (17 tasks) |  |
 | 3 | Annotation and inheritance filtering | Phase A: diagnosis | Specified | R1 | S03 (18 tasks) |  |
 | 4 | Variant pathogenicity assessment | Phase A: diagnosis | Specified | R1 | S04 (15 tasks) |  |

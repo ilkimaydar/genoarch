@@ -3,8 +3,8 @@
 ## Summary
 
 A phenotype-similarity ranker with a fitted temperature. Inputs: HPO terms marked present or absent. Outputs:
-probabilities over diseases and genes, uncertainty measures, an open-world (abstain) flag, next-phenotype
-suggestions and gene hypotheses. No neural network and no patient data are part of the model; the only fitted
+probabilities over diseases and genes, uncertainty measures, an open-world (abstain) flag, the terms that would most
+change the ranking (a research hypothesis) and gene hypotheses. No neural network and no patient data are part of the model; the only fitted
 parameters are the blend weight w, the absent-term weight beta and the temperature T.
 
 ## Intended use

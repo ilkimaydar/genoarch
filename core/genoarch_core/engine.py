@@ -2,11 +2,12 @@
 
 Disease ranking by information-content (IC) weighted Resnik best-match average
 (BMA), a temperature-scaled posterior, uncertainty outputs, an open-world
-(abstain) test against an IC-matched permutation null, next-best-phenotype
-suggestions by expected information gain, and novel gene-association
-hypotheses. ``web/js/engine.js`` is a line-by-line port: every floating-point
-reduction that feeds a ranking runs in the same order in both languages, so
-scores and null statistics are bit-identical (verified by scripts/parity_check.py).
+(abstain) test against an IC-matched permutation null, the terms that would most
+change the ranking (a research hypothesis) by expected information gain, and
+novel gene-association hypotheses. ``web/js/engine.js`` is a line-by-line port:
+every floating-point reduction that feeds a ranking runs in the same order in
+both languages, so scores and null statistics are bit-identical (verified by
+scripts/parity_check.py).
 
 Definitions (patient present terms P, absent terms E, disease D with direct
 annotations A(D) and propagated annotations P(D)):

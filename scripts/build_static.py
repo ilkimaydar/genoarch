@@ -55,8 +55,8 @@ short_description: HPO gene and disease ranking with a model confidence
 # Genoarch
 
 Rank candidate diseases and genes for undiagnosed cases from HPO phenotype terms, with a model confidence, an
-open-world (abstain) test, next-phenotype suggestions and gene-association hypotheses. The analysis runs entirely
-in the browser on a compact index built from the HPO release {hpo}.
+open-world (abstain) test, the terms that would most change the ranking (a research hypothesis) and gene-association
+hypotheses. The analysis runs entirely in the browser on a compact index built from the HPO release {hpo}.
 
 Research use only. Not a medical device. Not for diagnosis or treatment decisions.
 
