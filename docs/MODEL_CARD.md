@@ -57,7 +57,7 @@ Case's own paper in the index (reported; inflated by source-publication overlap)
 configuration: the E0b results file holds no negative log-likelihood, so no value is printed; the logged run's values stay in
 `web/data/calibration.json` and `docs/evaluation/summary.json` and are not shown as results:
 
-| Configuration | Gene top-1 | Gene top-10 | Disease top-1 | Disease top-10 | ECE | NLL |
+| Configuration (case's own paper in the index) | Gene top-1 | Gene top-10 | Disease top-1 | Disease top-10 | ECE | NLL |
 | --- | --- | --- | --- | --- | --- | --- |
 | blended / all (default) | 0.658 | 0.818 | 0.613 | 0.764 | 0.119 | not measured in E0b |
 | blended / omim | 0.649 | 0.812 | 0.629 | 0.780 | 0.105 | not measured in E0b |
