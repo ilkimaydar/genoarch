@@ -1,0 +1,38 @@
+"""The README says which of the three words of the VER22-032 and VER22-033 picks stand in no register row (VER30B-008).
+
+The owner row OWN05-345 names `null_too_small` and `ethics_ref_not_a_reference` in its note, so the old blanket phrase 'in no specification or register row'
+was wrong for them. The README now says 'in no specification; OWN05-345 holds the owner's answer' for those two and keeps 'no register row' for
+`larger_null`, the one word that no row names. No code word, limit or default changes.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+README = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+
+
+def words_sentence() -> str:
+    """The text of the README paragraph from the sentence that introduces the three words to the end of that paragraph, on one line."""
+    paragraphs = [block for block in README.split("\n\n") if "`larger_null`" in block]
+    assert len(paragraphs) == 1, len(paragraphs)
+    flat = " ".join(paragraphs[0].split())
+    return flat[flat.index("The words that go with these two picks") :]
+
+
+def test_the_two_words_that_the_owner_row_names_are_in_no_specification_and_point_to_that_row():
+    named, _, _ = words_sentence().partition("`larger_null`")
+    assert "`null_too_small`" in named and "`ethics_ref_not_a_reference`" in named
+    assert "in no specification" in named and "OWN05-345" in named and "owner's answer" in named
+    assert "no register row" not in named
+
+
+def test_larger_null_alone_keeps_the_statement_that_no_register_row_names_it():
+    _, _, own = words_sentence().partition("`larger_null`")
+    assert "in no specification" in own and "no register row" in own
+    assert "OWN05-345" not in own
+
+
+def test_the_three_words_are_still_marked_unverified_picks():
+    sentence = words_sentence()
+    assert "picks too" in sentence and "UNVERIFIED" in sentence

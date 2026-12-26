@@ -144,8 +144,8 @@ The archive templates and field lists, the archive terms, the ClinGen SOP and it
 the wording of every legal-facing text, the default relatedness classes, the null size 2,000 and the tier lines (the specification's own "my pick" values) and
 the symmetric form of the similarity are not read or not checked here. Each is written as UNVERIFIED where it appears. The minimum null size of 100 profiles
 (`MIN_NULL_SIZE`; below it the match worksheet abstains with `null_too_small`, VER22-032) is an IMP87 pick that the specification does not give (UNVERIFIED). So is the shape of an ethics reference (VER22-033: letters, digits and `. _ / -`, at most
-64 characters, no space; real formats differ by institution). The words that go with these two picks are picks too and in no specification or register row (UNVERIFIED): `null_too_small`,
-its next-step token `larger_null`, and the refusal code `ethics_ref_not_a_reference`.
+64 characters, no space; real formats differ by institution). The words that go with these two picks are picks too (UNVERIFIED). `null_too_small` and the refusal code `ethics_ref_not_a_reference` are in no specification;
+OWN05-345 holds the owner's answer. The next-step token `larger_null` is in no specification and in no register row.
 
 ## What this does not do
 
