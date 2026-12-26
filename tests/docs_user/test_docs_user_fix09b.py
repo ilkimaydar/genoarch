@@ -146,3 +146,25 @@ def test_the_evidence_readme_lists_every_4e_field_of_gene_context_as_an_extensio
     bullet = " ".join(text.split("## Extension points", 1)[1].split("\n* Score sources", 1)[0].split())
     assert "`GeneContext.mechanism_set` is accepted and not read" in bullet
     assert all(f"`GeneContext.{name}`" in bullet for name in ("pvs1_allowed", "pp3_cap"))
+
+
+def test_the_mito_validity_ext_readme_snippet_runs_as_written_from_the_repository_root_and_prints_three_lines():
+    """VER29A-002 (the IMP63 half of VER21-021): the snippet imported the package with no path setup and failed on the first sibling import. The README now
+    shows the PYTHONPATH line; the test runs the snippet in a child process with that path only (the conftest path setup of the package does not help it)."""
+    import os
+    import subprocess
+    import tempfile
+
+    text = readme_of("genoarch_mito_validity_ext")
+    found = re.search(r"^ {4}PYTHONPATH=(\S+) \\\n {8}python3 snippet\.py$", text, re.M)
+    assert found is not None, "the README shows the PYTHONPATH line before the snippet"
+    path_value = found.group(1)
+    assert all((ROOT / entry).is_dir() for entry in path_value.split(":")), path_value
+    code = re.search(r"```python\n(.*?)```", text, re.S).group(1)
+    with tempfile.TemporaryDirectory() as scratch:
+        (Path(scratch) / "snippet.py").write_text(code, encoding="utf-8")
+        env = {"PATH": os.environ.get("PATH", ""), "PYTHONPATH": path_value}  # relative entries, read from the repository root as the README says
+        done = subprocess.run([sys.executable, "-B", str(Path(scratch) / "snippet.py")], cwd=ROOT, env=env, capture_output=True, timeout=120)
+    assert done.returncode == 0 and done.stderr == b"", done.stderr
+    lines = done.stdout.decode("utf-8").splitlines()
+    assert lines[0].startswith("('HOLD', 'state CONFLICT") and "'NC_012920.1:m.3243A>G'" in lines[1] and lines[2] == "none", lines
