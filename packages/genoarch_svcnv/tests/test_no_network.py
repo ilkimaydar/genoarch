@@ -101,9 +101,17 @@ def test_the_test_run_itself_refuses_sockets(network_refused_type):
         sock.close()
 
 
-@pytest.mark.parametrize("allow,outcome", [(None, "1 passed"), ("1", "1 skipped")], ids=["default run", "opt-in set"])
+@pytest.mark.parametrize(
+    "allow,outcome",
+    [(None, "1 passed"), ("1", "1 skipped"), ("0", "1 passed")],
+    ids=["default run", "opt-in set", "value 0 keeps the guard on"],
+)
 def test_the_socket_test_passes_in_the_default_run_and_skips_with_the_opt_in(allow, outcome):
-    """VER32C-004: a fresh session of the socket test passes without the variable and skips, naming it, with GENOARCH_ALLOW_NETWORK=1."""
+    """VER32C-004: a fresh session of the socket test passes without the variable and skips, naming it, with GENOARCH_ALLOW_NETWORK=1.
+
+    VER33B-003: the value 0 keeps the guard on (the conftest lifts it only for the exact text 1), so the test must pass there and print no variable name; a skip
+    condition of "the variable is set" would skip. The child's environment is scrubbed of the variable before the case sets it: a scrub that is lost shows only
+    in the run of the suite that has the opt-in set, not in the default run."""
     env = {k: v for k, v in os.environ.items() if k not in ("GENOARCH_ALLOW_NETWORK", "PYTEST_ADDOPTS")}
     if allow:
         env["GENOARCH_ALLOW_NETWORK"] = allow
@@ -114,4 +122,4 @@ def test_the_socket_test_passes_in_the_default_run_and_skips_with_the_opt_in(all
     )
     assert done.returncode == 0, done.stdout
     assert outcome in done.stdout.strip().splitlines()[-1], done.stdout
-    assert ("GENOARCH_ALLOW_NETWORK" in done.stdout) == (allow is not None), done.stdout
+    assert ("GENOARCH_ALLOW_NETWORK" in done.stdout) == (allow == "1"), done.stdout

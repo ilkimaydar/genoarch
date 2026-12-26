@@ -69,3 +69,11 @@ def test_a_proceed_and_the_calibrated_score_rule_cap_the_list_at_three_too():
     assert rule_b_abstain.message.endswith("Examining Seizure, Microcephaly or Hypotonia would narrow them most.")
     uncalibrated = Gate().decide(s1b(["HP:0001263"]), s1a=None, ranking=ranking, alpha=0.1)
     assert uncalibrated.reason_code == "GATE_NOT_CALIBRATED" and [n.id for n in uncalibrated.next_evidence] == FIRST_THREE
+
+
+def test_the_docstring_keeps_what_s01_section_5_gives_about_the_cap():
+    """VER33B-006: keeps the sentence that VER31D-003 replaced from coming back (S01 section 5 names three next findings in the message only)."""
+    doc = " ".join(__doc__.split())
+    for old in ("is UNVERIFIED " "here", "no spec file " "was read"):
+        assert old not in doc, old
+    assert "S01 section 5 names three next findings in the message only" in doc and "the specification does not state" in doc

@@ -40,3 +40,12 @@ def test_a_blocked_request_offers_these_three_steps_and_no_other(syn_ctx, corpus
     """The whole list as emitted, in this order, for both blocked paths: SF3 section 5 gives it in short form; wording and order are the package's reading."""
     assert no_reference_set_report(syn_ctx).abstain.resolves_with == STEPS
     assert invalid_request_report(syn_ctx, corpus).abstain.resolves_with == STEPS
+
+
+def test_the_docstrings_keep_the_sf3_reading_of_the_three_steps():
+    """VER33B-006: keeps the three sentences that VER31D-001 removed from coming back (SF3 section 5 gives the list in short form)."""
+    places = (__doc__, test_a_blocked_request_offers_each_step_in_its_place.__doc__, test_a_blocked_request_offers_these_three_steps_and_no_other.__doc__)
+    docs = " ".join(" ".join(d.split()) for d in places)
+    for old in ("no spec " "text was read", "no source " "states the list", "the specification text " "was not read for this wave"):
+        assert old not in docs, old
+    assert docs.count("SF3 section 5") >= 3 and "PRIV_BLOCKED row" in docs
