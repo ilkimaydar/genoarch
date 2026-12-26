@@ -17,14 +17,17 @@ D41 = "P000001Y000001M000001W000001DT000001H000M"
 
 
 def test_the_two_texts_are_valid_durations_that_differ_only_in_length():
+    """Control for the two tests below (PIN15-intake-007): the texts differ by one padding zero, so a refusal of the longer one is the length limit alone."""
     assert (len(D40), len(D41)) == (40, 41)
 
 
 def test_a_duration_text_of_40_characters_is_read():
+    """MAX_DURATION_CHARS = 40 (PIN15-intake-007): a valid text of forty characters is read; the bare constant has no spec value, so its edge is pinned."""
     assert isinstance(parse_iso8601_duration(D40), Fraction)
 
 
 def test_a_duration_text_of_41_characters_is_refused_as_not_parseable():
+    """MAX_DURATION_CHARS = 40 (PIN15-intake-007): one more character is refused as AGE_NOT_PARSEABLE; no source states the limit, so its edge is pinned."""
     with pytest.raises(OnsetInputError) as caught:
         parse_iso8601_duration(D41)
     assert caught.value.reason == "AGE_NOT_PARSEABLE"
