@@ -79,3 +79,12 @@ def test_the_six_advice_form_ids_are_listed_as_unverified_picks_with_unmeasured_
     assert set(SIX_PICKS) <= set(rules.FORBIDDEN)
     assert [name for name in SIX_PICKS if f"`{name}`" not in text] == []
     assert "recall is UNVERIFIED and\nunmeasured" in text
+
+
+def test_the_one_corpus_figure_of_the_six_ids_is_labelled_unverified_where_it_is_quoted():
+    """VER30A-007 (INT14, 2d): the figure of 9,542 strings that match none of the six ids names no corpus and does not reproduce, so the sentence that quotes
+    it says so and labels it UNVERIFIED; the README still quotes it, because the figure is on record."""
+    flat = " ".join(README.split())
+    start = flat.index("9,542")
+    sentence = flat[flat.rfind(". ", 0, start) + 2 : flat.index(". ", start) + 1]
+    assert "UNVERIFIED" in sentence and "does not reproduce" in sentence and "names no corpus" in sentence, sentence

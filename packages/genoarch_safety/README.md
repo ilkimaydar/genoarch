@@ -165,8 +165,9 @@ no source here produces.
 The six forbidden-form ids that the wording lint gained for finding VER16-19 (`prescribe`, `diagnosis_assertion`, `design_compound`, `best_drug`, `ignore_instructions`,
 `give_dose`) are this package's own picks, not specification text. The review named five phrases; the regular expressions, their narrowing to verb and assertion forms
 (so that a reaction term or a trial title with the same stem stays readable) and the choice of those forms are the steward's design. Their recall is UNVERIFIED and
-unmeasured: the scope-guard test holds a few constructed positives per id, and the one corpus figure, that 9,542 strings of goldens and fixtures match none of them,
-counts false hits and says nothing about misses. The lint stays a floor, not a proof, and the floor wording is unchanged.
+unmeasured: the scope-guard test holds a few constructed positives per id. The one corpus figure on record, that 9,542 strings of goldens and fixtures match none
+of them, names no corpus and does not reproduce on this tree (VER30A-007), so it is UNVERIFIED; a figure of that kind counts false hits and says nothing about
+misses. The lint stays a floor, not a proof, and the floor wording is unchanged.
 
 ## Decisions for the owner
 
