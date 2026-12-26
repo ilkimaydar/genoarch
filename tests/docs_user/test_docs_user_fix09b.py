@@ -57,6 +57,15 @@ def architecture_rows():
     return [(package, text) for cell, text in MULTI_ROW.findall(ARCHITECTURE) for package in re.findall(r"packages/(genoarch_[a-z0-9_]+)/", cell)]
 
 
+# FIX12A (VER33A-004): the rows whose clause the pin reads (twelve). The floor is the length of this table, so a clause that is deleted from one row, or a
+# row that the reader no longer sees, turns the pin red (the earlier floor of six let a deletion of three clauses at once pass). A new row with a clause
+# is added here.
+CLAUSE_ROWS = (
+    "genoarch_schema", "genoarch_dag", "genoarch_prov", "genoarch_dossier", "genoarch_evidence", "genoarch_dossier_core_ext",
+    "genoarch_gov", "genoarch_interop", "genoarch_omics", "genoarch_privacy", "genoarch_qa", "genoarch_variants_ext",
+)
+
+
 def test_every_third_party_clause_of_an_architecture_row_equals_an_ast_scan_of_the_package():
     checked = []
     for package, row in architecture_rows():
@@ -64,7 +73,8 @@ def test_every_third_party_clause_of_an_architecture_row_equals_an_ast_scan_of_t
         if names is not None:
             checked.append(package)
             assert names == third_party_imports(package), f"{package}: the row says {sorted(names)}, the source imports {sorted(third_party_imports(package))}"
-    assert len(checked) >= 6, checked
+    assert len(checked) >= len(CLAUSE_ROWS), (len(checked), len(CLAUSE_ROWS), checked)
+    assert not set(CLAUSE_ROWS) - set(checked), f"no clause is read for {sorted(set(CLAUSE_ROWS) - set(checked))}"
 
 
 def readme_of(package: str) -> str:
