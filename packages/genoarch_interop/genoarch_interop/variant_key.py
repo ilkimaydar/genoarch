@@ -312,7 +312,7 @@ def unique_keys(results: Sequence[KeyResult]) -> list[str]:
 
 def is_canonical_key(text: Any) -> bool:
     """True when `text` is exactly a canonical key (the CaseSpec VariantKey pattern)."""
-    return isinstance(text, str) and KEY_PATTERN.match(text) is not None
+    return isinstance(text, str) and KEY_PATTERN.fullmatch(text) is not None
 
 
 def parse_key(text: Any) -> KeyResult:
