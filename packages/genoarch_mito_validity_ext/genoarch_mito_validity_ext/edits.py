@@ -218,7 +218,7 @@ DEPENDENCIES: Tuple[FindingDependency, ...] = (
         finding="VER12-019",
         package="IMP38",
         topic="A wording that names a recommended predictor.",
-        here="No such wording is emitted by this package; the base string is unchanged.",
+        here="No such wording is emitted by this package. The base package now says 'listed' where it names a predictor (commit e4df97c).",
     ),
     FindingDependency(
         finding="VER12-009 and VER12-013",

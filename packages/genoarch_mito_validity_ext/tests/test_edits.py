@@ -51,3 +51,13 @@ def test_the_shipped_s05_pattern_still_refuses_chrm_ids():
 
 def test_render_is_deterministic_and_ends_with_a_newline():
     assert ext.render_patch_notes() == ext.render_patch_notes() and ext.render_patch_notes().endswith("\n")
+
+
+def test_the_ver12_019_row_says_what_the_base_package_says_now():
+    """VER28A-006: e4df97c changed the two base messages from 'recommended' to 'listed', so the old row (the base string is unchanged) is out of date."""
+    from genoarch_mito_validity.mt_forms import validate_form
+
+    row = next(d for d in ext.DEPENDENCIES if d.finding == "VER12-019")
+    assert "unchanged" not in row.here and "'listed'" in row.here and "No such wording is emitted by this package" in row.here
+    messages = validate_form("PP3", {"predictor": "APOGEE"}, "rRNA") + validate_form("PP3", {"predictor": "APOGEE"}, "tRNA")
+    assert len(messages) == 2 and all("listed" in m and "recommended" not in m for m in messages), messages

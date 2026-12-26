@@ -52,14 +52,19 @@ Proposed text for the S07 specification, taken from the SB6 conflict rows 1 to 3
 ## B. Stale text after this wave, in files outside my paths
 
 `genoarch_mito_validity_ext` renders its finding rows (file edits.py) and compares them with the table in `docs/impl/IMP63/PATCH_NOTES.md`; the two must change
-together, so I changed neither. After this wave the base package itself abstains on an empty gene list or an empty table (VER12-015) and hides input values
-in its validation errors (VER12-016). Proposed replacements, in both places:
+together, so I changed neither. After this wave the base package itself abstains on an empty gene list or an empty table (VER12-015), hides input values
+in its validation errors (VER12-016) and says "listed" where it names a predictor (VER12-019, commit e4df97c). Proposed replacements, in both places:
 
 | Finding | Replace the last column with |
 |---|---|
 | VER12-015 | `resolve_validity` abstains with GENES_MISSING or GENCC_TABLE_EMPTY before the resolver runs; the base `run_4c` now abstains with the same two codes. |
 | VER12-016 | Inputs of this package go through `validate_input`, which reports kinds and field paths only. The base models now hide input values in their errors too (one configuration line). |
 | VER12-017 | Boundary tests of this package exercise 0.95, 0.10 and 0.00002 directly; the base package now pins the five thresholds of 4a by value as well. |
+| VER12-019 | No such wording is emitted by this package. The base package now says 'listed' where it names a predictor (commit e4df97c). |
+
+The fourth row was missing from the first version of this list (finding VER28A-006: the old text says the base string is unchanged, and e4df97c changed both of its
+messages from "recommended" to "listed"). It is applied after the wave, in both places, in `edits.py` and in `docs/impl/IMP63/PATCH_NOTES.md`; rows VER12-015 to
+VER12-017 above are still proposals.
 
 ## C. Proposals for rows left open by this wave (no edit made)
 

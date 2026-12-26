@@ -56,17 +56,21 @@ same lines (whether another guard reads it is UNVERIFIED). Lines are given for t
 
 ## 2. A second CI step for the OpenAPI gate (SI1-T14)
 
-Proposed step, after the Lint step of `infra/drafts/ci.yml` and `.github/workflows/ci.yml`. It needs a committed OpenAPI document, which does not exist in this tree (the
-draft skeleton is a planning file); the base document would be the one on the main branch. Not applied, not run:
+Proposed step, after the Lint step of `infra/drafts/ci.yml` and `.github/workflows/ci.yml`. A committed OpenAPI document exists:
+`packages/genoarch_interop_ext/openapi/openapi.v1.json` (in the tree since commit e30d01d, below the base of the IMP100 branch; the draft skeleton in the planning folder is a separate
+planning file). The gate prints 27 findings on the committed document (21 on the draft skeleton) and exits 1, so the step cannot block a build until those 27 are answered
+or recorded: treat them as the starting baseline. The gate has no baseline option, so a step that compares the printed count or an allow-list is still to be written
+(UNVERIFIED). The base document for the `diff` line would be the copy of the same file on the main branch. Not applied, not run:
 
 ```
 +      - name: OpenAPI conventions and breaking-change gate
 +        run: |
-+          python docs/impl/IMP100/si1_openapi_gate.py check path/to/openapi.yaml
-+          python docs/impl/IMP100/si1_openapi_gate.py diff path/to/openapi.base.yaml path/to/openapi.yaml path/to/CHANGELOG.md
++          python docs/impl/IMP100/si1_openapi_gate.py check packages/genoarch_interop_ext/openapi/openapi.v1.json
++          python docs/impl/IMP100/si1_openapi_gate.py diff path/to/openapi.base.json packages/genoarch_interop_ext/openapi/openapi.v1.json path/to/CHANGELOG.md
 ```
 
-PyYAML is imported only when a `.yaml` file is read; a JSON document needs nothing. Check that the hashed lock holds PyYAML before reading YAML in CI (UNVERIFIED).
+The committed document is JSON, so this step needs no PyYAML; PyYAML is imported only when a `.yaml` file is read (the draft skeleton). Check that the hashed lock holds PyYAML before
+reading YAML in CI (UNVERIFIED).
 
 ## 3. Navigation and the single-file build
 

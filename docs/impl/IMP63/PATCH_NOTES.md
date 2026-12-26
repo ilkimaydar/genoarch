@@ -36,7 +36,7 @@ The second-agent review VER12 covers IMP38 and is final. This base clone has non
 | VER12-016 | IMP38 | A validation error on the library path repeats the values it was given. | Inputs of this package go through `validate_input`, which reports kinds and field paths only. The base models are not changed. |
 | VER12-017 | IMP38 | The 0.95 and 0.00002 boundaries are checked only by a golden file. | Boundary tests of this package exercise 0.95, 0.10 and 0.00002 directly. |
 | VER12-018 | IMP38 | An as-of date later than the newest archive pin is labelled exact. | `asof_harness` reports it as OPEN_FINDING. Not fixed here. |
-| VER12-019 | IMP38 | A wording that names a recommended predictor. | No such wording is emitted by this package; the base string is unchanged. |
+| VER12-019 | IMP38 | A wording that names a recommended predictor. | No such wording is emitted by this package. The base package now says 'listed' where it names a predictor (commit e4df97c). |
 | VER12-009 and VER12-013 | IMP23 and IMP40 | The coordinator note names VER12-009 for the ruleset refusal; in the final findings file that refusal is VER12-012, and VER12-009 is the IMP23 finding on fractional points and ruleset names. VER12-013 is the IMP40 finding on rows without as-of or asserted-by fields. | Context only; the ids are listed so the integration agent maps them correctly. |
 | VER13-012 | S05 (reconcile) | The S05 variant id pattern refuses chrM ids. | Edit E01; a probe test shows the behaviour of both patterns. |
 | VER16-01 | genoarch_target | Models of the 9d package repeat input values in a validation error; fixed only on a review branch. | `crosscheck_9d` passes pair data built here, never a person's input; no fix is applied. |
