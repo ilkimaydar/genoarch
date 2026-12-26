@@ -1,8 +1,12 @@
-"""A validation error of a report model used directly repeats nothing of the typed case id (VER30C-002; the report half of VER28D-004 and VER14-F23).
+"""A validation error of a report model used directly repeats nothing of the typed case id in its printed text, `str()` and `repr()` (VER30C-002; the report
+half of VER28D-004 and VER14-F23).
 
 `assemble_or_refuse` already gives a fixed message that names the field only. A caller that validates `S17Input`, `SignOff` or `Header` first, or that logs
 the exception it got, would print the sentence and the date that the case-id type exists to keep out, unless the base class `Strict` hides the input in
-errors (the same setting that `genoarch_translation` sets on `BlockCase` and `DossierInput`). The words below are made up.
+errors (the same setting that `genoarch_translation` sets on `BlockCase` and `DossierInput`). The setting hides the input from the printed text only:
+`errors()` still has the key `input` with the typed text and `json()` carries it too (VER33C-006), so a caller that serialises either must drop that key
+itself. No source of this package reads or prints it: an error is read for its `loc` (`error_pointers` in inputs.py, used by verify.py and assemble.py) and, in
+verify.py, its `type`. The words below are made up.
 """
 
 from __future__ import annotations
