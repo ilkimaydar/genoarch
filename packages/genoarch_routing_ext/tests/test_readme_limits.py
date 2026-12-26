@@ -28,5 +28,6 @@ def labelled_as_a_pick(word: str) -> bool:
 
 @pytest.mark.parametrize("word", WORDS)
 def test_the_readme_labels_the_word_as_an_unverified_pick(word):
-    # VER28C-006: the words of the VER22-032 and VER22-033 picks are named in the README as picks that no specification or register row names.
+    # VER28C-006: the words of the VER22-032 and VER22-033 picks are named in the README as picks that no specification names
+    # (OWN05-345 lists them; VER33C-002).
     assert labelled_as_a_pick(word), word

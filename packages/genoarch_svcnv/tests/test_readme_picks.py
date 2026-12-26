@@ -1,4 +1,4 @@
-"""The README names each new word of the VER28C-006 batch as a package pick and says it is UNVERIFIED (no specification or register row names it)."""
+"""The README names each new word of the VER28C-006 batch as a package pick and says it is UNVERIFIED (no specification names it; OWN05-345 lists it)."""
 
 from __future__ import annotations
 
