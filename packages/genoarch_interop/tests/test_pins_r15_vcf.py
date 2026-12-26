@@ -2,7 +2,8 @@
 
 `PLACEHOLDER_ALTS` is the pair of ALT values that mean no variant here (`<*>` and `<NON_REF>`). The module docstring states it: a record whose only ALT is a
 placeholder is a reference block, and a placeholder next to a real ALT is skipped. Any other symbolic allele is not a placeholder: it is unresolved as
-`E_SYMBOLIC_ALLELE`. The VCF text is synthetic and built in the test; nothing reads a file or the network.
+`E_SYMBOLIC_ALLELE`. That docstring marks these VCF 4.5 details UNVERIFIED (written from memory of the specification, not checked against its text), so the
+pin fixes the current reading and is no evidence for the specification. The VCF text is synthetic and built in the test; nothing reads a file or the network.
 """
 
 from genoarch_interop import read_vcf
