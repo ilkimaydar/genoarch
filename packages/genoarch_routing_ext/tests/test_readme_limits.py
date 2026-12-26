@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
 
 import pytest
@@ -22,9 +21,9 @@ WORDS = ("null_too_small", "larger_null", "ethics_ref_not_a_reference", "MIN_NUL
 
 
 def labelled_as_a_pick(word: str) -> bool:
+    """The paragraph that holds the word calls it a pick and says UNVERIFIED itself; a label elsewhere in the same section does not count (VER30B-009)."""
     paragraphs = [block for block in README.split("\n\n") if word in block]
-    sections = [section for section in re.split(r"(?m)^## ", README) if word in section]
-    return any("pick" in block.lower() for block in paragraphs) and any("UNVERIFIED" in section for section in sections)
+    return any("pick" in block.lower() and "UNVERIFIED" in block for block in paragraphs)
 
 
 @pytest.mark.parametrize("word", WORDS)
