@@ -2,6 +2,7 @@
 
 import ast
 import json
+import os
 import socket
 import subprocess
 import sys
@@ -81,7 +82,12 @@ def test_importing_the_package_adds_no_network_module_in_a_fresh_interpreter():
     assert "genoarch_svcnv" in added and not added & NETWORK
 
 
+@pytest.mark.skipif(
+    os.environ.get("GENOARCH_ALLOW_NETWORK") == "1",
+    reason="GENOARCH_ALLOW_NETWORK=1 switches the socket guard off, so the refusal this test asserts is not in force in this run (VER32C-004)",
+)
 def test_the_test_run_itself_refuses_sockets(network_refused_type):
+    # The skip reads the variable itself, not the network_allowed helper of conftest.py: a helper that wrongly said "allowed" must not hide a missing guard.
     # VER11-014: the guard's own class, not Exception or OSError, which a timeout or an unreachable host would also raise.
     with pytest.raises(network_refused_type):
         socket.create_connection(("127.0.0.1", 9), timeout=0.1)
@@ -93,3 +99,19 @@ def test_the_test_run_itself_refuses_sockets(network_refused_type):
             sock.connect(("127.0.0.1", 9))
     finally:
         sock.close()
+
+
+@pytest.mark.parametrize("allow,outcome", [(None, "1 passed"), ("1", "1 skipped")], ids=["default run", "opt-in set"])
+def test_the_socket_test_passes_in_the_default_run_and_skips_with_the_opt_in(allow, outcome):
+    """VER32C-004: a fresh session of the socket test passes without the variable and skips, naming it, with GENOARCH_ALLOW_NETWORK=1."""
+    env = {k: v for k, v in os.environ.items() if k not in ("GENOARCH_ALLOW_NETWORK", "PYTEST_ADDOPTS")}
+    if allow:
+        env["GENOARCH_ALLOW_NETWORK"] = allow
+    target = f"{Path(__file__)}::test_the_test_run_itself_refuses_sockets"
+    done = subprocess.run(
+        [sys.executable, "-B", "-m", "pytest", "-q", "-rs", "-p", "no:cacheprovider", target],
+        capture_output=True, text=True, check=False, timeout=120, env=env, cwd=PACKAGE.parent,
+    )
+    assert done.returncode == 0, done.stdout
+    assert outcome in done.stdout.strip().splitlines()[-1], done.stdout
+    assert ("GENOARCH_ALLOW_NETWORK" in done.stdout) == (allow is not None), done.stdout
