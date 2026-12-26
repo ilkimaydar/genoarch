@@ -78,7 +78,8 @@ def test_the_six_advice_form_ids_are_listed_as_unverified_picks_with_unmeasured_
     text = section("UNVERIFIED")
     assert set(SIX_PICKS) <= set(rules.FORBIDDEN)
     assert [name for name in SIX_PICKS if f"`{name}`" not in text] == []
-    assert "recall is UNVERIFIED and\nunmeasured" in text
+    # any white space between the two words, so that a reflow of the paragraph changes nothing (VER30A-004)
+    assert re.search(r"recall is UNVERIFIED and\s+unmeasured", text), "the sentence on the recall of the six ids is gone or reworded"
 
 
 def test_the_one_corpus_figure_of_the_six_ids_is_labelled_unverified_where_it_is_quoted():
