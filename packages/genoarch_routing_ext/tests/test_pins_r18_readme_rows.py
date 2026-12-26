@@ -2,8 +2,8 @@
 
 The owner row OWN05-345 names `null_too_small` and `ethics_ref_not_a_reference` in its note, so the old blanket phrase 'in no specification or register row'
 was wrong for them. The README says 'in no specification; OWN05-345 holds the owner's answer' for those two. For `larger_null` it first kept 'no register row',
-but the v4 note of OWN05-345 in the OWN08 register lists the word beside `null_too_small` (FIX08B-O03; VER33C-001), so the README now says that the note
-lists it. No code word, limit or default changes.
+but the v4 note of OWN05-345 in the OWN08 register lists the word beside `null_too_small` (FIX08B-O03; VER33C-001), so the README says that a note lists it.
+The word stands in the column v4_note and not in the column named note, so the README names the column (VER34A-008). No code word, limit or default changes.
 """
 
 from __future__ import annotations
@@ -30,8 +30,8 @@ def test_the_two_words_that_the_owner_row_names_are_in_no_specification_and_poin
 
 def test_larger_null_is_in_no_specification_and_the_note_of_the_owner_row_lists_it():
     _, _, own = words_sentence().partition("`larger_null`")
-    assert "in no specification" in own and "the note of OWN05-345 lists it" in own
-    assert "no register row" not in own
+    assert "in no specification" in own and "a note of register row OWN05-345 (column v4_note) lists it beside `null_too_small`" in own
+    assert "no register row" not in own and "the note of OWN05-345" not in own
 
 
 def test_the_three_words_are_still_marked_unverified_picks():

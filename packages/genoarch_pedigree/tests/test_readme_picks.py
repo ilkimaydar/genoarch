@@ -47,8 +47,10 @@ def test_the_readme_says_the_permit_rule_is_provisional_until_the_owner_answers_
 
 
 def test_the_readme_says_that_no_specification_names_the_six_codes_and_that_the_note_of_the_owner_row_lists_all_six():
-    """FIX12A-T03: the note of OWN05-345 lists E_COMBINE_FIGURE and five suffixes (FIX08B-O11), so 'no specification or register row names them' was untrue."""
+    """FIX12A-T03: a note of OWN05-345 lists E_COMBINE_FIGURE and five suffixes (FIX08B-O11), so 'no specification or register row names them' was untrue.
+    VER34D-010: they stand in the column v4_note, not in the column named note, so the README says 'a note' and names the column."""
     flat = " ".join(README.split())
-    assert "no specification names them; the note of register row OWN05-345 lists all six, `E_COMBINE_FIGURE` in full" in flat
+    assert "no specification names them; a note of register row OWN05-345 (column v4_note) lists all six, `E_COMBINE_FIGURE` in full" in flat
+    assert "the note of register row OWN05-345" not in flat
     assert "and the other five by their suffix" in flat
     assert "no specification or register row" not in flat and "register row names them" not in flat

@@ -22,7 +22,9 @@ def test_the_readme_labels_the_word_as_an_unverified_pick(word):
 
 
 def test_the_readme_says_that_no_specification_names_the_three_codes_and_that_the_note_of_the_owner_row_lists_them():
-    """FIX12A-T03: the note of OWN05-345 lists the three codes (FIX08B-O10), so 'no specification or register row names them' was untrue."""
+    """FIX12A-T03: a note of OWN05-345 lists the three codes (FIX08B-O10), so 'no specification or register row names them' was untrue.
+    VER34D-010: they stand in the column v4_note, not in the column named note, so the README says 'a note' and names the column."""
     flat = " ".join(README.split())
-    assert "no specification names them; the note of register row OWN05-345 lists them." in flat
+    assert "no specification names them; a note of register row OWN05-345 (column v4_note) lists them." in flat
+    assert "the note of register row OWN05-345" not in flat
     assert "no specification or register row" not in flat and "register row names them" not in flat
