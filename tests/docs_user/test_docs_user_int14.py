@@ -6,6 +6,7 @@ test). Each of the three packages has no skipped test, so the count that pytest 
 child process with the package folder as the only argument, as the READMEs tell a reader to run them.
 """
 
+import os
 import re
 import subprocess
 import sys
@@ -23,9 +24,12 @@ CLAIMS = (
 
 
 def _collected(name: str) -> int:
+    # FIX10A (VER32A-003): a PYTEST_ADDOPTS of -q in the caller's environment makes the child quieter by one more step, and then it prints
+    # per-file counts and no total line; the child runs without the variable so that the summary line is the one that this reader looks for.
+    env = {key: value for key, value in os.environ.items() if key != "PYTEST_ADDOPTS"}
     run = subprocess.run(
         [sys.executable, "-B", "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider", f"packages/{name}"],
-        cwd=ROOT, capture_output=True, text=True, timeout=300, check=False,
+        cwd=ROOT, env=env, capture_output=True, text=True, timeout=300, check=False,
     )
     found = re.search(r"(\d+) tests? collected", run.stdout)
     assert found, run.stdout[-400:] + run.stderr[-400:]
@@ -38,4 +42,5 @@ def test_the_test_count_a_readme_states_equals_the_number_pytest_collects(name, 
     text = " ".join((ROOT / "packages" / name / "README.md").read_text(encoding="utf-8").split())
     stated = re.findall(pattern, text)
     assert len(stated) == 1, (name, stated)
-    assert int(stated[0]) == _collected(name), (name, stated[0])
+    collected = _collected(name)
+    assert int(stated[0]) == collected, f"{name}: the README states {stated[0]} tests and pytest collects {collected}"
