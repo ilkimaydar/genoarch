@@ -22,6 +22,7 @@ def differences():
 
 
 def test_a_difference_carries_sixty_characters_before_the_first_disagreement():
+    """CONTEXT_CHARS = 60 (PIN15-intake-013): the text of a difference begins sixty characters before the first disagreement; no source gives the width."""
     found = differences()
     assert found and any(d.position > 60 for d in found)
     for d in found:

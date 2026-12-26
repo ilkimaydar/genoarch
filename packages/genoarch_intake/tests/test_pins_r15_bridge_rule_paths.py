@@ -24,6 +24,7 @@ def test_an_intake_rule_error_without_a_location_is_placed_on_the_status_and_the
 
 
 def test_the_rule_to_source_path_table_is_the_current_one():
+    """RULE_SOURCE_PATHS (PIN15-intake-011): the source fields that show each of seven rule errors; the paths are the package's own, no source lists them."""
     assert bridge.RULE_SOURCE_PATHS == {
         "CS-01": ("case_spec.present_phenotypes", "case_spec.absent_phenotypes"),
         "CS-06": ("case_spec.variants",),

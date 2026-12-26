@@ -30,21 +30,25 @@ def problems(raw):
 
 
 def test_the_code_lists_that_are_compared_with_the_models_are_the_ten_current_ones():
+    """MODEL_LITERALS (PIN15-intake-027): the ten code lists compared with the shipped models; the module text states the aim, not the names."""
     assert list(MODEL_LITERALS) == CODE_KEYS
 
 
 @pytest.mark.parametrize("key", CODE_KEYS)
 def test_a_code_list_with_an_extra_code_is_refused_whichever_list_it_is(raw, key):
+    """MODEL_LITERALS (PIN15-intake-027): an extra code in any of the ten lists is refused (it differs from the models); the list is the package's own."""
     raw["codes"][key].append("ZZ_NOT_A_CODE")
     assert f"codes.{key}: differs from the shipped models" in problems(raw)
 
 
 def test_the_named_sets_that_are_compared_with_the_schema_package_are_the_four_current_ones():
+    """SCHEMA_SETS (PIN15-intake-028): the four named sets compared with the schema package's constants; the module text states the aim, not the names."""
     assert list(SCHEMA_SETS) == SET_NAMES
 
 
 @pytest.mark.parametrize("name", SET_NAMES)
 def test_a_named_set_that_lost_a_member_is_refused_whichever_set_it_is(raw, name):
+    """SCHEMA_SETS (PIN15-intake-028): a lost member in any of the four sets differs from the schema package and is refused; the list is the package's own."""
     raw["sets"][name].pop()
     assert f"sets.{name}: differs from the schema package" in problems(raw)
 

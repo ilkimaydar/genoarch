@@ -11,6 +11,7 @@ from genoarch_intake.expr import ExprError, evaluate, parse
 
 
 def test_an_expression_of_2000_characters_parses_and_one_of_2001_is_refused():
+    """MAX_SOURCE_CHARS = 2000 (PIN15-intake-003): the longest expression text that is read; a bare constant, no spec gives it, so its boundary is pinned."""
     parse("1" + " " * 1999)
     with pytest.raises(ExprError, match="limited to 2000 characters"):
         parse("1" + " " * 2000)

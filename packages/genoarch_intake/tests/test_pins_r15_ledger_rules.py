@@ -30,6 +30,7 @@ def test_the_sample_request_stays_open_while_one_of_its_five_items_is_still_unkn
 
 
 def test_the_sample_request_is_suppressed_once_all_five_items_are_declined():
+    """RULE_KEYS, R17 (PIN15-intake-020): the sample request stays quiet once all five sample items are declined; its S19 source was not compared."""
     assert is_suppressed("R17", None, sample_ledger(SAMPLE_KEYS))
 
 
@@ -52,6 +53,7 @@ def test_the_rule_of_every_item_is_the_current_one():
 
 @pytest.mark.parametrize("rule,keys", [("R13", ["variant_detail", "variant_assembly"]), ("R15", ["relatives", "consanguinity"]), ("R17", SAMPLE_KEYS)])
 def test_a_rule_that_covers_several_items_keeps_all_of_them_in_item_order(rule, keys):
+    """RULE_KEYS (PIN15-intake-020): R13, R15 and R17 each cover several items in item order; derived from KEY_RULE, whose S19 source was not compared."""
     assert list(ledger.RULE_KEYS[rule]) == keys
 
 
@@ -72,5 +74,6 @@ def test_the_prior_tests_answer_follows_the_status_word(status, expected):
 
 @pytest.mark.parametrize("status,expected", [("NONE_REPORTED", "NONE_DONE"), ("UNKNOWN", "UNKNOWN")])
 def test_the_prior_variants_answer_follows_the_status_word(status, expected):
+    """STATUS_ANSWER (PIN15-intake-021): none-reported and unknown map to NONE_DONE and UNKNOWN; the mapping is the package's own, no source states it."""
     case, intake, result = triaged(["set", "intake.prior_variants_status", status], ["set", "intake.prior_variants", []])
     assert answer_of(build_ledger(case, intake, result), "prior_variants") == expected
