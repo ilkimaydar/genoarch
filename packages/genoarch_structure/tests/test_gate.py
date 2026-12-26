@@ -179,4 +179,3 @@ def test_the_benchmark_figure_in_the_site_stop_message_is_marked_unverified_and_
         assert "within its top N+2 guesses (a third-party figure, UNVERIFIED here), and cryptic pockets are invisible in one static structure." in text
     gate = make_gate("no_site_above_threshold", subject="S", query=Q88, accession="P0SYN1", structure="x", p=None, p_lower=None, alpha=0.1, window=(None, None))
     assert gate.message.count("UNVERIFIED") == 1 and "about 60%" in gate.message
-

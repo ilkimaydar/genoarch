@@ -79,4 +79,3 @@ def test_phase_b_has_the_new_name_in_the_data_the_readme_rows_and_the_bullet():
     assert "**Existing-compound and repurposing side (Phase B).**" in readme
     for name, text in (("README.md", readme), ("web/data/roadmap.json", DATA.read_text(encoding="utf-8"))):
         assert "drug-discovery planning" not in text.lower(), name
-

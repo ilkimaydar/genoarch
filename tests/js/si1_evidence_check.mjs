@@ -227,4 +227,3 @@ test("the confidence is not called calibrated on this screen: the label word and
     assert.equal(data.extra.numbers[0].label, "calibrated", which + ": the label key stays an identifier");
   }
 });
-
