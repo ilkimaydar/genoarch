@@ -34,16 +34,32 @@ def third_party_imports(package: str) -> set[str]:
 
 
 def claimed_third_party(row: str):
+    """The set of third-party modules that a row claims, or None when the row has no such clause. Four clause forms are read: 'X is the only third-party
+    import', 'third-party imports are X, Y and Z', 'standard library only (IMPnn)' and 'X only (IMPnn)' (VER31B-001: the last two were not read, so a row that
+    said 'pydantic only' beside six imports of pydantic_core was never compared)."""
     only = re.search(r"(\w+) is the only third-party import", row)
     if only:
         return {only.group(1)}
     listed = re.search(r"third-party imports are ((?:\w+, )*\w+(?: and \w+)?)", row)
-    return set(re.split(r", | and ", listed.group(1))) if listed else None
+    if listed:
+        return set(re.split(r", | and ", listed.group(1)))
+    short = re.search(r"; (standard library|\w+) only \([A-Z]+\d+\)", row)
+    if short:
+        return set() if short.group(1) == "standard library" else {short.group(1)}
+    return None
+
+
+MULTI_ROW = re.compile(r"^\| ((?:`packages/genoarch_[a-z0-9_]+/`(?:, )?)+) \|(.*)\|$", re.M)
+
+
+def architecture_rows():
+    """(package, row text) for each package named in the first cell of a row, so that the row of genoarch_dag and genoarch_prov is read for both."""
+    return [(package, text) for cell, text in MULTI_ROW.findall(ARCHITECTURE) for package in re.findall(r"packages/(genoarch_[a-z0-9_]+)/", cell)]
 
 
 def test_every_third_party_clause_of_an_architecture_row_equals_an_ast_scan_of_the_package():
     checked = []
-    for package, row in ROW.findall(ARCHITECTURE):
+    for package, row in architecture_rows():
         names = claimed_third_party(row)
         if names is not None:
             checked.append(package)
