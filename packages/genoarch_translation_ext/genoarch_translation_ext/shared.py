@@ -38,14 +38,17 @@ def sha_bytes(data: bytes) -> str:
 
 
 def _escape_part(part: str) -> str:
-    """The part with the separator and the escape character each preceded by a backslash, so that two different part lists never join to one string."""
+    """The part with the separator and the escape character each preceded by a backslash, so that, for the same number of parts, two different part lists
+    never join to one string (lists with different numbers of parts can: see `item_key`)."""
     return part.replace("\\", "\\\\").replace("|", "\\|")
 
 
 def item_key(stage: str, subject: str, predicate: str, obj: str | Sequence[str], source: str) -> str:
     """SL08 item key: sha256 of `stage|subject|predicate|object|source`. No pin, value or label enters it, so a re-run keeps its key. Parts without a pipe
-    give the plain join, as they always did (a backslash alone changes nothing); when any part holds a pipe, every part is escaped first (VER14-F21).
-    `obj` may be a sequence of parts that the recipe joins itself. The copy in genoarch_translation uses the same recipe."""
+    give the plain join, as they always did (a backslash alone changes nothing); when any part holds a pipe, every part is escaped first (VER14-F21). Two lists
+    never share a key for the same number of parts; a list with another number of parts can, when one of its parts ends in a backslash and the other list holds
+    a pipe (VER28D-005; whether the escape stays is an open owner choice). `obj` may be a sequence of parts that the recipe joins itself. The copy in
+    genoarch_translation uses the same recipe."""
     parts = [stage, subject, predicate, *([obj] if isinstance(obj, str) else obj), source]
     if any("|" in part for part in parts):
         parts = [_escape_part(part) for part in parts]

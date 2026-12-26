@@ -59,10 +59,15 @@ def _measured(value: float, unit: str, prov: Sequence[str], label: str = "report
     return Measured(value=value, unit=unit, prov=sorted(set(prov)), label=label, ledger_ref=ledger_ref)  # type: ignore[arg-type]
 
 
+def _is_number(value: Any) -> bool:
+    """A number as ``Measured`` reads it: an int or a float, never a boolean or text."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
 def _answered_below_threshold(gate: Mapping[str, Any]) -> bool:
     """S05 section 5: a gate answers only if the top posterior reaches tau, so ``answered`` with a lower confidence contradicts itself (equality passes)."""
     confidence, threshold = gate.get("confidence"), gate.get("threshold")
-    real = all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (confidence, threshold))
+    real = _is_number(confidence) and _is_number(threshold)
     return bool(gate.get("answered")) and real and confidence < threshold  # type: ignore[operator]
 
 
@@ -196,6 +201,16 @@ def assemble(inp: DossierInput, assembler_version: str = ASSEMBLER_VERSION) -> D
                 )
             ]
         )
+    s05_numbers = (
+        ("gate confidence", "gate/confidence", gate["confidence"]),
+        ("gate threshold", "gate/threshold", gate["threshold"]),
+        ("gate target risk", "gate/target_risk", gate["target_risk"]),
+        ("nota mass", "nota_mass", envs["S05"].payload["nota_mass"]),
+    )
+    for name, path, value in s05_numbers:  # a text token would reach `Measured` and come back inside a raw pydantic error (VER28D-009)
+        if not _is_number(value):
+            detail = f"stage S05 sent a {name} that is not a number"
+            raise DossierRefused([Refusal("S15-REFUSE-INPUT", texts.s15_refusal_text("INPUT", detail=detail), f"/envelopes/S05/payload/{path}", "gate")])
     if _answered_below_threshold(gate):
         detail = "stage S05 reports an answered gate whose confidence is below its threshold"
         raise DossierRefused([Refusal("S15-REFUSE-INPUT", texts.s15_refusal_text("INPUT", detail=detail), "/envelopes/S05/payload/gate", "gate")])

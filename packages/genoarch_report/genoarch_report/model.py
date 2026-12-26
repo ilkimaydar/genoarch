@@ -11,9 +11,10 @@ uses, in the shapes of the S17 synthetic example. No package for S04 to S08 exis
 
 from __future__ import annotations
 
-from typing import Any, Literal, Optional, Union
+import re
+from typing import Annotated, Any, Literal, Optional, Union
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 from .constants import EVIDENCE_ID_PATTERN, SHA_PATTERN
 
@@ -42,6 +43,20 @@ class Shim(BaseModel):
 
 ID_TOKEN = r"^[A-Za-z0-9][A-Za-z0-9_.:@\-]{0,63}$"  # a gene symbol, disease id or gene key: an identifier, never a sentence (VER14-F05)
 LABEL_TOKEN = r"^[a-z][a-z0-9_]{1,47}$"  # a stage vocabulary word such as `weakly_against`
+# The case id of genoarch_translation, copied (this library may not import it: test_hygiene); tests/test_case_id_shape.py compares the two copies (VER28D-001).
+# A pattern cannot keep a name out of a free string, but it stops a sentence and a date in the usual shapes; an eight-digit date stays a limit (VER14-F23).
+CASE_ID_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9:._/-]{0,63}$"
+CASE_ID_DATE_SHAPE = re.compile(r"\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{2,4}")
+
+
+def _not_a_date(value: str) -> str:
+    """A case id is an identifier, never a date; the message repeats nothing of the value."""
+    if CASE_ID_DATE_SHAPE.search(value):
+        raise ValueError("a case id may not hold a date")
+    return value
+
+
+CaseId = Annotated[str, StringConstraints(pattern=CASE_ID_PATTERN), AfterValidator(_not_a_date)]
 
 
 def _unit_interval(value: Any) -> Any:
@@ -91,7 +106,7 @@ class SignOff(Strict):
     """A person's decision. The platform stores it; it never creates, edits or infers one (S17 section 4.4)."""
 
     signoff_id: str
-    case_id: str
+    case_id: CaseId
     subject: Subject
     decision: Decision
     acmg_class: AcmgClass = "not_provided"
@@ -178,7 +193,7 @@ class Config(Strict):
 class S17Input(Strict):
     """What the assembler reads. No clock, network or language model is involved in assembling a report from it."""
 
-    case_id: str
+    case_id: CaseId
     run_id: str
     profile: Literal["phase_a"]
     knowledge_asof: str
@@ -312,7 +327,7 @@ class Header(Strict):
     ruo_notice: str
     report_kind: Literal["research_findings_report"]
     fixed: list[FixedStatement]
-    case_id: str
+    case_id: CaseId
     run_id: str
     knowledge_asof: str
     assembled_at: str

@@ -176,3 +176,14 @@ def test_the_conftest_refuses_connections():
   `genoarch_evidence_ext` (`review.s04_items`, tested by `test_hand_off_items_pass_the_entered_item_screen`). Interface theme TH18 (IFC01-S04UEVID, the `user_evidence`
   shape of S04) names option (a), an adapter, as its recommended default, and it is not in the accepted list of OWN05-084. What stays open is the spec edit of the
   `user_evidence` shape (section 2 above), which is not a code change.
+
+## 6. Words that this branch coined without a spec value (UNVERIFIED)
+
+This section is not a diff. The word below was picked for VER21-012 (the gnomAD context for a run whose release list holds no dated release). No stage
+specification or ops file names it, and the branch report's UNVERIFIED list left it out, so it is marked UNVERIFIED here (VER28D-006). The owner list should carry
+it with the other words and limits that the R14 stewards picked (draft register row OWN05-345, or a sibling row).
+
+| Word | Where | Use | Status |
+| --- | --- | --- | --- |
+| `NO_RELEASE_LISTED` | `genoarch_evidence_ext/wording.py` line 88; `genoarch_evidence_ext/context.py` lines 105 and 106 | the abstention code of that case and the sentence that says that no dated release is listed and no context was returned | UNVERIFIED: picked by the steward |
+| `supply_release_list` | `genoarch_evidence_ext/context.py` line 107 | the action token in `resolves_with` of that abstention | UNVERIFIED: picked by the steward |

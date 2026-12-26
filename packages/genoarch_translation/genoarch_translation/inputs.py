@@ -61,6 +61,8 @@ class S21Shim(In):
 class BlockCase(Labelled):
     """One case as the six blocks see it. No phenotype, age, variant or free text is part of it (SB12 4.1.2)."""
 
+    model_config = ConfigDict(hide_input_in_errors=True)  # a validation error names the field and the rule, never the typed case id (VER28D-004)
+
     profile: Literal["internal", "partner_share", "question"]
     case_id: CaseId
     run_id: str
