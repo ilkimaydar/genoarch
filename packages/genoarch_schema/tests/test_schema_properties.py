@@ -3,7 +3,7 @@ from datetime import date
 
 from genoarch_schema.case import CaseSpec
 from genoarch_schema.export import SCHEMA_MODELS
-from hypothesis import given, settings
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
 from ._contracts import EXAMPLES, model_accepts, put, schema_accepts
@@ -96,9 +96,15 @@ def test_a_generated_case_dumps_to_a_document_the_schema_accepts_and_validates_b
 
 
 @settings(max_examples=300, deadline=None)
+@example(("GovernanceRecord", "platform_uses.sharing_level", False))
 @given(mutations())
 def test_whatever_a_model_accepts_after_one_value_is_replaced_the_schema_accepts_too(mutation):
-    """The schema is never stricter than the model: a model-valid document is schema-valid (the model alone enforces the cross-field rules)."""
+    """The schema is never stricter than the model: a model-valid document is schema-valid (the model alone enforces the cross-field rules).
+
+    The explicit example is the boolean false for the sharing level (VER29D-007, NEW15-IMP101-01): the model took it as level 0 while the schema, which
+    wants an integer, refused it. Before the explicit example the property found that pair only when the random draw happened to hit it, so the suite
+    printed red or green by chance; the example makes the check run on every run.
+    """
     name, path, value = mutation
     data = put(EXAMPLES[name], path, value)
     if model_accepts(name, data):
