@@ -11,6 +11,7 @@ screening (S12, S13) and safety (S14) are not modelled; their abstentions still 
 
 from __future__ import annotations
 
+import math
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Set
 
 from pydantic import ValidationError
@@ -60,8 +61,11 @@ def _measured(value: float, unit: str, prov: Sequence[str], label: str = "report
 
 
 def _is_number(value: Any) -> bool:
-    """A number as ``Measured`` reads it: an int or a float, never a boolean or text."""
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    """A number as ``Measured`` reads it: an int, or a float that is finite; never a boolean, text, NaN or an infinity (VER30C-004).
+
+    An int is never tested with ``math.isfinite``: that call raises ``OverflowError`` for an int too large for a float, which ``Measured`` still reads.
+    """
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and (isinstance(value, int) or math.isfinite(value))
 
 
 def _answered_below_threshold(gate: Mapping[str, Any]) -> bool:

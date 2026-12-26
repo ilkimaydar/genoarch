@@ -72,10 +72,14 @@ def test_an_identifier_shaped_case_id_is_accepted_and_printed_as_given(value):
 
 
 def test_a_stored_report_whose_header_holds_a_sentence_does_not_fit_the_typed_contract():
-    stored = golden_report()
+    # The golden report carries a `_label` note that `Report` refuses on its own (extra_forbidden), which would pass this test even if `Header.case_id` were
+    # plain text (VER30C-001). The note is dropped, the rest is shown to validate, and the refusal must lie at the header's case id.
+    stored = {key: value for key, value in golden_report().items() if not key.startswith("_")}
+    assert Report.model_validate(stored).header.case_id == "SYNTH-CASE-0001"
     stored["header"]["case_id"] = SENTENCE
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValidationError) as err:
         Report.model_validate(stored)
+    assert [error["loc"] for error in err.value.errors()] == [("header", "case_id")]
 
 
 def test_the_example_input_and_the_golden_report_keep_the_shape():

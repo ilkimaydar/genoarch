@@ -79,6 +79,7 @@ def test_the_library_parses_as_python_3_10():
     modules = [parse_as_3_10(path.read_text(encoding="utf-8")) for path in paths]
     assert len(modules) == len(paths)
     assert sum(1 for path in paths if path.parent == LIBRARY) >= 15  # the library modules are inside the list that was parsed (15 when this test was written)
+    assert sum(1 for path in paths if path.parent != LIBRARY) >= 1  # and so are the test files: a tests glob that finds nothing fails here (VER30A-006)
     assert all(isinstance(module, ast.Module) for module in modules)
 
 

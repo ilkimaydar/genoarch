@@ -32,7 +32,7 @@ ReviewState = Literal["live", "stale", "not_reviewed", "needs_second_review"]
 class Strict(BaseModel):
     """Base of every contract model: no extra fields, immutable."""
 
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    model_config = ConfigDict(extra="forbid", frozen=True, hide_input_in_errors=True)  # names the field and the rule, never the typed value (VER30C-002)
 
 
 class Shim(BaseModel):

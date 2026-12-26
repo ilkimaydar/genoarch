@@ -17,7 +17,8 @@ from ._helpers import DEMO_DIR, REPO_ROOT, load
 
 ZWSP = "\u200b"
 BASE = load(sorted(DEMO_DIR.glob("demo_case_SYNTH-*.synthetic.json"))[0])
-S19_EXAMPLES = sorted((REPO_ROOT / "tests" / "fixtures" / "intake" / "s19").glob("example_*.input.json"))
+S19_DIR = REPO_ROOT / "tests" / "fixtures" / "intake" / "s19"
+S19_EXAMPLES = sorted(S19_DIR.glob("example_*.input.json"))
 
 VARIANTS = {
     "intake page example, nine digits": "chr1:g.100000001A>G",
@@ -70,6 +71,14 @@ def test_a_long_number_in_another_case_spec_string_is_still_refused():
     assert dc07_paths(env) == ["/case_spec/requested_stages[1]"]
 
 
+def test_a_whole_genomic_change_in_another_case_spec_list_is_still_refused():
+    """Only the one slot `case_spec.variants[n]` is exempt from the digit rule, not a list slot of any other key (VER30A-002)."""
+    env = copy.deepcopy(BASE)
+    env["case_spec"]["requested_stages"] = ["S01", "chr1:g.100000001A>G"]
+    env["spec_hash"] = spec_hash_of(env["case_spec"])
+    assert dc07_paths(env) == ["/case_spec/requested_stages[1]"]
+
+
 BESIDE = {
     "number after the change": "chr1:g.100000001A>G 00481516",
     "phone beside a short change": "chr1:g.1A>G 202-555-0143",
@@ -111,6 +120,10 @@ def test_the_lint_pattern_is_the_typed_pattern_of_a_demo_case():
     assert f"^{HGVS_G_RE.pattern}$" == HgvsG.__metadata__[0].pattern
 
 
+@pytest.mark.skipif(
+    not S19_DIR.is_dir(),
+    reason="the S19 fixture folder tests/fixtures/intake/s19 is not in this checkout (the package is run without the repository's tests)",
+)
 def test_the_platforms_own_synthetic_example_inputs_with_a_variant_lint_clean_of_dc_07():
     assert len(S19_EXAMPLES) >= 2
     carried = 0

@@ -17,7 +17,8 @@ FIELDS = [
     ("target_risk", "gate", "gate target risk", "gate/target_risk"),
     ("nota_mass", "", "nota mass", "nota_mass"),
 ]
-NOT_NUMBERS = [CANARY, "0.9", "", None, True, [0.9], {"value": 0.9}]
+# NaN and the two infinities are read by Python's json and reach `Measured` as floats, so they are refused here as well (VER30C-004)
+NOT_NUMBERS = [CANARY, "0.9", "", None, True, [0.9], {"value": 0.9}, float("nan"), float("inf"), float("-inf")]
 MESSAGE = "Dossier not assembled: stage S05 sent a {name} that is not a number. A stage that did not run must still send a result record that says so."
 
 
@@ -61,6 +62,13 @@ def test_the_example_numbers_are_still_read(doc, dossier):
     assert dossier.cascade.gate_threshold.value == gate["threshold"]
     assert dossier.cascade.target_risk.value == gate["target_risk"]
     assert dossier.cascade.nota_mass.value == _holder(doc, "")["nota_mass"]
+
+
+def test_an_int_too_large_for_a_float_is_still_read_not_raised_as_an_overflow(doc):
+    """`Measured` reads a huge int as an int; a bare `math.isfinite` on it would raise OverflowError, so the finite test is for floats only (VER30C-004)."""
+    _holder(doc, "gate")["confidence"] = 10**400
+    dossier = assemble_from_dict(doc)
+    assert dossier.cascade.gate_confidence.value == 10**400 and isinstance(dossier.cascade.gate_confidence.value, int)
 
 
 @pytest.mark.parametrize("field,part,name,path", FIELDS)
