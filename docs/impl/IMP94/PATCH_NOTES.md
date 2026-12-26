@@ -77,8 +77,9 @@ No visible sentence or status word of a page changed, so there is no `PAGE_TEXT_
 ## 3. Words that this branch coined without a spec value (UNVERIFIED)
 
 This section is not a diff. The three words below were picked for VER15-14 (a guard or a chain check that is given nothing to read). No stage specification
-names them (a note of register row OWN05-345, column v4_note, lists them: IMP94; FIX08C-OWN03 to -OWN05), and the branch report's UNVERIFIED list left them out, so they are marked UNVERIFIED here (VER28D-006). The owner list should carry them with the
-other words and limits that the R14 stewards picked (draft register row OWN05-345, or a sibling row). The change of behaviour that comes with them (an empty
+names them (a note of register row OWN05-345, column v4_note, lists them: IMP94; FIX08C-OWN03 to -OWN05), and the branch report's UNVERIFIED list left them out, so they are marked UNVERIFIED here (VER28D-006). OWN05-345 is the owner row that holds them with the
+other words and limits that the R14 stewards picked: it holds the open owner question and the default taken (all stand as picked, labelled UNVERIFIED),
+and the row is still open. The change of behaviour that comes with them (an empty
 release writes one `lint.refuse` row; five in seven days set `review_required`) is disclosed in section 2 and is not part of this list.
 
 | Word | Where | Use | Status |

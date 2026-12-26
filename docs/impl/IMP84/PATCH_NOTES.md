@@ -180,8 +180,8 @@ def test_the_conftest_refuses_connections():
 ## 6. Words that this branch coined without a spec value (UNVERIFIED)
 
 This section is not a diff. The word below was picked for VER21-012 (the gnomAD context for a run whose release list holds no dated release). No stage
-specification names it (a note of register row OWN05-345, column v4_note, lists it: IMP84; FIX08C-OWN01, -OWN02), and the branch report's UNVERIFIED list left it out, so it is marked UNVERIFIED here (VER28D-006). The owner list should carry
-it with the other words and limits that the R14 stewards picked (draft register row OWN05-345, or a sibling row).
+specification names it (a note of register row OWN05-345, column v4_note, lists it: IMP84; FIX08C-OWN01, -OWN02), and the branch report's UNVERIFIED list left it out, so it is marked UNVERIFIED here (VER28D-006). OWN05-345 is the owner row that holds it with the other words and limits that the R14 stewards picked: it holds the open owner question and the default taken
+(all stand as picked, labelled UNVERIFIED), and the row is still open.
 
 | Word | Where | Use | Status |
 | --- | --- | --- | --- |

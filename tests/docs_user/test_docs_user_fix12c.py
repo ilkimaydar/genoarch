@@ -5,6 +5,7 @@ every sentence that says that no register row, owner row or specification names 
 the IMP86 note (VER34D-015: OWN05-331 holds the S06 question), the heading of section 3 of the IMP73 note and the docstring of genoarch_landscape_ext/audit.py (OWN05-102
 holds the echo question), and the IMP84 and IMP94 notes (a note of OWN05-345 lists their words). Each pin reads the new words (present) and the old words (absent).
 FIX12D adds one more IMP84 sentence (VER34F-001 sweep): 'not in the accepted list of OWN05-084' said that an open row holds an accepted list; the row asks the owner to accept a list of themes.
+FIX12D also rewords the last sentence of the IMP84 and IMP94 paragraphs (VER34F-008): 'The owner list should carry them' became 'OWN05-345 is the owner row that holds them', with what it holds.
 """
 # ruff: noqa: E501  (the quoted sentences of the notes read better on one line, as in the other files of this folder)
 from __future__ import annotations
@@ -24,15 +25,19 @@ SITES = {
         "present": ["(VER16-05, VER16-06; the owner-register row OWN05-102 holds the question)"],
     },
     "docs/impl/IMP84/PATCH_NOTES.md": {
-        "gone": ["No stage specification or ops file names it", "it is not in the accepted list of OWN05-084"],
+        "gone": ["No stage specification or ops file names it", "it is not in the accepted list of OWN05-084", "The owner list should carry it", "or a sibling row"],
         "present": [
             "No stage specification names it (a note of register row OWN05-345, column v4_note, lists it: IMP84; FIX08C-OWN01, -OWN02)",
             "it is not in the list of themes that OWN05-084 asks the owner to accept at their IFC04 defaults",
+            "OWN05-345 is the owner row that holds it with the other words and limits that the R14 stewards picked: it holds the open owner question and the default taken (all stand as picked, labelled UNVERIFIED), and the row is still open.",
         ],
     },
     "docs/impl/IMP94/PATCH_NOTES.md": {
-        "gone": ["No stage specification or ops file names them"],
-        "present": ["No stage specification names them (a note of register row OWN05-345, column v4_note, lists them: IMP94; FIX08C-OWN03 to -OWN05)"],
+        "gone": ["No stage specification or ops file names them", "The owner list should carry them", "or a sibling row"],
+        "present": [
+            "No stage specification names them (a note of register row OWN05-345, column v4_note, lists them: IMP94; FIX08C-OWN03 to -OWN05)",
+            "OWN05-345 is the owner row that holds them with the other words and limits that the R14 stewards picked: it holds the open owner question and the default taken (all stand as picked, labelled UNVERIFIED), and the row is still open.",
+        ],
     },
     "packages/genoarch_landscape_ext/genoarch_landscape_ext/audit.py": {
         "gone": ["is an open decision with no register id yet"],
