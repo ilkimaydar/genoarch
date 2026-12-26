@@ -19,6 +19,9 @@ def test_the_missing_archive_id_is_stated_in_the_readme_and_in_the_scope_docstri
 
 
 WORDS = ("null_too_small", "larger_null", "ethics_ref_not_a_reference", "MIN_NULL_SIZE")
+# The sentence 'the words that go with these two picks are picks too' covers the words that go with the picks. MIN_NULL_SIZE is one of the two picks itself and
+# keeps its own label in every sentence that names it (VER34A-003: a new unlabelled sentence that named it after the picks-too sentence stayed green).
+COVERED_BY_PICKS_TOO = ("null_too_small", "larger_null", "ethics_ref_not_a_reference")
 
 
 ITEM_START = re.compile(r"\n(?=[*-] )")
@@ -42,7 +45,7 @@ def labelled_as_a_pick(word: str) -> bool:
         for sentence in sentences(block):
             if "picks too" in sentence and "UNVERIFIED" in sentence:
                 covered = True
-            if word in sentence and not (("pick" in sentence.lower() and "UNVERIFIED" in sentence) or covered):
+            if word in sentence and not (("pick" in sentence.lower() and "UNVERIFIED" in sentence) or (covered and word in COVERED_BY_PICKS_TOO)):
                 return False
     return True
 
