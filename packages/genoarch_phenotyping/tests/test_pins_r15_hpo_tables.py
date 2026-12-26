@@ -28,6 +28,7 @@ def synthetic_graph():
 
 
 def test_the_default_roots_pick_the_three_branches_of_a_graph_that_holds_them():
+    """ASPECT_ROOTS (PIN15-phenotyping-044): HP:0000005, HP:0003674, HP:0012823 stand for inheritance, onset, modifier; no spec states them (UNVERIFIED)."""
     table = build_aspects(synthetic_graph())
     assert table["roots"] == {"inheritance": "HP:0000005", "onset": "HP:0003674", "modifier": "HP:0012823"}
     assert table["inheritance"] == {"HP:0000005": "synthetic inheritance root", "HP:9000001": "synthetic inheritance child"}
@@ -37,6 +38,7 @@ def test_the_default_roots_pick_the_three_branches_of_a_graph_that_holds_them():
 
 
 def test_both_tables_carry_version_one_and_their_format_name():
+    """TABLE_VERSION = 1 (PIN15-phenotyping-047): both tables carry version 1 beside their format names; the bare version has no spec value."""
     aspects, replaced = build_aspects(synthetic_graph()), build_replaced_by(synthetic_graph())
     assert (aspects["format"], aspects["version"]) == ("genoarch-phenotyping-aspects", 1)
     assert (replaced["format"], replaced["version"]) == ("genoarch-phenotyping-replaced-by", 1)

@@ -33,6 +33,7 @@ def test_a_dictionary_phrase_made_only_of_one_stop_word_is_skipped(word):
 
 
 def test_a_phrase_with_a_content_word_is_not_skipped():
+    """Control for the stop-word test (PIN15-phenotyping-051): a phrase with a content word is kept; STOPWORDS is the package's own list, S01 gives none."""
     lexicon = Lexicon(["HP:0000001"], ["Findings of note"], [["without note"]], [1_000_000])
     assert lexicon.n_skipped == 0 and lexicon.n_phrases == 2
 
@@ -51,19 +52,23 @@ def test_each_spelling_rule_maps_its_british_form_to_the_american_one(british, a
 
 @pytest.mark.parametrize("plural,singular", [("feet", "foot"), ("teeth", "tooth"), ("children", "child")])
 def test_the_three_irregular_plurals_stem_to_their_singular(plural, singular):
+    """IRREGULAR (PIN15-phenotyping-053): feet, teeth and children stem to foot, tooth and child; S01 section 4 asks for light stemming but lists no entry."""
     assert stem(plural) == singular
 
 
 def test_the_irregular_table_is_the_current_one():
+    """Value pin of IRREGULAR (three entries, PIN15-phenotyping-053); no source states an entry, so a change is a spec or owner decision."""
     assert IRREGULAR == {"feet": "foot", "teeth": "tooth", "children": "child"}
 
 
 def test_the_abbreviation_list_is_the_current_one():
+    """Value pin of ABBREVIATION_DOTS (PIN15-phenotyping-054): the 21 abbreviations that keep a sentence open at a full stop; no source states the list."""
     assert ABBREVIATION_DOTS == frozenset(ABBREVIATIONS) and len(ABBREVIATIONS) == 21
 
 
 @pytest.mark.parametrize("abbreviation", ABBREVIATIONS)
 def test_a_full_stop_after_a_listed_abbreviation_does_not_end_the_sentence(abbreviation):
+    """ABBREVIATION_DOTS (PIN15-phenotyping-054): a full stop after any of the 21 listed abbreviations keeps the sentence open; no source states the list."""
     text = f"{abbreviation.capitalize()}. noted at birth"
     assert split_sentences(text) == [(0, len(text))]
 

@@ -23,8 +23,10 @@ ACTIONS = {
 
 @pytest.mark.parametrize("code,actions", sorted(ACTIONS.items()))
 def test_each_abstention_code_lists_its_pinned_resolving_actions_in_order(code, actions):
+    """ACTIONS_OF_CODE (PIN15-phenotyping-035): the actions that resolve each abstention code, in order; the pairing is the package's own, not in a spec."""
     assert [item.action for item in abstention_of(code, "A synthetic message.").resolves_with] == actions
 
 
 def test_every_pinned_action_is_a_known_action_of_the_schema_package():
+    """The action names come from `KNOWN_RESOLVE_ACTIONS` of the schema package (the comment of bridge.py says so); the pairing with codes is not stated."""
     assert {action for actions in ACTIONS.values() for action in actions} <= set(KNOWN_RESOLVE_ACTIONS)
