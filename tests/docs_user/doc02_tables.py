@@ -308,10 +308,36 @@ def sentence_of(text: str, first_words: int | None = None) -> str:
     return " ".join(parts[:2]) if first_words is None else " ".join(parts[:first_words])
 
 
+CODE_TABLES = ("CHECK_TABLE", "PED_CODES", "PAGE_CODES", "CASESPEC_CODES")
+CODE_KEY = re.compile(r"(?<![\w\"'])([EWI]_[A-Z0-9_]+)\s*:")
+
+
+def table_codes(js: str, name: str) -> set[str]:
+    """The E_, W_ and I_ keys of `const NAME = { ... };`, wherever a key stands on its line (VER33H-001: a key after the opening brace was missed).
+    Braces are counted; the text of strings and comments is skipped."""
+    m = re.search(r"const " + name + r" = \{", js)
+    body, depth, i, quote = [], 1, (m.end() if m else len(js)), ""
+    while i < len(js) and depth:
+        ch = js[i]
+        if quote:
+            i += 1 if ch == "\\" else 0
+            quote = "" if ch == quote else quote
+        elif js.startswith("//", i):
+            i = js.find("\n", i) if "\n" in js[i:] else len(js)
+            continue
+        elif ch in "\"'`":
+            quote = ch
+        else:
+            depth += (ch == "{") - (ch == "}")
+            body.append(ch)
+        i += 1
+    return set(CODE_KEY.findall("".join(body)))
+
+
 def codes_text(f: dict) -> str:
     js = f["js"]
     if f["file"] == "pedigree.html":
-        codes = sorted(set(re.findall(r"^\s+([EWI]_[A-Z_]+):", js, re.M)))
+        codes = sorted(set().union(*(table_codes(js, t) for t in CODE_TABLES)))
         return f"{len(codes)} check and refusal codes, such as {', '.join(codes[:3])}"
     if f["file"] == "curation.html":
         codes = sorted(set(re.findall(r'bad\("([A-Z_]+)"', js)))
