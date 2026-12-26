@@ -180,12 +180,18 @@ def structure_stop_message(
 
 
 def site_stop_message(alpha: float, evidence: str, calibration_id: str | None = None) -> str:
-    """The exact site-stop message of spec section 5; "calibrated" is printed only when a site calibration id is named (SCOPE03-003)."""
+    """The exact site-stop message of spec section 5; "calibrated" is printed only when a site calibration id is named (SCOPE03-003).
+
+    SCOPE03-013: the figure of about 60% is a number from a third-party benchmark (LIGYSIS) and this package holds no source id for it, so the message
+    marks it UNVERIFIED. The S10 criteria register (genoarch_qa, criterion S10-SITE) gives a DOI for the benchmark; it was not re-checked here.
+    The sentence that a missing pocket is not evidence that none exists stays.
+    """
     return (
         f"No binding site reached the {calibration_word(calibration_id)} threshold for your error budget ({1 - alpha:.2f}). "
-        "Detected pockets are shown as candidates only and are "
-        "not passed on. A missing pocket is not evidence that none exists: the best detector setting in the LIGYSIS benchmark found about 60% of known "
-        f"sites within its top N+2 guesses, and cryptic pockets are invisible in one static structure. What would resolve it: {evidence}. {NOTICE}"
+        "Detected pockets are shown as candidates only and are not passed on. A missing pocket is not evidence that none exists: "
+        "the best detector setting in the LIGYSIS benchmark found about 60% of known sites within its top N+2 guesses "
+        "(a third-party figure, UNVERIFIED here), "
+        f"and cryptic pockets are invisible in one static structure. What would resolve it: {evidence}. {NOTICE}"
     )
 
 

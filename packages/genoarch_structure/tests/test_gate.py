@@ -57,7 +57,9 @@ def test_the_next_evidence_wording_for_a_low_confidence_model_is_the_spec_wordin
 def test_the_site_stop_message_is_the_spec_text():
     text = site_stop_message(0.10, "X", "SYN-CAL-SITE-0")
     assert text.startswith("No binding site reached the calibrated threshold for your error budget (0.90). Detected pockets are shown as candidates only")
-    assert "about 60% of known sites within its top N+2 guesses, and cryptic pockets are invisible in one static structure. What would resolve it: X. " in text
+    assert "about 60% of known sites within its top N+2 guesses (a third-party figure, UNVERIFIED here), " in text
+    assert "and cryptic pockets are invisible in one static structure. " in text
+    assert "What would resolve it: X. " in text
     assert text.endswith("Research use only; not clinical advice.")
 
 
@@ -167,4 +169,14 @@ def test_the_pipeline_prints_calibrated_only_for_a_run_that_used_a_calibrator():
     case05 = run_case(load_case(EXAMPLES / "case05_stop_no_site_above_threshold.synthetic.json")).output  # a detector pocket calibrated by SYN-CAL-SITE-0
     assert [s.calibration_id for s in case05.sites] == ["SYN-CAL-SITE-0"] and case05.gate.detail_code == "no_site_above_threshold"
     assert case05.gate.message.startswith("No binding site reached the calibrated threshold for your error budget (0.90).")
+
+
+# SCOPE03-013: the 60% figure comes from a third-party benchmark and this package holds no source id for it, so the message marks it UNVERIFIED.
+def test_the_benchmark_figure_in_the_site_stop_message_is_marked_unverified_and_the_missing_pocket_sentence_stays():
+    for calibration_id in (None, "SYN-CAL-SITE-0"):
+        text = site_stop_message(0.10, "X", calibration_id)
+        assert "A missing pocket is not evidence that none exists: the best detector setting in the LIGYSIS benchmark found about 60% of known sites" in text
+        assert "within its top N+2 guesses (a third-party figure, UNVERIFIED here), and cryptic pockets are invisible in one static structure." in text
+    gate = make_gate("no_site_above_threshold", subject="S", query=Q88, accession="P0SYN1", structure="x", p=None, p_lower=None, alpha=0.1, window=(None, None))
+    assert gate.message.count("UNVERIFIED") == 1 and "about 60%" in gate.message
 
