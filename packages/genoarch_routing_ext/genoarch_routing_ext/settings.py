@@ -147,7 +147,8 @@ class TargetPolicy:
 
 @dataclass(frozen=True)
 class ScopePolicy:
-    """SB7-D2: the attestation scope of a deposit. Default: the new scope `repository_deposit` (one attestation per package)."""
+    """SB7-D2: the attestation scope of a deposit. Default: the new scope `repository_deposit` (one attestation per package; the row has no archive id yet,
+    so one per archive cannot be told apart, VER22-006)."""
 
     decision_ids: ClassVar[Tuple[str, ...]] = ("SB7-D2",)
     OPTIONS: ClassVar[Tuple[str, ...]] = ("new_scope", "level2", "level1")

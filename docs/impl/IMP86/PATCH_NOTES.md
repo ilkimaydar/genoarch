@@ -29,8 +29,9 @@ Reason: either rename touches more than three source files and more than one pac
 this wave may not edit. Proposed: rename the module, keep the function.
 
 * Module file `reconcile.py` of genoarch_reconcile becomes `reconcile_core.py`.
-* Import lines to change: `__init__.py` (line 27), `__main__.py` (27), `stages.py` (22), `nextbest.py` (19), `assay.py` (17) of genoarch_reconcile, and
-  `wording.py` (28) of genoarch_reconcile_ext (`from genoarch_reconcile.reconcile import MSG_BELOW, ...`).
+* Import lines to change, seven source files in two packages: `__init__.py` (line 27), `__main__.py` (27), `stages.py` (22), `nextbest.py` (19), `assay.py` (17) and
+  `reverse.py` (17, `from .reconcile import _slot`) of genoarch_reconcile, and `wording.py` (28) of genoarch_reconcile_ext (`from genoarch_reconcile.reconcile import MSG_BELOW, ...`).
+  With `reverse.py` left out, `import genoarch_reconcile` stops with `ModuleNotFoundError` (VER28C-004).
 * Tests that import the module path: `test_input_slots.py` (12) and `test_properties.py` (9) of genoarch_reconcile.
 * The function import `from genoarch_reconcile import reconcile` (extension, its tests, the root test `tests/integration_r12/test_int09_s05_to_s07.py`) stays
   as it is.

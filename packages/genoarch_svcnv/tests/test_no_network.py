@@ -82,5 +82,14 @@ def test_importing_the_package_adds_no_network_module_in_a_fresh_interpreter():
 
 
 def test_the_test_run_itself_refuses_sockets(network_refused_type):
+    # VER11-014: the guard's own class, not Exception or OSError, which a timeout or an unreachable host would also raise.
     with pytest.raises(network_refused_type):
         socket.create_connection(("127.0.0.1", 9), timeout=0.1)
+    with pytest.raises(network_refused_type):
+        socket.getaddrinfo("example.invalid", 80)
+    sock = socket.socket()
+    try:
+        with pytest.raises(network_refused_type):
+            sock.connect(("127.0.0.1", 9))
+    finally:
+        sock.close()

@@ -34,7 +34,11 @@ _HGVS_BODY = (
 _ACCESSION = r"(?:[A-Z]{2,6}_[0-9]{6,9}\.[0-9]{1,3}|ENS[GTP][0-9]{11}(?:\.[0-9]{1,3})?|LRG_[0-9]+(?:[tp][0-9]+)?)"
 # VER26-001: the accession is followed at once by the colon. The optional gene slot, ACCESSION(slot):c., is closed: it took 1 to 20 letters, digits, underscores
 # and hyphens, so a name, a date shape or a record-number shape passed the door. A symbol accepted from an injected table would be an owner-visible choice.
-_HGVS = re.compile(_ACCESSION + r":[cgmnpr]\." + _HGVS_BODY + r"\Z")
+# VER28C-001 (IMP83-N01): the position part is a position, not a date, a national-number shape or a record number. Three refusals follow the type letter: no run
+# of more than 7 digits in a c, n, r or p string and none of more than 9 in a g or m string (the caps are this package's picks, UNVERIFIED), no number with a
+# leading zero, and one offset per position (a digit, a sign, digits, a second sign and a digit is a date or a number with hyphens, never a position).
+_POSITION = r"(?:[cnrp]\.(?!.*[0-9]{8})|[gm]\.(?!.*[0-9]{10}))(?!.*(?<![0-9])0[0-9])(?!.*[0-9][+\-][0-9]+[+\-][0-9])"
+_HGVS = re.compile(_ACCESSION + ":" + _POSITION + _HGVS_BODY + r"\Z")
 _RSID = re.compile(r"rs[0-9]{3,12}\Z")
 _COORDINATES = re.compile(
     r"(?:chr)?(?:[0-9]{1,2}|X|Y|MT|M)[-:][0-9]{3,10}[-:][ACGT]{1,100}[-:>][ACGT]{1,100}\Z", re.I

@@ -92,7 +92,7 @@ Packages for Steps 2 to 5 now exist under `packages/` (`genoarch_variants`, `gen
 
 | Shim | Stage | What it holds |
 |---|---|---|
-| `S02Report` | S02 | `permits` (segregation true, false or "n/a") and `relatedness` rows `{a, b, kinship, mendel_error_rate, state}`. A segregation permit that is present and is not `true` (false or "n/a") withholds the run with `PEDIGREE_INCONSISTENT`, as the Step 4 bridge does (VER12-008); a permits block without the key does not block. |
+| `S02Report` | S02 | `permits` (segregation true, false or "n/a") and `relatedness` rows `{a, b, kinship, mendel_error_rate, state}`. A segregation permit that is present and is not `true` (false or "n/a") withholds the run with `PEDIGREE_INCONSISTENT`, as the Step 4 bridge does (VER12-008); a permits block without the key does not block. This rule is provisional until the owner answers OWN05-068 (what happens to a family whose S02 permit is missing or not true): it is none of the three options of that row as they stand, and `genoarch_annotate` leaves its side of the row as an owner row without a change (VER11-023, VER28C-010). |
 | `S03Handoff` / `s03_handoff` | S03 | The pedigree block, the origin label and whether de novo and segregation calls are withheld. |
 | `S04Prefill` / `s04_prefill` | S04 | A `PP1` or `BS4` item to pre-fill under mandatory human confirmation. The `status` value `prefilled_unconfirmed` is UNVERIFIED. |
 | `S05NextEvidence` / `s05_next_evidence` | S05 | `NextEvidence` rows from `next_best_tests`. |
@@ -100,6 +100,9 @@ Packages for Steps 2 to 5 now exist under `packages/` (`genoarch_variants`, `gen
 ## Check codes
 
 Codes that appear in the spec's examples are used as written. Codes the spec does not name are this package's own picks and are **UNVERIFIED** names: `E_ID_SHAPE`, `E_MZ_TWIN`, `E_EXT_VALUE`, `E_SEX_REQUIRED_XL`, `W_EXT_UNKNOWN_ID`, `I_CONSANGUINITY_DECLARED_MISMATCH`, `E_PLOIDY_MISMATCH`, `E_MZ_TWIN_DISCORDANT`, `W_GENOTYPE_CODE_UNKNOWN`, `W_GENOTYPE_UNKNOWN_PERSON`, `E_RELATEDNESS_MISMATCH`, `W_RELATEDNESS_UNKNOWN_SAMPLE`, `I_IDENTITY_NOT_CHECKED` (shown as the flag `pedigree.identity_checked`), `W_ENGINE_LIMIT`. The sixth abstention code `PROBAND_GENOTYPE_UNUSABLE` is also a package pick.
+
+The multi-family combiner `multi_family.combine_families` (IMP88) refuses with six codes of the same kind: `E_COMBINE_FIGURE`, `E_COMBINE_BASIS`, `E_COMBINE_COUNT`, `E_COMBINE_NOT_SCORED`,
+`E_COMBINE_FAMILY` and `E_COMBINE_RULESET`. They are this package's own picks and UNVERIFIED names: no specification or register row names them (VER28C-006).
 
 ## Spec conflicts and differences
 

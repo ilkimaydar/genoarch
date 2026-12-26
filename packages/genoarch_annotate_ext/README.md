@@ -108,9 +108,13 @@ caller sends the accession form. Accepting a symbol from an injected table would
 - The wording of `HGVS_SERVICE_NO_ANSWER`, `HGVS_SERVICE_DISAGREES` and the drift notice is this package's own: SB2 gives no exact text for them.
 - A registry answer is not stored for replay: a replay-only run reads no CAid.
 - `genoarch_interop.is_canonical_key` accepts a key followed by a line break; this package checks with `fullmatch` as well and reports it (see `docs/impl/IMP61/PATCH_NOTES.md`).
-- The E2 door checks the shape of each string, not its meaning. The digits and hyphens of the position part of an HGVS string cannot be told from a date shape, so
-  `NM_000001.1:c.1980-01-01` still passes (IMP83-N01; `test_a_date_shape_in_the_position_part_of_an_hgvs_string_is_refused` is a strict expected failure that records it). A position
-  grammar would close it and is larger than a steward fix.
+- The E2 door checks the shape of each string, not its meaning. The position part of an HGVS string is narrowed (VER28C-001, IMP83-N01): a date, a date without hyphens, a
+  national-number shape, a phone shape, a zero-padded record number and a date with a change are refused. The rules sit behind the type letter: no number with a leading zero, one offset
+  per position, and at most 7 digits in a c, n, r or p string and 9 in a g or m string (the caps are this package's picks, UNVERIFIED against the nomenclature). They are pinned by
+  `test_a_date_shape_in_the_position_part_of_an_hgvs_string_is_refused`, `test_a_digit_shape_that_is_no_position_is_refused` and `test_the_digit_cap_follows_the_type_letter_at_both_edges`.
+  What still passes is a number that is also a valid position, which shape cannot tell from a record number: up to 7 digits in a c, n, r or p string, up to 9 in a g or m string (an
+  eight-digit date written without separators in a g or m string is one) and a year with one offset such as `c.1985-12`
+  (`test_a_number_that_is_also_a_valid_position_still_passes_the_documented_limit`). IMP83-N01 stays open until a position grammar (a position and a change) exists.
 - `AncestryResult` is held to the rules of a declaration (a lower-case group id, a weight from 0 to 1, a coverage class of `direct`, `proxy` or `none`), so no typed text reaches the gate reason (VER20-26). Two asks of that finding are not built: the weights of a declaration are not checked to sum to 1 (S03 gives no sum rule), and a result with no coverage entry for a required group still passes the gate unchanged, as the docstring of `representation_gate` says, because every run with declared weights has none. Lowering that case would change the outcome of every run with declared weights, so it needs a decision first (no register row names it).
 - Importing `genoarch_connectors` loads `http.client`, `ssl` and `urllib.request` (its live transport module). This package adds no network module and never sends a request unless a caller injects a transport.
 
