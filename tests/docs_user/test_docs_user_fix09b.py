@@ -131,3 +131,18 @@ def test_the_variants_ext_readme_names_the_public_gene_state_that_exon_pin_impor
     assert "`genoarch_variants.coverage.gene_state`" in flat
     assert "coverage._gene_state`" not in flat and "a public name in `genoarch_variants` would be cleaner" not in flat
     assert "the old private name `_gene_state` stays as an alias for one release" in flat
+
+
+def test_the_evidence_readme_lists_every_4e_field_of_gene_context_as_an_extension_field():
+    """VER29B-003 (2): the README called pvs1_allowed and pp3_cap the extension fields of sub-step 4e; U571 added mechanism_set as a third."""
+    tree = ast.parse((PACKAGES / "genoarch_evidence" / "genoarch_evidence" / "models.py").read_text(encoding="utf-8"))
+    context = next(node for node in ast.walk(tree) if isinstance(node, ast.ClassDef) and node.name == "GeneContext")
+    fields = {item.target.id for item in context.body if isinstance(item, ast.AnnAssign) and isinstance(item.target, ast.Name)}
+    four_e = {"mechanism_set", "pvs1_allowed", "pp3_cap"}
+    assert four_e <= fields
+    text = readme_of("genoarch_evidence")
+    row = next(line for line in text.splitlines() if line.startswith("| `GeneContext`, `Params`, `S04Input`"))
+    assert all(f"`{name}`" in row for name in four_e), row
+    bullet = " ".join(text.split("## Extension points", 1)[1].split("\n* Score sources", 1)[0].split())
+    assert "`GeneContext.mechanism_set` is accepted and not read" in bullet
+    assert all(f"`GeneContext.{name}`" in bullet for name in ("pvs1_allowed", "pp3_cap"))

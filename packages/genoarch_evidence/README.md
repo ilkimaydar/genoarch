@@ -162,12 +162,12 @@ and `genoarch_dag` (wiring is the integration agent's), `genoarch_phenotyping` (
 | integration shim | stands in for | what it is |
 | --- | --- | --- |
 | `S03Variant`, `S03Vep`, `S03Freq`, `S03Clinvar` (module `models`) | the S03 output model (`genoarch_annotate` is the Step 3 package; this package does not import it) | only the fields S04 reads; `lof`, `nmd`, `in_repeat_region` are UNVERIFIED names |
-| `GeneContext`, `Params`, `S04Input` | the S04 input contract of section 2 | the fields this build uses; `pvs1_allowed` and `pp3_cap` are extension fields for sub-step 4e |
+| `GeneContext`, `Params`, `S04Input` | the S04 input contract of section 2 | the fields this build uses; `mechanism_set`, `pvs1_allowed` and `pp3_cap` are the extension fields for sub-step 4e |
 | plain output dict | the downstream S05 and later readers | no shared model exists yet; `to_stage_result` wraps it |
 
 ## Extension points
 
-* 4a/4c/4d (SB3) and 4b/4e/4f/4g (SB4) are not built. `GeneContext.pvs1_allowed` and `GeneContext.pp3_cap` are read as inputs (from 4e); items with `origin: curated_draft`
+* 4a/4c/4d (SB3) and 4b/4e/4f/4g (SB4) are not built. `GeneContext.pvs1_allowed` and `GeneContext.pp3_cap` are read as inputs (from 4e), and `GeneContext.mechanism_set` is accepted and not read (see Spec conflicts and notes); items with `origin: curated_draft`
   are the place for reviewed drafts; `S04Input.models` is carried and unused; `params.spec_id` only produces a banner (the CSpec client, S4-11, is not built).
 * Score sources: scores are injected on the variant (`scores`). A VEP, AlphaMissense or ESM1b connector belongs in `genoarch_connectors` and should fill that field.
 * Variant-level references: `PS1` and `PM5` need a ClinVar codon index (S4-10); `vus.py` leaves `gain_per_cost` and `p_reach_lp` as null until sourced likelihoods exist (S4-14 v1).
