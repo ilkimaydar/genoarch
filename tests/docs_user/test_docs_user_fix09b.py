@@ -119,3 +119,15 @@ def test_a_package_row_added_by_fix09b_exists_and_its_import_clause_equals_an_as
     for package in README_ROWS_ADDED:
         assert package in readme, f"README.md has no row for {package}"
         assert named_imports(readme[package]) in (None, genoarch_imports(package)), package
+
+
+def test_the_variants_ext_readme_names_the_public_gene_state_that_exon_pin_imports():
+    """VER29B-003 (1): after U566 exon_pin imports gene_state; the README still named the private name and said a public name would be cleaner."""
+    tree = ast.parse((PACKAGES / "genoarch_variants_ext" / "genoarch_variants_ext" / "exon_pin.py").read_text(encoding="utf-8"))
+    imports = [node for node in ast.walk(tree) if isinstance(node, ast.ImportFrom) and node.module == "genoarch_variants.coverage"]
+    imported = {alias.name for node in imports for alias in node.names}
+    assert "gene_state" in imported and "_gene_state" not in imported
+    flat = " ".join(readme_of("genoarch_variants_ext").split())
+    assert "`genoarch_variants.coverage.gene_state`" in flat
+    assert "coverage._gene_state`" not in flat and "a public name in `genoarch_variants` would be cleaner" not in flat
+    assert "the old private name `_gene_state` stays as an alias for one release" in flat
