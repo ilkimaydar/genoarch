@@ -2,8 +2,10 @@
 
 `STEPS_FOR_RESEARCHER`, `TERMS_BANNER` and `EGRESS_NOTICE` tell a person what the platform does not do: it does not read the provider's terms, does not
 submit, and does not keep results. The module docstring (which cites decision A13-D1) states that stance; no source states the wording. The tests therefore
-pin the current wording, sentence by sentence, through the record that `prepare` returns: a change of wording is an owner decision, not a bug. The old suite
-checks only a few words of these texts (UNVERIFIED, yourself, Google, one step). The sequence is a plainly fake one built here; no call is made.
+pin the current wording, sentence by sentence, through the record that `prepare` returns: a change of wording is an owner decision, not a bug. The fourth step
+names OD-022 (default: not accepted) and the banner calls results class D; OD-022 is the open owner row OWN05-114 (accept user-supplied AlphaFold Server
+outputs at all; default taken: refuse), so an owner answer to that row lists this test as one to edit together with the source text. The old suite checks only a
+few words of these texts (UNVERIFIED, yourself, Google, one step). The sequence is a plainly fake one built here; no call is made.
 """
 
 from __future__ import annotations
