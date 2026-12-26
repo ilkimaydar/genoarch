@@ -11,7 +11,7 @@ The accuracy figures in this guide are provisional runs by AI agents. Read [HOW_
 
 ## Which version this guide describes
 
-This guide describes the Step 1 page and the preview pages on the branch `integration-r16-2026-12-25`. The tip of that branch was 7e08f41ba638db540dfc3abe4065fbaf4ea85733 when this guide was written. The branch holds 67 packages and is built on the commit 61a401d5928bc1e60b479df041dd8292c59e58c7, which is 55 commits below that tip. A guide cannot hold the hash of the commit that contains it, so the commit of this guide is named in the integration report and not here.
+This guide describes the Step 1 page and the preview pages on the branch `integration-r16-2026-12-25`. The guide was written against the merge commit 7e08f41ba638db540dfc3abe4065fbaf4ea85733, the last of the seven merges of this round. The branch holds 67 packages and is built on the commit 61a401d5928bc1e60b479df041dd8292c59e58c7, which is 55 commits below that merge commit. A guide cannot hold the hash of the commit that contains it, so the commit of this guide is named in the integration report and not here.
 The state of record read on 2026-12-24 says the public Analyze page was older: it still used the old wording for its confidence and showed no strict figures. Whether the public site has changed since then is UNVERIFIED.
 If the page you see differs from this guide, trust the page's own Method view for its numbers and use [LIMITATIONS.md](LIMITATIONS.md) for what they mean. [PREVIEW_PAGES.md](PREVIEW_PAGES.md) lists what changed on the pages since the r6 integration.
 

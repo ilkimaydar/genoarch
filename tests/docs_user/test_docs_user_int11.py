@@ -22,13 +22,21 @@ def flat(text: str) -> str:
     return re.sub(r"\s+", " ", text)
 
 
+BRANCH = "integration-r16-2026-12-25"  # the one constant that each integration round changes
+BRANCH_NAME = re.compile(r"integration-r[0-9]+-2026-12-[0-9]+")
+GUIDES_THAT_NAME_THE_BRANCH = ("GETTING_STARTED.md", "PREVIEW_PAGES.md", "PRIVACY_DRAFT.md", "WHAT_IS_BUILT.md")
+
+
 def test_every_guide_that_names_a_branch_names_the_r16_integration_branch():
-    for name in ("GETTING_STARTED.md", "PREVIEW_PAGES.md", "PRIVACY_DRAFT.md", "WHAT_IS_BUILT.md"):
+    """FIX10A (VER32A-002): the set of branch names in each guide equals the set that the guide must carry,
+    so a name of any older round beside the current one fails."""
+    for name in GUIDES_THAT_NAME_THE_BRANCH:
         text = read(name)
-        assert "`integration-r16-2026-12-25`" in text, name
-        assert "integration-r15-2026-12-25" not in text, name
-        assert "integration-r14-2026-12-25" not in text, name
-        assert "integration-r13-2026-12-25" not in text, name
+        assert f"`{BRANCH}`" in text, name
+        assert set(BRANCH_NAME.findall(text)) == {BRANCH}, (name, sorted(set(BRANCH_NAME.findall(text))))
+    for path in sorted(USER.glob("*.md")):
+        if path.name not in GUIDES_THAT_NAME_THE_BRANCH:
+            assert set(BRANCH_NAME.findall(path.read_text(encoding="utf-8"))) <= {BRANCH}, path.name
 
 
 def test_what_is_built_lists_one_row_for_each_of_the_67_package_folders():

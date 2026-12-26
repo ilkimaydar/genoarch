@@ -1,4 +1,4 @@
-# IMP98 patch notes: proposed changes outside the files of this wave (written, not applied)
+# IMP98 patch notes: proposed changes outside the files of this wave (written, not applied when written; items 3 and 4 were applied by INT11, commit 0093ca425504)
 
 This wave (R14-17) changed only the scripts, styles and pages of the case board (IMP35), the pedigree and intake pages (IMP77) and the curation and limits pages (IMP78), their
 tests, and this folder. It changed no shared file and no package. The base is the branch fix-r13-2026-12-25. Each item below names the finding it answers and what was checked.
@@ -41,6 +41,8 @@ UNVERIFIED, because the test needs Chrome. If the owner also applies the OWN05-2
 
 ## 3. VER24-IMP77-005: a parent loop that runs through mothers only is accepted by genoarch_interop (root cause of the finding), plus the wording of E_PED_MULTIPLE_FAMILIES
 
+Applied by INT11 in commit 0093ca425504 (its subject names items 3 and 4); the text and the diff below are kept as they were written.
+
 Finding: to_casespec_members of genoarch_pedigree builds members for a cyclic pedigree that the page refuses. The finding proposed to make the writer refuse an error-level pedigree or to
 document that the caller must validate. A read of the code shows a narrower cause, in genoarch_interop (outside the files of this wave). _has_loop in
 packages/genoarch_interop/genoarch_interop/pedigree.py walks the parents with next(parents, None) over iter((father, mother)). An empty father slot is None, and the walk reads None
@@ -58,10 +60,12 @@ page's ancestor walk is changed to skip the mother of a person with no father (t
 
 ## 4. VER24-IMP77-004: the package message says "send one family per case"
 
+Applied by INT11 in commit 0093ca425504 (its subject names items 3 and 4); the text and the diff below are kept as they were written.
+
 The page now says "give one family per case" (a page that sends nothing should not suggest that anything is sent). The same sentence is the message of E_PED_MULTIPLE_FAMILIES in
 packages/genoarch_interop/genoarch_interop/ped.py line 27, which genoarch_pedigree reuses. No test or golden in the repository holds the old sentence (searched). Whether the specification
 of the PED reader quotes it was not checked (the specification is outside the repository): UNVERIFIED. It is the second file of the diff below; the page and the package say the same
-thing only when it is applied.
+thing only when it is applied, and it is applied at this tip: the message in ped.py line 27 reads "give one family per case".
 
 ```diff
 --- a/packages/genoarch_interop/genoarch_interop/pedigree.py

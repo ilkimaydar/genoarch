@@ -107,7 +107,7 @@ caller sends the accession form. Accepting a symbol from an injected table would
 - The coverage class names (`direct`, `proxy`, `none`) and the drift kind names are this package's own. A real RepresentationMap is a curation task; the file in the tests is SYNTHETIC.
 - The wording of `HGVS_SERVICE_NO_ANSWER`, `HGVS_SERVICE_DISAGREES` and the drift notice is this package's own: SB2 gives no exact text for them.
 - A registry answer is not stored for replay: a replay-only run reads no CAid.
-- `genoarch_interop.is_canonical_key` accepts a key followed by a line break; this package checks with `fullmatch` as well and reports it (see `docs/impl/IMP61/PATCH_NOTES.md`).
+- `genoarch_interop.is_canonical_key` used to accept a key followed by a line break (a `$` anchor with `match`); round 17 changed it to `fullmatch` (FIX09A, commit 995c0050cc71), and a second agent confirmed that (VER31A). This package already checked with `fullmatch` (see `docs/impl/IMP61/PATCH_NOTES.md`).
 - The E2 door checks the shape of each string, not its meaning. The position part of an HGVS string is narrowed (VER28C-001, IMP83-N01): a date, a date without hyphens, a
   national-number shape, a phone shape, a zero-padded record number and a date with a change are refused. The rules sit behind the type letter: no number with a leading zero, one offset
   per position, and at most 7 digits in a c, n, r or p string and 9 in a g or m string (the caps are this package's picks, UNVERIFIED against the nomenclature). They are pinned by

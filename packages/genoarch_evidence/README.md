@@ -177,7 +177,7 @@ and `genoarch_dag` (wiring is the integration agent's), `genoarch_phenotyping` (
 | where | specification wording | this build |
 | --- | --- | --- |
 | section 2 contract vs 4.3 | mechanism enum has no value for "conflicting"; 4.3 talks about conflicting mechanism | not built; only the enum values are used |
-| SB4 section 2 (line 175 of that specification) | S04 section 4.3 reads `mechanism_set`, `pp3_cap` and `pvs1_allowed` | `GeneContext` accepts `mechanism_set` (the words LoF, GoF and DN) and the engine does not read it: it reads `mechanism`, `pvs1_allowed` and `pp3_cap`, so a set beside the word `unknown` is accepted and ignored; reading it waits for the producer row OWN05-287 (UNVERIFIED which stage fills it) |
+| SB4, Conflicts with neighbouring specifications, row 3 (line 175 of that specification) | S04 section 4.3 reads `mechanism_set`, `pp3_cap` and `pvs1_allowed` | `GeneContext` accepts `mechanism_set` (the words LoF, GoF and DN) and the engine does not read it: it reads `mechanism`, `pvs1_allowed` and `pp3_cap`, so a set beside the word `unknown` is accepted and ignored; reading it waits for the producer row OWN05-287 (UNVERIFIED which stage fills it) |
 | 4.4 lists vs 4.2 | PM1 is not in the person-entered lists; 4.2 caps "PP3 plus PM1" | PM1 is accepted as a person-entered item (UNVERIFIED, owner to confirm) |
 | 4.5 | no points are given for BA1 | -8, the Very Strong row (UNVERIFIED) |
 | 4.5 | no named strength for 3 points | labelled moderate; the points carry the number |

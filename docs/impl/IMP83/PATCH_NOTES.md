@@ -105,6 +105,6 @@ then `from genoarch_variants.coverage import assessed_region, gene_state` in `ex
 - VER11-015 and VER11-020 (IFC04 TH05 and TH16): the build vocabulary at the S02 boundary and the S03 relabel input need an adapter or a spec edit in other packages
   (genoarch_svcnv among them); the finding proposes the adapter map CHM13 to T2T_CHM13 (IFC01) and an optional S03 relabel input (spec edits AM07 and AM08).
 - S3-03 (done in part): `genoarch_annotate.idmap` converts keys to SPDI and gnomAD ids and SPDI substitutions back. An SPDI insertion or deletion needs the reference base before
-  the change, so it waits for an injected reference fetch. The `$` anchor of `genoarch_interop.variant_key.KEY_PATTERN` still accepts a key followed by a line break (see the
-  IMP61 notes); `idmap` uses `fullmatch` and an end anchor, and the one-line fix in genoarch_interop is to use `KEY_PATTERN.fullmatch` in `is_canonical_key`.
+  the change, so it waits for an injected reference fetch. When this note was written, the `$` anchor of `genoarch_interop.variant_key.KEY_PATTERN` accepted a key followed by a line break (see the
+  IMP61 notes); `idmap` uses `fullmatch` and an end anchor, and the one-line fix in genoarch_interop, `KEY_PATTERN.fullmatch` in `is_canonical_key`, was made in round 17 (FIX09A, commit 995c0050cc71) and confirmed by a second agent (VER31A).
 - VER20-29 needs no change: importing the connectors package loads `http.client` and friends, and the finding says to keep the plugin run in CI.
