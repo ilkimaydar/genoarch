@@ -19,7 +19,8 @@ def labelled_as_a_pick(word: str) -> bool:
 
 # --- shared sentence helper of the pick pins (VER34C-001): five identical copies; tests/docs_user/test_docs_user_fix12c.py compares them ---
 ABSENCE = re.compile(
-    r"\bno\b[^.]{0,80}\b(register|row)\b|\bnot (named|listed|held) in any\b|\bin no (register|row)\b",
+    r"\b(no|none|neither|nor|never|absent|without|lacks?|not)\b[^.]{0,80}\b(registers?|rows?)\b"
+    r"|\b(registers?|rows?)\b[^.]{0,80}\b(no|none|neither|nor|never|absent|without|lacks?|not)\b",
     re.IGNORECASE,
 )
 
