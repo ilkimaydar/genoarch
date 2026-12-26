@@ -1,6 +1,6 @@
 # IMP86 patch notes (R14-05 wave: reconciliation and mechanism packages)
 
-Proposals only. Nothing below is applied; each item is outside this wave's paths, needs an owner choice, or is larger than a steward fix. Verification of
+Proposals only. Nothing below was applied when this was written (the first follow-up of section 3 was applied in round 17: FIX09A, commit 445a6691b251; the rest was not re-checked at this tip, UNVERIFIED); each item is outside this wave's paths, needs an owner choice, or is larger than a steward fix. Verification of
 every edit on the branch is "edited, unverified": author-run tests only, no second-agent check.
 
 ## 1. Edits in another package or file
@@ -51,7 +51,7 @@ whether S06 should return an unassessable verdict with an abstention record. No 
 phenotype list that names one term both present and absent at validation, or must it return an unassessable verdict with an abstention record?"; option a
 (default) keep the refusal; option b catch it in run_s06 and abstain with a rule code; packages IMP28; related VER13-027.
 
-## 3. Follow-ups found while working (not pool rows, not applied)
+## 3. Follow-ups found while working (not pool rows; not applied when written, the first follow-up was applied in round 17)
 
 * `genoarch_reconcile/_base.py`: the patterns for `HpoId` (`^HP:\d{7}$`) and `DiseaseId` (`^[A-Za-z]+:\d+$`) used `\d`, which accepts digits of other scripts
   (probe: "HP:" followed by seven Arabic-Indic digits validates). Same class as VER21-026. Written here as a proposal, `[0-9]` in both and in `_HPO` of genoarch_reconcile_ext

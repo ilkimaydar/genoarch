@@ -1,10 +1,11 @@
 # IMP83 patch notes: proposals for other packages and for decisions
 
-Research use only. Every example here is synthetic. Nothing in this file is applied: the first three sections are diffs for files outside the four packages of this
-wave (genoarch_variants, genoarch_variants_ext, genoarch_annotate, genoarch_annotate_ext), the rest name decisions that the closure table of IMP83 leaves open.
+Research use only. Every example here is synthetic. When this file was written nothing in it was applied: the first three sections are diffs for files outside the four packages of this
+wave (genoarch_variants, genoarch_variants_ext, genoarch_annotate, genoarch_annotate_ext), the rest name decisions that the closure table of IMP83 leaves open. INT12A applied the
+first three sections afterwards (rows U564, U565 and U566 of INT12A_applied.tsv; commits c4bd16c01ec7, 8f11265d9a8c and 606caca43c1b); sections 4 and 5 were not re-checked at this tip (UNVERIFIED).
 Paths are relative to the repository root.
 
-## 1. SB2-12: the disease-to-genes view on the same pinned 4c file (proposal, other package)
+## 1. SB2-12: the disease-to-genes view on the same pinned 4c file (proposal, other package; applied by INT12A, row U564, commit c4bd16c01ec7)
 
 SB2 conflict SB2-C6 says 4c gives gene to pairs and no disease-to-genes view, 3c should call 4c, and there must be no second GenCC reader. Today 3c reads a 4c record shim
 (`genoarch_annotate.panels3c.panel_from_four_c`, a loop over `genes[].pairs` filtered by disease). The output shape `S4cOutput` lives, as a shim, in the target package
@@ -30,7 +31,7 @@ Test to add beside it: for the synthetic 4c output of the target package, the vi
 disease gives an empty list. After that, `panel_from_four_c` can take the pairs from the view instead of its own loop (a change inside genoarch_annotate, to be made when the
 4c package exists; it needs no new test beyond the existing 3c panel tests and the equality test above).
 
-## 2. VER11-014: the third socket test, in genoarch_svcnv (proposal, other package)
+## 2. VER11-014: the third socket test, in genoarch_svcnv (proposal, other package; applied by INT12A, row U565, commit 8f11265d9a8c)
 
 Two of the three tests named by the finding were fixed in IMP83 (variants and annotate). The third is `test_the_test_run_itself_refuses_sockets` in the svcnv package: it
 asserts `Exception`, which a timeout also satisfies. The same change as in the two fixed packages:
@@ -64,7 +65,7 @@ asserts `Exception`, which a timeout also satisfies. The same change as in the t
 
 Check to run after the change: flip the guard to raise `OSError("timed out")` in a scratch copy; the old test passes, the new one fails. No host is contacted by that flip.
 
-## 3. VER20-21: a public name for the gene-state rule (optional, inside genoarch_variants)
+## 3. VER20-21: a public name for the gene-state rule (optional, inside genoarch_variants; applied by INT12A, row U566, commit 606caca43c1b)
 
 `genoarch_variants_ext.exon_pin` now imports the rule from `genoarch_variants.coverage` instead of keeping a copy, but the name there is private (`_gene_state`). A public name would
 remove the underscore import:

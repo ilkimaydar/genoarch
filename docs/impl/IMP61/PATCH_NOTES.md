@@ -1,4 +1,4 @@
-# IMP61 patch notes (written as proposals, none applied when written; item 1 of section 2 was applied in round 17, see there)
+# IMP61 patch notes (written as proposals, none applied when written; item 1 of section 2 was applied in round 17 and the first two bullets of section 3 are done at this tip, see there)
 
 This package edits no shared file and no other package. Each proposal is for the integration agent. Research use only.
 
@@ -32,8 +32,8 @@ The other seven findings are open. None of the nine pool tasks depends on a fix 
 
 ## 3. Proposed edits to shared files
 
-- Root `README.md`, packages table: add `genoarch_annotate_ext` (annotation leftovers of Step 3, built under recommended defaults, SYNTHETIC replay only).
-- `docs/ARCHITECTURE.md`, Step 3: one sentence that the leftovers live in `genoarch_annotate_ext` and compose `genoarch_annotate` by import.
+- Root `README.md`, packages table: add `genoarch_annotate_ext` (annotation leftovers of Step 3, built under recommended defaults, SYNTHETIC replay only). Done at this tip: the row stands in `README.md` (INT12B U327-README, commit 18709cf2bf7b).
+- `docs/ARCHITECTURE.md`, Step 3: one sentence that the leftovers live in `genoarch_annotate_ext` and compose `genoarch_annotate` by import. Done at this tip: the row stands in `docs/ARCHITECTURE.md` (INT12B U327-ARCH, commit 606256b96468).
 - Message register (SI1) and card catalogue (SL11): `genoarch_annotate_ext.consumer.bundle()` holds the 29 proposed rows (`SI1-M175` to `SI1-M203`, continuing a register of 174 rows; the start is `ConsumerEditPolicy.first_row_number`) and 29 cards. `consumer.to_tsv(consumer.si1_rows(), consumer.SI1_COLUMNS)` prints the rows in the register's column order.
 - Spec edits SB2-C1 to SB2-C12: `consumer.consumer_edits()` lists them with status `proposed, not applied`; a person approves each.
 - Root checks need no change: no root file lists packages one by one (checked by search).
