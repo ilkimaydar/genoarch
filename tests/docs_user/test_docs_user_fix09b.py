@@ -62,3 +62,29 @@ def test_the_tests_section_of_the_omics_readme_types_no_timing_and_keeps_the_cou
     assert re.findall(r"\b\d+(?:\.\d+)?\s*(?:ms|s|sec|seconds|min|minutes)\b", section) == []
     assert re.search(r"\b\d{3} tests pass on Python 3\.12 and on 3\.13 in the run of 2026-12-25\b", section)
     assert "the count is that of the runs, not a promise for later changes" in " ".join(section.split())
+
+
+def evidence_sources() -> str:
+    return "\n".join(path.read_text(encoding="utf-8") for path in sorted((PACKAGES / "genoarch_evidence" / "genoarch_evidence").glob("*.py")))
+
+
+def test_the_evidence_readme_says_it_ships_calibration_code_and_no_calibration_set_and_whose_table_it_walks_through():
+    """VER29C-005: the opening paragraph said the package calibrates nothing itself, and the walk-through called the BG25 bands the calibrated table, although
+    calibration.py holds fit_table and CalibrationTable. The wording is the one of the root README row."""
+    text = readme_of("genoarch_evidence")
+    flat = " ".join(text.split())
+    source = evidence_sources()
+    assert "def fit_table(" in source and "class CalibrationTable" in source  # the code that the sentence says is shipped
+    assert "calibrates nothing itself" not in flat
+    opening = " ".join(text.split("\n\n", 2)[1].split())
+    assert "the package ships calibration code and no calibration set, so it issues no firm tier" in opening
+    assert "+2 band of the calibrated table" not in flat
+    assert "falls in the +2 band of the BG25 table" in flat
+
+
+def test_the_evidence_readme_says_that_mechanism_set_is_accepted_and_not_read_and_what_it_waits_for():
+    """VER29B-005: GeneContext accepts mechanism_set (U571) and the engine never reads it, where SB4 line 175 says S04 section 4.3 reads it."""
+    for module in ("criteria.py", "engine.py"):
+        assert "mechanism_set" not in (PACKAGES / "genoarch_evidence" / "genoarch_evidence" / module).read_text(encoding="utf-8"), module
+    row = next(line for line in readme_of("genoarch_evidence").splitlines() if line.startswith("| SB4 section 2") and "mechanism_set" in line)
+    assert "S04 section 4.3 reads `mechanism_set`" in row and "does not read it" in row and "OWN05-287" in row and "UNVERIFIED" in row
