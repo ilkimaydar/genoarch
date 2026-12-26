@@ -366,7 +366,9 @@ def _graph_edges(hyps: Sequence[Hypothesis], asof: date) -> list[dict[str, Any]]
     return edges
 
 
-_IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,39}")  # one token with no space: it cannot form a sentence, so it may stand bare in a message
+# One token with no space, up to 40 characters: it may stand bare in a message. A phrase joined by hyphens, underscores or dots has this shape too and can still
+# read as a phrase; whether a plain token may stand bare is the owner's open question OWN05-275, so the rule is unchanged here.
+_IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,39}")
 _CODE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:+/-]{0,39}")  # the same for an evidence code, which may join codes with a slash or a plus sign (PS2/PM6)
 INPUT_QUOTE_LIMIT = 80  # characters of a quoted input value; a longer one is cut and ends with three dots
 
