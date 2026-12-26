@@ -71,7 +71,7 @@ def test_the_readme_says_the_permit_rule_is_provisional_until_the_owner_answers_
     assert row and "provisional" in row[0] and "OWN05-068" in row[0]
 
 
-def test_the_readme_says_that_no_specification_names_the_six_codes_and_that_the_note_of_the_owner_row_lists_all_six():
+def test_the_readme_says_that_no_specification_names_the_six_codes_and_that_a_note_of_the_owner_row_lists_all_six():
     """FIX12A-T03: a note of OWN05-345 lists E_COMBINE_FIGURE and five suffixes (FIX08B-O11), so 'no specification or register row names them' was untrue.
     VER34D-010: they stand in the column v4_note, not in the column named note, so the README says 'a note' and names the column."""
     flat = " ".join(README.split())

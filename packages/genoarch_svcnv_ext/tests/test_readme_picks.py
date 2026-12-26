@@ -47,7 +47,7 @@ def test_the_readme_labels_the_word_as_an_unverified_pick(word):
     assert labelled_as_a_pick(word), word
 
 
-def test_the_readme_says_that_no_specification_names_the_three_codes_and_that_the_note_of_the_owner_row_lists_them():
+def test_the_readme_says_that_no_specification_names_the_three_codes_and_that_a_note_of_the_owner_row_lists_them():
     """FIX12A-T03: a note of OWN05-345 lists the three codes (FIX08B-O10), so 'no specification or register row names them' was untrue.
     VER34D-010: they stand in the column v4_note, not in the column named note, so the README says 'a note' and names the column."""
     flat = " ".join(README.split())

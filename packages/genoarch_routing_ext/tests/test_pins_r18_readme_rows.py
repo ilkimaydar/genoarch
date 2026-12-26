@@ -31,7 +31,7 @@ def test_the_two_words_that_the_owner_row_names_are_in_no_specification_and_poin
     assert "owner's answer" not in named and "no register row" not in named
 
 
-def test_larger_null_is_in_no_specification_and_the_note_of_the_owner_row_lists_it():
+def test_larger_null_is_in_no_specification_and_a_note_of_the_owner_row_lists_it():
     _, _, own = words_sentence().partition("`larger_null`")
     assert "in no specification" in own and "a note of register row OWN05-345 (column v4_note) lists it beside `null_too_small`" in own
     assert "no register row" not in own and "the note of OWN05-345" not in own
