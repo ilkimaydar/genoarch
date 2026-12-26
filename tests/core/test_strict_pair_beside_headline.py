@@ -184,3 +184,31 @@ def test_the_pages_say_the_headline_is_inflated_where_they_show_it(name):
     text = (ROOT / name).read_text(encoding="utf-8")
     flat = re.sub(r"\s+", " ", text).lower()
     assert "inflated" in flat, name
+
+
+HEADLINE_TABLE_FIRST_CELL = "Configuration (case's own paper in the index)"
+OLD_HEADLINE_TABLE_HEADER = "| Configuration | Gene top-1 | Gene top-10 | Disease top-1 | Disease top-10 | ECE | NLL |"
+
+
+def headline_table_first_header_cell(text: str) -> str:
+    """The first header cell of the table that holds the headline row of the model card (the row of the default configuration with the gene top-1 0.658)."""
+    lines = text.splitlines()
+    row = next(i for i, line in enumerate(lines) if line.startswith("| blended / all (default) | 0.658 |"))
+    header = next(lines[i] for i in range(row, -1, -1) if lines[i].startswith("| Configuration"))
+    return header.split("|")[1].strip()
+
+
+def test_the_model_card_table_with_the_headline_row_carries_its_label_in_its_first_header_cell():
+    """VER34D-013 (VER33H-003): the label that says the case's own paper is in the index stands in the table's own header cell, not only above it."""
+    text = (ROOT / "docs" / "MODEL_CARD.md").read_text(encoding="utf-8")
+    assert headline_table_first_header_cell(text) == HEADLINE_TABLE_FIRST_CELL
+    assert OLD_HEADLINE_TABLE_HEADER not in text
+
+
+def test_the_header_check_fails_on_the_old_header_cell():
+    """Negative control on the card itself: the old first cell put back in the same text is read as Configuration alone."""
+    text = (ROOT / "docs" / "MODEL_CARD.md").read_text(encoding="utf-8")
+    labelled_cell = "| " + HEADLINE_TABLE_FIRST_CELL + " |"
+    assert labelled_cell in text
+    with_old_cell = text.replace(labelled_cell, "| Configuration |", 1)
+    assert headline_table_first_header_cell(with_old_cell) == "Configuration" != HEADLINE_TABLE_FIRST_CELL
