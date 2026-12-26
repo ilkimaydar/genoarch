@@ -48,4 +48,5 @@ def test_the_docstrings_keep_the_sf3_reading_of_the_three_steps():
     docs = " ".join(" ".join(d.split()) for d in places)
     for old in ("no spec " "text was read", "no source " "states the list", "the specification text " "was not read for this wave"):
         assert old not in docs, old
-    assert docs.count("SF3 section 5") >= 3 and "PRIV_BLOCKED row" in docs
+    # VER34A-002: each of the three docstrings holds the phrase on its own; a count over the three together stayed green when one reference moved to another
+    assert all("SF3 section 5" in " ".join(place.split()) for place in places) and "PRIV_BLOCKED row" in docs
