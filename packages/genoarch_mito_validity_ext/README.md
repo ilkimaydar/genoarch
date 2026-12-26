@@ -25,6 +25,12 @@ or runs a model. The tests run offline; the socket of every test is closed.
 From the repository root: `python3 -m pytest -q -p no:cacheprovider packages/genoarch_mito_validity_ext`. To rebuild the example:
 `python3 packages/genoarch_mito_validity_ext/examples/build_example.py` (a test checks that the committed files equal its output).
 
+The snippet below needs the sibling packages on the path (the tests need none of this: their `conftest.py` sets it). From the repository root, save it as
+`snippet.py` and run it with:
+
+    PYTHONPATH=packages/genoarch_mito_validity_ext:packages/genoarch_schema:packages/genoarch_prov:packages/genoarch_interop:packages/genoarch_resources:packages/genoarch_connectors:packages/genoarch_mito_validity:packages/genoarch_svcnv:packages/genoarch_evidence:packages/genoarch_target:packages/genoarch_curation:packages/genoarch_reconcile \
+        python3 snippet.py
+
 ```python
 import genoarch_mito_validity_ext as ext
 

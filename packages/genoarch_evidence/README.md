@@ -1,7 +1,7 @@
 # genoarch_evidence
 
 Step 4 of the platform (S04, variant assessment) as a **research triage** library: evidence-item models, the computational-evidence combiners and their
-threshold bands (BG25 Table 1, encoded from the specification's reference file and not re-read in the paper; the package calibrates nothing itself and issues no firm tier until a calibration set exists), a rule engine that combines items into a research triage tier or an abstention with a reason, and the person-entered items that the code
+threshold bands (BG25 Table 1, encoded from the specification's reference file and not re-read in the paper; the package ships calibration code and no calibration set, so it issues no firm tier), a rule engine that combines items into a research triage tier or an abstention with a reason, and the person-entered items that the code
 refuses to assert by itself. Status: draft, version 0.1.0, built by IMP25 (created 2026-12-25).
 
 **Research use only.** This is a research triage of computed and person-entered evidence for a variant. It is not a clinical classification, is not validated for
@@ -88,7 +88,7 @@ abstained 7 {'points_tier': 'LP', 'tier': None, 'status': 'withheld'}
 ['CALIBRATION_GATE']
 ```
 
-Walk-through. The variant is a rare missense change (PM2, +1). AlphaMissense 0.93 falls in the +2 band of the calibrated table and ESM1b -13.0 in the +2 band,
+Walk-through. The variant is a rare missense change (PM2, +1). AlphaMissense 0.93 falls in the +2 band of the BG25 table and ESM1b -13.0 in the +2 band,
 so the concordance rule keeps +2 (PP3). Total 3 points: the VUS band (0 to 5). The posterior is 0.4999 at prior 0.10 and c 350 (a model value, not a measured
 frequency; the five prior settings all stay in VUS). The output lists what would reach LP (3 more points) or LB (4 fewer) and which person-entered evidence could do it.
 In the second half a person adds PS3 (Strong, 4 points) with a citation: the total is 7 points, in the LP band, but no calibration table exists, so the tier is
@@ -162,12 +162,12 @@ and `genoarch_dag` (wiring is the integration agent's), `genoarch_phenotyping` (
 | integration shim | stands in for | what it is |
 | --- | --- | --- |
 | `S03Variant`, `S03Vep`, `S03Freq`, `S03Clinvar` (module `models`) | the S03 output model (`genoarch_annotate` is the Step 3 package; this package does not import it) | only the fields S04 reads; `lof`, `nmd`, `in_repeat_region` are UNVERIFIED names |
-| `GeneContext`, `Params`, `S04Input` | the S04 input contract of section 2 | the fields this build uses; `pvs1_allowed` and `pp3_cap` are extension fields for sub-step 4e |
+| `GeneContext`, `Params`, `S04Input` | the S04 input contract of section 2 | the fields this build uses; `mechanism_set`, `pvs1_allowed` and `pp3_cap` are the extension fields for sub-step 4e |
 | plain output dict | the downstream S05 and later readers | no shared model exists yet; `to_stage_result` wraps it |
 
 ## Extension points
 
-* 4a/4c/4d (SB3) and 4b/4e/4f/4g (SB4) are not built. `GeneContext.pvs1_allowed` and `GeneContext.pp3_cap` are read as inputs (from 4e); items with `origin: curated_draft`
+* 4a/4c/4d (SB3) and 4b/4e/4f/4g (SB4) are not built. `GeneContext.pvs1_allowed` and `GeneContext.pp3_cap` are read as inputs (from 4e), and `GeneContext.mechanism_set` is accepted and not read (see Spec conflicts and notes); items with `origin: curated_draft`
   are the place for reviewed drafts; `S04Input.models` is carried and unused; `params.spec_id` only produces a banner (the CSpec client, S4-11, is not built).
 * Score sources: scores are injected on the variant (`scores`). A VEP, AlphaMissense or ESM1b connector belongs in `genoarch_connectors` and should fill that field.
 * Variant-level references: `PS1` and `PM5` need a ClinVar codon index (S4-10); `vus.py` leaves `gain_per_cost` and `p_reach_lp` as null until sourced likelihoods exist (S4-14 v1).
@@ -177,6 +177,7 @@ and `genoarch_dag` (wiring is the integration agent's), `genoarch_phenotyping` (
 | where | specification wording | this build |
 | --- | --- | --- |
 | section 2 contract vs 4.3 | mechanism enum has no value for "conflicting"; 4.3 talks about conflicting mechanism | not built; only the enum values are used |
+| SB4 section 2 (line 175 of that specification) | S04 section 4.3 reads `mechanism_set`, `pp3_cap` and `pvs1_allowed` | `GeneContext` accepts `mechanism_set` (the words LoF, GoF and DN) and the engine does not read it: it reads `mechanism`, `pvs1_allowed` and `pp3_cap`, so a set beside the word `unknown` is accepted and ignored; reading it waits for the producer row OWN05-287 (UNVERIFIED which stage fills it) |
 | 4.4 lists vs 4.2 | PM1 is not in the person-entered lists; 4.2 caps "PP3 plus PM1" | PM1 is accepted as a person-entered item (UNVERIFIED, owner to confirm) |
 | 4.5 | no points are given for BA1 | -8, the Very Strong row (UNVERIFIED) |
 | 4.5 | no named strength for 3 points | labelled moderate; the points carry the number |

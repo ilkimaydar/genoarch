@@ -109,6 +109,8 @@ Each choice lives in one place: `decisions.Settings` (a frozen dataclass). One t
 
 The sequence-collection layout and `sha512t24u` use, the VRS 2.x allele layout, the UCSC chain file layout, the S03, S11 and S14 flag words, the `pin_kind` words, the replay and denial code words, the limiter constants (halving floor, recovery step, block count), the cache lifetime, the edge-rule readings, the PARTIAL word for an incomplete manifest, the live Ensembl, NCBI and openFDA limits, and all licence terms. Nothing was read from the network.
 
+The four placeholder words of `texts.py` that stand in a message where a value fails its shape, `(not a resource id)`, `(not a release id)`, `(not a date)` and `(not a digest)` (VER20-07, second sentence), are picks of this package: they are in no specification or register row, and they are UNVERIFIED. A value of the plain shape is written into the message as it is.
+
 ## What it does not do
 
 It builds no model, scores no case and makes no statement about any person. It does not fetch, mirror or export any resource, and it never reports an absence of evidence as safety. AT3 and AT7 of the acceptance set need tasks outside this scope and are reported NOT RUN.

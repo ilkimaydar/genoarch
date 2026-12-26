@@ -108,8 +108,8 @@ Known limits, each pinned by a test:
   (`test_an_image_name_that_starts_with_a_dash_is_refused_because_docker_would_read_it_as_a_flag`), and it does NOT refuse other flags such as `-v`, `--cap-add` or `--pid`.
   An allow list of the flags the companion needs is the proposed fix (VER20-19) and is not built, because the list of flags is a design choice. Nothing in this package
   runs the argument list.
-- `exon_pin` imports the sibling's gene-state rule, `genoarch_variants.coverage._gene_state`, and keeps no copy of it (VER20-21,
-  `test_the_gene_state_rule_is_the_sibling_function_and_not_a_copy_of_it`). The name is private there, so a public name in `genoarch_variants` would be cleaner.
+- `exon_pin` imports the sibling's gene-state rule, `genoarch_variants.coverage.gene_state`, and keeps no copy of it (VER20-21,
+  `test_the_gene_state_rule_is_the_sibling_function_and_not_a_copy_of_it`). The name is public there since U566 (INT12A); the old private name `_gene_state` stays as an alias for one release.
 - The build value `NOT_APPLICABLE` (array and RNA tests) is refused as `BUILD_UNKNOWN` (VER20-23,
   `test_the_build_value_not_applicable_is_refused_as_an_unknown_build`). Giving it a state of its own needs IFC01-S02BUILD decided.
 
