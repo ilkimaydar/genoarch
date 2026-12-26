@@ -5,8 +5,9 @@ PIN15-phenotyping-029 (NEXT_EVIDENCE_MAX = 3).
 The comment on the constant (`constants.py` line 56) cites S01 section 5: the 1d message names three next findings. The old suite caught the value
 lowered to 2 (the worked example names three) but not raised to 4, because no old ranking holds more than three next findings, so the cap was never
 reached. These tests give the gate four or more and show that exactly three come out, both in the `next_evidence` list and in the sentence the cap
-feeds (the message of an abstention). Whether the spec also caps the list itself at three is UNVERIFIED here (no spec file was read): the package applies
-one cap to both. A change of the cap is a spec or owner decision, not a bug fix. The calibration and the rankings are SYNTHETIC (tests/phen_synthetic.py).
+feeds (the message of an abstention). S01 section 5 names three next findings in the message only; the package applies the same cap to the list, which
+the specification does not state. A change of the cap is a spec or owner decision, not a bug fix. The calibration and the rankings are SYNTHETIC
+(tests/phen_synthetic.py).
 """
 import pytest
 from genoarch_phenotyping import Gate, NextPhenotype, Ranking

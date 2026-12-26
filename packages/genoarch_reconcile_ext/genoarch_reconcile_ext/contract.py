@@ -137,7 +137,7 @@ def check_r1(phenotype: Optional[S01Evidence], variants: Optional[Sequence[S04Va
 
 def check_r2(variant_ids: Sequence[str], variant_genes: Sequence[str], gene_moi: Mapping[str, Sequence[str]]) -> UpstreamCheck:
     """R2: S04 exposes gene-level `moi`, and variant ids are chrom-pos-ref-alt keys in the interop form (TH01), MT included."""
-    bad_ids = [f"variants[{i}]" for i, v in enumerate(variant_ids) if not KEY_PATTERN.match(v)]
+    bad_ids = [f"variants[{i}]" for i, v in enumerate(variant_ids) if not KEY_PATTERN.fullmatch(v)]
     no_moi = sorted({safe_id(g) for g in variant_genes if not gene_moi.get(g)})
     items = [f"id_not_a_key:{p}" for p in bad_ids] + [f"no_moi:{g}" for g in no_moi]
     if items:
