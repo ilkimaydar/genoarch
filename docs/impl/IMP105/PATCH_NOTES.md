@@ -23,8 +23,13 @@ restored and checked clean with `git status --short`. `IMP105_closures.tsv` in t
 ## Possibly dead constants (no use anywhere in the repository)
 
 `DEFAULT_ENGINE_MODE` and `DEFAULT_UNIVERSE` in `phenopacket_out.py` (rows PIN15-interop-005 and -006): `git grep` over the whole tree finds each name only at its
-definition line, neither is in `__all__`, and the exporter reads `case.engine_mode` and `case.universe` instead. A flip has no effect, so no pin was written.
-Whether to use or remove them is an owner or steward decision.
+definition line, neither is in `__all__`, and the exporter reads `case.engine_mode` and `case.universe` instead. A flip has no effect on any output, so this wave wrote
+no behaviour pin. Whether to use or remove them is an owner or steward decision.
+
+Added in round 17 (VER29E-005): `test_pins_r15_phenopacket_out_defaults.py` ties each constant to the default of `CaseSpec` in genoarch_schema (`engine_mode` is
+`blended`, `universe` is DECIPHER, OMIM, ORPHA), the way IMP107 tied five unused constants of the qa package to their models. A flip of either side fails the tie; the
+constants themselves stay unused. The two constants are not used anywhere else in the repository, and deleting them (with their tie pin) is an owner or
+integration choice that this change does not make.
 
 ## Observations that are not findings
 
