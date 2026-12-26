@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -20,10 +21,30 @@ def test_the_missing_archive_id_is_stated_in_the_readme_and_in_the_scope_docstri
 WORDS = ("null_too_small", "larger_null", "ethics_ref_not_a_reference", "MIN_NULL_SIZE")
 
 
+ITEM_START = re.compile(r"\n(?=[*-] )")
+SENTENCE_END = re.compile(r"(?<=[.)])\s+(?=[A-Z`])")
+
+
+def sentences(block: str) -> list[str]:
+    """The sentences of a README paragraph, one list item at a time; a line break inside a sentence is a space."""
+    return [s for item in ITEM_START.split(block) for s in SENTENCE_END.split(" ".join(item.split()))]
+
+
 def labelled_as_a_pick(word: str) -> bool:
-    """The paragraph that holds the word calls it a pick and says UNVERIFIED itself; a label elsewhere in the same section does not count (VER30B-009)."""
+    """Every sentence of the README that holds the word calls it a pick and says UNVERIFIED itself, or follows the sentence of its paragraph that says the
+    words are picks too (UNVERIFIED). A label elsewhere in the paragraph does not count (VER30B-009; VER33C-004: the paragraph-level reading left MIN_NULL_SIZE
+    and the three words of the owner row green when only the label nearest to the word was replaced)."""
     paragraphs = [block for block in README.split("\n\n") if word in block]
-    return any("pick" in block.lower() and "UNVERIFIED" in block for block in paragraphs)
+    if not paragraphs:
+        return False
+    for block in paragraphs:
+        covered = False
+        for sentence in sentences(block):
+            if "picks too" in sentence and "UNVERIFIED" in sentence:
+                covered = True
+            if word in sentence and not (("pick" in sentence.lower() and "UNVERIFIED" in sentence) or covered):
+                return False
+    return True
 
 
 @pytest.mark.parametrize("word", WORDS)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -10,10 +11,23 @@ README = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding=
 WORDS = ("HUMAN_CLASS_INVALID",)
 
 
+ITEM_START = re.compile(r"\n(?=[*-] )")
+SENTENCE_END = re.compile(r"(?<=[.)])\s+(?=[A-Z`])")
+
+
+def sentences(block: str) -> list[str]:
+    """The sentences of a README paragraph, one list item at a time; a line break inside a sentence is a space."""
+    return [s for item in ITEM_START.split(block) for s in SENTENCE_END.split(" ".join(item.split()))]
+
+
 def labelled_as_a_pick(word: str) -> bool:
-    """The paragraph that holds the word calls it a pick and says UNVERIFIED itself; a label elsewhere in the same section does not count (VER30B-009)."""
+    """Every sentence of the README that holds the word calls it a pick and says UNVERIFIED itself; a label in another sentence or list item of the same
+    paragraph does not count (VER30B-009; VER33C-004: the paragraph-level reading stayed green when only the label of this item was replaced, because the list
+    holds another)."""
     paragraphs = [block for block in README.split("\n\n") if word in block]
-    return any("pick" in block.lower() and "UNVERIFIED" in block for block in paragraphs)
+    if not paragraphs:
+        return False
+    return all("pick" in s.lower() and "UNVERIFIED" in s for block in paragraphs for s in sentences(block) if word in s)
 
 
 @pytest.mark.parametrize("word", WORDS)
