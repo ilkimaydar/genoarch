@@ -1,6 +1,7 @@
 """The worked example, the command line, the golden files, the README, and the package-wide hygiene checks."""
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -204,11 +205,26 @@ def test_importing_the_package_opens_no_network_client_module():
     assert "genoarch_reconcile_ext.walkthrough" in new
 
 
+@pytest.mark.skipif(os.environ.get("GENOARCH_ALLOW_NETWORK") == "1", reason="GENOARCH_ALLOW_NETWORK=1 lifts the refusal of the conftest on purpose")
 def test_the_conftest_refuses_connections():
+    """VER21-024, VER28D-002: the four calls that the conftest replaces must raise its own error, a plain OSError with its fixed message. A bare `OSError`
+    would also pass when the guard was lifted and the connection merely failed (no route, a timeout), so it said nothing about the fixture."""
     import socket
 
-    with pytest.raises(OSError):
-        socket.create_connection(("192.0.2.1", 9), timeout=0.1)
+    refusal = "the genoarch_reconcile_ext tests refuse network access (GENOARCH_ALLOW_NETWORK=1 lifts this)"
+    address = ("192.0.2.1", 9)  # a documentation address: even without the fixture nothing answers there
+    with socket.socket() as sock:
+        sock.settimeout(1)
+        calls = (
+            lambda: socket.create_connection(address, timeout=1),
+            lambda: socket.getaddrinfo("example.invalid", 80),
+            lambda: sock.connect(address),
+            lambda: sock.connect_ex(address),
+        )
+        for call in calls:
+            with pytest.raises(OSError) as caught:
+                call()
+            assert type(caught.value) is OSError and str(caught.value) == refusal
 
 
 @seed(20261225)
