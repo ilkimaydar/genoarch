@@ -314,7 +314,8 @@ CODE_KEY = re.compile(r"(?<![\w\"'])([EWI]_[A-Z0-9_]+)\s*:")
 
 def table_codes(js: str, name: str) -> set[str]:
     """The E_, W_ and I_ keys of `const NAME = { ... };`, wherever a key stands on its line (VER33H-001: a key after the opening brace was missed).
-    Braces are counted; the text of strings and comments is skipped."""
+    Braces are counted; the text of strings and of both kinds of comment (// to the end of the line, /* ... */) is skipped, so a brace or a code name inside a
+    comment changes neither the depth nor the count (VER34C-006)."""
     m = re.search(r"const " + name + r" = \{", js)
     body, depth, i, quote = [], 1, (m.end() if m else len(js)), ""
     while i < len(js) and depth:
@@ -324,6 +325,10 @@ def table_codes(js: str, name: str) -> set[str]:
             quote = "" if ch == quote else quote
         elif js.startswith("//", i):
             i = js.find("\n", i) if "\n" in js[i:] else len(js)
+            continue
+        elif js.startswith("/*", i):
+            end = js.find("*/", i + 2)
+            i = end + 2 if end >= 0 else len(js)
             continue
         elif ch in "\"'`":
             quote = ch

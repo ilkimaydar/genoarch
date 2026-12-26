@@ -33,10 +33,27 @@ def repo(path: str) -> str:
     return (ROOT / path).read_text(encoding="utf-8")
 
 
+def cut_trailing_line_comment(line: str) -> str:
+    """The line without a // comment that starts outside a string (a // inside a quoted text, such as a URL, stays; the quote state is kept per line)."""
+    quote, i = "", 0
+    while i < len(line):
+        ch = line[i]
+        if quote:
+            i += 1 if ch == "\\" else 0
+            quote = "" if ch == quote else quote
+        elif ch in "\"'`":
+            quote = ch
+        elif line.startswith("//", i):
+            return line[:i]
+        i += 1
+    return line
+
+
 def second_method_codes(js: str) -> set[str]:
-    """Every E_, W_ or I_ name that the script writes outside a comment, wherever it stands (key, quoted code, reference). No table is named."""
+    """Every E_, W_ or I_ name that the script writes outside a comment, wherever it stands (key, quoted code, reference). No table is named.
+    A comment is a /* ... */ block, a whole line that starts with //, or the tail of a line after a // outside a string (VER34C-004)."""
     no_block = re.sub(r"/\*.*?\*/", "", js, flags=re.S)
-    code = "\n".join(ln for ln in no_block.split("\n") if not ln.lstrip().startswith("//"))
+    code = "\n".join(cut_trailing_line_comment(ln) for ln in no_block.split("\n"))
     return set(re.findall(r"\b([EWI]_[A-Z0-9_]+)\b", code))
 
 
@@ -78,10 +95,30 @@ def test_the_checks_fail_for_a_code_that_the_guide_does_not_count_and_the_old_pa
     assert second_method_codes(sample) == {"E_PED_ONE", "W_PED_TWO"}
 
 
+
+def test_the_table_reader_skips_block_comments_and_a_brace_inside_one():
+    """VER34C-006: a code named inside a /* */ comment is not counted, and a brace inside such a comment does not keep the depth above zero (the keys of the next table leaked in)."""
+    sample = (
+        'const CHECK_TABLE = {\n  /* E_BLOCK { */\n  W_ONE: ["warning", "a", ""],\n  // E_LINE: in a line comment\n};\n'
+        'const PED_CODES = { E_C: "x" };\n'
+    )
+    assert T.table_codes(sample, "CHECK_TABLE") == {"W_ONE"}
+    assert T.table_codes(sample, "PED_CODES") == {"E_C"}
+    assert T.table_codes('const PAGE_CODES = { E_A: "x", /* unterminated E_B: "y" };', "PAGE_CODES") == {"E_A"}
+
+
+def test_the_second_count_ignores_a_trailing_comment_and_keeps_a_code_inside_a_string():
+    """VER34C-004: a comment after a key that names a code is not a code of the page (the pin read red with a wrong count); a // inside a quoted text is not a comment."""
+    sample = 'W_PED_ONE: ["warning", "see https://example.invalid/x"], // see E_PED_COMMENTED\nE_PED_TWO: "E_PED_THREE//kept", /* E_PED_BLOCK */\n// E_PED_WHOLE\n'
+    assert second_method_codes(sample) == {"W_PED_ONE", "E_PED_TWO", "E_PED_THREE"}
+    assert cut_trailing_line_comment('a: "x//y", // z') == 'a: "x//y", '
+
+
 NOTES = {
     "docs/impl/IMP83/PATCH_NOTES.md": {
         "gone": ["Nothing in this file is applied:", "(proposal, other package)", "(optional, inside genoarch_variants)"],
         "present": ["When this file was written nothing in it was applied", "rows U564, U565 and U566 of INT12A_applied.tsv", "c4bd16c01ec7, 8f11265d9a8c and 606caca43c1b",
+                    "sections 4 and 5 were not re-checked at this tip (UNVERIFIED)",
                     "applied by INT12A, row U564, commit c4bd16c01ec7", "applied by INT12A, row U565, commit 8f11265d9a8c", "applied by INT12A, row U566, commit 606caca43c1b"],
     },
     "docs/impl/IMP61/PATCH_NOTES.md": {
