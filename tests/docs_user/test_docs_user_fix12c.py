@@ -8,6 +8,7 @@ holds the echo question), and the IMP84 and IMP94 notes (a note of OWN05-345 lis
 # ruff: noqa: E501  (the quoted sentences of the notes read better on one line, as in the other files of this folder)
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,3 +42,34 @@ def test_the_notes_and_the_docstring_say_which_owner_row_holds_the_question_and_
         text = " ".join((ROOT / path).read_text(encoding="utf-8").split())
         assert [w for w in words["gone"] if w in text] == [], path
         assert [w for w in words["present"] if w not in text] == [], path
+
+
+HELPER_FILES = (
+    "packages/genoarch_governance_ext/tests/test_readme_picks.py",
+    "packages/genoarch_mechanism_ext/tests/test_readme_picks.py",
+    "packages/genoarch_pedigree/tests/test_readme_picks.py",
+    "packages/genoarch_svcnv_ext/tests/test_readme_picks.py",
+    "tests/docs_user/test_docs_user_fix09b.py",
+)
+HELPER_BEGIN, HELPER_END = "# --- shared sentence helper", "# --- end of the shared sentence helper ---"
+
+
+def helper_block(path: str) -> str:
+    text = (ROOT / path).read_text(encoding="utf-8")
+    return text[text.index(HELPER_BEGIN) : text.index(HELPER_END)]
+
+
+def test_the_five_pick_pins_carry_one_identical_sentence_helper_and_it_flags_a_different_absence_sentence():
+    """VER34C-001: a test file of a package cannot import a helper of another package or of the root folder, so the helper is copied; this test keeps the copies equal and checks what it does."""
+    blocks = {path: helper_block(path) for path in HELPER_FILES}
+    assert len(set(blocks.values())) == 1, [path for path, block in blocks.items() if block != blocks[HELPER_FILES[0]]]
+    scope: dict = {"re": re}
+    exec(blocks[HELPER_FILES[0]], scope)  # noqa: S102 (our own test helper text, no input)
+    expected = "no specification names it; a note of register row OWN05-345 (column v4_note) lists it."
+    readme = "* The code `X_ONE` is a pick, UNVERIFIED: " + expected + "\n* Other item.\n"
+    assert scope["other_absence_wording"](readme, ("X_ONE",), expected) == []
+    assert scope["other_absence_wording"](readme + "", ("X_ONE",), "") != []  # without the expected clause the same sentence says that no register names something
+    worse = readme.replace(expected, expected + " The owner register holds no row for it.")
+    assert scope["other_absence_wording"](worse, ("X_ONE",), expected) != []
+    unrelated = readme + "\nA paragraph about other words: no row is written here.\n"
+    assert scope["other_absence_wording"](unrelated, ("X_ONE",), expected) == []  # only blocks that name one of the words are read
