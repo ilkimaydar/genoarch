@@ -6,9 +6,9 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-HpoId = Annotated[str, StringConstraints(pattern=r"^HP:\d{7}$")]
+HpoId = Annotated[str, StringConstraints(pattern=r"^HP:[0-9]{7}$")]
 VariantId = Annotated[str, StringConstraints(pattern=r"^[\dXYM]+-\d+-[ACGT]+-[ACGT]+$")]  # S05 section 2: S03/S04 id, chrom-pos-ref-alt
-DiseaseId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z]+:\d+$")]  # S05 section 2
+DiseaseId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z]+:[0-9]+$")]  # S05 section 2
 Prob = Annotated[float, Field(ge=0, le=1)]
 Label = Annotated[str, StringConstraints(min_length=1, max_length=200)]
 

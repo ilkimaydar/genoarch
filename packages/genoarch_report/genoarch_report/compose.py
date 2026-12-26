@@ -17,7 +17,9 @@ from .model import S05Hypothesis
 from .templates import TemplateSet
 
 STATUS_RANK = {"abstained": 0, "candidate": 1, "answered": 2}
-_PLAIN_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,39}")  # one token of this shape cannot form a sentence (the shape genoarch_reconcile lets stand bare)
+# The shape that genoarch_reconcile lets stand bare: one token with no space, up to 40 characters. A phrase joined by hyphens, underscores or dots has this
+# shape too and can still read as a phrase; whether a plain token may stand bare is the owner's open question OWN05-275, so the rule is unchanged here.
+_PLAIN_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,39}")
 SLOT_QUOTE_LIMIT = 80  # characters of a quoted value; a longer one is cut and ends with three dots
 
 

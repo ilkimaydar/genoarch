@@ -13,6 +13,7 @@ import pytest
 from ._helpers import assemble, envelope
 
 LABEL = "disease id from the input"
+GENE_LABEL = "gene from the input"
 OUTSIDE_THE_PLAIN_SHAPE = ["canary@qz7", "a" * 41, "A" * 64]
 
 
@@ -43,8 +44,23 @@ def _with(disease_id, *steps):
     return mutate
 
 
+def _with_gene(gene_symbol, *steps):
+    def mutate(raw):
+        for step in steps:
+            step(raw)
+        envelope(raw, "S05")["payload"]["hypotheses"][0]["gene_symbol"] = gene_symbol
+
+    return mutate
+
+
 def _message(disease_id, *steps):
     report, refusals = assemble(_with(disease_id, *steps))
+    assert report is not None, [(r.code, r.message) for r in refusals]
+    return report.verdict.message
+
+
+def _gene_message(gene_symbol, *steps):
+    report, refusals = assemble(_with_gene(gene_symbol, *steps))
     assert report is not None, [(r.code, r.message) for r in refusals]
     return report.verdict.message
 
@@ -54,6 +70,13 @@ CASES = [
     pytest.param((_answered,), "leading hypothesis GENE_A (", id="answered"),
     pytest.param((_withheld,), "The leading hypothesis, GENE_A (", id="withheld"),
     pytest.param((_downgraded,), "answered for GENE_A (", id="downgrade"),
+]
+
+
+GENE_LEADS = [  # the text that stands just before the gene slot in each template (the downgrade sentence names the gene a second time)
+    pytest.param((_answered,), "leading hypothesis ", id="answered"),
+    pytest.param((_withheld,), "The leading hypothesis, ", id="withheld"),
+    pytest.param((_downgraded,), "answered for ", id="downgrade"),
 ]
 
 
@@ -94,3 +117,20 @@ def test_a_value_with_a_quote_or_a_control_character_or_a_long_text_is_cleaned_l
     assert sentence_slot('x"y z', LABEL) == 'disease id from the input: "x\'y z"'
     assert sentence_slot("a\x00b", LABEL) == 'disease id from the input: "a b"'
     assert sentence_slot("w" * 100, LABEL) == 'disease id from the input: "' + "w" * 77 + '..."'
+
+
+# VER29A-004: the gene slot and the cut of a long value were pinned only through the helper, so a gene slot put back to the raw symbol and a cut that kept a
+# space before the three dots both left every test green.
+@pytest.mark.parametrize(("steps", "lead"), GENE_LEADS)
+def test_a_gene_symbol_of_41_characters_is_quoted_as_data_in_each_of_the_three_sentences(steps, lead):
+    gene = "g" * 41  # a gene_symbol is a token of up to 64 characters; one past the 40 of a plain token
+    message = _gene_message(gene, *steps)
+    assert f'{lead}{GENE_LABEL}: "{gene}" (' in message
+    assert gene not in message.replace(f'"{gene}"', "")
+
+
+def test_a_long_value_cut_at_a_space_ends_in_the_three_dots_without_the_space():
+    from genoarch_report.compose import sentence_slot
+
+    value = "w" * 76 + " " + "z" * 10  # 87 characters; the cut after 77 characters ends on the space
+    assert sentence_slot(value, LABEL) == 'disease id from the input: "' + "w" * 76 + '..."'

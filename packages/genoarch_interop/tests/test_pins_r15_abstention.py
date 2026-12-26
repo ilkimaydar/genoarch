@@ -3,7 +3,9 @@
 `NON_TERMINAL` is the set of A10 stage states that have no position in the cascade. The module's own `normalise_status` lists the same four words
 (pending, ready, running, cancelling) as `NOT_TERMINAL`, so the two statements must agree; the test pins that agreement for every state of
 `StageStatus`. `LEDGER_FIELDS` is the list of the six keys of the S15 risk ledger that travel with a stage entry (the source comment names S15 `RiskLedger`).
-No spec outside the code is read. Input is the enum of the schema package and one synthetic ledger; nothing reads a file or the network.
+In S15 itself `calibration_asof` is PROPOSED and optional (`calibration_asof?`), and `stage` is a key of the stage envelope, not of its `risk_ledger` object, so
+the six names are this converter's list. No spec outside the code is read. Input is the enum of the schema package and one synthetic ledger; nothing reads a
+file or the network.
 """
 
 import pytest
@@ -34,6 +36,8 @@ def test_positivity_refuses_a_state_only_when_it_is_one_of_the_four_and_status_w
 
 def test_a_stage_entry_keeps_all_six_ledger_fields_and_drops_any_other_key():
     """The six names are `stage`, `guarantee`, `stratum`, `n_cal`, `alpha_spent` and `calibration_asof`; the old test checks five of them (not `stage`).
+
+    `calibration_asof` is PROPOSED in the source comment and optional in S15, which adds that no stage emits it yet.
 
     The ledger below is synthetic. A seventh key is dropped from the entry and noted by name, never carried.
     """
