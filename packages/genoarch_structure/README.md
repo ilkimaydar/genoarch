@@ -139,6 +139,8 @@ not the production scope guard. One sentence of the structure stop is also packa
 and only the pLDDT floor stops the run (for example alpha 0.99), the clause "and your error budget needs at least 0.01" is replaced by "which meets your
 error budget (at least 0.01), but the window-mean pLDDT is under the floor of 50 that this step applies at any error budget" (VER16-24; the floor value is
 the configured one). The stop code and every other word of the message stay as the spec has them.
+The word calibrated in the two spec stop messages is printed only when a calibration id is named (the argument `calibration_id` of `structure_stop_message`,
+`site_stop_message` and `make_gate`), otherwise the message says uncalibrated (SCOPE03-003; the owner rows FIX11A-O03 and FIX11A-O04 decide the words, and this README decides none).
 
 ## Decisions for the owner
 

@@ -81,3 +81,15 @@ def test_every_name_in_the_first_column_of_the_public_api_table_exists():
         elif not any(hasattr(importlib.import_module(f"genoarch_structure.{m}"), name) for m in MODULES):
             missing.append(name)
     assert missing == []
+
+
+def test_the_readme_says_that_calibrated_is_printed_only_when_a_calibration_id_is_named():
+    """VER33D-006: the sentence follows the code (gate.calibration_word); it states the rule and decides no word (owner rows FIX11A-O03 and FIX11A-O04)."""
+    from genoarch_structure.gate import calibration_word, site_stop_message
+
+    text = " ".join(README.read_text(encoding="utf-8").split())
+    assert "The word calibrated in the two spec stop messages is printed only when a calibration id is named" in text
+    assert "otherwise the message says uncalibrated (SCOPE03-003; the owner rows FIX11A-O03 and FIX11A-O04 decide the words," in text
+    assert "and this README decides none)" in text
+    assert [calibration_word(x) for x in ("SYN-CAL-X", None, "", "  ")] == ["calibrated", "uncalibrated", "uncalibrated", "uncalibrated"]
+    assert "the calibrated threshold" in site_stop_message(0.1, "e", "SYN-CAL-X") and "the uncalibrated threshold" in site_stop_message(0.1, "e")
