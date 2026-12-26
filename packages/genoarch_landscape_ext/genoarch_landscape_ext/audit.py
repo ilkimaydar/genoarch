@@ -9,8 +9,8 @@ Three small tools, none of them the production guard (A9 review pending, as for 
   the lint of IMP45 misses; the lint of the R12 landscape package was not probed for them in that review, so the gain here is shown on constructed positives
   only. It is a phrase list and not a clinical-claim detector.
 * `safe_label` keeps a free-text disease label from being copied into a fixed sentence when the label trips `lint_strict` (VER16-05, VER16-06): the
-  identifier is used instead. Whether the owner wants echoed text marked, relaxed or refused is an open decision with no register id yet (the review names
-  it); this is the cautious default, labelled DEFAULT_ASSUMED with that note."""
+  identifier is used instead. Whether the owner wants echoed text marked, relaxed or refused is an open decision (the owner-register row OWN05-102 holds
+  the question; the review names it); this is the cautious default, labelled DEFAULT_ASSUMED with that note."""
 
 from __future__ import annotations
 

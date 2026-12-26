@@ -47,7 +47,7 @@ The file is a report of the closed IMP27 output, outside this wave's paths. Shor
 ### VER13-027, a phenotype list that names one term as both present and absent
 
 Today: refused at validation with a ValueError whose text holds no input value (fail closed). The finding asks the owner whether that is acceptable or
-whether S06 should return an unassessable verdict with an abstention record. No register row names it. Proposed register row: question "May S06 refuse a
+whether S06 should return an unassessable verdict with an abstention record. The owner-register row OWN05-331 holds this question (proposed by this note as VER13-027). Proposed register row: question "May S06 refuse a
 phenotype list that names one term both present and absent at validation, or must it return an unassessable verdict with an abstention record?"; option a
 (default) keep the refusal; option b catch it in run_s06 and abstain with a rule code; packages IMP28; related VER13-027.
 

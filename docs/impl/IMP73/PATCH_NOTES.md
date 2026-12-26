@@ -23,7 +23,7 @@ blocked = genoarch_landscape_ext.stopgate.blocked_disease_ids(decisions)   # do 
 
 The soft mode (default) needs no runner change: Step 9 runs and shows the notice beside its results.
 
-## 3. Wording: the echo guard (VER16-05, VER16-06; no register id)
+## 3. Wording: the echo guard (VER16-05, VER16-06; the owner-register row OWN05-102 holds the question)
 
 `audit.safe_label(label, disease_id)` returns the identifier when a free-text label trips `lint_strict`. The R12 engine still copies labels into its fixed
 sentences (`genoarch_landscape.templates`, ambiguous-mapping text). Proposal: move `lint_strict` and `safe_label` into `genoarch_landscape.templates` so that the R12
