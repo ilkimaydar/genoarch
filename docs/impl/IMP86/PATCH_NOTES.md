@@ -53,9 +53,9 @@ phenotype list that names one term both present and absent at validation, or mus
 
 ## 3. Follow-ups found while working (not pool rows, not applied)
 
-* `genoarch_reconcile/_base.py`: the patterns for `HpoId` (`^HP:\d{7}$`) and `DiseaseId` (`^[A-Za-z]+:\d+$`) use `\d`, which accepts digits of other scripts
-  (probe: "HP:" followed by seven Arabic-Indic digits validates). Same class as VER21-026. Proposed: `[0-9]` in both, and in `_HPO` of genoarch_reconcile_ext
-  `sidecar.py` (line 41). `VariantId` has the same `\d` but its pattern is tied to the owner row OWN05-269 (VER13-012), so change it with that decision.
+* `genoarch_reconcile/_base.py`: the patterns for `HpoId` (`^HP:\d{7}$`) and `DiseaseId` (`^[A-Za-z]+:\d+$`) used `\d`, which accepts digits of other scripts
+  (probe: "HP:" followed by seven Arabic-Indic digits validates). Same class as VER21-026. Written here as a proposal, `[0-9]` in both and in `_HPO` of genoarch_reconcile_ext
+  `sidecar.py` (line 41); applied in round 17 (FIX09A, commit 445a6691b251) and confirmed by a second agent (VER31A). `VariantId` has the same `\d` but its pattern is tied to the owner row OWN05-269 (VER13-012), so change it with that decision.
 * The `basis` text of an assay mapping is printed bare inside a fixed sentence by the spec's own 6a example (register row OWN05-102 asks how such text is marked).
 
 ## 4. Changed on this branch that the integration agent should know

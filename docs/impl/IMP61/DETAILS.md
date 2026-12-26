@@ -40,6 +40,6 @@ another value are in the README table and in `decisions.py`.
 - PanelApp: path, response shape, `confidence_level` values, terms and their currency. A string that is not in the three-term legacy map is reported unmapped, never guessed.
 - A string sent to a service is an E2 egress; the door refuses anything but variant strings and anything the governance gate denies. The re-check shows consistency with the pinned genome only.
 - The default of SB2-D3 reads a CAid for public alleles when a caller supplies the door; nothing is sent when no door is supplied and none in a replay-only run.
-- `genoarch_interop.is_canonical_key` accepts a trailing line break (a `$` anchor with `match`); worked around here with `fullmatch`.
+- `genoarch_interop.is_canonical_key` accepted a trailing line break (a `$` anchor with `match`) when this note was written, and it was worked around here with `fullmatch`; round 17 changed the function itself to `fullmatch` (FIX09A, commit 995c0050cc71), and a second agent confirmed that (VER31A).
 - Drift kind names, coverage class names, the service wording and the drift notice wording are this package's own.
 - Python 3.10 itself was not available: syntax was parsed with `feature_version=(3, 10)`; tests ran on 3.12 and 3.13.

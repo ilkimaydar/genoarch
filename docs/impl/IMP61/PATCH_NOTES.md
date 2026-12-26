@@ -1,4 +1,4 @@
-# IMP61 patch notes (proposals only: nothing below is applied)
+# IMP61 patch notes (written as proposals, none applied when written; item 1 of section 2 was applied in round 17, see there)
 
 This package edits no shared file and no other package. Each proposal is for the integration agent. Research use only.
 
@@ -21,9 +21,9 @@ The other seven findings are open. None of the nine pool tasks depends on a fix 
 | 027 | P3 | unknown panel id echoed by `PanelInputError` | `confirm_panels` raises with the code only (tested); `run_3c(use=[unknown id])` still echoes until R12 is fixed |
 | 030 | P2 | three `risk_ledger` shapes | outputs reuse the R12 ledger untouched |
 
-## 2. Proposed edits to other packages (not applied)
+## 2. Proposed edits to other packages (not applied when written; item 1 was applied in round 17, the other items were not re-checked at this tip: UNVERIFIED)
 
-1. `genoarch_interop/variant_key.py`: `is_canonical_key` uses `KEY_PATTERN.match`, and the pattern ends in `$`, so a key followed by a line break passes. Use `KEY_PATTERN.fullmatch(text)`. This package already guards with `fullmatch` in `gnomad.py`.
+1. `genoarch_interop/variant_key.py`: `is_canonical_key` used `KEY_PATTERN.match`, and the pattern ends in `$`, so a key followed by a line break passed. Applied in round 17 as `KEY_PATTERN.fullmatch(text)` (FIX09A, commit 995c0050cc71); a second agent (VER31A) confirmed it: the four new tests fail two and pass two on the parent and pass four at the commit. This package already guards with `fullmatch` in `gnomad.py`.
 2. `genoarch_annotate/hgvs3b.py`, class `Reference`: accept an asset whose contigs carry `window_start` and a sequence shorter than `length`, once `asset.check_asset` passes, and refuse a real asset until `AssetTermsPolicy.terms_decision_recorded` is true. Today it needs complete SYNTHETIC contigs.
 3. `genoarch_annotate/pipeline.py`: after the frequency rule, call `genoarch_annotate_ext.ancestry.representation_gate(state, ancestry_result)` for each variant, so that `RARE_RESOLVED` becomes `UNRESOLVED_ANCESTRY` where a required group is not directly covered. A reverse import (annotate importing ext) would be circular: pass the gate in through `Sources` or an optional hook.
 4. `genoarch_annotate/panels3c.py`: name only the code in the `PanelInputError` for an unknown panel (VER11-027).
