@@ -152,7 +152,7 @@ No other package is imported that does not exist on the base branch.
 * The protein missing-value cut-off (0.5) and the metabolite effect definition: S07 gives neither.
 * The junction-distance convention (S03's `splice_dist` is UNVERIFIED).
 * Every PHI or privacy conclusion: no counsel review has been done.
-* The refusal code `HUMAN_CLASS_INVALID` (a class recorded by a person that is not A, B, C or D; VER21-023) is this package's own pick, UNVERIFIED: no specification or register row names it.
+* The refusal code `HUMAN_CLASS_INVALID` (a class recorded by a person that is not A, B, C or D; VER21-023) is this package's own pick, UNVERIFIED: no specification names it; the note of register row OWN05-345 lists it.
 
 ## Spec conflicts
 

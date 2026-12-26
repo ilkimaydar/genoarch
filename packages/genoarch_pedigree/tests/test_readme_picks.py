@@ -1,4 +1,4 @@
-"""The README names each new word of the VER28C-006 batch as a package pick and says it is UNVERIFIED (no specification or register row names it)."""
+"""The README names each new word of the VER28C-006 batch as an UNVERIFIED package pick (no specification names the six codes; OWN05-345 lists them)."""
 
 from __future__ import annotations
 
@@ -44,3 +44,11 @@ def test_the_readme_says_the_permit_rule_is_provisional_until_the_owner_answers_
     # VER28C-010: present and not true blocks, a missing key passes. IMP83 and IMP88 read the register row two ways, so the rule is marked provisional.
     row = [line for line in README.split("\n") if "S02Report" in line and "permits" in line]
     assert row and "provisional" in row[0] and "OWN05-068" in row[0]
+
+
+def test_the_readme_says_that_no_specification_names_the_six_codes_and_that_the_note_of_the_owner_row_lists_all_six():
+    """FIX12A-T03: the note of OWN05-345 lists E_COMBINE_FIGURE and five suffixes (FIX08B-O11), so 'no specification or register row names them' was untrue."""
+    flat = " ".join(README.split())
+    assert "no specification names them; the note of register row OWN05-345 lists all six, `E_COMBINE_FIGURE` in full" in flat
+    assert "and the other five by their suffix" in flat
+    assert "no specification or register row" not in flat and "register row names them" not in flat

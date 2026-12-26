@@ -234,7 +234,7 @@ def test_the_mito_validity_ext_readme_snippet_runs_as_written_from_the_repositor
 
 
 def test_the_refdata_runtime_ext_readme_lists_every_placeholder_word_of_texts_py_as_a_pick_that_is_unverified():
-    """VER29A-007: the words that stand in a message for a value that fails its shape are in no specification or register row; the README lists them."""
+    """VER29A-007: the placeholder words of a failed shape are in no specification and no row of OWN05 to OWN10 (searched 2026-12-26); the README lists them."""
     tree = ast.parse((PACKAGES / "genoarch_refdata_runtime_ext" / "genoarch_refdata_runtime_ext" / "texts.py").read_text(encoding="utf-8"))
     words = sorted(
         node.value.value
@@ -248,6 +248,8 @@ def test_the_refdata_runtime_ext_readme_lists_every_placeholder_word_of_texts_py
     text = readme_of("genoarch_refdata_runtime_ext")
     section = " ".join(text.split("\n## UNVERIFIED", 1)[1].split("\n## ", 1)[0].split())
     assert all(f"`{word}`" in section for word in words), section
-    assert "picks of this package" in section and "no specification or register row" in section
+    assert "picks of this package" in section
+    assert "no specification names them, no row of the owner registers OWN05 to OWN10 (rows and additions) holds them (searched on 2026-12-26)" in section
+    assert "no specification or register row" not in section
     # FIX10A (VER31B-002, m31): the heading above the sentence is not part of the section text, so the sentence has to carry the label itself
     assert "they are UNVERIFIED" in section, section

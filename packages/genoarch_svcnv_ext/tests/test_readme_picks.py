@@ -1,4 +1,4 @@
-"""The README names each new word of the VER28C-006 batch as a package pick and says it is UNVERIFIED (no specification or register row names it)."""
+"""The README names each new word of the VER28C-006 batch as an UNVERIFIED package pick (no specification names the three codes; OWN05-345 lists them)."""
 
 from __future__ import annotations
 
@@ -19,3 +19,10 @@ def labelled_as_a_pick(word: str) -> bool:
 @pytest.mark.parametrize("word", WORDS)
 def test_the_readme_labels_the_word_as_an_unverified_pick(word):
     assert labelled_as_a_pick(word), word
+
+
+def test_the_readme_says_that_no_specification_names_the_three_codes_and_that_the_note_of_the_owner_row_lists_them():
+    """FIX12A-T03: the note of OWN05-345 lists the three codes (FIX08B-O10), so 'no specification or register row names them' was untrue."""
+    flat = " ".join(README.split())
+    assert "no specification names them; the note of register row OWN05-345 lists them." in flat
+    assert "no specification or register row" not in flat and "register row names them" not in flat
