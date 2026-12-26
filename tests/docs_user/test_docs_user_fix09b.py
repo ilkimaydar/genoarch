@@ -104,7 +104,7 @@ def named_imports(row: str):
 
 
 # Packages that gained a row of docs/ARCHITECTURE.md (the table says it names a first set only) and of the README.md package list in FIX09B.
-ARCHITECTURE_ROWS_ADDED = ("genoarch_dossier_core_ext",)
+ARCHITECTURE_ROWS_ADDED = ("genoarch_dossier_core_ext", "genoarch_variants_ext")
 README_ROWS_ADDED = ("genoarch_dossier_core_ext",)
 
 
