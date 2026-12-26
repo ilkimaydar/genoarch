@@ -136,14 +136,32 @@ def _num(value: float | None) -> str:
     return "not available" if value is None else f"{value:.2f}"
 
 
+def calibration_word(calibration_id: str | None) -> str:
+    """SCOPE03-003: "calibrated" is printed only when the input names a calibration id; with none the word is "uncalibrated".
+
+    This is the viewer's rule (web/js/structview.js, calibrationWord). No calibration on real data was done (README, "What it does not do"),
+    so a calibrator that is named is the only ground for the word.
+    """
+    return "calibrated" if isinstance(calibration_id, str) and calibration_id.strip() != "" else "uncalibrated"
+
+
 def structure_stop_message(
-    subject: str, structure: str, positions: str, p: float | None, p_lower: float | None, alpha: float, evidence: str, floor: float | None = None
+    subject: str,
+    structure: str,
+    positions: str,
+    p: float | None,
+    p_lower: float | None,
+    alpha: float,
+    evidence: str,
+    floor: float | None = None,
+    calibration_id: str | None = None,
 ) -> str:
     """The exact structure-stop message of spec section 5; a missing `p` or `p_lower` is written `not available`.
 
     `floor` is the window-mean pLDDT floor and is given only for a stop that the floor alone causes, because the conservative bound already meets the
     error budget (VER16-24: at alpha 0.99 the budget needs 0.01, so the sentence "your error budget needs at least 0.01" does not explain the stop).
     That one sentence is then replaced by wording of the package's own (UNVERIFIED: the spec gives no text for it); every other stop keeps the spec text.
+    `calibration_id` is the calibrator that produced `p`; the spec word "calibrated" is printed only when one is named (SCOPE03-003), otherwise "uncalibrated".
     """
     if floor is None:
         budget = f"and your error budget needs at least {1 - alpha:.2f}"
@@ -154,16 +172,18 @@ def structure_stop_message(
         )
     return (
         f"Structure-based analysis stopped for {subject}. The best available model ({structure}) is not reliable enough at {positions} to support a pocket "
-        f"or contact call: the calibrated chance that the local backbone is correct is {_num(p)} (conservative bound {_num(p_lower)}), {budget}. "
+        f"or contact call: the {calibration_word(calibration_id)} chance that the local backbone is correct is {_num(p)} "
+        f"(conservative bound {_num(p_lower)}), {budget}. "
         f"No binding-site ranking, docking or screening step was run. This does not mean the region has no binding site. "
         f"What would resolve it: {evidence}. {NOTICE}"
     )
 
 
-def site_stop_message(alpha: float, evidence: str) -> str:
-    """The exact site-stop message of spec section 5."""
+def site_stop_message(alpha: float, evidence: str, calibration_id: str | None = None) -> str:
+    """The exact site-stop message of spec section 5; "calibrated" is printed only when a site calibration id is named (SCOPE03-003)."""
     return (
-        f"No binding site reached the calibrated threshold for your error budget ({1 - alpha:.2f}). Detected pockets are shown as candidates only and are "
+        f"No binding site reached the {calibration_word(calibration_id)} threshold for your error budget ({1 - alpha:.2f}). "
+        "Detected pockets are shown as candidates only and are "
         "not passed on. A missing pocket is not evidence that none exists: the best detector setting in the LIGYSIS benchmark found about 60% of known "
         f"sites within its top N+2 guesses, and cryptic pockets are invisible in one static structure. What would resolve it: {evidence}. {NOTICE}"
     )
@@ -203,16 +223,17 @@ def make_gate(
     alpha: float,
     window: tuple[int | None, int | None],
     floor: float | None = None,
+    calibration_id: str | None = None,
 ) -> Gate:
     """A stopped gate for `code` (a detail code of the section 5 table or `input_out_of_domain`), with message and next evidence.
-    `floor` is passed on to the structure-stop message (see `structure_stop_message`)."""
+    `floor` and `calibration_id` are passed on to the structure-stop message (see `structure_stop_message`); `calibration_id` also reaches the site stop."""
     rows, evidence = next_evidence(code, accession, query, window)
     evidence = evidence or FIXED_EVIDENCE.get(code, "")
     positions = positions_label(query)
     if code in ("low_structural_confidence", "disordered_region"):
-        message = structure_stop_message(subject, structure, positions, p, p_lower, alpha, evidence, floor)
+        message = structure_stop_message(subject, structure, positions, p, p_lower, alpha, evidence, floor, calibration_id)
     elif code == "no_site_above_threshold":
-        message = site_stop_message(alpha, evidence)
+        message = site_stop_message(alpha, evidence, calibration_id)
     else:
         message = other_stop_message(code, subject, positions, evidence)
     if code == OUT_OF_DOMAIN:
