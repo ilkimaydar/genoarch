@@ -22,12 +22,12 @@ def flat(text: str) -> str:
     return re.sub(r"\s+", " ", text)
 
 
-BRANCH = "integration-r16-2026-12-25"  # the one constant that each integration round changes
+BRANCH = "integration-r17-2026-12-25"  # the one constant that each integration round changes
 BRANCH_NAME = re.compile(r"integration-r[0-9]+-2026-12-[0-9]+")
 GUIDES_THAT_NAME_THE_BRANCH = ("GETTING_STARTED.md", "PREVIEW_PAGES.md", "PRIVACY_DRAFT.md", "WHAT_IS_BUILT.md")
 
 
-def test_every_guide_that_names_a_branch_names_the_r16_integration_branch():
+def test_every_guide_that_names_a_branch_names_the_r17_integration_branch():
     """FIX10A (VER32A-002): the set of branch names in each guide equals the set that the guide must carry,
     so a name of any older round beside the current one fails."""
     for name in GUIDES_THAT_NAME_THE_BRANCH:
