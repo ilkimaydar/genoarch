@@ -8,7 +8,8 @@ extend to existing-compound and repurposing hypotheses from public data: retriev
 compounds, discovers no drugs and gives no clinical advice.
 
 **Only part of the first step exists today.** Step 1 ranks candidate diseases and genes from a patient's Human Phenotype Ontology
-(HPO) terms, in your browser, with a model confidence, an abstain flag, next-phenotype suggestions and gene hypotheses. Everything
+(HPO) terms, in your browser, with a model confidence, an abstain flag, the terms that would most change the ranking (a research
+hypothesis) and gene hypotheses. Everything
 else in this README is a written specification or a plan. The repository also holds tested library code for some of those items
 (listed under "How the code is organized today"); the website and the API do not use it, and it has not been run on real cases.
 The status table below says which is which, item by item.
