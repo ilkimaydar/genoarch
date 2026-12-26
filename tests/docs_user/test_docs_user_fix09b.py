@@ -99,10 +99,13 @@ def test_the_evidence_readme_says_it_ships_calibration_code_and_no_calibration_s
 
 
 def test_the_evidence_readme_says_that_mechanism_set_is_accepted_and_not_read_and_what_it_waits_for():
-    """VER29B-005: GeneContext accepts mechanism_set (U571) and the engine never reads it, where SB4 line 175 says S04 section 4.3 reads it."""
+    """VER29B-005: GeneContext accepts mechanism_set (U571) and the engine never reads it, where SB4 line 175 says S04 section 4.3 reads it.
+    FIX10A (VER32D-002): line 175 is row 3 of the table under the heading 'Conflicts with neighbouring specifications' of SB4, not a line of its
+    section 2 (Contract); the row names the table."""
     for module in ("criteria.py", "engine.py"):
         assert "mechanism_set" not in (PACKAGES / "genoarch_evidence" / "genoarch_evidence" / module).read_text(encoding="utf-8"), module
-    row = next(line for line in readme_of("genoarch_evidence").splitlines() if line.startswith("| SB4 section 2") and "mechanism_set" in line)
+    label = "| SB4, Conflicts with neighbouring specifications, row 3"
+    row = next(line for line in readme_of("genoarch_evidence").splitlines() if line.startswith(label) and "mechanism_set" in line)
     assert "S04 section 4.3 reads `mechanism_set`" in row and "does not read it" in row and "OWN05-287" in row and "UNVERIFIED" in row
 
 
