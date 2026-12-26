@@ -464,7 +464,9 @@ def test_the_faq_holds_the_questions_that_the_new_pages_and_labels_create():
 
 def test_the_privacy_draft_names_the_branch_and_the_new_data_flow_rows_and_each_names_files_that_exist():
     text = read("PRIVACY_DRAFT.md")
-    assert "`integration-r17-2026-12-25`" in text and "integration-r6" not in text
+    branch = "integration-r17-2026-12-25"  # test_docs_user_int11.py holds the one constant per round and compares the dated names of every guide
+    assert f"`{branch}`" in text
+    assert set(re.findall(r"integration-r[0-9]+", text)) == {branch.split("-2026")[0]}, "no older round beside the current one, dated or not"
     rows = [ln for ln in text.split("\n") if ln.startswith("| ")]
     for lead in (
         "The five preview pages: network requests",
