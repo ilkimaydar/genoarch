@@ -209,11 +209,14 @@ def _git(*args: str):
 
 def test_f17_the_guide_names_the_branch_and_a_commit_that_is_in_this_history():
     """DOC02 (2026-12-25) moved the pin from the r8 branch to the r13 branch; INT11 moved it to the r14 branch; INT13 moved it to the r15 branch; INT14 moved it
-    to the r16 branch. The guide names the integration tip it was written against and the commit under it. The test checks that both are in this history,
-    that the packages folder holds the number of packages the guide states, and that the commit count holds."""
+    to the r16 branch. FIX10A (VER32A-001, VER32D-005) reworded the sentence: it no longer calls the named commit the tip (a tip moves with every later commit)
+    and states only what stays true above it. The guide names the merge commit it was written against and the commit under it. The test checks that both are
+    in this history, that the first is a merge commit and the seventh merge above the second, that the packages folder holds the number of packages the guide
+    states, and that the commit count holds."""
     text = flat(read("GETTING_STARTED.md"))
-    m = re.search(r"on the branch `(integration-r16-2026-12-25)`\. The tip of that branch was ([0-9a-f]{40}) when this guide was written\. "
-                  r"The branch holds (\d+) packages and is built on the commit ([0-9a-f]{40}), which is (\d+) commits below that tip\.", text)
+    m = re.search(r"on the branch `(integration-r16-2026-12-25)`\. The guide was written against the merge commit ([0-9a-f]{40}), "
+                  r"the last of the seven merges of this round\. The branch holds (\d+) packages and is built on the commit ([0-9a-f]{40}), "
+                  r"which is (\d+) commits below that merge commit\.", text)
     assert m, text[:900]
     assert "A guide cannot hold the hash of the commit that contains it" in text
     folders = [p for p in (ROOT / "packages").iterdir() if p.is_dir() and not p.name.startswith((".", "_"))]
@@ -225,6 +228,12 @@ def test_f17_the_guide_names_the_branch_and_a_commit_that_is_in_this_history():
         assert probe.returncode == 0, f"the commit {sha} named in the guide is not an ancestor of this checkout"
     count = _git("rev-list", "--count", f"{m.group(4)}..{m.group(2)}")
     assert count.returncode == 0 and count.stdout.strip() == m.group(5), (count.stdout, m.group(5))
+    parents = _git("rev-list", "--parents", "-n", "1", m.group(2))
+    assert len(parents.stdout.split()) == 3, f"the commit {m.group(2)} named in the guide is not a merge commit (two parents)"
+    merges = _git("rev-list", "--merges", "--count", f"{m.group(4)}..{m.group(2)}")
+    assert merges.returncode == 0 and merges.stdout.strip() == "7", (
+        f"the guide says the named commit is the last of seven merges; git counts {merges.stdout.strip()}"
+    )
 
 
 def test_f17_the_sentence_about_the_older_public_page_matches_the_state_of_record_row():
