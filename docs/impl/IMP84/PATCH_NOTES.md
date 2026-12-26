@@ -174,7 +174,7 @@ def test_the_conftest_refuses_connections():
   accepts without that reading, so it waits for the answer.
 * VER12-013 (4g rows lack `as_of` and `asserted_by_ref`; citation token rule against the public forms): the adapter option of the finding exists in
   `genoarch_evidence_ext` (`review.s04_items`, tested by `test_hand_off_items_pass_the_entered_item_screen`). Interface theme TH18 (IFC01-S04UEVID, the `user_evidence`
-  shape of S04) names option (a), an adapter, as its recommended default, and it is not in the accepted list of OWN05-084. What stays open is the spec edit of the
+  shape of S04) names option (a), an adapter, as its recommended default, and it is not in the list of themes that OWN05-084 asks the owner to accept at their IFC04 defaults. What stays open is the spec edit of the
   `user_evidence` shape (section 2 above), which is not a code change.
 
 ## 6. Words that this branch coined without a spec value (UNVERIFIED)

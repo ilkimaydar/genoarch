@@ -145,7 +145,7 @@ the wording of every legal-facing text, the default relatedness classes, the nul
 the symmetric form of the similarity are not read or not checked here. Each is written as UNVERIFIED where it appears. The minimum null size of 100 profiles
 (`MIN_NULL_SIZE`; below it the match worksheet abstains with `null_too_small`, VER22-032) is an IMP87 pick that the specification does not give (UNVERIFIED). So is the shape of an ethics reference (VER22-033: letters, digits and `. _ / -`, at most
 64 characters, no space; real formats differ by institution). The words that go with these two picks are picks too (UNVERIFIED). `null_too_small` and the refusal code `ethics_ref_not_a_reference` are in no specification;
-OWN05-345 holds the owner's answer. The next-step token `larger_null` is in no specification; a note of register row OWN05-345 (column v4_note) lists it beside `null_too_small`.
+OWN05-345 holds the open owner question about them and the default taken (they stand as picked); the row is still open. The next-step token `larger_null` is in no specification; a note of register row OWN05-345 (column v4_note) lists it beside `null_too_small`.
 
 ## What this does not do
 
