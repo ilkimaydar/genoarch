@@ -28,6 +28,17 @@ HARNESS = ROOT / "tests" / "js" / "si1_harness.mjs"
 BOARD_DATA = WEB / "js" / "board_data.js"
 PLANNING_DIR = os.environ.get("GENOARCH_PLANNING_DIR", "")
 
+# Accepted departures of the label test (VER33E-001), recorded in the way make_si1_pages.py records HELD and CHANGED rows. Each key is (page, string path, first 70 characters of the
+# text); the value is (the scope-guard row and the commit that worded the text, the reason). The wording follows the scope guard and the SI1 wireframe keeps the older wording, so
+# the label is not in the wireframe that its source names. The label test fails for every other missing label, and for a departure that is obsolete (the text is now in the
+# wireframe, or is no longer in the page data). Whether the owner would rather change the wireframe (and drop these) is an owner question: see FIX12B-O01 in the owner additions.
+_OLDER = "the wording follows the scope guard; the wireframe evidence_drawer keeps the older wording"
+LABEL_DEPARTURES = {
+    ("si1_evidence.html", "sections[0].blocks[0].blocks[3]", "With the case's own paper in the index (inflated by source-publication"): ("SCOPE03-001, commit 672d057", _OLDER),
+    ("si1_evidence.html", "sections[0].blocks[0].blocks[4]", "The count 1,856 is 0.9692 of 1,915, rounded; both bin figures come fro"): ("SCOPE03-001, commit 672d057", _OLDER),
+    ("si1_evidence.html", "sections[2].blocks[1].items[0].text", "Research prioritisation of candidate diseases and genes for undiagnose"): ("SCOPE03-012, commit af4cc02", _OLDER),
+}
+
 
 def _load(path: Path, name: str):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -318,7 +329,17 @@ def test_labels_are_found_in_the_spec_or_the_named_wireframe(page, validated):
         pattern = re.sub(r"\\\{[^}]*\\\}", ".+?", re.escape(flat(s["text"])))
         if not re.search(pattern, hay):
             missing.append((s["path"], s["text"][:70], s["source"]))
-    assert missing == []
+    accepted = {k[1:] for k in LABEL_DEPARTURES if k[0] == page.name}
+    assert [m for m in missing if m[:2] not in accepted] == []
+    assert sorted(accepted - {m[:2] for m in missing}) == [], "obsolete departure: the text is now in the wireframe or is no longer in the page data"
+
+
+def test_every_recorded_label_departure_is_a_wireframe_string_of_its_page_with_a_row_and_a_reason(validated):
+    for (page, path, start), (row, reason) in LABEL_DEPARTURES.items():
+        strings = validated[page.removeprefix("si1_").removesuffix(".html")]["strings"]
+        found = [s for s in strings if s["path"] == path and s["text"][:70] == start]
+        assert len(found) == 1 and found[0]["source"].startswith("SI1 wireframe"), (page, path)
+        assert re.fullmatch(r"SCOPE03-\d{3}, commit [0-9a-f]{7}", row) and len(reason) > 20, (page, path)
 
 
 # ------------------------------------------------------------------ nothing personal, nothing remote, no workspace path (identifier hygiene)

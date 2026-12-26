@@ -25,7 +25,9 @@ word for word.
 ## Rules every screen follows
 
 * Each visible string has a source: a register row (`SI1-Mnnn`), a section of the spec, a label of one of the six wireframes, or one of seven fixed preview sentences in the
-  core. With `GENOARCH_PLANNING_DIR` set to the folder that holds `stages/`, the static test finds every label in the spec or in the named wireframe.
+  core. With `GENOARCH_PLANNING_DIR` set to the folder that holds `stages/`, the static test finds every label in the spec or in the named wireframe, except the departures recorded
+  in `LABEL_DEPARTURES` of `tests/core/test_si1_core_static.py` (three strings of the evidence screen, SCOPE03-001 and SCOPE03-012: the wording follows the scope guard and the wireframe
+  keeps the older wording); the test fails for any other missing label and for a recorded departure that is no longer needed.
 * The renderer itself writes a few words that are in none of those: "Register message ... word for word", "Filled values (SYNTHETIC): ...", "(not connected)", "Skip to content",
   "On this page", "Loaded. ...", and the page title suffix "(preview) - Genoarch". They describe the page, not the case.
 * Binding acts (accept terms, attest) are inert buttons; no script ticks a box, picks a choice (one declared default: the as-of mode, latest releases) or presses a button.
