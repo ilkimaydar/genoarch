@@ -88,3 +88,34 @@ def test_the_evidence_readme_says_that_mechanism_set_is_accepted_and_not_read_an
         assert "mechanism_set" not in (PACKAGES / "genoarch_evidence" / "genoarch_evidence" / module).read_text(encoding="utf-8"), module
     row = next(line for line in readme_of("genoarch_evidence").splitlines() if line.startswith("| SB4 section 2") and "mechanism_set" in line)
     assert "S04 section 4.3 reads `mechanism_set`" in row and "does not read it" in row and "OWN05-287" in row and "UNVERIFIED" in row
+
+
+README_ROW = re.compile(r"^\| `packages/(genoarch_[a-z0-9_]+)` \|(.*)\|$", re.M)
+README_TEXT = (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+def genoarch_imports(package: str) -> set[str]:
+    return {name for name in imported_top_level_modules(package) if name.startswith("genoarch_") and name != package}
+
+
+def named_imports(row: str):
+    clause = re.search(r"imports ((?:`genoarch_\w+`(?:, | and )?)+)", row)
+    return set(re.findall(r"genoarch_\w+", clause.group(1))) if clause else None
+
+
+# Packages that gained a row of docs/ARCHITECTURE.md (the table says it names a first set only) and of the README.md package list in FIX09B.
+ARCHITECTURE_ROWS_ADDED = ("genoarch_dossier_core_ext",)
+README_ROWS_ADDED = ("genoarch_dossier_core_ext",)
+
+
+def test_a_package_row_added_by_fix09b_exists_and_its_import_clause_equals_an_ast_scan():
+    """VER29C-004: the IMP71 proposals (an ARCHITECTURE row and a README line for genoarch_dossier_core_ext) were hidden by the digest class INFO."""
+    architecture = dict(ROW.findall(ARCHITECTURE))
+    for package in ARCHITECTURE_ROWS_ADDED:
+        assert package in architecture, f"docs/ARCHITECTURE.md has no row for {package}"
+        assert named_imports(architecture[package]) == genoarch_imports(package), package
+        assert claimed_third_party(architecture[package]) == third_party_imports(package), package
+    readme = dict(README_ROW.findall(README_TEXT))
+    for package in README_ROWS_ADDED:
+        assert package in readme, f"README.md has no row for {package}"
+        assert named_imports(readme[package]) in (None, genoarch_imports(package)), package
