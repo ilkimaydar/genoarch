@@ -1,6 +1,7 @@
-"""VER16: a validation error must not echo the value that failed (convention of the sibling packages: hide_input_in_errors).
+"""VER16: the printed error (str, repr) of a validation error must not repeat the value that failed (sibling packages: hide_input_in_errors).
 
-A variant string or a record id that fails validation would otherwise be copied into the exception text and from there into logs.
+A variant string or a record id that fails validation would otherwise be copied into the exception text and from there into logs. The flag hides the printed
+error only: errors() and json() keep the typed value (VER33C-006), so a caller that serialises either must drop it. The test below reads str(err).
 """
 
 from __future__ import annotations
