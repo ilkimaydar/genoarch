@@ -91,7 +91,7 @@
    },
    {
     "key": "rate",
-    "name": "Rate of 0.9 to 1.0 confidence answers that were right",
+    "name": "Rate of 0.9 to 1.0 confidence answers that were right, with the case's own paper in the index (inflated by source-publication overlap)",
     "value": "1,856 of 1,915",
     "label": "reported",
     "prov": "ledger:S01"
@@ -176,12 +176,12 @@
       },
       {
        "type": "text",
-       "text": "Of 1,915 past test cases where the tool showed 0.9 to 1.0 confidence, the top-ranked disease was the right one in 1,856. These were solved, published cases. For undiagnosed cases the rate is expected to be lower.",
+       "text": "With the case's own paper in the index (inflated by source-publication overlap), the top-ranked disease was the right one in 1,856 of 1,915 past test cases where the tool showed 0.9 to 1.0 confidence. These were solved, published cases. With that paper withheld (strict leave-publication-out, provisional), disease top-1 is 0.232 (95% CI 0.175 to 0.284) and mean top-1 confidence is 0.318. For undiagnosed cases the rate is expected to be lower.",
        "source": "SI1 wireframe evidence_drawer"
       },
       {
        "type": "text",
-       "text": "The count 1,856 is 0.9692 of 1,915, rounded; both bin figures come from the published reliability table of the Step 1 app.",
+       "text": "The count 1,856 is 0.9692 of 1,915, rounded; both bin figures come from the published reliability table of the Step 1 app, which was measured with the case's own paper in the index (inflated by source-publication overlap).",
        "source": "SI1 wireframe evidence_drawer",
        "cls": "note"
       },

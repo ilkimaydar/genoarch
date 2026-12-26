@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import path from "node:path";
 import fs from "node:fs";
+import vm from "node:vm";
 import { JSDOM, root, bootPage, canaryTour } from "./si1_harness.mjs";
 
 const require = createRequire(import.meta.url);
@@ -151,3 +152,37 @@ maybe("auto start-up and missing data", async () => {
   assert.equal(b.doc.getElementById("s1-body").textContent, Core.PREVIEW.start_failed);
   b.close();
 });
+
+// SCOPE03-001 (P2): the figure 1,856 of 1,915 was measured with the case's own paper in the index. Wherever the screen prints it (the numbers row, the sentence and its note), the overlap label stands with it,
+// and the sentence carries the strict leave-publication-out pair (README 183, 190 to 191: disease top-1 0.232, 0.175 to 0.284, mean top-1 confidence 0.318). Both the source JSON and the generated page data are read.
+const OVERLAP = "with the case's own paper in the index (inflated by source-publication overlap)";
+function pageData() {
+  const ctx = vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.join(root, "web", "js", "si1_evidence_data.js"), "utf8"), ctx);
+  return ctx.GenoarchSi1Data.evidence;
+}
+function textsWith(node, needle, out = []) {
+  if (Array.isArray(node)) node.forEach((x) => textsWith(x, needle, out));
+  else if (node && typeof node === "object") {
+    if (typeof node.text === "string" && node.text.includes(needle)) out.push(node.text);
+    Object.values(node).forEach((x) => textsWith(x, needle, out));
+  }
+  return out;
+}
+
+test("the 1,856 of 1,915 figure always carries its overlap label, and the sentence the strict pair beside it (SCOPE03-001)", () => {
+  for (const [which, data] of [["source json", SRC], ["page data", pageData()]]) {
+    const rate = data.extra.numbers.find((n) => n.key === "rate");
+    assert.equal(rate.value, "1,856 of 1,915", which);
+    assert.ok(rate.name.toLowerCase().includes(OVERLAP), which + ": numbers row name");
+    const texts = textsWith(data.sections, "1,856");
+    assert.equal(texts.length, 2, which + ": the sentence and its note are the only prose places of the figure");
+    for (const t of texts) assert.ok(t.toLowerCase().includes(OVERLAP), which + ": " + t.slice(0, 60));
+    const sentence = texts.find((t) => t.includes("1,915 past test cases"));
+    assert.ok(sentence, which + ": the sentence");
+    for (const needle of ["strict leave-publication-out, provisional", "disease top-1 is 0.232 (95% CI 0.175 to 0.284)", "mean top-1 confidence is 0.318"]) assert.ok(sentence.includes(needle), which + ": " + needle);
+    assert.ok(sentence.indexOf("1,856") < sentence.indexOf("0.232"), which + ": the strict pair follows the figure in the same sentence group");
+    assert.ok(sentence.includes("For undiagnosed cases the rate is expected to be lower."), which);
+  }
+});
+
