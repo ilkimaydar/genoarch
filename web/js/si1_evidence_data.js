@@ -55,7 +55,7 @@
       "Provenance id"
     ],
     "label_words": {
-      "calibrated": "calibrated, on average over test cases",
+      "calibrated": "model confidence, fitted on solved cases; over-confident with the case's own paper withheld",
       "computed": "computed from other numbers here",
       "reported": "reported by the method card, solved cases only"
     },
@@ -590,7 +590,7 @@
                 "source": "SI1 wireframe evidence_drawer"
               },
               "text": {
-                "text": "Research prioritisation of candidate diseases and genes for undiagnosed cases from a set of HPO phenotype terms, with calibrated uncertainty",
+                "text": "Research prioritisation of candidate diseases and genes for undiagnosed cases from a set of HPO phenotype terms, with a model confidence, the terms that would most change the ranking and gene-association hypotheses.",
                 "source": "SI1 wireframe evidence_drawer"
               }
             },
