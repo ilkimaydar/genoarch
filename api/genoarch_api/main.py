@@ -57,8 +57,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Genoarch API",
     version=ENGINE_VERSION,
-    description="HPO-based disease and gene ranking with a model confidence, next-best-phenotype suggestions and "
-                "gene-association hypotheses. " + RESEARCH_USE_ONLY,
+    description="HPO-based disease and gene ranking with a model confidence, the terms that would most change the ranking "
+                "(a research hypothesis) and gene-association hypotheses. " + RESEARCH_USE_ONLY,
     lifespan=lifespan,
     docs_url="/docs",
     redoc_url="/redoc",

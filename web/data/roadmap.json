@@ -22,7 +22,7 @@
   "phases": [
     {"id": "foundation", "label": "Foundation"},
     {"id": "A", "label": "Phase A: diagnosis"},
-    {"id": "B", "label": "Phase B: drug-discovery planning"},
+    {"id": "B", "label": "Phase B: existing-compound and repurposing hypotheses (planning from public data)"},
     {"id": "layer", "label": "Layer: cross-cutting"}
   ],
   "substeps": {"built": 1, "note": "The register also lists sub-steps (for example 1a to 1d under Step 1). One is built: candidate ranking (1c). The others are specified or proposed in the planning files, and their status is not repeated here."},

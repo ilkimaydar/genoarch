@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import path from "node:path";
 import fs from "node:fs";
+import vm from "node:vm";
 import { JSDOM, root, bootPage, canaryTour } from "./si1_harness.mjs";
 
 const require = createRequire(import.meta.url);
@@ -35,7 +36,7 @@ test("a missing or unknown label never falls back to calibrated (SI1 section 5 i
     assert.equal(r.shown, false, String(label));
     assert.ok(!/calibrated/i.test(r.label + r.value), String(label));
   }
-  assert.equal(Ev.resolveNumber(N({ label: "calibrated" }), IDS, WORDS).label, "calibrated, on average over test cases");
+  assert.equal(Ev.resolveNumber(N({ label: "calibrated" }), IDS, WORDS).label, "model confidence, fitted on solved cases; over-confident with the case's own paper withheld");
 });
 
 test("term counts are computed from the lists, and an unflagged term counts as not matched", () => {
@@ -65,7 +66,7 @@ maybe("the page opens with the drawer open; its numbers table shows the withheld
   const rows = [...doc.querySelectorAll("#s1-tbl-numbers tbody tr")];
   assert.equal(rows.length, 6);
   const cells = (r) => [...r.children].map((c) => c.textContent);
-  assert.deepEqual(cells(rows[0]), ["Confidence in the top-ranked disease", "0.91", "calibrated, on average over test cases", "prov_event:1842"]);
+  assert.deepEqual(cells(rows[0]), ["Confidence in the top-ranked disease", "0.91", "model confidence, fitted on solved cases; over-confident with the case's own paper withheld", "prov_event:1842"]);
   assert.deepEqual(cells(rows[5]), ["Disease annotation frequency (example row)", "not shown", "withheld", "no provenance id"]);
   assert.equal(rows[5].getAttribute("data-shown"), "false");
   assert.equal(doc.getElementById("s1-withheld-reason").textContent, "No resolvable provenance. Every number must trace to a dated source.");
@@ -151,3 +152,60 @@ maybe("auto start-up and missing data", async () => {
   assert.equal(b.doc.getElementById("s1-body").textContent, Core.PREVIEW.start_failed);
   b.close();
 });
+
+// SCOPE03-001 (P2): the figure 1,856 of 1,915 was measured with the case's own paper in the index. Wherever the screen prints it (the numbers row, the sentence and its note), the overlap label stands with it,
+// and the sentence carries the strict leave-publication-out pair (README 183, 190 to 191: disease top-1 0.232, 0.175 to 0.284, mean top-1 confidence 0.318). Both the source JSON and the generated page data are read.
+const OVERLAP = "with the case's own paper in the index (inflated by source-publication overlap)";
+function pageData() {
+  const ctx = vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.join(root, "web", "js", "si1_evidence_data.js"), "utf8"), ctx);
+  return ctx.GenoarchSi1Data.evidence;
+}
+function textsWith(node, needle, out = []) {
+  if (Array.isArray(node)) node.forEach((x) => textsWith(x, needle, out));
+  else if (node && typeof node === "object") {
+    if (typeof node.text === "string" && node.text.includes(needle)) out.push(node.text);
+    Object.values(node).forEach((x) => textsWith(x, needle, out));
+  }
+  return out;
+}
+
+test("the 1,856 of 1,915 figure always carries its overlap label, and the sentence the strict pair beside it (SCOPE03-001)", () => {
+  for (const [which, data] of [["source json", SRC], ["page data", pageData()]]) {
+    const rate = data.extra.numbers.find((n) => n.key === "rate");
+    assert.equal(rate.value, "1,856 of 1,915", which);
+    assert.ok(rate.name.toLowerCase().includes(OVERLAP), which + ": numbers row name");
+    const texts = textsWith(data.sections, "1,856");
+    assert.equal(texts.length, 2, which + ": the sentence and its note are the only prose places of the figure");
+    for (const t of texts) assert.ok(t.toLowerCase().includes(OVERLAP), which + ": " + t.slice(0, 60));
+    const sentence = texts.find((t) => t.includes("1,915 past test cases"));
+    assert.ok(sentence, which + ": the sentence");
+    for (const needle of ["strict leave-publication-out, provisional", "disease top-1 is 0.232 (95% CI 0.175 to 0.284)", "mean top-1 confidence is 0.318"]) assert.ok(sentence.includes(needle), which + ": " + needle);
+    assert.ok(sentence.indexOf("1,856") < sentence.indexOf("0.232"), which + ": the strict pair follows the figure in the same sentence group");
+    assert.ok(sentence.includes("For undiagnosed cases the rate is expected to be lower."), which);
+  }
+});
+
+// SCOPE03-012 (P3): the shipped method card (core/genoarch_core/method_card.py, intended_use) says a model confidence, and the strict run shows over-confidence (README 190 to 191); this screen
+// no longer calls the confidence calibrated, neither in the label word of the numbers table nor in the intended-use line, which is the card's own text.
+function cardIntendedUse() {
+  const src = fs.readFileSync(path.join(root, "core", "genoarch_core", "method_card.py"), "utf8");
+  const m = src.match(/"intended_use":\s*((?:"[^"\n]*"\s*)+),/);
+  assert.ok(m, "intended_use not found in method_card.py");
+  return [...m[1].matchAll(/"([^"\n]*)"/g)].map((x) => x[1]).join("");
+}
+
+test("the confidence is not called calibrated on this screen: the label word and the intended-use line follow the method card (SCOPE03-012)", () => {
+  const card = cardIntendedUse();
+  assert.ok(card.includes("with a model confidence, the terms that would most change the ranking and gene-association hypotheses."), card);
+  for (const [which, data] of [["source json", SRC], ["page data", pageData()]]) {
+    const word = data.extra.label_words.calibrated;
+    assert.equal(word, "model confidence, fitted on solved cases; over-confident with the case's own paper withheld", which);
+    assert.ok(!/calibrated/i.test(word), which);
+    assert.deepEqual(textsWith(data.sections, "Research prioritisation"), [card], which + ": intended use equals the method card");
+    assert.equal(textsWith(data.sections, "calibrated").length, 0, which + ": no visible section text calls anything calibrated");
+    assert.equal(data.extra.numbers[0].key, "confidence", which);
+    assert.equal(data.extra.numbers[0].label, "calibrated", which + ": the label key stays an identifier");
+  }
+});
+

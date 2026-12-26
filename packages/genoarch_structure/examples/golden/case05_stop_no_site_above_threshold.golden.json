@@ -3,7 +3,7 @@
     "gate": {
       "answered": false,
       "detail_code": "no_site_above_threshold",
-      "message": "No binding site reached the calibrated threshold for your error budget (0.90). Detected pockets are shown as candidates only and are not passed on. A missing pocket is not evidence that none exists: the best detector setting in the LIGYSIS benchmark found about 60% of known sites within its top N+2 guesses, and cryptic pockets are invisible in one static structure. What would resolve it: a ligand-bound structure of a close homologue; an ensemble or molecular-dynamics study of this region; functional evidence on the site itself; reanalysis after later PDB releases. Research use only; not clinical advice.",
+      "message": "No binding site reached the calibrated threshold for your error budget (0.90). Detected pockets are shown as candidates only and are not passed on. A missing pocket is not evidence that none exists: the best detector setting in the LIGYSIS benchmark found about 60% of known sites within its top N+2 guesses (a third-party figure, UNVERIFIED here), and cryptic pockets are invisible in one static structure. What would resolve it: a ligand-bound structure of a close homologue; an ensemble or molecular-dynamics study of this region; functional evidence on the site itself; reanalysis after later PDB releases. Research use only; not clinical advice.",
       "next_evidence": [
         {
           "detail": "a ligand-bound homologue structure covering the region around residue 33",

@@ -82,7 +82,7 @@ Each choice lives in one place: `decisions.Settings` (a frozen dataclass). One t
 | D-SF5-1 chain files | option a: non-commercial research behind a profile switch; UCSC terms are UNVERIFIED (fixtures only) | `operator_profile` |
 | D-SF5-2 class U | stays U until a person records class, date and evidence | `licence.reconcile` rule |
 | D-SF5-3 mirrors | classes A and B only | `mirror_classes` |
-| D-SF5-4 row-date gate | 0.98 recall and precision | `row_date_gate` (recorded, not yet consumed) |
+| D-SF5-4 row-date gate | target 0.98 recall and precision (not measured here) | `row_date_gate` (recorded, not yet consumed) |
 | D-SF5-5 interfaces | exact, approximate, refused with adapters; RO-Crate 1.3 and run crate 0.6 | `adapters` |
 | D-SF5-6 CAid | no lookups for patient-derived variants | `caid_lookup_patient_variants` |
 | D-SF6-2 credits | quota units, no purchase rail | `credits_are_quota_units` (recorded, not yet consumed) |

@@ -8,7 +8,8 @@ extend to existing-compound and repurposing hypotheses from public data: retriev
 compounds, discovers no drugs and gives no clinical advice.
 
 **Only part of the first step exists today.** Step 1 ranks candidate diseases and genes from a patient's Human Phenotype Ontology
-(HPO) terms, in your browser, with a model confidence, an abstain flag, next-phenotype suggestions and gene hypotheses. Everything
+(HPO) terms, in your browser, with a model confidence, an abstain flag, the terms that would most change the ranking (a research
+hypothesis) and gene hypotheses. Everything
 else in this README is a written specification or a plan. The repository also holds tested library code for some of those items
 (listed under "How the code is organized today"); the website and the API do not use it, and it has not been run on real cases.
 The status table below says which is which, item by item.
@@ -46,20 +47,20 @@ Only part of Step 1 exists today in the released site. Three more items have a p
 | 6 | Mechanism and functional evidence | Phase A: diagnosis | Specified | R1 | S06 (13 tasks) |  |
 | 7 | Multi-omics corroboration | Phase A: diagnosis | Specified | R2 | S07 (17 tasks) |  |
 | 8 | Unsolved-case routing | Phase A: diagnosis | Specified | R1 | S08 (14 tasks) |  |
-| 9 | Target assessment | Phase B: drug-discovery planning | Specified | R1 | S09 (14 tasks) |  |
-| 10 | Structure and binding site | Phase B: drug-discovery planning | Preview built (structure viewer) | R2 | S10 (16 tasks) | A structure viewer page is built and tested on a local branch with fixture data; it is not deployed. The rest of the specification is not built. |
-| 11 | Compound and repurposing retrieval | Phase B: drug-discovery planning | Specified | R1 | S11 (15 tasks) |  |
-| 12 | Virtual screening and affinity estimation | Phase B: drug-discovery planning | Specified | R2 | S12 (11 tasks) |  |
-| 13 | Perturbation and simulation screens | Phase B: drug-discovery planning | Specified | R2 | S13 (16 tasks) |  |
-| 14 | Safety and liability screen | Phase B: drug-discovery planning | Specified | R1 | S14 (17 tasks) |  |
-| 15 | Translation package | Phase B: drug-discovery planning | Specified | R1 | S15 (19 tasks) |  |
+| 9 | Target assessment | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R1 | S09 (14 tasks) |  |
+| 10 | Structure and binding site | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Preview built (structure viewer) | R2 | S10 (16 tasks) | A structure viewer page is built and tested on a local branch with fixture data; it is not deployed. The rest of the specification is not built. |
+| 11 | Compound and repurposing retrieval | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R1 | S11 (15 tasks) |  |
+| 12 | Virtual screening and affinity estimation | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R2 | S12 (11 tasks) |  |
+| 13 | Perturbation and simulation screens | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R2 | S13 (16 tasks) |  |
+| 14 | Safety and liability screen | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R1 | S14 (17 tasks) |  |
+| 15 | Translation package | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R1 | S15 (19 tasks) |  |
 | 16 | Pedigree construction and segregation analysis | Phase A: diagnosis | Specified | R1 | S16 (17 tasks) |  |
 | 17 | Research findings report | Phase A: diagnosis | Specified | R1 | S17 (15 tasks) |  |
-| 18 | Genetic-medicine feasibility screen | Phase B: drug-discovery planning | Specified | R2 | S18 (14 tasks) |  |
+| 18 | Genetic-medicine feasibility screen | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R2 | S18 (14 tasks) |  |
 | 19 | Case intake and completeness triage | Phase A: diagnosis | Preview built (intake page triage) | R2 | S19 (17 tasks) | The 17 tasks include one optional task. The completeness triage on the intake page is built and tested on a local branch and is not deployed; the rest of the specification is not built. |
 | 20 | Structural variant and copy-number analysis | Phase A: diagnosis | Specified | R2 | S20 (16 tasks) |  |
-| 21 | Indication and unmet-need landscape | Phase B: drug-discovery planning | Specified | R2 | S21 (14 tasks) |  |
-| 22 | Small-population trial-design options | Phase B: drug-discovery planning | Specified | Later | S22 (15 tasks) |  |
+| 21 | Indication and unmet-need landscape | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R2 | S21 (14 tasks) |  |
+| 22 | Small-population trial-design options | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | Later | S22 (15 tasks) |  |
 
 ### Layers (L1 to L11)
 
@@ -104,7 +105,7 @@ The same table, with filters by phase and status, is on the [Roadmap page](https
   phenotype ranking (Step 1), variant ingestion and quality control, annotation and inheritance filtering, pathogenicity,
   phenotype-genotype reconciliation, mechanism and functional evidence, multi-omics, structural variants, pedigrees and
   segregation, unsolved-case routing, case intake triage and a research findings report (Steps 1 to 8, 16, 17, 19 and 20).
-* **Drug-discovery planning side (Phase B).** From a candidate gene and mechanism to a planning package built from public data:
+* **Existing-compound and repurposing side (Phase B).** From a candidate gene and mechanism to a planning package built from public data:
   target assessment, structure and binding site, compound and repurposing retrieval, virtual screening and affinity estimates,
   perturbation screens, safety and liability screens, a genetic-medicine feasibility screen, the indication and unmet-need
   landscape, options for small-population trial design and a translation package (Steps 9 to 15, 18, 21 and 22). These steps

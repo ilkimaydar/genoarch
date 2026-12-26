@@ -1,4 +1,5 @@
 """SCOPE02 wording tests (006, 007, 010, 011): the ranking table is named for what it does and the drug-discovery sentence says what is and is not planned.
+SCOPE03 residue tests (004): the old noun for the table is gone from the four places that kept it, and the route name stays an identifier.
 
 Each test fails on r6, where the table was named 'Phenotypes to examine next', the README said 'phenotypes worth examining next' and the scope sentence read
 'extend through computational drug-discovery planning'. The files read are the shipped ones: the pages and data under web/, the README and the docs
@@ -109,3 +110,30 @@ def test_011_the_about_page_extends_to_existing_compounds_and_refuses_design():
 
 def test_011_the_old_extension_wording_is_gone_from_every_shipped_file():
     assert hits(r"extend (?:through|into) computational drug-discovery planning") == []
+
+
+# ---- SCOPE03-004: the page description, the README summary, the API description and the method-view heading no longer say next-phenotype suggestions
+# (the generated roadmap row of step 1 and a few other files still do: tracker row FIX11A-T01; only the four places of the finding are held here)
+API_MAIN = ROOT / "api" / "genoarch_api" / "main.py"
+APP_JS = ROOT / "web" / "js" / "app.js"
+OLD_NOUN = re.compile(r"next(?:-best)?[- ]phenotype suggestions", re.I)
+NEW_NOUN = "the terms that would most change the ranking (a research hypothesis)"
+
+
+def test_004_the_old_noun_is_gone_from_the_four_places_and_the_new_words_stand():
+    html = re.sub(r"\s+", " ", INDEX.read_text(encoding="utf-8"))
+    meta = re.search(r'<meta name="description" content="([^"]*)"', html)
+    assert meta and f"with a model confidence, an abstain signal, {NEW_NOUN} and gene hypotheses." in meta.group(1)
+    summary = flat(README.read_text(encoding="utf-8").split("**Only part of the first step exists today.**", 1)[1].split("\n\n", 1)[0])
+    assert f"with a model confidence, an abstain flag, {NEW_NOUN} and gene hypotheses." in summary
+    api = re.sub(r'"\s+"', "", API_MAIN.read_text(encoding="utf-8"))  # joins the adjacent string literals of the description
+    assert "with a model confidence, the terms that would most change the ranking (a research hypothesis) and gene-association hypotheses." in api
+    js = APP_JS.read_text(encoding="utf-8")
+    assert "<h3>Terms that would most change the ranking</h3>" in js
+    for name, text in (("web/index.html", html), ("README.md summary", summary), ("api/genoarch_api/main.py", api), ("web/js/app.js", js)):
+        assert not OLD_NOUN.search(text), name
+
+
+def test_004_the_route_name_stays_an_identifier():
+    assert '@app.post("/next-phenotypes"' in API_MAIN.read_text(encoding="utf-8")
+
