@@ -177,7 +177,7 @@ class Decision(StrictModel):
 
 def _safe_id(model_id: object) -> str:
     """An id that is safe to put in a message: a registry-style token, else a fixed placeholder (an arbitrary string could be anything)."""
-    return model_id if isinstance(model_id, str) and _TOKEN.match(model_id) else "<invalid_id>"
+    return model_id if isinstance(model_id, str) and _TOKEN.fullmatch(model_id) else "<invalid_id>"
 
 
 def _action(action: ActionName, actor: Actor, provider: Optional[str] = None, target: Optional[str] = None) -> ResolveAction:
@@ -281,7 +281,7 @@ def _per_user_terms(entry: ModelEntry, spec: RuleSpec, op: OperatorProfile, ctx:
         return []
     return [_outcome(RuleCode.PER_USER_TERMS.value, Verdict.CONDITIONAL, ReasonCode.TERMS_REQUIRED, f"terms_required:{entry.id}:{terms}",
                      f"{entry.name} needs the end user to accept the passed-on terms ({terms}) first.",
-                     (_action(ActionName.ACCEPT_TERMS, Actor.USER, target=terms if _TOKEN.match(terms) else None),))]
+                     (_action(ActionName.ACCEPT_TERMS, Actor.USER, target=terms if _TOKEN.fullmatch(terms) else None),))]
 
 
 def _gate_owner_accept(entry: ModelEntry, spec: RuleSpec, op: OperatorProfile, ctx: EndUserContext) -> List[RuleOutcome]:
@@ -308,7 +308,7 @@ def _hai_def(entry: ModelEntry, spec: RuleSpec, op: OperatorProfile, ctx: EndUse
     decision = str(spec.params.get("decision", "hai_def_decision"))
     if ctx.call_mode == CallMode.PLATFORM_CALL and decision not in op.decisions:
         text = f"Serving {entry.name} to other users is Distribution under the HAI-DEF terms: the owner must accept them and decide the indemnity first."
-        target = decision if _TOKEN.match(decision) else None
+        target = decision if _TOKEN.fullmatch(decision) else None
         out.append(_outcome(rule, Verdict.NEEDS_HUMAN, ReasonCode.OWNER_DECISION_REQUIRED, f"owner_decision_required:{entry.id}:{decision}", text,
                             (_action(ActionName.OWNER_DECIDE, Actor.OWNER, target=target),)))
     if ctx.clinical_framing:

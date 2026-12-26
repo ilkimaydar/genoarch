@@ -16,7 +16,7 @@ from collections import Counter
 from collections.abc import Iterator, Sequence
 from typing import Annotated, Any, Literal, Optional
 
-from pydantic import Field, StrictInt, StringConstraints, ValidationError, model_validator
+from pydantic import Field, StrictInt, StringConstraints, ValidationError, field_validator, model_validator
 from pydantic_core import PydanticCustomError
 
 from ._types import SpecHash, StrictModel
@@ -93,6 +93,14 @@ class ImportReport(StrictModel):
     hpo_resource_version: Optional[VersionLabel]
     hpo_terms_checked_against_release: Literal[False] = False  # needs the F5 snapshot; only the id pattern is checked
     spec_hash: SpecHash
+
+    @field_validator("hpo_terms_checked_against_release", mode="before")
+    @classmethod
+    def _a_boolean_only(cls, value: object) -> object:
+        """Python reads 0 as False, so the Literal alone lets the integer 0 and the float 0.0 through; the exported schema refuses them."""
+        if not isinstance(value, bool):
+            raise ValueError("hpo_terms_checked_against_release is a boolean, not a number")
+        return value
 
 
 class ImportResult(StrictModel):
