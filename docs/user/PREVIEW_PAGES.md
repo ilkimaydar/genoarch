@@ -6,7 +6,7 @@ Genoarch is for research use only. It is not a medical device, and it gives no d
 
 ## Which pages this file covers
 
-Five pages sit in the `web/` folder of the branch `integration-r15-2026-12-25`. All five were added after the r6 integration. Two are linked from the menu of the Analyze page: the case board and the report viewer. The other three are the newest and are the "three new pages": the pedigree form editor, the curation workspace and the limits and unknowns view.
+Five pages sit in the `web/` folder of the branch `integration-r16-2026-12-25`. All five were added after the r6 integration. Two are linked from the menu of the Analyze page: the case board and the report viewer. The other three are the newest and are the "three new pages": the pedigree form editor, the curation workspace and the limits and unknowns view.
 No menu on any other page links to those three. You open them by the name of the file: `web/pedigree.html`, `web/curation.html` and `web/limits.html`. Each of the three carries a menu with a link back to the Analyze page.
 
 Seven more preview pages were added to `web/` after those five: `web/si1_gate.html`, `web/si1_evidence.html`, `web/si1_asof.html`, `web/si1_runs.html`, `web/si1_export.html`, `web/si1_account.html` and `web/si1_review.html`. Each shows one screen of the planned case-board design on SYNTHETIC example data, and each says in its title that it is a preview. No menu links to them, and each is connected to nothing. The table below does not copy their text, and nobody has opened them in a browser yet, so how they look and behave is UNVERIFIED.

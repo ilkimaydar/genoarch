@@ -5,7 +5,7 @@
 
 # Privacy notice (draft for counsel)
 
-Genoarch is a research-use-only tool. It is not a medical device. It works on terms from the Human Phenotype Ontology (HPO), a standard list of named clinical features. This draft covers the Step 1 Analyze page as it stands on the branch `integration-r15-2026-12-25`, plus the pages linked from its menu and the pedigree, curation and limits pages that no menu links to. It does not cover the public site as deployed today, which was older when the state of record was last read on 2026-12-24 (UNVERIFIED since then).
+Genoarch is a research-use-only tool. It is not a medical device. It works on terms from the Human Phenotype Ontology (HPO), a standard list of named clinical features. This draft covers the Step 1 Analyze page as it stands on the branch `integration-r16-2026-12-25`, plus the pages linked from its menu and the pedigree, curation and limits pages that no menu links to. It does not cover the public site as deployed today, which was older when the state of record was last read on 2026-12-24 (UNVERIFIED since then).
 Each row below says what the code does, and where the sentence comes from. Where a fact was not checked, the row says UNVERIFIED. Bases that start with UX01 or UX03 are review notes of the project that are kept outside this repository; they are not files that you can open here.
 
 ## 1. What the page does with what you enter
