@@ -154,7 +154,8 @@ maybe("auto start-up and missing data", async () => {
 });
 
 // SCOPE03-001 (P2): the figure 1,856 of 1,915 was measured with the case's own paper in the index. Wherever the screen prints it (the numbers row, the sentence and its note), the overlap label stands with it,
-// and the sentence carries the strict leave-publication-out pair (README 183, 190 to 191: disease top-1 0.232, 0.175 to 0.284, mean top-1 confidence 0.318). Both the source JSON and the generated page data are read.
+// and the sentence carries the strict leave-publication-out pair (the README row Disease top-1, strict column, and the README sentence that starts At the reported temperature: disease top-1 0.232,
+// 0.175 to 0.284, mean top-1 confidence 0.318). Both the source JSON and the generated page data are read. VER33D-002 (further down) reads the numbers from web/data/strict_evaluation.json and the README.
 const OVERLAP = "with the case's own paper in the index (inflated by source-publication overlap)";
 function pageData() {
   const ctx = vm.createContext({});
@@ -186,7 +187,25 @@ test("the 1,856 of 1,915 figure always carries its overlap label, and the senten
   }
 });
 
-// SCOPE03-012 (P3): the shipped method card (core/genoarch_core/method_card.py, intended_use) says a model confidence, and the strict run shows over-confidence (README 190 to 191); this screen
+// VER33D-002 (P3): the strict pair in the sentence is copied text. It is held to the platform's own values (web/data/strict_evaluation.json, default_config: disease_top1 estimate and ci95, mean_top1_confidence
+// estimate, each rounded to three decimals) and to the two places of the README that print it, so a refresh of the strict result or a change of the README figure turns this case red until the sentence follows.
+test("the strict pair in the evidence sentence equals strict_evaluation.json rounded to three decimals, and the README prints the same (VER33D-002)", () => {
+  const strict = JSON.parse(fs.readFileSync(path.join(root, "web", "data", "strict_evaluation.json"), "utf8")).default_config;
+  const [top1, low, high, conf] = [strict.disease_top1.estimate, ...strict.disease_top1.ci95, strict.mean_top1_confidence.estimate].map((x) => x.toFixed(3));
+  for (const [which, data] of [["source json", SRC], ["page data", pageData()]]) {
+    const sentence = textsWith(data.sections, "1,915 past test cases")[0];
+    assert.ok(sentence, which + ": the sentence");
+    assert.ok(sentence.includes(`disease top-1 is ${top1} (95% CI ${low} to ${high})`), which + ": disease top-1 and its interval");
+    assert.ok(sentence.includes(`mean top-1 confidence is ${conf}`), which + ": mean top-1 confidence");
+  }
+  const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+  const row = readme.split("\n").find((line) => line.startsWith("| Disease top-1 |"));
+  assert.ok(row && row.trimEnd().endsWith(`| ${top1} (${low}-${high}) |`), "README: the Disease top-1 row, strict column: " + row);
+  const flat = readme.replace(/\s+/g, " ");
+  assert.ok(flat.includes(`At the reported temperature the strict posteriors are over-confident (mean top-1 confidence ${conf} against disease top-1 accuracy ${top1})`), "README: the sentence that starts At the reported temperature");
+});
+
+// SCOPE03-012 (P3): the shipped method card (core/genoarch_core/method_card.py, intended_use) says a model confidence, and the strict run shows over-confidence (the README sentence that starts At the reported temperature); this screen
 // no longer calls the confidence calibrated, neither in the label word of the numbers table nor in the intended-use line, which is the card's own text.
 function cardIntendedUse() {
   const src = fs.readFileSync(path.join(root, "core", "genoarch_core", "method_card.py"), "utf8");
