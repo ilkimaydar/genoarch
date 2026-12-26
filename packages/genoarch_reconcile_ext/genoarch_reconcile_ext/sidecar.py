@@ -38,7 +38,7 @@ ATTRIBUTION = (
     "Human Phenotype Ontology consortium and Köhler 2014, as S05 section 3 names them; release date shown; files and relations not altered; "
     "licence terms UNVERIFIED"
 )
-_HPO = re.compile(r"^HP:\d{7}$")
+_HPO = re.compile(r"^HP:[0-9]{7}$")
 _DISEASE = re.compile(r"^(OMIM|ORPHA|DECIPHER):\d+$")
 
 
