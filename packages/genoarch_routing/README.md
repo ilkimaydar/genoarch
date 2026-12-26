@@ -162,6 +162,8 @@ Each integration shim stands in for a stage that has no package yet; each is a p
    Since VER13-009 `S08Input.case_id` must be a plain token (letters, digits, `_` and `-`, at most 64) with no personal-identifier shape, and a candidate of the
    routing state and a qualifying hit of 8e must have the shape of a gene symbol. `Candidate.gene_symbol` of the contract stays free so that the export gate can
    deny it with `identifier_detected` (S08 section 5 (i)); the 8d held-back list and the 8g reply fields do not yet check the shape.
+   Both limits, the gene symbol at most 31 characters and the case token at most 64, are this package's own picks, not specification values: they are UNVERIFIED,
+   and the owner row OWN05-345 holds the decision.
 3. The examples write HGVS genomic strings as `7:g.1000200G>A`, which `genoarch_interop.gate_hgvs` refuses (no accession); `check_hgvsg` accepts the A10 pattern or a keyed `NC_` string.
 4. `genoarch_gov` attestation scopes cover levels 1 and 2 only; SB7 proposes `repository_deposit`.
 5. The fixtures' `output_hash` values use Python `json.dumps`; this package hashes with the canonical JSON of `genoarch_schema`, so hashes differ and fields are compared.
