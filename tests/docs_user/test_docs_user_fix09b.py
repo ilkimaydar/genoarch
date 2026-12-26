@@ -168,3 +168,21 @@ def test_the_mito_validity_ext_readme_snippet_runs_as_written_from_the_repositor
     assert done.returncode == 0 and done.stderr == b"", done.stderr
     lines = done.stdout.decode("utf-8").splitlines()
     assert lines[0].startswith("('HOLD', 'state CONFLICT") and "'NC_012920.1:m.3243A>G'" in lines[1] and lines[2] == "none", lines
+
+
+def test_the_refdata_runtime_ext_readme_lists_every_placeholder_word_of_texts_py_as_a_pick_that_is_unverified():
+    """VER29A-007: the words that stand in a message for a value that fails its shape are in no specification or register row; the README lists them."""
+    tree = ast.parse((PACKAGES / "genoarch_refdata_runtime_ext" / "genoarch_refdata_runtime_ext" / "texts.py").read_text(encoding="utf-8"))
+    words = sorted(
+        node.value.value
+        for node in tree.body
+        if isinstance(node, ast.Assign)
+        and isinstance(node.value, ast.Constant)
+        and isinstance(node.value.value, str)
+        and re.fullmatch(r"\(not an? [a-z ]+\)", node.value.value)
+    )
+    assert words == ["(not a date)", "(not a digest)", "(not a release id)", "(not a resource id)"]
+    text = readme_of("genoarch_refdata_runtime_ext")
+    section = " ".join(text.split("\n## UNVERIFIED", 1)[1].split("\n## ", 1)[0].split())
+    assert all(f"`{word}`" in section for word in words), section
+    assert "picks of this package" in section and "no specification or register row" in section
