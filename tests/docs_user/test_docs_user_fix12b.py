@@ -4,6 +4,7 @@
    its four named tables wherever a key stands on its line; this file counts the codes of the page script by a second method that names no table (every
    E_, W_ or I_ name outside a comment), so a code that the guide does not count turns a test red. Negative controls use scratch copies of the script text.
 2. FIX12A-T01 and FIX12A-T02 (VER33A-001, VER33A-002): the patch notes of IMP83, IMP61 and IMP86 say what is applied and name the commits; the stale sentences are gone.
+3. FIX12A-T06 (VER33C-006): the three sentences that name hide_input_in_errors in words say that it hides the printed error (str, repr) and that errors() and json() keep the typed value.
 """
 # ruff: noqa: E501  (the quoted sentences of the notes and the long docstring lines read better on one line, as in the other files of this folder)
 from __future__ import annotations
@@ -102,3 +103,19 @@ def test_the_patch_notes_of_imp83_imp61_and_imp86_no_longer_carry_the_stale_sent
         assert [w for w in words["present"] if w not in text] == [], path
     # the history clause stays in each note
     assert "Proposals only." in repo("docs/impl/IMP86/PATCH_NOTES.md") and "none applied when written" in repo("docs/impl/IMP61/PATCH_NOTES.md")
+
+
+HIDE_SITES = {
+    "packages/genoarch_compounds/genoarch_compounds/models.py": "# hide_input_in_errors: the printed error (str, repr) names the field and the rule and never repeats the failing value; # errors() and json() keep it",
+    "packages/genoarch_compounds_ext/genoarch_compounds_ext/contract.py": "# hide_input_in_errors: the printed error (str, repr) names the field and the rule and never repeats the failing value; # errors() and json() keep it",
+    "packages/genoarch_landscape/genoarch_landscape/models.py": "`errors()` and `json()` keep the typed value (VER33C-006), so a caller that serialises either must drop it",
+}
+OLD_HIDE = ("# hide_input_in_errors: an error names the field and the rule and never repeats the failing value", "# hide_input_in_errors: a validation error names the field and the rule and never repeats the failing value",
+            "A validation error names the path and the kind of failure")
+
+
+def test_the_sentences_that_name_the_flag_say_that_it_hides_the_printed_error_only():
+    for path, new in HIDE_SITES.items():
+        text = " ".join(repo(path).split())
+        assert new in text, path
+        assert [old for old in OLD_HIDE if old in text] == [], path

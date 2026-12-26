@@ -72,8 +72,9 @@ ComponentStatus = Literal["ASSESSED", "NOT_ASSESSABLE", "NOT_ASSESSED_LICENCE", 
 
 
 class _Model(BaseModel):
-    """Strict, immutable and closed: unknown fields are errors, numbers are not coerced from text. A validation error names the path and the kind of failure
-    and never repeats the value that failed (`hide_input_in_errors`; VER16-11): a label, an identifier or a local variant must not travel into a log."""
+    """Strict, immutable and closed: unknown fields are errors, numbers are not coerced from text. The printed error (str, repr) of a validation error names
+    the path and the kind of failure and never repeats the value that failed (`hide_input_in_errors`; VER16-11): a label, an identifier or a local variant
+    must not travel into a log. `errors()` and `json()` keep the typed value (VER33C-006), so a caller that serialises either must drop it."""
 
     model_config = ConfigDict(hide_input_in_errors=True, extra="forbid", frozen=True, strict=True, populate_by_name=True)
 

@@ -26,9 +26,10 @@ _DISEASE = re.compile(r"^(MONDO|ORPHA|EFO):[A-Za-z0-9_]+$")  # S11 section 2: di
 
 
 class Frozen(BaseModel):
-    """Base: immutable, no unknown fields, no echo of rejected input beyond pydantic's own location and reason."""
+    """Base: immutable, no unknown fields, no echo of rejected input in the printed error beyond pydantic's own location and reason."""
 
-    # hide_input_in_errors: an error names the field and the rule and never repeats the failing value (VER16-10)
+    # hide_input_in_errors: the printed error (str, repr) names the field and the rule and never repeats the failing value;
+    # errors() and json() keep it (VER16-10, VER33C-006)
     model_config = ConfigDict(frozen=True, extra="forbid", str_strip_whitespace=False, hide_input_in_errors=True)
 
 

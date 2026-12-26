@@ -35,7 +35,8 @@ class Model(Frozen):
     """Frozen model whose optional keys are left out of the dump when they are None (the contract writes an absent key, not a null, for these)."""
 
     OMIT_WHEN_NONE: ClassVar[Tuple[str, ...]] = ()
-    # hide_input_in_errors: a validation error names the field and the rule and never repeats the failing value (VER16-01, VER16-02, VER16-10)
+    # hide_input_in_errors: the printed error (str, repr) names the field and the rule and never repeats the failing value;
+    # errors() and json() keep it (VER16-01, VER16-02, VER16-10, VER33C-006)
     model_config = ConfigDict(frozen=True, extra="forbid", populate_by_name=True, hide_input_in_errors=True)
 
     @model_serializer(mode="wrap")
