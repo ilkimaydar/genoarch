@@ -75,7 +75,8 @@ def test_the_tests_section_of_the_omics_readme_types_no_timing_and_keeps_the_cou
     """VER29C-003: the typed range of seconds had no retained printed source; the count and the run date stay. The pin lives here and not in the package, so
     that the package keeps the count that its README states."""
     section = readme_of("genoarch_omics").split("\n## Tests", 1)[1].split("\n## ", 1)[0]
-    assert re.findall(r"\b\d+(?:\.\d+)?\s*(?:ms|s|sec|seconds|min|minutes)\b", section) == []
+    # FIX10A (VER31B-002, m09): secs and mins were not read
+    assert re.findall(r"\b\d+(?:\.\d+)?\s*(?:ms|s|sec|secs|second|seconds|min|mins|minute|minutes)\b", section) == []
     assert re.search(r"\b\d{3} tests pass on Python 3\.12 and on 3\.13 in the run of 2026-12-25\b", section)
     assert "the count is that of the runs, not a promise for later changes" in " ".join(section.split())
 
@@ -137,7 +138,37 @@ def test_a_package_row_added_by_fix09b_exists_and_its_import_clause_equals_an_as
     readme = dict(README_ROW.findall(README_TEXT))
     for package in README_ROWS_ADDED:
         assert package in readme, f"README.md has no row for {package}"
-        assert named_imports(readme[package]) in (None, genoarch_imports(package)), package
+        # FIX10A (VER31B-002, m24): a README row without its import clause was accepted (None)
+        assert named_imports(readme[package]) == genoarch_imports(package), f"the README row of {package} needs its import clause"
+
+
+NETWORK_MODULES = {"socket", "ssl", "http", "urllib", "ftplib", "smtplib", "xmlrpc", "requests", "httpx", "aiohttp"}
+
+
+def network_imports(package: str):
+    """(file name, module, stands inside a function) for each import of a network-related module in the source of a package (an ast scan)."""
+    found = []
+
+    def visit(node, inside, name):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, ast.Import):
+                found.extend((name, alias.name.split(".")[0], inside) for alias in child.names if alias.name.split(".")[0] in NETWORK_MODULES)
+            elif isinstance(child, ast.ImportFrom) and child.level == 0 and child.module and child.module.split(".")[0] in NETWORK_MODULES:
+                found.append((name, child.module.split(".")[0], inside))
+            visit(child, inside or isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)), name)
+
+    for path in sorted((PACKAGES / package / package).rglob("*.py")):
+        visit(ast.parse(path.read_text(encoding="utf-8")), False, path.name)
+    return found
+
+
+def test_the_variants_ext_row_names_its_one_network_related_import_and_where_it_stands():
+    """FIX10A (VER31B-002, m22): the row said where the one network-related import is and what it does; a false sentence in its place kept every test green.
+    The ast fact is that the package has one such import, of socket, in companion.py, inside a function (so that importing the package loads no
+    network module)."""
+    assert network_imports("genoarch_variants_ext") == [("companion.py", "socket", True)]
+    row = dict(ROW.findall(ARCHITECTURE))["genoarch_variants_ext"]
+    assert "its one import of a network-related module (`socket`, inside a function in `companion.py`) only lists interface names" in row
 
 
 def test_the_variants_ext_readme_names_the_public_gene_state_that_exon_pin_imports():
@@ -178,6 +209,9 @@ def test_the_mito_validity_ext_readme_snippet_runs_as_written_from_the_repositor
     found = re.search(r"^ {4}PYTHONPATH=(\S+) \\\n {8}python3 snippet\.py$", text, re.M)
     assert found is not None, "the README shows the PYTHONPATH line before the snippet"
     path_value = found.group(1)
+    paragraph = " ".join(text[: found.start()].rstrip().split("\n\n")[-1].split())  # FIX10A (VER31B-002, m29): the two lines above the path line were not read
+    assert "needs the sibling packages on the path" in paragraph, paragraph
+    assert "From the repository root, save it as `snippet.py` and run it with:" in paragraph, paragraph
     assert all((ROOT / entry).is_dir() for entry in path_value.split(":")), path_value
     code = re.search(r"```python\n(.*?)```", text, re.S).group(1)
     with tempfile.TemporaryDirectory() as scratch:
@@ -205,3 +239,5 @@ def test_the_refdata_runtime_ext_readme_lists_every_placeholder_word_of_texts_py
     section = " ".join(text.split("\n## UNVERIFIED", 1)[1].split("\n## ", 1)[0].split())
     assert all(f"`{word}`" in section for word in words), section
     assert "picks of this package" in section and "no specification or register row" in section
+    # FIX10A (VER31B-002, m31): the heading above the sentence is not part of the section text, so the sentence has to carry the label itself
+    assert "they are UNVERIFIED" in section, section
