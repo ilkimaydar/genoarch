@@ -18,6 +18,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable, Optional, Union
@@ -138,6 +139,13 @@ def _record(position: int, item: dict[str, Any]) -> CorpusRecord:
     return CorpusRecord(f"R{position + 1:06d}", frozenset(item["closed"]), frozenset(item["own"]), frozenset(item.get("genes", [])), item.get("sex"))
 
 
+def _check_records(records: Iterable[CorpusRecord]) -> None:
+    """Refuse a record that holds more than HPO ids (own terms inside the closed set) and a sex letter or none. The reader and the writer both call this."""
+    for rec in records:
+        if not all(HPO_ID.match(t) for t in rec.closed) or not rec.own <= rec.closed or rec.sex not in (None, "F", "M"):
+            raise ValueError("a corpus record is malformed")
+
+
 def corpus_from_dict(doc: dict[str, Any]) -> CorpusIndex:
     """Parse the JSON form. Records are given one by one (`records`) or as repeated groups (`groups`: a count and one shared description)."""
     if doc.get("format") != CORPUS_FORMAT:
@@ -150,9 +158,7 @@ def corpus_from_dict(doc: dict[str, Any]) -> CorpusIndex:
     for group in doc.get("groups", []):
         for _ in range(int(group["count"])):
             records.append(_record(len(records), group))
-    for rec in records:
-        if not all(HPO_ID.match(t) for t in rec.closed) or not rec.own <= rec.closed or rec.sex not in (None, "F", "M"):
-            raise ValueError("a corpus record is malformed")
+    _check_records(records)
     return make_corpus(doc["corpus_id"], doc["corpus_date"], doc.get("source", ""), records, ontology)
 
 
@@ -174,9 +180,21 @@ def load_corpus(path: Union[str, Path]) -> CorpusIndex:
     return corpus_from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
+def _owner_only(path: Any, flags: int) -> int:
+    """Opener for `open`: a file that does not exist yet is created with mode 0o600, readable and writable by its owner only."""
+    return os.open(path, flags, 0o600)
+
+
 def dump_corpus(index: CorpusIndex, path: Union[str, Path]) -> None:
-    """Write a corpus that has an ontology slice to a JSON file at a path the caller names (sorted keys, so the same corpus gives the same bytes)."""
-    Path(path).write_text(json.dumps(corpus_to_dict(index), sort_keys=True, separators=(",", ":")), encoding="utf-8", newline="\n")
+    """Write a corpus that has an ontology slice to a JSON file at a path the caller names (sorted keys, so the same corpus gives the same bytes).
+
+    The file is plain text, for local use. A record that `load_corpus` would refuse is refused here before anything is written. A file that does not exist
+    yet is created readable by its owner only; an existing file is overwritten and keeps its mode.
+    """
+    document = corpus_to_dict(index)
+    _check_records(index.records)
+    with open(path, "w", encoding="utf-8", newline="\n", opener=_owner_only) as handle:
+        handle.write(json.dumps(document, sort_keys=True, separators=(",", ":")))
 
 
 def slice_for(ontology: Union[SliceOntology, IndexOntology], terms: Iterable[str]) -> SliceOntology:
