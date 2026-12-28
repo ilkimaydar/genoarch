@@ -78,7 +78,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if "--draw" in flags:
             drawing = _drawing_of(request)
             drawing["family_id"] = output["family_id"]  # the safe family id that the other outputs show
-            print(json.dumps(drawing, indent=1, sort_keys=True, ensure_ascii=False))
+            sys.stdout.write(json.dumps(drawing, indent=1, sort_keys=True, ensure_ascii=False) + "\n")  # the asked-for result, not a log line
             return 0
     except (OSError, ValueError, S16InputError) as error:
         print(f"not an S16 request: {getattr(error, 'code', type(error).__name__)}")
