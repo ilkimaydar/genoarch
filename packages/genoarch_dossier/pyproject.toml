@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-dossier"
+version = "0.1.0"
+description = "Genoarch research findings dossier generator (Step 17 renderer): JSON, Markdown and self-contained HTML, with PII, wording and numbers guards (research use only)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []  # standard library only; tests use pytest and, when installed, hypothesis
+
+[project.optional-dependencies]
+# tests only; the floors are the major versions the tests ran with
+test = ["pytest>=8", "hypothesis>=6"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_dossier*"]
+
+[tool.setuptools.package-data]
+genoarch_dossier = ["data/*.json"]

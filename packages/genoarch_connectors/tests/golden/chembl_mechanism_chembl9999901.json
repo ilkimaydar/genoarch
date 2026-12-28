@@ -1,0 +1,37 @@
+{
+  "content_hash": "sha256:8ed109b35440633944ca0a2226111e47bcc0ded1b5cfbf154afa7089a2a29fbd",
+  "endpoint": "chembl.mechanism",
+  "licence_class": "C",
+  "licence_note": "Class C, share-alike (A10 section 4.1). Show ChEMBL-derived rows only in the share-alike panel with attribution and the release pin (CE-067); a run that uses them carries licence_taint CC-BY-SA-3.0. Whether calculated or predicted values are derived outputs is UNVERIFIED. Owner decision D1 is open.",
+  "licence_taint": "CC-BY-SA-3.0",
+  "mechanisms": [
+    {
+      "action_type": "INHIBITOR",
+      "direct_interaction": true,
+      "max_phase": 4.0,
+      "mechanism_of_action": "Synthetic protein A inhibitor",
+      "mechanism_ref_count": 1,
+      "molecule_chembl_id": "CHEMBL9999902",
+      "target_chembl_id": "CHEMBL9999901"
+    },
+    {
+      "action_type": "MODULATOR",
+      "direct_interaction": false,
+      "max_phase": 2.0,
+      "mechanism_of_action": null,
+      "mechanism_ref_count": 0,
+      "molecule_chembl_id": "CHEMBL9999903",
+      "target_chembl_id": "CHEMBL9999901"
+    }
+  ],
+  "origin": "replay:SYNTHETIC",
+  "query": "limit=100&target_chembl_id=CHEMBL9999901",
+  "release": null,
+  "request_key": "rk1:00305b0c6762b349040585c17fead2eec71cd147cb3118491266fbb194a5b671",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 2,
+  "source": "ChEMBL REST",
+  "terms_note": "CC BY-SA 3.0; the web interface is also under EMBL-EBI terms (A4 section 2.6, L02A-38). Share-alike is the operative constraint (A4 [LEGAL]).",
+  "total_count": 2,
+  "truncated": false
+}

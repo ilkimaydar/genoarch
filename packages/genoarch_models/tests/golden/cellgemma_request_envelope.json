@@ -1,0 +1,94 @@
+{
+  "envelope_version": 1,
+  "kind": "request",
+  "model_id": "cellgemma_e4b",
+  "adapter": "cellgemma",
+  "route": "rank_perturbation_effects",
+  "model_revision": "0000000000000000000000000000000000000000",
+  "licence_class": "OPEN_ATTRIBUTION_OTHER",
+  "platform_class": "B",
+  "retrieval_date": "2026-12-23",
+  "call_mode": "platform_call",
+  "payload": {
+    "task": "rank_perturbation_effects",
+    "perturbation": {
+      "kind": "gene_knockdown",
+      "name": "GENEA1",
+      "kg_sentence": "SYNTHETIC sentence: GENEA1 is an invented gene."
+    },
+    "control_state": [
+      {
+        "gene": "GENEA1",
+        "value": 9.5
+      },
+      {
+        "gene": "GENEB2",
+        "value": 8.25
+      },
+      {
+        "gene": "GENEC3",
+        "value": 7.0
+      },
+      {
+        "gene": "GENED4",
+        "value": 6.5
+      },
+      {
+        "gene": "GENEE5",
+        "value": 5.0
+      },
+      {
+        "gene": "GENEF6",
+        "value": 4.75
+      },
+      {
+        "gene": "GENEG7",
+        "value": 3.0
+      },
+      {
+        "gene": "GENEH8",
+        "value": 2.5
+      }
+    ],
+    "control_state_processing": {
+      "pseudobulk": true,
+      "library_size_normalised": true,
+      "log1p": true
+    },
+    "decoder": "tahoe",
+    "global_prior_line": "SYNTHETIC global prior line",
+    "sampling": {
+      "temperature": 0.7,
+      "max_new_tokens": 8192
+    },
+    "top_k": 4
+  },
+  "input_hash": "sha256:4272be9a7f01fea68aa7ffc344914e349c13be598c887f7822cd9750df40deff",
+  "credential_ref": {
+    "kind": "none",
+    "provider": null,
+    "key_id": null
+  },
+  "provenance": {
+    "stamp": "sha256:e00c2335c65c225e8846a64fdfc6c85811bff262b661e56f835b7b554627e26a",
+    "adapter": "cellgemma",
+    "adapter_version": "0.1.0",
+    "model_id": "cellgemma_e4b",
+    "model_revision": "0000000000000000000000000000000000000000",
+    "licence_class": "OPEN_ATTRIBUTION_OTHER",
+    "registry_digest": "sha256:8c35980228d207f433a4bf45abc713877f488d1d61deea3e960003c306cab82d",
+    "input_hash": "sha256:4272be9a7f01fea68aa7ffc344914e349c13be598c887f7822cd9750df40deff",
+    "retrieval_date": "2026-12-23",
+    "licence_read_date": "2026-12-23",
+    "synthetic": true
+  },
+  "taint": [
+    "research_use_only"
+  ],
+  "unverified_keys": [
+    "request.payload.* (this package's own key names; the runner's prompt format was not read)",
+    "response.body.ranked_tokens (own name; the card says ranked genes marked up or down)",
+    "response.body.decoded (own name)"
+  ],
+  "synthetic": true
+}

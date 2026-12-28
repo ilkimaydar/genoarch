@@ -1,0 +1,197 @@
+{
+  "$defs": {
+    "Abstain": {
+      "additionalProperties": false,
+      "description": "`Abstain = {code, message}` of S01 section 2.",
+      "properties": {
+        "code": {
+          "pattern": "^[A-Z][A-Z0-9_]{2,47}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Abstain",
+      "type": "object"
+    },
+    "Flag": {
+      "additionalProperties": false,
+      "description": "A note for the person: the term (`id`) and why it is flagged (`code`); one term can carry several flags.",
+      "properties": {
+        "code": {
+          "enum": [
+            "over_general",
+            "low_confidence",
+            "obsolete_mapped",
+            "family_history",
+            "non_phenotypic_aspect",
+            "antonym_pair",
+            "absent_implied_by_present",
+            "absent_folded",
+            "replaced_chain_too_long",
+            "replaced_by_cycle",
+            "obsolete_no_replacement"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^HP:[0-9]{7}$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "code"
+      ],
+      "title": "Flag",
+      "type": "object"
+    },
+    "Folded": {
+      "additionalProperties": false,
+      "description": "A present ancestor `from` that was merged into a more specific present term `into`.",
+      "properties": {
+        "from": {
+          "pattern": "^HP:[0-9]{7}$",
+          "title": "From",
+          "type": "string"
+        },
+        "into": {
+          "pattern": "^HP:[0-9]{7}$",
+          "title": "Into",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "into"
+      ],
+      "title": "Folded",
+      "type": "object"
+    },
+    "Passthrough": {
+      "additionalProperties": false,
+      "description": "Metadata terms that are not ranked: inheritance, onset and modifier (clinical course is reported under modifier).",
+      "properties": {
+        "inheritance": {
+          "items": {
+            "pattern": "^HP:[0-9]{7}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Inheritance",
+          "type": "array"
+        },
+        "modifier": {
+          "items": {
+            "pattern": "^HP:[0-9]{7}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Modifier",
+          "type": "array"
+        },
+        "onset": {
+          "items": {
+            "pattern": "^HP:[0-9]{7}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Onset",
+          "type": "array"
+        }
+      },
+      "required": [
+        "inheritance",
+        "onset",
+        "modifier"
+      ],
+      "title": "Passthrough",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`s1b`: the normalised profile that goes to ranking, what was set aside, and why.",
+  "properties": {
+    "absent": {
+      "items": {
+        "pattern": "^HP:[0-9]{7}$",
+        "type": "string"
+      },
+      "maxItems": 500,
+      "title": "Absent",
+      "type": "array"
+    },
+    "abstain": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Abstain"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "flags": {
+      "items": {
+        "$ref": "#/$defs/Flag"
+      },
+      "maxItems": 2000,
+      "title": "Flags",
+      "type": "array"
+    },
+    "folded": {
+      "items": {
+        "$ref": "#/$defs/Folded"
+      },
+      "maxItems": 2000,
+      "title": "Folded",
+      "type": "array"
+    },
+    "passthrough": {
+      "$ref": "#/$defs/Passthrough"
+    },
+    "present": {
+      "items": {
+        "pattern": "^HP:[0-9]{7}$",
+        "type": "string"
+      },
+      "maxItems": 500,
+      "title": "Present",
+      "type": "array"
+    },
+    "unresolved": {
+      "items": {
+        "maxLength": 120,
+        "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+        "type": "string"
+      },
+      "maxItems": 500,
+      "title": "Unresolved",
+      "type": "array"
+    }
+  },
+  "required": [
+    "present",
+    "absent",
+    "passthrough",
+    "folded",
+    "flags",
+    "unresolved"
+  ],
+  "title": "S1bResult",
+  "type": "object"
+}

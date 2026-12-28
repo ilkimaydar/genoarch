@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-gov"
+version = "0.1.0"
+description = "Genoarch case-governance gate: gov.check, stage projection, DUO resolver, operator profile signing, governance log, egress-call guard (research use only)"
+requires-python = ">=3.10"
+dependencies = ["genoarch-schema>=0.1.0", "pydantic>=2.5"]  # genoarch-schema is the in-repository package from IMP01 (packages/genoarch_schema)
+
+[project.optional-dependencies]
+# tests and tooling only; the floors are the major versions the tests ran with (hypothesis 6.177, jsonschema 4.26)
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_gov*"]
+
+[tool.setuptools.package-data]
+genoarch_gov = ["duo_pinned.json"]

@@ -1,0 +1,16 @@
+{
+  "breaks": "ST-01",
+  "document": {
+    "detail": "no record for 000-00-0000",
+    "reason": "no_evidence_found",
+    "resolves_with": [
+      {
+        "action": "add_phenotype_terms"
+      }
+    ]
+  },
+  "model": "Abstention",
+  "rule": "detail must not look like an email address, government number or record number",
+  "synthetic": true,
+  "what_is_wrong": "The detail text contains a number shaped like a national identifier (all zeros, not a real one)."
+}

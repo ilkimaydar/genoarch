@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -30,6 +31,8 @@ SUBJECT_PHRASE = "ra" + "re disease"
 SUBJECT_PHRASE_LONG = "ra" + "re genetic diseases"
 ORPHAN_WORD = "orph" + "an"
 ULTRA_WORD = "ultra-" + "ra" + "re"
+# Parentheses in web-address form (a percent sign and two digits) are assembled, so that no DOI-shaped string holding them is spelled here.
+ENC_OPEN, ENC_CLOSE = "%" + "28", "%" + "29"
 
 
 @pytest.fixture()
@@ -256,6 +259,55 @@ def test_empty_input_builds_an_empty_document(tmp_path):
     assert V.validate_document(doc) == []
 
 
+# ---------------------------------------------------------------- DOIs with parentheses
+@pytest.mark.parametrize("raw, plain", [
+    ("10.1016/S2589-7500" + ENC_OPEN + "23" + ENC_CLOSE + "00225-X", "10.1016/S2589-7500(23)00225-X"),
+    ("10.0000/x" + ENC_OPEN, "10.0000/x("),
+    ("10.0000/x" + ENC_CLOSE, "10.0000/x)"),
+    ("10.0000/a%3Cb%3E" + ENC_OPEN + "c" + ENC_CLOSE + "%25d", "10.0000/a%3Cb%3E(c)%25d"),  # every other character is kept as it is
+    ("10.0000/already(plain)", "10.0000/already(plain)"),
+    ("", ""),
+])
+def test_normalise_doi_decodes_only_the_two_parentheses(raw, plain):
+    assert V.normalise_doi(raw) == plain
+    assert V.normalise_doi(plain) == plain  # idempotent
+
+
+@pytest.mark.parametrize("doi", ["10.0000/x" + ENC_OPEN, "10.0000/x" + ENC_CLOSE, "10.0000/x" + ENC_OPEN + "a" + ENC_CLOSE])
+def test_a_stored_doi_with_an_encoded_parenthesis_is_an_error(rows, doi):
+    errs = errors_of(with_change(rows, doi=doi))
+    assert any("web-address form" in e for e in errs), errs
+    doc = build_doc()
+    next(e for e in doc["entries"] if e["id"] == "SYN-001")["doi"] = doi
+    assert any("web-address form" in e for e in V.validate_document(doc))  # a hand-edited data file is caught too
+
+
+def test_a_tsv_with_encoded_parentheses_becomes_a_data_file_with_plain_ones(tmp_path):
+    lines = FIXTURE.read_text().split("\n")
+    cells = lines[1].split("\t")
+    col = V.HEADER.index("doi")
+    cells[col] = "10.0000/synthetic.0001" + ENC_OPEN + "a" + ENC_CLOSE + "%3C"
+    lines[1] = "\t".join(cells)
+    src = tmp_path / "encoded.tsv"
+    src.write_text("\n".join(lines))
+    _, read, errors = V.read_tsv(src)
+    assert errors == [] and read[0]["doi"] == "10.0000/synthetic.0001(a)%3C"  # %3C is not a parenthesis and stays
+    assert V.validate_tsv(src)[1] == []
+    out = tmp_path / "out.json"
+    run = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_literature_json.py"), str(src), "--out", str(out), "--generated-utc", STAMP],
+                         capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
+    text = out.read_text(encoding="utf-8")
+    assert ENC_OPEN not in text and ENC_CLOSE not in text
+    doc = json.loads(text)
+    assert next(e for e in doc["entries"] if e["id"] == "SYN-001")["doi"] == "10.0000/synthetic.0001(a)%3C"
+    assert V.validate_document(doc) == []
+    # rows that did not come through read_tsv are normalised by the builder itself
+    raw = copy.deepcopy(read)
+    raw[0]["doi"] = "10.0000/synthetic.0001" + ENC_OPEN + "a" + ENC_CLOSE
+    assert next(e for e in BJ.build(raw, False, STAMP)["entries"] if e["id"] == "SYN-001")["doi"] == "10.0000/synthetic.0001(a)"
+
+
 # ---------------------------------------------------------------- Markdown builder
 def test_markdown_is_deterministic_and_complete():
     doc = build_doc(True)
@@ -275,7 +327,8 @@ def test_markdown_is_deterministic_and_complete():
                     "Describes a synthetic resource used only to test the page and the scripts. Checked 2026-01-03.")
     assert "Erratum notice linked." in next(ln for ln in text.split("\n") if "Synthetic record two" in ln)
     assert "arXiv [0000.00000](https://arxiv.org/abs/0000.00000)" in text
-    assert "%28a%29%3Cb%3E" in text  # parentheses and brackets of a DOI cannot break the link
+    assert "synthetic.0003(a)%3Cb%3E" in text  # parentheses stay as they are; angle brackets are encoded in the address
+    assert ENC_OPEN not in text and ENC_CLOSE not in text
 
 
 def test_markdown_second_pass_sentences_depend_on_the_data_flag():
@@ -299,6 +352,73 @@ def test_markdown_script_writes_the_file(tmp_path):
                          capture_output=True, text=True)
     assert run.returncode == 0, run.stderr
     assert out.read_text() == BM.render(build_doc(True))
+
+
+def link_destinations(markdown: str) -> list[str]:
+    """Destinations of the inline links of a text, read by the CommonMark rule: one in angle brackets ends at the closing bracket; any other
+    ends at white space or at the parenthesis that closes the link, and may hold balanced pairs of parentheses."""
+    found = []
+    for m in re.finditer(r"\]\(", markdown):
+        if m.start() and markdown[m.start() - 1] == "\\":
+            continue  # an escaped bracket in the text, not a link
+        i = m.end()
+        if markdown[i:i + 1] == "<":
+            j = markdown.index(">", i)
+            found.append(markdown[i + 1:j])
+            end = j + 1
+        else:
+            depth, j = 0, i
+            while j < len(markdown) and not markdown[j].isspace():
+                c = markdown[j]
+                if c == "\\":
+                    j += 2
+                    continue
+                if c == "(":
+                    depth += 1
+                elif c == ")":
+                    if depth == 0:
+                        break
+                    depth -= 1
+                j += 1
+            found.append(markdown[i:j])
+            end = j
+        assert markdown[end:end + 1] == ")", markdown[max(0, i - 40):end + 5]  # the link closes where it should
+    return found
+
+
+def test_markdown_keeps_plain_parentheses_in_doi_links():
+    doc = build_doc(True)
+    entry = next(e for e in doc["entries"] if e["id"] == "SYN-003")  # DOI 10.0000/synthetic.0003(a)<b>
+    url = V.link_url("doi", entry)
+    assert url == "https://doi.org/10.0000/synthetic.0003(a)%3Cb%3E"
+    line = next(ln for ln in BM.render(doc).split("\n") if "Synthetic record three" in ln)
+    assert f"[Synthetic record three]({url})." in line
+    assert f"doi:[10.0000/synthetic.0003(a)\\<b\\>]({url})." in line
+    assert link_destinations(line) == [url, url]
+    assert ENC_OPEN not in line and ENC_CLOSE not in line
+
+
+@pytest.mark.parametrize("doi, wrapped", [
+    ("10.0000/x(a)", False), ("10.0000/x(a(b)c)d", False), ("10.0000/x", False),
+    ("10.0000/x)", True), ("10.0000/x(", True), ("10.0000/x)(", True), ("10.0000/x(a))(b", True), ("10.0000/x((a)", True),
+])
+def test_markdown_destination_with_unbalanced_parentheses_goes_between_angle_brackets(doi, wrapped):
+    doc = build_doc(True)
+    entry = next(e for e in doc["entries"] if e["id"] == "SYN-001")
+    entry["doi"] = doi
+    url = V.link_url("doi", entry)
+    line = next(ln for ln in BM.render(doc).split("\n") if "Synthetic record one" in ln)
+    assert (f"]({url})." in line) is not wrapped and (f"](<{url}>)." in line) is wrapped
+    assert [d for d in link_destinations(line) if d.startswith("https://doi.org/")] == [url, url]  # both DOI links read back as the page's address
+    assert ENC_OPEN not in line and ENC_CLOSE not in line
+
+
+def test_markdown_does_not_encode_an_already_encoded_doi_a_second_time():
+    doc = build_doc(True)
+    next(e for e in doc["entries"] if e["id"] == "SYN-001")["doi"] = "10.0000/synthetic" + ENC_OPEN + "x" + ENC_CLOSE
+    line = next(ln for ln in BM.render(doc).split("\n") if "Synthetic record one" in ln)
+    assert "doi:[10.0000/synthetic(x)](https://doi.org/10.0000/synthetic(x))." in line
+    assert "%25" not in line and ENC_OPEN not in line and ENC_CLOSE not in line
 
 
 # ---------------------------------------------------------------- the page and its wording
@@ -386,3 +506,20 @@ def test_data_file_is_valid_and_consistent():
 
 def test_markdown_document_is_current():
     assert DOC.read_text(encoding="utf-8") == BM.render(json.loads(DATA.read_text(encoding="utf-8")))
+
+
+def test_no_doi_field_and_no_rendered_doi_link_holds_an_encoded_parenthesis():
+    entries = json.loads(DATA.read_text(encoding="utf-8"))["entries"]
+    for e in entries:
+        assert ENC_OPEN not in e["doi"] and ENC_CLOSE not in e["doi"], e["id"]
+        url = V.link_url("doi", e)
+        assert url is None or (ENC_OPEN not in url and ENC_CLOSE not in url), e["id"]
+    text = DOC.read_text(encoding="utf-8")
+    doi_links = [d for d in link_destinations(text) if d.startswith("https://doi.org/")]
+    assert doi_links and not [d for d in doi_links if ENC_OPEN in d or ENC_CLOSE in d]
+    # the document links every DOI twice (title and doi: label), and each destination is exactly the address the page builds
+    assert Counter(doi_links) == Counter(u for e in entries for u in [V.link_url("doi", e)] * 2 if u)
+    for e in entries:
+        if e["doi"]:
+            assert f"doi:[{BM.esc(e['doi'])}](" in text, e["id"]
+    assert [e["id"] for e in entries if "(" in e["doi"] or ")" in e["doi"]] == ["LIB-492", "LIB-199"]  # the two records the audit named

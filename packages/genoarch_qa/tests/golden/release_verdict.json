@@ -1,0 +1,77 @@
+{
+  "golden_diff": {
+    "changed_attributed": 0,
+    "changed_unattributed": 0,
+    "identical": 3
+  },
+  "message": null,
+  "pins": {
+    "hpo": "release B (synthetic)"
+  },
+  "release_id": "R1-test-SYNTHETIC",
+  "resolved_by": null,
+  "rows": [
+    {
+      "alpha": null,
+      "class": "blocker",
+      "criterion_id": "S01-A1",
+      "measured": "ok",
+      "note": null,
+      "reason_code": null,
+      "status": "PASS",
+      "threshold_ref": {
+        "section": "8",
+        "spec": "S01",
+        "text": "invented threshold text for a synthetic row",
+        "version": null
+      }
+    },
+    {
+      "alpha": null,
+      "class": "fail_closed",
+      "criterion_id": "S01-A2",
+      "measured": "fallback used",
+      "note": null,
+      "reason_code": null,
+      "status": "FALLBACK",
+      "threshold_ref": {
+        "section": "8",
+        "spec": "S01",
+        "text": "invented threshold text for a synthetic row",
+        "version": null
+      }
+    },
+    {
+      "alpha": null,
+      "class": "report_only",
+      "criterion_id": "S01-R1",
+      "measured": 0.5,
+      "note": null,
+      "reason_code": null,
+      "status": "REPORTED",
+      "threshold_ref": {
+        "section": "8",
+        "spec": "S01",
+        "text": "invented threshold text for a synthetic row",
+        "version": null
+      }
+    },
+    {
+      "alpha": null,
+      "class": "blocked_allowed",
+      "criterion_id": "S01-B1",
+      "measured": null,
+      "note": null,
+      "reason_code": "LABELS_UNOBTAINABLE",
+      "status": "BLOCKED",
+      "threshold_ref": {
+        "section": "8",
+        "spec": "S01",
+        "text": "invented threshold text for a synthetic row",
+        "version": null
+      }
+    }
+  ],
+  "target": "R1",
+  "verdict": "RELEASE"
+}

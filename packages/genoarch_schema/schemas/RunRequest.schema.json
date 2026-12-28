@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "SF6 section 2 `RunRequest`. `byok` lists provider names only: the key itself travels with each call (F2 M1) and is never part of a record.",
+  "properties": {
+    "byok": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{1,31}$",
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 0,
+      "title": "Byok",
+      "type": "array"
+    },
+    "ceiling_credits": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "minimum": 0,
+          "type": "number"
+        }
+      ],
+      "title": "Ceiling Credits"
+    },
+    "governance_id": {
+      "pattern": "^gov_[0-9a-z]{8,26}$",
+      "title": "Governance Id",
+      "type": "string"
+    },
+    "knowledge_asof": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Knowledge Asof"
+    },
+    "profile_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Profile Hash"
+    },
+    "stages": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{1,47}$",
+        "type": "string"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Stages",
+      "type": "array"
+    }
+  },
+  "required": [
+    "governance_id",
+    "stages",
+    "ceiling_credits"
+  ],
+  "title": "RunRequest",
+  "type": "object"
+}

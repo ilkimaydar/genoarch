@@ -1,0 +1,144 @@
+{
+  "access_register": [
+    {
+      "access_type": "dbgap_data_access_request",
+      "ai_use": "prohibited",
+      "approval_ref": "SYNTH-DAR-0005",
+      "duo": [
+        {
+          "id": "DUO:0000006",
+          "modifiers": [
+            {
+              "id": "DUO:0000025"
+            },
+            {
+              "id": "DUO:0000022"
+            }
+          ],
+          "version": "2021-02-23"
+        }
+      ],
+      "obligations": [
+        "publication_notice",
+        "deposit_notice"
+      ],
+      "recorded_by": "usr_synth00001",
+      "resource_id": "synthctrl-0001",
+      "security_attestation": "nist_sp_800_171",
+      "status": "active",
+      "third_party_compute_attested": false,
+      "valid_from": "2026-10-01",
+      "valid_to": "2027-09-30"
+    }
+  ],
+  "attestations": [
+    {
+      "attestation_id": "att_synth00001",
+      "attested_at": "2026-12-01T09:00:00Z",
+      "attested_by": "usr_synth00001",
+      "consent_basis": "ethics_committee_decision",
+      "ethics_ref": "SYNTH-IRB-0005",
+      "expires_at": null,
+      "jurisdiction": "US",
+      "revoked_at": null,
+      "scope": "intake",
+      "session_kind": "interactive_human",
+      "statement_sha256": "2ce81b1080378ce352bb5fffacae2fd7532e1faf46377c8cb773073627151f04",
+      "wording_version": 1
+    }
+  ],
+  "audit": {
+    "entry_hash": "448b23e25ed76b98bb0503a68810ef7a9a3c389f9ccbc9341b97f03a71fd38ba",
+    "prev_hash": null
+  },
+  "case_id": "case_synth00005",
+  "contains": {
+    "dates": false,
+    "family_members": false,
+    "free_text": false,
+    "genotype_data": true,
+    "images": false,
+    "includes_minors": false,
+    "phenotype_terms": true
+  },
+  "controlled_access": true,
+  "created_at": "2026-12-01T09:00:00Z",
+  "data_class": "C2",
+  "deid_method": "coded_key_held_elsewhere",
+  "deployment_kind": "local_only",
+  "egress_ceiling": "E0",
+  "example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+  "generative_model_use": "none",
+  "governance_id": "gov_synth00005",
+  "jurisdiction": "US",
+  "legal_basis": {
+    "basis": "irb_approved",
+    "consent_elements": {
+      "data_linkage": "no",
+      "data_sharing": "no",
+      "familial_participation": "no",
+      "recontact_for_matching": "no",
+      "return_of_results_to_family": "no"
+    },
+    "consent_model": "broad_consent",
+    "determination_ref": "SYNTH-IRB-0005",
+    "determined_by": "institution_irb",
+    "valid_from": "2026-01-01",
+    "valid_to": "2027-09-30"
+  },
+  "licence": {
+    "class_c_evidence": "excluded",
+    "licence_mode": "byo",
+    "use_sector": "academic_nonprofit"
+  },
+  "operator": {
+    "charged": false,
+    "operator_profile": "non_commercial_org",
+    "profile_hash": "6e992d92f7c992dbc521d98fabe2612bcbdb97cbc77c2c770d3425965aaa36f9"
+  },
+  "platform_uses": {
+    "ancestry_stratification": false,
+    "drug_development_research": false,
+    "method_development": false,
+    "operator_protocol_ref": null,
+    "reanalysis_watch": false,
+    "research": true,
+    "sharing_level": 0
+  },
+  "processors_allowed": [],
+  "record_version": 1,
+  "retention": {
+    "class": "R0",
+    "determination_ref": null,
+    "purge_after_days": 0
+  },
+  "schema_version": "cgr/1.0",
+  "status": "active",
+  "use_limits": {
+    "duo": [
+      {
+        "id": "DUO:0000006",
+        "modifiers": [
+          {
+            "id": "DUO:0000025"
+          },
+          {
+            "id": "DUO:0000022"
+          }
+        ],
+        "version": "2021-02-23"
+      }
+    ],
+    "params": {
+      "disease_ids": [],
+      "institutions": [],
+      "moratorium_until": null,
+      "projects": [],
+      "regions": [
+        "US"
+      ],
+      "users": [],
+      "valid_to": "2027-09-30"
+    }
+  }
+}

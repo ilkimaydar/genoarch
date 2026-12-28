@@ -1,0 +1,87 @@
+{
+  "content_hash": "sha256:8fa7cb123f28e4886c7f11adc0f94b0eb71ba3e9badef82cff2fc84660d3563b",
+  "endpoint": "europepmc.search",
+  "licence_class": "B",
+  "licence_note": "Licence is per article (A4 section 2.9, CE-064). The metadata returned here is class B (attribution). Each record's `text_licence_class` governs any use of its abstract or full text: CC0 or public domain A, CC BY B, CC BY-SA C, anything else or missing D. That mapping is PROPOSED; the owner confirms it.",
+  "licence_taint": null,
+  "next_cursor_mark": "AoIIQGlURig1Njc0Nzc3OQ==",
+  "origin": "replay:RECORDED:2026-12-23",
+  "query": "cursorMark=AoIIQG17iCg1Njg5NDk0Nw%3D%3D&format=json&pageSize=3&query=%22FBN1%22%20AND%20SRC%3AMED&resultType=lite",
+  "records": [
+    {
+      "author_string": "Pinnock CB, Ozel AB, Martin DR, Hunker K, Saw J, Zawistowski M, Vendrov AE, Bergin IL, Apte SS, Fu J, Kumar N, Ganesh SK.",
+      "cited_by_count": 0,
+      "doi": "10.1172/jci204467",
+      "first_index_date": "2026-12-16",
+      "first_publication_date": "2026-12-15",
+      "id": "43190466",
+      "is_open_access": true,
+      "journal": "J Clin Invest",
+      "licence": null,
+      "pmcid": "PMC13869437",
+      "pmid": "43190466",
+      "pub_types": [
+        "research-article",
+        "journal article"
+      ],
+      "pub_year": 2026,
+      "retracted": false,
+      "source": "MED",
+      "text_licence_class": "D",
+      "title": "ADAMTSL4 deficiency disrupts vascular smooth muscle matricellular integrity and predisposes to spontaneous coronary artery dissection."
+    },
+    {
+      "author_string": "Afsar B, Afsar RE.",
+      "cited_by_count": 0,
+      "doi": "10.1007/s11033-026-13238-z",
+      "first_index_date": "2026-12-03",
+      "first_publication_date": "2026-12-02",
+      "id": "43123257",
+      "is_open_access": false,
+      "journal": "Mol Biol Rep",
+      "licence": null,
+      "pmcid": null,
+      "pmid": "43123257",
+      "pub_types": [
+        "review",
+        "journal article"
+      ],
+      "pub_year": 2026,
+      "retracted": false,
+      "source": "MED",
+      "text_licence_class": "D",
+      "title": "Fibrillin-1 and asprosin in kidney disease: from extracellular matrix remodeling to metabolic and tubular injury."
+    },
+    {
+      "author_string": "Çevik MÖ, Simsek M, Cevik SG, Perente I.",
+      "cited_by_count": 0,
+      "doi": "10.1371/journal.pone.0361193",
+      "first_index_date": "2026-10-24",
+      "first_publication_date": "2026-10-23",
+      "id": "42912778",
+      "is_open_access": true,
+      "journal": "PLoS One",
+      "licence": null,
+      "pmcid": "PMC13693941",
+      "pmid": "42912778",
+      "pub_types": [
+        "research-article",
+        "journal article"
+      ],
+      "pub_year": 2026,
+      "retracted": false,
+      "source": "MED",
+      "text_licence_class": "D",
+      "title": "Lens dislocation, OCTA, and archived FBN1 reports: An exploratory study."
+    }
+  ],
+  "release": "6.9",
+  "request_key": "rk1:bfcbaac584dcaca13d5afcd1268db751581f9b4ebb2d58bbf7f60c34e9d1d54d",
+  "result_type": "lite",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 3,
+  "source": "Europe PMC REST",
+  "terms_note": "Use of the public API means accepting the Europe PMC Privacy Notice (A4 section 2.9). Metadata only: abstracts, affiliations and author identifiers are dropped and full text is never fetched. Full text may not be cached or re-served without checking the article's licence (A4 section 2.9, CE-064).",
+  "total_count": 10566,
+  "truncated": true
+}

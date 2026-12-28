@@ -1,0 +1,79 @@
+{
+ "counts": {
+  "identical": 4,
+  "not_replayed": 1,
+  "stored_output_reread": 1
+ },
+ "hash_scheme": "sha256",
+ "knowledge_asof": "2026-11-30",
+ "ok": true,
+ "run_id": "run_f87e73f1b1b3",
+ "stages": [
+  {
+   "detail": "not re-executed: stored output (retained_response_bytes) re-read and its hash verified",
+   "determinism_class": "replay_stored_output",
+   "max_abs_diff": null,
+   "max_rel_diff": null,
+   "new_output_hash": "e1625c1e99a561f858b8ffda942824e1ac8556461c3a22ddb97d6d40945666be",
+   "old_output_hash": "e1625c1e99a561f858b8ffda942824e1ac8556461c3a22ddb97d6d40945666be",
+   "stage": "toy_live_fetch",
+   "status": "SUCCEEDED",
+   "verdict": "stored_output_reread"
+  },
+  {
+   "detail": "output hash identical",
+   "determinism_class": "exact",
+   "max_abs_diff": 0.0,
+   "max_rel_diff": 0.0,
+   "new_output_hash": "1609bcb0b1efd4c71c7e8735a6a81e7adb2abd1e30c7766fccd99ef62b12be96",
+   "old_output_hash": "1609bcb0b1efd4c71c7e8735a6a81e7adb2abd1e30c7766fccd99ef62b12be96",
+   "stage": "toy_lookup_release",
+   "status": "ABSTAINED",
+   "verdict": "identical"
+  },
+  {
+   "detail": "output hash identical",
+   "determinism_class": "exact",
+   "max_abs_diff": 0.0,
+   "max_rel_diff": 0.0,
+   "new_output_hash": "d31c808a8f619ca821e7c70662448ffd2bdb2b91ee17db9860a1ebab672c0887",
+   "old_output_hash": "d31c808a8f619ca821e7c70662448ffd2bdb2b91ee17db9860a1ebab672c0887",
+   "stage": "toy_permutation_null",
+   "status": "SUCCEEDED",
+   "verdict": "identical"
+  },
+  {
+   "detail": "output hash identical",
+   "determinism_class": "exact",
+   "max_abs_diff": 0.0,
+   "max_rel_diff": 0.0,
+   "new_output_hash": "3007fff427ea2e7798c902e76166fcf796276206d7ff436449b687d9ec1c2b26",
+   "old_output_hash": "3007fff427ea2e7798c902e76166fcf796276206d7ff436449b687d9ec1c2b26",
+   "stage": "toy_float_reduce_fsum",
+   "status": "SUCCEEDED",
+   "verdict": "identical"
+  },
+  {
+   "detail": "output hash identical",
+   "determinism_class": "tolerance",
+   "max_abs_diff": 0.0,
+   "max_rel_diff": 0.0,
+   "new_output_hash": "ffdba3e0cbc32bc9f031f69061e3f0d78ca26ffeaf62d831717865715f67fb92",
+   "old_output_hash": "ffdba3e0cbc32bc9f031f69061e3f0d78ca26ffeaf62d831717865715f67fb92",
+   "stage": "toy_float_reduce_naive",
+   "status": "SUCCEEDED",
+   "verdict": "identical"
+  },
+  {
+   "detail": "status DENIED: no output was produced",
+   "determinism_class": "replay_stored_output",
+   "max_abs_diff": null,
+   "max_rel_diff": null,
+   "new_output_hash": null,
+   "old_output_hash": null,
+   "stage": "toy_gpu_predict",
+   "status": "DENIED",
+   "verdict": "not_replayed"
+  }
+ ]
+}

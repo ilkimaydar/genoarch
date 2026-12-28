@@ -1,0 +1,37 @@
+# Gitleaks findings that are not secrets. Each line is a fingerprint (commit:file:rule:line), the form the Shield README names.
+# 30 lines: 64-character SHA-256 idempotency_key values in synthetic golden files (packages/genoarch_prov and packages/genoarch_dag).
+# 3 lines: synthetic test constants (a regex test string, a placeholder patient marker, a made-up API key constant).
+# Source: the CI log of the first Shield run on this branch (33 findings, 5 commits). No real credential is behind any line.
+02d186a639bf883ffd6a7164e5031fb7be576e39:tests/js/structview_check.mjs:generic-api-key:180
+cace5daf932be95922da4f058fbab4dc1468ba12:packages/genoarch_privacy/tests/test_hygiene.py:generic-api-key:103
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_events.jsonl:generic-api-key:13
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_events.jsonl:generic-api-key:18
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_events.jsonl:generic-api-key:22
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_events.jsonl:generic-api-key:26
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_events.jsonl:generic-api-key:3
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_events.jsonl:generic-api-key:8
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_provenance.jsonl:generic-api-key:13
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_provenance.jsonl:generic-api-key:18
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_provenance.jsonl:generic-api-key:22
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_provenance.jsonl:generic-api-key:26
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_provenance.jsonl:generic-api-key:3
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_provenance.jsonl:generic-api-key:8
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_run_record.json:generic-api-key:368
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_run_record.json:generic-api-key:435
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_run_record.json:generic-api-key:499
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_run_record.json:generic-api-key:561
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_run_record.json:generic-api-key:623
+cc1550058a302b16d8641fdff103553a65853e1d:packages/genoarch_prov/tests/golden/example_run_record.json:generic-api-key:671
+eaf5245419584033774949fd522c5f922dd9015d:packages/genoarch_dag/tests/golden/worked_example_events.jsonl:generic-api-key:13
+eaf5245419584033774949fd522c5f922dd9015d:packages/genoarch_dag/tests/golden/worked_example_events.jsonl:generic-api-key:18
+eaf5245419584033774949fd522c5f922dd9015d:packages/genoarch_dag/tests/golden/worked_example_events.jsonl:generic-api-key:22
+eaf5245419584033774949fd522c5f922dd9015d:packages/genoarch_dag/tests/golden/worked_example_events.jsonl:generic-api-key:26
+eaf5245419584033774949fd522c5f922dd9015d:packages/genoarch_dag/tests/golden/worked_example_events.jsonl:generic-api-key:3
+eaf5245419584033774949fd522c5f922dd9015d:packages/genoarch_dag/tests/golden/worked_example_events.jsonl:generic-api-key:8
+eaf5245419584033774949fd522c5f922dd9015d:packages/genoarch_dag/tests/golden/worked_example_run_record.json:generic-api-key:368
+eaf5245419584033774949fd522c5f922dd9015d:packages/genoarch_dag/tests/golden/worked_example_run_record.json:generic-api-key:435
+eaf5245419584033774949fd522c5f922dd9015d:packages/genoarch_dag/tests/golden/worked_example_run_record.json:generic-api-key:499
+eaf5245419584033774949fd522c5f922dd9015d:packages/genoarch_dag/tests/golden/worked_example_run_record.json:generic-api-key:561
+eaf5245419584033774949fd522c5f922dd9015d:packages/genoarch_dag/tests/golden/worked_example_run_record.json:generic-api-key:623
+eaf5245419584033774949fd522c5f922dd9015d:packages/genoarch_dag/tests/golden/worked_example_run_record.json:generic-api-key:671
+f861abf790ab19786fa30197545d2c92f96a5b08:packages/genoarch_connectors/tests/test_conn_ncbi.py:generic-api-key:16

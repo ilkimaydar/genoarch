@@ -1,0 +1,99 @@
+{
+  "fixture_format": 1,
+  "kind": "RECORDED",
+  "synthetic": false,
+  "fixture_id": "ncbi_esearch_pubmed_fbn1_aortic",
+  "adapter": "ncbi.esearch",
+  "recorded_on": "2026-12-23",
+  "note": "PubMed esearch, A4 example term, 3 ids.",
+  "redactions": [],
+  "plan_sections": [
+    "A4 2.9",
+    "CE-065"
+  ],
+  "request_key": "rk1:2bbcc6c3a13972fd6ca7240f25eb4915bc7c22873242cd2ab4cf881af07ef280",
+  "request": {
+    "method": "GET",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+    "params": [
+      [
+        "db",
+        "pubmed"
+      ],
+      [
+        "term",
+        "FBN1 AND aortic"
+      ],
+      [
+        "retmode",
+        "json"
+      ],
+      [
+        "retmax",
+        "3"
+      ],
+      [
+        "retstart",
+        "0"
+      ],
+      [
+        "tool",
+        "udp-research"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json; charset=UTF-8"
+      ],
+      [
+        "x-ratelimit-limit",
+        "3"
+      ],
+      [
+        "x-ratelimit-remaining",
+        "2"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "header": {
+          "type": "esearch",
+          "version": "0.3"
+        },
+        "esearchresult": {
+          "count": "946",
+          "retmax": "3",
+          "retstart": "0",
+          "idlist": [
+            "43163207",
+            "43139897",
+            "43085943"
+          ],
+          "translationset": [
+            {
+              "from": "FBN1",
+              "to": "\"fibrillin-1\"[Supplementary Concept] OR \"fibrillin-1\"[All Fields] OR \"fbn1\"[All Fields] OR \"fbn1 protein, human\"[Supplementary Concept] OR \"fbn1 protein, human\"[All Fields] OR \"fibrillin-1\"[MeSH Terms]"
+            },
+            {
+              "from": "aortic",
+              "to": "\"aorta\"[MeSH Terms] OR \"aorta\"[All Fields] OR \"aortic\"[All Fields] OR \"aortics\"[All Fields]"
+            }
+          ],
+          "querytranslation": "(\"fibrillin 1\"[Supplementary Concept] OR \"fibrillin 1\"[All Fields] OR \"fbn1\"[All Fields] OR \"fbn1 protein human\"[Supplementary Concept] OR \"fbn1 protein human\"[All Fields] OR \"fibrillin 1\"[MeSH Terms]) AND (\"aorta\"[MeSH Terms] OR \"aorta\"[All Fields] OR \"aortic\"[All Fields] OR \"aortics\"[All Fields])"
+        }
+      }
+    }
+  }
+}

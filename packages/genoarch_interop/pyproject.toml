@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-interop"
+version = "0.1.0"
+description = "Genoarch interchange layer (SF4 R1 slice): variant keys, an HGVS gate, the abstention and status converter, Phenopacket v2 import and export level 1, and VCF, gVCF and PED intake (research use only)"
+requires-python = ">=3.10"
+# genoarch-schema is a sibling package in this repository; it is found through conftest.py in the tests and must be installed or on the path elsewhere
+dependencies = ["pydantic>=2.5"]  # the repository's own floor; the package was tested with pydantic 2.14.4 only (UNVERIFIED for older versions)
+
+[project.optional-dependencies]
+# tests and tooling only; the floors are the major versions the tests ran with. `phenopackets` is optional: one test parses the exports with it when it is installed.
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+strict = ["phenopackets>=2.0.2"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_interop*"]

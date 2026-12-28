@@ -1,0 +1,32 @@
+{
+  "id": "SYNTHETIC-PACKET-B",
+  "subject": {
+    "id": "SYNTHETIC-SUBJECT-B",
+    "alternateIds": ["SYNTHETIC-ALT-ID-B"],
+    "dateOfBirth": "2001-02-03T00:00:00Z",
+    "timeAtLastEncounter": {"age": {"iso8601duration": "P3Y"}},
+    "sex": "OTHER_SEX"
+  },
+  "phenotypicFeatures": [
+    {"type": {"id": "HP:0001250"}, "onset": {"ontologyClass": {"id": "HP:0003593", "label": "Infantile onset"}}, "modifiers": [{"id": "HP:0012825"}], "severity": {"id": "HP:0012828"}},
+    {"type": {"id": "HP:0000252"}},
+    {"type": {"id": "HP:0000252"}},
+    {"type": {"id": "HP:0001627"}, "excluded": true},
+    {"type": {"id": "MONDO:0000001", "label": "disease or disorder"}}
+  ],
+  "diseases": [{"term": {"id": "OMIM:100000", "label": "SYNTHETIC DISEASE B"}}],
+  "interpretations": [{"id": "interp-b", "progressStatus": "SOLVED", "diagnosis": {"disease": {"id": "OMIM:100000", "label": "SYNTHETIC DISEASE B"}}}],
+  "biosamples": [{"id": "SYNTHETIC-BIOSAMPLE-B"}],
+  "files": [{"uri": "file:///synthetic/sample.vcf"}],
+  "metaData": {
+    "created": "2024-01-01T00:00:00.123456789Z",
+    "createdBy": "SYNTHETIC-AUTHOR-B",
+    "submittedBy": "SYNTHETIC-SUBMITTER-B",
+    "resources": [
+      {"id": "geno", "name": "Genotype Ontology", "version": "2022-03-05"},
+      {"id": "hp", "name": "human phenotype ontology", "version": "http://purl.obolibrary.org/obo/hp/releases/2024-02-27/hp.json"}
+    ],
+    "externalReferences": [{"id": "SYNTHETIC-REF-B", "description": "synthetic reference"}],
+    "phenopacketSchemaVersion": "2.0.2"
+  }
+}

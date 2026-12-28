@@ -1,0 +1,30 @@
+{
+ "source": "lit/library/library_v2.tsv (rows read 2026-12-23): the verified project library; no value was typed by hand",
+ "note": "Each row was matched to Crossref by DOI and title and found in Europe PMC by the library's own checks (verified_how); retraction_status is the library's field.",
+ "references": [
+  {
+   "id": "UDL-T01-G04",
+   "doi": "10.1016/j.ajhg.2009.09.003",
+   "pmid": "19800049",
+   "title": "Clinical diagnostics in human genetics with semantic similarity searches in ontologies",
+   "authors": "Köhler S; Schulz MH; Krawitz P; Bauer S; Dölken S; Ott CE; Mundlos C; Horn D; Mundlos S; Robinson PN",
+   "year": "2009",
+   "venue": "Am J Hum Genet",
+   "verified_how": "gapfill:europe_pmc; gapfill:crossref; L01:crossref_doi_title_match; L01:europepmc_record_found; L01:pmcid_from_europepmc",
+   "retraction_status": "clear (crossref+epmc; rated 3)",
+   "rating_v2": "3"
+  },
+  {
+   "id": "UDL-T01-G37",
+   "doi": "10.1371/journal.pcbi.1000443",
+   "pmid": "19649320",
+   "title": "Semantic similarity in biomedical ontologies",
+   "authors": "Pesquita C; Faria D; Falcão AO; Lord P; Couto FM",
+   "year": "2009",
+   "venue": "PLoS Comput Biol",
+   "verified_how": "gapfill:europe_pmc; L01:crossref_doi_title_match; L01:europepmc_record_found; L01:pmcid_from_europepmc",
+   "retraction_status": "clear (crossref+epmc; rated 2)",
+   "rating_v2": "2"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "synthetic": true,
+ "note": "SYNTHETIC fixture shaped like an S10 result for a user-supplied prediction (class D, shown only). Invented values.",
+ "input": {
+  "case_id": "SYN-S10-0004",
+  "knowledge_asof": "2026-06-30",
+  "alpha": 0.1,
+  "target": {
+   "uniprot": "P0SYN1",
+   "taxid": 9606
+  },
+  "residues": [
+   {
+    "position": 5,
+    "ref_aa": "A",
+    "alt_aa": "V"
+   }
+  ]
+ },
+ "output": {
+  "structure": {
+   "source": "user_upload",
+   "entry_id": "user-supplied file",
+   "tier": "U",
+   "method": "declared by the user",
+   "resolution_A": null,
+   "released": null,
+   "uniprot_range": [
+    1,
+    30
+   ],
+   "observed_fraction": null,
+   "confidence": {
+    "estimand": "user_supplied_unchecked",
+    "flags": [
+     "no_ligands_modelled",
+     "use_restricted_input"
+    ]
+   },
+   "residues": [],
+   "rejected": []
+  },
+  "sites": [],
+  "gate": {
+   "answered": false,
+   "stopped_at": "site",
+   "reason": "licence_forbids",
+   "detail_code": "use_restricted_input",
+   "message": null,
+   "next_evidence": []
+  },
+  "provenance": {
+   "knowledge_asof": "2026-06-30",
+   "asof_exact": true,
+   "pdb_snapshot": "2026-06-24",
+   "sifts_snapshot": "2026-06-24",
+   "afdb_version": null,
+   "afdb_model_created": null,
+   "uniprot_seq_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "predictor": null,
+   "predictor_rev": null,
+   "predictor_training_cutoff": null,
+   "use_restrictions": [
+    "no_docking_screening"
+   ],
+   "licence_class": "D",
+   "contamination_flags": []
+  }
+ }
+}

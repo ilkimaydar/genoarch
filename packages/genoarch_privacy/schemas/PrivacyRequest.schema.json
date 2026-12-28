@@ -1,0 +1,301 @@
+{
+  "$defs": {
+    "Contains": {
+      "additionalProperties": false,
+      "description": "The seven F1 content flags.",
+      "properties": {
+        "dates": {
+          "title": "Dates",
+          "type": "boolean"
+        },
+        "family_members": {
+          "title": "Family Members",
+          "type": "boolean"
+        },
+        "free_text": {
+          "title": "Free Text",
+          "type": "boolean"
+        },
+        "genotype_data": {
+          "title": "Genotype Data",
+          "type": "boolean"
+        },
+        "images": {
+          "title": "Images",
+          "type": "boolean"
+        },
+        "includes_minors": {
+          "title": "Includes Minors",
+          "type": "boolean"
+        },
+        "phenotype_terms": {
+          "title": "Phenotype Terms",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "genotype_data",
+        "phenotype_terms",
+        "free_text",
+        "dates",
+        "images",
+        "family_members",
+        "includes_minors"
+      ],
+      "title": "Contains",
+      "type": "object"
+    },
+    "Dest": {
+      "additionalProperties": false,
+      "properties": {
+        "payload": {
+          "enum": [
+            "text",
+            "hpo",
+            "hpo+gene",
+            "variants",
+            "export"
+          ],
+          "title": "Payload",
+          "type": "string"
+        },
+        "service": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9._-]{1,39}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Service"
+        },
+        "step": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "title": "Step",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step",
+        "payload"
+      ],
+      "title": "Dest",
+      "type": "object"
+    },
+    "GovProjection": {
+      "additionalProperties": false,
+      "description": "The F1 governance projection plus `reid_tau` (D-SF3-2 option a; absent means the default 0.05).",
+      "properties": {
+        "contains": {
+          "$ref": "#/$defs/Contains"
+        },
+        "data_class": {
+          "enum": [
+            "C0",
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "title": "Data Class",
+          "type": "string"
+        },
+        "deid_method": {
+          "enum": [
+            "not_applicable",
+            "safe_harbor",
+            "expert_determination",
+            "other_documented",
+            "limited_data_set",
+            "coded_key_held_elsewhere",
+            "none"
+          ],
+          "title": "Deid Method",
+          "type": "string"
+        },
+        "deployment_kind": {
+          "enum": [
+            "hosted_public",
+            "institution_hosted",
+            "local_only"
+          ],
+          "title": "Deployment Kind",
+          "type": "string"
+        },
+        "egress_ceiling": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "title": "Egress Ceiling",
+          "type": "string"
+        },
+        "generative_model_use": {
+          "enum": [
+            "none",
+            "local_only",
+            "platform_hosted",
+            "third_party_hosted"
+          ],
+          "title": "Generative Model Use",
+          "type": "string"
+        },
+        "governance_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Governance Hash",
+          "type": "string"
+        },
+        "governance_id": {
+          "pattern": "^gov_[0-9a-z]{8,26}$",
+          "title": "Governance Id",
+          "type": "string"
+        },
+        "processors_allowed": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,39}$",
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Processors Allowed",
+          "type": "array"
+        },
+        "record_version": {
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Record Version",
+          "type": "integer"
+        },
+        "reid_tau": {
+          "default": 0.05,
+          "enum": [
+            0.02,
+            0.05,
+            0.1
+          ],
+          "title": "Reid Tau",
+          "type": "number"
+        }
+      },
+      "required": [
+        "governance_id",
+        "record_version",
+        "governance_hash",
+        "data_class",
+        "deid_method",
+        "deployment_kind",
+        "egress_ceiling",
+        "generative_model_use",
+        "contains"
+      ],
+      "title": "GovProjection",
+      "type": "object"
+    },
+    "TextItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "lang": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lang"
+        },
+        "text": {
+          "maxLength": 1000000,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "TextItem",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "As Of"
+    },
+    "case_id": {
+      "pattern": "^case_[0-9a-z]{8,26}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "dest": {
+      "$ref": "#/$defs/Dest"
+    },
+    "fields": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fields"
+    },
+    "gov": {
+      "$ref": "#/$defs/GovProjection"
+    },
+    "texts": {
+      "items": {
+        "$ref": "#/$defs/TextItem"
+      },
+      "maxItems": 100,
+      "title": "Texts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "case_id",
+    "dest",
+    "gov"
+  ],
+  "title": "PrivacyRequest",
+  "type": "object",
+  "x-genoarch-rules": {
+    "PR-01": "dest.step is not above gov.egress_ceiling (E0 < E1 < E2 < E3)",
+    "PR-02": "texts have unique ids",
+    "PR-03": "as_of is a real calendar date",
+    "PR-04": "fields is plain JSON (string keys; objects, lists, strings, numbers, booleans, null), at most 32 levels deep and 50,000 values",
+    "PR-05": "case_id does not look like a personal identifier (email, government id, record number, phone)",
+    "PR-06": "gov.processors_allowed has no repeated service"
+  }
+}

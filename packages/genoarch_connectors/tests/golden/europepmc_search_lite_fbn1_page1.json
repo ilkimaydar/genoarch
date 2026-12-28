@@ -1,0 +1,89 @@
+{
+  "content_hash": "sha256:5eb06f368b505ea1149c8b47a05a80974662bf8deff5d3752bec4078698a0a0e",
+  "endpoint": "europepmc.search",
+  "licence_class": "B",
+  "licence_note": "Licence is per article (A4 section 2.9, CE-064). The metadata returned here is class B (attribution). Each record's `text_licence_class` governs any use of its abstract or full text: CC0 or public domain A, CC BY B, CC BY-SA C, anything else or missing D. That mapping is PROPOSED; the owner confirms it.",
+  "licence_taint": null,
+  "next_cursor_mark": "AoIIQG17iCg1Njg5NDk0Nw==",
+  "origin": "replay:RECORDED:2026-12-23",
+  "query": "cursorMark=%2A&format=json&pageSize=3&query=%22FBN1%22%20AND%20SRC%3AMED&resultType=lite",
+  "records": [
+    {
+      "author_string": "Fedotova I, Melnik E, Tilavov J, Sviridov P, Sparber P, Skoblov M.",
+      "cited_by_count": 0,
+      "doi": "10.1002/mgg3.70367",
+      "first_index_date": "2026-12-10",
+      "first_publication_date": "2026-12-01",
+      "id": "43158028",
+      "is_open_access": true,
+      "journal": "Mol Genet Genomic Med",
+      "licence": null,
+      "pmcid": "PMC13849520",
+      "pmid": "43158028",
+      "pub_types": [
+        "research-article",
+        "journal article",
+        "case reports"
+      ],
+      "pub_year": 2026,
+      "retracted": false,
+      "source": "MED",
+      "text_licence_class": "D",
+      "title": "Novel FBN1 and COL1A2 Splice-Site Variants: Molecular Mechanisms and Phenotypic Correlation in a Family."
+    },
+    {
+      "author_string": "Xiao W, Lu Y, Shen N.",
+      "cited_by_count": 0,
+      "doi": "10.3760/cma.j.cn511374-20260520-00225",
+      "first_index_date": "2026-11-20",
+      "first_publication_date": "2026-12-01",
+      "id": "43052039",
+      "is_open_access": false,
+      "journal": "Zhonghua Yi Xue Yi Chuan Xue Za Zhi",
+      "licence": null,
+      "pmcid": null,
+      "pmid": "43052039",
+      "pub_types": [
+        "review",
+        "journal article",
+        "english abstract"
+      ],
+      "pub_year": 2026,
+      "retracted": false,
+      "source": "MED",
+      "text_licence_class": "D",
+      "title": "[Advance in the application of FBN1 genetic testing in genetic counseling and family management of Marfan syndrome]."
+    },
+    {
+      "author_string": "Kubota H, Endo H, Nunokawa M, Isaji T, Minegishi S, Tsuchiya H, Kimura M, Ikezoe T, Inaba Y, Takahashi Y, Kogure K, Iwakura T, Ichikawa Y, Hosoi Y.",
+      "cited_by_count": 0,
+      "doi": "10.3389/fcvm.2026.1922704",
+      "first_index_date": "2026-11-12",
+      "first_publication_date": "2026-10-27",
+      "id": "43011043",
+      "is_open_access": true,
+      "journal": "Front Cardiovasc Med",
+      "licence": null,
+      "pmcid": "PMC13748242",
+      "pmid": "43011043",
+      "pub_types": [
+        "brief-report",
+        "journal article"
+      ],
+      "pub_year": 2026,
+      "retracted": false,
+      "source": "MED",
+      "text_licence_class": "D",
+      "title": "Distinct patterns of vascular failure in COL1A1-associated osteogenesis imperfecta and FBN1-associated Marfan syndrome."
+    }
+  ],
+  "release": "6.9",
+  "request_key": "rk1:a22bfd56e58fbf28cca348c1cc42776b88b9f105473d2a4170432ae060b48110",
+  "result_type": "lite",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 3,
+  "source": "Europe PMC REST",
+  "terms_note": "Use of the public API means accepting the Europe PMC Privacy Notice (A4 section 2.9). Metadata only: abstracts, affiliations and author identifiers are dropped and full text is never fetched. Full text may not be cached or re-served without checking the article's licence (A4 section 2.9, CE-064).",
+  "total_count": 10566,
+  "truncated": true
+}

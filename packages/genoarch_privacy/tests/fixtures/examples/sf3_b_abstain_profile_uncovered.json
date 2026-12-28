@@ -1,0 +1,259 @@
+{
+ "example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+ "note": "SYNTHETIC. Copied from the SF3 worked examples (spans there were written by hand: the detector field of NAME, ORG and PLACE spans says ner, which this package never runs). {AT} stands for the at sign so that no file holds an address.",
+ "request": {
+  "as_of": "2026-12-23",
+  "case_id": "case_synth00202",
+  "dest": {
+   "payload": "hpo+gene",
+   "service": "platform_worker",
+   "step": "E3"
+  },
+  "fields": {
+   "phenopacket": {
+    "id": "PP-SYNTH-0001",
+    "metaData": {
+     "created": "2026-03-14T10:00:00Z",
+     "createdBy": "Quinn Sample",
+     "phenopacketSchemaVersion": "2.0",
+     "resources": [
+      {
+       "id": "hp",
+       "iriPrefix": "http://purl.obolibrary.org/obo/HP_",
+       "name": "human phenotype ontology",
+       "namespacePrefix": "HP",
+       "url": "http://purl.obolibrary.org/obo/hp.owl",
+       "version": "2026-12-09"
+      }
+     ]
+    },
+    "phenotypicFeatures": [
+     {
+      "type": {
+       "id": "HP:0001263",
+       "label": "Global developmental delay"
+      }
+     },
+     {
+      "type": {
+       "id": "HP:0001250",
+       "label": "Seizure"
+      }
+     },
+     {
+      "type": {
+       "id": "HP:0000252",
+       "label": "Microcephaly"
+      }
+     }
+    ],
+    "subject": {
+     "alternateIds": [
+      "SYN-0000"
+     ],
+     "dateOfBirth": "2019-03-01T00:00:00Z",
+     "id": "SYN-SUBJ-0001",
+     "timeAtLastEncounter": {
+      "age": {
+       "iso8601duration": "P7Y"
+      }
+     }
+    }
+   },
+   "variants": [
+    {
+     "gene": "SYNTHGENE1",
+     "hgvs": "NM_000000.1:c.100A>G",
+     "zygosity": "heterozygous"
+    }
+   ]
+  },
+  "gov": {
+   "contains": {
+    "dates": true,
+    "family_members": true,
+    "free_text": true,
+    "genotype_data": true,
+    "images": false,
+    "includes_minors": true,
+    "phenotype_terms": true
+   },
+   "data_class": "C2",
+   "deid_method": "limited_data_set",
+   "deployment_kind": "institution_hosted",
+   "egress_ceiling": "E3",
+   "generative_model_use": "none",
+   "governance_hash": "d05989013410d3f50490641cc3da290cd7b3c6c4cb239ced5366e9a22095d371",
+   "governance_id": "gov_synth00202",
+   "processors_allowed": [],
+   "record_version": 1,
+   "reid_tau": 0.05
+  },
+  "texts": [
+   {
+    "id": "note_1",
+    "lang": "en",
+    "text": "Pat Testcase (MRN SYN-0000), seen 2026-03-14 at Example Children's Hospital, Exampleville; mother 555-0100, pat.testcase{AT}example.org. Age 7 y. Global developmental delay, seizures and microcephaly since infancy; features overlap Cornelia de Lange syndrome."
+   }
+  ]
+ },
+ "spec_report": {
+  "abstain": {
+   "code": "PRIV_PROFILE_UNCOVERED",
+   "message": "No record in reference set SYNTH-CORPUS-0001 matches this profile, so its risk cannot be estimated and is treated as unique. Nothing was sent off your device.",
+   "resolves_with": [
+    "generalise: drop the gene (ladder g1)",
+    "use a larger reference set"
+   ]
+  },
+  "contradictions": [],
+  "effective_class": "C2",
+  "field_actions": [
+   {
+    "action": "replace",
+    "path": "/id",
+    "rule": "random case id (F3-06)"
+   },
+   {
+    "action": "replace",
+    "path": "/subject/id",
+    "rule": "random case id (F3-06)"
+   },
+   {
+    "action": "drop",
+    "path": "/subject/alternateIds",
+    "rule": "section 4.1, Phenopacket v2 row"
+   },
+   {
+    "action": "drop",
+    "path": "/subject/dateOfBirth",
+    "rule": "section 4.1, Phenopacket v2 row"
+   },
+   {
+    "action": "generalise",
+    "path": "/subject/timeAtLastEncounter",
+    "rule": "age band 5-9 y as an age range"
+   },
+   {
+    "action": "generalise",
+    "path": "/metaData/created",
+    "rule": "year only (D-SF3-4 option b)"
+   },
+   {
+    "action": "drop",
+    "path": "/metaData/createdBy",
+    "rule": "section 4.1, Phenopacket v2 row"
+   },
+   {
+    "action": "keep",
+    "path": "/phenotypicFeatures",
+    "rule": "scored view (section 4.4)"
+   },
+   {
+    "action": "drop",
+    "path": "/variants/0/hgvs",
+    "rule": "payload hpo+gene carries the gene symbol only (section 4.6)"
+   }
+  ],
+  "label": "identifiable",
+  "redacted": [
+   {
+    "text": "[NAME_1] ([ID_1]), seen [DATE_1: day 0] at [ORG_1], [PLACE_1]; mother [CONTACT_1], [CONTACT_2]. Age 5-9 y. Global developmental delay, seizures and microcephaly since infancy; features overlap Cornelia de Lange syndrome.",
+    "text_id": "note_1"
+   }
+  ],
+  "risk": {
+   "corpus_id": "SYNTH-CORPUS-0001",
+   "direct_residual": 0,
+   "genomic": true,
+   "k_hat": 0,
+   "public_match": false,
+   "score": 1.0,
+   "tau": 0.05
+  },
+  "spans": [
+   {
+    "action": "replace",
+    "cls": "NAME",
+    "detector": "ner",
+    "end": 12,
+    "start": 0,
+    "text_id": "note_1"
+   },
+   {
+    "action": "replace",
+    "cls": "ID",
+    "detector": "rule",
+    "end": 26,
+    "start": 14,
+    "text_id": "note_1"
+   },
+   {
+    "action": "offset",
+    "cls": "DATE",
+    "detector": "rule",
+    "end": 44,
+    "start": 34,
+    "text_id": "note_1"
+   },
+   {
+    "action": "replace",
+    "cls": "ORG",
+    "detector": "ner",
+    "end": 75,
+    "start": 48,
+    "text_id": "note_1"
+   },
+   {
+    "action": "replace",
+    "cls": "PLACE",
+    "detector": "ner",
+    "end": 89,
+    "start": 77,
+    "text_id": "note_1"
+   },
+   {
+    "action": "keep",
+    "cls": "FAMILY",
+    "detector": "dict",
+    "end": 97,
+    "start": 91,
+    "text_id": "note_1"
+   },
+   {
+    "action": "replace",
+    "cls": "CONTACT",
+    "detector": "rule",
+    "end": 106,
+    "start": 98,
+    "text_id": "note_1"
+   },
+   {
+    "action": "replace",
+    "cls": "CONTACT",
+    "detector": "rule",
+    "end": 132,
+    "start": 108,
+    "text_id": "note_1"
+   },
+   {
+    "action": "band",
+    "cls": "AGE",
+    "detector": "rule",
+    "end": 141,
+    "start": 138,
+    "text_id": "note_1"
+   },
+   {
+    "action": "keep",
+    "cls": "NAME",
+    "detector": "dict",
+    "end": 246,
+    "start": 229,
+    "text_id": "note_1"
+   }
+  ],
+  "verdict": "abstain"
+ },
+ "title": "B. Abstain, PRIV_PROFILE_UNCOVERED (a gene is added)"
+}

@@ -48,7 +48,7 @@ Components
 
 5. Phenopacket Store (GA4GH phenopackets)
    Included or derived: no phenopacket or case record is in this repository. web/data/calibration.json,
-   web/data/eval_reliability.json, web/data/method_card.json and docs/evaluation/ hold parameters and aggregate
+   web/data/eval_reliability.json, web/data/method_card.json, web/data/strict_evaluation.json and docs/evaluation/ hold parameters and aggregate
    results computed from release 0.1.27 (10,377 phenopackets).
    Source: https://github.com/monarch-initiative/phenopacket-store release 0.1.27, as stated in docs/DATA_CARD.md.
    Terms: the repository root of that project holds a LICENSE file with the BSD 3-Clause licence (Copyright (c) 2022,

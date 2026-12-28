@@ -1,0 +1,732 @@
+{
+  "built_from": [
+    "S01_examples/S01_worked_example.synthetic.json",
+    "S02_examples/S02_worked_example.synthetic.json",
+    "S03_examples/synthetic_trio_output.json",
+    "S04_examples/example_output.json",
+    "S05_examples/example_answered.output.json",
+    "S06_examples/S06_worked_example.synthetic.json",
+    "S07_examples (skeleton outputs)",
+    "S08_examples/example_denied.output.json",
+    "S09_examples/S09_worked_example.synthetic.json",
+    "S10_examples/example_answered.synthetic.json",
+    "S11_examples/s11_fixture.synthetic.json",
+    "S12_examples/S12_worked_example.synthetic.json",
+    "S13_examples/S13_worked_example.synthetic.json",
+    "S14_examples/S14_worked_example.synthetic.json",
+    "S15_examples/S15_dossier.synthetic.json",
+    "S16_examples/example_input.json",
+    "S17_examples/s17_input.synthetic.json"
+  ],
+  "coverage": [
+    {
+      "as_of": "2026-12-23",
+      "gene": "GENE_D",
+      "source": "Coverage report SYNTH-COV-1",
+      "state": "assessed_adequately"
+    },
+    {
+      "as_of": "2026-12-23",
+      "detail": "the first coding exon has low read depth",
+      "gene": "GENE_E",
+      "source": "Coverage report SYNTH-COV-1",
+      "state": "assessed_with_gaps"
+    },
+    {
+      "as_of": "2026-12-23",
+      "detail": "the gene is not in the targeted capture panel",
+      "gene": "GENE_C",
+      "source": "Coverage report SYNTH-COV-1",
+      "state": "not_assessed"
+    }
+  ],
+  "pins": [
+    {
+      "attribution": "SYNTHETIC attribution for Human Phenotype Ontology; a real run copies the registry's attribution text here without change.",
+      "licence_class": "A",
+      "pin_id": "pin-hpo",
+      "published_at": "2026-09-01",
+      "resource": "Human Phenotype Ontology",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "v2026-09-01"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for HPO annotations; a real run copies the registry's attribution text here without change.",
+      "licence_class": "A",
+      "pin_id": "pin-hpoa",
+      "published_at": "2026-09-02",
+      "resource": "HPO annotations",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "observed_date",
+      "version_label": "2026-09-02"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Population frequency table (SYNTHETIC); a real run copies the registry's attribution text here without change.",
+      "licence_class": "B",
+      "pin_id": "pin-freq",
+      "published_at": "2026-12-01",
+      "resource": "Population frequency table (SYNTHETIC)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "synthetic-2026-12"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Open Targets Platform (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "licence_class": "A",
+      "pin_id": "pin-ot",
+      "published_at": "2026-09-24",
+      "resource": "Open Targets Platform (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "26.09"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for ClinGen dosage sensitivity (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "licence_class": "A",
+      "pin_id": "pin-clingen",
+      "published_at": "2026-12-23",
+      "resource": "ClinGen dosage sensitivity (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "observed_date",
+      "version_label": "2026-12-23"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for GWAS Catalog (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "licence_class": "A",
+      "pin_id": "pin-gwas",
+      "published_at": "2026-12-23",
+      "resource": "GWAS Catalog (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "observed_date",
+      "version_label": "2026-12-23"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for GTEx (licence class D: id only, never cited by a row); a real run copies the registry's attribution text here without change.",
+      "licence_class": "D",
+      "pin_id": "pin-gtex",
+      "published_at": "2026-06-01",
+      "resource": "GTEx (licence class D: id only, never cited by a row)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "gtex_v8"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Structure repository (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "licence_class": "A",
+      "pin_id": "pin-struct",
+      "published_at": "2026-12-01",
+      "resource": "Structure repository (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "synthetic-2026-12"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Compound activity database (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "digest": "sha256:abababababababababababababababababababababababababababababababab",
+      "licence_class": "B",
+      "pin_id": "pin-compounds",
+      "published_at": "2026-12-01",
+      "resource": "Compound activity database (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "synthetic-2026-12"
+    }
+  ],
+  "reviews": [
+    {
+      "decided_at": "2026-12-23",
+      "decision": "candidate",
+      "reason_code": "evidence_reviewed",
+      "reviewer": "REVIEWER_A (SYNTHETIC)",
+      "state": "live",
+      "variant_id": "1-1000100-G-A"
+    },
+    {
+      "decided_at": "2026-12-23",
+      "decision": "unknown",
+      "reason_code": "segregation_pending",
+      "reviewer": "REVIEWER_A (SYNTHETIC)",
+      "state": "needs_second_review",
+      "variant_id": "7-2000300-T-C"
+    }
+  ],
+  "run": {
+    "assembled_at": "2026-12-23",
+    "case_id": "SYNTH-CASE-001",
+    "knowledge_asof": "2026-12-23",
+    "run_id": "SYNTH-RUN-0001"
+  },
+  "schema": "genoarch.dossier.input/1",
+  "steps": [
+    {
+      "gaps": [
+        {
+          "code": "RELEASES_BEHIND",
+          "detail": "Ontology releases behind the newest known release: 1.",
+          "kind": "limit",
+          "statistic": {
+            "releases_behind": 1
+          }
+        }
+      ],
+      "guarantee": "stratum",
+      "limits": [
+        "The order depends on the phenotype terms supplied; a missing term can change it."
+      ],
+      "model_version": "engine 0.1.0; lexical_matcher ILLUSTRATIVE-REVISION",
+      "pins": [
+        "pin-hpo",
+        "pin-hpoa"
+      ],
+      "prov": [
+        "ledger:S01"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "uncalibrated",
+          "label": "Leading disease SYNTH:D1, posterior",
+          "source": "Phenotype ranker (SYNTHETIC)",
+          "unit": "probability",
+          "value": 0.41
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "uncalibrated",
+          "label": "Leading gene GENE_A, posterior",
+          "source": "Phenotype ranker (SYNTHETIC)",
+          "unit": "probability",
+          "value": 0.47
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "uncalibrated",
+          "label": "Second gene GENE_B, posterior",
+          "source": "Phenotype ranker (SYNTHETIC)",
+          "unit": "probability",
+          "value": 0.19
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "calibrated_stratum",
+          "label": "Candidate diseases kept in the answer set at the stated error budget",
+          "source": "Phenotype ranker (SYNTHETIC)",
+          "unit": "diseases",
+          "value": 4
+        }
+      ],
+      "stage": "S01",
+      "status": "SUCCEEDED",
+      "summary": "Phenotype terms were extracted and mapped, and diseases and genes were ranked by phenotype similarity. The ranking is for hypothesis generation only."
+    },
+    {
+      "guarantee": "none",
+      "model_version": "ingest 0.1.0 (SYNTHETIC)",
+      "prov": [
+        "ledger:S02"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Genome build",
+          "source": "Variant file QC summary (SYNTHETIC)",
+          "value": "GRCh38"
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Records read",
+          "source": "Variant file QC summary (SYNTHETIC)",
+          "unit": "records",
+          "value": 5120
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Records passing quality control",
+          "source": "Variant file QC summary (SYNTHETIC)",
+          "unit": "records",
+          "value": 4980
+        }
+      ],
+      "stage": "S02",
+      "status": "SUCCEEDED",
+      "summary": "The variant file was read and checked against the stated genome build."
+    },
+    {
+      "guarantee": "none",
+      "model_version": "annotate 0.1.0 (SYNTHETIC)",
+      "pins": [
+        "pin-freq"
+      ],
+      "prov": [
+        "ledger:S03"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Variants kept after the filters",
+          "source": "Filter summary (SYNTHETIC)",
+          "unit": "variants",
+          "value": 3
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Population allele frequency of 1-1000100-G-A in GENE_A",
+          "pin": "pin-freq",
+          "source": "Population frequency table (SYNTHETIC)",
+          "unit": "fraction",
+          "value": 1e-05
+        }
+      ],
+      "stage": "S03",
+      "status": "SUCCEEDED",
+      "summary": "Variants were annotated and filtered by population frequency and inheritance pattern."
+    },
+    {
+      "guarantee": "none",
+      "model_version": "points scheme 0.1.0 (SYNTHETIC)",
+      "prov": [
+        "ledger:S04"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Points for 1-1000100-G-A in GENE_A",
+          "note": "Points are shown as the stage reported them; this document does not recompute them.",
+          "source": "Points scheme (SYNTHETIC)",
+          "unit": "points",
+          "value": 6
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Points for 7-2000300-T-C in GENE_B",
+          "source": "Points scheme (SYNTHETIC)",
+          "unit": "points",
+          "value": 2
+        }
+      ],
+      "stage": "S04",
+      "status": "SUCCEEDED",
+      "summary": "Points were assigned to each kept variant by the points scheme of the stage."
+    },
+    {
+      "guarantee": "gate",
+      "model_version": "reconciliation 0.1.0 (SYNTHETIC)",
+      "prov": [
+        "ledger:S05"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "uncalibrated",
+          "label": "Leading hypothesis GENE_A with SYNTH:D1, model-estimated probability",
+          "source": "Reconciliation stage (SYNTHETIC)",
+          "unit": "probability",
+          "value": 0.871
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "calibrated_marginal",
+          "label": "Probability needed to answer",
+          "source": "Reconciliation stage (SYNTHETIC)",
+          "unit": "probability",
+          "value": 0.78
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "calibrated_marginal",
+          "label": "Target error budget",
+          "source": "Reconciliation stage (SYNTHETIC)",
+          "unit": "fraction",
+          "value": 0.1
+        }
+      ],
+      "stage": "S05",
+      "status": "SUCCEEDED",
+      "summary": "The reconciliation stage answered at its stated error budget: leading hypothesis GENE_A with SYNTH:D1. This is a hypothesis for investigator review."
+    },
+    {
+      "gaps": [
+        {
+          "code": "FAMILY_COVERAGE_LOW",
+          "detail": "Fewer than two independent evidence families have data for GENE_B, so no verdict was issued. Available: expression.",
+          "kind": "abstention",
+          "resolves_with": [
+            {
+              "action": "Enable an evidence family whose licence permits this deployment (owner decision)."
+            }
+          ],
+          "statistic": {
+            "min_families": 2
+          }
+        },
+        {
+          "code": "IMPLAUSIBLE_WITHHELD",
+          "detail": "The evidence for GENE_C points against a mechanism (likelihood ratio 0.17, 80% interval 0.05 to 0.55), but only 62 calibration cases exist for this phenotype stratum and an implausible verdict needs 100 to carry an error guarantee. The evidence is shown and not counted.",
+          "kind": "abstention",
+          "resolves_with": [
+            {
+              "action": "Add calibration cases for this phenotype stratum until the stage has the number it needs."
+            }
+          ],
+          "statistic": {
+            "interval_high": 0.55,
+            "interval_level_percent": 80,
+            "interval_low": 0.05,
+            "likelihood_ratio": 0.17,
+            "n_cal": 62,
+            "n_required": 100
+          }
+        }
+      ],
+      "guarantee": "none",
+      "model_version": "mechanism 0.1.0 (SYNTHETIC)",
+      "pins": [
+        "pin-gtex"
+      ],
+      "prov": [
+        "ledger:S06"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "uncalibrated",
+          "label": "GENE_A mechanism evidence, log likelihood ratio",
+          "source": "Mechanism stage (SYNTHETIC)",
+          "unit": "log likelihood ratio",
+          "value": 3.1
+        }
+      ],
+      "stage": "S06",
+      "status": "SUCCEEDED",
+      "summary": "Mechanism evidence was assessed gene by gene. GENE_A is plausible; the evidence for GENE_B and GENE_C does not carry a verdict."
+    },
+    {
+      "gaps": [
+        {
+          "code": "LANE_NOT_TESTABLE",
+          "detail": "The proteomics lane was not testable because no protein data were supplied.",
+          "kind": "limit"
+        }
+      ],
+      "guarantee": "none",
+      "model_version": "omics corroboration 0.1.0 (SYNTHETIC)",
+      "prov": [
+        "ledger:S07"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "uncalibrated",
+          "label": "Expression z-score of GENE_A in the supplied RNA-seq",
+          "source": "RNA-seq summary (SYNTHETIC)",
+          "unit": "z-score",
+          "value": -0.4
+        }
+      ],
+      "stage": "S07",
+      "status": "SUCCEEDED",
+      "summary": "The transcriptome lane was tested for GENE_A and was uninformative."
+    },
+    {
+      "guarantee": "none",
+      "model_version": "routing 0.1.0 (SYNTHETIC)",
+      "prov": [
+        "ledger:S08"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Route",
+          "source": "Routing stage (SYNTHETIC)",
+          "value": "matchmaking export prepared with HPO terms and gene symbols only"
+        }
+      ],
+      "stage": "S08",
+      "status": "SUCCEEDED",
+      "summary": "The case is routed to matchmaking preparation. Nothing was sent."
+    },
+    {
+      "guarantee": "none",
+      "model_version": "target assessment 0.1.0 (SYNTHETIC)",
+      "pins": [
+        "pin-ot"
+      ],
+      "prov": [
+        "ledger:S09"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Mechanism set for GENE_A from curated sources",
+          "pin": "pin-ot",
+          "source": "Open Targets evidence rows (SYNTHETIC pin)",
+          "value": "GoF"
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Evidence tier",
+          "note": "A tier is a category of evidence, not a suggestion.",
+          "source": "Target assessment stage (SYNTHETIC)",
+          "unit": "tier",
+          "value": 2
+        }
+      ],
+      "stage": "S09",
+      "status": "SUCCEEDED",
+      "summary": "Public curation was read for the direction of effect of GENE_A."
+    },
+    {
+      "guarantee": "none",
+      "model_version": "structure lookup 0.1.0 (SYNTHETIC)",
+      "pins": [
+        "pin-struct"
+      ],
+      "prov": [
+        "ledger:S10"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Structure source",
+          "pin": "pin-struct",
+          "source": "Structure repository (SYNTHETIC pin)",
+          "value": "experimental structure"
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Resolution",
+          "pin": "pin-struct",
+          "source": "Structure repository (SYNTHETIC pin)",
+          "unit": "angstrom",
+          "value": 2.1
+        }
+      ],
+      "stage": "S10",
+      "status": "SUCCEEDED",
+      "summary": "An experimental structure with a defined binding site exists for the protein of GENE_A."
+    },
+    {
+      "guarantee": "none",
+      "model_version": "compound retrieval 0.1.0 (SYNTHETIC)",
+      "pins": [
+        "pin-compounds"
+      ],
+      "prov": [
+        "ledger:S11"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "CMPD_SYN_1, measured IC50 against TGT_SYN_1",
+          "note": "Reported by the source; not a statement about use in any person.",
+          "pin": "pin-compounds",
+          "source": "Compound activity database (SYNTHETIC pin)",
+          "unit": "nM",
+          "value": 120
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "CMPD_SYN_2, measured IC50 against TGT_SYN_1",
+          "pin": "pin-compounds",
+          "source": "Compound activity database (SYNTHETIC pin)",
+          "unit": "nM",
+          "value": 450
+        }
+      ],
+      "stage": "S11",
+      "status": "SUCCEEDED",
+      "summary": "Existing compounds with measured activity against the target were retrieved for planning. This is retrieval only."
+    },
+    {
+      "gaps": [
+        {
+          "code": "COVERAGE_AUDIT_FAILED",
+          "detail": "Prediction intervals for TGT_SYN_1 were withheld and compounds are shown by rank only. In a test on compounds first reported after 2016, intervals meant to contain 90% of measured values contained 73.88% (65.8 to 82.14). Research use only.",
+          "kind": "abstention",
+          "resolves_with": [
+            {
+              "action": "Add measured compounds from recent assays."
+            }
+          ],
+          "statistic": {
+            "cutoff_year": 2016,
+            "interval_high": 82.14,
+            "interval_low": 65.8,
+            "nominal_percent": 90,
+            "observed_percent": 73.88
+          }
+        },
+        {
+          "code": "MODEL_NO_GAIN",
+          "detail": "On compounds from assays or documents it had not seen, the model's top picks were not shown to beat ranking by similarity to known actives (split by document year 2016, top 50 compounds, gain 0.16, interval -0.08 to 0.46). Treat this list as a similarity list.",
+          "kind": "abstention",
+          "resolves_with": [
+            {
+              "action": "Add measured compounds from assays the model has not seen."
+            }
+          ],
+          "statistic": {
+            "cutoff_year": 2016,
+            "gain": 0.16,
+            "gain_high": 0.46,
+            "gain_low": -0.08,
+            "top_k": 50
+          }
+        }
+      ],
+      "guarantee": "none",
+      "model_version": "affinity model 0.1.0 (SYNTHETIC)",
+      "prov": [
+        "ledger:S12"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "uncalibrated",
+          "label": "CMPD_SYN_1, predicted affinity rank",
+          "source": "Affinity model (SYNTHETIC)",
+          "unit": "rank",
+          "value": 1
+        }
+      ],
+      "stage": "S12",
+      "status": "SUCCEEDED",
+      "summary": "Compounds were ordered by predicted affinity. The order is by rank only."
+    },
+    {
+      "guarantee": "none",
+      "model_version": "perturbation screen 0.1.0 (SYNTHETIC)",
+      "prov": [
+        "ledger:S13"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "uncalibrated",
+          "label": "Perturbation p1, readout shift score",
+          "source": "Perturbation reference screen (SYNTHETIC)",
+          "unit": "score",
+          "value": 0.42
+        }
+      ],
+      "stage": "S13",
+      "status": "SUCCEEDED",
+      "summary": "An exploratory perturbation screen was run in the stated cell type. The label is EXPLORATORY."
+    },
+    {
+      "gaps": [
+        {
+          "code": "SOURCE_NOT_ASSESSED",
+          "detail": "Not assessed: FinnGen R12 PheWeb, gene region. HTTP 503 after 3 attempts.",
+          "kind": "limit",
+          "statistic": {
+            "attempts": 3,
+            "http_status": 503
+          }
+        }
+      ],
+      "guarantee": "none",
+      "limits": [
+        "A flag is a reason to look closer, not a prediction of harm to anyone.",
+        "Finding no flag means nothing was found in the sources assessed; it does not show safety."
+      ],
+      "model_version": "safety screen 0.1.0 (SYNTHETIC)",
+      "pins": [
+        "pin-ot",
+        "pin-clingen",
+        "pin-gwas"
+      ],
+      "prov": [
+        "ledger:S14"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Open Targets target query, rows read",
+          "pin": "pin-ot",
+          "source": "Open Targets target query (SYNTHETIC pin)",
+          "unit": "rows",
+          "value": 41
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "ClinGen dosage sensitivity, rows read",
+          "pin": "pin-clingen",
+          "source": "ClinGen dosage sensitivity (SYNTHETIC pin)",
+          "unit": "rows",
+          "value": 1
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "GWAS Catalog gene-mapped associations, rows read",
+          "pin": "pin-gwas",
+          "source": "GWAS Catalog (SYNTHETIC pin)",
+          "unit": "rows",
+          "value": 12
+        }
+      ],
+      "stage": "S14",
+      "status": "SUCCEEDED",
+      "summary": "Public sources were read for reasons to look closer at the target. One source could not be read; its limit is listed below."
+    },
+    {
+      "guarantee": "none",
+      "model_version": "translation package 0.1.0 (SYNTHETIC)",
+      "prov": [
+        "ledger:S15"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "Package state",
+          "source": "Translation stage (SYNTHETIC)",
+          "value": "prepared, not sent"
+        }
+      ],
+      "stage": "S15",
+      "status": "SUCCEEDED",
+      "summary": "A translation package was prepared for investigator review. Nothing was sent."
+    },
+    {
+      "guarantee": "none",
+      "model_version": "pedigree 0.1.0 (SYNTHETIC)",
+      "prov": [
+        "ledger:S16"
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "derived",
+          "label": "Segregation Bayes factor for 1-1000100-G-A",
+          "source": "Pedigree stage (SYNTHETIC)",
+          "unit": "Bayes factor",
+          "value": 1.8
+        }
+      ],
+      "stage": "S16",
+      "status": "SUCCEEDED",
+      "summary": "The supplied pedigree was checked for segregation of the kept variants."
+    }
+  ],
+  "synthetic": true,
+  "synthetic_label": "SYNTHETIC EXAMPLE. Every name, identifier, number and date in this document is invented for testing; none is engine output or real data. It describes no real person and no real case."
+}

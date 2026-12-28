@@ -1,0 +1,93 @@
+{
+  "articles": [
+    {
+      "authors": [
+        "Carati F",
+        "Urizar E",
+        "Bouysran Y",
+        "Reggiani C",
+        "You-Hout T",
+        "Cugnon G",
+        "Dubois F",
+        "Verboogen L",
+        "Hanna N",
+        "Arnaud P",
+        "Verstraeten A",
+        "Van Den Heuvel LJF",
+        "Mosquera LM",
+        "Lenaerts T",
+        "De Paepe A",
+        "De Backer J",
+        "Jondeau G",
+        "Coucke PJ",
+        "Loeys B",
+        "Boileau C",
+        "Alderweireldt R",
+        "Smits G"
+      ],
+      "doi": "10.1093/narmme/ugag049",
+      "has_abstract": true,
+      "journal": "NAR molecular medicine",
+      "journal_abbreviation": "NAR Mol Med",
+      "languages": [
+        "eng"
+      ],
+      "pmcid": "PMC13848477",
+      "pmid": "43163207",
+      "pub_month": "Oct",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "pub_year": 2026,
+      "retracted": false,
+      "title": "Leveraging the importance of amino acid's type to improve the prediction of missense pathogenicity."
+    },
+    {
+      "authors": [
+        "Yao Q",
+        "Pan Z",
+        "Tian L",
+        "Kong W",
+        "Liu H",
+        "Zhu J",
+        "Zhou Z",
+        "Liu X",
+        "Ma B",
+        "Jiang W",
+        "Wang K"
+      ],
+      "doi": "10.1038/s44321-026-00571-w",
+      "has_abstract": true,
+      "journal": "EMBO molecular medicine",
+      "journal_abbreviation": "EMBO Mol Med",
+      "languages": [
+        "eng"
+      ],
+      "pmcid": null,
+      "pmid": "43139897",
+      "pub_month": "Dec",
+      "pub_types": [
+        "Journal Article"
+      ],
+      "pub_year": 2026,
+      "retracted": false,
+      "title": "Mature iPSC-derived vascular smooth muscle cells reveal a role for STAT1 in phenotypic switching in Marfan syndrome."
+    }
+  ],
+  "content_hash": "sha256:9bdeefcb40f9414726bea08fdd4bf6c0e9e6a63c672b5c01c75268916ab60d61",
+  "db": "pubmed",
+  "endpoint": "ncbi.efetch",
+  "licence_class": "B",
+  "licence_note": "A4 section 2.9 says public domain; CE-065 sets class B because abstracts may be publisher copyright. Class B is used.",
+  "licence_taint": null,
+  "origin": "replay:RECORDED:2026-12-23",
+  "query": "db=pubmed&id=43163207%2C43139897&retmode=xml&tool=udp-research",
+  "release": null,
+  "request_key": "rk1:fadc684147a0ba46e301487aa3a3a02c154ef801a097084bcb1ac2378417eff5",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 2,
+  "source": "NCBI E-utilities: PubMed",
+  "terms_note": "NLM terms apply (L02A-51). Abstracts may be publisher copyright (CE-065), so this package drops abstracts and affiliations. A4 says `tool` and `email` are required by policy; the project sends no email, so how NCBI treats that is UNVERIFIED.",
+  "total_count": 2,
+  "truncated": false
+}

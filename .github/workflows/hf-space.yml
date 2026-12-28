@@ -1,31 +1,24 @@
-name: Publish static build to the Hugging Face Space
-# Requires a repository secret HF_TOKEN (a Hugging Face token with write access for ilkimaydar).
+name: Hugging Face Space (not used, no longer publishes the static build)
+# This workflow used to build the static site and upload dist/hf-space to the Hugging Face Space ilkimaydar/genoarch. That made
+# the Space a second copy of the website, so the upload was removed on purpose:
+#   * GitHub Pages is the one front end (pages.yml).
+#   * Hugging Face is to become the compute, model and data layer (docs/ARCHITECTURE-HF.md).
+# Nothing here builds, uploads or reads a secret. The file stays, manual only, so that anyone who looks for the old workflow finds
+# the explanation instead of a silent no-op. Delete it when the real promotion job for the new Space exists (an owner decision).
+# Rebuilding or reconfiguring the Space needs the owner's action on Hugging Face (docs/ARCHITECTURE-HF.md, section 6).
+# If a publishing job for the compute layer is added later, keep the protections the public main set on 2026-12-23: actions pinned by
+# commit sha, persist-credentials: false, minimal permissions, and exact package versions (the old job pinned numpy 2.5.5 and the Hub
+# client 2.8.0).
 on:
   workflow_dispatch:
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  publish:
+  explain:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
-        with:
-          python-version: "3.12"
-      - run: pip install numpy==2.5.5 huggingface_hub==2.8.0
-      - run: python scripts/build_static.py
-      - name: Create or update ilkimaydar/genoarch (sdk static)
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      - name: Stop with an explanation
         run: |
-          python - <<'PY'
-          import os
-          from huggingface_hub import HfApi
-          api = HfApi(token=os.environ["HF_TOKEN"])
-          api.create_repo("ilkimaydar/genoarch", repo_type="space", space_sdk="static", exist_ok=True)
-          api.upload_folder(folder_path="dist/hf-space", repo_id="ilkimaydar/genoarch", repo_type="space",
-                            commit_message="Deploy Genoarch static build from GitHub Actions")
-          print("https://huggingface.co/spaces/ilkimaydar/genoarch")
-          PY
+          echo "::error title=Nothing was published::This workflow no longer publishes the static build to the Hugging Face Space."
+          echo "The website is deployed by pages.yml. The Space is reserved for the compute, model and data layer."
+          echo "See docs/ARCHITECTURE-HF.md."
+          exit 1

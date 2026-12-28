@@ -1,0 +1,52 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "monarch_semsim_compare_two_terms",
+  "adapter": "monarch.semsim_compare",
+  "note": "Monarch semsim compare with two fake HPO terms. The request form is A4 section 2.1 (query style; S06 section 3 writes a path style). A4 names the kinds of score but no response keys, so the body is a placeholder note and the adapter passes the body through unmodelled.",
+  "plan_sections": [
+    "A4 2.1",
+    "S06 3"
+  ],
+  "unverified_fields": [
+    "the whole response shape"
+  ],
+  "request_key": "rk1:8d97dcb489b2fa38aada503c237c20c66ff31630e44e2f0d8b7fb8dd28ad94d7",
+  "request": {
+    "method": "GET",
+    "url": "https://api.monarchinitiative.org/v3/api/semsim/compare",
+    "params": [
+      [
+        "subjects",
+        "HP:9999901,HP:9999902"
+      ],
+      [
+        "objects",
+        "MONDO:9999901"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "placeholder": "response shape not documented in A4; this body carries no modelled field"
+      }
+    }
+  }
+}

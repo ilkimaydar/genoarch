@@ -1,0 +1,422 @@
+{
+ "note": "Result of Engine.analyze for SYNTHETIC patients, computed with web/js/engine.js of commit ecc0ac2 (sha256 d68f0739de4e0f973ae564caa88c052c1e83d1b1e18fde5e62f9c1a80e4915df), before the IMP10 changes. sha256 and bytes are of JSON.stringify(result). tests/js/test_ranking_unchanged.py recomputes them with the current engine.",
+ "base_commit": "ecc0ac2",
+ "base_engine_sha256": "d68f0739de4e0f973ae564caa88c052c1e83d1b1e18fde5e62f9c1a80e4915df",
+ "index": "web/data/index.json.gz with web/data/calibration.json",
+ "patients": [
+  {
+   "name": "example-marfan-like",
+   "present": [
+    "HP:0001166",
+    "HP:0001083",
+    "HP:0002616",
+    "HP:0001519",
+    "HP:0000545"
+   ],
+   "absent": [],
+   "options": {}
+  },
+  {
+   "name": "example-seizures",
+   "present": [
+    "HP:0002373",
+    "HP:0002123",
+    "HP:0001251",
+    "HP:0001263"
+   ],
+   "absent": [],
+   "options": {}
+  },
+  {
+   "name": "example-nonspecific",
+   "present": [
+    "HP:0001263",
+    "HP:0001249"
+   ],
+   "absent": [],
+   "options": {}
+  },
+  {
+   "name": "syn4-with-absent",
+   "present": [
+    "HP:0000717",
+    "HP:0000750",
+    "HP:0007018"
+   ],
+   "absent": [
+    "HP:0001250",
+    "HP:0000252"
+   ],
+   "options": {}
+  },
+  {
+   "name": "alt-id-real",
+   "present": [
+    "HP:0000018",
+    "HP:0001263"
+   ],
+   "absent": [],
+   "options": {
+    "mode": "asymmetric",
+    "universe": "omim"
+   }
+  }
+ ],
+ "expected": {
+  "example-marfan-like": {
+   "bytes": 40153,
+   "diseases": [
+    [
+     "OMIM:609008",
+     4.533051253157894,
+     0.2586140436721674
+    ],
+    [
+     "ORPHA:558",
+     4.508411755441176,
+     0.22439453421515904
+    ],
+    [
+     "OMIM:121050",
+     4.508228010408163,
+     0.22415715464239253
+    ],
+    [
+     "OMIM:154700",
+     4.503410207142857,
+     0.21802187152486088
+    ],
+    [
+     "OMIM:616914",
+     4.216147068958333,
+     0.041673809838794484
+    ]
+   ],
+   "genes": [
+    [
+     "FBN1",
+     0.2622541620253595
+    ],
+    [
+     "FBN2",
+     0.23139424181750817
+    ],
+    [
+     "CBS",
+     0.012377173587019185
+    ],
+    [
+     "COL1A2",
+     0.0017919411790706323
+    ],
+    [
+     "SMAD3",
+     0.0008790578071180405
+    ]
+   ],
+   "keys": [
+    "engine",
+    "query",
+    "settings",
+    "research_use_only",
+    "diseases",
+    "genes",
+    "uncertainty",
+    "status",
+    "evidence",
+    "next_phenotypes",
+    "hypotheses"
+   ],
+   "open_world": [
+    0.009900990099009901,
+    6.604662989429052
+   ],
+   "sha256": "b23cafc2b4676c740eaa9dfcfab0c6265c8e41fc14609f81718231ca1ccd47ce",
+   "status": "answered"
+  },
+  "example-seizures": {
+   "bytes": 39335,
+   "diseases": [
+    [
+     "OMIM:617350",
+     3.0755266038461535,
+     0.0531062798123894
+    ],
+    [
+     "OMIM:605021",
+     3.06667035,
+     0.050465023165760924
+    ],
+    [
+     "ORPHA:86909",
+     3.0500492367647056,
+     0.045857458119353246
+    ],
+    [
+     "ORPHA:1942",
+     3.023133640697674,
+     0.039271374882056426
+    ],
+    [
+     "ORPHA:1934",
+     3.022028113492063,
+     0.0390220826652918
+    ]
+   ],
+   "genes": [
+    [
+     "TBC1D24",
+     0.06605086353860813
+    ],
+    [
+     "SCN1B",
+     0.05987578202148799
+    ],
+    [
+     "BCKDK",
+     0.03738296890610612
+    ],
+    [
+     "RNU2-2",
+     0.03533572457702955
+    ],
+    [
+     "DYRK1A",
+     0.033513930481937085
+    ]
+   ],
+   "keys": [
+    "engine",
+    "query",
+    "settings",
+    "research_use_only",
+    "diseases",
+    "genes",
+    "uncertainty",
+    "status",
+    "evidence",
+    "next_phenotypes",
+    "hypotheses"
+   ],
+   "open_world": [
+    0.009900990099009901,
+    6.2869457821419745
+   ],
+   "sha256": "0beaa253f312845ffca7d345a989d604a445d60fd8c21ce24bfef1c5651fc8c1",
+   "status": "answered"
+  },
+  "example-nonspecific": {
+   "bytes": 26121,
+   "diseases": [
+    [
+     "OMIM:611093",
+     1.4408902499999998,
+     0.0005214479526528779
+    ],
+    [
+     "OMIM:616739",
+     1.4293393833333332,
+     0.0004878817117260896
+    ],
+    [
+     "OMIM:300848",
+     1.4278989375,
+     0.0004838503085475534
+    ],
+    [
+     "OMIM:607417",
+     1.425575525,
+     0.0004774178105725041
+    ],
+    [
+     "OMIM:617816",
+     1.4246578799999998,
+     0.0004749008797485113
+    ]
+   ],
+   "genes": [
+    [
+     "FGFR3",
+     0.0023315411043495567
+    ],
+    [
+     "MECP2",
+     0.002249993397156713
+    ],
+    [
+     "ARX",
+     0.0022036873709053205
+    ],
+    [
+     "SLC2A1",
+     0.0020218061875790674
+    ],
+    [
+     "UBE3A",
+     0.0017719579024864788
+    ]
+   ],
+   "keys": [
+    "engine",
+    "query",
+    "settings",
+    "research_use_only",
+    "diseases",
+    "genes",
+    "uncertainty",
+    "status",
+    "evidence",
+    "next_phenotypes",
+    "hypotheses"
+   ],
+   "open_world": [
+    0.9801980198019802,
+    2.411329464442376
+   ],
+   "sha256": "1ce74be183e12f6edc91766c2903248f3c4b06770c79ae9092b99292df047dbd",
+   "status": "abstained"
+  },
+  "syn4-with-absent": {
+   "bytes": 38083,
+   "diseases": [
+    [
+     "OMIM:620779",
+     3.1560855935897436,
+     0.012913892698831125
+    ],
+    [
+     "ORPHA:79154",
+     3.1451163393939394,
+     0.01212315748269634
+    ],
+    [
+     "ORPHA:261183",
+     3.1408734505376343,
+     0.011830455045628466
+    ],
+    [
+     "ORPHA:261204",
+     3.134453358333333,
+     0.011400936153432928
+    ],
+    [
+     "OMIM:618286",
+     3.1297970014492753,
+     0.011099204593185391
+    ]
+   ],
+   "genes": [
+    [
+     "CHD8",
+     0.016023535107238217
+    ],
+    [
+     "NSUN6",
+     0.012913892698831125
+    ],
+    [
+     "RAI1",
+     0.012732455824324293
+    ],
+    [
+     "DHTKD1",
+     0.012305159291257292
+    ],
+    [
+     "FMR1",
+     0.012186842133322207
+    ]
+   ],
+   "keys": [
+    "engine",
+    "query",
+    "settings",
+    "research_use_only",
+    "diseases",
+    "genes",
+    "uncertainty",
+    "status",
+    "evidence",
+    "next_phenotypes",
+    "hypotheses"
+   ],
+   "open_world": [
+    0.0297029702970297,
+    5.304559821138054
+   ],
+   "sha256": "2f4dab3612c07df748730781b0727f375d69ee108d9ce2daf559c205132daed4",
+   "status": "answered"
+  },
+  "alt-id-real": {
+   "bytes": 22667,
+   "diseases": [
+    [
+     "OMIM:182600",
+     3.5101605,
+     0.16838602499733607
+    ],
+    [
+     "OMIM:182601",
+     3.3758035,
+     0.08302912371035251
+    ],
+    [
+     "OMIM:270700",
+     3.3758035,
+     0.08302912371035251
+    ],
+    [
+     "OMIM:300266",
+     3.3758035,
+     0.08302912371035251
+    ],
+    [
+     "OMIM:604360",
+     3.3758035,
+     0.08302912371035251
+    ]
+   ],
+   "genes": [
+    [
+     "ATL1",
+     0.16838603148000683
+    ],
+    [
+     "SPG11",
+     0.0830537753973997
+    ],
+    [
+     "SPAST",
+     0.08302912371035251
+    ],
+    [
+     "ZFYVE26",
+     0.08302912371035251
+    ],
+    [
+     "RTN2",
+     0.027584646563382248
+    ]
+   ],
+   "keys": [
+    "engine",
+    "query",
+    "settings",
+    "research_use_only",
+    "diseases",
+    "genes",
+    "uncertainty",
+    "status",
+    "evidence",
+    "next_phenotypes",
+    "hypotheses"
+   ],
+   "open_world": [
+    0.900990099009901,
+    4.034139991750663
+   ],
+   "sha256": "536e88f00eef3b94a61567fe5a2c0f336dc6ae8ee267884bceed67f17c600a06",
+   "status": "abstained"
+  }
+ }
+}

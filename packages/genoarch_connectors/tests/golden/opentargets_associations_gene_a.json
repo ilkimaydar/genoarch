@@ -1,0 +1,31 @@
+{
+  "approved_symbol": "GENE_A",
+  "associations": [
+    {
+      "disease_id": "SYNTH_0000001",
+      "disease_name": "Synthetic disease A",
+      "score": 0.91
+    },
+    {
+      "disease_id": "SYNTH_0000002",
+      "disease_name": "Synthetic disease B",
+      "score": 0.42
+    }
+  ],
+  "content_hash": "sha256:a57700ffef03d57e388e89bda2df1ee47bd5e1595352655888de7a763b1c588d",
+  "endpoint": "opentargets.associations",
+  "ensembl_gene_id": "ENSG00000999901",
+  "licence_class": "A",
+  "licence_note": "CC0 1.0, class A (A10 section 4.1). Upstream rows keep their own terms: ChEMBL- and HPA-derived rows are CC BY-SA 3.0 (class C) and gnomAD values inside it conflict (CE-055).",
+  "licence_taint": null,
+  "origin": "replay:SYNTHETIC",
+  "query": "body_sha256=cbbfbaf195a56d2a7938491c049842003f1394839ee579aada79633636b11d7d",
+  "release": null,
+  "request_key": "rk1:50cd74c899b7b6bf4ae77d5625d78ec1ec7bb593834a63c85d6b87d240ec24c0",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 2,
+  "source": "Open Targets Platform GraphQL",
+  "terms_note": "CC0 1.0 for the Platform layer; integrated rows carry their own terms, which the Platform's source table lists (A4 section 2.5, L02A-32).",
+  "total_count": null,
+  "truncated": false
+}

@@ -1,0 +1,1483 @@
+{
+  "ai_use": "AI-use disclosure: this document was assembled by deterministic software that uses no language model. Text from the pipeline steps is passed through as the steps wrote it. Models used by the steps are listed under Data and model versions. A manuscript that uses this document needs its own AI-use declaration by its authors.",
+  "built_from": [
+    "S01_examples/S01_worked_example.synthetic.json",
+    "S02_examples/S02_worked_example.synthetic.json",
+    "S03_examples/synthetic_trio_output.json",
+    "S04_examples/example_output.json",
+    "S05_examples/example_answered.output.json",
+    "S06_examples/S06_worked_example.synthetic.json",
+    "S07_examples (skeleton outputs)",
+    "S08_examples/example_denied.output.json",
+    "S09_examples/S09_worked_example.synthetic.json",
+    "S10_examples/example_answered.synthetic.json",
+    "S11_examples/s11_fixture.synthetic.json",
+    "S12_examples/S12_worked_example.synthetic.json",
+    "S13_examples/S13_worked_example.synthetic.json",
+    "S14_examples/S14_worked_example.synthetic.json",
+    "S15_examples/S15_dossier.synthetic.json",
+    "S16_examples/example_input.json",
+    "S17_examples/s17_input.synthetic.json"
+  ],
+  "generator_name": "genoarch_dossier",
+  "generator_version": "0.1.0",
+  "hashes": {
+    "content_sha256": "9dde7b98e92a4a638bbfb7eb1644182fba2827a2bebb9a797aff5bb97a9a3ab2",
+    "input_sha256": "d3f35d0e410c9d815a64e9e3dcdc5309b989651796cac37d7ac4144bdbe46746"
+  },
+  "language": "en",
+  "pins": [
+    {
+      "attribution": "SYNTHETIC attribution for ClinGen dosage sensitivity (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "digest": null,
+      "licence_class": "A",
+      "pin_id": "pin-clingen",
+      "published_at": "2026-12-23",
+      "resource": "ClinGen dosage sensitivity (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "observed_date",
+      "version_label": "2026-12-23"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Compound activity database (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "digest": "sha256:abababababababababababababababababababababababababababababababab",
+      "licence_class": "B",
+      "pin_id": "pin-compounds",
+      "published_at": "2026-12-01",
+      "resource": "Compound activity database (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "synthetic-2026-12"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Population frequency table (SYNTHETIC); a real run copies the registry's attribution text here without change.",
+      "digest": null,
+      "licence_class": "B",
+      "pin_id": "pin-freq",
+      "published_at": "2026-12-01",
+      "resource": "Population frequency table (SYNTHETIC)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "synthetic-2026-12"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for GTEx (licence class D: id only, never cited by a row); a real run copies the registry's attribution text here without change.",
+      "digest": null,
+      "licence_class": "D",
+      "pin_id": "pin-gtex",
+      "published_at": "2026-06-01",
+      "resource": "GTEx (licence class D: id only, never cited by a row)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "gtex_v8"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for GWAS Catalog (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "digest": null,
+      "licence_class": "A",
+      "pin_id": "pin-gwas",
+      "published_at": "2026-12-23",
+      "resource": "GWAS Catalog (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "observed_date",
+      "version_label": "2026-12-23"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Human Phenotype Ontology; a real run copies the registry's attribution text here without change.",
+      "digest": null,
+      "licence_class": "A",
+      "pin_id": "pin-hpo",
+      "published_at": "2026-09-01",
+      "resource": "Human Phenotype Ontology",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "v2026-09-01"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for HPO annotations; a real run copies the registry's attribution text here without change.",
+      "digest": null,
+      "licence_class": "A",
+      "pin_id": "pin-hpoa",
+      "published_at": "2026-09-02",
+      "resource": "HPO annotations",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "observed_date",
+      "version_label": "2026-09-02"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Open Targets Platform (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "digest": null,
+      "licence_class": "A",
+      "pin_id": "pin-ot",
+      "published_at": "2026-09-24",
+      "resource": "Open Targets Platform (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "26.09"
+    },
+    {
+      "attribution": "SYNTHETIC attribution for Structure repository (SYNTHETIC pin); a real run copies the registry's attribution text here without change.",
+      "digest": null,
+      "licence_class": "A",
+      "pin_id": "pin-struct",
+      "published_at": "2026-12-01",
+      "resource": "Structure repository (SYNTHETIC pin)",
+      "retrieved_at": "2026-12-23",
+      "version_kind": "declared",
+      "version_label": "synthetic-2026-12"
+    }
+  ],
+  "run": {
+    "assembled_at": "2026-12-23",
+    "case_id": "SYNTH-CASE-001",
+    "knowledge_asof": "2026-12-23",
+    "run_id": "SYNTH-RUN-0002"
+  },
+  "ruo_notice": "RESEARCH USE ONLY — NOT FOR CLINICAL USE\n\nGenoarch is a research tool for generating hypotheses about biological mechanism in rare and undiagnosed disease. It is intended for use by researchers. It is not intended to diagnose, cure, mitigate, treat or prevent any disease in any individual, and not for use in clinical care or in any time-critical decision.\n\nGenoarch is not a medical device. It has not been reviewed, cleared or approved by the US Food and Drug Administration or any other regulator, and has not been clinically validated.\n\nOutputs are ranked hypotheses generated from public databases and statistical models. They are frequently incomplete and may be wrong. Each is shown with the evidence and sources that produced it so you can review that basis yourself. No output should be used to make a decision about any patient.\n\nDo not enter protected health information, personally identifiable information, or any data you are not authorised to disclose to a third party. See the Data Handling Statement.",
+  "schema": "genoarch.dossier/1",
+  "sections": [
+    {
+      "gaps": [],
+      "id": "run_status",
+      "limits": [
+        "This is a research findings report. It is not a clinical or laboratory report and must not be used for any decision about care."
+      ],
+      "notes": [],
+      "reviews": [],
+      "rows": [],
+      "status": "REPORTED",
+      "status_note": "Each step has its own status. Abstentions, denials, steps not run and stated limits are listed under Abstentions and limits.",
+      "steps": [
+        {
+          "gaps": [],
+          "guarantee": "stratum",
+          "limits": [],
+          "model_version": "engine 0.1.0; lexical_matcher ILLUSTRATIVE-REVISION",
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S01",
+          "status": "ABSTAINED",
+          "summary": null,
+          "title": "Deep phenotyping and candidate ranking",
+          "upstream_status": "ABSTAINED"
+        },
+        {
+          "gaps": [],
+          "guarantee": "none",
+          "limits": [],
+          "model_version": "ingest 0.1.0 (SYNTHETIC)",
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S02",
+          "status": "REPORTED",
+          "summary": null,
+          "title": "Variant ingestion and QC",
+          "upstream_status": "SUCCEEDED"
+        },
+        {
+          "gaps": [],
+          "guarantee": "none",
+          "limits": [],
+          "model_version": "annotate 0.1.0 (SYNTHETIC)",
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S03",
+          "status": "REPORTED",
+          "summary": null,
+          "title": "Annotation and inheritance filtering",
+          "upstream_status": "SUCCEEDED"
+        },
+        {
+          "gaps": [],
+          "guarantee": "none",
+          "limits": [],
+          "model_version": "points scheme 0.1.0 (SYNTHETIC)",
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S04",
+          "status": "REPORTED",
+          "summary": null,
+          "title": "Variant pathogenicity assessment",
+          "upstream_status": "SUCCEEDED"
+        },
+        {
+          "gaps": [],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S05",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Phenotype-genotype reconciliation",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S06",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Mechanism and functional evidence",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S07",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Multi-omics corroboration",
+          "upstream_status": "SKIPPED"
+        },
+        {
+          "gaps": [],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S08",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Unsolved-case routing",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S09",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Target assessment",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S10",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Structure and binding site",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S11",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Compound and repurposing retrieval",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S12",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Virtual screening and affinity",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S13",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Perturbation and simulation screens",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S14",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Safety and liability screen",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S15",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Translation package",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [],
+          "guarantee": "none",
+          "limits": [],
+          "model_version": "pedigree 0.1.0 (SYNTHETIC)",
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S16",
+          "status": "REPORTED",
+          "summary": null,
+          "title": "Pedigree construction and segregation",
+          "upstream_status": "SUCCEEDED"
+        }
+      ],
+      "title": "Run status"
+    },
+    {
+      "gaps": [
+        {
+          "blocked_by": [],
+          "code": "SET_TOO_LARGE",
+          "detail": "These phenotypes do not separate the candidate diseases at your error budget (37 diseases remain plausible). Examining Seizure, Microcephaly or Hypotonia would narrow them most.",
+          "kind": "abstention",
+          "resolves_with": [
+            {
+              "action": "Examine Seizure, Microcephaly or Hypotonia, which would narrow the candidates most.",
+              "detail": null
+            }
+          ],
+          "stage": "S01",
+          "statistic": {
+            "diseases_remaining": 37
+          }
+        },
+        {
+          "blocked_by": [
+            "S01"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S01, which it depends on, gave no answer.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "Resolve the upstream step S01; this step can run once it gives an answer.",
+              "detail": null
+            }
+          ],
+          "stage": "S05",
+          "statistic": {}
+        },
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+              "detail": null
+            }
+          ],
+          "stage": "S06",
+          "statistic": {}
+        },
+        {
+          "blocked_by": [],
+          "code": "no_omics_supplied",
+          "detail": "This step was skipped because no omics data were supplied.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "The step stated no action that would resolve this.",
+              "detail": null
+            }
+          ],
+          "stage": "S07",
+          "statistic": {}
+        },
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+              "detail": null
+            }
+          ],
+          "stage": "S08",
+          "statistic": {}
+        },
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+              "detail": null
+            }
+          ],
+          "stage": "S09",
+          "statistic": {}
+        },
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+              "detail": null
+            }
+          ],
+          "stage": "S10",
+          "statistic": {}
+        },
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+              "detail": null
+            }
+          ],
+          "stage": "S11",
+          "statistic": {}
+        },
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+              "detail": null
+            }
+          ],
+          "stage": "S12",
+          "statistic": {}
+        },
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+              "detail": null
+            }
+          ],
+          "stage": "S13",
+          "statistic": {}
+        },
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+              "detail": null
+            }
+          ],
+          "stage": "S14",
+          "statistic": {}
+        },
+        {
+          "blocked_by": [
+            "S05"
+          ],
+          "code": "upstream_no_answer",
+          "detail": "This step did not run because S05, which it depends on, gave no answer.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+              "detail": null
+            }
+          ],
+          "stage": "S15",
+          "statistic": {}
+        },
+        {
+          "blocked_by": [],
+          "code": "no_review_recorded",
+          "detail": "No investigator review had been recorded when this dossier was assembled. Every candidate variant is shown as not reviewed.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "A named investigator records a decision in a human session. The platform never records one.",
+              "detail": null
+            }
+          ],
+          "stage": "REVIEW",
+          "statistic": {}
+        }
+      ],
+      "id": "abstentions_limits",
+      "limits": [
+        "Abstained means the platform declined to answer at its stated error target. It does not mean that nothing is wrong."
+      ],
+      "notes": [],
+      "reviews": [],
+      "rows": [],
+      "status": "REPORTED",
+      "status_note": null,
+      "steps": [],
+      "title": "Abstentions and limits"
+    },
+    {
+      "gaps": [],
+      "id": "coverage",
+      "limits": [
+        "A gene or variant type missing from this report was not found, not covered or not assessed; the coverage table says which. Absence here is not evidence of absence in the person."
+      ],
+      "notes": [],
+      "reviews": [],
+      "rows": [
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "GENE_C",
+          "note": null,
+          "pin": null,
+          "prov": [],
+          "source": "Coverage report SYNTH-COV-1",
+          "stage": "S02",
+          "unit": null,
+          "value": "GENE_C was not assessed (the gene is not in the targeted capture panel); nothing can be said about it."
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "GENE_D",
+          "note": null,
+          "pin": null,
+          "prov": [],
+          "source": "Coverage report SYNTH-COV-1",
+          "stage": "S02",
+          "unit": null,
+          "value": "No candidate variant passed the platform filters in GENE_D. Coverage was assessed as adequate (Coverage report SYNTH-COV-1). This is not an exclusion of any variant."
+        },
+        {
+          "as_of": "2026-12-23",
+          "basis": "reported_by_source",
+          "label": "GENE_E",
+          "note": null,
+          "pin": null,
+          "prov": [],
+          "source": "Coverage report SYNTH-COV-1",
+          "stage": "S02",
+          "unit": null,
+          "value": "No candidate variant passed the platform filters in GENE_E. Coverage had gaps (the first coding exon has low read depth; Coverage report SYNTH-COV-1), so variants in those regions could not be seen. This is not an exclusion of any variant."
+        }
+      ],
+      "status": "REPORTED",
+      "status_note": null,
+      "steps": [
+        {
+          "gaps": [],
+          "guarantee": "none",
+          "limits": [],
+          "model_version": "ingest 0.1.0 (SYNTHETIC)",
+          "note": null,
+          "pins": [],
+          "prov": [
+            "ledger:S02"
+          ],
+          "rows": [
+            {
+              "as_of": "2026-12-23",
+              "basis": "reported_by_source",
+              "label": "Genome build",
+              "note": null,
+              "pin": null,
+              "prov": [],
+              "source": "Variant file QC summary (SYNTHETIC)",
+              "stage": "S02",
+              "unit": null,
+              "value": "GRCh38"
+            },
+            {
+              "as_of": "2026-12-23",
+              "basis": "reported_by_source",
+              "label": "Records read",
+              "note": null,
+              "pin": null,
+              "prov": [],
+              "source": "Variant file QC summary (SYNTHETIC)",
+              "stage": "S02",
+              "unit": "records",
+              "value": 5120
+            },
+            {
+              "as_of": "2026-12-23",
+              "basis": "reported_by_source",
+              "label": "Records passing quality control",
+              "note": null,
+              "pin": null,
+              "prov": [],
+              "source": "Variant file QC summary (SYNTHETIC)",
+              "stage": "S02",
+              "unit": "records",
+              "value": 4980
+            }
+          ],
+          "stage": "S02",
+          "status": "REPORTED",
+          "summary": "The variant file was read and checked against the stated genome build.",
+          "title": "Variant ingestion and QC",
+          "upstream_status": "SUCCEEDED"
+        }
+      ],
+      "title": "Coverage and what was not tested"
+    },
+    {
+      "gaps": [],
+      "id": "genes_diseases",
+      "limits": [
+        "Listed genes and diseases are hypotheses shown with the evidence behind them. A list is not a diagnosis, and a gene or disease that is missing from it was not shown to be unrelated to the person."
+      ],
+      "notes": [],
+      "reviews": [],
+      "rows": [],
+      "status": "ABSTAINED",
+      "status_note": "At least one step in this section abstained, so the section is incomplete.",
+      "steps": [
+        {
+          "gaps": [
+            {
+              "blocked_by": [],
+              "code": "SET_TOO_LARGE",
+              "detail": "These phenotypes do not separate the candidate diseases at your error budget (37 diseases remain plausible). Examining Seizure, Microcephaly or Hypotonia would narrow them most.",
+              "kind": "abstention",
+              "resolves_with": [
+                {
+                  "action": "Examine Seizure, Microcephaly or Hypotonia, which would narrow the candidates most.",
+                  "detail": null
+                }
+              ],
+              "stage": "S01",
+              "statistic": {
+                "diseases_remaining": 37
+              }
+            }
+          ],
+          "guarantee": "stratum",
+          "limits": [],
+          "model_version": "engine 0.1.0; lexical_matcher ILLUSTRATIVE-REVISION",
+          "note": "This step declined to answer at its stated error target.",
+          "pins": [
+            "pin-hpo",
+            "pin-hpoa"
+          ],
+          "prov": [
+            "ledger:S01"
+          ],
+          "rows": [],
+          "stage": "S01",
+          "status": "ABSTAINED",
+          "summary": null,
+          "title": "Deep phenotyping and candidate ranking",
+          "upstream_status": "ABSTAINED"
+        },
+        {
+          "gaps": [
+            {
+              "blocked_by": [
+                "S01"
+              ],
+              "code": "upstream_no_answer",
+              "detail": "This step did not run because S01, which it depends on, gave no answer.",
+              "kind": "not_run",
+              "resolves_with": [
+                {
+                  "action": "Resolve the upstream step S01; this step can run once it gives an answer.",
+                  "detail": null
+                }
+              ],
+              "stage": "S05",
+              "statistic": {}
+            }
+          ],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": "This step did not run because an upstream step gave no answer. Nothing is shown for it, and its absence is not a finding.",
+          "pins": [],
+          "prov": [
+            "ledger:S05"
+          ],
+          "rows": [],
+          "stage": "S05",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Phenotype-genotype reconciliation",
+          "upstream_status": "BLOCKED"
+        }
+      ],
+      "title": "Candidate genes and diseases"
+    },
+    {
+      "gaps": [],
+      "id": "variants",
+      "limits": [
+        "A listed candidate is a hypothesis shown with its evidence. Its points tier is computed by the platform; it becomes a classification only if a named investigator records one."
+      ],
+      "notes": [],
+      "reviews": [],
+      "rows": [],
+      "status": "REPORTED",
+      "status_note": null,
+      "steps": [
+        {
+          "gaps": [],
+          "guarantee": "none",
+          "limits": [],
+          "model_version": "annotate 0.1.0 (SYNTHETIC)",
+          "note": null,
+          "pins": [
+            "pin-freq"
+          ],
+          "prov": [
+            "ledger:S03"
+          ],
+          "rows": [
+            {
+              "as_of": "2026-12-23",
+              "basis": "reported_by_source",
+              "label": "Variants kept after the filters",
+              "note": null,
+              "pin": null,
+              "prov": [],
+              "source": "Filter summary (SYNTHETIC)",
+              "stage": "S03",
+              "unit": "variants",
+              "value": 3
+            },
+            {
+              "as_of": "2026-12-23",
+              "basis": "reported_by_source",
+              "label": "Population allele frequency of 1-1000100-G-A in GENE_A",
+              "note": null,
+              "pin": "pin-freq",
+              "prov": [],
+              "source": "Population frequency table (SYNTHETIC)",
+              "stage": "S03",
+              "unit": "fraction",
+              "value": 1e-05
+            }
+          ],
+          "stage": "S03",
+          "status": "REPORTED",
+          "summary": "Variants were annotated and filtered by population frequency and inheritance pattern.",
+          "title": "Annotation and inheritance filtering",
+          "upstream_status": "SUCCEEDED"
+        },
+        {
+          "gaps": [],
+          "guarantee": "none",
+          "limits": [],
+          "model_version": "points scheme 0.1.0 (SYNTHETIC)",
+          "note": null,
+          "pins": [],
+          "prov": [
+            "ledger:S04"
+          ],
+          "rows": [
+            {
+              "as_of": "2026-12-23",
+              "basis": "reported_by_source",
+              "label": "Points for 1-1000100-G-A in GENE_A",
+              "note": "Points are shown as the stage reported them; this document does not recompute them.",
+              "pin": null,
+              "prov": [],
+              "source": "Points scheme (SYNTHETIC)",
+              "stage": "S04",
+              "unit": "points",
+              "value": 6
+            },
+            {
+              "as_of": "2026-12-23",
+              "basis": "reported_by_source",
+              "label": "Points for 7-2000300-T-C in GENE_B",
+              "note": null,
+              "pin": null,
+              "prov": [],
+              "source": "Points scheme (SYNTHETIC)",
+              "stage": "S04",
+              "unit": "points",
+              "value": 2
+            }
+          ],
+          "stage": "S04",
+          "status": "REPORTED",
+          "summary": "Points were assigned to each kept variant by the points scheme of the stage.",
+          "title": "Variant pathogenicity assessment",
+          "upstream_status": "SUCCEEDED"
+        },
+        {
+          "gaps": [],
+          "guarantee": "none",
+          "limits": [],
+          "model_version": "pedigree 0.1.0 (SYNTHETIC)",
+          "note": null,
+          "pins": [],
+          "prov": [
+            "ledger:S16"
+          ],
+          "rows": [
+            {
+              "as_of": "2026-12-23",
+              "basis": "derived",
+              "label": "Segregation Bayes factor for 1-1000100-G-A",
+              "note": null,
+              "pin": null,
+              "prov": [],
+              "source": "Pedigree stage (SYNTHETIC)",
+              "stage": "S16",
+              "unit": "Bayes factor",
+              "value": 1.8
+            }
+          ],
+          "stage": "S16",
+          "status": "REPORTED",
+          "summary": "The supplied pedigree was checked for segregation of the kept variants.",
+          "title": "Pedigree construction and segregation",
+          "upstream_status": "SUCCEEDED"
+        }
+      ],
+      "title": "Candidate variants"
+    },
+    {
+      "gaps": [
+        {
+          "blocked_by": [],
+          "code": "no_review_recorded",
+          "detail": "No investigator review had been recorded when this dossier was assembled. Every candidate variant is shown as not reviewed.",
+          "kind": "not_run",
+          "resolves_with": [
+            {
+              "action": "A named investigator records a decision in a human session. The platform never records one.",
+              "detail": null
+            }
+          ],
+          "stage": "REVIEW",
+          "statistic": {}
+        }
+      ],
+      "id": "review",
+      "limits": [
+        "Investigator review is a research decision recorded by the named person. It is not a clinical sign-out, laboratory classification or signature on a clinical document."
+      ],
+      "notes": [],
+      "reviews": [],
+      "rows": [],
+      "status": "NOT_RUN",
+      "status_note": "No investigator review had been recorded when this dossier was assembled. Every candidate variant is shown as not reviewed.",
+      "steps": [],
+      "title": "Investigator review"
+    },
+    {
+      "gaps": [],
+      "id": "mechanism",
+      "limits": [
+        "Mechanism and functional evidence is hypothesis-generating. Evidence that favours a mechanism does not prove it, and evidence that does not favour a mechanism does not rule it out."
+      ],
+      "notes": [],
+      "reviews": [],
+      "rows": [],
+      "status": "NOT_RUN",
+      "status_note": "At least one step in this section did not run, so the section is incomplete.",
+      "steps": [
+        {
+          "gaps": [
+            {
+              "blocked_by": [
+                "S05"
+              ],
+              "code": "upstream_no_answer",
+              "detail": "This step did not run because S05, which it depends on, gave no answer.",
+              "kind": "not_run",
+              "resolves_with": [
+                {
+                  "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+                  "detail": null
+                }
+              ],
+              "stage": "S06",
+              "statistic": {}
+            }
+          ],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": "This step did not run because an upstream step gave no answer. Nothing is shown for it, and its absence is not a finding.",
+          "pins": [],
+          "prov": [
+            "ledger:S06"
+          ],
+          "rows": [],
+          "stage": "S06",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Mechanism and functional evidence",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [
+            {
+              "blocked_by": [],
+              "code": "no_omics_supplied",
+              "detail": "This step was skipped because no omics data were supplied.",
+              "kind": "not_run",
+              "resolves_with": [
+                {
+                  "action": "The step stated no action that would resolve this.",
+                  "detail": null
+                }
+              ],
+              "stage": "S07",
+              "statistic": {}
+            }
+          ],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": "This step was skipped because its precondition did not apply. Nothing is shown for it, and its absence is not a finding.",
+          "pins": [],
+          "prov": [
+            "ledger:S07"
+          ],
+          "rows": [],
+          "stage": "S07",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Multi-omics corroboration",
+          "upstream_status": "SKIPPED"
+        }
+      ],
+      "title": "Mechanism and functional evidence"
+    },
+    {
+      "gaps": [],
+      "id": "targets",
+      "limits": [
+        "Targets, structures and existing compounds are listed from public sources for retrieval and planning only. This report does not create or modify any compound, and it is not guidance for any person."
+      ],
+      "notes": [],
+      "reviews": [],
+      "rows": [],
+      "status": "NOT_RUN",
+      "status_note": "At least one step in this section did not run, so the section is incomplete.",
+      "steps": [
+        {
+          "gaps": [
+            {
+              "blocked_by": [
+                "S05"
+              ],
+              "code": "upstream_no_answer",
+              "detail": "This step did not run because S05, which it depends on, gave no answer.",
+              "kind": "not_run",
+              "resolves_with": [
+                {
+                  "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+                  "detail": null
+                }
+              ],
+              "stage": "S09",
+              "statistic": {}
+            }
+          ],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": "This step did not run because an upstream step gave no answer. Nothing is shown for it, and its absence is not a finding.",
+          "pins": [],
+          "prov": [
+            "ledger:S09"
+          ],
+          "rows": [],
+          "stage": "S09",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Target assessment",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [
+            {
+              "blocked_by": [
+                "S05"
+              ],
+              "code": "upstream_no_answer",
+              "detail": "This step did not run because S05, which it depends on, gave no answer.",
+              "kind": "not_run",
+              "resolves_with": [
+                {
+                  "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+                  "detail": null
+                }
+              ],
+              "stage": "S10",
+              "statistic": {}
+            }
+          ],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": "This step did not run because an upstream step gave no answer. Nothing is shown for it, and its absence is not a finding.",
+          "pins": [],
+          "prov": [
+            "ledger:S10"
+          ],
+          "rows": [],
+          "stage": "S10",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Structure and binding site",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [
+            {
+              "blocked_by": [
+                "S05"
+              ],
+              "code": "upstream_no_answer",
+              "detail": "This step did not run because S05, which it depends on, gave no answer.",
+              "kind": "not_run",
+              "resolves_with": [
+                {
+                  "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+                  "detail": null
+                }
+              ],
+              "stage": "S11",
+              "statistic": {}
+            }
+          ],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": "This step did not run because an upstream step gave no answer. Nothing is shown for it, and its absence is not a finding.",
+          "pins": [],
+          "prov": [
+            "ledger:S11"
+          ],
+          "rows": [],
+          "stage": "S11",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Compound and repurposing retrieval",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [
+            {
+              "blocked_by": [
+                "S05"
+              ],
+              "code": "upstream_no_answer",
+              "detail": "This step did not run because S05, which it depends on, gave no answer.",
+              "kind": "not_run",
+              "resolves_with": [
+                {
+                  "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+                  "detail": null
+                }
+              ],
+              "stage": "S12",
+              "statistic": {}
+            }
+          ],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": "This step did not run because an upstream step gave no answer. Nothing is shown for it, and its absence is not a finding.",
+          "pins": [],
+          "prov": [
+            "ledger:S12"
+          ],
+          "rows": [],
+          "stage": "S12",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Virtual screening and affinity",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [
+            {
+              "blocked_by": [
+                "S05"
+              ],
+              "code": "upstream_no_answer",
+              "detail": "This step did not run because S05, which it depends on, gave no answer.",
+              "kind": "not_run",
+              "resolves_with": [
+                {
+                  "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+                  "detail": null
+                }
+              ],
+              "stage": "S13",
+              "statistic": {}
+            }
+          ],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": "This step did not run because an upstream step gave no answer. Nothing is shown for it, and its absence is not a finding.",
+          "pins": [],
+          "prov": [
+            "ledger:S13"
+          ],
+          "rows": [],
+          "stage": "S13",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Perturbation and simulation screens",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [
+            {
+              "blocked_by": [
+                "S05"
+              ],
+              "code": "upstream_no_answer",
+              "detail": "This step did not run because S05, which it depends on, gave no answer.",
+              "kind": "not_run",
+              "resolves_with": [
+                {
+                  "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+                  "detail": null
+                }
+              ],
+              "stage": "S14",
+              "statistic": {}
+            }
+          ],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": "This step did not run because an upstream step gave no answer. Nothing is shown for it, and its absence is not a finding.",
+          "pins": [],
+          "prov": [
+            "ledger:S14"
+          ],
+          "rows": [],
+          "stage": "S14",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Safety and liability screen",
+          "upstream_status": "BLOCKED"
+        }
+      ],
+      "title": "Targets, structure and existing compounds"
+    },
+    {
+      "gaps": [],
+      "id": "routing",
+      "limits": [
+        "Prepared by the platform; nothing has been deposited, submitted or sent. Any deposit or submission is a human action."
+      ],
+      "notes": [],
+      "reviews": [],
+      "rows": [],
+      "status": "NOT_RUN",
+      "status_note": "At least one step in this section did not run, so the section is incomplete.",
+      "steps": [
+        {
+          "gaps": [
+            {
+              "blocked_by": [
+                "S05"
+              ],
+              "code": "upstream_no_answer",
+              "detail": "This step did not run because S05, which it depends on, gave no answer.",
+              "kind": "not_run",
+              "resolves_with": [
+                {
+                  "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+                  "detail": null
+                }
+              ],
+              "stage": "S08",
+              "statistic": {}
+            }
+          ],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": "This step did not run because an upstream step gave no answer. Nothing is shown for it, and its absence is not a finding.",
+          "pins": [],
+          "prov": [
+            "ledger:S08"
+          ],
+          "rows": [],
+          "stage": "S08",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Unsolved-case routing",
+          "upstream_status": "BLOCKED"
+        },
+        {
+          "gaps": [
+            {
+              "blocked_by": [
+                "S05"
+              ],
+              "code": "upstream_no_answer",
+              "detail": "This step did not run because S05, which it depends on, gave no answer.",
+              "kind": "not_run",
+              "resolves_with": [
+                {
+                  "action": "Resolve the upstream step S05; this step can run once it gives an answer.",
+                  "detail": null
+                }
+              ],
+              "stage": "S15",
+              "statistic": {}
+            }
+          ],
+          "guarantee": null,
+          "limits": [],
+          "model_version": null,
+          "note": "This step did not run because an upstream step gave no answer. Nothing is shown for it, and its absence is not a finding.",
+          "pins": [],
+          "prov": [
+            "ledger:S15"
+          ],
+          "rows": [],
+          "stage": "S15",
+          "status": "NOT_RUN",
+          "summary": null,
+          "title": "Translation package",
+          "upstream_status": "BLOCKED"
+        }
+      ],
+      "title": "Routing and translation"
+    },
+    {
+      "gaps": [],
+      "id": "how_to_read",
+      "limits": [
+        "No diagnosis is asserted by this document.",
+        "No end-to-end error guarantee is claimed. Stage guarantees are listed as reported and were not composed."
+      ],
+      "notes": [
+        "This is a research findings report. It is not a clinical or laboratory report and must not be used for any decision about care.",
+        "A gene or variant type missing from this report was not found, not covered or not assessed; the coverage table says which. Absence here is not evidence of absence in the person.",
+        "A listed candidate is a hypothesis shown with its evidence. Its points tier is computed by the platform; it becomes a classification only if a named investigator records one.",
+        "Abstained means the platform declined to answer at its stated error target. It does not mean that nothing is wrong.",
+        "Investigator review is a research decision recorded by the named person. It is not a clinical sign-out, laboratory classification or signature on a clinical document.",
+        "Secondary findings were not sought and no pharmacogenomic result is produced. This report says nothing about either.",
+        "REPORTED means the step finished and its results are shown with their evidence and limits.",
+        "ABSTAINED means the step declined to answer at its stated error target. The reason and what would resolve it are listed under Abstentions and limits.",
+        "NOT_RUN means the step did not finish in this run. Nothing is shown for it, and its absence is not a finding.",
+        "DENIED means the step was refused because a required permission or consent was not in place. Nothing is shown for it, and the refusal is not a finding."
+      ],
+      "reviews": [],
+      "rows": [],
+      "status": "REPORTED",
+      "status_note": null,
+      "steps": [],
+      "title": "How to read this report"
+    },
+    {
+      "gaps": [],
+      "id": "versions",
+      "limits": [
+        "A version label says which release of a resource or model was read. It does not say that the release was complete, current or free of errors."
+      ],
+      "notes": [],
+      "reviews": [],
+      "rows": [],
+      "status": "REPORTED",
+      "status_note": null,
+      "steps": [
+        {
+          "gaps": [],
+          "guarantee": "stratum",
+          "limits": [],
+          "model_version": "engine 0.1.0; lexical_matcher ILLUSTRATIVE-REVISION",
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S01",
+          "status": "ABSTAINED",
+          "summary": null,
+          "title": "Deep phenotyping and candidate ranking",
+          "upstream_status": "ABSTAINED"
+        },
+        {
+          "gaps": [],
+          "guarantee": "none",
+          "limits": [],
+          "model_version": "ingest 0.1.0 (SYNTHETIC)",
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S02",
+          "status": "REPORTED",
+          "summary": null,
+          "title": "Variant ingestion and QC",
+          "upstream_status": "SUCCEEDED"
+        },
+        {
+          "gaps": [],
+          "guarantee": "none",
+          "limits": [],
+          "model_version": "annotate 0.1.0 (SYNTHETIC)",
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S03",
+          "status": "REPORTED",
+          "summary": null,
+          "title": "Annotation and inheritance filtering",
+          "upstream_status": "SUCCEEDED"
+        },
+        {
+          "gaps": [],
+          "guarantee": "none",
+          "limits": [],
+          "model_version": "points scheme 0.1.0 (SYNTHETIC)",
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S04",
+          "status": "REPORTED",
+          "summary": null,
+          "title": "Variant pathogenicity assessment",
+          "upstream_status": "SUCCEEDED"
+        },
+        {
+          "gaps": [],
+          "guarantee": "none",
+          "limits": [],
+          "model_version": "pedigree 0.1.0 (SYNTHETIC)",
+          "note": null,
+          "pins": [],
+          "prov": [],
+          "rows": [],
+          "stage": "S16",
+          "status": "REPORTED",
+          "summary": null,
+          "title": "Pedigree construction and segregation",
+          "upstream_status": "SUCCEEDED"
+        }
+      ],
+      "title": "Data and model versions"
+    },
+    {
+      "gaps": [],
+      "id": "provenance",
+      "limits": [
+        "Provenance identifies the inputs and software that produced this document. It does not vouch for the accuracy of the sources."
+      ],
+      "notes": [],
+      "reviews": [],
+      "rows": [],
+      "status": "REPORTED",
+      "status_note": null,
+      "steps": [],
+      "title": "Provenance"
+    }
+  ],
+  "sharing_note": "This document has not been de-identified. A list of genes or variants can point to a person or to that person's relatives, so share it only with people who are entitled to see the case.",
+  "synthetic": true,
+  "synthetic_label": "SYNTHETIC EXAMPLE. Every name, identifier, number and date in this document is invented for testing; none is engine output or real data. It describes no real person and no real case.",
+  "title": "Research findings dossier"
+}

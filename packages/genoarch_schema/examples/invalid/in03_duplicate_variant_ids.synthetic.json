@@ -1,0 +1,59 @@
+{
+  "breaks": "IN-03",
+  "document": {
+    "ancestry_status": "DECLARED_SELF",
+    "f1_gate": "OPEN",
+    "family": {
+      "affected_relatives": "NONE",
+      "parental_consanguinity": "NO",
+      "parents_available": "BOTH",
+      "pedigree": "STRUCTURED_AVAILABLE"
+    },
+    "intake_year": 2026,
+    "phenotyping": {
+      "last_review_year": 2026,
+      "source": "CLINICIAN_CODED"
+    },
+    "prior_variants": [
+      {
+        "assembly": "GRCh38",
+        "gene": "GENEA",
+        "hgvs_c": null,
+        "hgvs_g": "chr2:g.200000001C>T",
+        "lab_phenotype_fit": "FIT",
+        "origin": "DE_NOVO",
+        "reported_class": "UNCERTAIN_SIGNIFICANCE",
+        "reported_gene_moi": "AD",
+        "test_id": "T01",
+        "variant_id": "V01",
+        "zygosity": "HET"
+      },
+      {
+        "assembly": "GRCh38",
+        "gene": "GENEA",
+        "hgvs_c": null,
+        "hgvs_g": "chr2:g.200000001C>T",
+        "lab_phenotype_fit": "FIT",
+        "origin": "DE_NOVO",
+        "reported_class": "UNCERTAIN_SIGNIFICANCE",
+        "reported_gene_moi": "AD",
+        "test_id": "T01",
+        "variant_id": "V01",
+        "zygosity": "HET"
+      }
+    ],
+    "prior_variants_status": "LISTED",
+    "samples": {
+      "affected_relative_dna": "NO",
+      "parent_dna": "YES",
+      "proband_dna": "YES",
+      "proband_rna_or_tissue": "NO",
+      "resampling_possible": "YES"
+    },
+    "schema_version": "1.0"
+  },
+  "model": "CaseIntake",
+  "rule": "variant_id values must be distinct",
+  "synthetic": true,
+  "what_is_wrong": "Two prior variants share the id V01."
+}

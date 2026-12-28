@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Genoarch</title>
-<meta name="description" content="Genoarch ranks candidate diseases and genes for undiagnosed cases from HPO phenotype terms, with calibrated confidence, an abstain signal, next-phenotype suggestions and gene hypotheses. Research use only.">
+<title>Analyze | Genoarch</title>
+<meta name="description" content="Genoarch ranks candidate diseases and genes for undiagnosed cases from HPO phenotype terms, with a model confidence, an abstain signal, next-phenotype suggestions and gene hypotheses. Research use only.">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 28V15a9 9 0 0 1 18 0v13' fill='none' stroke='%2314171a' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/app.css">
+<noscript><style>#data-line, #status, #lit-status, #method-body, .workspace { display: none; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -18,6 +19,9 @@
       <a href="#analyze" data-route="analyze">Analyze</a>
       <a href="#method" data-route="method">Method</a>
       <a href="#literature" data-route="literature">Literature</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="structure.html">Structure viewer</a>
+      <a href="models.html">Models and services</a>
       <a href="#about" data-route="about">About</a>
       <a href="#legal" data-route="legal">Legal</a>
     </nav>
@@ -31,22 +35,44 @@
     <h1 id="analyze-title">Analyze a patient</h1>
     <p class="lede">Rank candidate genes and diseases from HPO phenotype terms. Research use only; not a medical device, not for diagnosis or treatment decisions.</p>
     <p class="data-line" id="data-line">Loading the HPO index…</p>
+    <div id="load-progress-box" class="load-progress" hidden><progress id="load-progress" max="100" aria-labelledby="load-progress-text"></progress><span id="load-progress-text" class="meta"></span></div>
     <noscript><p class="status error">This page needs JavaScript: the analysis runs in your browser.</p></noscript>
   </div>
+  <div id="jump-bar" class="jump-bar" hidden><a id="jump-results" class="jump-link" href="#results-title">Jump to results</a></div>
   <div class="workspace">
-    <aside class="panel" aria-label="Patient phenotypes">
+    <section class="panel" aria-labelledby="terms-title">
       <div class="panel-main">
         <div class="search">
           <label for="term-search">Add an HPO term</label>
           <input id="term-search" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. arachnodactyly, HP:0001166"
-                 role="combobox" aria-expanded="false" aria-controls="term-results" aria-autocomplete="list">
+                 role="combobox" aria-expanded="false" aria-controls="term-results" aria-autocomplete="list" aria-describedby="term-help">
           <ul id="term-results" class="suggest" role="listbox" hidden></ul>
+          <a class="skip-results" id="skip-results" href="#results-title">Skip to results</a>
         </div>
+        <p id="term-help" class="note term-help">Type a term name or synonym, or paste identifiers (HP:0001166, HP_0001166 or HPO:0001166), one term name per line, or a GA4GH Phenopacket (JSON). Negated findings such as “no seizures” are not read: add the finding and press Absent.</p>
+        <p id="input-status" class="note input-status" role="status" aria-live="polite"></p>
         <div class="terms">
-          <div class="terms-head"><h2>Phenotypes</h2><span id="term-count" class="meta"></span></div>
-          <ul id="term-list" class="term-list" aria-live="polite"></ul>
-          <p id="term-empty" class="empty" hidden>Add at least one present phenotype to start the analysis.</p>
-          <button type="button" class="text-button sm" id="clear-terms">Clear all phenotypes</button>
+          <div class="terms-head"><h2 id="terms-title">Phenotypes</h2><span id="term-count" class="meta"></span></div>
+          <p id="example-note" class="note example-note" hidden></p>
+          <button type="button" class="text-button sm fold-toggle" id="toggle-terms" aria-expanded="true" aria-controls="term-fold" hidden>Hide phenotype list</button>
+          <p id="fold-status" class="sr-only" role="status" aria-live="polite"></p>
+          <div id="term-fold" class="term-fold">
+            <ul id="term-list" class="term-list"></ul>
+            <p id="absent-note" class="note" hidden></p>
+          </div>
+          <p id="list-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div class="term-tools">
+            <button type="button" class="text-button sm" id="clear-terms">Clear all phenotypes</button>
+            <button type="button" class="text-button sm" id="make-link" aria-describedby="link-note">Make a link to this list</button>
+            <button type="button" class="text-button sm" id="load-saved" aria-describedby="load-short">Load saved results</button>
+            <input type="file" id="load-file" accept=".json,application/json" aria-label="Saved results file" hidden>
+          </div>
+          <div id="permalink-box" class="permalink-box" hidden>
+            <label for="permalink-url">Link to this phenotype list</label>
+            <div class="permalink-row"><input id="permalink-url" type="text" readonly spellcheck="false" autocomplete="off"><button type="button" class="btn" id="copy-link">Copy link</button></div>
+          </div>
+          <p id="link-note" class="note link-note">A link holds this list and each Present or Absent mark in the part of the address after #. A browser does not send that part to a server, so the list is not sent anywhere when you make or open a link. Anyone who has the link can read the list, and your browser history keeps it. No link is made unless you press the button. Links from a term to the HPO site open in a new tab, so the list stays here.</p>
+          <p id="load-note" class="note link-note"><span id="load-short">Load saved results reads a file made by Download JSON on this page. The file is read in this browser and is not sent anywhere.</span> It puts back the phenotypes, the settings and the ruled-out diseases, then computes the ranking again with the data in this page and says whether it matches the saved one. A file this page cannot read is refused with a message, and the list stays as it was.</p>
         </div>
       </div>
       <div class="panel-side">
@@ -72,12 +98,18 @@
             <option value="symmetric">Symmetric best-match average</option>
           </select>
           <label for="beta-input">Weight of absent phenotypes</label>
-          <input id="beta-input" type="number" min="0" max="10" step="0.05">
+          <input id="beta-input" type="number" min="0" max="10" step="0.05" aria-describedby="beta-note">
+          <p id="beta-note" class="note" role="status" aria-live="polite"></p>
           <label for="null-select">Permutation test size</label>
           <select id="null-select">
             <option value="0">Off</option><option value="50">50 random patients</option>
             <option value="100">100 random patients</option><option value="200">200 random patients</option>
           </select>
+          <label class="check-line" for="null-manual"><input type="checkbox" id="null-manual" aria-describedby="null-manual-note"> Run the abstention test only when I press the button</label>
+          <p id="null-manual-note" class="note">Until the test has run, the ranking is marked provisional, no top gene or disease is named, and the result cannot be exported.</p>
+          <label for="broad-input">Warn about terms annotated to more than (% of diseases)</label>
+          <input id="broad-input" type="number" min="1" max="100" step="0.1" aria-describedby="broad-note">
+          <p id="broad-note" class="note"></p>
           <div id="engine-switch" hidden>
             <label for="engine-select">Compute with</label>
             <select id="engine-select"><option value="browser">This browser</option><option value="server">Genoarch server API</option></select>
@@ -85,17 +117,48 @@
           <button type="button" class="text-button sm" id="reset-settings">Restore fitted settings</button>
         </details>
       </div>
-    </aside>
+    </section>
 
-    <div class="results" aria-label="Results">
+    <section class="results" id="results-region" tabindex="-1" aria-labelledby="results-title">
       <p id="status" class="status" role="status">Loading the HPO index…</p>
+      <section class="getting-started" id="getting-started" aria-labelledby="gs-title" hidden>
+        <h2 id="gs-title">Getting started</h2>
+        <ol class="gs-steps">
+          <li><strong>Add phenotypes.</strong> Type a term name or an HPO identifier in the box on the left, paste a list, or choose an example set.</li>
+          <li><strong>Read the ranking.</strong> Genes and diseases appear here with their probabilities; select a disease to see the evidence for its match.</li>
+          <li><strong>Check and cite.</strong> Read “How to read this” with the result, the Method page for the limits, and “Cite this” at the foot of the page.</li>
+        </ol>
+        <h3>Worked example</h3>
+        <p id="gs-example"></p>
+      </section>
+      <p id="load-retry" class="load-retry" hidden><button type="button" class="btn lg" id="retry-load">Retry</button></p>
+      <p id="null-status" class="sr-only" role="status" aria-live="polite"></p>
       <div id="results" hidden>
+        <h2 id="results-title" tabindex="-1">Results</h2>
+        <p class="meta knowledge-line" id="knowledge-line"></p>
+        <div class="provisional" id="null-pending" hidden>
+          <p id="null-pending-text"></p>
+          <button type="button" class="btn" id="run-null">Run abstention test now</button>
+        </div>
+        <div class="refusal" id="refusal" hidden>
+          <p id="refusal-text">These phenotypes match no disease better than random phenotype sets do, so no top gene or disease is shown.</p>
+          <p id="refusal-next">Next step: add more specific phenotype terms (see Terms that would most change the ranking).</p>
+          <button type="button" class="btn" id="show-candidates" aria-expanded="false" aria-controls="candidates evidence-section">Show candidates anyway</button>
+        </div>
         <dl class="summary" id="summary" aria-label="Summary of the analysis"></dl>
+        <section class="howto" id="howto" aria-labelledby="howto-title">
+          <h3 id="howto-title">How to read this</h3>
+          <ul class="howto-list" id="howto-list"></ul>
+        </section>
+
+        <div id="candidates">
+        <p class="note" id="confidence-note"></p>
 
         <section aria-labelledby="genes-title">
           <h2 id="genes-title">Genes</h2>
+          <p class="note" id="genes-note">Each gene value is a probability derived from disease posteriors: the probability of a disease is shared equally over its linked genes, and a gene adds up its shares.</p>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Genes table">
-            <table class="grid genes" aria-labelledby="genes-title">
+            <table class="grid genes" aria-labelledby="genes-title" aria-describedby="genes-note">
               <thead><tr><th scope="col" class="rk">Rank</th><th scope="col">Gene</th><th scope="col" class="prob">Probability</th><th scope="col">Linked diseases</th></tr></thead>
               <tbody id="gene-list"></tbody>
             </table>
@@ -105,6 +168,7 @@
         <section aria-labelledby="diseases-title">
           <h2 id="diseases-title">Diseases</h2>
           <p class="note">Select a disease to show the evidence for its match.</p>
+          <p class="note flag-legend" id="disease-flags-note" hidden></p>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Diseases table">
             <table class="grid diseases" aria-labelledby="diseases-title">
               <thead><tr><th scope="col" class="rk">Rank</th><th scope="col">Disease</th><th scope="col">Identifier</th><th scope="col">Genes</th><th scope="col" class="prob">Probability</th>
@@ -113,11 +177,12 @@
             </table>
           </div>
         </section>
+        </div>
 
         <section aria-labelledby="next-title">
-          <h2 id="next-title">Phenotypes to examine next</h2>
-          <p class="note">Ranked by expected information gain over the current disease ranking. Recording the answer updates the analysis.</p>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Phenotypes to examine next table">
+          <h2 id="next-title">Terms that would most change the ranking</h2>
+          <p class="note">Ranked by expected information gain over the current disease ranking. This is a research hypothesis, not an examination order. Recording the answer updates the analysis.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Terms that would most change the ranking table">
             <table class="grid next" aria-labelledby="next-title">
               <thead><tr><th scope="col">Phenotype</th><th scope="col">Identifier</th><th scope="col" class="num">Expected gain, bits</th><th scope="col" class="num">Probability present</th><th scope="col">Record</th></tr></thead>
               <tbody id="next-list"></tbody>
@@ -136,21 +201,35 @@
           </div>
         </section>
 
-        <section aria-labelledby="ev-title">
+        <section id="evidence-section" aria-labelledby="ev-title">
           <h2 id="ev-title">Evidence</h2>
           <p class="note" id="ev-sub"></p>
           <div class="table-scroll bounded" tabindex="0" role="region" aria-label="Evidence table"><table class="grid evidence" id="ev-table" aria-labelledby="ev-title"></table></div>
         </section>
 
-        <p class="copy-row"><button type="button" class="btn lg" id="copy-json">Copy results as JSON</button> <span id="copy-note" class="meta" role="status"></span></p>
+        <section id="provenance" aria-labelledby="prov-title">
+          <h2 id="prov-title">Provenance of this result</h2>
+          <p class="ruo-strong" id="prov-ruo"></p>
+          <dl class="facts" id="prov-list"></dl>
+          <p class="note">“unknown” means that the files this page loaded record no value for it; nothing is estimated. The same block is in the exported JSON under “provenance”.</p>
+        </section>
+
+        <p class="copy-row"><button type="button" class="btn lg" id="download-json" aria-describedby="export-short">Download JSON</button> <button type="button" class="btn lg" id="download-csv" aria-describedby="export-short">Download CSV</button> <button type="button" class="btn lg" id="copy-json">Copy results as JSON</button> <span id="copy-note" class="meta" role="status"></span></p>
+        <p id="export-note" class="note export-note"><span id="export-short">A download is made in this browser from the result shown and is not sent anywhere.</span> Every file carries the research-use-only sentence and the provenance block. The CSV file starts with lines that begin with #, which describe the file; its table starts at the line that begins with “table,”. To print, use your browser’s print command: the printed page keeps the phenotype list, the results, the provenance block and the research-use-only sentence, and leaves out the controls.</p>
       </div>
-    </div>
+    </section>
   </div>
+  <section class="cite-box" id="cite-this" aria-labelledby="cite-title" tabindex="-1">
+    <h2 id="cite-title">Cite this</h2>
+    <noscript><p class="note">With JavaScript on, this section lists how to cite the software and the data. Without it, use the CITATION.cff file in the repository.</p></noscript>
+    <ul id="cite-list" class="cite-list"></ul>
+  </section>
 </section>
 
 <!-- METHOD -->
 <section class="view prose-view" data-view="method" aria-labelledby="method-title" hidden>
   <h1 id="method-title">Method card</h1>
+  <noscript><p class="status error">This page needs JavaScript to show the method card.</p></noscript>
   <div id="method-body" class="prose"><p class="status">Loading the method card…</p></div>
 </section>
 
@@ -172,6 +251,8 @@
       <div class="lit-field lit-field-reset"><button type="button" class="btn lg neutral" id="lit-reset">Reset</button></div>
     </div>
     <p class="meta lit-count" id="lit-count" aria-live="polite"></p>
+    <p class="meta lit-skip"><a href="#lit-after" id="lit-skip">Skip past the literature table</a></p>
+    <nav class="lit-pager" id="lit-pager-top" aria-label="Literature pages, above the table" hidden></nav>
     <div class="table-scroll lit-scroll" tabindex="0" role="region" aria-label="Literature records">
       <table class="grid lit" id="lit-table">
         <caption id="lit-caption"></caption>
@@ -187,7 +268,9 @@
         <tbody id="lit-rows"></tbody>
       </table>
     </div>
-    <p class="copy-row"><button type="button" class="btn lg" id="lit-copy-csv">Copy shown records as CSV</button> <button type="button" class="btn lg" id="lit-copy-ris">Copy shown records as RIS</button> <span id="lit-copy-note" class="meta" role="status"></span></p>
+    <nav class="lit-pager" id="lit-pager-bottom" aria-label="Literature pages, below the table" hidden></nav>
+    <div id="lit-after" tabindex="-1"></div>
+    <p class="copy-row"><button type="button" class="btn lg" id="lit-copy-csv">Copy all matching records as CSV</button> <button type="button" class="btn lg" id="lit-copy-ris">Copy all matching records as RIS</button> <span id="lit-copy-note" class="meta" role="status"></span></p>
   </div>
 </section>
 
@@ -195,10 +278,12 @@
 <section class="view prose-view" data-view="about" aria-labelledby="about-title" hidden>
   <h1 id="about-title">About Genoarch</h1>
   <div class="prose">
-    <p>Genoarch is a research tool for undiagnosed disease work. It turns a patient’s phenotype description, written in Human Phenotype Ontology terms, into ranked candidate diseases and genes, states how confident that ranking is, and suggests what to examine next.</p>
+    <p>Genoarch is a research tool for undiagnosed disease work. It turns a patient’s phenotype description, written in Human Phenotype Ontology terms, into ranked candidate diseases and genes, gives a model confidence for that ranking, and lists the terms that would most change the ranking.</p>
     <p>The analysis engine is open source under the MIT license. The same engine runs in Python behind the API and in JavaScript in this page, and both give the same ranking for the same input.</p>
+    <h2>Scope</h2>
+    <p>Genoarch is being built as a research-use-only platform that walks a case from a clinical description to a provenance-stamped research dossier. When finished it is meant to cover the computational workflow for undiagnosed disease and to extend to existing-compound and repurposing hypotheses from public data. It designs no compounds, discovers no drugs and gives no clinical advice. Only part of the first step, ranking from phenotype terms, exists today. The <a href="roadmap.html">Roadmap</a> shows what is built, what has a written specification and what is only planned.</p>
     <h2>Contact</h2>
-    <p>Genoarch will live at genoarch.ai (domain not yet registered). Until then, use the issue tracker of the source repository.</p>
+    <p>To report a problem or ask a question, use the issue tracker of the source repository.</p>
     <p><a href="https://github.com/ilkimaydar/genoarch">github.com/ilkimaydar/genoarch</a></p>
     <h2>Acknowledgements</h2>
     <p>Phenotype annotations come from the Human Phenotype Ontology project. Calibration and evaluation use the GA4GH Phenopacket Store. See Legal for sources and licenses.</p>
@@ -211,18 +296,23 @@
   <div class="prose">
     <h2>Research use only</h2>
     <p class="ruo-strong">Genoarch is not a medical device. It is not intended for diagnosis, treatment, screening or any clinical decision, and its output must not be used to make or confirm a diagnosis.</p>
-    <p>Rankings reflect similarity between phenotype terms and published annotations. They can be wrong, incomplete or biased by gaps in the annotation data. Gene hypotheses are leads for research, not evidence of causality. The reported accuracy and calibration come from solved phenopacket cases (Phenopacket Store 0.1.27) used as a retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so these figures describe solved, published cases.</p>
+    <p>Rankings reflect similarity between phenotype terms and published annotations. They can be wrong, incomplete or biased by gaps in the annotation data. Gene hypotheses are leads for research, not evidence of causality. The reported accuracy and calibration come from solved phenopacket cases (Phenopacket Store 0.1.27) used as a retrospective proxy for undiagnosed cases; no open cohort of truly undiagnosed patients is available to us, so these figures describe solved, published cases and are not a measurement on undiagnosed patients. They were measured with the case’s own paper in the index (inflated by source-publication overlap): for 79.5% of the test cases that paper is cited by the annotation rows of the case’s own disease. With that paper withheld, disease top-1 falls from 0.613 to 0.232 and gene top-1 from 0.658 to 0.305, and the fitted temperature then leaves the confidence values over-confident (mean top-1 confidence 0.318 against disease top-1 accuracy 0.232; see the Method page).</p>
     <h2>No warranty</h2>
     <p>The software is provided under the MIT license, “as is”, without warranty of any kind.</p>
     <h2>Privacy</h2>
-    <p>In this page the analysis runs entirely in your browser: the phenotype terms you enter are not sent anywhere. The page loads no third-party resources and uses locally hosted typefaces. When the optional server mode is used, terms are sent to the Genoarch API for the request only and are not stored by the application.</p>
+    <p>In this page the analysis runs entirely in your browser: the phenotype terms you enter are not sent anywhere. The page loads no third-party resources and uses locally hosted typefaces. A link to another site, such as the page of a term on the HPO site, is a normal web request: that site receives the address you open, which names one term, and your browser’s usual connection details, but not the rest of your list. The host that serves this page may keep ordinary web-server logs of the files it sends, under its own policy, which this page cannot see; the part of a link after # is not sent to the host. The optional server mode is off unless the host turns it on; when it is used, terms are sent to the Genoarch API for the request only and are not stored by the application.</p>
     <h2>Data sources</h2>
     <p>This product uses the Human Phenotype Ontology (<a href="https://hpo.jax.org">hpo.jax.org</a>). The release versions in use are shown in the page footer and on the Method page. Term labels, synonyms and is_a links are copied unchanged for the Phenotypic abnormality subtree only (19,178 of 19,894 current terms); the Data card lists every change. See the <a href="https://human-phenotype-ontology.github.io/license.html">HPO license terms</a>.</p>
+    <p id="legal-derived">The index is derived from HPO release 2026-09-01; see <a href="https://github.com/ilkimaydar/genoarch/blob/main/docs/DATA_CARD.md">Data card</a>.</p>
     <ul>
       <li>Human Phenotype Ontology and HPO annotations, processed into a derived index (NOT-qualified rows excluded, frequencies pooled, zero-frequency pairs dropped); the Data card lists every change.</li>
-      <li>Disease identifiers and names from OMIM, Orphanet and DECIPHER as distributed in the HPO annotation file.</li>
+      <li>Disease identifiers and names from OMIM, Orphanet and DECIPHER as distributed in the HPO annotation file. The terms of use of these three sources have not been verified for this site; the <a href="https://github.com/ilkimaydar/genoarch/blob/main/NOTICE">NOTICE file</a> records what has been read.</li>
       <li>GA4GH Phenopacket Store, used only to fit and evaluate calibration; no case data is included in this site.</li>
     </ul>
+    <h3>HPO statement and citation</h3>
+    <p class="notice-text" id="legal-hpo-statement">This product uses the Human Phenotype Ontology (ontology release 2026-09-01, annotation release 2026-09-02). Find out more at http://www.human-phenotype-ontology.org</p>
+    <p class="notice-text" id="legal-hpo-citation">Gargano MA, Matentzoglu N, Coleman B, et al. The Human Phenotype Ontology in 2024: phenotypes around the world. Nucleic Acids Research 2024;52(D1):D1333-D1346. doi:10.1093/nar/gkad1005 (PubMed 37953324, record read 2026-11-29).</p>
+    <p class="meta">Both texts are copied from the <a href="https://github.com/ilkimaydar/genoarch/blob/main/NOTICE">NOTICE file</a> of the source repository, which also lists the terms of each data source.</p>
     <h2>AI-use disclosure</h2>
     <p id="ai-disclosure">Genoarch code, documentation and evaluation scripts were written with assistance from an AI model (Anthropic Claude) under the direction of the project owner. All reported numbers come from logged runs.</p>
   </div>
@@ -233,11 +323,14 @@
   <div class="inner">
     <p class="ruo-footer">Research use only. Not a medical device. Not for diagnosis.</p>
     <p class="meta mono" id="footer-versions">Genoarch engine 0.1.0</p>
-    <p class="meta links"><a href="https://github.com/ilkimaydar/genoarch">Source repository</a> <a href="https://github.com/ilkimaydar/genoarch/issues">Issue tracker</a> <a href="https://github.com/ilkimaydar/genoarch/blob/main/docs/DATA_CARD.md">Data card</a></p>
+    <p class="meta links"><a href="https://github.com/ilkimaydar/genoarch/blob/main/docs/ACCESSIBILITY.md">Accessibility statement</a> <a href="https://github.com/ilkimaydar/genoarch">Source repository</a> <a href="https://github.com/ilkimaydar/genoarch/issues">Issue tracker</a> <a href="https://github.com/ilkimaydar/genoarch/blob/main/docs/DATA_CARD.md">Data card</a></p>
   </div>
 </footer>
 <script src="js/engine.js"></script>
 <script src="js/literature.js"></script>
+<script src="js/firstuse.js"></script>
+<script src="js/a11y.js"></script>
+<script src="js/progress.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,479 @@
+{
+  "$defs": {
+    "AbstentionMapEntry": {
+      "additionalProperties": false,
+      "description": "One row of the single abstention-code map (V01 F15): a stage's own code and the A10 reason it stands for.",
+      "properties": {
+        "a10_reason": {
+          "title": "A10 Reason",
+          "type": "string"
+        },
+        "stage": {
+          "pattern": "^[A-Za-z][A-Za-z0-9._]{1,15}$",
+          "title": "Stage",
+          "type": "string"
+        },
+        "stage_code": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{1,63}$",
+          "title": "Stage Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "stage_code",
+        "a10_reason"
+      ],
+      "title": "AbstentionMapEntry",
+      "type": "object"
+    },
+    "Expected": {
+      "additionalProperties": false,
+      "description": "What a golden case must reproduce: a canonical `output_hash`, per-field rules, or both.",
+      "properties": {
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/FieldRule"
+          },
+          "maxItems": 200,
+          "title": "Fields",
+          "type": "array"
+        },
+        "output_hash": {
+          "anyOf": [
+            {
+              "pattern": "^([0-9a-f]{64}|sha256:[0-9a-f]{64}|SYNTHETIC[A-Za-z0-9-]{0,48}|[0-9a-f]{8}\\.\\.\\.[0-9a-f]{4,5}( \\(shortened in this example\\))?)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Hash"
+        }
+      },
+      "title": "Expected",
+      "type": "object"
+    },
+    "FieldRule": {
+      "additionalProperties": false,
+      "description": "One per-field comparison rule of a golden case: `exact`, `abs_tol` or `rank_set` (SL10 section 2).",
+      "properties": {
+        "abs_tol": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Abs Tol"
+        },
+        "path": {
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.\\[\\]:]*$",
+          "title": "Path",
+          "type": "string"
+        },
+        "rule": {
+          "enum": [
+            "exact",
+            "abs_tol",
+            "rank_set"
+          ],
+          "title": "Rule",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/JsonValue"
+        }
+      },
+      "required": [
+        "path",
+        "rule",
+        "value"
+      ],
+      "title": "FieldRule",
+      "type": "object"
+    },
+    "GoldenCase": {
+      "additionalProperties": false,
+      "description": "One golden case (SL10 section 2). `spec_hash` is optional because the SL10 example cases omit it.",
+      "properties": {
+        "approved_by": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Approved By",
+          "type": "array"
+        },
+        "approved_on": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "Approved On",
+          "type": "string"
+        },
+        "asof": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asof"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "expected": {
+          "$ref": "#/$defs/Expected"
+        },
+        "input_ref": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Ref"
+        },
+        "leakage_record_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Leakage Record Id"
+        },
+        "licence_class": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "title": "Licence Class",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "replay": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Replay"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "spec_hash": {
+          "anyOf": [
+            {
+              "pattern": "^([0-9a-f]{64}|sha256:[0-9a-f]{64}|SYNTHETIC[A-Za-z0-9-]{0,48}|[0-9a-f]{8}\\.\\.\\.[0-9a-f]{4,5}( \\(shortened in this example\\))?)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec Hash"
+        },
+        "stage_scope": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9]{1,7}$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Stage Scope",
+          "type": "array"
+        },
+        "synthetic": {
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "tier": {
+          "enum": [
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "title": "Tier",
+          "type": "string"
+        },
+        "use": {
+          "enum": [
+            "regression_only",
+            "accuracy"
+          ],
+          "title": "Use",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "tier",
+        "synthetic",
+        "stage_scope",
+        "expected",
+        "licence_class",
+        "use",
+        "approved_by",
+        "approved_on"
+      ],
+      "title": "GoldenCase",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "ManifestPin": {
+      "additionalProperties": false,
+      "description": "A pinned public resource of the golden suite (SL10 section 3): tag and hash.",
+      "properties": {
+        "sha256": {
+          "pattern": "^([0-9a-f]{64}|sha256:[0-9a-f]{64}|SYNTHETIC[A-Za-z0-9-]{0,48}|[0-9a-f]{8}\\.\\.\\.[0-9a-f]{4,5}( \\(shortened in this example\\))?)$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "tag": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Tag",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tag",
+        "sha256"
+      ],
+      "title": "ManifestPin",
+      "type": "object"
+    },
+    "Replay": {
+      "additionalProperties": false,
+      "description": "T3 as-of replay: the run count, what must match, and the R0 integrity check (SL10 section 4.1).",
+      "properties": {
+        "integrity_check": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Integrity Check"
+        },
+        "must_match": {
+          "const": "output_hash",
+          "title": "Must Match",
+          "type": "string"
+        },
+        "runs": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Runs",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "runs",
+        "must_match"
+      ],
+      "title": "Replay",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "A pinned public case by reference (no content copied): resource, tag, id and sha256.",
+      "properties": {
+        "id": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "resource": {
+          "pattern": "^[a-z][a-z0-9_]{1,47}$",
+          "title": "Resource",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^([0-9a-f]{64}|sha256:[0-9a-f]{64}|SYNTHETIC[A-Za-z0-9-]{0,48}|[0-9a-f]{8}\\.\\.\\.[0-9a-f]{4,5}( \\(shortened in this example\\))?)$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "tag": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Tag",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource",
+        "tag",
+        "id",
+        "sha256"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The golden manifest: pins, tiers, cases, the abstention-code map and the rules the suite follows (`golden_manifest_synthetic.json`).",
+  "properties": {
+    "_label": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+      "title": "Label",
+      "type": "string"
+    },
+    "abstention_code_map": {
+      "items": {
+        "$ref": "#/$defs/AbstentionMapEntry"
+      },
+      "maxItems": 500,
+      "title": "Abstention Code Map",
+      "type": "array"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/GoldenCase"
+      },
+      "maxItems": 2000,
+      "minItems": 1,
+      "title": "Cases",
+      "type": "array"
+    },
+    "manifest_version": {
+      "maxLength": 300,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+      "title": "Manifest Version",
+      "type": "string"
+    },
+    "pins": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{1,47}$": {
+          "$ref": "#/$defs/ManifestPin"
+        }
+      },
+      "title": "Pins",
+      "type": "object"
+    },
+    "rules": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Rules",
+      "type": "array"
+    },
+    "tiers": {
+      "additionalProperties": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+        "type": "string"
+      },
+      "propertyNames": {
+        "enum": [
+          "T1",
+          "T2",
+          "T3"
+        ]
+      },
+      "title": "Tiers",
+      "type": "object"
+    }
+  },
+  "required": [
+    "_label",
+    "manifest_version",
+    "pins",
+    "tiers",
+    "cases"
+  ],
+  "title": "GoldenManifest",
+  "type": "object",
+  "x-genoarch-rules": {
+    "GC-01": "T1 cases are invented (synthetic, with an input_ref and no source_ref); T2 and T3 cases are by reference (a source_ref, no content)",
+    "GC-02": "a T3 case needs an asof date and a replay block; no other tier has a replay block",
+    "GC-03": "expected needs an output_hash or at least one field rule",
+    "GC-04": "abs_tol rules carry a finite non-negative abs_tol and a number; exact and rank_set rules carry none; rank_set takes distinct items",
+    "GC-05": "a case with use accuracy names its leakage record (SL10 section 2)",
+    "GC-06": "a class C or D case stores no field values, only a hash (SL10 section 12: no class C or D bodies in fixtures)",
+    "GC-07": "a case that is not synthetic carries full-length hashes",
+    "GC-08": "free text must not look like an email address, government number or record number",
+    "GC-09": "field paths within one case are distinct",
+    "GC-10": "case ids are distinct within a manifest",
+    "GC-11": "the abstention code map has one entry per (stage, stage_code) and every reason is an A10 reason or one of V01 F15's proposed ones",
+    "GC-12": "one tag per resource in an evaluation: every source_ref of a resource carries the manifest pin's tag (SL10 section 7)",
+    "GC-13": "field paths must follow the path grammar (keys, [index], a closing [a:b] slice)"
+  }
+}

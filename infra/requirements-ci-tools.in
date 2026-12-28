@@ -1,0 +1,4 @@
+# Tools that the security and release workflow drafts run in their own virtual environment (never imported by the application).
+# Regenerate the lock with the command in the header of requirements-ci-tools.lock.
+pip-audit
+cyclonedx-bom

@@ -29,12 +29,32 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Lint
         run: |
-          ruff check core api scripts tests
+          ruff check core api scripts tests packages
           node --check web/js/engine.js
           node --check web/js/app.js
           node --check web/js/literature.js
+          node --check web/js/intake_rules.js
+          node --check web/js/intake.js
+          node --check web/js/roadmap.js
+          node --check web/js/firstuse.js
+          node --check web/js/a11y.js
+          node --check web/js/progress.js
+          node --check web/js/worker.js
+          node --check web/js/structview.js
+          node --check web/js/structview_parse.js
+          node --check web/js/modelhub.js
+          node --check web/js/modelhub_data.js
       - name: Tests (core, API, JS parity on the mini fixture, real-index smoke test)
         run: python -m pytest -q
+      - name: Tests (one pytest session for each package under packages/)
+        run: |
+          for pkg in packages/*/; do
+            python -m pytest -q "$pkg" || exit 1
+          done
+      - name: Egress-call guard (outbound calls in core and api need a gate call or a reasoned allow comment)
+        run: python packages/genoarch_gov/scripts/check_gov_calls.py core api
+      - name: Licence register document is current (ENG-005)
+        run: PYTHONPATH=packages/genoarch_resources python -m genoarch_resources check
       - name: Static build is current (committed method card and data unchanged by the build)
         run: |
           python scripts/build_static.py

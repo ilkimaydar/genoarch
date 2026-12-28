@@ -1,0 +1,258 @@
+{
+  "abstained_measured_on_other_pins": {
+    "first_rows": [
+      {
+        "alpha": null,
+        "class": "blocker",
+        "criterion_id": "S01-A1",
+        "measured": null,
+        "note": "measured on other pins; hpo: measured release C (synthetic), candidate release B (synthetic)",
+        "reason_code": "PIN_DRIFT",
+        "status": "NOT_RUN",
+        "threshold_ref": {
+          "section": "8",
+          "spec": "S01",
+          "text": "A1 Parity: the wrapper reproduces the metrics above to three decimals and all 20 parity patients.",
+          "version": null
+        }
+      },
+      {
+        "alpha": null,
+        "class": "blocker",
+        "criterion_id": "S01-A2",
+        "measured": null,
+        "note": "no measurement supplied",
+        "reason_code": "NOT_RUN",
+        "status": "NOT_RUN",
+        "threshold_ref": {
+          "section": "8",
+          "spec": "S01",
+          "text": "A2 1b: idempotent, order-invariant, keeps the most specific present term, maps all 588 obsolete ids, no crash on 10,345 phenopackets.",
+          "version": null
+        }
+      },
+      {
+        "alpha": null,
+        "class": "blocker",
+        "criterion_id": "S01-A3",
+        "measured": null,
+        "note": "no measurement supplied",
+        "reason_code": "NOT_RUN",
+        "status": "NOT_RUN",
+        "threshold_ref": {
+          "section": "8",
+          "spec": "S01",
+          "text": "A3 1a: lexical F1 on GSC within 0.05 of 0.76 and hybrid at least 0.03 higher; held-out ECE at most 0.05; precision at least 0.90 above tau_term.",
+          "version": null
+        }
+      }
+    ],
+    "full_verdict_json_sha256": "bdee7e4b434964d6bd8f17b8c3d7faeaf5497ffcc2067cb328dd55ccb1826a25",
+    "golden_diff": {
+      "changed_attributed": 0,
+      "changed_unattributed": 0,
+      "identical": 0
+    },
+    "message": "Release not decided: criterion S01-A1 has no valid measurement on this candidate (PIN_DRIFT). No release was declared and the previous release stays current. This is not a test failure.",
+    "resolved_by": "re-measure S01-A1 on the candidate pins",
+    "rows": 108,
+    "status_counts": {
+      "NOT_RUN": 108
+    },
+    "target": "R1",
+    "verdict": "ABSTAINED_NO_DECISION"
+  },
+  "abstained_nothing_else_measured": {
+    "first_rows": [
+      {
+        "alpha": null,
+        "class": "blocker",
+        "criterion_id": "S01-A1",
+        "measured": null,
+        "note": "no measurement supplied",
+        "reason_code": "NOT_RUN",
+        "status": "NOT_RUN",
+        "threshold_ref": {
+          "section": "8",
+          "spec": "S01",
+          "text": "A1 Parity: the wrapper reproduces the metrics above to three decimals and all 20 parity patients.",
+          "version": null
+        }
+      },
+      {
+        "alpha": null,
+        "class": "blocker",
+        "criterion_id": "S01-A2",
+        "measured": null,
+        "note": "no measurement supplied",
+        "reason_code": "NOT_RUN",
+        "status": "NOT_RUN",
+        "threshold_ref": {
+          "section": "8",
+          "spec": "S01",
+          "text": "A2 1b: idempotent, order-invariant, keeps the most specific present term, maps all 588 obsolete ids, no crash on 10,345 phenopackets.",
+          "version": null
+        }
+      },
+      {
+        "alpha": null,
+        "class": "blocker",
+        "criterion_id": "S01-A3",
+        "measured": null,
+        "note": "no measurement supplied",
+        "reason_code": "NOT_RUN",
+        "status": "NOT_RUN",
+        "threshold_ref": {
+          "section": "8",
+          "spec": "S01",
+          "text": "A3 1a: lexical F1 on GSC within 0.05 of 0.76 and hybrid at least 0.03 higher; held-out ECE at most 0.05; precision at least 0.90 above tau_term.",
+          "version": null
+        }
+      }
+    ],
+    "full_verdict_json_sha256": "e0058b9e9471be8dd49acf2c9fcb0ab92e6e869032f9b3f4c6c09b928a8b9311",
+    "golden_diff": {
+      "changed_attributed": 0,
+      "changed_unattributed": 0,
+      "identical": 0
+    },
+    "message": "Release not decided: criterion S01-A1 has no valid measurement on this candidate (NOT_RUN). No release was declared and the previous release stays current. This is not a test failure.",
+    "resolved_by": "run the test for S01-A1",
+    "rows": 108,
+    "status_counts": {
+      "NOT_RUN": 107,
+      "PASS": 1
+    },
+    "target": "R1",
+    "verdict": "ABSTAINED_NO_DECISION"
+  },
+  "hold_one_blocker_fails": {
+    "first_rows": [
+      {
+        "alpha": null,
+        "class": "blocker",
+        "criterion_id": "S01-A1",
+        "measured": null,
+        "note": "no measurement supplied",
+        "reason_code": "NOT_RUN",
+        "status": "NOT_RUN",
+        "threshold_ref": {
+          "section": "8",
+          "spec": "S01",
+          "text": "A1 Parity: the wrapper reproduces the metrics above to three decimals and all 20 parity patients.",
+          "version": null
+        }
+      },
+      {
+        "alpha": null,
+        "class": "blocker",
+        "criterion_id": "S01-A2",
+        "measured": null,
+        "note": "no measurement supplied",
+        "reason_code": "NOT_RUN",
+        "status": "NOT_RUN",
+        "threshold_ref": {
+          "section": "8",
+          "spec": "S01",
+          "text": "A2 1b: idempotent, order-invariant, keeps the most specific present term, maps all 588 obsolete ids, no crash on 10,345 phenopackets.",
+          "version": null
+        }
+      },
+      {
+        "alpha": null,
+        "class": "blocker",
+        "criterion_id": "S01-A3",
+        "measured": null,
+        "note": "no measurement supplied",
+        "reason_code": "NOT_RUN",
+        "status": "NOT_RUN",
+        "threshold_ref": {
+          "section": "8",
+          "spec": "S01",
+          "text": "A3 1a: lexical F1 on GSC within 0.05 of 0.76 and hybrid at least 0.03 higher; held-out ECE at most 0.05; precision at least 0.90 above tau_term.",
+          "version": null
+        }
+      }
+    ],
+    "full_verdict_json_sha256": "95f4e04fab749f5e381a8ec3f6b15172bea7ba7f53e14d065b1cd13e32451b3e",
+    "golden_diff": {
+      "changed_attributed": 0,
+      "changed_unattributed": 0,
+      "identical": 0
+    },
+    "message": null,
+    "resolved_by": null,
+    "rows": 108,
+    "status_counts": {
+      "FAIL": 1,
+      "NOT_RUN": 106,
+      "PASS": 1
+    },
+    "target": "R1",
+    "verdict": "HOLD"
+  },
+  "hold_unattributed_golden_change": {
+    "first_rows": [
+      {
+        "alpha": null,
+        "class": "blocker",
+        "criterion_id": "S01-A1",
+        "measured": null,
+        "note": "no measurement supplied",
+        "reason_code": "NOT_RUN",
+        "status": "NOT_RUN",
+        "threshold_ref": {
+          "section": "8",
+          "spec": "S01",
+          "text": "A1 Parity: the wrapper reproduces the metrics above to three decimals and all 20 parity patients.",
+          "version": null
+        }
+      },
+      {
+        "alpha": null,
+        "class": "blocker",
+        "criterion_id": "S01-A2",
+        "measured": null,
+        "note": "no measurement supplied",
+        "reason_code": "NOT_RUN",
+        "status": "NOT_RUN",
+        "threshold_ref": {
+          "section": "8",
+          "spec": "S01",
+          "text": "A2 1b: idempotent, order-invariant, keeps the most specific present term, maps all 588 obsolete ids, no crash on 10,345 phenopackets.",
+          "version": null
+        }
+      },
+      {
+        "alpha": null,
+        "class": "blocker",
+        "criterion_id": "S01-A3",
+        "measured": null,
+        "note": "no measurement supplied",
+        "reason_code": "NOT_RUN",
+        "status": "NOT_RUN",
+        "threshold_ref": {
+          "section": "8",
+          "spec": "S01",
+          "text": "A3 1a: lexical F1 on GSC within 0.05 of 0.76 and hybrid at least 0.03 higher; held-out ECE at most 0.05; precision at least 0.90 above tau_term.",
+          "version": null
+        }
+      }
+    ],
+    "full_verdict_json_sha256": "a06d98968e7780fc7aa5c3d00a1f46b6aedcb44ff4fdd90a7b32281713647279",
+    "golden_diff": {
+      "changed_attributed": 1,
+      "changed_unattributed": 1,
+      "identical": 4
+    },
+    "message": null,
+    "resolved_by": null,
+    "rows": 108,
+    "status_counts": {
+      "NOT_RUN": 107,
+      "PASS": 1
+    },
+    "target": "R1",
+    "verdict": "HOLD"
+  }
+}

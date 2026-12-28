@@ -1,0 +1,765 @@
+{
+  "as_of": "2026-12-23",
+  "billing": {
+    "conflict": "The sources disagree on the granularity (per minute against per second). The estimator reports a band: the low end bills exact seconds, the high end bills whole minutes with a one-minute minimum.",
+    "minimum": {
+      "claim": "The ledger tasks use a per-flavor rate card with a one-minute minimum.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/eng/ENG01_engineering_blueprint.md",
+        "row": "line 117"
+      }
+    },
+    "per_minute": {
+      "claim": "Billing is by the minute, only while a Job is Starting or Running, and not during build.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 11"
+      }
+    },
+    "per_second": {
+      "claim": "Jobs are billed per second.",
+      "sources": [
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 1 capability table, HF Jobs row; section 4 first paragraph"
+        },
+        {
+          "date_read": "2026-12-23",
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-058"
+        }
+      ]
+    },
+    "worked_example": {
+      "approx_usd": "0.17",
+      "claim": "10 minutes on a10g-small is about 0.17 dollars (the page's own example as quoted by HF01).",
+      "flavor": "a10g-small",
+      "minutes": 10,
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, section 4 cost arithmetic"
+      }
+    }
+  },
+  "description": "Prices, quotas and routing rows for the cost and quota estimator, each with the file and row it was read from. A number that no file gives is null and stays null. Nothing here was priced, purchased or run: the figures are the plan files' own, not a quote.",
+  "flavor_notes": [
+    "The ids of the multi-GPU RTX PRO 6000 flavors and of the H200 flavors are not given in the files read (A6 section 4 lists them only as x1/2/4/8), so they are not in this table although A6 section 3 gives RTX PRO 6000 x2/x4/x8 prices of 5.50, 11.00 and 22.00 dollars an hour.",
+    "The Jobs price of an H200 flavor is not given in the files read (A6 section 1 gives an Inference Endpoints price only)."
+  ],
+  "flavors": [
+    {
+      "family": "cpu",
+      "hourly_usd": "0.01",
+      "id": "cpu-basic",
+      "name": "CPU Basic",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 12"
+      }
+    },
+    {
+      "family": "cpu",
+      "hourly_usd": "0.03",
+      "id": "cpu-upgrade",
+      "name": "CPU Upgrade",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 12"
+      }
+    },
+    {
+      "family": "cpu",
+      "hourly_usd": "1.00",
+      "id": "cpu-xl",
+      "name": "CPU XL",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 12"
+      }
+    },
+    {
+      "family": "cpu",
+      "hourly_usd": "1.90",
+      "id": "cpu-performance",
+      "name": "CPU Performance",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 12"
+      }
+    },
+    {
+      "accelerators": "1x T4",
+      "family": "gpu",
+      "hourly_usd": "0.40",
+      "id": "t4-small",
+      "name": "T4 small",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 12"
+      }
+    },
+    {
+      "accelerators": "1x T4",
+      "family": "gpu",
+      "hourly_usd": "0.60",
+      "id": "t4-medium",
+      "name": "T4 medium",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 12"
+      }
+    },
+    {
+      "accelerators": "1x L4",
+      "family": "gpu",
+      "hourly_usd": "0.80",
+      "id": "l4x1",
+      "name": "1x L4",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 12"
+      }
+    },
+    {
+      "accelerators": "4x L4",
+      "family": "gpu",
+      "hourly_usd": "3.80",
+      "id": "l4x4",
+      "name": "4x L4",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A6_huggingface_backend.md",
+        "row": "section 3 (dedicated hardware Spaces), published price list"
+      }
+    },
+    {
+      "accelerators": "1x L40S",
+      "family": "gpu",
+      "hourly_usd": "1.80",
+      "id": "l40sx1",
+      "name": "1x L40S",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 12"
+      }
+    },
+    {
+      "accelerators": "4x L40S",
+      "family": "gpu",
+      "hourly_usd": "8.30",
+      "id": "l40sx4",
+      "name": "4x L40S",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A6_huggingface_backend.md",
+        "row": "section 3 (dedicated hardware Spaces), published price list"
+      }
+    },
+    {
+      "accelerators": "8x L40S",
+      "family": "gpu",
+      "hourly_usd": "23.50",
+      "id": "l40sx8",
+      "name": "8x L40S",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A6_huggingface_backend.md",
+        "row": "section 3 (dedicated hardware Spaces), published price list"
+      }
+    },
+    {
+      "accelerators": "1x A10G",
+      "family": "gpu",
+      "hourly_usd": "1.00",
+      "id": "a10g-small",
+      "name": "A10G small",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 12"
+      }
+    },
+    {
+      "accelerators": "1x A10G",
+      "family": "gpu",
+      "hourly_usd": null,
+      "id": "a10g-large",
+      "name": "A10G large",
+      "note": "The files read give prices only for the x2 and x4 A10G-large tiers: the single A10G-large price is unknown.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A6_huggingface_backend.md",
+        "row": "section 4, Flavors (live tool): the id is listed, no price is given for it"
+      }
+    },
+    {
+      "accelerators": "2x A10G",
+      "family": "gpu",
+      "hourly_usd": "3.00",
+      "id": "a10g-largex2",
+      "name": "2x A10G large",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A6_huggingface_backend.md",
+        "row": "section 3 (dedicated hardware Spaces), published price list"
+      }
+    },
+    {
+      "accelerators": "4x A10G",
+      "family": "gpu",
+      "hourly_usd": "5.00",
+      "id": "a10g-largex4",
+      "name": "4x A10G large",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A6_huggingface_backend.md",
+        "row": "section 3 (dedicated hardware Spaces), published price list"
+      }
+    },
+    {
+      "accelerators": "1x A100",
+      "family": "gpu",
+      "hourly_usd": "2.50",
+      "id": "a100-large",
+      "name": "A100 large",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 12"
+      }
+    },
+    {
+      "accelerators": "4x A100",
+      "family": "gpu",
+      "hourly_usd": "10.00",
+      "id": "a100x4",
+      "name": "4x A100",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A6_huggingface_backend.md",
+        "row": "section 3 (dedicated hardware Spaces), published price list"
+      }
+    },
+    {
+      "accelerators": "8x A100",
+      "family": "gpu",
+      "hourly_usd": "20.00",
+      "id": "a100x8",
+      "name": "8x A100",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A6_huggingface_backend.md",
+        "row": "section 3 (dedicated hardware Spaces), published price list"
+      }
+    },
+    {
+      "accelerators": "1x RTX PRO 6000",
+      "family": "gpu",
+      "hourly_usd": "2.75",
+      "id": "rtx-pro-6000",
+      "name": "RTX PRO 6000",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 12"
+      }
+    }
+  ],
+  "hub_rate_limits_per_5_minutes": [
+    {
+      "api": 500,
+      "note": "subject to change per the page",
+      "page": 100,
+      "resolver": 3000,
+      "tier": "anonymous_per_ip"
+    },
+    {
+      "api": 1000,
+      "note": "subject to change per the page",
+      "page": 200,
+      "resolver": 5000,
+      "tier": "free_user"
+    },
+    {
+      "api": 2500,
+      "page": 400,
+      "resolver": 12000,
+      "tier": "pro"
+    },
+    {
+      "api": 3000,
+      "page": 400,
+      "resolver": 20000,
+      "tier": "team"
+    },
+    {
+      "api": 6000,
+      "page": 600,
+      "resolver": 50000,
+      "tier": "enterprise"
+    }
+  ],
+  "hub_rate_limits_source": {
+    "date_read": "2026-12-23",
+    "file": "plan/ops/HF01_compute_skeleton.zip",
+    "row": "genoarch-compute/docs/HF_MAPPING.md, statement 22"
+  },
+  "inference_endpoints": {
+    "cpu_intel_spr": {
+      "high_usd_per_hour": "0.536",
+      "low_usd_per_hour": "0.033",
+      "note": "UNVERIFIED upper figure: L02B-057 saw only 0.033 dollars an hour on the pricing page.",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/A6_huggingface_backend.md",
+        "row": "section 1 capability table, Inference Endpoints row"
+      }
+    },
+    "gpu_source": {
+      "date_read": "2026-12-23",
+      "file": "plan/A6_huggingface_backend.md",
+      "row": "section 1 capability table, Inference Endpoints row"
+    },
+    "gpu_usd_per_hour": [
+      {
+        "id": "t4",
+        "usd_per_hour": "0.50"
+      },
+      {
+        "id": "l4",
+        "usd_per_hour": "0.80"
+      },
+      {
+        "id": "a10g",
+        "usd_per_hour": "1.00"
+      },
+      {
+        "id": "rtx-pro-6000",
+        "usd_per_hour": "2.75"
+      },
+      {
+        "id": "h200",
+        "usd_per_hour": "5.00"
+      }
+    ]
+  },
+  "inference_providers": {
+    "pro_monthly_credit_usd": "2.00",
+    "source": {
+      "date_read": "2026-12-23",
+      "file": "plan/A6_huggingface_backend.md",
+      "row": "section 1 capability table, Inference Providers row"
+    }
+  },
+  "schema_version": 1,
+  "spend_caps": {
+    "per_day_usd": "2.00",
+    "per_job_usd": "0.50",
+    "per_month_usd": "20.00",
+    "source": {
+      "date_read": "2026-12-23",
+      "file": "plan/eng/ENG01_engineering_blueprint.md",
+      "row": "line 117 (proposed owner-only defaults, ASSUMPTION)"
+    },
+    "status": "ASSUMPTION"
+  },
+  "step_cost_notes": "A step's compute class comes from its routing row. A cost band needs the caller's own run seconds and flavor: no file gives GPU minutes per case (the snapshot flags it UNVERIFIED), so none is invented.",
+  "steps": [
+    {
+      "allowed_tiers": [
+        "thin_api",
+        "gpu_job",
+        "cpu_worker"
+      ],
+      "basis": "S01 section 9 Compute and cost (line 147)",
+      "default_tier": "thin_api",
+      "flags": [],
+      "name": "Deep phenotyping and candidate prioritization",
+      "note": "S01 section 9: 1b and 1c in the browser; PhenoTagger on a thin API; SapBERT and the LLM extractor on a GPU worker; per-release indexes as a batch job.",
+      "placement_status": "SPEC",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/data/registry_snapshot.json, step 1 (snapshot taken_on 2026-12-23)"
+      },
+      "step": "1"
+    },
+    {
+      "allowed_tiers": [
+        "thin_api",
+        "gpu_job"
+      ],
+      "basis": "S01 section 9 Compute and cost (line 147)",
+      "default_tier": "thin_api",
+      "flags": [
+        "UNVERIFIED: per-note latency and GPU minutes per case"
+      ],
+      "name": "Clinical text to HPO terms",
+      "note": "S01 section 9: lexical matcher in the browser; PhenoTagger on CPU behind a thin API; neural extractors on a GPU worker (per-note seconds UNVERIFIED).",
+      "placement_status": "SPEC",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/data/registry_snapshot.json, step 1a (snapshot taken_on 2026-12-23)"
+      },
+      "step": "1a"
+    },
+    {
+      "allowed_tiers": [
+        "thin_api",
+        "gpu_job"
+      ],
+      "basis": "S04 section 9 Compute and cost (line 152)",
+      "default_tier": "thin_api",
+      "flags": [
+        "UNVERIFIED: GPU minutes per case"
+      ],
+      "name": "Variant pathogenicity assessment",
+      "note": "S04 section 9: the lookup path is T0 or T1 with no credits; ESM1b on a T2 GPU; GPU credits for ESM1b and Pangolin only.",
+      "placement_status": "SPEC",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/data/registry_snapshot.json, step 4 (snapshot taken_on 2026-12-23)"
+      },
+      "step": "4"
+    },
+    {
+      "allowed_tiers": [
+        "gpu_job",
+        "thin_api"
+      ],
+      "basis": "register Compute cell; S04 section 9 (line 152) does not state this row",
+      "default_tier": "gpu_job",
+      "flags": [
+        "UNVERIFIED: no spec of its own (Proposed)"
+      ],
+      "name": "Non-coding and splice-variant interpretation",
+      "note": "Register cell: API; GPU. The parent S04 section 9 prices Pangolin as a GPU line but does not describe 4b itself.",
+      "placement_status": "REGISTER",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/data/registry_snapshot.json, step 4b (snapshot taken_on 2026-12-23)"
+      },
+      "step": "4b"
+    },
+    {
+      "allowed_tiers": [
+        "thin_api",
+        "cpu_worker"
+      ],
+      "basis": "S05 section 9 Compute and cost (line 172)",
+      "default_tier": "thin_api",
+      "flags": [],
+      "name": "Phenotype-genotype reconciliation",
+      "note": "S05 section 9: inference on server CPU with no external calls and 0 credits; training and calibration are offline CPU batch work.",
+      "placement_status": "SPEC",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/data/registry_snapshot.json, step 5 (snapshot taken_on 2026-12-23)"
+      },
+      "step": "5"
+    },
+    {
+      "allowed_tiers": [
+        "thin_api",
+        "gpu_job"
+      ],
+      "basis": "S06 section 9 Compute and cost (line 135)",
+      "default_tier": "thin_api",
+      "flags": [
+        "UNVERIFIED: latency; 20 genes take minutes, so this is an asynchronous job, not a synchronous thin-API call"
+      ],
+      "name": "Mechanism and functional evidence",
+      "note": "S06 section 9: CPU API families (about 15 requests per gene); Borzoi runs as a t2_gpu stage on ZeroGPU or an HF Job.",
+      "placement_status": "SPEC",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/data/registry_snapshot.json, step 6 (snapshot taken_on 2026-12-23)"
+      },
+      "step": "6"
+    },
+    {
+      "allowed_tiers": [
+        "thin_api",
+        "cpu_worker",
+        "gpu_job"
+      ],
+      "basis": "S10 section 9 Compute and cost (line 135)",
+      "default_tier": "gpu_job",
+      "flags": [
+        "V04: user sequences, S11 and S12 stay closed to outside users until safeguards SG-1 to SG-5 pass"
+      ],
+      "name": "Structure and binding site",
+      "note": "S10 section 9: structure_resolve on T1 CPU; structure_predict (fallback) on ZeroGPU large; site_detect as an HF Job on CPU.",
+      "placement_status": "SPEC",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/data/registry_snapshot.json, step 10 (snapshot taken_on 2026-12-23)"
+      },
+      "step": "10"
+    },
+    {
+      "allowed_tiers": [
+        "gpu_job"
+      ],
+      "basis": "register Compute cell; S10 section 9 (line 135) does not state this row",
+      "default_tier": "gpu_job",
+      "flags": [
+        "V04: user sequences, S11 and S12 stay closed to outside users until safeguards SG-1 to SG-5 pass",
+        "UNVERIFIED: S10 section 9 lists structure_predict (fallback) on ZeroGPU large; whether it covers complex prediction is not stated"
+      ],
+      "name": "Complex prediction",
+      "note": "Register cell: GPU.",
+      "placement_status": "REGISTER",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/data/registry_snapshot.json, step 10d (snapshot taken_on 2026-12-23)"
+      },
+      "step": "10d"
+    },
+    {
+      "allowed_tiers": [
+        "gpu_job",
+        "cpu_worker"
+      ],
+      "basis": "register Compute cell; S10 section 9 (line 135) does not state this row",
+      "default_tier": "gpu_job",
+      "flags": [
+        "V04: user sequences, S11 and S12 stay closed to outside users until safeguards SG-1 to SG-5 pass",
+        "UNVERIFIED: S10 section 9 does not name the ddG tool or its hardware"
+      ],
+      "name": "Stability effect (predicted ddG)",
+      "note": "Register cell: GPU or worker.",
+      "placement_status": "REGISTER",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/data/registry_snapshot.json, step 10e (snapshot taken_on 2026-12-23)"
+      },
+      "step": "10e"
+    },
+    {
+      "allowed_tiers": [
+        "gpu_job",
+        "cpu_worker"
+      ],
+      "basis": "S12 section 9 Compute and cost (line 125)",
+      "default_tier": "gpu_job",
+      "flags": [
+        "V04: user sequences, S11 and S12 stay closed to outside users until safeguards SG-1 to SG-5 pass"
+      ],
+      "name": "Virtual screening and affinity estimation",
+      "note": "S12 section 9: GPU worker for the structure tiers (Boltz-2 on an L4 or similar); the ligand tier is CPU batch; nothing in the browser.",
+      "placement_status": "SPEC",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/data/registry_snapshot.json, step 12 (snapshot taken_on 2026-12-23)"
+      },
+      "step": "12"
+    },
+    {
+      "allowed_tiers": [
+        "thin_api",
+        "cpu_worker",
+        "gpu_job"
+      ],
+      "basis": "S13 section 9 Compute and cost (line 128)",
+      "default_tier": "thin_api",
+      "flags": [
+        "V04: user sequences, S11 and S12 stay closed to outside users until safeguards SG-1 to SG-5 pass",
+        "tier P (GPU) runs only after the gate passes"
+      ],
+      "name": "Perturbation and simulation screens",
+      "note": "S13 section 9: coverage and index lookups on a thin API or CPU worker; CellGemma rollouts as an HF Job on a 24 GB-class GPU.",
+      "placement_status": "SPEC",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/data/registry_snapshot.json, step 13 (snapshot taken_on 2026-12-23)"
+      },
+      "step": "13"
+    },
+    {
+      "allowed_tiers": [
+        "thin_api"
+      ],
+      "basis": "S15 section 9 Compute and cost (line 122)",
+      "default_tier": "thin_api",
+      "flags": [],
+      "name": "Translation package",
+      "note": "S15 section 9: CPU only, t1_cpu, 0 credits; rendering is client-side.",
+      "placement_status": "SPEC",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/data/registry_snapshot.json, step 15 (snapshot taken_on 2026-12-23)"
+      },
+      "step": "15"
+    }
+  ],
+  "tier_products": [
+    {
+      "flavors": [
+        "cpu-basic",
+        "cpu-upgrade"
+      ],
+      "product": "a Docker Space on CPU Basic or CPU Upgrade",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, section 4 table, thin_api row"
+      },
+      "tier": "thin_api"
+    },
+    {
+      "flavors": [
+        "cpu-basic",
+        "cpu-upgrade",
+        "cpu-xl",
+        "cpu-performance"
+      ],
+      "product": "an HF Job on a CPU flavor",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, section 4 table, cpu_worker row"
+      },
+      "tier": "cpu_worker"
+    },
+    {
+      "flavors": [],
+      "product": "ZeroGPU for a short call (the caller's own quota applies), a GPU Job for a long run, dedicated GPU Space hardware for always-on or latency-bound work",
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, section 4 table, gpu_job row"
+      },
+      "tier": "gpu_job"
+    }
+  ],
+  "zerogpu": {
+    "charged_to": {
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, section 5, per-user quota row"
+      },
+      "text": "The ZeroGPU daily quota is separate and applies to the caller of a ZeroGPU Space."
+    },
+    "daily_quota_minutes": [
+      {
+        "account": "unauthenticated",
+        "minutes": 2,
+        "source": {
+          "date_read": "2026-12-23",
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/docs/HF_MAPPING.md, statement 10"
+        }
+      },
+      {
+        "account": "free",
+        "minutes": 5,
+        "source": {
+          "date_read": "2026-12-23",
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/docs/HF_MAPPING.md, statement 10"
+        }
+      },
+      {
+        "account": "pro",
+        "extensible": true,
+        "minutes": 40,
+        "source": {
+          "date_read": "2026-12-23",
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/docs/HF_MAPPING.md, statement 10"
+        }
+      },
+      {
+        "account": "team_member",
+        "extensible": true,
+        "minutes": 40,
+        "source": {
+          "date_read": "2026-12-23",
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/docs/HF_MAPPING.md, statement 10"
+        }
+      },
+      {
+        "account": "enterprise_member",
+        "extensible": true,
+        "minutes": 60,
+        "source": {
+          "date_read": "2026-12-23",
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/docs/HF_MAPPING.md, statement 10"
+        }
+      }
+    ],
+    "default_function_seconds": {
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 9"
+      },
+      "value": 60
+    },
+    "extension": {
+      "applies_to": [
+        "pro",
+        "team_member",
+        "enterprise_member"
+      ],
+      "source": {
+        "date_read": "2026-12-23",
+        "file": "plan/ops/HF01_compute_skeleton.zip",
+        "row": "genoarch-compute/docs/HF_MAPPING.md, statement 10"
+      },
+      "usd_per_10_minutes": "1.00"
+    },
+    "multiplier_reading": "UNVERIFIED: the page says large is 1x quota and xlarge 2x; this module reads that as quota seconds charged per second of runtime.",
+    "sizes": [
+      {
+        "gpu": "half of a shared RTX Pro 6000 Blackwell",
+        "memory_gb": 48,
+        "quota_multiplier": 1,
+        "size": "large",
+        "source": {
+          "date_read": "2026-12-23",
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/docs/HF_MAPPING.md, statement 9"
+        }
+      },
+      {
+        "gpu": "full shared RTX Pro 6000 Blackwell",
+        "memory_gb": 96,
+        "quota_multiplier": 2,
+        "size": "xlarge",
+        "source": {
+          "date_read": "2026-12-23",
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/docs/HF_MAPPING.md, statement 9"
+        }
+      }
+    ]
+  }
+}

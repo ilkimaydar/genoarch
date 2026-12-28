@@ -1,0 +1,24 @@
+#!/bin/sh
+# Sample commit-msg hook for Genoarch. Install it with `make hooks`; skip it for one commit with `git commit --no-verify`.
+#
+# It refuses a commit whose message holds a coding-tool session link or id, a tool-attribution trailer, an e-mail address, a library-proxy
+# host or a token. The work is done by scripts/check_commit_message.py (standard library only, no network). Git passes the path of the
+# message file as the first argument. The checker is run with -I so that a file named like a standard module in the repository cannot
+# take its place.
+
+root=$(git rev-parse --show-toplevel 2>/dev/null) || root=.
+checker="$root/scripts/check_commit_message.py"
+
+if [ ! -f "$checker" ]; then
+    echo "commit-msg hook: $checker is missing (an older branch?); the message was not checked" >&2
+    exit 0
+fi
+
+for py in python3 python; do
+    if command -v "$py" >/dev/null 2>&1; then
+        exec "$py" -I "$checker" "$1"
+    fi
+done
+
+echo "commit-msg hook: python3 was not found, so the message cannot be checked; install it or use git commit --no-verify" >&2
+exit 1

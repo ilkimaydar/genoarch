@@ -1,0 +1,3888 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-23",
+  "description": "Capability registry of the models and hosted services named in A2 section 4 and the five-model matrix. Every statement carries the plan file and row it comes from; a value no file gives is written UNVERIFIED. Nothing here is a live endpoint, a key or a price the sources do not state.",
+  "entries": [
+    {
+      "id": "cellgemma_e4b",
+      "name": "CellGemma (google/cellgemma-e4b)",
+      "kind": "open_weights",
+      "primary_task": "Cellular response to perturbation (drug, cytokine, CRISPR): ranked residual differentially expressed genes (A2 section 1)",
+      "access_route": "Open weights on the Hugging Face Hub, not gated; run on a local GPU with transformers, vLLM, SGLang or Docker. No first-party REST API; hosting through Google AI Studio is UNVERIFIED (A2 section 1; DS04-045; L02B-031).",
+      "hub_repos": [
+        "google/cellgemma-e4b"
+      ],
+      "authentication": {
+        "kind": "none",
+        "note": "DS04-045 and L02B-031 read the repository as public and not gated, so no token is needed to download. A2 section 1 writes 'HF account to download; none at inference' and the DS02 CellGemma note says an account is only a convenience: the sources differ on whether an account is needed (UNVERIFIED in practice)."
+      },
+      "quota": {
+        "state": "stated",
+        "text": "None (own GPU)",
+        "source": {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, CellGemma row, rate limit column",
+          "date_read": "2026-12-23"
+        }
+      },
+      "licence": {
+        "name": "Apache-2.0 (Hub tag); base model google/gemma-4-E4B-it",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "DS04-045 licence class; L02B-031 verdict OPEN. The Gemma 4 licence file itself was not read (L02B-032)."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "Apache-2.0 weights, not gated, self-hosted by the platform: A2 section 1 answers Yes ('the only unencumbered generative bio model'). The card's intended-use limit (research only, not clinical) is a separate rule, no_clinical."
+      },
+      "output_restrictions": [
+        "Model card: must not be used for clinical diagnosis, patient care or medical decision-making; experimental validation is required (L02B-031; A2 section 2.2).",
+        "The ExpressionDecoders must not be applied to assays with a different normalisation or technology without retraining, so the platform must check normalisation first (A2 section 2.2; DS02 CellGemma note)."
+      ],
+      "gating": {
+        "kind": "none",
+        "text": "Not gated (DS04-045; L02B-031)."
+      },
+      "platform_steps": [
+        {
+          "step": "7",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-045",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "13",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-045",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column; HF01 snapshot step 13 note: CellGemma rollouts run as an HF Job on a 24 GB-class GPU"
+        }
+      ],
+      "platform_steps_note": "DS04-045 gives Step 7 and Step 13. The DS02 CellGemma note tags the model with stage spec S06; spec numbers and Step numbers differ.",
+      "hardware_hint": {
+        "text": "Self-hosted on a 24 GB+ GPU (A2 section 4, stage 8); DS02 puts the weights at about 15.5 GB (three safetensors files) plus activations.",
+        "source": {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 8",
+          "date_read": "2026-12-23"
+        }
+      },
+      "rules": [
+        {
+          "rule": "no_clinical",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-031",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 2.2",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "The card limits intended use to research: no clinical diagnosis, patient care or medical decisions.",
+          "params": {}
+        }
+      ],
+      "obligations": [
+        "Show the card's warning that experimental validation is required with every result (DS02 CellGemma note).",
+        "Check the assay normalisation against the decoder's training assay before decoding (A2 section 2.2).",
+        "No method paper exists: the method citation is UNVERIFIED and not citable (A2 section 2.2)."
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "adapter": "cellgemma",
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, CellGemma row",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.2",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-031",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-045",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "vault/Datasets/Model inputs - CellGemma.md",
+          "row": "whole note",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "DS04-045 known issue: predicts responses on the cell lines it was fine-tuned on, so rare-disease tissue is out of distribution; the output is a ranked gene list, not a diagnosis."
+      ],
+      "unverified": [
+        "UNVERIFIED: hosted availability through Google AI Studio (A2 section 1; the card says no inference provider deploys it).",
+        "UNVERIFIED: the verbatim prompt preamble (A2 says it must be reproduced verbatim; the text is not in the plan files read).",
+        "UNVERIFIED: whether the Gemma 4 licence covers weights (L02B-032)."
+      ]
+    },
+    {
+      "id": "alphagenome2_api",
+      "name": "AlphaGenome 2 API and Atlas (keyed)",
+      "kind": "keyed_api",
+      "primary_task": "Non-coding and coding variant effect; Atlas of precomputed scores (A2 section 1)",
+      "access_route": "Keyed programmatic API (Python and REST), not a web portal; the Atlas holds precomputed variant scores; the Antigravity skills are a client of the same API (A2 section 1; L02B-008).",
+      "authentication": {
+        "kind": "api_key",
+        "note": "An API key the user creates under their own account; the key is never the platform's. Key-sharing rules are not stated on the FAQ read (L02B-008); SL06 section 4.9: own key only."
+      },
+      "quota": {
+        "state": "not_published",
+        "text": "\"Query rates vary with demand\"; Atlas allows higher rates than live prediction. No published numbers.",
+        "source": {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, AlphaGenome 2 row, rate limit column",
+          "date_read": "2026-12-23"
+        },
+        "note": "L02B-008: the rates were not seen on the FAQ page read, so they are UNVERIFIED there; A2 section 2.1: design for back-off, not a budget."
+      },
+      "licence": {
+        "name": "AlphaGenome API terms (text unreadable); FAQ summary: non-commercial research use only; separate Output Terms (A2 section 1)",
+        "class": "NONCOMMERCIAL_ONLY",
+        "commercial_use": "NEEDS_LICENCE",
+        "cost": "FREE_ACADEMIC",
+        "note": "DS02-022 classes the API and Atlas as NONCOMMERCIAL_ONLY, FREE_ACADEMIC, NEEDS_LICENCE; the commercial route is Google Cloud (L02B-008)."
+      },
+      "may_call": {
+        "value": "conditional",
+        "reason": "A2 section 1: No on the free API unless the operator is itself a non-commercial organisation. SL06 section 4.9: own key only, attested, free credits; off when billing is on and off for a commercial operator. The API terms text could not be read (L02B-008), so a person must read it before any call."
+      },
+      "output_restrictions": [
+        "Outputs must not train ML models and must not drive clinical decisions (FAQ; L02B-008; A2 section 2.1).",
+        "Direct API outputs and Atlas scores are for non-commercial research use only (L02B-008).",
+        "Whether stored outputs may be shown to other users is UNVERIFIED (DS02 AlphaGenome note)."
+      ],
+      "gating": {
+        "kind": "none",
+        "text": "No gate beyond the user's own key; the gated weights are a separate entry (alphagenome2_weights)."
+      },
+      "platform_steps": [
+        {
+          "step": "4",
+          "source": {
+            "file": "plan/datasets/DS02_register.tsv",
+            "row": "DS02-022",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed: S04 non-coding and splicing evidence; HF01 sub-step 4b (non-coding and splice-variant interpretation) is the likely fit (UNVERIFIED)"
+        },
+        {
+          "step": "6",
+          "source": {
+            "file": "plan/datasets/DS02_register.tsv",
+            "row": "DS02-022",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed: S06 regulatory effect"
+        }
+      ],
+      "platform_steps_note": "DS02-022 names stage specs S04 and S06; A2 section 4 stage 5 is the fork between this route and the Cloud route.",
+      "rules": [
+        {
+          "rule": "nc_org_only",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-008",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 3, B4",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/stages/SL06 - Identity accounts and metering.md",
+              "row": "section 4.9",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Free API for non-commercial organisations only; a company is excluded even for unpaid research.",
+          "params": {}
+        },
+        {
+          "rule": "byok_required",
+          "basis": [
+            {
+              "file": "plan/stages/SL06 - Identity accounts and metering.md",
+              "row": "section 4.9",
+              "date_read": "2026-12-23",
+              "note": "NO_HOST: the user's own key, never the platform's"
+            },
+            {
+              "file": "vault/Datasets/Model inputs - AlphaGenome.md",
+              "row": "How the platform should use it",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Each researcher supplies their own key; the platform must not pool keys or serve one key to many users.",
+          "params": {
+            "provider": "alphagenome"
+          }
+        },
+        {
+          "rule": "terms_review",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-008",
+              "date_read": "2026-12-23",
+              "note": "terms text unreadable"
+            },
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-007",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "The API terms text returned nothing to the reader, so wording on storage, sharing and key use is unverified.",
+          "params": {
+            "terms": "alphagenome_api_terms"
+          }
+        },
+        {
+          "rule": "no_ml_training_on_output",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-008",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Outputs must not train ML models.",
+          "params": {}
+        },
+        {
+          "rule": "no_clinical",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-008",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Outputs must not drive clinical decisions.",
+          "params": {}
+        }
+      ],
+      "obligations": [
+        "Label every stored output non-commercial and keep it out of any training set; show no clinical statement (DS02 AlphaGenome note).",
+        "Query the Atlas first (higher allowance), then fall back to live prediction with back-off (DS02 AlphaGenome note; A2 section 2.1).",
+        "Never pool keys or serve one key to many users (DS02 AlphaGenome note; SL06 section 4.9)."
+      ],
+      "taint": [
+        "non_commercial_only",
+        "no_ml_training",
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "provider_model_id",
+        "note": "The files read name no model or version string for the API route (UNVERIFIED). Record the version the response reports; never a floating label."
+      },
+      "adapter": "alphagenome",
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, AlphaGenome 2 row",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.1",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B4",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-008",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS02_register.tsv",
+          "row": "DS02-022",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "vault/Datasets/Model inputs - AlphaGenome.md",
+          "row": "whole note",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/stages/SL06 - Identity accounts and metering.md",
+          "row": "section 4.9",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "A2 section 1 lists the matrix correction: AlphaGenome 2 is a keyed API plus gated weights, not a web portal.",
+        "Whether a credit-charging university service counts as non-commercial is an owner decision (S06-D1, L02B-007)."
+      ],
+      "unverified": [
+        "UNVERIFIED: the reference genome assembly (not stated in the text DS02 read).",
+        "UNVERIFIED: request quotas and rate limits (no numbers are published).",
+        "UNVERIFIED: the API terms text, including key-sharing rules and storage of outputs.",
+        "UNVERIFIED: an AlphaGenome 2 method citation (A2 section 2.1)."
+      ]
+    },
+    {
+      "id": "alphagenome2_weights",
+      "name": "AlphaGenome 2 gated weights (Kaggle or Hugging Face)",
+      "kind": "open_weights",
+      "primary_task": "Self-hosted non-coding and coding variant effect prediction (A2 section 2.1)",
+      "access_route": "Gated weights on Kaggle and the Hugging Face Hub after accepting the non-commercial model terms (processed immediately; an organisation or affiliation field is required); software Apache-2.0 (A2 section 2.1; L02B-007).",
+      "hub_repos": [
+        "google/alphagenome-all-folds",
+        "google/alphagenome-fold-0",
+        "google/alphagenome-fold-1",
+        "google/alphagenome-fold-2",
+        "google/alphagenome-fold-3"
+      ],
+      "authentication": {
+        "kind": "hf_token_gated",
+        "note": "A Hub or Kaggle account whose owner accepts the gate in person (DS02 AlphaGenome note: gated automatically, licence tag other)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted weights: nobody meters them."
+      },
+      "licence": {
+        "name": "Software Apache-2.0; documentation CC-BY-4.0; other materials CC-BY-NC-4.0; weights under the AlphaGenome model terms (L02B-007)",
+        "class": "NONCOMMERCIAL_ONLY",
+        "commercial_use": "NO",
+        "cost": "FREE_ACADEMIC",
+        "note": "Restricted to non-commercial use by non-commercial organisations (L02B-007, HF model page). No DS04 or DS02 row covers the weights."
+      },
+      "may_call": {
+        "value": "conditional",
+        "reason": "A2 section 4 stage 5: for a non-commercial operator the self-hosted gated weights are the second route. L02B-007 rates it a BLOCKER for a charged tier or commercial operator; redistribution or hosting for others is not stated on the page read and the full terms text is unreadable."
+      },
+      "output_restrictions": [
+        "Distillation or training on outputs is governed by the model terms; derivatives inherit the terms (L02B-007).",
+        "Fine-tuned derivatives inherit the restriction, and models trained on AlphaGenome outputs are themselves bound (A2 section 2.1)."
+      ],
+      "gating": {
+        "kind": "terms_acceptance",
+        "text": "Acceptance of the non-commercial model terms is required before download, and the owner accepts personally (L02B-007; DS02 AlphaGenome note: DS02 accepted no terms)."
+      },
+      "platform_steps": [
+        {
+          "step": "4",
+          "source": {
+            "file": "plan/datasets/DS02_register.tsv",
+            "row": "DS02-022",
+            "date_read": "2026-12-23"
+          },
+          "note": "same stage as the API route"
+        },
+        {
+          "step": "6",
+          "source": {
+            "file": "plan/datasets/DS02_register.tsv",
+            "row": "DS02-022",
+            "date_read": "2026-12-23"
+          },
+          "note": "same stage as the API route"
+        }
+      ],
+      "platform_steps_note": "A2 section 4 stage 5: both routes sit behind one interface because the operator's status may change.",
+      "rules": [
+        {
+          "rule": "nc_org_only",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-007",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 3, B4",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Non-commercial organisations only; self-hosting does not lift it.",
+          "params": {}
+        },
+        {
+          "rule": "gate_owner_accept",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-007",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "vault/Datasets/Model inputs - AlphaGenome.md",
+              "row": "How the platform should use it",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "The owner accepts the model terms personally.",
+          "params": {}
+        },
+        {
+          "rule": "terms_review",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-007",
+              "date_read": "2026-12-23",
+              "note": "full terms text unreadable; hosting for others not stated"
+            }
+          ],
+          "text": "Whether running the weights as a service for other researchers is allowed is not stated on the page read.",
+          "params": {
+            "terms": "alphagenome_model_terms"
+          }
+        },
+        {
+          "rule": "no_ml_training_on_output",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-007",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 2.1",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Models trained on outputs are bound by the terms.",
+          "params": {}
+        }
+      ],
+      "obligations": [
+        "Accept the gate in the owner's own account; the platform never accepts it (L02B-007)."
+      ],
+      "taint": [
+        "non_commercial_only",
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-007",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.1",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 5",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "vault/Datasets/Model inputs - AlphaGenome.md",
+          "row": "Terms table",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS02_register.tsv",
+          "row": "DS02-022",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "Hub repository ids are as the DS02 AlphaGenome note lists them; DS02 did not accept the gate or read the cards."
+      ],
+      "unverified": [
+        "UNVERIFIED: terms wording on hosting for others and on storing outputs (the terms pages returned no text, L02B-007)."
+      ]
+    },
+    {
+      "id": "alphagenome2_maas",
+      "name": "AlphaGenome 2 on Google Cloud (MaaS preview and self-deployed)",
+      "kind": "keyed_api",
+      "primary_task": "The paid commercial route to AlphaGenome 2 (A2 section 2.1, section 4 stage 5)",
+      "access_route": "Managed model on Google Cloud, preview, serverless, region us-central1, model id publishers/google/models/alphagenome2-maas, billed per 'Science Token'; a self-deployed variant (alphagenome2-001) is billed as a per-GPU-hour model-licence fee plus compute (A2 section 2.1).",
+      "authentication": {
+        "kind": "cloud_credentials",
+        "note": "A Google Cloud project with billing (A2 section 2.1: Gemini Enterprise Agent Platform, renamed from Vertex AI in April 2026)."
+      },
+      "quota": {
+        "state": "not_published",
+        "note": "The files read give the billing units only; no price and no quota (A2 section 2.1). Unknown stays unknown."
+      },
+      "licence": {
+        "name": "Google Cloud preview terms for the managed model (not read)",
+        "class": "UNKNOWN",
+        "commercial_use": "UNKNOWN",
+        "cost": "PAID",
+        "note": "A2 section 1 and L02B-008 name this as the commercial route; no plan file reads its terms."
+      },
+      "may_call": {
+        "value": "UNVERIFIED",
+        "reason": "A2 B4 and SL06 section 4.9 name this as the commercial route, but no plan file read its terms, so whether a hosted platform may call it for end users is UNVERIFIED."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "unverified",
+        "text": "Cloud preview access conditions were not read."
+      },
+      "platform_steps": [
+        {
+          "step": "4",
+          "source": {
+            "file": "plan/A2_model_api_inventory.md",
+            "row": "section 4, stage 5",
+            "date_read": "2026-12-23"
+          },
+          "note": "commercial-operator branch of the fork"
+        },
+        {
+          "step": "6",
+          "source": {
+            "file": "plan/A2_model_api_inventory.md",
+            "row": "section 4, stage 5",
+            "date_read": "2026-12-23"
+          },
+          "note": "commercial-operator branch of the fork"
+        }
+      ],
+      "platform_steps_note": "A2 section 4 stage 5 numbers the call graph, not the platform Steps; the Step ids follow the AlphaGenome API entry (UNVERIFIED mapping).",
+      "rules": [
+        {
+          "rule": "terms_review",
+          "basis": [
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 2.1",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-008",
+              "date_read": "2026-12-23",
+              "note": "commercial route named, terms not read"
+            }
+          ],
+          "text": "The Cloud terms were not read anywhere in the plan files.",
+          "params": {
+            "terms": "google_cloud_alphagenome2_terms"
+          }
+        }
+      ],
+      "obligations": [
+        "Budget per Science Token only after a price is read: no price is on record (A2 section 2.1)."
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "provider_model_id",
+        "note": "The model id is known (A2 section 2.1) but names no version, and a preview model can change (UNVERIFIED): record the version the response reports."
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.1",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B4",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 5",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-008",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/stages/SL06 - Identity accounts and metering.md",
+          "row": "section 4.9",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: price per Science Token and per GPU-hour, quotas, and the terms of the preview."
+      ]
+    },
+    {
+      "id": "alphafold_server",
+      "name": "AlphaFold Server (web UI, AlphaFold 3 for non-commercial research)",
+      "kind": "web_ui_only",
+      "primary_task": "Protein, nucleic-acid and ligand complexes (A2 section 1)",
+      "access_route": "Web UI only; no public API found (A2 section 1; A13 section C). The platform may prepare a job input and link out; the researcher submits it in their own account (A13 section C; OD-022 default a).",
+      "authentication": {
+        "kind": "web_account",
+        "note": "A Google account (A2 section 1); the sign-in method is UNVERIFIED in the primary text (DS02 AlphaFold Server note)."
+      },
+      "quota": {
+        "state": "unverified",
+        "text": "30 jobs/day/user; 5,000 tokens/job; resets midnight BST",
+        "source": {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, AlphaFold Server row, rate limit column",
+          "date_read": "2026-12-23"
+        },
+        "note": "A2 sources this to an EMBL-EBI course page (secondary); L02B-018 and DS02 C13 mark it UNVERIFIED; A13 C01: three 2026 papers repeat both numbers, terms still unread."
+      },
+      "licence": {
+        "name": "AlphaFold Server Terms of Service (not retrieved, L02B-018) with the AlphaFold 3 Output Terms of Use (last modified 2024-11-09)",
+        "class": "NONCOMMERCIAL_ONLY",
+        "commercial_use": "NO",
+        "cost": "FREE_ACADEMIC",
+        "note": "The DeepMind page offers free access for non-commercial research (L02B-018)."
+      },
+      "may_call": {
+        "value": "no",
+        "reason": "A2 section 1: No, because there is no API at all (a platform could only drive the web UI with a user's own Google credentials, which is an account-sharing problem). A2 adds a docking and screening ban attributed to the Output Terms; L02B-017 finds no such clause, so that reason is UNVERIFIED and the platform keeps a conservative taint because the server terms are unread (DS02 C13)."
+      },
+      "output_restrictions": [
+        "Output must not be shared with any commercial organisation except by scientific publication, open-source release or journalism; no healthcare decisions; no training or distillation of similar models; conspicuous notice of the Output Terms and citation of Abramson et al. 2024 (L02B-017).",
+        "Outputs may not feed docking or screening tools: stated by A2 section 1 and section 4 stage 7; the Output Terms read contain no such clause (L02B-017). Kept as a fail-closed taint because the server terms are unread (DS02 C13).",
+        "Caching or re-serving outputs to users at commercial organisations would breach the sharing rule as read (L02B-017); OD-022 default (a) is to accept no results."
+      ],
+      "gating": {
+        "kind": "terms_acceptance",
+        "text": "The researcher accepts the provider's terms in their own account; the platform never logs in, never submits and never automates a terms or consent screen (A13 section C; DS02 AlphaFold Server note)."
+      },
+      "platform_steps": [
+        {
+          "step": "10",
+          "source": {
+            "file": "vault/Datasets/Model inputs - AlphaFold Server.md",
+            "row": "How the platform should use it",
+            "date_read": "2026-12-23"
+          },
+          "note": "S10 keeps the server outside the call graph as a link-out; A2 section 4 stage 6: manual link-out only"
+        }
+      ],
+      "platform_steps_note": "Hand-off only. Taint no_docking_screening keeps the output away from Step 12 and its sub-steps.",
+      "rules": [
+        {
+          "rule": "hand_off_only",
+          "basis": [
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 1 matrix, AlphaFold Server row",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A13_platform_sources_review.md",
+              "row": "section C, consequences 1 and 5",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/tracker/owner_decisions.tsv",
+              "row": "OD-022",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "No API: the platform may prepare an input and link out; it never runs a job and never accepts or caches a result (OD-022 default a).",
+          "params": {}
+        },
+        {
+          "rule": "nc_org_only",
+          "basis": [
+            {
+              "file": "plan/A13_platform_sources_review.md",
+              "row": "section C, consequence 3",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-018",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "The hand-off needs a non-commercial attestation per user (nc_attestation_required) and refuses users at commercial organisations.",
+          "params": {}
+        },
+        {
+          "rule": "no_cache_output",
+          "basis": [
+            {
+              "file": "plan/tracker/owner_decisions.tsv",
+              "row": "OD-022",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-017",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 3, B7",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Results are never cached or shared (OD-022 default a).",
+          "params": {}
+        },
+        {
+          "rule": "no_docking_feed",
+          "basis": [
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 1 matrix, AlphaFold Server row",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 4, stage 7",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/datasets/DS02_corrections.tsv",
+              "row": "C13",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Outputs must not feed docking or screening (fail closed; the Output Terms read have no such clause, so the reason is the unread server terms).",
+          "params": {
+            "blocked_steps": [
+              "12"
+            ]
+          }
+        },
+        {
+          "rule": "no_ml_training_on_output",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-017",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "No training or distillation of similar models on outputs.",
+          "params": {}
+        }
+      ],
+      "obligations": [
+        "Show the terms banner and the hand-off steps; the sequence leaves the platform for Google when the researcher submits it (A13 section C, consequence 5).",
+        "Never offer pooling or queueing across people: quotas are per person (A13 section C, consequence 4).",
+        "Cite Abramson et al. 2024 and show the Output Terms notice wherever a result is shown (L02B-017), if OD-022 ever moves off default (a)."
+      ],
+      "taint": [
+        "non_commercial_only",
+        "no_docking_screening",
+        "not_cacheable",
+        "no_ml_training"
+      ],
+      "revision": {
+        "policy": "unverified",
+        "note": "The AlphaFold 3 version behind the Server is not stated in the text read (DS02 AlphaFold Server note, UNVERIFIED)."
+      },
+      "adapter": "alphafold_server",
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, AlphaFold Server row",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.1",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B5 and B7",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-017",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-018",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS02_corrections.tsv",
+          "row": "C13",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS02_corrections.tsv",
+          "row": "C20",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "vault/Datasets/Model inputs - AlphaFold Server.md",
+          "row": "whole note",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A13_platform_sources_review.md",
+          "row": "section C",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/tracker/owner_decisions.tsv",
+          "row": "OD-022",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "Evidence conflict kept on record: A2 states no API, 30 jobs a day, 5,000 tokens a job and a docking ban; L02B-017, L02B-018 and DS02 C13 find the docking clause absent from the Output Terms and the limits resting on a secondary page.",
+        "DS02 C20: the provider's job-format README documents an optional unpaired alignment, custom templates and a template switch, contrary to A2."
+      ],
+      "unverified": [
+        "UNVERIFIED: the Server terms of service (robots-blocked), quotas, sign-in method and how a job file is submitted.",
+        "UNVERIFIED: that outputs may not feed docking or screening (carried as a taint, not as a read clause)."
+      ]
+    },
+    {
+      "id": "alphafold3_weights",
+      "name": "AlphaFold 3 model parameters (weights)",
+      "kind": "open_weights",
+      "primary_task": "Self-hosted AlphaFold 3 structure prediction (A2 section 2.1)",
+      "access_route": "Weights granted by Google on request to one individual or an authorised representative of a non-commercial organisation; the README lists a direct download and says parameters count only if received directly from Google (L02B-016).",
+      "authentication": {
+        "kind": "unverified",
+        "note": "The precise current request and approval mechanism is UNVERIFIED (A2 section 2.1; L02B-016 plan comparison)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted weights."
+      },
+      "licence": {
+        "name": "AlphaFold 3 Model Parameters Terms of Use plus Prohibited Use Policy (both last modified 2024-11-09)",
+        "class": "NONCOMMERCIAL_ONLY",
+        "commercial_use": "NO",
+        "cost": "FREE_ACADEMIC",
+        "note": "The Apache-2.0 source code is a separate row (L02B-015)."
+      },
+      "may_call": {
+        "value": "no",
+        "reason": "L02B-016 BLOCKER: parameters may be shared only inside the requesting organisation, so serving other labs from one copy is barred. SL06 section 4.9: never a platform stage; owner-only local use if the vehicle agrees. ENG01 section 12 lists it as a hard exclusion."
+      },
+      "output_restrictions": [
+        "No training of similar models; no use for decisions about healthcare or other individual rights; no sharing of assets with commercial organisations except by publication, open source or journalism (L02B-016, L02B-017).",
+        "Output is theoretical modelling only, not validated for clinical use (L02B-016)."
+      ],
+      "gating": {
+        "kind": "access_request",
+        "text": "Granted by Google to a non-commercial organisation on request; parameters are Google Confidential Information (L02B-016)."
+      },
+      "platform_steps": [],
+      "platform_steps_note": "Never a platform stage (SL06 section 4.9).",
+      "rules": [
+        {
+          "rule": "blocked_as_backend",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-016",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/stages/SL06 - Identity accounts and metering.md",
+              "row": "section 4.9",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/eng/ENG01_engineering_blueprint.md",
+              "row": "section 12, hard exclusions",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Parameters may not be shared outside the requesting organisation; the platform never serves them.",
+          "params": {
+            "owner_own_use": "needs_human"
+          }
+        },
+        {
+          "rule": "nc_org_only",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-016",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Use by, or on behalf of, non-commercial organisations only.",
+          "params": {}
+        },
+        {
+          "rule": "no_cache_output",
+          "basis": [
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 3, B7",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-017",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "A shared cache of AF3-derived structures inherits the Output Terms.",
+          "params": {}
+        },
+        {
+          "rule": "no_docking_feed",
+          "basis": [
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 1",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/datasets/DS02_corrections.tsv",
+              "row": "C13",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Fail closed on docking and screening feeds (see alphafold_server).",
+          "params": {
+            "blocked_steps": [
+              "12"
+            ]
+          }
+        },
+        {
+          "rule": "no_ml_training_on_output",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-016",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "No training or distillation of similar models on outputs.",
+          "params": {}
+        }
+      ],
+      "taint": [
+        "non_commercial_only",
+        "no_docking_screening",
+        "not_cacheable",
+        "no_ml_training"
+      ],
+      "revision": {
+        "policy": "unverified",
+        "note": "Weights files are named by A2 section 2.1 but no version or hash is given (UNVERIFIED)."
+      },
+      "evidence": [
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-016",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-017",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.1",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B6 and B7",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/stages/SL06 - Identity accounts and metering.md",
+          "row": "section 4.9",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/eng/ENG01_engineering_blueprint.md",
+          "row": "section 12",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: the current request and approval mechanism for the weights."
+      ]
+    },
+    {
+      "id": "medgemma2",
+      "name": "MedGemma 2 (26B A4B MoE, E4B, E4B LiteRT)",
+      "kind": "open_weights",
+      "primary_task": "Clinical text, 2D imaging, FHIR, audio; tool calling; grounded citations (A2 section 1). Here: suggestions a human or a rule checks (DS02 MedGemma note)",
+      "access_route": "Open weights on the Hugging Face Hub (gated=auto) and Google Cloud Model Garden; community runtimes Ollama, llama.cpp, MLX and Unsloth (A2 section 1; DS04-050, DS04-051).",
+      "hub_repos": [
+        "google/medgemma-2-26B-A4B-it",
+        "google/medgemma-2-E4B-it",
+        "litert-community/medgemma-2-e4b-it-litert-lm"
+      ],
+      "authentication": {
+        "kind": "hf_token_gated",
+        "note": "A Hugging Face account whose owner accepts the terms in the Hub UI (gated=auto), and a Google Cloud project for Model Garden (A2 section 1; DS04-050, DS04-051)."
+      },
+      "quota": {
+        "state": "stated",
+        "text": "None self-hosted",
+        "source": {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, MedGemma 2 row, rate limit column",
+          "date_read": "2026-12-23"
+        }
+      },
+      "licence": {
+        "name": "Hub licence tag other; governed by the HAI-DEF Terms of Use (last modified 2024-11-15) and Prohibited Use Policy; code Apache-2.0 (L02B-034, L02B-035)",
+        "class": "RESTRICTED_DUA",
+        "commercial_use": "UNKNOWN",
+        "cost": "FREE_REGISTRATION",
+        "note": "A2 section 1 corrects the owner's 'Open weights': HAI-DEF is bespoke and not Apache 2.0 and not the Gemma licence. The terms page is silent on commercial use; the FAQ answers yes to its commercial-products question (L02B-034)."
+      },
+      "may_call": {
+        "value": "conditional",
+        "reason": "A2 section 1: Yes, with conditions. HAI-DEF counts API or web access as permitted Distribution, but the platform passes the restrictions on, indemnifies Google, and medical-device framing is barred (L02B-034)."
+      },
+      "output_restrictions": [
+        "Not clinical-grade (L02B-035); clinical use is outside the platform scope (DS04-050).",
+        "No use that could make Google a medical-device manufacturer; the policy bars automated decisions affecting individual rights or well-being (healthcare listed), unlicensed practice and misleading expertise claims (L02B-034).",
+        "Google claims no ownership of original outputs; operator and users are solely responsible (L02B-034)."
+      ],
+      "gating": {
+        "kind": "hub_gate_auto",
+        "text": "gated=auto: access follows once the signed-in owner accepts the terms in the Hub UI; each downloader accepts per account (DS04-050; L02B-034). Acceptance and the indemnity position are the owner's decisions (OD-039 option b)."
+      },
+      "platform_steps": [
+        {
+          "step": "1",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-050",
+            "date_read": "2026-12-23"
+          },
+          "note": "candidate HPO terms from free text (step 1a); DS02 MedGemma note"
+        },
+        {
+          "step": "5",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-050",
+            "date_read": "2026-12-23"
+          },
+          "note": "literature evidence summaries"
+        },
+        {
+          "step": "8",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-050",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "15",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-050",
+            "date_read": "2026-12-23"
+          },
+          "note": "drafting report text"
+        }
+      ],
+      "platform_steps_note": "OD-039 default (a) uses Apache-2.0 models only for Step 1a; MedGemma enters only after the owner accepts the terms and decides the indemnity position.",
+      "hardware_hint": {
+        "text": "26B MoE (about 4B active) on a single 80 GB+ GPU; E4B for lighter tiers; E4B litertlm 4-bit build for devices with 12 GB+ (A2 section 2.2).",
+        "source": {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.2",
+          "date_read": "2026-12-23"
+        }
+      },
+      "rules": [
+        {
+          "rule": "gate_owner_accept",
+          "basis": [
+            {
+              "file": "plan/datasets/DS04_register.tsv",
+              "row": "DS04-050",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/datasets/DS04_register.tsv",
+              "row": "DS04-051",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-034",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "The owner accepts the Hub gate in person.",
+          "params": {}
+        },
+        {
+          "rule": "hai_def_flow_down",
+          "basis": [
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 1 matrix, MedGemma 2 row",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-034",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/tracker/owner_decisions.tsv",
+              "row": "OD-039",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Hosting is Distribution: restrictions pass on, the owner decides the indemnity position, and medical-device framing is barred.",
+          "params": {
+            "decision": "od_039_hai_def_terms_and_indemnity"
+          }
+        },
+        {
+          "rule": "per_user_terms",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-034",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Each end user accepts the passed-on HAI-DEF restrictions before use.",
+          "params": {
+            "terms": "hai_def_flow_down"
+          }
+        },
+        {
+          "rule": "no_clinical",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-035",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 3, B9",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Not clinical-grade; research prioritisation only.",
+          "params": {}
+        }
+      ],
+      "obligations": [
+        "Pass on the HAI-DEF use restrictions and a copy of the agreement to every user: hosting via API or web access counts as Distribution (L02B-034).",
+        "Record the repository revision, the date and the terms date with each output (DS02 MedGemma note).",
+        "Validate every suggested HPO term against the ontology and flag it as model-generated (DS02 MedGemma note)."
+      ],
+      "taint": [
+        "research_use_only",
+        "hai_def_flow_down"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "adapter": "medgemma",
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, MedGemma 2 row",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.2",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-034",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-035",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-050",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-051",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/tracker/owner_decisions.tsv",
+          "row": "OD-039",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "vault/Datasets/Model inputs - MedGemma.md",
+          "row": "whole note",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "Repository id spelling: A2 writes lower case (google/medgemma-2-26b-a4b-it); DS04 and A6 record google/medgemma-2-26B-A4B-it as the Hub returned it.",
+        "S01 excluded MedGemma because its terms were unreadable; L02B-034 shows they are readable, so that reason is stale and the remaining blocker is the owner's decision (DS02 MedGemma note)."
+      ],
+      "unverified": [
+        "UNVERIFIED: the model cards (gated), prompt format and context length (DS02 MedGemma note).",
+        "UNVERIFIED: Model Garden terms and prices.",
+        "UNVERIFIED: the litert-community repository id, spelled as A2 gives it."
+      ]
+    },
+    {
+      "id": "txgemma",
+      "name": "TxGemma (2B, 9B, 27B; predict and chat)",
+      "kind": "open_weights",
+      "primary_task": "Therapeutic property prediction across 66 TDC tasks (A2 section 2.2); research hints, not safety conclusions (DS04-053)",
+      "access_route": "Open weights on the Hugging Face Hub (gated=auto) and Google Cloud Model Garden (A2 section 2.2; DS04-053).",
+      "hub_repos": [
+        "google/txgemma-2b-predict",
+        "google/txgemma-9b-predict"
+      ],
+      "authentication": {
+        "kind": "hf_token_gated",
+        "note": "A Hugging Face account whose owner accepts the terms in the Hub UI (DS04-053)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted weights."
+      },
+      "licence": {
+        "name": "Hub tag other; gated; governed by the HAI-DEF terms (L02B-036)",
+        "class": "RESTRICTED_DUA",
+        "commercial_use": "UNKNOWN",
+        "cost": "FREE_REGISTRATION",
+        "note": "Commercial use: see the HAI-DEF row (L02B-036)."
+      },
+      "may_call": {
+        "value": "conditional",
+        "reason": "Same HAI-DEF conditions as MedGemma 2 (A2 section 2.2; L02B-036): hosting is Distribution, the restrictions pass on and the owner decides the indemnity position."
+      },
+      "output_restrictions": [
+        "See the HAI-DEF row (L02B-036).",
+        "A2's clinical-trial approval prediction is proposed out of scope by owner decision OD-076 default (a)."
+      ],
+      "gating": {
+        "kind": "hub_gate_auto",
+        "text": "gated=auto, owner accepts in the Hub UI (DS04-053)."
+      },
+      "platform_steps": [
+        {
+          "step": "14",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-053",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "12",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-053",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        }
+      ],
+      "hardware_hint": {
+        "text": "TxGemma 27B-predict self-hosted under HAI-DEF (A2 section 4, stage 9); 2B and 9B fit ZeroGPU large, 27B needs xlarge (A6 section 9).",
+        "source": {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 9",
+          "date_read": "2026-12-23"
+        }
+      },
+      "rules": [
+        {
+          "rule": "gate_owner_accept",
+          "basis": [
+            {
+              "file": "plan/datasets/DS04_register.tsv",
+              "row": "DS04-053",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-036",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "The owner accepts the Hub gate in person.",
+          "params": {}
+        },
+        {
+          "rule": "hai_def_flow_down",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-034",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-036",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/tracker/owner_decisions.tsv",
+              "row": "OD-039",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "As MedGemma 2: Distribution, flow-down, indemnity decision, no device framing.",
+          "params": {
+            "decision": "od_039_hai_def_terms_and_indemnity"
+          }
+        },
+        {
+          "rule": "per_user_terms",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-034",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Each end user accepts the passed-on HAI-DEF restrictions before use.",
+          "params": {
+            "terms": "hai_def_flow_down"
+          }
+        },
+        {
+          "rule": "no_clinical",
+          "basis": [
+            {
+              "file": "plan/datasets/DS04_register.tsv",
+              "row": "DS04-053",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Property predictions are research hints, not safety conclusions.",
+          "params": {}
+        }
+      ],
+      "taint": [
+        "research_use_only",
+        "hai_def_flow_down"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.2",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 9",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-036",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-053",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/tracker/owner_decisions.tsv",
+          "row": "OD-076",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: Hub repository ids other than the two listed (A6 section 9 names the 27B and chat variants)."
+      ]
+    },
+    {
+      "id": "antigravity_science_skills",
+      "name": "Antigravity (Science) skills pack (google-deepmind/science-skills)",
+      "kind": "plugin",
+      "primary_task": "Agent skill definitions for genomics, structural biology and literature search (A2 section 2.4); 40 skill folders (DS02 Antigravity note)",
+      "access_route": "Open-source SKILL.md definitions with optional scripts and references, installed through the Antigravity Science plugin or portably with the npx skills command (A2 section 2.4). 'Science' is a plugin inside Antigravity, not an edition (A2 section 1).",
+      "authentication": {
+        "kind": "none",
+        "note": "The pack needs no account itself; each skill calls a live public service, and the AlphaGenome skills need the user's own API key (A2 section 2.4; DS02 Antigravity note)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "The pack has no quota of its own; each skill inherits the limits of the service it calls (the ClinVar script uses NCBI's 3 and 10 requests per second, DS02 Antigravity note)."
+      },
+      "licence": {
+        "name": "Software Apache-2.0; other materials CC BY 4.0; third-party data terms in the pack's licence table (A2 section 2.4)",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "The README says it is not an official Google product; the skill code licences permit commercial use (DS02 Antigravity note)."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "The skill definitions are Apache 2.0 and not locked to Antigravity: the platform can adopt them for its own agents without touching the prohibited inference path (A2 section 2.4, section 4 stage 11). The pack is adopted, not called; each skill's own backend is gated by its own entry."
+      },
+      "output_restrictions": [
+        "Third-party data terms of each skill's target apply (DS02 Antigravity note)."
+      ],
+      "gating": {
+        "kind": "none",
+        "text": "None for the open pack."
+      },
+      "platform_steps": [],
+      "platform_steps_note": "Agent layer (A2 section 4, stage 11); no platform Step is tied to it in the files read.",
+      "rules": [],
+      "obligations": [
+        "Pin the pack version for any experiment: tagged releases exist (v1.2.0 on 2026-09-08, v1.2.4 on 2026-10-09, v1.3.1 on 2026-10-23); the head commit of 2026-11-10 is labelled v1.4.0 (DS02 Antigravity note).",
+        "Four skills (alignment, sequence similarity, PubMed, ClinVar) read an e-mail address from the environment; never set it to a personal address (DS02 Antigravity note).",
+        "Every skill calls a live service, so answers are current, not dated: they cannot answer 'as of date D' (DS02 Antigravity note).",
+        "Never put patient data into Antigravity: interactions may be reviewed by people (DS02 Antigravity note; L02B-062)."
+      ],
+      "taint": [
+        "attribution_required"
+      ],
+      "revision": {
+        "policy": "release_tag",
+        "note": "Pin a tagged release and its commit; the tags named in DS02's note are listed under obligations. No tag is pinned here because choosing one is a decision for the integration step."
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, Antigravity row",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.4",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 11",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "vault/Datasets/Model inputs - Antigravity Science.md",
+          "row": "whole note",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "A2 section 1 matrix correction: 'Free academic access program' was not found, and 'Science' is a plugin, not an edition."
+      ],
+      "unverified": [
+        "UNVERIFIED: whether the pack runs in a Colab runtime (UNTESTED, DS02 Antigravity note).",
+        "UNVERIFIED: per-skill rate limits beyond the ClinVar constants."
+      ]
+    },
+    {
+      "id": "antigravity_runtime",
+      "name": "Google Antigravity (IDE, CLI and SDK runtime)",
+      "kind": "hosted_gateway",
+      "primary_task": "Agentic coding environment, not a bioinformatics product (A2 section 1)",
+      "access_route": "Desktop IDE, CLI and SDK on a Google account (Free, AI Plus, Pro, Ultra); a Science plugin wraps the open-source skills pack (A2 section 1, section 2.4).",
+      "authentication": {
+        "kind": "web_account",
+        "note": "A Google account on one of the plans; BYOK and custom organisational tiers are not supported (A2 section 2.4)."
+      },
+      "quota": {
+        "state": "not_published",
+        "text": "Weekly quota + 5-hourly refresh on paid plans; no published numbers",
+        "source": {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, Antigravity row, rate limit column",
+          "date_read": "2026-12-23"
+        },
+        "note": "A2 section 2.4: Free and AI Plus get a quota refreshed weekly; AI Pro refreshes every five hours up to a weekly limit."
+      },
+      "licence": {
+        "name": "Google Antigravity Additional Terms of Service; plans under terms derived from Google's Terms of Service (L02B-062)",
+        "class": "RESTRICTED_DUA",
+        "commercial_use": "UNKNOWN",
+        "cost": "FREE_REGISTRATION",
+        "note": "Commercial use is not stated; no academic programme was found (L02B-062)."
+      },
+      "may_call": {
+        "value": "no",
+        "reason": "A2 section 1: No. The terms bar using Antigravity credentials outside the official runtime, repurposing the harness as a raw model proxy (inference proxying) and sharing, pooling or reselling entitlements across users (L02B-062). ENG01 section 12 lists it as a hard exclusion."
+      },
+      "output_restrictions": [
+        "Interactions may be used to improve Google products and reviewed by humans (L02B-062)."
+      ],
+      "gating": {
+        "kind": "none",
+        "text": "Plan sign-in only."
+      },
+      "platform_steps": [],
+      "platform_steps_note": "A2 section 4 stage 12: 'Never Antigravity'. It is the owner's own development aid, not a runtime part of the platform (DS02 Antigravity note).",
+      "rules": [
+        {
+          "rule": "blocked_as_backend",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-062",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 3, B2",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/eng/ENG01_engineering_blueprint.md",
+              "row": "section 12, hard exclusions",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "No inference proxying, no credentials outside the official runtime, no pooled or shared entitlements.",
+          "params": {
+            "owner_own_use": "allow_without_patient_data"
+          }
+        }
+      ],
+      "obligations": [
+        "Keep Antigravity for the owner's own development, with no patient data (A2 section 3, B2; DS02 Antigravity note)."
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "unverified",
+        "note": "A hosted IDE: the files read name no model revision, and DS02 did not identify the Gemini model the agent uses (UNVERIFIED)."
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 1 matrix, Antigravity row",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.4",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B2",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-062",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/eng/ENG01_engineering_blueprint.md",
+          "row": "section 12",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "Unmodified harness may be wrapped through supported interfaces (headless CLI, agent client protocol); that does not make it a platform backend (L02B-062; A2 section 2.4)."
+      ],
+      "unverified": [
+        "UNVERIFIED: the terms text itself (carried through a page summariser), the plans, quotas and prices (DS02 Antigravity note)."
+      ]
+    },
+    {
+      "id": "alphamissense_v3",
+      "name": "AlphaMissense precomputed predictions (Zenodo v3 record)",
+      "kind": "precomputed_table",
+      "primary_task": "Missense pathogenicity predictions for human transcripts and isoforms (A2 section 2.1)",
+      "access_route": "Downloaded files from the Zenodo v3 record or the provider's storage bucket, usable with Ensembl VEP and its AlphaMissense plug-in; no API, no key (A2 section 2.1; DS02-020; L02B-001).",
+      "authentication": {
+        "kind": "none",
+        "note": "Open download, no account (L02B-001)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "A local table: no API, no key, no quota (A2 section 2.1)."
+      },
+      "licence": {
+        "name": "Predictions CC BY 4.0 (v3); code Apache-2.0; the superseded v1 record is CC BY-NC-SA 4.0 (L02B-001)",
+        "class": "OPEN_CC_BY",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "Always name the version: Zenodo v3 record 10813168 is CC BY 4.0, the v1 record 8208688 is NC-SA (DS02 C04)."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "A2 section 4 stage 3: ship the CC BY 4.0 table locally; fully commercial, offline and citable. The platform looks values up in its own copy; nothing is called."
+      },
+      "output_restrictions": [
+        "README: not validated or approved for any clinical use; CC BY needs attribution (L02B-001)."
+      ],
+      "gating": {
+        "kind": "none",
+        "text": "None."
+      },
+      "platform_steps": [
+        {
+          "step": "4",
+          "source": {
+            "file": "plan/datasets/DS02_register.tsv",
+            "row": "DS02-020",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed: S04 in-silico ensemble"
+        },
+        {
+          "step": "3",
+          "source": {
+            "file": "plan/A2_model_api_inventory.md",
+            "row": "section 4, stage 3",
+            "date_read": "2026-12-23"
+          },
+          "note": "variant annotation with Ensembl VEP"
+        }
+      ],
+      "platform_steps_note": "A2 section 4 stage 3 is the call-graph number for annotation; DS02-020 names stage spec S04.",
+      "rules": [
+        {
+          "rule": "no_clinical",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-001",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Not validated or approved for any clinical use.",
+          "params": {}
+        }
+      ],
+      "obligations": [
+        "Cite the Zenodo version downloaded and the CC BY 4.0 attribution (L02B-001).",
+        "Never ingest the Hub mirror katielink/dm_alphamissense: it holds gene-level means only and the stale NC-SA tag (DS02-021 REJECTED; DS02 C04)."
+      ],
+      "taint": [
+        "attribution_required",
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "dataset_version",
+        "note": "The v3 Zenodo record is the one read (L02B-001); the date and file checksum are recorded at download.",
+        "pinned": "Zenodo record 10813168 (v3)"
+      },
+      "adapter": "alphamissense",
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.1",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 3",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-001",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS02_register.tsv",
+          "row": "DS02-020",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS02_register.tsv",
+          "row": "DS02-021",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS02_corrections.tsv",
+          "row": "C04",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "The GitHub repository was archived on 2025-05-16 and Zenodo calls it not an officially supported Google product (L02B-001)."
+      ],
+      "unverified": [
+        "UNVERIFIED: the provider's table column names and score range (not in the files read); the adapter uses its own field names."
+      ]
+    },
+    {
+      "id": "boltz2",
+      "name": "Boltz-2 (self-hosted weights)",
+      "kind": "open_weights",
+      "primary_task": "Complex structure and an IC50-like affinity ranking in one call (A2 section 2.5, section 4 stage 6)",
+      "access_route": "Open weights on the Hub (boltz-community/boltz-2) and code on GitHub, self-hosted on a GPU (DS04-061; L02B-021).",
+      "hub_repos": [
+        "boltz-community/boltz-2"
+      ],
+      "authentication": {
+        "kind": "none",
+        "note": "Public repository, not gated, no token (DS04-061)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "MIT (code, model and Hub tag)",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "DS04-061 reads the MIT tag only on a 24-byte card; L02B-021 reads the GitHub licence."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "MIT, self-hosted, no hosted-service restriction (L02B-021; A2 section 4 stage 6: the default structure model because AlphaFold Server output may not feed docking)."
+      },
+      "output_restrictions": [
+        "Affinity predictions are estimates (DS04-061); OD-076 default (a) keeps Boltz-2 affinity only as a flagged tier."
+      ],
+      "gating": {
+        "kind": "none",
+        "text": "Not gated."
+      },
+      "platform_steps": [
+        {
+          "step": "10",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-061",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "12",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-061",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column; HF01 step 12: Boltz-2 on an L4 or similar"
+        }
+      ],
+      "hardware_hint": {
+        "text": "A GPU worker, 'Boltz-2 on an L4 or similar' (HF01 snapshot step 12, from S12 section 9).",
+        "source": {
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/data/registry_snapshot.json, step 12",
+          "date_read": "2026-12-23"
+        }
+      },
+      "rules": [],
+      "obligations": [
+        "The use_msa_server option calls a public ColabFold server whose privacy terms are not stated; sending patient-derived sequences there is a separate decision (L02B-020, L02B-021)."
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.5",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 6",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-021",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-061",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/data/registry_snapshot.json, step 12",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: the licence of the weights beyond the MIT tag (a 24-byte card, DS04-061)."
+      ]
+    },
+    {
+      "id": "boltz2_nvidia_nim",
+      "name": "Boltz-2 on an NVIDIA hosted trial endpoint",
+      "kind": "hosted_gateway",
+      "primary_task": "Hosted Boltz-2 prediction through NVIDIA's trial service (L02B-022)",
+      "access_route": "NVIDIA hosted trial endpoint and model card; only one of twelve BioNeMo models now shows a hosted endpoint (A2 section 2.5); availability is in flux (UNVERIFIED).",
+      "authentication": {
+        "kind": "unverified",
+        "note": "Not stated on the page read (L02B-022)."
+      },
+      "quota": {
+        "state": "unverified",
+        "note": "Rate limits and credit conditions are not on the page read (L02B-022)."
+      },
+      "licence": {
+        "name": "NVIDIA Open Model Agreement (Apache-2.0 and MIT listed as additional information); trial service under NVIDIA API Trial Service Terms of Use (not read)",
+        "class": "UNKNOWN",
+        "commercial_use": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "note": "The model card says ready for commercial or non-commercial use; the hosted trial terms are unread (L02B-022)."
+      },
+      "may_call": {
+        "value": "UNVERIFIED",
+        "reason": "Whether the hosted trial may serve an application's users in production is UNVERIFIED: NVIDIA declined to clarify (A2 section 2.5, B11). Architect against self-hosted containers."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "unverified",
+        "text": "Not stated."
+      },
+      "platform_steps": [],
+      "rules": [
+        {
+          "rule": "terms_review",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-022",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 3, B11",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "The hosted trial terms were not read.",
+          "params": {
+            "terms": "nvidia_api_trial_terms"
+          }
+        }
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "unverified",
+        "note": "No version is stated for the hosted model (UNVERIFIED)."
+      },
+      "evidence": [
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-022",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.5",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B11",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: hosted availability per model, terms, rate limits."
+      ]
+    },
+    {
+      "id": "diffdock_l",
+      "name": "DiffDock and DiffDock-L (self-hosted)",
+      "kind": "open_weights",
+      "primary_task": "Molecular docking (A2 section 4, stage 7)",
+      "access_route": "Code and weights from the project's repository, self-hosted; the repository runs DiffDock-L by default (L02B-025). No canonical Hub repository exists: the Hub hits are mirrors (A6 section 9).",
+      "authentication": {
+        "kind": "none",
+        "note": "No account (L02B-025)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "MIT (code and weights)",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "L02B-025."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "MIT, self-hosted (L02B-025; A2 section 4 stage 7). Compounds and screening are the compound agents' scope; this layer only records capability."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "none",
+        "text": "None."
+      },
+      "platform_steps": [],
+      "platform_steps_note": "A2 section 4 stage 7 (call-graph number); no platform Step is named for it in the files read (UNVERIFIED mapping).",
+      "rules": [],
+      "obligations": [
+        "Out of scope for this layer's adapters: no drug-design output is produced here."
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "release_tag",
+        "note": "The repository revision is pinned at download; no tag or commit is in the files read (UNVERIFIED)."
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 7",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-025",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9, not verified",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: the licence of third-party Hub mirrors (A6 section 9)."
+      ]
+    },
+    {
+      "id": "diffdock_nvidia_nim",
+      "name": "DiffDock on an NVIDIA hosted NIM endpoint",
+      "kind": "hosted_gateway",
+      "primary_task": "Hosted docking endpoint (A2 section 2.5)",
+      "access_route": "NVIDIA hosted endpoint advertised on the model page with a bearer API key; the model catalogue labels it download-only, so the two conflict (A2 section 2.5).",
+      "authentication": {
+        "kind": "api_key",
+        "note": "A bearer API key issued by NVIDIA (A2 section 2.5)."
+      },
+      "quota": {
+        "state": "unverified",
+        "note": "Hosted API terms and limits are not stated on the page read (L02B-026)."
+      },
+      "licence": {
+        "name": "NVIDIA Open Model License; MIT listed as additional information (L02B-026)",
+        "class": "UNKNOWN",
+        "commercial_use": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "note": "The card says ready for commercial and non-commercial use; the hosted API terms are not stated (L02B-026)."
+      },
+      "may_call": {
+        "value": "UNVERIFIED",
+        "reason": "Hosted NIM availability is in flux and its terms are unread (A2 section 2.5, B11; L02B-026)."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "unverified",
+        "text": "Not stated."
+      },
+      "platform_steps": [],
+      "rules": [
+        {
+          "rule": "terms_review",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-026",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 3, B11",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Hosted API terms not stated on the page read.",
+          "params": {
+            "terms": "nvidia_hosted_nim_terms"
+          }
+        }
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "unverified",
+        "note": "No version is stated (UNVERIFIED)."
+      },
+      "evidence": [
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-026",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.5",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B11",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: hosted availability, terms and limits."
+      ]
+    },
+    {
+      "id": "openfold3",
+      "name": "OpenFold3 (preview weights)",
+      "kind": "open_weights",
+      "primary_task": "Structure prediction (A2 section 4 stage 6 names OpenFold2 as the alternative; L02B-019 reads OpenFold3)",
+      "access_route": "Open weights on the Hub (OpenFold/OpenFold3, gated=auto) and code, self-hosted (A6 section 9; L02B-019).",
+      "hub_repos": [
+        "OpenFold/OpenFold3"
+      ],
+      "authentication": {
+        "kind": "hf_token_gated",
+        "note": "Log in, agree to share Hub account information and answer short questions; access is then automatic (L02B-019)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "Apache-2.0 (code and the OpenFold3-preview model)",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE_REGISTRATION",
+        "note": "The page asks users who cite OpenFold to cite AlphaFold 3 too (L02B-019)."
+      },
+      "may_call": {
+        "value": "conditional",
+        "reason": "Apache-2.0 and commercial use allowed, but the Hub gate must be accepted by the owner personally (L02B-019: a per-account human decision, not accepted)."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "hub_gate_auto",
+        "text": "gated=auto; the owner logs in, shares account information and answers short questions (L02B-019)."
+      },
+      "platform_steps": [
+        {
+          "step": "10",
+          "source": {
+            "file": "plan/A2_model_api_inventory.md",
+            "row": "section 4, stage 6",
+            "date_read": "2026-12-23"
+          },
+          "note": "structure; the OpenFold alternative to Boltz-2"
+        }
+      ],
+      "platform_steps_note": "A2 names OpenFold2; L02B-019 and A6 section 9 read OpenFold3: the disagreement is kept (S10 text is stale per the L02B report).",
+      "rules": [
+        {
+          "rule": "gate_owner_accept",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-019",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A6_huggingface_backend.md",
+              "row": "section 9",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "The owner accepts the Hub gate in person.",
+          "params": {}
+        }
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 6",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-019",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "Research preview (Docker tag 0.4 shown, L02B-019)."
+      ],
+      "unverified": [
+        "UNVERIFIED: whether A2's OpenFold2 and the preview OpenFold3 are the same line of work."
+      ]
+    },
+    {
+      "id": "esm2_650m",
+      "name": "ESM-2 650M (biohub/esm2_t33_650M_UR50D)",
+      "kind": "open_weights",
+      "primary_task": "Protein language model embeddings and masked-LM variant scoring (A6 section 9; DS04-054)",
+      "access_route": "Public Hub repository, no token; live on hf-inference at read time (DS04-054). The Hub namespace is now biohub/ (L02B-010).",
+      "hub_repos": [
+        "biohub/esm2_t33_650M_UR50D"
+      ],
+      "authentication": {
+        "kind": "none",
+        "note": "Public repository, no token (DS04-054)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted or hf-inference."
+      },
+      "licence": {
+        "name": "MIT (weights tag; code MIT)",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "L02B-010; DS04-054."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "MIT, not gated (DS04-054; L02B-010 verdict OPEN)."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "none",
+        "text": "Not gated."
+      },
+      "platform_steps": [
+        {
+          "step": "4",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-054",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "6",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-054",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "10",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-054",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        }
+      ],
+      "rules": [],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-054",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-010",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "The ESM GitHub repository was archived by its owner on 2026-11-20 (L02B-010). Sequence only; long sequences need chunking (DS04-054)."
+      ],
+      "unverified": []
+    },
+    {
+      "id": "esmfold_v1",
+      "name": "ESMFold v1 (biohub/esmfold_v1)",
+      "kind": "open_weights",
+      "primary_task": "Single-sequence structure prediction (A6 section 9; DS04-059)",
+      "access_route": "Public Hub repository, no token; a ZeroGPU Space is possible; ESMFold2 (biohub/ESMFold2, MIT tag, custom code) is a separate repository (DS04-059, DS04-060; L02B-012).",
+      "hub_repos": [
+        "biohub/esmfold_v1"
+      ],
+      "authentication": {
+        "kind": "none",
+        "note": "Public repository, no token (DS04-059)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "MIT (Hub tag)",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "L02B-012; DS04-059."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "MIT, not gated (L02B-012 verdict OPEN). The hosted ESM Atlas site is a separate, UNVERIFIED service (L02B-014): do not assume a free hosted endpoint."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "none",
+        "text": "Not gated."
+      },
+      "platform_steps": [
+        {
+          "step": "10",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-059",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        }
+      ],
+      "hardware_hint": {
+        "text": "GPU strongly advised (DS04-059); structure_predict fallback on ZeroGPU large (HF01 snapshot step 10, from S10 section 9).",
+        "source": {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-059",
+          "date_read": "2026-12-23"
+        }
+      },
+      "rules": [],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-059",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-060",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-012",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-014",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "Accuracy is lower than alignment-based methods on orphan proteins (DS04-059)."
+      ],
+      "unverified": [
+        "UNVERIFIED: terms of the hosted ESMFold API and ESM Atlas site (L02B-014)."
+      ]
+    },
+    {
+      "id": "esmc_300m",
+      "name": "ESM C 300M (biohub/ESMC-300M)",
+      "kind": "open_weights",
+      "primary_task": "Protein language model embeddings (DS04-056)",
+      "access_route": "Public Hub repository, no token, custom code to review before running (DS04-056). A6 section 9 spells the id biohub/esmc-300m-2024-12.",
+      "hub_repos": [
+        "biohub/ESMC-300M"
+      ],
+      "authentication": {
+        "kind": "none",
+        "note": "Public repository, no token (DS04-056)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "MIT plus other: the card lists both and its licence link points to a third-party notice (DS04-056)",
+        "class": "UNKNOWN",
+        "commercial_use": "UNKNOWN",
+        "cost": "FREE",
+        "note": "DS04-056 leaves the dual tag unresolved (CANDIDATE); L02B-011 rates it OPEN (Biohub/esm LICENSE.md is MIT) but did not read the 600M and 6B cards."
+      },
+      "may_call": {
+        "value": "UNVERIFIED",
+        "reason": "The dual licence tag is unresolved and the acceptable-use policy is unread (DS04-056), although L02B-011 reads the repository licence as MIT."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "none",
+        "text": "Not gated; custom code (trust_remote_code) must be reviewed first (DS04-056)."
+      },
+      "platform_steps": [
+        {
+          "step": "4",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-056",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "6",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-056",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "10",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-056",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "terms_review",
+          "basis": [
+            {
+              "file": "plan/datasets/DS04_register.tsv",
+              "row": "DS04-056",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-011",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Dual licence tag unresolved; acceptable-use policy unread.",
+          "params": {
+            "terms": "biohub_esmc_licence"
+          }
+        }
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-056",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-011",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "Disagreement kept on record: DS04-056 CANDIDATE (licence unresolved) against L02B-011 OPEN."
+      ],
+      "unverified": [
+        "UNVERIFIED: the licence of the 600M and 6B cards (L02B-011); the acceptable-use policy."
+      ]
+    },
+    {
+      "id": "sapbert",
+      "name": "SapBERT (cambridgeltl/SapBERT-from-PubMedBERT-fulltext)",
+      "kind": "open_weights",
+      "primary_task": "Entity-linking embeddings for phenotype terms (A6 section 9; DS04-069)",
+      "access_route": "Public Hub repository, no token; live on hf-inference at read time (DS04-069; A6 section 9).",
+      "hub_repos": [
+        "cambridgeltl/SapBERT-from-PubMedBERT-fulltext"
+      ],
+      "authentication": {
+        "kind": "none",
+        "note": "Public repository, no token (DS04-069)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted or hf-inference (provider limits are a separate entry)."
+      },
+      "licence": {
+        "name": "Apache-2.0 (Hub metadata)",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "DS04-069."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "Apache-2.0, not gated (DS04-069)."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "none",
+        "text": "Not gated."
+      },
+      "platform_steps": [
+        {
+          "step": "1",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-069",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column; HF01 step 1: SapBERT on a GPU worker"
+        },
+        {
+          "step": "5",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-069",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        }
+      ],
+      "rules": [],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-069",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "Training used UMLS synonym pairs (DS04-069)."
+      ],
+      "unverified": [
+        "UNVERIFIED: whether UMLS terms reach the weights (DS04-069)."
+      ]
+    },
+    {
+      "id": "pubmedbert_embeddings",
+      "name": "PubMedBERT base embeddings (NeuML/pubmedbert-base-embeddings)",
+      "kind": "open_weights",
+      "primary_task": "Sentence embeddings for literature retrieval (A6 section 9; DS04-070)",
+      "access_route": "Public Hub repository, no token; live on hf-inference at read time (DS04-070).",
+      "hub_repos": [
+        "NeuML/pubmedbert-base-embeddings"
+      ],
+      "authentication": {
+        "kind": "none",
+        "note": "Public repository, no token (DS04-070)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted or hf-inference."
+      },
+      "licence": {
+        "name": "Apache-2.0 (Hub metadata); the base model microsoft BiomedBERT is MIT",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "DS04-070."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "Apache-2.0, not gated (DS04-070)."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "none",
+        "text": "Not gated."
+      },
+      "platform_steps": [
+        {
+          "step": "1",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-070",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column (also the literature layer)"
+        }
+      ],
+      "rules": [],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-070",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: the fine-tuning data (not read, DS04-070)."
+      ]
+    },
+    {
+      "id": "geneformer",
+      "name": "Geneformer (ctheodoris/Geneformer)",
+      "kind": "open_weights",
+      "primary_task": "Single-cell expression transformer (A6 section 9; DS04-047)",
+      "access_route": "Public Hub repository, no token; variants V1-10M, V2-104M, V2-316M in subfolders; live on hf-inference at read time (DS04-047).",
+      "hub_repos": [
+        "ctheodoris/Geneformer"
+      ],
+      "authentication": {
+        "kind": "none",
+        "note": "Public repository, no token (DS04-047)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted or hf-inference."
+      },
+      "licence": {
+        "name": "Apache-2.0",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "DS04-047; L02B-029 agrees."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "Apache-2.0, not gated (DS04-047; L02B-029 verdict OPEN)."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "none",
+        "text": "Not gated."
+      },
+      "platform_steps": [
+        {
+          "step": "7",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-047",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "13",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-047",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        }
+      ],
+      "rules": [],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-047",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-029",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "Needs rank-value tokenised input from the project's own pipeline (DS04-047)."
+      ],
+      "unverified": []
+    },
+    {
+      "id": "scgpt",
+      "name": "scGPT (tdc/scGPT copy)",
+      "kind": "open_weights",
+      "primary_task": "Single-cell embeddings (A6 section 9; DS04-048)",
+      "access_route": "Public Hub repository, no token (DS04-048); the original checkpoints sit on Google Drive with no licence statement (L02B-030).",
+      "hub_repos": [
+        "tdc/scGPT"
+      ],
+      "authentication": {
+        "kind": "none",
+        "note": "Public repository, no token (DS04-048)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "MIT (code; Hub copy tagged mit)",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "DS04-048; L02B-030 agrees for the TDC copy."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "MIT-tagged TDC copy, not gated (DS04-048; L02B-030 verdict OPEN)."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "none",
+        "text": "Not gated."
+      },
+      "platform_steps": [
+        {
+          "step": "7",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-048",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "13",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-048",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        }
+      ],
+      "rules": [],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-048",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-030",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "Repackaged third-party checkpoint (base model apliko/scGPT); provenance beyond the tags was not read (DS04-048)."
+      ],
+      "unverified": [
+        "UNVERIFIED: the licence of the original Google Drive checkpoints (L02B-030)."
+      ]
+    },
+    {
+      "id": "borzoi",
+      "name": "Borzoi replicate 0 (johahi/borzoi-replicate-0, PyTorch port)",
+      "kind": "open_weights",
+      "primary_task": "Sequence-to-track regulatory prediction; the open fallback to AlphaGenome (A2 section 4 stage 5; A6 section 9)",
+      "access_route": "Public Hub repository, no token (DS04-067).",
+      "hub_repos": [
+        "johahi/borzoi-replicate-0"
+      ],
+      "authentication": {
+        "kind": "none",
+        "note": "Public repository, no token (DS04-067)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "CC BY 4.0 (Hub tag)",
+        "class": "OPEN_CC_BY",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "DS04-067; L02B-053 reads it as attribution only."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "CC BY 4.0, not gated (DS04-067; L02B-053 verdict ATTRIBUTION). Attribution is an obligation, not a bar."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "none",
+        "text": "Not gated."
+      },
+      "platform_steps": [
+        {
+          "step": "3",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-067",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "4",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-067",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "6",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-067",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column; HF01 step 6: Borzoi runs as a t2_gpu stage on ZeroGPU or an HF Job"
+        }
+      ],
+      "rules": [],
+      "obligations": [
+        "Attribute the model under CC BY 4.0 (L02B-053)."
+      ],
+      "taint": [
+        "attribution_required",
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-067",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-053",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 5",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "notes": [
+        "Community port with a minimal card that does not name the original authors or the conversion method (DS04-067)."
+      ],
+      "unverified": []
+    },
+    {
+      "id": "spliceai2",
+      "name": "SpliceAI2 (illumina-ai/SpliceAI2, gated weights)",
+      "kind": "open_weights",
+      "primary_task": "Splice-site prediction (A6 section 9)",
+      "access_route": "Gated weights on the Hub (gated=auto) under the SpliceAI2 Model Terms of Use (last updated 2026-10-08); self-hosted by an approved non-commercial organisation, no third-party access (L02B-005).",
+      "hub_repos": [
+        "illumina-ai/SpliceAI2"
+      ],
+      "authentication": {
+        "kind": "hf_token_gated",
+        "note": "A Hub account whose owner accepts the gate in person (L02B-005: not accepted)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "SpliceAI2 Model Terms of Use (Hub tag spliceai2-model-terms-of-use; last updated 2026-10-08)",
+        "class": "NONCOMMERCIAL_ONLY",
+        "commercial_use": "NO",
+        "cost": "FREE_ACADEMIC",
+        "note": "Commercial use is defined to include publicly available tools that rely on the model or its output, bundling with products and paid services (L02B-005)."
+      },
+      "may_call": {
+        "value": "no",
+        "reason": "L02B-005 BLOCKER: any public tool relying on the model counts as commercial use, redistribution and third-party access are barred, and a hosted multi-user feature falls under the barred uses. SL06 section 4.9: SpliceAI2 off."
+      },
+      "output_restrictions": [
+        "Research use only, not diagnostics; no training of competing models (L02B-005)."
+      ],
+      "gating": {
+        "kind": "hub_gate_auto",
+        "text": "gated=auto: the owner accepts the terms in the Hub UI; not accepted (L02B-005)."
+      },
+      "platform_steps": [],
+      "platform_steps_note": "Off in every profile (SL06 section 4.9).",
+      "rules": [
+        {
+          "rule": "blocked_as_backend",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-005",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/stages/SL06 - Identity accounts and metering.md",
+              "row": "section 4.9",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "A hosted multi-user feature falls under the barred uses.",
+          "params": {
+            "owner_own_use": "needs_human"
+          }
+        },
+        {
+          "rule": "nc_org_only",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-005",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Use by, or on behalf of, non-commercial organisations only.",
+          "params": {}
+        },
+        {
+          "rule": "gate_owner_accept",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-005",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Acceptance of the gate is a per-account human decision.",
+          "params": {}
+        }
+      ],
+      "taint": [
+        "non_commercial_only",
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-005",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 9",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/stages/SL06 - Identity accounts and metering.md",
+          "row": "section 4.9",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: the terms were read from public landing text only (L02B-005)."
+      ]
+    },
+    {
+      "id": "spliceai_v1",
+      "name": "SpliceAI v1 (public GitHub release and precomputed scores)",
+      "kind": "open_weights",
+      "primary_task": "Splice-effect prediction and precomputed scores (L02B-004)",
+      "access_route": "Self-hosted code and models, plus precomputed score files; the public repository was archived on 2026-04-20 (L02B-004).",
+      "authentication": {
+        "kind": "none",
+        "note": "No account (L02B-004)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "Code PolyForm Strict License 1.0.0; models CC BY-NC 4.0; precomputed scores free for academic and not-for-profit use (L02B-004)",
+        "class": "NONCOMMERCIAL_ONLY",
+        "commercial_use": "NO",
+        "cost": "FREE_ACADEMIC",
+        "note": "A commercial licence comes from Illumina (L02B-004)."
+      },
+      "may_call": {
+        "value": "conditional",
+        "reason": "SL06 section 4.9: SpliceAI is non-commercial and allowed only for attested non-commercial users. PolyForm Strict withholds the rights to modify and distribute the code, so modified or repackaged builds (a container image) are not covered (L02B-004); a person must read that against the platform's packaging."
+      },
+      "output_restrictions": [
+        "Not stated in the files read (L02B-004)."
+      ],
+      "gating": {
+        "kind": "none",
+        "text": "No gate; the licence limits who may use it."
+      },
+      "platform_steps": [],
+      "rules": [
+        {
+          "rule": "nc_org_only",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-004",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/stages/SL06 - Identity accounts and metering.md",
+              "row": "section 4.9",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Models CC BY-NC 4.0; scores for academic and not-for-profit use.",
+          "params": {}
+        },
+        {
+          "rule": "terms_review",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-004",
+              "date_read": "2026-12-23",
+              "note": "PolyForm Strict withholds modify and distribute rights"
+            }
+          ],
+          "text": "Whether the platform's packaging is covered by the code licence is unread.",
+          "params": {
+            "terms": "polyform_strict_spliceai"
+          }
+        }
+      ],
+      "taint": [
+        "non_commercial_only",
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "release_tag",
+        "note": "No release tag or commit is in the files read (UNVERIFIED)."
+      },
+      "evidence": [
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-004",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/stages/SL06 - Identity accounts and metering.md",
+          "row": "section 4.9",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: output restrictions (not stated in the files read)."
+      ]
+    },
+    {
+      "id": "deepvariant",
+      "name": "DeepVariant r1.10",
+      "kind": "open_weights",
+      "primary_task": "Germline variant calling from BAM or CRAM (A2 section 2.2)",
+      "access_route": "Docker image or source build, self-hosted; Docker on Cloud Batch is the plan (A2 section 4 stage 4).",
+      "authentication": {
+        "kind": "none",
+        "note": "No account (A2 section 2.2)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "BSD-3-Clause",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "A2 section 2.2: fully self-hostable with no hosted-service restriction; no L02B row covers it."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "A2 section 4 stage 4: no licence friction; only the non-clinical disclaimers need surfacing."
+      },
+      "output_restrictions": [
+        "Not a medical device; not intended for clinical use of any kind, including diagnosis or prognosis (A2 section 2.2)."
+      ],
+      "gating": {
+        "kind": "none",
+        "text": "None."
+      },
+      "platform_steps": [],
+      "platform_steps_note": "A2 section 4 stage 4 (call-graph number); the platform Step is not named in the files read (UNVERIFIED mapping).",
+      "rules": [
+        {
+          "rule": "no_clinical",
+          "basis": [
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 2.2",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Disclaimer: not intended for clinical use.",
+          "params": {}
+        }
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "release_tag",
+        "note": "A2 names release r1.10; the exact tag and image digest are pinned at download.",
+        "pinned": "r1.10"
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.2",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 4",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: no L02B or DS row re-reads the licence (A2 only)."
+      ]
+    },
+    {
+      "id": "deepsomatic",
+      "name": "DeepSomatic r1.10",
+      "kind": "open_weights",
+      "primary_task": "Somatic variant calling, tumour-normal and tumour-only (A2 section 2.2)",
+      "access_route": "Separate repository from DeepVariant; run_deepsomatic on Illumina, PacBio and ONT data, self-hosted (A2 section 2.2).",
+      "authentication": {
+        "kind": "none",
+        "note": "No account (A2 section 2.2)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "BSD-3-Clause",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "A2 section 2.2; no L02B row covers it."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "A2 section 4 stage 4: no licence friction; only the non-clinical disclaimers need surfacing."
+      },
+      "output_restrictions": [
+        "Not a medical device; not intended for clinical use of any kind, including diagnosis or prognosis (A2 section 2.2)."
+      ],
+      "gating": {
+        "kind": "none",
+        "text": "None."
+      },
+      "platform_steps": [],
+      "rules": [
+        {
+          "rule": "no_clinical",
+          "basis": [
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 2.2",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Disclaimer: not intended for clinical use.",
+          "params": {}
+        }
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "release_tag",
+        "note": "A2 names release r1.10; the exact tag and image digest are pinned at download.",
+        "pinned": "r1.10"
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.2",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 4",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: no L02B or DS row re-reads the licence (A2 only)."
+      ]
+    },
+    {
+      "id": "gemini_api",
+      "name": "Gemini API (paid tier)",
+      "kind": "keyed_api",
+      "primary_task": "Orchestration and text generation for the platform's agent layer (A2 section 4, stage 12)",
+      "access_route": "Hosted API on a platform-owned Google Cloud project with paid billing (A2 section 4, stage 0 and stage 12).",
+      "authentication": {
+        "kind": "api_key",
+        "note": "A key of the platform-owned paid project; credentials are for own use and must stay confidential (L02B-061)."
+      },
+      "quota": {
+        "state": "unverified",
+        "text": "Tier 1 spend limit of $10 per rolling 10 minutes (free tier N/A); requests per day reset at midnight Pacific; limits apply per project, not per API key",
+        "source": {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.3, Gemini API paragraph",
+          "date_read": "2026-12-23"
+        },
+        "note": "A2: the free-tier RPM, TPM and RPD figures are UNVERIFIED because the rate-limits page does not tabulate them."
+      },
+      "licence": {
+        "name": "Gemini API Additional Terms of Service (effective 2026-03-23) with the Google APIs Terms of Service (L02B-060, L02B-061)",
+        "class": "RESTRICTED_DUA",
+        "commercial_use": "YES",
+        "cost": "PAID",
+        "note": "Business use is through paid services; unpaid-service data is used to improve products with human review (L02B-060)."
+      },
+      "may_call": {
+        "value": "conditional",
+        "reason": "A2 B8 and L02B-060: patient-derived text needs the paid tier from day one, and API clients serving users in the EEA, Switzerland or the UK may use paid services only. Clinical practice, medical advice and automatic bypass of human confirmation are barred."
+      },
+      "output_restrictions": [
+        "Not for clinical practice or medical advice; no automatic bypass of human-confirmation requests (L02B-060).",
+        "18+ only; clients directed at under-18s are barred (L02B-060)."
+      ],
+      "gating": {
+        "kind": "none",
+        "text": "No gate; the paid tier is an operator setting."
+      },
+      "platform_steps": [],
+      "platform_steps_note": "Orchestration layer (A2 section 4 stage 12); SF6 section 4.4 puts it behind the model gateway.",
+      "rules": [
+        {
+          "rule": "paid_tier_required",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-060",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 3, B8",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Patient-derived text and EEA, Swiss or UK users need paid services.",
+          "params": {}
+        },
+        {
+          "rule": "no_clinical",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-060",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 3, B9",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Not for clinical practice or medical advice.",
+          "params": {}
+        }
+      ],
+      "obligations": [
+        "Keep a human-confirmation step: never bypass it automatically (L02B-060).",
+        "Credentials are for own use: never share or sublicense the key (L02B-061)."
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "provider_model_id",
+        "note": "The files read name no Gemini model id for the platform's use; pin the exact model id and never a floating alias (UNVERIFIED)."
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.3",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B8 and B9",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 4, stage 12",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-060",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-061",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: free-tier request and token limits (A2 section 2.3)."
+      ]
+    },
+    {
+      "id": "hf_inference_providers",
+      "name": "Hugging Face Inference Providers",
+      "kind": "hosted_gateway",
+      "primary_task": "Serverless routed access to open models; mostly CPU work on hf-inference: embeddings, text ranking, classification (A6 section 1)",
+      "access_route": "An OpenAI-compatible router over 200+ hosted models, authenticated with a fine-grained Hub token; organisation billing through the bill_to parameter (A2 section 2.5; A6 section 1).",
+      "authentication": {
+        "kind": "hf_token",
+        "note": "A fine-grained Hub token with the permission to call Inference Providers (A2 section 2.5)."
+      },
+      "quota": {
+        "state": "not_published",
+        "text": "Pro: $2.00/month credits usable across all HF compute; beyond that, provider rates passed through",
+        "source": {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 1 capability table, Inference Providers row, Price column",
+          "date_read": "2026-12-23"
+        },
+        "note": "A2 section 2.5: the docs publish no SLA or rate limits."
+      },
+      "licence": {
+        "name": "Hugging Face Terms of Service (effective 2022-09-15); Supplemental Terms for specific services not read (L02B-054)",
+        "class": "UNKNOWN",
+        "commercial_use": "UNKNOWN",
+        "cost": "PAID",
+        "note": "Free accounts get no credits and must buy or upgrade (A2 section 2.5)."
+      },
+      "may_call": {
+        "value": "UNVERIFIED",
+        "reason": "Whether serving the platform's own end users is permitted is not stated on the pricing page (A2 section 2.5); the bill_to mechanism implies it is the intended pattern but the Supplemental Terms are unread (L02B-054)."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "none",
+        "text": "None."
+      },
+      "platform_steps": [],
+      "rules": [
+        {
+          "rule": "terms_review",
+          "basis": [
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 2.5",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-054",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Serving own end users and the Supplemental Terms are unread.",
+          "params": {
+            "terms": "hf_supplemental_terms"
+          }
+        }
+      ],
+      "obligations": [
+        "Bill the platform's organisation, never a personal token (A2 section 2.5)."
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "provider_model_id",
+        "note": "Each routed model has its own revision; pin it per call (UNVERIFIED for the router itself)."
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.5",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 1",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 7",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-054",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: whether serving own end users is permitted; the Supplemental Terms."
+      ]
+    },
+    {
+      "id": "hf_zerogpu",
+      "name": "Hugging Face ZeroGPU Spaces",
+      "kind": "hosted_gateway",
+      "primary_task": "On-demand GPU behind a Gradio app that is also a REST or gradio_client API (A6 section 1); a demo surface, not a backend (A2 B10)",
+      "access_route": "A Gradio Space on shared RTX Pro 6000 Blackwell GPUs; sizes large (half card, 48 GB, 1x quota) and xlarge (full card, 96 GB, 2x); default call 60 s (HF01 HF_MAPPING statement 9).",
+      "authentication": {
+        "kind": "hf_token",
+        "note": "The caller's own Hub token: calls consume the caller's quota; unauthenticated calls share a pool with stricter limits (L02B-056)."
+      },
+      "quota": {
+        "state": "stated",
+        "text": "Daily quota: unauthenticated 2 minutes, free account 5 minutes, PRO 40 minutes (extensible), Team member 40, Enterprise member 60; extension credits $1 per 10 minutes for PRO, Team and Enterprise",
+        "source": {
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/docs/HF_MAPPING.md, statement 10",
+          "date_read": "2026-12-23"
+        },
+        "note": "A2 section 2.5 and A6 section 1 give the same figures; the quota is charged to the caller, not the owner."
+      },
+      "licence": {
+        "name": "Hugging Face Terms of Service plus product docs; no ZeroGPU-specific terms found (L02B-056)",
+        "class": "UNKNOWN",
+        "commercial_use": "UNKNOWN",
+        "cost": "FREE_REGISTRATION",
+        "note": "Supplemental Terms unread (L02B-054)."
+      },
+      "may_call": {
+        "value": "conditional",
+        "reason": "A2 B10: unfit as serving infrastructure (quota, 60 s default, Gradio only), fine as a demo. Authenticated calls consume the caller's own quota (L02B-056), so a call is possible only with the end user's own token, and the Supplemental Terms are unread."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "none",
+        "text": "None; the account tier sets the quota."
+      },
+      "platform_steps": [
+        {
+          "step": "6",
+          "source": {
+            "file": "plan/ops/HF01_compute_skeleton.zip",
+            "row": "genoarch-compute/data/registry_snapshot.json, step 6",
+            "date_read": "2026-12-23"
+          },
+          "note": "Borzoi runs as a t2_gpu stage on ZeroGPU or an HF Job"
+        },
+        {
+          "step": "10",
+          "source": {
+            "file": "plan/ops/HF01_compute_skeleton.zip",
+            "row": "genoarch-compute/data/registry_snapshot.json, step 10",
+            "date_read": "2026-12-23"
+          },
+          "note": "structure_predict (fallback) on ZeroGPU large"
+        }
+      ],
+      "hardware_hint": {
+        "text": "ZeroGPU large (48 GB) or xlarge (96 GB) on an RTX Pro 6000 Blackwell.",
+        "source": {
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/docs/HF_MAPPING.md, statement 9",
+          "date_read": "2026-12-23"
+        }
+      },
+      "rules": [
+        {
+          "rule": "byok_required",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-056",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A6_huggingface_backend.md",
+              "row": "section 1, ZeroGPU row",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "The quota is charged to the caller: calls use the end user's own Hub token.",
+          "params": {
+            "provider": "huggingface"
+          }
+        },
+        {
+          "rule": "terms_review",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-054",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-056",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "No ZeroGPU-specific terms found; Supplemental Terms unread.",
+          "params": {
+            "terms": "hf_supplemental_terms"
+          }
+        }
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "provider_model_id",
+        "note": "A Space revision is the Space's own commit; pin the model repository revision it loads (UNVERIFIED)."
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.5",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B10",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A6_huggingface_backend.md",
+          "row": "section 1",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-056",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/docs/HF_MAPPING.md, statements 9 and 10",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: how a thin API would call a ZeroGPU Space (HF01 did not read it)."
+      ]
+    },
+    {
+      "id": "google_colab",
+      "name": "Google Colab",
+      "kind": "web_ui_only",
+      "primary_task": "Hosted notebooks (A2 section 2.3)",
+      "access_route": "Hosted notebooks on a Google account; Pro and Pro+ plans (L02B-059).",
+      "authentication": {
+        "kind": "web_account",
+        "note": "A Google account (L02B-059)."
+      },
+      "quota": {
+        "state": "not_published",
+        "note": "Limits, idle timeouts, VM lifetime and GPU availability change and are unpublished; free notebooks run at most 12 hours (A2 section 2.3)."
+      },
+      "licence": {
+        "name": "Google Colab Additional Terms of Service (last modified 2024-05-14); Colab Pro terms v1 (marked outdated)",
+        "class": "RESTRICTED_DUA",
+        "commercial_use": "UNKNOWN",
+        "cost": "FREE_REGISTRATION",
+        "note": "Commercial use is not stated (L02B-059)."
+      },
+      "may_call": {
+        "value": "no",
+        "reason": "A2 B3 and L02B-059 BLOCKER: the base terms bar giving direct or indirect access to Colab to any third party and sharing account access; the FAQ bars web services unrelated to interactive compute and remote proxies. Pro does not lift it. ENG01 section 12 lists it as a hard exclusion."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "none",
+        "text": "None."
+      },
+      "platform_steps": [],
+      "rules": [
+        {
+          "rule": "blocked_as_backend",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-059",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/A2_model_api_inventory.md",
+              "row": "section 3, B3",
+              "date_read": "2026-12-23"
+            },
+            {
+              "file": "plan/eng/ENG01_engineering_blueprint.md",
+              "row": "section 12, hard exclusions",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "No third-party access, no shared accounts, no remote proxies.",
+          "params": {
+            "owner_own_use": "needs_human"
+          }
+        }
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "unverified",
+        "note": "Not a model."
+      },
+      "evidence": [
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 2.3",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/A2_model_api_inventory.md",
+          "row": "section 3, B3",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-059",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/eng/ENG01_engineering_blueprint.md",
+          "row": "section 12",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": []
+    },
+    {
+      "id": "phenotagger",
+      "name": "PhenoTagger",
+      "kind": "open_weights",
+      "primary_task": "Free text to HPO term candidates (L02B-037; S01 step 1a)",
+      "access_route": "Self-hosted code and weights; CPU behind a thin API in HF01's routing of step 1a (HF01 snapshot step 1a).",
+      "authentication": {
+        "kind": "none",
+        "note": "No account (L02B-037)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "Code MIT; weights Apache-2.0 (Hub tag)",
+        "class": "OPEN_ATTRIBUTION_OTHER",
+        "commercial_use": "YES",
+        "cost": "FREE",
+        "note": "L02B-037."
+      },
+      "may_call": {
+        "value": "yes",
+        "reason": "MIT code and Apache-2.0 weights (L02B-037 verdict OPEN); the OD-039 default (a) is Apache-2.0 models only for Step 1a."
+      },
+      "output_restrictions": [
+        "NCBI disclaimer: not intended for direct diagnostic use or medical decision-making (L02B-037)."
+      ],
+      "gating": {
+        "kind": "none",
+        "text": "None."
+      },
+      "platform_steps": [
+        {
+          "step": "1a",
+          "source": {
+            "file": "plan/ops/HF01_compute_skeleton.zip",
+            "row": "genoarch-compute/data/registry_snapshot.json, step 1a",
+            "date_read": "2026-12-23"
+          },
+          "note": "PhenoTagger on CPU behind a thin API"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "no_clinical",
+          "basis": [
+            {
+              "file": "plan/licences/L02B_models_services.tsv",
+              "row": "L02B-037",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Not for direct diagnostic use or medical decisions.",
+          "params": {}
+        }
+      ],
+      "taint": [
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "release_tag",
+        "note": "Trained against HPO release 2023-10-09 (L02B-037); the code revision is pinned at download (UNVERIFIED)."
+      },
+      "evidence": [
+        {
+          "file": "plan/licences/L02B_models_services.tsv",
+          "row": "L02B-037",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/ops/HF01_compute_skeleton.zip",
+          "row": "genoarch-compute/data/registry_snapshot.json, step 1a",
+          "date_read": "2026-12-23"
+        },
+        {
+          "file": "plan/tracker/owner_decisions.tsv",
+          "row": "OD-039",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: licences of the GSC corpus and NegBio (L02B-037)."
+      ]
+    },
+    {
+      "id": "state_se_600m",
+      "name": "State Embedding 600M (arcinstitute/SE-600M)",
+      "kind": "open_weights",
+      "primary_task": "Single-cell perturbation embeddings (DS04-049)",
+      "access_route": "Public Hub repository, no token, not gated; the licence is accepted by use per its text (DS04-049).",
+      "hub_repos": [
+        "arcinstitute/SE-600M"
+      ],
+      "authentication": {
+        "kind": "none",
+        "note": "Public repository, no token (DS04-049)."
+      },
+      "quota": {
+        "state": "not_applicable",
+        "note": "Self-hosted."
+      },
+      "licence": {
+        "name": "Arc Research Institute State Model Non-Commercial License (last updated 2025-06-23)",
+        "class": "NONCOMMERCIAL_ONLY",
+        "commercial_use": "NO",
+        "cost": "FREE",
+        "note": "Research sponsored by a commercial entity does not count as non-commercial; redistribution needs the licence copy and a citation (DS04-049)."
+      },
+      "may_call": {
+        "value": "conditional",
+        "reason": "Non-commercial use only, and use implies acceptance, so the owner decides before any use (DS04-049); the acceptable-use policy file was not read."
+      },
+      "output_restrictions": [],
+      "gating": {
+        "kind": "terms_acceptance",
+        "text": "Use implies acceptance of the licence; the owner decides before any use (DS04-049)."
+      },
+      "platform_steps": [
+        {
+          "step": "7",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-049",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        },
+        {
+          "step": "13",
+          "source": {
+            "file": "plan/datasets/DS04_register.tsv",
+            "row": "DS04-049",
+            "date_read": "2026-12-23"
+          },
+          "note": "stage_fed column"
+        }
+      ],
+      "rules": [
+        {
+          "rule": "nc_org_only",
+          "basis": [
+            {
+              "file": "plan/datasets/DS04_register.tsv",
+              "row": "DS04-049",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Non-commercial purposes only.",
+          "params": {}
+        },
+        {
+          "rule": "gate_owner_accept",
+          "basis": [
+            {
+              "file": "plan/datasets/DS04_register.tsv",
+              "row": "DS04-049",
+              "date_read": "2026-12-23"
+            }
+          ],
+          "text": "Use implies acceptance, so the owner decides first.",
+          "params": {}
+        },
+        {
+          "rule": "terms_review",
+          "basis": [
+            {
+              "file": "plan/datasets/DS04_register.tsv",
+              "row": "DS04-049",
+              "date_read": "2026-12-23",
+              "note": "acceptable-use policy file not read"
+            }
+          ],
+          "text": "The acceptable-use policy is unread.",
+          "params": {
+            "terms": "arc_state_acceptable_use"
+          }
+        }
+      ],
+      "taint": [
+        "non_commercial_only",
+        "research_use_only"
+      ],
+      "revision": {
+        "policy": "hub_commit_at_download",
+        "note": "The Hub tools return no commit hash (DS04), so nothing is pinned here; pin the 40-hex commit at the first download and never use main."
+      },
+      "evidence": [
+        {
+          "file": "plan/datasets/DS04_register.tsv",
+          "row": "DS04-049",
+          "date_read": "2026-12-23"
+        }
+      ],
+      "unverified": [
+        "UNVERIFIED: the acceptable-use policy file (not read, DS04-049)."
+      ]
+    }
+  ]
+}

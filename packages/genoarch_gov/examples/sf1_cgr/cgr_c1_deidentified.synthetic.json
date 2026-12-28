@@ -1,0 +1,115 @@
+{
+  "access_register": [],
+  "attestations": [
+    {
+      "attestation_id": "att_synth00001",
+      "attested_at": "2026-12-01T09:00:00Z",
+      "attested_by": "usr_synth00001",
+      "consent_basis": "ethics_committee_decision",
+      "ethics_ref": "SYNTH-EXEMPT-0002",
+      "expires_at": null,
+      "jurisdiction": "US",
+      "revoked_at": null,
+      "scope": "intake",
+      "session_kind": "interactive_human",
+      "statement_sha256": "2ce81b1080378ce352bb5fffacae2fd7532e1faf46377c8cb773073627151f04",
+      "wording_version": 1
+    }
+  ],
+  "audit": {
+    "entry_hash": "ce49b8f331b5035455722f33fee26a728d06fc2f3d9d5aa8a962fdc53f25d8e3",
+    "prev_hash": null
+  },
+  "case_id": "case_synth00002",
+  "contains": {
+    "dates": false,
+    "family_members": false,
+    "free_text": false,
+    "genotype_data": true,
+    "images": false,
+    "includes_minors": false,
+    "phenotype_terms": true
+  },
+  "controlled_access": false,
+  "created_at": "2026-12-01T09:00:00Z",
+  "data_class": "C1",
+  "deid_method": "safe_harbor",
+  "deployment_kind": "hosted_public",
+  "egress_ceiling": "E2",
+  "example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+  "generative_model_use": "none",
+  "governance_id": "gov_synth00002",
+  "jurisdiction": "US",
+  "legal_basis": {
+    "basis": "irb_exempt_determination",
+    "consent_elements": {
+      "data_linkage": "no",
+      "data_sharing": "no",
+      "familial_participation": "no",
+      "recontact_for_matching": "no",
+      "return_of_results_to_family": "no"
+    },
+    "consent_model": "waiver_of_consent",
+    "determination_ref": "SYNTH-EXEMPT-0002",
+    "determined_by": "institution_irb",
+    "valid_from": "2026-01-01",
+    "valid_to": "2027-12-31"
+  },
+  "licence": {
+    "class_c_evidence": "excluded",
+    "licence_mode": "academic_nc",
+    "use_sector": "academic_nonprofit"
+  },
+  "operator": {
+    "charged": false,
+    "operator_profile": "non_commercial_org",
+    "profile_hash": "6e992d92f7c992dbc521d98fabe2612bcbdb97cbc77c2c770d3425965aaa36f9"
+  },
+  "platform_uses": {
+    "ancestry_stratification": false,
+    "drug_development_research": true,
+    "method_development": false,
+    "operator_protocol_ref": null,
+    "reanalysis_watch": false,
+    "research": true,
+    "sharing_level": 0
+  },
+  "processors_allowed": [
+    "gnomad",
+    "clinvar",
+    "ensembl_rest"
+  ],
+  "record_version": 1,
+  "retention": {
+    "class": "R1",
+    "determination_ref": null,
+    "purge_after_days": 30
+  },
+  "schema_version": "cgr/1.0",
+  "status": "active",
+  "use_limits": {
+    "duo": [
+      {
+        "id": "DUO:0000006",
+        "modifiers": [
+          {
+            "id": "DUO:0000018"
+          },
+          {
+            "id": "DUO:0000019"
+          }
+        ],
+        "version": "2021-02-23"
+      }
+    ],
+    "params": {
+      "disease_ids": [],
+      "institutions": [],
+      "moratorium_until": null,
+      "projects": [],
+      "regions": [],
+      "users": [],
+      "valid_to": null
+    }
+  }
+}

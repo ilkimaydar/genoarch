@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-intake"
+version = "0.1.0"
+description = "Genoarch S19 intake and completeness engine: rule table, rule engine, ledger and restarts, prior-variant hand-off, onset helper, browser-file bridge, synthetic generator (research use only)"
+requires-python = ">=3.10"
+# pydantic and genoarch-schema are the repository's own contracts; PyYAML reads the rule table. The versions the package was tested with are in the README (UNVERIFIED for others).
+dependencies = ["pydantic>=2.5", "genoarch-schema>=0.1", "PyYAML>=6"]
+
+[project.optional-dependencies]
+# tests only; the floors are the major versions the tests ran with
+test = ["pytest>=8", "hypothesis>=6"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_intake*"]
+
+[tool.setuptools.package-data]
+genoarch_intake = ["data/*.yaml"]

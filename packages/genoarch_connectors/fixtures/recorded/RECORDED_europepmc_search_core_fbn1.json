@@ -1,0 +1,565 @@
+{
+  "fixture_format": 1,
+  "kind": "RECORDED",
+  "synthetic": false,
+  "fixture_id": "europepmc_search_core_fbn1",
+  "adapter": "europepmc.search",
+  "recorded_on": "2026-12-23",
+  "note": "Europe PMC search, resultType=core, 2 records; shows the per-article licence field. Abstracts, affiliations and author ids removed.",
+  "redactions": [
+    "europepmc_json"
+  ],
+  "plan_sections": [
+    "A4 2.9",
+    "SB3 section 3",
+    "CE-064"
+  ],
+  "request_key": "rk1:91f3ca17d802eb00deea090be2d0dc04979245b66cb3d51cce614b83715546ce",
+  "request": {
+    "method": "GET",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+    "params": [
+      [
+        "query",
+        "\"FBN1\" AND SRC:MED"
+      ],
+      [
+        "format",
+        "json"
+      ],
+      [
+        "pageSize",
+        "2"
+      ],
+      [
+        "resultType",
+        "core"
+      ],
+      [
+        "cursorMark",
+        "*"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json;charset=UTF-8"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "version": "6.9",
+        "hitCount": 10566,
+        "nextCursorMark": "AoIIQHcK5ig1Njk0NTMyNg==",
+        "nextPageUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22FBN1%22+AND+SRC%3AMED&cursorMark=AoIIQHcK5ig1Njk0NTMyNg%3D%3D&resultType=core&pageSize=2&format=json",
+        "request": {
+          "queryString": "\"FBN1\" AND SRC:MED",
+          "resultType": "core",
+          "cursorMark": "*",
+          "pageSize": 2,
+          "sort": "",
+          "synonym": false
+        },
+        "resultList": {
+          "result": [
+            {
+              "id": "43158028",
+              "source": "MED",
+              "pmid": "43158028",
+              "pmcid": "PMC13849520",
+              "fullTextIdList": {
+                "fullTextId": [
+                  "PMC13849520"
+                ]
+              },
+              "doi": "10.1002/mgg3.70367",
+              "title": "Novel FBN1 and COL1A2 Splice-Site Variants: Molecular Mechanisms and Phenotypic Correlation in a Family.",
+              "authorString": "Fedotova I, Melnik E, Tilavov J, Sviridov P, Sparber P, Skoblov M.",
+              "authorList": {
+                "author": [
+                  {
+                    "fullName": "Fedotova I",
+                    "lastName": "Fedotova",
+                    "firstName": "Iana",
+                    "initials": "I"
+                  },
+                  {
+                    "fullName": "Melnik E",
+                    "lastName": "Melnik",
+                    "firstName": "Evgeniya",
+                    "initials": "E"
+                  },
+                  {
+                    "fullName": "Tilavov J",
+                    "lastName": "Tilavov",
+                    "firstName": "Jahongir",
+                    "initials": "J"
+                  },
+                  {
+                    "fullName": "Sviridov P",
+                    "lastName": "Sviridov",
+                    "firstName": "Philipp",
+                    "initials": "P"
+                  },
+                  {
+                    "fullName": "Sparber P",
+                    "lastName": "Sparber",
+                    "firstName": "Peter",
+                    "initials": "P"
+                  },
+                  {
+                    "fullName": "Skoblov M",
+                    "lastName": "Skoblov",
+                    "firstName": "Mikhail",
+                    "initials": "M"
+                  }
+                ]
+              },
+              "journalInfo": {
+                "issue": "12",
+                "volume": "14",
+                "journalIssueId": 4318301,
+                "dateOfPublication": "2026 Dec",
+                "monthOfPublication": 12,
+                "yearOfPublication": 2026,
+                "journal": {
+                  "medlineAbbreviation": "Mol Genet Genomic Med",
+                  "title": "Molecular genetics & genomic medicine",
+                  "essn": "2324-9269",
+                  "issn": "2324-9269",
+                  "isoabbreviation": "Mol Genet Genomic Med",
+                  "nlmid": "101603758"
+                },
+                "printPublicationDate": "2026-12-01"
+              },
+              "pubYear": "2026",
+              "pageInfo": "e70367",
+              "publicationStatus": "ppublish",
+              "language": "eng",
+              "pubModel": "Print",
+              "pubTypeList": {
+                "pubType": [
+                  "research-article",
+                  "Journal Article",
+                  "Case Reports"
+                ]
+              },
+              "grantsList": {
+                "grant": [
+                  {
+                    "agency": "Ministry of Science and Higher Education of the Russian Federation",
+                    "orderIn": 0
+                  }
+                ]
+              },
+              "meshHeadingList": {
+                "meshHeading": [
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "Humans"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "descriptorName": "Marfan Syndrome",
+                    "meshQualifierList": {
+                      "meshQualifier": [
+                        {
+                          "majorTopic_YN": "N",
+                          "abbreviation": "GE",
+                          "qualifierName": "genetics"
+                        },
+                        {
+                          "majorTopic_YN": "N",
+                          "abbreviation": "PA",
+                          "qualifierName": "pathology"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "descriptorName": "Ehlers-Danlos Syndrome",
+                    "meshQualifierList": {
+                      "meshQualifier": [
+                        {
+                          "majorTopic_YN": "N",
+                          "abbreviation": "GE",
+                          "qualifierName": "genetics"
+                        },
+                        {
+                          "majorTopic_YN": "N",
+                          "abbreviation": "PA",
+                          "qualifierName": "pathology"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "descriptorName": "Collagen Type I",
+                    "meshQualifierList": {
+                      "meshQualifier": [
+                        {
+                          "majorTopic_YN": "N",
+                          "abbreviation": "GE",
+                          "qualifierName": "genetics"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "RNA Splice Sites"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "Pedigree"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "RNA Splicing"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "descriptorName": "Phenotype"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "Adult"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "Female"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "Male"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "Adipokines"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "Haploinsufficiency"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "descriptorName": "Fibrillin-1",
+                    "meshQualifierList": {
+                      "meshQualifier": [
+                        {
+                          "majorTopic_YN": "N",
+                          "abbreviation": "GE",
+                          "qualifierName": "genetics"
+                        },
+                        {
+                          "majorTopic_YN": "N",
+                          "abbreviation": "ME",
+                          "qualifierName": "metabolism"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "keywordList": {
+                "keyword": [
+                  "Marfan syndrome",
+                  "Fbn1",
+                  "Col1a2",
+                  "Nonsense‐mediated Mrna Decay",
+                  "Splice‐site Variant",
+                  "Rna‐analysis"
+                ]
+              },
+              "chemicalList": {
+                "chemical": [
+                  {
+                    "name": "RNA Splice Sites",
+                    "registryNumber": "0"
+                  },
+                  {
+                    "name": "Collagen Type I",
+                    "registryNumber": "0"
+                  },
+                  {
+                    "name": "Adipokines",
+                    "registryNumber": "0"
+                  },
+                  {
+                    "name": "COL1A2 protein, human",
+                    "registryNumber": "0"
+                  },
+                  {
+                    "name": "FBN1 protein, human",
+                    "registryNumber": "0"
+                  },
+                  {
+                    "name": "Fibrillin-1",
+                    "registryNumber": "0"
+                  },
+                  {
+                    "name": "Collagen Type I, alpha2 Subunit",
+                    "registryNumber": "0"
+                  }
+                ]
+              },
+              "subsetList": {
+                "subset": [
+                  {
+                    "code": "IM",
+                    "name": "Index Medicus"
+                  }
+                ]
+              },
+              "fullTextUrlList": {
+                "fullTextUrl": [
+                  {
+                    "availability": "Subscription required",
+                    "availabilityCode": "S",
+                    "documentStyle": "doi",
+                    "site": "DOI",
+                    "url": "https://doi.org/10.1002/mgg3.70367"
+                  },
+                  {
+                    "availability": "Open access",
+                    "availabilityCode": "OA",
+                    "documentStyle": "html",
+                    "site": "Europe_PMC",
+                    "url": "https://europepmc.org/articles/PMC13849520"
+                  },
+                  {
+                    "availability": "Open access",
+                    "availabilityCode": "OA",
+                    "documentStyle": "pdf",
+                    "site": "Europe_PMC",
+                    "url": "https://europepmc.org/articles/PMC13849520?pdf=render"
+                  }
+                ]
+              },
+              "isOpenAccess": "Y",
+              "inEPMC": "Y",
+              "inPMC": "Y",
+              "citedByCount": 0,
+              "hasReferences": "Y",
+              "hasTextMinedTerms": "Y",
+              "hasDbCrossReferences": "N",
+              "hasPDF": "Y",
+              "hasBook": "N",
+              "hasSuppl": "Y",
+              "hasLabsLinks": "N",
+              "hasData": "Y",
+              "license": "cc by-nc",
+              "authMan": "N",
+              "epmcAuthMan": "N",
+              "nihAuthMan": "N",
+              "hasTMAccessionNumbers": "N",
+              "dateOfCompletion": "2026-12-09",
+              "dateOfCreation": "2026-12-09",
+              "dateOfRevision": "2026-12-15",
+              "firstPublicationDate": "2026-12-01",
+              "firstIndexDate": "2026-12-10",
+              "fullTextReceivedDate": "2026-12-10",
+              "hasEvaluations": "N"
+            },
+            {
+              "id": "43052039",
+              "source": "MED",
+              "pmid": "43052039",
+              "doi": "10.3760/cma.j.cn511374-20260520-00225",
+              "title": "[Advance in the application of FBN1 genetic testing in genetic counseling and family management of Marfan syndrome].",
+              "authorString": "Xiao W, Lu Y, Shen N.",
+              "authorList": {
+                "author": [
+                  {
+                    "fullName": "Xiao W",
+                    "lastName": "Xiao",
+                    "firstName": "Weiwei",
+                    "initials": "W"
+                  },
+                  {
+                    "fullName": "Lu Y",
+                    "lastName": "Lu",
+                    "firstName": "Yanjun",
+                    "initials": "Y"
+                  },
+                  {
+                    "fullName": "Shen N",
+                    "lastName": "Shen",
+                    "firstName": "Na",
+                    "initials": "N"
+                  }
+                ]
+              },
+              "journalInfo": {
+                "issue": "12",
+                "volume": "43",
+                "journalIssueId": 4316481,
+                "dateOfPublication": "2026 Dec",
+                "monthOfPublication": 12,
+                "yearOfPublication": 2026,
+                "journal": {
+                  "medlineAbbreviation": "Zhonghua Yi Xue Yi Chuan Xue Za Zhi",
+                  "title": "Zhonghua yi xue yi chuan xue za zhi = Zhonghua yixue yichuanxue zazhi = Chinese journal of medical genetics",
+                  "issn": "1003-9406",
+                  "isoabbreviation": "Zhonghua Yi Xue Yi Chuan Xue Za Zhi",
+                  "nlmid": "9425197"
+                },
+                "printPublicationDate": "2026-12-01"
+              },
+              "pubYear": "2026",
+              "pageInfo": "952-959",
+              "publicationStatus": "ppublish",
+              "language": "chi",
+              "pubModel": "Print",
+              "pubTypeList": {
+                "pubType": [
+                  "Review",
+                  "Journal Article",
+                  "English Abstract"
+                ]
+              },
+              "meshHeadingList": {
+                "meshHeading": [
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "Humans"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "descriptorName": "Marfan Syndrome",
+                    "meshQualifierList": {
+                      "meshQualifier": [
+                        {
+                          "majorTopic_YN": "N",
+                          "abbreviation": "DI",
+                          "qualifierName": "diagnosis"
+                        },
+                        {
+                          "majorTopic_YN": "N",
+                          "abbreviation": "GE",
+                          "qualifierName": "genetics"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "Prenatal Diagnosis"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "descriptorName": "Genetic Counseling"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "Female"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "descriptorName": "Adipokines"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "descriptorName": "Genetic Testing",
+                    "meshQualifierList": {
+                      "meshQualifier": [
+                        {
+                          "majorTopic_YN": "N",
+                          "abbreviation": "MT",
+                          "qualifierName": "methods"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "descriptorName": "Fibrillin-1",
+                    "meshQualifierList": {
+                      "meshQualifier": [
+                        {
+                          "majorTopic_YN": "N",
+                          "abbreviation": "GE",
+                          "qualifierName": "genetics"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "chemicalList": {
+                "chemical": [
+                  {
+                    "name": "Adipokines",
+                    "registryNumber": "0"
+                  },
+                  {
+                    "name": "FBN1 protein, human",
+                    "registryNumber": "0"
+                  },
+                  {
+                    "name": "Fibrillin-1",
+                    "registryNumber": "0"
+                  }
+                ]
+              },
+              "subsetList": {
+                "subset": [
+                  {
+                    "code": "IM",
+                    "name": "Index Medicus"
+                  }
+                ]
+              },
+              "fullTextUrlList": {
+                "fullTextUrl": [
+                  {
+                    "availability": "Subscription required",
+                    "availabilityCode": "S",
+                    "documentStyle": "doi",
+                    "site": "DOI",
+                    "url": "https://doi.org/10.3760/cma.j.cn511374-20260520-00225"
+                  }
+                ]
+              },
+              "isOpenAccess": "N",
+              "inEPMC": "N",
+              "inPMC": "N",
+              "citedByCount": 0,
+              "hasReferences": "N",
+              "hasTextMinedTerms": "N",
+              "hasDbCrossReferences": "N",
+              "hasPDF": "N",
+              "hasBook": "N",
+              "hasSuppl": "N",
+              "hasLabsLinks": "N",
+              "hasData": "N",
+              "authMan": "N",
+              "epmcAuthMan": "N",
+              "nihAuthMan": "N",
+              "hasTMAccessionNumbers": "N",
+              "dateOfCompletion": "2026-11-18",
+              "dateOfCreation": "2026-11-18",
+              "dateOfRevision": "2026-11-18",
+              "firstPublicationDate": "2026-12-01",
+              "firstIndexDate": "2026-11-20",
+              "hasEvaluations": "N"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

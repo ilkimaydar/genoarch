@@ -1,0 +1,25 @@
+{
+  "content_hash": "sha256:764ec4bd5286a0fd018dbaf05097a374608c3b5cbae068cdf5994f532a9d221c",
+  "endpoint": "chembl.target_by_uniprot",
+  "licence_class": "C",
+  "licence_note": "Class C, share-alike (A10 section 4.1). Show ChEMBL-derived rows only in the share-alike panel with attribution and the release pin (CE-067); a run that uses them carries licence_taint CC-BY-SA-3.0. Whether calculated or predicted values are derived outputs is UNVERIFIED. Owner decision D1 is open.",
+  "licence_taint": "CC-BY-SA-3.0",
+  "origin": "replay:SYNTHETIC",
+  "query": "limit=20&target_components__accession=A0SYN1",
+  "release": null,
+  "request_key": "rk1:e6a0a52649fad80f51abcf79158a7e932f196d786896c80978fca29cc9d42fdd",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 1,
+  "source": "ChEMBL REST",
+  "targets": [
+    {
+      "organism": "Homo sapiens",
+      "pref_name": "Synthetic protein A",
+      "target_chembl_id": "CHEMBL9999901",
+      "target_type": "SINGLE PROTEIN"
+    }
+  ],
+  "terms_note": "CC BY-SA 3.0; the web interface is also under EMBL-EBI terms (A4 section 2.6, L02A-38). Share-alike is the operative constraint (A4 [LEGAL]).",
+  "total_count": 1,
+  "truncated": false
+}

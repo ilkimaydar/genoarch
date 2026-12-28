@@ -1,0 +1,4 @@
+{"canonical": "{}", "name": "empty_object", "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"}
+{"canonical": "{\"a\":{\"k\":\"v\",\"\u00e9\":\"\ud83d\ude00\"},\"big\":18446744073709551615,\"huge\":1e+21,\"n\":0,\"tiny\":1e-7,\"z\":[1,2.5,null,true]}", "name": "mixed", "sha256": "3589f462a24a2ca134371ae57549318884ad690b6843e82e374596c04f8e327a"}
+{"canonical": "[0.1,1,100,0.000001,1e-7,1e+21,123456789012345680000,5e-324]", "name": "float_zoo", "sha256": "95bb931f1862b41fd98a06ae1aef6601aa365cd6671ab4d12a209a9ed38161a2"}
+{"canonical": "{\"assembly\":null,\"inheritance_models\":[\"unknown\"],\"present\":[\"HP:0001250\",\"HP:0001263\"],\"sex\":\"unknown\"}", "name": "case_like", "sha256": "5de57b29e817c477d0a64ef03db90981bb6610c3245cf413148ec5b7b7402c2f"}

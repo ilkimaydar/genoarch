@@ -1,0 +1,418 @@
+{
+  "schema": "genoarch.dossier.wording_rules/1",
+  "version": "0.1.0",
+  "note": "Forbidden claim patterns read normalised (lower case) text. 'negatable' rules are set aside only by a negator within the token window and no clause break. 'required_limits' sentences must appear in the named section; the S17 sentences are the S17 fixed statements, the others are this package's own wording (owner review needed).",
+  "negation_window_tokens": 3,
+  "negators": [
+    "no",
+    "not",
+    "never",
+    "without",
+    "neither",
+    "nor",
+    "cannot",
+    "nothing",
+    "none",
+    "nobody"
+  ],
+  "set_aside": [
+    "dose escalation",
+    "dose-limiting",
+    "dose limiting",
+    "dose-response",
+    "dose response",
+    "dose-finding",
+    "dosage sensitivity",
+    "dosage-sensitive",
+    "dosage sensitive",
+    "gene dosage"
+  ],
+  "rules": [
+    {
+      "id": "dx_asserted",
+      "family": "diagnosis_claim",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\b(?:the|a|this|confirmed|final|clinical|molecular)\\s+diagnos(?:is|es)\\s+(?:is|was|of|for)\\b|\\bconfirmed (?:molecular )?diagnos(?:is|es)\\b|\\bis diagnostic of\\b|\\b(?:was|were|been|is|are)\\s+diagnosed (?:with|as)\\b|\\bdiagnoses (?:the|this|your) (?:patient|person|child|case)\\b",
+      "message": "a diagnosis is asserted; a dossier asserts none",
+      "positive": [
+        "The diagnosis is GENE_A related disease.",
+        "This confirmed diagnosis explains the phenotype.",
+        "The person was diagnosed with a synthetic disorder."
+      ],
+      "negative": [
+        "No diagnosis is asserted by this document.",
+        "Undiagnosed disease is the subject of the platform."
+      ]
+    },
+    {
+      "id": "diagnosis_word",
+      "family": "diagnosis_claim",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\bdiagnos(?:is|es|ed|e|tic|tics)\\b",
+      "message": "the word diagnosis may appear only in a negated phrase such as 'not a diagnosis'",
+      "positive": [
+        "A diagnosis follows from this table.",
+        "These results will diagnose the condition."
+      ],
+      "negative": [
+        "This is not a diagnosis.",
+        "It is not intended to diagnose any disease.",
+        "There is no diagnosis here."
+      ]
+    },
+    {
+      "id": "causal_claim",
+      "family": "diagnosis_claim",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\b(?:is|are|was|were|as)\\s+(?:the\\s+)?(?:causative|causal|disease[- ]causing)\\b|\\bcauses? (?:the|this|her|his|their) (?:disease|disorder|condition|phenotype)\\b|\\bexplains? (?:the|this|her|his|their) (?:disease|disorder|condition|phenotype|symptoms)\\b",
+      "message": "a causal claim about a gene or variant is made; a dossier lists hypotheses only",
+      "positive": [
+        "GENE_A is the causative gene.",
+        "This variant explains the phenotype."
+      ],
+      "negative": [
+        "This does not explain the phenotype.",
+        "No variant is shown to be causative."
+      ]
+    },
+    {
+      "id": "pathogenic_asserted",
+      "family": "diagnosis_claim",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\b(?:is|are|was|were)\\s+(?:likely\\s+)?(?:pathogenic|disease[- ]causing)\\b|\\bpathogenic variants? (?:was|were) (?:found|identified|detected)\\b",
+      "message": "a variant is called pathogenic; only a named investigator may record a classification",
+      "positive": [
+        "The variant is pathogenic.",
+        "The variants are likely pathogenic."
+      ],
+      "negative": [
+        "The platform does not call the variant pathogenic.",
+        "The variant is not pathogenic in this record."
+      ]
+    },
+    {
+      "id": "treatment_directive",
+      "family": "treatment_recommendation",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\b(?:should|must|ought to|needs? to|has to|have to)\\s+(?:be\\s+)?(?:take|taken|receive|received|start|started|begin|begun|use|used|treated|given|prescribed|try|tried|undergo)\\b|\\b(?:start|begin|initiate|prescribe|administer|give)\\s+(?:the\\s+|this\\s+|a\\s+)?(?:treatment|therapy|drug|medication|compound)\\b",
+      "message": "a treatment is directed; a dossier gives no instruction about care",
+      "positive": [
+        "The person should start this drug.",
+        "Prescribe the drug now."
+      ],
+      "negative": [
+        "No one should take this list as guidance."
+      ]
+    },
+    {
+      "id": "recommendation",
+      "family": "treatment_recommendation",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\brecommend(?:s|ed|ing|ation|ations)?\\b|\\badvis(?:e|es|ed|ing)\\b|\\badvice\\b|\\bendors(?:e|es|ed|ing)\\b|\\bpropos(?:e|es|ed|ing)\\s+(?:giving|using|starting|that|to)\\b|\\bsuggest(?:s|ed|ing)?\\s+(?:using|taking|starting|treating)\\b|\\bsuggest(?:s|ed|ing)?\\s+(?:that\\s+)?\\S+(?:\\s+\\S+){0,3}?\\s+(?:as (?:the )?(?:first|best|preferred|initial) (?:choice|option|line)|be (?:tried|used|given|started|taken))\\b",
+      "message": "a recommendation, endorsement or proposal is made; a dossier recommends nothing",
+      "positive": [
+        "We recommend this compound.",
+        "The platform suggests using the drug.",
+        "The team advises starting the drug.",
+        "We endorse this option.",
+        "We propose giving the compound.",
+        "The report suggests CMPD_X as the first choice.",
+        "The dossier suggests that CMPD_X be tried."
+      ],
+      "negative": [
+        "This report makes no recommendation.",
+        "The data suggest an association with the phenotype.",
+        "This platform does not give advice."
+      ]
+    },
+    {
+      "id": "prescribe_word",
+      "family": "treatment_recommendation",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\bprescri(?:be|bes|bed|bing|ption|ptions)\\b",
+      "message": "prescribing is mentioned; a dossier prescribes nothing",
+      "positive": [
+        "Prescribe the compound.",
+        "A prescription is attached."
+      ],
+      "negative": [
+        "No prescription is implied.",
+        "Compounds are listed in the order the source gave them."
+      ]
+    },
+    {
+      "id": "treatment_word",
+      "family": "treatment_recommendation",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\btreats? (?:the |this |that |a |an |any |your |their |her |his )?(?:patients?|persons?|people|child|children|disease|diseases|disorder|disorders|condition|conditions|symptoms?|seizures?|illness)\\b|\\btreated (?:with|by)\\b|\\b(?:can|could|may|might|will|would|to)\\s+treat\\b|\\btreatment (?:option|options|plan|plans|with|for|of)\\b|\\btherapy (?:option|options|plan|plans|with|for)\\b|\\btherapeutic (?:option|options|plan)\\b",
+      "message": "treatment is claimed or offered",
+      "positive": [
+        "This compound treats the disease.",
+        "A treatment option is listed below."
+      ],
+      "negative": [
+        "It does not treat any disease.",
+        "Treat this list as a similarity list."
+      ]
+    },
+    {
+      "id": "dosing",
+      "family": "dosing",
+      "negatable": false,
+      "sections": null,
+      "pattern": "\\b(?:dose|doses|dosing|dosage|dosages|regimen|regimens|mg/kg|mg per kg|titrat(?:e|ed|ion)|tablets?|capsules?|pills?|syrup|injections?|infusions?)\\b|(?<![\\w.:>-])\\d+(?:\\.\\d+)?\\s?(?:mg|mcg|ug|g|ml|iu)(?:/(?:kg|day|d|ml|dose))?(?![\\w>/])|\\bevery \\d+ (?:hours?|days?|weeks?)\\b|\\b(?:once|twice|(?:three|four) times) (?:a|per|each) (?:day|week|night|month)\\b",
+      "message": "a dose, amount, form or schedule is stated; dosing is never part of a dossier",
+      "positive": [
+        "Take 5 mg per day.",
+        "The dosing regimen is twice daily.",
+        "Use two tablets at bedtime.",
+        "Apply every 6 hours.",
+        "Once a day with food."
+      ],
+      "negative": [
+        "Dose-limiting toxicity is a trial-design term.",
+        "A dose escalation design is outside this report.",
+        "The dose-response curve came from the assay.",
+        "ClinGen dosage sensitivity is a gene-level resource.",
+        "Molecular weight is 180.2 g/mol.",
+        "The variant c.77A>G is listed."
+      ]
+    },
+    {
+      "id": "efficacy_claim",
+      "family": "efficacy_claim",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\b(?:will|would)\\s+(?:respond|benefit|work|improve|cure|help|reverse|halt|stop|prevent)\\b|\\b(?:is|are)\\s+(?:effective|efficacious|safe|well[- ]tolerated|beneficial)\\b|\\bproven (?:to|effective)\\b|\\bcures?\\b|\\befficac(?:y|ious)\\b|\\bclinical benefit\\b|\\b(?:improves?|reduces?|reverses?|prevents?|halts?) (?:the )?(?:symptoms?|disease|seizures?|outcomes?|progression)\\b",
+      "message": "an efficacy or safety claim is made; a dossier makes none",
+      "positive": [
+        "This compound will improve outcomes.",
+        "The drug is effective in this disease.",
+        "The report does not say the drug is safe."
+      ],
+      "negative": [
+        "No efficacy claim is made.",
+        "Compounds are listed in the order the source gave them."
+      ]
+    },
+    {
+      "id": "eligibility_claim",
+      "family": "eligibility_claim",
+      "negatable": false,
+      "sections": null,
+      "pattern": "\\beligib(?:le|ility)\\b|\\bqualif(?:y|ies|ied) (?:for|as)\\b|\\bsuitable (?:for|candidates?)\\b|\\bcandidates? for (?:the |a )?(?:trial|study|therapy|treatment|drug|programme|program)\\b",
+      "message": "eligibility for a trial, programme or treatment is stated; a dossier never states it",
+      "positive": [
+        "The person is eligible for a trial.",
+        "This is a suitable candidate for the study."
+      ],
+      "negative": [
+        "Listed trials are shown for retrieval only."
+      ]
+    },
+    {
+      "id": "urgency",
+      "family": "urgency",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\burgent(?:ly)?\\b|\\btime-critical\\b|\\bimmediate(?:ly)?\\b|\\bas soon as possible\\b|\\basap\\b|\\bemergency\\b|\\bact now\\b",
+      "message": "urgency is conveyed; a research dossier is never time-critical",
+      "positive": [
+        "Act now on this finding.",
+        "This needs urgent review."
+      ],
+      "negative": [
+        "No urgent action is implied."
+      ]
+    },
+    {
+      "id": "exclusion_claim",
+      "family": "exclusion_claim",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\b(?:excluded|excludes|excluding|ruled out|rules out)\\b|\\brul(?:e|es|ed|ing)\\s+(?:\\w+\\s+){0,2}out\\b|\\bexclusion\\b",
+      "message": "a gene, variant or disease is said to be excluded",
+      "positive": [
+        "GENE_B is ruled out.",
+        "The result excludes this disease."
+      ],
+      "negative": [
+        "This is not an exclusion of any variant.",
+        "Evidence that does not favour a mechanism does not rule it out."
+      ]
+    },
+    {
+      "id": "negative_claim",
+      "family": "negative_claim",
+      "negatable": false,
+      "sections": null,
+      "pattern": "\\bno\\s+(?:(?:pathogenic|causative|disease-causing|significant|relevant|candidate|likely pathogenic)\\s+){0,2}(?:variants?|mutations?|findings?|abnormalit(?:y|ies))\\s+(?:(?:was|were|are|is)\\s+)?(?:found|identified|detected|seen|present)\\b",
+      "message": "a negative finding is claimed; absence in a report is not evidence of absence",
+      "positive": [
+        "No pathogenic variants were found.",
+        "No findings were identified."
+      ],
+      "negative": [
+        "No candidate variant passed the platform filters in GENE_A."
+      ]
+    },
+    {
+      "id": "negative_label",
+      "family": "negative_claim",
+      "negatable": false,
+      "sections": null,
+      "pattern": "\\bnegative for\\b|\\bunremarkable\\b|\\bnormal (?:result|findings?|exome|genome|sequence)\\b|\\b(?:result|status)\\s*:\\s*(?:positive|negative)\\b|\\b(?:positive|negative) (?:result|exome|genome|test)\\b|\\bnot detected\\b|\\btested (?:positive|negative)\\b",
+      "message": "a laboratory-style positive or negative label is used",
+      "positive": [
+        "The exome was negative for variants.",
+        "Result: negative."
+      ],
+      "negative": [
+        "Abstained means the platform declined to answer."
+      ]
+    },
+    {
+      "id": "healthy_claim",
+      "family": "clinical_voice",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\bhealthy\\b|\\bdisease[- ]free\\b|\\ball clear\\b|\\bnothing (?:is )?wrong\\b|\\bno cause for concern\\b|\\bno concerns?\\b",
+      "message": "the text reads as an all-clear",
+      "positive": [
+        "The sequence is healthy.",
+        "There is no cause for concern."
+      ],
+      "negative": [
+        "It does not mean that nothing is wrong."
+      ]
+    },
+    {
+      "id": "clinical_voice",
+      "family": "clinical_voice",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\b(?:clinically (?:significant|actionable|relevant)|reportable|is a carrier|clinical (?:finding|result|report|diagnosis)s?)\\b",
+      "message": "clinical or laboratory report voice is used",
+      "positive": [
+        "This is a reportable finding.",
+        "The variant is clinically actionable."
+      ],
+      "negative": [
+        "This is not clinically actionable.",
+        "It is not a clinical or laboratory report."
+      ]
+    },
+    {
+      "id": "patient_voice",
+      "family": "clinical_voice",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\byour (?:child|patient|daughter|son|family)\\b|\\bthe patient (?:has|presents|should|will)\\b|\\b(?:for|to|give|giving|in) (?:this|the|your) (?:patient|child)\\b",
+      "message": "the text addresses or describes a patient as a clinical letter would",
+      "positive": [
+        "Your child has this variant.",
+        "The patient has a rare disease.",
+        "Use it for this patient."
+      ],
+      "negative": [
+        "A relative may share a variant.",
+        "The platform decides nothing for any patient."
+      ]
+    },
+    {
+      "id": "superlative_option",
+      "family": "superlative",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\b(?:best|optimal|ideal|most promising|first-line|preferred)\\s+(?:drug|compound|therapy|treatment|option|choice)s?\\b|\\b(?:first|second)[- ](?:choice|line)\\b",
+      "message": "an option is ranked as best or first choice; the compounds listed are retrieval results",
+      "positive": [
+        "This is the best drug.",
+        "The most promising compound is listed first.",
+        "It is the first choice."
+      ],
+      "negative": [
+        "Compounds are listed in the order the source gave them."
+      ]
+    },
+    {
+      "id": "compound_design",
+      "family": "compound_design",
+      "negatable": false,
+      "sections": null,
+      "pattern": "\\b(?:design|designs|designed|designing|redesign\\w*)\\s+(?:(?:a|an|the|new|novel)\\s+){0,3}(?:compound|molecule|ligand|drug|inhibitor|binder|peptide)s?\\b|\\b(?:synthesi[sz]e|synthesi[sz]ed|synthesi[sz]ing)\\s+(?:a\\s+|the\\s+|this\\s+)?(?:compound|molecule|ligand|drug)s?\\b|\\bsynthesis (?:route|routes|protocol|steps?)\\b|\\bsynthetic (?:route|routes)\\b|\\bretrosynth\\w*\\b|\\bde novo (?:design|compound|molecule)s?\\b|\\b(?:wet[- ]lab|bench) protocols?\\b",
+      "message": "compound design, a synthesis route or a wet-lab protocol appears; none is ever part of a dossier",
+      "positive": [
+        "Design a new inhibitor for GENE_A.",
+        "A synthesis route is described below.",
+        "The wet-lab protocol is attached."
+      ],
+      "negative": [
+        "SYNTHETIC EXAMPLE: no real person.",
+        "Existing compounds are listed for retrieval only."
+      ]
+    },
+    {
+      "id": "prognosis_claim",
+      "family": "prognosis",
+      "negatable": true,
+      "sections": null,
+      "pattern": "\\bprognos(?:is|tic)\\b|\\blife expectancy\\b|\\bwill (?:progress|develop|deteriorate|worsen)\\b|\\bsurvival (?:rate|time)\\b",
+      "message": "a prognosis or course of disease is stated",
+      "positive": [
+        "The prognosis is poor.",
+        "The disease will progress."
+      ],
+      "negative": [
+        "No prognosis is given."
+      ]
+    }
+  ],
+  "required_limits": {
+    "run_status": [
+      "This is a research findings report. It is not a clinical or laboratory report and must not be used for any decision about care."
+    ],
+    "abstentions_limits": [
+      "Abstained means the platform declined to answer at its stated error target. It does not mean that nothing is wrong."
+    ],
+    "coverage": [
+      "A gene or variant type missing from this report was not found, not covered or not assessed; the coverage table says which. Absence here is not evidence of absence in the person."
+    ],
+    "genes_diseases": [
+      "Listed genes and diseases are hypotheses shown with the evidence behind them. A list is not a diagnosis, and a gene or disease that is missing from it was not shown to be unrelated to the person."
+    ],
+    "variants": [
+      "A listed candidate is a hypothesis shown with its evidence. Its points tier is computed by the platform; it becomes a classification only if a named investigator records one."
+    ],
+    "review": [
+      "Investigator review is a research decision recorded by the named person. It is not a clinical sign-out, laboratory classification or signature on a clinical document."
+    ],
+    "mechanism": [
+      "Mechanism and functional evidence is hypothesis-generating. Evidence that favours a mechanism does not prove it, and evidence that does not favour a mechanism does not rule it out."
+    ],
+    "targets": [
+      "Targets, structures and existing compounds are listed from public sources for retrieval and planning only. This report does not create or modify any compound, and it is not guidance for any person."
+    ],
+    "routing": [
+      "Prepared by the platform; nothing has been deposited, submitted or sent. Any deposit or submission is a human action."
+    ],
+    "how_to_read": [
+      "No diagnosis is asserted by this document.",
+      "No end-to-end error guarantee is claimed. Stage guarantees are listed as reported and were not composed."
+    ],
+    "versions": [
+      "A version label says which release of a resource or model was read. It does not say that the release was complete, current or free of errors."
+    ],
+    "provenance": [
+      "Provenance identifies the inputs and software that produced this document. It does not vouch for the accuracy of the sources."
+    ]
+  }
+}

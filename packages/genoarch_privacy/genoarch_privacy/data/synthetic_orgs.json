@@ -1,0 +1,18 @@
+{
+ "marker": "SYNTHETIC_NOT_REAL_DATA",
+ "note": "SYNTHETIC: invented strings for tests of a detector. They are not derived from any list of real people, patients, clinicians, places or organisations; any resemblance to a real name is coincidental. Do not use as a real name list.",
+ "orgs": [
+  "Example Children's Hospital",
+  "Testcase University Medical Center",
+  "Mockfield Clinic",
+  "Synthetic Genetics Institute",
+  "Samplestown General Hospital",
+  "Placeholder Health System",
+  "Fakeford Rare Disease Clinic",
+  "Dummyton Family Practice",
+  "Stubhaven Laboratory",
+  "Exampleville Community Health Center",
+  "Pseudoport University",
+  "Specimen Springs Hospice"
+ ]
+}

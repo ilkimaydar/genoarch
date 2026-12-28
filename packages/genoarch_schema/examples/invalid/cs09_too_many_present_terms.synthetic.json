@@ -1,0 +1,261 @@
+{
+  "breaks": "CS-09",
+  "document": {
+    "case_id": "case_example90",
+    "created_year": 2026,
+    "phenotype_terms": [
+      {
+        "hpo_id": "HP:0000001",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000002",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000003",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000004",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000005",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000006",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000007",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000008",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000009",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000010",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000011",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000012",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000013",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000014",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000015",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000016",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000017",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000018",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000019",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000020",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000021",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000022",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000023",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000024",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000025",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000026",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000027",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000028",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000029",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000030",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000031",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000032",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000033",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000034",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000035",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000036",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000037",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000038",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000039",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000040",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000041",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000042",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000043",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000044",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000045",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000046",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000047",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000048",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000049",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000050",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000051",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000052",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000053",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000054",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000055",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000056",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000057",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000058",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000059",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000060",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0000061",
+        "status": "present"
+      }
+    ],
+    "requested_stages": [
+      "phenotype_rank"
+    ],
+    "schema_version": "2.0"
+  },
+  "model": "CaseSpec",
+  "rule": "at most 60 present and 120 excluded phenotype terms",
+  "synthetic": true,
+  "what_is_wrong": "61 present terms; the cap is 60."
+}

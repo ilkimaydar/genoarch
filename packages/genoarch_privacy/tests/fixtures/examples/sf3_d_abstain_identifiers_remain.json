@@ -1,0 +1,99 @@
+{
+ "example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+ "note": "SYNTHETIC. Copied from the SF3 worked examples (spans there were written by hand: the detector field of NAME, ORG and PLACE spans says ner, which this package never runs). {AT} stands for the at sign so that no file holds an address.",
+ "request": {
+  "as_of": "2026-12-23",
+  "case_id": "case_synth00204",
+  "dest": {
+   "payload": "text",
+   "service": "platform_worker",
+   "step": "E3"
+  },
+  "gov": {
+   "contains": {
+    "dates": true,
+    "family_members": true,
+    "free_text": true,
+    "genotype_data": false,
+    "images": false,
+    "includes_minors": true,
+    "phenotype_terms": true
+   },
+   "data_class": "C2",
+   "deid_method": "limited_data_set",
+   "deployment_kind": "institution_hosted",
+   "egress_ceiling": "E3",
+   "generative_model_use": "none",
+   "governance_hash": "69cdad97f6d00121358e95c4c1b1b3cdcb331d194787773c830406ffdb8fd565",
+   "governance_id": "gov_synth00204",
+   "processors_allowed": [],
+   "record_version": 1,
+   "reid_tau": 0.05
+  },
+  "texts": [
+   {
+    "id": "note_1",
+    "lang": "en",
+    "text": "Quinn Sample's family moved from Samplebrook last spring. Seizures began at age 3 y."
+   }
+  ]
+ },
+ "spec_report": {
+  "abstain": {
+   "code": "PRIV_IDENTIFIERS_REMAIN",
+   "message": "1 item(s) in your text could still identify someone and could not be resolved (UNRESOLVED). Nothing was sent off your device.",
+   "resolves_with": [
+    "review the highlighted item",
+    "delete it",
+    "keep this case on the device"
+   ]
+  },
+  "contradictions": [],
+  "effective_class": "C2",
+  "field_actions": [],
+  "label": "identifiable",
+  "redacted": [
+   {
+    "text": "[NAME_1]'s family moved from [UNRESOLVED_1] last spring. Seizures began at age 0-4 y.",
+    "text_id": "note_1"
+   }
+  ],
+  "risk": {
+   "corpus_id": "SYNTH-CORPUS-0001",
+   "direct_residual": 1,
+   "genomic": false,
+   "k_hat": null,
+   "public_match": false,
+   "score": 1.0,
+   "tau": 0.05
+  },
+  "spans": [
+   {
+    "action": "replace",
+    "cls": "NAME",
+    "detector": "dict",
+    "end": 12,
+    "start": 0,
+    "text_id": "note_1"
+   },
+   {
+    "action": "review",
+    "cls": "UNRESOLVED",
+    "detector": "rule",
+    "end": 44,
+    "start": 33,
+    "text_id": "note_1"
+   },
+   {
+    "action": "band",
+    "cls": "AGE",
+    "detector": "rule",
+    "end": 83,
+    "start": 80,
+    "text_id": "note_1"
+   }
+  ],
+  "verdict": "abstain"
+ },
+ "title": "D. Abstain, PRIV_IDENTIFIERS_REMAIN (an unresolved token)"
+}

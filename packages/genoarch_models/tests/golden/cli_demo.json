@@ -1,0 +1,153 @@
+{
+  "alphafold_platform_call": {
+    "adapter": "alphafold_server",
+    "call_mode": "platform_call",
+    "envelope_version": 1,
+    "input_hash": "sha256:cc7a12ed0eee1358df6f7fdceffd94f300f00db53dcd9abda2eaadb9c500843c",
+    "kind": "response",
+    "labels": [],
+    "licence_class": "NONCOMMERCIAL_ONLY",
+    "model_id": "alphafold_server",
+    "model_revision": "not_pinned",
+    "obligations": [],
+    "platform_class": "D",
+    "provenance": {
+      "adapter": "alphafold_server",
+      "adapter_version": "0.1.0",
+      "input_hash": "sha256:cc7a12ed0eee1358df6f7fdceffd94f300f00db53dcd9abda2eaadb9c500843c",
+      "licence_class": "NONCOMMERCIAL_ONLY",
+      "licence_read_date": "2026-12-23",
+      "model_id": "alphafold_server",
+      "model_revision": "not_pinned",
+      "registry_digest": "sha256:8c35980228d207f433a4bf45abc713877f488d1d61deea3e960003c306cab82d",
+      "retrieval_date": "2026-12-23",
+      "stamp": "sha256:42294f91d8d8398c08402640426a5038a76c581dc8b51f64b168b32e199f8246",
+      "synthetic": true
+    },
+    "reason": "AlphaFold Server (web UI, AlphaFold 3 for non-commercial research) has no API: the platform may prepare an input and link out, and never runs a job or accepts a result.",
+    "reason_code": "hand_off_only",
+    "reason_tags": [
+      "hand_off_only:alphafold_server",
+      "licence_forbids:alphafold_server:NOT_CALLABLE",
+      "nc_attestation_required:alphafold_server"
+    ],
+    "resolves_with": [
+      {
+        "action": "use_hand_off",
+        "actor": "platform",
+        "provider": null,
+        "target": "alphafold_server"
+      },
+      {
+        "action": "attest_org_type",
+        "actor": "user",
+        "provider": null,
+        "target": "alphafold_server"
+      }
+    ],
+    "result": null,
+    "retrieval_date": "2026-12-23",
+    "status": "BLOCKED_BY_LICENCE",
+    "synthetic": true,
+    "taint": [
+      "no_docking_screening",
+      "no_ml_training",
+      "non_commercial_only",
+      "not_cacheable"
+    ],
+    "unverified_keys": [
+      "request.payload.* (this package's own key names; only the dialect label alphafoldserver and format version 1 are documented)",
+      "request.payload.entities.ion name spelling (the README lists ten ions by name; the file's spelling was not read)",
+      "request.payload.entities.modifications (not supported: the code names are not in the files read)"
+    ]
+  },
+  "cellgemma": {
+    "adapter": "cellgemma",
+    "call_mode": "platform_call",
+    "envelope_version": 1,
+    "input_hash": "sha256:4272be9a7f01fea68aa7ffc344914e349c13be598c887f7822cd9750df40deff",
+    "kind": "response",
+    "labels": [
+      "model_generated",
+      "experimental_validation_required",
+      "research_use_only"
+    ],
+    "licence_class": "OPEN_ATTRIBUTION_OTHER",
+    "model_id": "cellgemma_e4b",
+    "model_revision": "0000000000000000000000000000000000000000",
+    "obligations": [
+      "Show the card's warning that experimental validation is required with every result (DS02 CellGemma note).",
+      "Check the assay normalisation against the decoder's training assay before decoding (A2 section 2.2).",
+      "No method paper exists: the method citation is UNVERIFIED and not citable (A2 section 2.2)."
+    ],
+    "platform_class": "B",
+    "provenance": {
+      "adapter": "cellgemma",
+      "adapter_version": "0.1.0",
+      "input_hash": "sha256:4272be9a7f01fea68aa7ffc344914e349c13be598c887f7822cd9750df40deff",
+      "licence_class": "OPEN_ATTRIBUTION_OTHER",
+      "licence_read_date": "2026-12-23",
+      "model_id": "cellgemma_e4b",
+      "model_revision": "0000000000000000000000000000000000000000",
+      "registry_digest": "sha256:8c35980228d207f433a4bf45abc713877f488d1d61deea3e960003c306cab82d",
+      "retrieval_date": "2026-12-23",
+      "stamp": "sha256:e00c2335c65c225e8846a64fdfc6c85811bff262b661e56f835b7b554627e26a",
+      "synthetic": true
+    },
+    "reason": null,
+    "reason_code": null,
+    "reason_tags": [],
+    "resolves_with": [],
+    "result": {
+      "decoded": {
+        "tahoe": {
+          "GENEA1": 0.5,
+          "GENEB2": -0.25
+        }
+      },
+      "decoder": "tahoe",
+      "down": [
+        "GENEB2",
+        "GENED4"
+      ],
+      "ranked": [
+        {
+          "direction": "up",
+          "gene": "GENEA1",
+          "rank": 1
+        },
+        {
+          "direction": "down",
+          "gene": "GENEB2",
+          "rank": 2
+        },
+        {
+          "direction": "up",
+          "gene": "GENEC3",
+          "rank": 3
+        },
+        {
+          "direction": "down",
+          "gene": "GENED4",
+          "rank": 4
+        }
+      ],
+      "up": [
+        "GENEA1",
+        "GENEC3"
+      ]
+    },
+    "retrieval_date": "2026-12-23",
+    "status": "OK",
+    "synthetic": true,
+    "taint": [
+      "research_use_only"
+    ],
+    "unverified_keys": [
+      "request.payload.* (this package's own key names; the runner's prompt format was not read)",
+      "response.body.ranked_tokens (own name; the card says ranked genes marked up or down)",
+      "response.body.decoded (own name)"
+    ]
+  },
+  "note": "SYNTHETIC offline demo: no model was called"
+}

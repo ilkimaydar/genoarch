@@ -1,0 +1,38 @@
+{
+  "breaks": "ST-03",
+  "document": {
+    "abstention": {
+      "detail": "no record found",
+      "reason": "no_evidence_found",
+      "resolves_with": [
+        {
+          "action": "add_phenotype_terms"
+        }
+      ]
+    },
+    "determinism_class": "exact",
+    "input_hash": "abababababababababababababababababababababababababababababababab",
+    "output_hash": "abababababababababababababababababababababababababababababababab",
+    "payload": {
+      "genes": [
+        "GENE1"
+      ]
+    },
+    "provenance": [
+      {
+        "date_quality": "release",
+        "pin_id": 41,
+        "published_at": "2026-09-01",
+        "resource_id": "hpo",
+        "sha256": "abababababababababababababababababababababababababababababababab",
+        "version_label": "HPO 2026-09-01"
+      }
+    ],
+    "stage": "phenotype_rank",
+    "version": "1.0.0"
+  },
+  "model": "StageResult",
+  "rule": "a stage result carries exactly one of payload and abstention",
+  "synthetic": true,
+  "what_is_wrong": "The result holds a payload and an abstention."
+}

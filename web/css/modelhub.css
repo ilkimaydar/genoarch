@@ -1,0 +1,96 @@
+/* Genoarch models and services preview (IMP21). Own colour tokens so the contrast test can read every pair; no animation; state is always text.
+   Measured pairs are listed in tests/core/test_modelhub_static.py (WCAG 2.x, at least 4.5:1 for text). */
+.mh-page {
+  --mh-bg: #ffffff;
+  --mh-surface: #f6f7f8;
+  --mh-ink: #14171a;
+  --mh-ink-2: #4a5159;
+  --mh-ink-3: #5f666f;
+  --mh-rule: #d9dde1;
+  --mh-rule-strong: #737b84;
+  --mh-accent: #1f4e79;
+  --mh-accent-tint: #e8eef5;
+  --mh-warn: #8a4b00;
+  --mh-warn-tint: #fbf1e3;
+}
+
+.mh-page main { max-width: 72rem; }
+.mh-page h1 { margin: 0 0 8px; }
+.mh-page h2 { margin: 32px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--mh-rule); font-size: 1.1875rem; }
+.mh-page h3 { margin: 20px 0 6px; font-size: 1rem; }
+.mh-page h4 { margin: 14px 0 4px; font-size: 0.9375rem; color: var(--mh-ink); }
+.mh-page p { margin: 6px 0; max-width: 64rem; }
+.mh-page .meta { color: var(--mh-ink-2); }
+
+.mh-ruo { padding: 8px 12px; border-left: 4px solid var(--mh-accent); background: var(--mh-accent-tint); color: var(--mh-ink); font-weight: 500; }
+.mh-banner { padding: 8px 12px; border: 1px solid var(--mh-warn); border-left-width: 6px; background: var(--mh-warn-tint); color: var(--mh-ink); }
+.mh-status { padding: 6px 10px; border: 1px solid var(--mh-warn); background: var(--mh-warn-tint); color: var(--mh-ink); }
+.mh-state { color: var(--mh-ink); }
+.mh-label { font-weight: 600; color: var(--mh-ink); }
+.mh-fact { color: var(--mh-ink); }
+.mh-none { color: var(--mh-ink-2); font-style: italic; }
+.mh-note { color: var(--mh-ink-2); font-size: 0.875rem; }
+.mh-mono { font-family: var(--mono); font-size: 0.8125rem; overflow-wrap: anywhere; }
+.mh-empty { color: var(--mh-ink-2); font-style: italic; }
+.mh-nc { font-weight: 600; color: var(--mh-ink); white-space: nowrap; }
+.mh-error { color: var(--mh-warn); font-weight: 600; min-height: 1.25em; }
+.mh-held { padding: 8px 12px; border: 1px solid var(--mh-rule-strong); background: var(--mh-surface); color: var(--mh-ink); font-weight: 500; }
+.mh-refusal { padding: 8px 12px; border-left: 4px solid var(--mh-warn); background: var(--mh-warn-tint); color: var(--mh-ink); }
+.mh-stampline { padding: 8px 12px; border: 1px dashed var(--mh-rule-strong); background: var(--mh-surface); color: var(--mh-ink); }
+
+/* status tags: the word is always printed, so the state never rests on colour */
+.mh-tag { display: inline-block; padding: 0 4px; border: 1px solid var(--mh-rule-strong); border-radius: 2px; background: var(--mh-surface); color: var(--mh-ink-2);
+  font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; white-space: nowrap; }
+.mh-tag[data-status="UNVERIFIED"] { border-color: var(--mh-warn); background: var(--mh-warn-tint); color: var(--mh-warn); font-weight: 600; }
+.mh-tag[data-status="VERIFIED_PRIMARY"] { border-color: var(--mh-accent); background: var(--mh-accent-tint); color: var(--mh-accent); }
+
+.mh-toc ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0; padding: 0; list-style: none; }
+.mh-toc a, .mh-links a, .mh-back a { display: inline-block; min-height: 24px; padding: 2px 0; }
+.mh-links { margin: 6px 0; padding-left: 20px; }
+.mh-links li { margin: 4px 0; }
+.mh-steps li { margin: 4px 0; }
+.mh-legend dt { margin-top: 6px; }
+.mh-legend dd { margin: 2px 0 0 0; color: var(--mh-ink); }
+
+.mh-section { margin-top: 8px; }
+.mh-zone { margin-top: 12px; }
+.mh-card { margin: 20px 0; padding: 4px 0 12px; border-top: 2px solid var(--mh-ink); }
+.mh-sec { margin-top: 6px; }
+.mh-msg { margin: 12px 0; padding: 8px 12px; border: 1px solid var(--mh-rule); border-left: 4px solid var(--mh-ink-2); }
+.mh-msg h3 { margin-top: 0; }
+.mh-details { margin: 10px 0; }
+.mh-details summary { cursor: pointer; min-height: 24px; padding: 2px 0; color: var(--mh-accent); }
+
+.mh-table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.875rem; }
+.mh-scroll { overflow-x: auto; }
+.mh-table { min-width: 40rem; } /* a narrow screen scrolls the table; with overflow-wrap: anywhere the columns were 28 px wide, one letter per line (UX04) */
+.mh-table caption { text-align: left; padding: 4px 0; color: var(--mh-ink-2); }
+.mh-table th, .mh-table td { padding: 6px 8px; border-bottom: 1px solid var(--mh-rule); text-align: left; vertical-align: top; color: var(--mh-ink); overflow-wrap: break-word; box-sizing: border-box; min-width: 4.5rem; }
+/* FIX04 (UX04-05): with overflow-wrap: anywhere a column could shrink below its longest word (SECONDARY filled five lines in a 39 px cell at 320 px). Now a column is
+   never narrower than 4.5rem (72 px at 16 px text), keeps its longest word whole, and the table scrolls in its own focusable region where the screen is narrower.
+   Only the source-file column keeps anywhere: its strings are long paths with no space. */
+.mh-table td.mh-src, .mh-table th.mh-src { overflow-wrap: anywhere; }
+.mh-table thead th { background: var(--mh-surface); }
+.mh-table tbody th { min-width: 9rem; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.mh-src { font-family: var(--mono); font-size: 0.75rem; color: var(--mh-ink-2); }
+
+.mh-fieldset { margin: 12px 0; padding: 8px 12px; border: 1px solid var(--mh-rule-strong); }
+.mh-fieldset legend { padding: 0 4px; font-weight: 600; color: var(--mh-ink); }
+.mh-page label { color: var(--mh-ink); }
+.mh-page input[type="text"], .mh-page input[type="password"], .mh-page input[type="number"], .mh-page textarea {
+  min-height: 28px; max-width: 100%; padding: 4px 8px; font: inherit; color: var(--mh-ink); background: var(--mh-bg); border: 1px solid var(--mh-rule-strong); border-radius: 2px; }
+.mh-page input[type="checkbox"] { width: 24px; height: 24px; margin: 0; vertical-align: middle; }
+.mh-page textarea { font-family: var(--mono); font-size: 0.8125rem; }
+.mh-btn { min-height: 28px; min-width: 28px; padding: 4px 12px; font: inherit; color: var(--mh-accent); background: var(--mh-bg); border: 1px solid var(--mh-accent); border-radius: 2px; cursor: pointer; }
+.mh-btn:hover { background: var(--mh-accent-tint); }
+.mh-btn:disabled { color: var(--mh-ink-3); background: var(--mh-surface); border: 1px dashed var(--mh-ink-3); cursor: not-allowed; }
+.mh-page :focus-visible { outline: 2px solid var(--mh-accent); outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .mh-btn, .mh-page input[type="text"], .mh-page input[type="password"], .mh-page input[type="number"] { min-height: 44px; min-width: 44px; }
+  .mh-page input[type="checkbox"] { width: 44px; height: 44px; }
+  .mh-toc a, .mh-links a, .mh-back a, .mh-details summary { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) { .mh-page * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .mh-ruo, .mh-banner, .mh-status, .mh-held, .mh-refusal, .mh-tag { border: 1px solid CanvasText; } }
+@media print { .mh-btn, .mh-toc { display: none; } }

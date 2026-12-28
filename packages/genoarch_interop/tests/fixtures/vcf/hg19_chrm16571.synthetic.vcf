@@ -1,0 +1,6 @@
+##fileformat=VCFv4.2
+##contig=<ID=chr7,length=159138663>
+##contig=<ID=chrM,length=16571>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr7	100000100	.	C	T	50	PASS	.
+chrM	8993	.	T	G	50	PASS	.

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case intake | Genoarch</title>
+<meta name="description" content="Enter the coded details of one case in your browser, see what is still missing before an analysis, and save the case as a file on your device. Research use only.">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 28V15a9 9 0 0 1 18 0v13' fill='none' stroke='%2314171a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/intake.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html#analyze">Genoarch</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#analyze">Analyze</a>
+      <a href="intake.html" aria-current="page">Case intake</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#literature">Literature</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#legal">Legal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="page-head">
+    <h1 id="intake-title">Case intake</h1>
+    <p class="lede">Enter the coded details of one case, see what is still missing before an analysis, and save the case as a file on your device. Everything stays in this browser tab unless you download or save it. No analysis step reads the saved file yet: the Step 1 page and the API do not accept it.</p>
+    <p class="data-line" id="data-line">Loading the HPO index…</p>
+    <noscript><p class="status error">This page needs JavaScript: the form and the completeness check run in your browser. Nothing is sent anywhere.</p></noscript>
+  </div>
+
+  <section class="ruo-notice" aria-labelledby="ruo-title">
+    <h2 id="ruo-title">RESEARCH USE ONLY — NOT FOR CLINICAL USE</h2>
+    <p>Genoarch is a research tool for generating hypotheses about biological mechanism in rare and undiagnosed disease. It is intended for use by researchers. It is <strong>not</strong> intended to diagnose, cure, mitigate, treat or prevent any disease in any individual, and <strong>not</strong> for use in clinical care or in any time-critical decision.</p>
+    <p>Genoarch is not a medical device. It has not been reviewed, cleared or approved by the US Food and Drug Administration or any other regulator, and has not been clinically validated.</p>
+    <p>Outputs are ranked hypotheses generated from public databases and statistical models. They are frequently incomplete and may be wrong. Each is shown with the evidence and sources that produced it so you can review that basis yourself. <strong>No output should be used to make a decision about any patient.</strong></p>
+    <p>Do not enter protected health information, personally identifiable information, or any data you are not authorised to disclose to a third party. See the Data Handling Statement.</p>
+    <p class="meta">What this page does with what you enter: see Privacy on the <a href="index.html#legal">Legal page</a>. Nothing is sent off your device.</p>
+  </section>
+
+  <nav class="jump" aria-label="On this page">
+    <ul>
+      <li><a href="#s-start">Start</a></li>
+      <li><a href="#s-case">1 Case</a></li>
+      <li><a href="#s-pheno">2 Phenotypes</a></li>
+      <li><a href="#s-variants">3 Variants</a></li>
+      <li><a href="#s-tests">4 Earlier tests</a></li>
+      <li><a href="#s-prior">5 Earlier variants</a></li>
+      <li><a href="#s-family">6 Family</a></li>
+      <li><a href="#s-samples">7 Samples and ancestry</a></li>
+      <li><a href="#s-save">8 Save the case</a></li>
+      <li><a href="#triage-title">Completeness check</a></li>
+    </ul>
+  </nav>
+
+  <p class="verdict-brief" id="verdict-brief"><span id="verdict-brief-text"></span> <a href="#triage-title">Go to the completeness check</a></p>
+
+  <div class="intake-layout">
+    <div class="intake-main" id="intake-form">
+
+      <div id="error-summary" class="error-summary" role="group" tabindex="-1" aria-labelledby="error-summary-title" hidden>
+        <h2 id="error-summary-title">There is a problem</h2>
+        <p id="error-summary-intro">Fix these, then try again:</p>
+        <ul id="error-summary-list"></ul>
+      </div>
+
+      <div id="confirm-box" class="confirm-box" role="group" aria-labelledby="confirm-text" hidden>
+        <p id="confirm-text"></p>
+        <p class="actions"><button type="button" class="btn lg primary" id="confirm-yes">Replace</button> <button type="button" class="btn lg neutral" id="confirm-no">Keep what I have</button></p>
+      </div>
+
+      <section class="form-section" id="s-start" aria-labelledby="h-start">
+        <h2 id="h-start">Start</h2>
+        <p class="hint">Begin with the empty form, load a case file you saved earlier, or open a synthetic example. Examples hold invented values and are labelled as synthetic.</p>
+        <p id="synthetic-note" class="synthetic-note" hidden></p>
+        <div class="field">
+          <label for="load-file">Load a case file (JSON)</label>
+          <input type="file" id="load-file" accept=".json,application/json" aria-describedby="h-load-file">
+          <p class="hint" id="h-load-file">Only files made by this page, or the two coded objects of the intake contract, are read. Free text is refused. Nothing is uploaded.</p>
+        </div>
+        <div class="field">
+          <p class="label-like" id="examples-label">Synthetic examples</p>
+          <div class="button-row" role="group" aria-labelledby="examples-label" id="example-buttons"></div>
+        </div>
+        <div class="field" id="restore-box" hidden>
+          <p class="label-like" id="restore-label">Saved in this browser tab</p>
+          <div class="button-row" role="group" aria-labelledby="restore-label">
+            <button type="button" class="btn lg neutral" id="btn-restore">Restore the saved case</button>
+            <button type="button" class="btn lg neutral" id="btn-forget">Forget the saved case</button>
+          </div>
+        </div>
+        <p id="start-msg" class="field-msg" hidden></p>
+        <p class="actions"><button type="button" class="btn lg neutral" id="btn-clear">Clear the form</button></p>
+      </section>
+
+      <section class="form-section" id="s-case" aria-labelledby="h-case">
+        <h2 id="h-case">1. Case</h2>
+        <div class="field">
+          <label for="f-case-ref">Case reference</label>
+          <input type="text" id="f-case-ref" data-key="case_ref" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="80" aria-describedby="h-f-case-ref m-f-case-ref" translate="no">
+          <p class="hint" id="h-f-case-ref">Use a made-up code. Do not use a name, a date of birth, a record number, an email address or a telephone number. Use 8 to 64 letters, digits, hyphens or underscores, with at least two digits.</p>
+          <p class="field-msg" id="m-f-case-ref" hidden></p>
+          <p><button type="button" class="btn lg neutral" id="btn-make-ref">Make a random reference</button></p>
+        </div>
+        <div class="field">
+          <label for="f-f1-gate">Data-use record (step F1) status</label>
+          <select id="f-f1-gate" data-key="f1_gate" data-enum="f1_gate" aria-describedby="h-f-f1-gate m-f-f1-gate"></select>
+          <p class="hint" id="h-f-f1-gate">This page cannot read the case's data-use record. Choose what the record says. What you choose here is not checked: the analysis reads the record itself.</p>
+          <p class="field-msg" id="m-f-f1-gate" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-intake-year">Intake year</label>
+          <input type="text" inputmode="numeric" id="f-intake-year" data-key="intake_year" autocomplete="off" maxlength="4" size="6" aria-describedby="h-f-intake-year m-f-intake-year">
+          <p class="hint" id="h-f-intake-year">The year you are entering this case, with four digits. It is filled in from this device's clock; change it if it is wrong.</p>
+          <p class="field-msg" id="m-f-intake-year" hidden></p>
+        </div>
+        <div class="field-pair">
+          <div class="field">
+            <label for="f-sex">Sex</label>
+            <select id="f-sex" data-key="sex" data-enum="sex"></select>
+          </div>
+          <div class="field">
+            <label for="f-inheritance">Inheritance pattern</label>
+            <select id="f-inheritance" data-key="inheritance" data-enum="inheritance" aria-describedby="h-f-inheritance"></select>
+            <p class="hint" id="h-f-inheritance">The pattern you know or suspect, if any.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section" id="s-pheno" aria-labelledby="h-pheno">
+        <h2 id="h-pheno">2. Phenotypes</h2>
+        <p id="index-error" class="status error" role="alert" hidden><span id="index-error-text"></span> <button type="button" class="btn" id="btn-retry-index">Try again</button></p>
+        <p class="hint">Phenotypes are entered as terms of the Human Phenotype Ontology (HPO), chosen from the search, so that no free text is needed.</p>
+
+        <div class="term-block" id="block-present">
+          <div class="field search">
+            <label for="f-present">Add a phenotype that is present</label>
+            <input type="text" id="f-present" data-key="present" role="combobox" aria-expanded="false" aria-controls="present-results" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-describedby="h-f-present m-f-present" disabled>
+            <ul id="present-results" class="suggest" role="listbox" aria-label="Suggested phenotypes to add as present" hidden></ul>
+            <p class="hint" id="h-f-present">Type a name or an HPO id such as HP:0001250, then choose a suggestion. Up to 60 terms.</p>
+            <p class="field-msg" id="m-f-present" hidden></p>
+          </div>
+          <details class="paste">
+            <summary>Paste HPO ids for present phenotypes</summary>
+            <label for="f-present-paste">HPO ids separated by spaces, commas or new lines</label>
+            <textarea id="f-present-paste" rows="3" autocomplete="off" spellcheck="false" translate="no" disabled></textarea>
+            <p><button type="button" class="btn" id="present-paste-add" disabled>Add the ids as present</button></p>
+          </details>
+          <div class="term-head"><h3 id="h-present-list">Present phenotypes</h3> <span class="meta" id="present-count"></span></div>
+          <ul class="i-term-list" id="present-list" aria-labelledby="h-present-list"></ul>
+          <p class="empty" id="present-empty">No present phenotypes yet.</p>
+        </div>
+
+        <div class="term-block" id="block-absent">
+          <div class="field search">
+            <label for="f-absent">Add a phenotype that was looked for and is absent</label>
+            <input type="text" id="f-absent" data-key="absent" role="combobox" aria-expanded="false" aria-controls="absent-results" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-describedby="h-f-absent m-f-absent" disabled>
+            <ul id="absent-results" class="suggest" role="listbox" aria-label="Suggested phenotypes to add as absent" hidden></ul>
+            <p class="hint" id="h-f-absent">Only phenotypes that were checked and not found. Up to 60 terms.</p>
+            <p class="field-msg" id="m-f-absent" hidden></p>
+          </div>
+          <details class="paste">
+            <summary>Paste HPO ids for absent phenotypes</summary>
+            <label for="f-absent-paste">HPO ids separated by spaces, commas or new lines</label>
+            <textarea id="f-absent-paste" rows="3" autocomplete="off" spellcheck="false" translate="no" disabled></textarea>
+            <p><button type="button" class="btn" id="absent-paste-add" disabled>Add the ids as absent</button></p>
+          </details>
+          <div class="term-head"><h3 id="h-absent-list">Absent phenotypes</h3> <span class="meta" id="absent-count"></span></div>
+          <ul class="i-term-list" id="absent-list" aria-labelledby="h-absent-list"></ul>
+          <p class="empty" id="absent-empty">No absent phenotypes yet.</p>
+        </div>
+
+        <p id="paste-msg" class="field-msg" hidden></p>
+
+        <div class="field">
+          <label for="f-onset-hpo">Age of onset</label>
+          <select id="f-onset-hpo" data-key="onset_hpo" aria-describedby="h-f-onset-hpo m-f-onset-hpo"></select>
+          <p class="hint" id="h-f-onset-hpo">When the first signs began, as an HPO onset class.</p>
+          <p class="field-msg" id="m-f-onset-hpo" hidden></p>
+        </div>
+        <div class="field-pair">
+          <div class="field">
+            <label for="f-pheno-source">How the phenotype list was made</label>
+            <select id="f-pheno-source" data-key="pheno_source" data-enum="pheno_source"></select>
+          </div>
+          <div class="field">
+            <label for="f-review-year">Year the list was last reviewed</label>
+            <input type="text" inputmode="numeric" id="f-review-year" data-key="review_year" autocomplete="off" maxlength="4" size="6" aria-describedby="h-f-review-year m-f-review-year">
+            <p class="hint" id="h-f-review-year">Four digits. Leave empty if not known.</p>
+            <p class="field-msg" id="m-f-review-year" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section" id="s-variants" aria-labelledby="h-variants">
+        <h2 id="h-variants">3. Variants of this case</h2>
+        <p class="note-box">A genome or variant list can point to you or your relatives even without a name; removing identifiers cannot fully prevent that. This case stays on this device unless you choose otherwise.</p>
+        <div class="field">
+          <label for="f-variants">Add a variant (genomic change)</label>
+          <div class="inline-add">
+            <input type="text" id="f-variants" data-key="variants" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="120" aria-describedby="h-f-variants m-f-variants" translate="no">
+            <button type="button" class="btn lg" id="btn-add-variant">Add variant</button>
+          </div>
+          <p class="hint" id="h-f-variants">For example chr1:g.100000001A>G: chromosome, position, reference base and new base. Up to 25 variants.</p>
+          <p class="field-msg" id="m-f-variants" hidden></p>
+        </div>
+        <ul class="i-term-list" id="variants-list" aria-label="Variants of this case"></ul>
+        <p class="empty" id="variants-empty">No variants yet.</p>
+        <div class="field">
+          <label for="f-assembly">Genome build of the variants</label>
+          <select id="f-assembly" data-key="assembly" data-enum="assembly" aria-describedby="h-f-assembly"></select>
+          <p class="hint" id="h-f-assembly">Needed when variants are listed, so that they can be placed on the genome.</p>
+        </div>
+      </section>
+
+      <section class="form-section" id="s-tests" aria-labelledby="h-tests">
+        <h2 id="h-tests">4. Earlier genetic tests</h2>
+        <div class="field">
+          <label for="f-prior-tests-status">Were earlier genetic tests done?</label>
+          <select id="f-prior-tests-status" data-key="prior_tests_status" data-enum="prior_tests_status" aria-describedby="h-f-prior-tests-status"></select>
+          <p class="hint" id="h-f-prior-tests-status">If tests were done, add one entry for each, even if it found nothing.</p>
+        </div>
+        <div id="tests-list"></div>
+        <p class="field-msg" id="m-f-prior-tests-status" hidden></p>
+        <p><button type="button" class="btn lg" id="f-add-test">Add a test</button></p>
+      </section>
+
+      <section class="form-section" id="s-prior" aria-labelledby="h-prior">
+        <h2 id="h-prior">5. Variants reported by earlier tests</h2>
+        <div class="field">
+          <label for="f-prior-variants-status">Did the earlier tests report any variants?</label>
+          <select id="f-prior-variants-status" data-key="prior_variants_status" data-enum="prior_variants_status" aria-describedby="h-f-prior-variants-status"></select>
+          <p class="hint" id="h-f-prior-variants-status">Include variants of uncertain significance. Each one belongs to a test from section 4.</p>
+        </div>
+        <div id="prior-variants-list"></div>
+        <p class="field-msg" id="m-f-prior-variants-status" hidden></p>
+        <p><button type="button" class="btn lg" id="f-add-prior-variant" aria-describedby="h-add-prior-variant">Add a reported variant</button></p>
+        <p class="hint" id="h-add-prior-variant">Add the test that reported the variant first.</p>
+      </section>
+
+      <section class="form-section" id="s-family" aria-labelledby="h-family">
+        <h2 id="h-family">6. Family</h2>
+        <div class="field-pair">
+          <div class="field">
+            <label for="f-parents-available">Parents available</label>
+            <select id="f-parents-available" data-key="parents_available" data-enum="parents_available" aria-describedby="h-f-parents-available"></select>
+            <p class="hint" id="h-f-parents-available">Which parents can be asked or sampled.</p>
+          </div>
+          <div class="field">
+            <label for="f-affected-relatives">Affected relatives</label>
+            <select id="f-affected-relatives" data-key="affected_relatives" data-enum="affected_relatives"></select>
+          </div>
+        </div>
+        <fieldset class="field radio-group" id="f-parental-consanguinity" data-key="parental_consanguinity" data-radios="tri" tabindex="-1">
+          <legend>Parents related by blood</legend>
+          <div class="choices"></div>
+        </fieldset>
+        <div class="field">
+          <label for="f-pedigree">Pedigree</label>
+          <select id="f-pedigree" data-key="pedigree" data-enum="pedigree"></select>
+        </div>
+      </section>
+
+      <section class="form-section" id="s-samples" aria-labelledby="h-samples">
+        <h2 id="h-samples">7. Samples and ancestry</h2>
+        <p class="hint">Which samples exist or can be taken. This tells the analysis which follow-up tests are possible.</p>
+        <fieldset class="field radio-group" id="f-proband-dna" data-key="proband_dna" data-radios="tri" tabindex="-1"><legend>DNA from the person</legend><div class="choices"></div></fieldset>
+        <fieldset class="field radio-group" id="f-proband-rna-or-tissue" data-key="proband_rna_or_tissue" data-radios="tri" tabindex="-1"><legend>RNA or tissue from the person</legend><div class="choices"></div></fieldset>
+        <fieldset class="field radio-group" id="f-parent-dna" data-key="parent_dna" data-radios="tri" tabindex="-1"><legend>DNA from a parent</legend><div class="choices"></div></fieldset>
+        <fieldset class="field radio-group" id="f-affected-relative-dna" data-key="affected_relative_dna" data-radios="tri" tabindex="-1"><legend>DNA from an affected relative</legend><div class="choices"></div></fieldset>
+        <fieldset class="field radio-group" id="f-resampling-possible" data-key="resampling_possible" data-radios="tri" tabindex="-1"><legend>A new sample can be taken</legend><div class="choices"></div></fieldset>
+        <div class="field">
+          <label for="f-ancestry-status">Ancestry status</label>
+          <select id="f-ancestry-status" data-key="ancestry_status" data-enum="ancestry_status" aria-describedby="h-f-ancestry-status"></select>
+          <p class="hint" id="h-f-ancestry-status">Only whether ancestry was declared. The ancestry itself is not entered here.</p>
+        </div>
+      </section>
+
+      <section class="form-section" id="s-save" aria-labelledby="h-save">
+        <h2 id="h-save">8. Save the case</h2>
+        <fieldset class="field attest" id="f-attest" data-key="attest" tabindex="-1" aria-describedby="h-attest">
+          <legend>Confirm each statement yourself</legend>
+          <p class="hint" id="h-attest">You confirm these again every time. They are not saved in the file and nothing fills them in for you.</p>
+          <div class="check"><input type="checkbox" id="f-attest-1" data-attest="1"><label for="f-attest-1">I have not entered a name, date of birth, record number, contact detail or any other information that identifies a person.</label></div>
+          <div class="check"><input type="checkbox" id="f-attest-2" data-attest="2"><label for="f-attest-2">I am authorised to enter this information, and it contains no protected health information that I may not disclose to a third party.</label></div>
+          <div class="check"><input type="checkbox" id="f-attest-3" data-attest="3"><label for="f-attest-3">I understand that this is for research use only and that no output may be used to make a decision about any patient.</label></div>
+        </fieldset>
+        <div class="button-row save-row">
+          <button type="button" class="btn lg primary" id="btn-download" aria-disabled="true" aria-describedby="save-hint">Download the case file</button>
+          <button type="button" class="btn lg" id="btn-save" aria-disabled="true" aria-describedby="save-hint">Save in this browser tab</button>
+        </div>
+        <p class="hint" id="save-hint">Complete the steps above first.</p>
+        <p id="save-msg" class="field-msg" hidden></p>
+        <p class="hint">The file holds only the coded fields on this page, the HPO release used, and a research-use-only statement. Saving in this browser tab keeps the case until you close the tab. A Hold verdict does not stop you saving.</p>
+      </section>
+    </div>
+
+    <section class="triage" id="triage" aria-labelledby="triage-title">
+      <h2 id="triage-title">Completeness check</h2>
+      <p class="meta">Shows what is present and what is missing before an analysis, and why each item matters. It updates as you type. Ready means complete, not correct.</p>
+      <div id="triage-body"></div>
+    </section>
+  </div>
+
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+  <p id="verdict-announce" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+
+<footer class="footer">
+  <div class="inner">
+    <p class="ruo-footer">Research use only. Not a medical device. Not for diagnosis.</p>
+    <p class="meta mono" id="footer-versions">Genoarch engine 0.1.0</p>
+    <p class="meta links"><a href="https://github.com/ilkimaydar/genoarch/blob/main/docs/ACCESSIBILITY.md">Accessibility statement</a> <a href="https://github.com/ilkimaydar/genoarch">Source repository</a> <a href="https://github.com/ilkimaydar/genoarch/issues">Issue tracker</a> <a href="https://github.com/ilkimaydar/genoarch/blob/main/docs/DATA_CARD.md">Data card</a></p>
+  </div>
+</footer>
+<script src="js/engine.js"></script>
+<script src="js/intake_rules.js"></script>
+<script src="js/intake.js"></script>
+</body>
+</html>

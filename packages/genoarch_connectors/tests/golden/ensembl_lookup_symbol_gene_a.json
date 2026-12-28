@@ -1,0 +1,38 @@
+{
+  "assembly_name": "GRCh38",
+  "biotype": "protein_coding",
+  "chromosome": "1",
+  "content_hash": "sha256:226da224a46bd5d2d9f6e80c581c2dee8bc878471c910ffad8a6faa0c5ee8682",
+  "end": 120000,
+  "endpoint": "ensembl.lookup_symbol",
+  "gene_id": "ENSG00000999901",
+  "licence_class": "B",
+  "licence_note": "Open, no restrictions (A4 section 2.2); the register's class is B, attribution (A10 section 4.1).",
+  "licence_taint": null,
+  "origin": "replay:SYNTHETIC",
+  "query": "expand=1",
+  "release": null,
+  "request_key": "rk1:519a90ef75e8da83c259d39d895c29e6d656f24fa8ade30840c5e68fa5c5d43a",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 1,
+  "source": "Ensembl REST: lookup",
+  "species": "homo_sapiens",
+  "start": 100000,
+  "strand": 1,
+  "symbol": "GENE_A",
+  "terms_note": "No restrictions on access or use of the data; code Apache 2.0; third-party limits can apply (A4 section 2.2, L02A-53, L02A-54). The REST service terms page was not read (L02B-046). REST VEP is for interactive lookups: run local VEP at exome or genome scale (A4 section 2.2, S03 section 4.1).",
+  "total_count": 1,
+  "transcripts": [
+    {
+      "biotype": "protein_coding",
+      "id": "ENST00000999901",
+      "is_canonical": true
+    },
+    {
+      "biotype": "retained_intron",
+      "id": "ENST00000999902",
+      "is_canonical": false
+    }
+  ],
+  "truncated": false
+}

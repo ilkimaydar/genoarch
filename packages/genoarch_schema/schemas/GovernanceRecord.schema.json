@@ -1,0 +1,997 @@
+{
+  "$defs": {
+    "AccessItem": {
+      "additionalProperties": false,
+      "properties": {
+        "access_type": {
+          "enum": [
+            "dbgap_data_access_request",
+            "ega_data_access_agreement",
+            "institutional_dua",
+            "other_agreement"
+          ],
+          "title": "Access Type",
+          "type": "string"
+        },
+        "ai_use": {
+          "enum": [
+            "permitted",
+            "prohibited",
+            "unknown"
+          ],
+          "title": "Ai Use",
+          "type": "string"
+        },
+        "approval_ref": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{2,63}$",
+          "title": "Approval Ref",
+          "type": "string"
+        },
+        "duo": {
+          "items": {
+            "$ref": "#/$defs/DuoItem"
+          },
+          "maxItems": 10,
+          "title": "Duo",
+          "type": "array"
+        },
+        "obligations": {
+          "items": {
+            "enum": [
+              "publication_notice",
+              "collaboration",
+              "return_derived_data",
+              "retention_limit",
+              "deposit_notice",
+              "no_recontact"
+            ],
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Obligations",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "recorded_by": {
+          "pattern": "^usr_[0-9a-z]{8,26}$",
+          "title": "Recorded By",
+          "type": "string"
+        },
+        "resource_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{2,47}$",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "security_attestation": {
+          "enum": [
+            "nist_sp_800_171",
+            "iso_27001",
+            "none",
+            "unknown"
+          ],
+          "title": "Security Attestation",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "active",
+            "expired",
+            "revoked"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "third_party_compute_attested": {
+          "title": "Third Party Compute Attested",
+          "type": "boolean"
+        },
+        "valid_from": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "Valid To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource_id",
+        "access_type",
+        "approval_ref",
+        "recorded_by",
+        "valid_from",
+        "valid_to",
+        "duo",
+        "security_attestation",
+        "third_party_compute_attested",
+        "ai_use",
+        "obligations",
+        "status"
+      ],
+      "title": "AccessItem",
+      "type": "object"
+    },
+    "Attestation": {
+      "additionalProperties": false,
+      "properties": {
+        "attestation_id": {
+          "pattern": "^att_[0-9a-z]{8,26}$",
+          "title": "Attestation Id",
+          "type": "string"
+        },
+        "attested_at": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "title": "Attested At",
+          "type": "string"
+        },
+        "attested_by": {
+          "pattern": "^usr_[0-9a-z]{8,26}$",
+          "title": "Attested By",
+          "type": "string"
+        },
+        "consent_basis": {
+          "enum": [
+            "explicit_consent",
+            "ethics_committee_decision",
+            "other_documented"
+          ],
+          "title": "Consent Basis",
+          "type": "string"
+        },
+        "ethics_ref": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{2,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ethics Ref"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expires At"
+        },
+        "jurisdiction": {
+          "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$",
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "revoked_at": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Revoked At"
+        },
+        "scope": {
+          "enum": [
+            "intake",
+            "amendment_widen",
+            "level1_terms",
+            "level2_phenotype_variant"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "session_kind": {
+          "const": "interactive_human",
+          "title": "Session Kind",
+          "type": "string"
+        },
+        "statement_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Statement Sha256",
+          "type": "string"
+        },
+        "wording_version": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Wording Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "attestation_id",
+        "attested_by",
+        "attested_at",
+        "scope",
+        "consent_basis",
+        "jurisdiction",
+        "ethics_ref",
+        "expires_at",
+        "revoked_at",
+        "statement_sha256",
+        "wording_version",
+        "session_kind"
+      ],
+      "title": "Attestation",
+      "type": "object"
+    },
+    "Audit": {
+      "additionalProperties": false,
+      "properties": {
+        "entry_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Entry Hash",
+          "type": "string"
+        },
+        "prev_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Prev Hash"
+        }
+      },
+      "required": [
+        "prev_hash",
+        "entry_hash"
+      ],
+      "title": "Audit",
+      "type": "object"
+    },
+    "ConsentElements": {
+      "additionalProperties": false,
+      "properties": {
+        "data_linkage": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ],
+          "title": "Data Linkage",
+          "type": "string"
+        },
+        "data_sharing": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ],
+          "title": "Data Sharing",
+          "type": "string"
+        },
+        "familial_participation": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ],
+          "title": "Familial Participation",
+          "type": "string"
+        },
+        "recontact_for_matching": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ],
+          "title": "Recontact For Matching",
+          "type": "string"
+        },
+        "return_of_results_to_family": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ],
+          "title": "Return Of Results To Family",
+          "type": "string"
+        }
+      },
+      "required": [
+        "data_sharing",
+        "recontact_for_matching",
+        "data_linkage",
+        "return_of_results_to_family",
+        "familial_participation"
+      ],
+      "title": "ConsentElements",
+      "type": "object"
+    },
+    "Contains": {
+      "additionalProperties": false,
+      "properties": {
+        "dates": {
+          "title": "Dates",
+          "type": "boolean"
+        },
+        "family_members": {
+          "title": "Family Members",
+          "type": "boolean"
+        },
+        "free_text": {
+          "title": "Free Text",
+          "type": "boolean"
+        },
+        "genotype_data": {
+          "title": "Genotype Data",
+          "type": "boolean"
+        },
+        "images": {
+          "title": "Images",
+          "type": "boolean"
+        },
+        "includes_minors": {
+          "title": "Includes Minors",
+          "type": "boolean"
+        },
+        "phenotype_terms": {
+          "title": "Phenotype Terms",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "genotype_data",
+        "phenotype_terms",
+        "free_text",
+        "dates",
+        "images",
+        "family_members",
+        "includes_minors"
+      ],
+      "title": "Contains",
+      "type": "object"
+    },
+    "DuoItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^DUO:[0-9]{7,8}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "modifiers": {
+          "items": {
+            "$ref": "#/$defs/DuoTerm"
+          },
+          "maxItems": 12,
+          "title": "Modifiers",
+          "type": "array"
+        },
+        "version": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "modifiers"
+      ],
+      "title": "DuoItem",
+      "type": "object"
+    },
+    "DuoTerm": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^DUO:[0-9]{7,8}$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "DuoTerm",
+      "type": "object"
+    },
+    "LegalBasis": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "synthetic",
+            "public_data_no_review",
+            "non_human_subjects_determination",
+            "irb_exempt_determination",
+            "irb_approved",
+            "other_ethics_approval"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "consent_elements": {
+          "$ref": "#/$defs/ConsentElements"
+        },
+        "consent_model": {
+          "enum": [
+            "not_applicable",
+            "explicit_consent",
+            "broad_consent",
+            "waiver_of_consent",
+            "deceased_or_unknown"
+          ],
+          "title": "Consent Model",
+          "type": "string"
+        },
+        "determination_ref": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{2,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Determination Ref"
+        },
+        "determined_by": {
+          "enum": [
+            "not_applicable",
+            "institution_irb",
+            "institution_designee",
+            "external_ethics_committee"
+          ],
+          "title": "Determined By",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valid To"
+        }
+      },
+      "required": [
+        "basis",
+        "determination_ref",
+        "determined_by",
+        "valid_from",
+        "valid_to",
+        "consent_model",
+        "consent_elements"
+      ],
+      "title": "LegalBasis",
+      "type": "object"
+    },
+    "Licence": {
+      "additionalProperties": false,
+      "properties": {
+        "class_c_evidence": {
+          "enum": [
+            "excluded",
+            "included_by_researcher"
+          ],
+          "title": "Class C Evidence",
+          "type": "string"
+        },
+        "licence_mode": {
+          "enum": [
+            "open_only",
+            "academic_nc",
+            "byo"
+          ],
+          "title": "Licence Mode",
+          "type": "string"
+        },
+        "use_sector": {
+          "enum": [
+            "academic_nonprofit",
+            "government",
+            "commercial_org",
+            "unknown"
+          ],
+          "title": "Use Sector",
+          "type": "string"
+        }
+      },
+      "required": [
+        "licence_mode",
+        "class_c_evidence",
+        "use_sector"
+      ],
+      "title": "Licence",
+      "type": "object"
+    },
+    "Operator": {
+      "additionalProperties": false,
+      "properties": {
+        "charged": {
+          "title": "Charged",
+          "type": "boolean"
+        },
+        "operator_profile": {
+          "enum": [
+            "non_commercial_org",
+            "commercial"
+          ],
+          "title": "Operator Profile",
+          "type": "string"
+        },
+        "profile_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Profile Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operator_profile",
+        "charged",
+        "profile_hash"
+      ],
+      "title": "Operator",
+      "type": "object"
+    },
+    "PlatformUses": {
+      "additionalProperties": false,
+      "properties": {
+        "ancestry_stratification": {
+          "title": "Ancestry Stratification",
+          "type": "boolean"
+        },
+        "drug_development_research": {
+          "title": "Drug Development Research",
+          "type": "boolean"
+        },
+        "method_development": {
+          "title": "Method Development",
+          "type": "boolean"
+        },
+        "operator_protocol_ref": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{2,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Operator Protocol Ref"
+        },
+        "reanalysis_watch": {
+          "title": "Reanalysis Watch",
+          "type": "boolean"
+        },
+        "research": {
+          "title": "Research",
+          "type": "boolean"
+        },
+        "sharing_level": {
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "title": "Sharing Level",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "research",
+        "ancestry_stratification",
+        "drug_development_research",
+        "method_development",
+        "operator_protocol_ref",
+        "reanalysis_watch",
+        "sharing_level"
+      ],
+      "title": "PlatformUses",
+      "type": "object"
+    },
+    "Retention": {
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "enum": [
+            "R0",
+            "R1",
+            "R2",
+            "R3"
+          ],
+          "title": "Class",
+          "type": "string"
+        },
+        "determination_ref": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{2,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Determination Ref"
+        },
+        "purge_after_days": {
+          "maximum": 1095,
+          "minimum": 0,
+          "title": "Purge After Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "class",
+        "purge_after_days",
+        "determination_ref"
+      ],
+      "title": "Retention",
+      "type": "object"
+    },
+    "UseLimitParams": {
+      "additionalProperties": false,
+      "properties": {
+        "disease_ids": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{1,15}:[A-Za-z0-9_.-]{1,24}$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Disease Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "institutions": {
+          "items": {
+            "pattern": "^org_[0-9a-z]{8,26}$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Institutions",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "moratorium_until": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Moratorium Until"
+        },
+        "projects": {
+          "items": {
+            "pattern": "^prj_[0-9a-z]{8,26}$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Projects",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "regions": {
+          "items": {
+            "pattern": "^[A-Z]{2}$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Regions",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "users": {
+          "items": {
+            "pattern": "^usr_[0-9a-z]{8,26}$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Users",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valid To"
+        }
+      },
+      "required": [
+        "valid_to",
+        "moratorium_until",
+        "regions",
+        "users",
+        "projects",
+        "institutions",
+        "disease_ids"
+      ],
+      "title": "UseLimitParams",
+      "type": "object"
+    },
+    "UseLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "duo": {
+          "items": {
+            "$ref": "#/$defs/DuoItem"
+          },
+          "maxItems": 10,
+          "title": "Duo",
+          "type": "array"
+        },
+        "params": {
+          "$ref": "#/$defs/UseLimitParams"
+        }
+      },
+      "required": [
+        "duo",
+        "params"
+      ],
+      "title": "UseLimits",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One record per case version (SF1 `cgr/1.0`). Construction fails with `type == \"cgr_invariant\"` when an INV rule is broken.",
+  "properties": {
+    "access_register": {
+      "items": {
+        "$ref": "#/$defs/AccessItem"
+      },
+      "maxItems": 50,
+      "title": "Access Register",
+      "type": "array"
+    },
+    "attestations": {
+      "items": {
+        "$ref": "#/$defs/Attestation"
+      },
+      "maxItems": 200,
+      "title": "Attestations",
+      "type": "array"
+    },
+    "audit": {
+      "$ref": "#/$defs/Audit"
+    },
+    "case_id": {
+      "pattern": "^case_[0-9a-z]{8,26}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "contains": {
+      "$ref": "#/$defs/Contains"
+    },
+    "controlled_access": {
+      "title": "Controlled Access",
+      "type": "boolean"
+    },
+    "created_at": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "title": "Created At",
+      "type": "string"
+    },
+    "data_class": {
+      "enum": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "title": "Data Class",
+      "type": "string"
+    },
+    "deid_method": {
+      "enum": [
+        "not_applicable",
+        "safe_harbor",
+        "expert_determination",
+        "other_documented",
+        "limited_data_set",
+        "coded_key_held_elsewhere",
+        "none"
+      ],
+      "title": "Deid Method",
+      "type": "string"
+    },
+    "deployment_kind": {
+      "enum": [
+        "hosted_public",
+        "institution_hosted",
+        "local_only"
+      ],
+      "title": "Deployment Kind",
+      "type": "string"
+    },
+    "egress_ceiling": {
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "title": "Egress Ceiling",
+      "type": "string"
+    },
+    "example_marker": {
+      "anyOf": [
+        {
+          "const": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Example Marker"
+    },
+    "generative_model_use": {
+      "enum": [
+        "none",
+        "local_only",
+        "platform_hosted",
+        "third_party_hosted"
+      ],
+      "title": "Generative Model Use",
+      "type": "string"
+    },
+    "governance_id": {
+      "pattern": "^gov_[0-9a-z]{8,26}$",
+      "title": "Governance Id",
+      "type": "string"
+    },
+    "jurisdiction": {
+      "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$",
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "legal_basis": {
+      "$ref": "#/$defs/LegalBasis"
+    },
+    "licence": {
+      "$ref": "#/$defs/Licence"
+    },
+    "operator": {
+      "$ref": "#/$defs/Operator"
+    },
+    "platform_uses": {
+      "$ref": "#/$defs/PlatformUses"
+    },
+    "processors_allowed": {
+      "items": {
+        "pattern": "^[a-z0-9][a-z0-9._-]{1,39}$",
+        "type": "string"
+      },
+      "maxItems": 40,
+      "title": "Processors Allowed",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "record_version": {
+      "maximum": 100000,
+      "minimum": 1,
+      "title": "Record Version",
+      "type": "integer"
+    },
+    "retention": {
+      "$ref": "#/$defs/Retention"
+    },
+    "schema_version": {
+      "const": "cgr/1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "suspended",
+        "expired",
+        "revoked",
+        "closed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "use_limits": {
+      "$ref": "#/$defs/UseLimits"
+    }
+  },
+  "required": [
+    "schema_version",
+    "governance_id",
+    "case_id",
+    "record_version",
+    "created_at",
+    "status",
+    "deployment_kind",
+    "jurisdiction",
+    "operator",
+    "legal_basis",
+    "data_class",
+    "deid_method",
+    "contains",
+    "use_limits",
+    "platform_uses",
+    "egress_ceiling",
+    "processors_allowed",
+    "generative_model_use",
+    "retention",
+    "licence",
+    "controlled_access",
+    "access_register",
+    "attestations",
+    "audit"
+  ],
+  "title": "GovernanceRecord",
+  "type": "object",
+  "x-genoarch-rules": {
+    "INV-01": "C0 is synthetic or public data: no review reference, no de-identification method",
+    "INV-02": "C1 de-identified: an ethics basis, a stated method, at least one use limit",
+    "INV-03": "C2 limited data set or coded data: an ethics basis, limited or coded method, at least one use limit",
+    "INV-04": "C3 identifiable: an ethics basis, no de-identification, at least one use limit",
+    "INV-05": "any ethics basis needs a determination reference and a named kind of determiner",
+    "INV-06": "hosted prototype keeps C2 and C3 local: egress at most E1 and nothing retained",
+    "INV-07": "hosted prototype caps C1 at E2",
+    "INV-08a": "R0 means no server persistence",
+    "INV-08b": "R1 is at most 30 days",
+    "INV-08c": "R2 is at most 365 days",
+    "INV-08d": "R3 is at most 1095 days",
+    "INV-09a": "R2 is for C0 or C1 only",
+    "INV-09b": "R3 is for C0 only",
+    "INV-09c": "R2 on C1 needs a retention determination reference",
+    "INV-10": "controlled-access data: register entry, not hosted public, E0, R0, no hosted models, no processors, no sharing",
+    "INV-11": "a register entry forces the controlled-access flag",
+    "INV-12a": "onward sharing of non-public data needs the consent element or ethics decision to say yes",
+    "INV-12b": "level 1 sharing needs a level 1 or level 2 attestation on the record",
+    "INV-12c": "level 2 sharing needs a level 2 attestation on the record",
+    "INV-13": "an active record carries a human intake attestation",
+    "INV-14": "a commercial operator or any charging excludes the academic non-commercial licence mode",
+    "INV-15": "operator use of non-public cases for method development needs a protocol reference",
+    "INV-16": "hosted generative models count as E3 egress",
+    "INV-17": "the first version has no predecessor hash, later versions must have one"
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "$defs": {
+    "Feeds": {
+      "additionalProperties": false,
+      "description": "Summaries for S01 to S05 and S08, as built in the S19 reference contract (their shapes are not separately specified in the S19 note).",
+      "properties": {
+        "s01": {
+          "additionalProperties": true,
+          "title": "S01",
+          "type": "object"
+        },
+        "s02": {
+          "additionalProperties": true,
+          "title": "S02",
+          "type": "object"
+        },
+        "s03": {
+          "additionalProperties": true,
+          "title": "S03",
+          "type": "object"
+        },
+        "s04": {
+          "additionalProperties": true,
+          "title": "S04",
+          "type": "object"
+        },
+        "s05": {
+          "additionalProperties": true,
+          "title": "S05",
+          "type": "object"
+        },
+        "s08": {
+          "additionalProperties": true,
+          "title": "S08",
+          "type": "object"
+        }
+      },
+      "required": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s08"
+      ],
+      "title": "Feeds",
+      "type": "object"
+    },
+    "LedgerRow": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_scope": {
+          "title": "Analysis Scope",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "REPORT_OR_RAW_DATA_HELD",
+            "SELF_REPORTED"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "elapsed_class": {
+          "enum": [
+            "SAME_YEAR",
+            "POSSIBLY_GT_1Y",
+            "GT_1Y",
+            "UNKNOWN"
+          ],
+          "title": "Elapsed Class",
+          "type": "string"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "report_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Report Year"
+        },
+        "rerun": {
+          "items": {
+            "$ref": "#/$defs/RerunReason"
+          },
+          "title": "Rerun",
+          "type": "array"
+        },
+        "result": {
+          "title": "Result",
+          "type": "string"
+        },
+        "strong_negative": {
+          "title": "Strong Negative",
+          "type": "boolean"
+        },
+        "test_id": {
+          "title": "Test Id",
+          "type": "string"
+        },
+        "years_elapsed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Years Elapsed"
+        }
+      },
+      "required": [
+        "test_id",
+        "method",
+        "analysis_scope",
+        "result",
+        "report_year",
+        "years_elapsed",
+        "elapsed_class",
+        "strong_negative",
+        "basis",
+        "rerun"
+      ],
+      "title": "LedgerRow",
+      "type": "object"
+    },
+    "PriorVariantRow": {
+      "additionalProperties": false,
+      "properties": {
+        "flags": {
+          "items": {
+            "enum": [
+              "REPORTED_AT_OR_BEFORE_ACMG_2015",
+              "SINGLE_HET_IN_RECESSIVE_GENE",
+              "LAB_PHENOTYPE_MISFIT"
+            ],
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "gene": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gene"
+        },
+        "priority": {
+          "enum": [
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "reported_class": {
+          "title": "Reported Class",
+          "type": "string"
+        },
+        "test_id": {
+          "title": "Test Id",
+          "type": "string"
+        },
+        "variant_id": {
+          "title": "Variant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "variant_id",
+        "test_id",
+        "gene",
+        "reported_class",
+        "flags",
+        "priority"
+      ],
+      "title": "PriorVariantRow",
+      "type": "object"
+    },
+    "RerunReason": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            "ELAPSED_OVER_1Y",
+            "ELAPSED_POSSIBLY_OVER_1Y",
+            "PHENOTYPE_UPDATED_SINCE_TEST",
+            "VARIANTS_REPORTED"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "restart_stage": {
+          "enum": [
+            "S01",
+            "S03",
+            "S04"
+          ],
+          "title": "Restart Stage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "restart_stage"
+      ],
+      "title": "RerunReason",
+      "type": "object"
+    },
+    "TriageAbstention": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "HOLD_F1_GATE",
+            "HOLD_NOTHING_TO_ANALYSE",
+            "HOLD_SCHEMA"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "TriageAbstention",
+      "type": "object"
+    },
+    "TriageItem": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "consumers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Consumers",
+          "type": "array"
+        },
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "BLOCKING",
+            "LIMITING",
+            "ADVISORY"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PRESENT",
+            "MISSING",
+            "NOT_APPLICABLE",
+            "ATTESTED_UNVERIFIED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject"
+        }
+      },
+      "required": [
+        "rule",
+        "code",
+        "status",
+        "severity",
+        "consumers"
+      ],
+      "title": "TriageItem",
+      "type": "object"
+    },
+    "TriageRequest": {
+      "additionalProperties": false,
+      "description": "Shaped like S05's NextEvidence so L4 can take it: `kind` and `source` are proposed new values, existing values are unchanged.",
+      "properties": {
+        "effect": {
+          "title": "Effect",
+          "type": "string"
+        },
+        "gain": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gain"
+        },
+        "item_code": {
+          "title": "Item Code",
+          "type": "string"
+        },
+        "kind": {
+          "const": "intake_item",
+          "default": "intake_item",
+          "title": "Kind",
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "source": {
+          "const": "S19",
+          "default": "S19",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_code",
+        "rule",
+        "priority",
+        "effect"
+      ],
+      "title": "TriageRequest",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "S19Output. `calibration` is fixed: nothing here is calibrated.",
+  "properties": {
+    "abstention": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TriageAbstention"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "calibration": {
+      "const": "NOT_CALIBRATED_V0",
+      "default": "NOT_CALIBRATED_V0",
+      "title": "Calibration",
+      "type": "string"
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Case Id"
+    },
+    "checklist": {
+      "items": {
+        "$ref": "#/$defs/TriageItem"
+      },
+      "title": "Checklist",
+      "type": "array"
+    },
+    "f1_case_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "F1 Case Ref"
+    },
+    "feeds": {
+      "$ref": "#/$defs/Feeds"
+    },
+    "intake_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Intake Hash"
+    },
+    "intake_supplied": {
+      "title": "Intake Supplied",
+      "type": "boolean"
+    },
+    "ledger": {
+      "items": {
+        "$ref": "#/$defs/LedgerRow"
+      },
+      "title": "Ledger",
+      "type": "array"
+    },
+    "prior_variants": {
+      "items": {
+        "$ref": "#/$defs/PriorVariantRow"
+      },
+      "title": "Prior Variants",
+      "type": "array"
+    },
+    "requests": {
+      "items": {
+        "$ref": "#/$defs/TriageRequest"
+      },
+      "title": "Requests",
+      "type": "array"
+    },
+    "ruleset_version": {
+      "default": "S19-rules-0.1",
+      "title": "Ruleset Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "spec_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Spec Hash"
+    },
+    "verdict": {
+      "enum": [
+        "READY",
+        "READY_WITH_LIMITS",
+        "HOLD"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "f1_case_ref",
+    "spec_hash",
+    "intake_hash",
+    "intake_supplied",
+    "verdict",
+    "checklist",
+    "ledger",
+    "prior_variants",
+    "requests",
+    "feeds"
+  ],
+  "title": "TriageResult",
+  "type": "object"
+}

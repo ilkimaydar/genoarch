@@ -1,0 +1,25 @@
+{
+  "adapter": "alphagenome",
+  "description": "SYNTHETIC: invented for tests of the adapter contract. It is not the output of any model and carries no real data.",
+  "routes": {
+    "predict_variant_effect": {
+      "body": {
+        "tracks": [
+          {
+            "alt_value": 2.0,
+            "output_type": "synthetic_track_a",
+            "ref_value": 1.5
+          },
+          {
+            "alt_value": 0.25,
+            "output_type": "synthetic_track_b",
+            "ref_value": 0.75
+          }
+        ],
+        "variant_impact": 0.5
+      },
+      "status": 200
+    }
+  },
+  "synthetic": true
+}

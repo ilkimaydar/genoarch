@@ -1,0 +1,29 @@
+{
+  "breaks": "RN-05",
+  "document": {
+    "attempt": 1,
+    "attempt_group": "g1",
+    "container": "sha256:abababababababababababababababababababababababababababababababab",
+    "credits": {
+      "reserved": 2,
+      "settled": 1
+    },
+    "determinism_class": "exact",
+    "failure": {
+      "class": "infrastructure",
+      "retryable": true
+    },
+    "input_hash": "abababababababababababababababababababababababababababababababab",
+    "output_hash": null,
+    "placement": "t1_api",
+    "seed": 12655672608161816920,
+    "stage": "phenotype_rank",
+    "status": "FAILED",
+    "tolerance": null,
+    "version": "1.0.0"
+  },
+  "model": "StageRun",
+  "rule": "settled credits are zero unless the status is SUCCEEDED, ABSTAINED, CANCELLING or CANCELLED (A10 5.3: FAILED and DENIED refund in full)",
+  "synthetic": true,
+  "what_is_wrong": "A failed stage settled credits; failures refund in full."
+}

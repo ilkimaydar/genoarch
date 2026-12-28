@@ -1,0 +1,81 @@
+{
+  "annotations": [
+    {
+      "colocated_clin_sig": [
+        "uncertain_significance"
+      ],
+      "failed": false,
+      "input_line": "1 100001 . A G . . .",
+      "mane_select_consequence": {
+        "consequence_terms": [
+          "missense_variant"
+        ],
+        "gene_symbol": "GENE_A",
+        "hgvsc": "ENST00000999901.1:c.100A>G",
+        "hgvsp": "ENSP00000999901.1:p.Thr34Ala",
+        "impact": "MODERATE",
+        "mane_select": "NM_9999901.1"
+      },
+      "most_severe_consequence": "missense_variant",
+      "transcript_consequences": [
+        {
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "gene_symbol": "GENE_A",
+          "hgvsc": "ENST00000999901.1:c.100A>G",
+          "hgvsp": "ENSP00000999901.1:p.Thr34Ala",
+          "impact": "MODERATE",
+          "mane_select": "NM_9999901.1"
+        },
+        {
+          "consequence_terms": [
+            "intron_variant"
+          ],
+          "gene_symbol": "GENE_A",
+          "hgvsc": null,
+          "hgvsp": null,
+          "impact": "MODIFIER",
+          "mane_select": null
+        }
+      ],
+      "variant_index": 0
+    },
+    {
+      "colocated_clin_sig": [],
+      "failed": false,
+      "input_line": "2 200002 . C T . . .",
+      "mane_select_consequence": null,
+      "most_severe_consequence": "intron_variant",
+      "transcript_consequences": [
+        {
+          "consequence_terms": [
+            "intron_variant"
+          ],
+          "gene_symbol": "GENE_B",
+          "hgvsc": null,
+          "hgvsp": null,
+          "impact": "MODIFIER",
+          "mane_select": null
+        }
+      ],
+      "variant_index": 1
+    }
+  ],
+  "assembly": "GRCh38",
+  "content_hash": "sha256:80ee628aba9ba7f58b9f7dee1109a2e02fcddfffb15ad42b4fb4cdb91fd35840",
+  "endpoint": "ensembl.vep_region",
+  "licence_class": "B",
+  "licence_note": "Open, no restrictions (A4 section 2.2); the register's class is B, attribution (A10 section 4.1).",
+  "licence_taint": null,
+  "origin": "replay:SYNTHETIC",
+  "query": "body_sha256=8a34013e63d8a22514f1bd98777bfa43b553ad40e28ff3afd84e2c2914a12aba",
+  "release": null,
+  "request_key": "rk1:d7415ab168a18c6a2802b222b1ed9a077f78a7b4bdaa6311431522be4dc587e4",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 2,
+  "source": "Ensembl REST: VEP region",
+  "terms_note": "No restrictions on access or use of the data; code Apache 2.0; third-party limits can apply (A4 section 2.2, L02A-53, L02A-54). The REST service terms page was not read (L02B-046). REST VEP is for interactive lookups: run local VEP at exome or genome scale (A4 section 2.2, S03 section 4.1).",
+  "total_count": 2,
+  "truncated": false
+}

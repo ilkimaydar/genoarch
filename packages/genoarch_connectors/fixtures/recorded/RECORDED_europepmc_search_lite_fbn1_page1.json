@@ -1,0 +1,184 @@
+{
+  "fixture_format": 1,
+  "kind": "RECORDED",
+  "synthetic": false,
+  "fixture_id": "europepmc_search_lite_fbn1_page1",
+  "adapter": "europepmc.search",
+  "recorded_on": "2026-12-23",
+  "note": "Europe PMC search, resultType=lite, first page of 3 for a gene symbol query (A4 example form).",
+  "redactions": [
+    "europepmc_json"
+  ],
+  "plan_sections": [
+    "A4 2.9",
+    "SB3 section 3",
+    "CE-064"
+  ],
+  "request_key": "rk1:a22bfd56e58fbf28cca348c1cc42776b88b9f105473d2a4170432ae060b48110",
+  "request": {
+    "method": "GET",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+    "params": [
+      [
+        "query",
+        "\"FBN1\" AND SRC:MED"
+      ],
+      [
+        "format",
+        "json"
+      ],
+      [
+        "pageSize",
+        "3"
+      ],
+      [
+        "resultType",
+        "lite"
+      ],
+      [
+        "cursorMark",
+        "*"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json;charset=UTF-8"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "version": "6.9",
+        "hitCount": 10566,
+        "nextCursorMark": "AoIIQG17iCg1Njg5NDk0Nw==",
+        "nextPageUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22FBN1%22+AND+SRC%3AMED&cursorMark=AoIIQG17iCg1Njg5NDk0Nw%3D%3D&resultType=lite&pageSize=3&format=json",
+        "request": {
+          "queryString": "\"FBN1\" AND SRC:MED",
+          "resultType": "lite",
+          "cursorMark": "*",
+          "pageSize": 3,
+          "sort": "",
+          "synonym": false
+        },
+        "resultList": {
+          "result": [
+            {
+              "id": "43158028",
+              "source": "MED",
+              "pmid": "43158028",
+              "pmcid": "PMC13849520",
+              "fullTextIdList": {
+                "fullTextId": [
+                  "PMC13849520"
+                ]
+              },
+              "doi": "10.1002/mgg3.70367",
+              "title": "Novel FBN1 and COL1A2 Splice-Site Variants: Molecular Mechanisms and Phenotypic Correlation in a Family.",
+              "authorString": "Fedotova I, Melnik E, Tilavov J, Sviridov P, Sparber P, Skoblov M.",
+              "journalTitle": "Mol Genet Genomic Med",
+              "issue": "12",
+              "journalVolume": "14",
+              "pubYear": "2026",
+              "journalIssn": "2324-9269",
+              "pageInfo": "e70367",
+              "pubType": "research-article; journal article; case reports",
+              "isOpenAccess": "Y",
+              "inEPMC": "Y",
+              "inPMC": "Y",
+              "citedByCount": 0,
+              "hasReferences": "Y",
+              "hasTextMinedTerms": "Y",
+              "hasDbCrossReferences": "N",
+              "hasPDF": "Y",
+              "hasBook": "N",
+              "hasSuppl": "Y",
+              "hasLabsLinks": "N",
+              "hasTMAccessionNumbers": "N",
+              "firstPublicationDate": "2026-12-01",
+              "firstIndexDate": "2026-12-10"
+            },
+            {
+              "id": "43052039",
+              "source": "MED",
+              "pmid": "43052039",
+              "doi": "10.3760/cma.j.cn511374-20260520-00225",
+              "title": "[Advance in the application of FBN1 genetic testing in genetic counseling and family management of Marfan syndrome].",
+              "authorString": "Xiao W, Lu Y, Shen N.",
+              "journalTitle": "Zhonghua Yi Xue Yi Chuan Xue Za Zhi",
+              "issue": "12",
+              "journalVolume": "43",
+              "pubYear": "2026",
+              "journalIssn": "1003-9406",
+              "pageInfo": "952-959",
+              "pubType": "review; journal article; english abstract",
+              "isOpenAccess": "N",
+              "inEPMC": "N",
+              "inPMC": "N",
+              "citedByCount": 0,
+              "hasReferences": "N",
+              "hasTextMinedTerms": "N",
+              "hasDbCrossReferences": "N",
+              "hasPDF": "N",
+              "hasBook": "N",
+              "hasSuppl": "N",
+              "hasLabsLinks": "N",
+              "hasTMAccessionNumbers": "N",
+              "firstPublicationDate": "2026-12-01",
+              "firstIndexDate": "2026-11-20"
+            },
+            {
+              "id": "43011043",
+              "source": "MED",
+              "pmid": "43011043",
+              "pmcid": "PMC13748242",
+              "fullTextIdList": {
+                "fullTextId": [
+                  "PMC13748242"
+                ]
+              },
+              "doi": "10.3389/fcvm.2026.1922704",
+              "title": "Distinct patterns of vascular failure in COL1A1-associated osteogenesis imperfecta and FBN1-associated Marfan syndrome.",
+              "authorString": "Kubota H, Endo H, Nunokawa M, Isaji T, Minegishi S, Tsuchiya H, Kimura M, Ikezoe T, Inaba Y, Takahashi Y, Kogure K, Iwakura T, Ichikawa Y, Hosoi Y.",
+              "journalTitle": "Front Cardiovasc Med",
+              "journalVolume": "13",
+              "pubYear": "2026",
+              "journalIssn": "2297-055x",
+              "pageInfo": "1922704",
+              "pubType": "brief-report; journal article",
+              "isOpenAccess": "Y",
+              "inEPMC": "Y",
+              "inPMC": "Y",
+              "citedByCount": 0,
+              "hasReferences": "Y",
+              "hasTextMinedTerms": "Y",
+              "hasDbCrossReferences": "N",
+              "hasPDF": "Y",
+              "hasBook": "N",
+              "hasSuppl": "Y",
+              "hasLabsLinks": "Y",
+              "hasTMAccessionNumbers": "Y",
+              "tmAccessionTypeList": {
+                "accessionType": [
+                  "doi"
+                ]
+              },
+              "firstPublicationDate": "2026-10-27",
+              "firstIndexDate": "2026-11-12"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

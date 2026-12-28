@@ -13,14 +13,14 @@
   src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
 
 :root {
-  /* Contrast (WCAG 2.x), measured: ink 17.99 on bg; ink-2 8.04 on bg, 7.49 on surface, 6.88 on accent-tint;
-     ink-3 4.86 on bg and 4.53 on surface but 4.16 on accent-tint, so ink-3 text is used on bg only;
-     accent 8.66 on bg, 7.42 on accent-tint; warn 6.09 on warn-tint. Control borders use ink-3 (4.86, above 3.0). */
+  /* Contrast (WCAG 2.x), computed by tests/core/test_a11y_contrast.py: ink 17.99 on bg; ink-2 8.04 on bg, 7.49 on surface, 6.88 on accent-tint;
+     ink-3 (darkened from #6b727b, which was 4.53 on surface and 4.16 on accent-tint) 5.81 on bg, 5.41 on surface, 4.97 on accent-tint, 5.20 on warn-tint;
+     accent 8.66 on bg, 7.42 on accent-tint; warn 6.09 on warn-tint. Control borders use ink-3 (5.81, above 3.0). */
   --bg: #ffffff;
   --surface: #f6f7f8;
   --ink: #14171a;
   --ink-2: #4a5159;
-  --ink-3: #6b727b;
+  --ink-3: #5f666f;
   --rule: #d9dde1;
   --rule-strong: #b7bec6;
   --accent: #1f4e79;
@@ -47,7 +47,7 @@ a { color: var(--accent); text-decoration: underline; text-decoration-thickness:
 a:hover { color: var(--ink); }
 ::selection { background: var(--accent); color: var(--bg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-main:focus { outline: none; }
+main:focus, .results:focus { outline: none; }
 [hidden] { display: none !important; }
 button { font-family: inherit; }
 .mono, .sym { font-family: var(--mono); }
@@ -58,6 +58,9 @@ code { font-family: var(--mono); font-size: 0.8125rem; background: var(--surface
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: absolute; left: 8px; top: -64px; z-index: 20; padding: 8px 12px; background: var(--bg); color: var(--accent); border: 1px solid var(--accent); }
 .skip:focus { top: 8px; }
+/* "Skip to results": in the label row of the search box, out of sight until it has focus, so that it does not move anything. */
+.skip-results { position: absolute; top: 0; right: 0; z-index: 2; padding: 0 4px; font-size: 0.8125rem; background: var(--surface); }
+.skip-results:not(:focus) { width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 /* header, page frame, footer */
@@ -65,7 +68,7 @@ code { font-family: var(--mono); font-size: 0.8125rem; background: var(--surface
 .masthead-inner { max-width: var(--page); margin: 0 auto; padding: 0 var(--pad); min-height: 52px; display: flex; align-items: stretch;
   justify-content: space-between; flex-wrap: wrap; gap: 0 24px; }
 .brand { display: flex; align-items: center; font-size: 1.0625rem; font-weight: 600; color: var(--ink); text-decoration: none; }
-.nav { display: flex; gap: 0 20px; }
+.nav { display: flex; flex-wrap: wrap; gap: 0 20px; } /* INT03: eight links (Roadmap, Structure viewer, Models and services added by three modules) overflowed the page by up to 31 px at 561 px; the links may now wrap at any width */
 .nav a { display: flex; align-items: center; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--ink-2); text-decoration: none; }
 .nav a:hover { color: var(--ink); }
 .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
@@ -120,17 +123,33 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
   padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .t-name { grid-area: name; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
 .t-id { grid-area: id; font-family: var(--mono); font-size: 0.8125rem; }
+.term.has-note { grid-template-areas: "name name name" "id seg rm" "note note note"; }
+.t-notes { grid-area: note; display: grid; gap: 2px; }
+.t-note { font-size: 0.8125rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.t-note strong { font-weight: 600; color: var(--warn); }
 .seg { grid-area: seg; display: inline-flex; border: 1px solid var(--ink-3); border-radius: 2px; background: var(--bg); }
-.seg button { height: 24px; padding: 0 10px; font: inherit; font-size: 0.8125rem; line-height: 1; color: var(--accent); background: var(--bg); border: 0; cursor: pointer; }
-.seg button + button { border-left: 1px solid var(--ink-3); }
-.seg button[aria-pressed="true"] { color: var(--bg); background: var(--accent); }
-.seg button[aria-pressed="true"][data-status="absent"] { background: var(--ink); }
-.seg button:focus-visible { position: relative; z-index: 1; }
-.remove { grid-area: rm; width: 26px; height: 26px; padding: 0; font-size: 1.125rem; line-height: 1; color: var(--ink-2); background: none;
+/* Present and Absent are the two radios of one group (one Tab stop; the arrow keys move between them). The radio itself is invisible and fills its label, so
+   the whole label is the target; the word beside it carries the look of the selected option. */
+.seg-opt { position: relative; display: flex; min-width: 24px; min-height: 24px; margin: 0; font-size: 0.8125rem; font-weight: 400; line-height: 1; cursor: pointer; }
+.seg-opt + .seg-opt { border-left: 1px solid var(--ink-3); }
+.seg-opt input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg-opt span { display: flex; align-items: center; padding: 0 10px; color: var(--accent); background: var(--bg); }
+.seg-opt input:checked + span { color: var(--bg); background: var(--accent); }
+.seg-opt input[data-status="absent"]:checked + span { background: var(--ink); }
+.seg-opt input:focus + span { position: relative; z-index: 1; outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg-opt input:focus:not(:focus-visible) + span { outline: 0; }
+@media (forced-colors: active) { .seg-opt input:checked + span { forced-color-adjust: none; color: HighlightText; background: Highlight; } }
+.remove { grid-area: rm; min-width: 26px; min-height: 26px; padding: 0; font-size: 1.125rem; line-height: 1; color: var(--ink-2); background: none;
   border: 1px solid transparent; border-radius: 2px; cursor: pointer; }
 .remove:hover { color: var(--ink); background: var(--bg); border-color: var(--rule-strong); }
 .empty { margin: 8px 0; font-size: 0.8125rem; color: var(--ink-2); }
 .terms .text-button { margin-top: 8px; }
+.term-tools { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.permalink-box { margin-top: 8px; }
+.permalink-box label { display: block; margin-bottom: 4px; }
+.permalink-row { display: flex; align-items: center; gap: 8px; }
+#permalink-url { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px; font: inherit; font-family: var(--mono); font-size: 0.8125rem; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--ink-3); border-radius: 2px; }
 .excluded { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--rule); }
 .excluded li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 0.8125rem; }
 .excluded .text-button { flex: none; }
@@ -146,19 +165,37 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
 
 /* analyze: results */
 .status { margin-bottom: 12px; color: var(--ink-2); }
+.load-retry { margin: -4px 0 12px; }
 .status.error { padding: 8px 12px; color: var(--warn); background: var(--warn-tint); border: 1px solid var(--warn); }
-.summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; margin: 0 0 32px;
+.summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; margin: 0 0 32px;
   background: var(--bg); border: 1px solid var(--rule); }
 .summary > div { display: grid; grid-template-columns: 9.25rem minmax(0, 1fr); gap: 0 12px; padding: 8px 12px; border-bottom: 1px solid var(--rule); }
-.summary > div:nth-child(-n+3) { border-right: 1px solid var(--rule); }
-.summary > div:nth-child(3), .summary > div:nth-child(6) { border-bottom: 0; }
+.summary > div:nth-child(-n+4) { border-right: 1px solid var(--rule); }
+.summary > div:nth-child(4), .summary > div:last-child { border-bottom: 0; }
 .summary dt { padding-top: 2px; font-size: 0.8125rem; color: var(--ink-2); }
 .summary dd { margin: 0; overflow-wrap: anywhere; }
 .summary .warn { color: var(--warn); background: var(--warn-tint); }
 .summary .warn dt { color: var(--warn); }
 .results section + section { margin-top: 32px; }
+.facts { margin: 0; background: var(--bg); border: 1px solid var(--rule); }
+.facts > div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 12px; padding: 8px 12px; border-bottom: 1px solid var(--rule); }
+.facts > div:last-child { border-bottom: 0; }
+.facts dt { padding-top: 2px; font-size: 0.8125rem; color: var(--ink-2); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.facts ul { margin: 0; padding: 0; list-style: none; }
+.facts li + li { margin-top: 4px; }
+#provenance .ruo-strong { margin-bottom: 8px; }
 .results h2 { margin-bottom: 8px; }
 .note { margin: -4px 0 10px; max-width: 60rem; font-size: 0.8125rem; color: var(--ink-2); }
+.note.link-note, .note.export-note, .facts + .note { margin: 8px 0 0; } /* after .note, which would otherwise pull them up under the box or control above */
+.term-help, .input-status { margin: 6px 0 0; }
+.input-status:empty { margin: 0; }
+#confidence-note { margin: -20px 0 28px; }
+#absent-note { margin: 8px 0 0; }
+#candidates + section { margin-top: 32px; }
+.refusal { margin: 0 0 20px; padding: 12px 16px; color: var(--warn); background: var(--warn-tint); border: 1px solid var(--warn); }
+.refusal p { max-width: 60rem; margin: 0 0 6px; }
+.refusal .btn { margin-top: 6px; }
 .copy-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule); }
 
 /* tables (results, evidence and method metrics share one grammar) */
@@ -193,6 +230,20 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
 .grid tbody tr.selected td { background: var(--accent-tint); }
 .grid tbody tr.selected td:first-child { border-left-color: var(--accent); }
 .grid tbody tr.selected .rk { color: var(--ink-2); }
+/* F05: rows of the Diseases table the index cannot tie to a gene, and entries that share a name with an entry of another source. Marked by a dashed
+   edge and a label, never by colour alone (a selected row keeps its accent colour; the dashes stay). Text and label colours are ink-2, 7.49 or more on surface. */
+.grid tbody tr.no-gene td:first-child { border-left-style: dashed; }
+.grid tbody tr.no-gene:not(.selected) td:first-child { border-left-color: var(--ink-3); }
+.flag { display: inline-block; padding: 0 6px; border: 1px dashed var(--ink-3); border-radius: 3px; font-family: var(--sans); font-size: 0.8125rem; line-height: 1.4; color: var(--ink-2); }
+.flag-dup { border-style: solid; }
+.grid .flag-line { margin-top: 2px; }
+.flag-legend { margin-top: 0; }
+.example-note { margin: 0 0 8px; padding: 4px 8px; border-left: 3px solid var(--ink-3); color: var(--ink); }
+/* F04: the four sentences under the summary of a result. */
+.howto { margin: 0 0 20px; max-width: 60rem; }
+.howto h3 { margin-bottom: 4px; }
+.howto-list { margin: 0; padding-left: 1.25rem; font-size: 0.8125rem; color: var(--ink-2); }
+.howto-list li { margin: 0 0 4px; }
 .row-pick { display: block; width: fit-content; max-width: 100%; padding: 0; font: inherit; color: var(--ink); text-align: left; background: none; border: 0; cursor: pointer; overflow-wrap: anywhere; }
 .row-pick:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .grid .prob { width: 11rem; white-space: nowrap; text-align: right; }
@@ -216,6 +267,7 @@ input[type="radio"] { accent-color: var(--accent); margin: 0; }
 .prose li { margin-bottom: 4px; }
 .prose h2 { margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
 .prose h3 { margin: 20px 0 6px; }
+.prose .notice-text { padding-left: 12px; border-left: 3px solid var(--rule-strong); }
 .prose > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .ruo-strong { padding: 8px 12px; font-weight: 600; background: var(--surface); border: 1px solid var(--rule); }
 dl.defs { display: grid; grid-template-columns: 12rem minmax(0, 1fr); margin: 0 0 12px; border-top: 1px solid var(--rule); }
@@ -254,10 +306,33 @@ dl.defs dt { padding-right: 16px; font-weight: 600; }
 .lit .lit-access { min-width: 8rem; font-size: 0.8125rem; }
 .lit .lit-links { white-space: nowrap; }
 .lit .lit-links a + a { margin-left: 8px; }
+.lit-skip { margin: 0 0 8px; }
+.lit-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; }
+.lit-pager [aria-disabled="true"] { color: var(--ink-3); cursor: default; background: var(--surface); }
+#lit-after:focus { outline: none; }
 .sort-btn { padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 0; cursor: pointer;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .sort-btn:hover, .sort-btn.is-sorted { color: var(--ink); }
 .sort-btn.is-sorted { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+
+/* roadmap page (roadmap.html): a 44rem text column, two filters and one table that scrolls inside its own container;
+   status is words only, the single built row is set in the accent colour and bold */
+.rm-intro { margin-bottom: 20px; }
+.rm-intro p:last-child { margin-bottom: 0; }
+.rm-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 0 0 8px; }
+.rm-field { flex: 0 1 18rem; min-width: 0; }
+.rm-field-reset { flex: none; }
+.rm-field label { display: block; margin-bottom: 4px; }
+.rm-count { margin: 12px 0 8px; }
+.rm { min-width: 62rem; }
+.rm caption { padding: 0 0 6px; text-align: left; font-size: 0.8125rem; color: var(--ink-2); caption-side: top; }
+.rm td.rm-id { width: 3.5rem; font-family: var(--mono); font-size: 0.8125rem; white-space: nowrap; }
+.rm .rm-name { min-width: 14rem; }
+.rm td.rm-built { font-weight: 600; color: var(--accent); }
+.rm .rm-spec { min-width: 10rem; }
+.rm .rm-file { display: block; font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.rm .rm-note { min-width: 18rem; font-size: 0.8125rem; color: var(--ink-2); }
+.rm-legend-block { margin-top: 32px; }
 
 /* narrower screens */
 @media (max-width: 1100px) {
@@ -276,8 +351,8 @@ dl.defs dt { padding-right: 16px; font-weight: 600; }
 }
 @media (max-width: 860px) {
   .summary { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
-  .summary > div:nth-child(-n+3) { border-right: 0; }
-  .summary > div:nth-child(3) { border-bottom: 1px solid var(--rule); }
+  .summary > div:nth-child(-n+4) { border-right: 0; }
+  .summary > div:nth-child(4) { border-bottom: 1px solid var(--rule); }
   .summary > div:last-child { border-bottom: 0; }
 }
 @media (max-width: 560px) {
@@ -286,8 +361,67 @@ dl.defs dt { padding-right: 16px; font-weight: 600; }
   .brand { min-height: 40px; }
   .nav { flex: 1 0 100%; flex-wrap: wrap; gap: 0 16px; border-top: 1px solid var(--rule); }
   .nav a { min-height: 40px; }
-  .summary > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .summary > div, .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   dl.defs { grid-template-columns: minmax(0, 1fr); }
   dl.defs dt { padding-bottom: 0; border-bottom: 0; }
   .footer .links { margin-left: 0; }
 }
+
+/* loading, background analysis and small screens (UX01 F31, F32) */
+.load-progress { display: flex; align-items: center; gap: 8px 12px; margin-top: 6px; }
+.load-progress progress { flex: none; width: 12rem; max-width: 60%; height: 8px; accent-color: var(--accent); }
+.provisional { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 16px; padding: 10px 16px; color: var(--warn); background: var(--warn-tint); border: 1px solid var(--warn); }
+.provisional p { flex: 1 1 24rem; max-width: 60rem; }
+.btn[aria-disabled="true"] { color: var(--ink-3); border-color: var(--rule-strong); cursor: not-allowed; }
+.btn[aria-disabled="true"]:hover { background: var(--bg); }
+.check-line { display: flex; align-items: flex-start; gap: 8px; }
+.check-line input { flex: none; width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--accent); }
+.terms .fold-toggle { display: block; margin: 0 0 8px; }
+.jump-bar { display: none; }
+@media (max-width: 599.98px) { /* below 600 CSS pixels; the same query is in js/progress.js (SMALL_PX) */
+  html { scroll-padding-top: 4rem; } /* a focused control or the target of a link is not left behind the bar below (WCAG 2.4.11) */
+  .jump-bar { display: block; position: sticky; top: 0; z-index: 10; margin: 0 calc(-1 * var(--pad)) 12px; padding: 4px var(--pad); background: var(--bg); border-bottom: 1px solid var(--rule-strong); }
+  .jump-link { display: flex; align-items: center; min-height: 44px; font-weight: 500; }
+  .term-fold.is-collapsed { display: none; }
+}
+
+/* print: the phenotype list, the results, the provenance block and the research-use-only sentence on paper, without the controls. The first rule lists what is
+   left out; tests/js/test_export.py checks that nothing the printout needs sits inside one of those selectors. */
+@media print {
+  @page { margin: 14mm; }
+  html { font-size: 10pt; }
+  body { display: block; min-height: 0; color: #000; background: #fff; }
+  a, a:hover { color: inherit; text-decoration: none; }
+  .skip, .skip-results, .lit-skip, .lit-pager, .nav, .search, #term-help, #input-status, .term-tools, #permalink-box, #link-note, #load-note, .examples, details.settings, .copy-row, #export-note,
+  #show-candidates, .remove, .excluded .text-button, table.diseases th:last-child, table.diseases td:last-child, table.next th:last-child, table.next td:last-child,
+  .footer .links, #jump-bar, #toggle-terms, #run-null, #load-progress-box { display: none; }
+  .term-fold.is-collapsed { display: block !important; }
+  .masthead { border-bottom: 0; }
+  .masthead-inner, .footer .inner { min-height: 0; padding-left: 0; padding-right: 0; }
+  main { max-width: none; padding: 8px 0 0; }
+  .workspace, .panel { display: block; }
+  .panel { padding: 0; background: none; border: 0; }
+  .panel-side { margin-top: 8px; padding-top: 0; border-top: 0; }
+  .panel-main > .terms { margin-top: 8px; }
+  .seg { border: 0; background: none; }
+  .seg-opt, .seg-opt + .seg-opt { height: auto; border: 0; }
+  .seg-opt input, .seg-opt input:not(:checked) + span { display: none; }
+  .seg-opt input:checked + span { padding: 0; color: #000; background: none; font-weight: 600; }
+  .table-scroll, .table-scroll.bounded { max-height: none; overflow: visible; border: 0; }
+  .prob-bar, .prob-bar > span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .grid th, .metrics th { color: #000; }
+  .results section + section { margin-top: 16px; }
+  .summary { margin-bottom: 16px; }
+  tr, .term, .summary > div, .facts > div, .refusal, .provisional { break-inside: avoid; }
+  thead { display: table-header-group; }
+  h1, h2, h3 { break-after: avoid; }
+}
+
+/* F06: Getting started (while no result is shown) and Cite this. Text is ink or ink-2 on the page background. */
+.getting-started { margin: 0 0 20px; max-width: 60rem; }
+.getting-started h3 { margin: 12px 0 4px; }
+.gs-steps { margin: 8px 0 0; padding-left: 1.25rem; }
+.gs-steps li { margin: 0 0 4px; }
+.cite-box { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); max-width: 60rem; }
+.cite-list { margin: 8px 0 0; padding-left: 1.25rem; font-size: 0.8125rem; color: var(--ink-2); }
+.cite-list li { margin: 0 0 6px; overflow-wrap: anywhere; }

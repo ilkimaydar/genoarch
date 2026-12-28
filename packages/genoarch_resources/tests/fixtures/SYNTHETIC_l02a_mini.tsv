@@ -1,0 +1,4 @@
+id	resource	component	primary_url	other_urls_read	date_read	page_copy_or_update_date	evidence_grade	licence_or_terms	quote_max14words	commercial_use	derived_data_obligation	paid_service_use	api_terms_rate_limits	verdict	a4_statement	a4_comparison	stage_spec_statement	stage_comparison	notes
+L02A-90	SYNTHETIC share-alike set	files	https://example.org/synthetic/sa/terms		2026-12-23		A	ODbL 1.0 (SYNTHETIC)		YES	Adapted versions must be offered under the same terms (SYNTHETIC).			SHARE_ALIKE					Invented row for the golden test.
+L02A-91	SYNTHETIC attribution set	files	https://example.org/synthetic/by/terms		2026-12-23		A	CC BY 4.0 (SYNTHETIC)		YES	Credit the provider (SYNTHETIC).			ATTRIBUTION					Invented row for the golden test.
+L02A-92	SYNTHETIC unread set	files	https://example.org/synthetic/unread		2026-12-23		C	not read		UNKNOWN				UNVERIFIED					Invented row: terms not read.

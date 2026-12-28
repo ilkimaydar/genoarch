@@ -1,0 +1,12 @@
+{
+  "breaks": "PH-01",
+  "document": {
+    "case": null,
+    "refusal": null,
+    "report": null
+  },
+  "model": "ImportResult",
+  "rule": "an import result holds exactly one of a case (with its report) and a refusal",
+  "synthetic": true,
+  "what_is_wrong": "An import result with no case and no refusal."
+}

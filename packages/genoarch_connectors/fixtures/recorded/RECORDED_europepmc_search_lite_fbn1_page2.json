@@ -1,0 +1,180 @@
+{
+  "fixture_format": 1,
+  "kind": "RECORDED",
+  "synthetic": false,
+  "fixture_id": "europepmc_search_lite_fbn1_page2",
+  "adapter": "europepmc.search",
+  "recorded_on": "2026-12-23",
+  "note": "Europe PMC search, second page using the cursor from page 1.",
+  "redactions": [
+    "europepmc_json"
+  ],
+  "plan_sections": [
+    "A4 2.9",
+    "SB3 section 3",
+    "CE-064"
+  ],
+  "request_key": "rk1:bfcbaac584dcaca13d5afcd1268db751581f9b4ebb2d58bbf7f60c34e9d1d54d",
+  "request": {
+    "method": "GET",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+    "params": [
+      [
+        "query",
+        "\"FBN1\" AND SRC:MED"
+      ],
+      [
+        "format",
+        "json"
+      ],
+      [
+        "pageSize",
+        "3"
+      ],
+      [
+        "resultType",
+        "lite"
+      ],
+      [
+        "cursorMark",
+        "AoIIQG17iCg1Njg5NDk0Nw=="
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json;charset=UTF-8"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "version": "6.9",
+        "hitCount": 10566,
+        "nextCursorMark": "AoIIQGlURig1Njc0Nzc3OQ==",
+        "nextPageUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22FBN1%22+AND+SRC%3AMED&cursorMark=AoIIQGlURig1Njc0Nzc3OQ%3D%3D&resultType=lite&pageSize=3&format=json",
+        "request": {
+          "queryString": "\"FBN1\" AND SRC:MED",
+          "resultType": "lite",
+          "cursorMark": "AoIIQG17iCg1Njg5NDk0Nw==",
+          "pageSize": 3,
+          "sort": "",
+          "synonym": false
+        },
+        "resultList": {
+          "result": [
+            {
+              "id": "43190466",
+              "source": "MED",
+              "pmid": "43190466",
+              "pmcid": "PMC13869437",
+              "fullTextIdList": {
+                "fullTextId": [
+                  "PMC13869437"
+                ]
+              },
+              "doi": "10.1172/jci204467",
+              "title": "ADAMTSL4 deficiency disrupts vascular smooth muscle matricellular integrity and predisposes to spontaneous coronary artery dissection.",
+              "authorString": "Pinnock CB, Ozel AB, Martin DR, Hunker K, Saw J, Zawistowski M, Vendrov AE, Bergin IL, Apte SS, Fu J, Kumar N, Ganesh SK.",
+              "journalTitle": "J Clin Invest",
+              "issue": "24",
+              "journalVolume": "136",
+              "pubYear": "2026",
+              "journalIssn": "0021-9738; 1558-8238; ",
+              "pageInfo": "e204467",
+              "pubType": "research-article; journal article",
+              "isOpenAccess": "Y",
+              "inEPMC": "Y",
+              "inPMC": "Y",
+              "citedByCount": 0,
+              "hasReferences": "Y",
+              "hasTextMinedTerms": "N",
+              "hasDbCrossReferences": "N",
+              "hasPDF": "Y",
+              "hasBook": "N",
+              "hasSuppl": "Y",
+              "hasLabsLinks": "N",
+              "hasTMAccessionNumbers": "N",
+              "firstPublicationDate": "2026-12-15",
+              "firstIndexDate": "2026-12-16"
+            },
+            {
+              "id": "43123257",
+              "source": "MED",
+              "pmid": "43123257",
+              "doi": "10.1007/s11033-026-13238-z",
+              "title": "Fibrillin-1 and asprosin in kidney disease: from extracellular matrix remodeling to metabolic and tubular injury.",
+              "authorString": "Afsar B, Afsar RE.",
+              "journalTitle": "Mol Biol Rep",
+              "issue": "1",
+              "journalVolume": "53",
+              "pubYear": "2026",
+              "journalIssn": "0301-4851; 1573-4978; ",
+              "pageInfo": "2055",
+              "pubType": "review; journal article",
+              "isOpenAccess": "N",
+              "inEPMC": "N",
+              "inPMC": "N",
+              "citedByCount": 0,
+              "hasReferences": "Y",
+              "hasTextMinedTerms": "Y",
+              "hasDbCrossReferences": "N",
+              "hasPDF": "N",
+              "hasBook": "N",
+              "hasSuppl": "N",
+              "hasLabsLinks": "N",
+              "hasTMAccessionNumbers": "N",
+              "firstPublicationDate": "2026-12-02",
+              "firstIndexDate": "2026-12-03"
+            },
+            {
+              "id": "42912778",
+              "source": "MED",
+              "pmid": "42912778",
+              "pmcid": "PMC13693941",
+              "fullTextIdList": {
+                "fullTextId": [
+                  "PMC13693941"
+                ]
+              },
+              "doi": "10.1371/journal.pone.0361193",
+              "title": "Lens dislocation, OCTA, and archived FBN1 reports: An exploratory study.",
+              "authorString": "Çevik MÖ, Simsek M, Cevik SG, Perente I.",
+              "journalTitle": "PLoS One",
+              "issue": "10",
+              "journalVolume": "21",
+              "pubYear": "2026",
+              "journalIssn": "1932-6203",
+              "pageInfo": "e0361193",
+              "pubType": "research-article; journal article",
+              "isOpenAccess": "Y",
+              "inEPMC": "Y",
+              "inPMC": "Y",
+              "citedByCount": 0,
+              "hasReferences": "Y",
+              "hasTextMinedTerms": "Y",
+              "hasDbCrossReferences": "N",
+              "hasPDF": "Y",
+              "hasBook": "N",
+              "hasSuppl": "Y",
+              "hasLabsLinks": "N",
+              "hasTMAccessionNumbers": "N",
+              "firstPublicationDate": "2026-10-23",
+              "firstIndexDate": "2026-10-24"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

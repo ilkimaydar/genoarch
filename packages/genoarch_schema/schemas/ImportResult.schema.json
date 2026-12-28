@@ -1,0 +1,788 @@
+{
+  "$defs": {
+    "Abstention": {
+      "additionalProperties": false,
+      "description": "A structured \"I do not know\" (A10 2.3). `detail` takes the place of S09's `message`, `resolves_with` of A10's `next_action`.",
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{1,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "detail": {
+          "maxLength": 300,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Detail",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/AbstentionReason"
+        },
+        "resolves_with": {
+          "items": {
+            "$ref": "#/$defs/ResolveWith"
+          },
+          "maxItems": 8,
+          "title": "Resolves With",
+          "type": "array"
+        },
+        "statistic": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "maxProperties": 16,
+              "patternProperties": {
+                "^[a-z][a-z0-9_]{0,31}$": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Statistic"
+        }
+      },
+      "required": [
+        "reason",
+        "detail"
+      ],
+      "title": "Abstention",
+      "type": "object"
+    },
+    "AbstentionReason": {
+      "description": "Why a stage stopped without an answer. A10's list minus `licence_forbids` and `insufficient_credits` (now `denial.code`, SF6 4.1).",
+      "enum": [
+        "below_threshold",
+        "no_evidence_found",
+        "ambiguous_mapping",
+        "input_out_of_domain",
+        "upstream_abstained",
+        "sequence_too_long",
+        "evidence_conflict"
+      ],
+      "title": "AbstentionReason",
+      "type": "string"
+    },
+    "CaseSpec": {
+      "additionalProperties": false,
+      "description": "Immutable CaseSpec v2. Lists that describe sets are sorted and de-duplicated at construction so the same case always has the same hash.",
+      "properties": {
+        "assembly": {
+          "anyOf": [
+            {
+              "enum": [
+                "GRCh38",
+                "GRCh37"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assembly"
+        },
+        "case_id": {
+          "pattern": "^case_[0-9a-z]{8,26}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "created_year": {
+          "maximum": 2100,
+          "minimum": 2000,
+          "title": "Created Year",
+          "type": "integer"
+        },
+        "engine_mode": {
+          "default": "blended",
+          "enum": [
+            "blended",
+            "asymmetric",
+            "symmetric"
+          ],
+          "title": "Engine Mode",
+          "type": "string"
+        },
+        "f1_case_ref": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{8,64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "F1 Case Ref"
+        },
+        "inheritance_models": {
+          "items": {
+            "enum": [
+              "AD",
+              "AR",
+              "XLD",
+              "XLR",
+              "MT",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "minItems": 0,
+          "title": "Inheritance Models",
+          "type": "array"
+        },
+        "knowledge_asof": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Knowledge Asof"
+        },
+        "modifier_hpo": {
+          "items": {
+            "pattern": "^HP:[0-9]{7}$",
+            "type": "string"
+          },
+          "minItems": 0,
+          "title": "Modifier Hpo",
+          "type": "array"
+        },
+        "onset_hpo": {
+          "anyOf": [
+            {
+              "pattern": "^HP:[0-9]{7}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Onset Hpo"
+        },
+        "pedigree": {
+          "items": {
+            "$ref": "#/$defs/Member"
+          },
+          "maxItems": 12,
+          "title": "Pedigree",
+          "type": "array"
+        },
+        "phenotype_terms": {
+          "items": {
+            "$ref": "#/$defs/PhenotypeTerm"
+          },
+          "maxItems": 180,
+          "title": "Phenotype Terms",
+          "type": "array"
+        },
+        "prior_tests": {
+          "items": {
+            "$ref": "#/$defs/PriorTest"
+          },
+          "maxItems": 30,
+          "title": "Prior Tests",
+          "type": "array"
+        },
+        "prior_tests_status": {
+          "default": "UNKNOWN",
+          "enum": [
+            "LISTED",
+            "NONE_DONE",
+            "UNKNOWN"
+          ],
+          "title": "Prior Tests Status",
+          "type": "string"
+        },
+        "requested_stages": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{1,47}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Requested Stages",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "2.0",
+          "default": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sex": {
+          "default": "unknown",
+          "enum": [
+            "F",
+            "M",
+            "unknown"
+          ],
+          "title": "Sex",
+          "type": "string"
+        },
+        "universe": {
+          "items": {
+            "enum": [
+              "OMIM",
+              "ORPHA",
+              "DECIPHER"
+            ],
+            "type": "string"
+          },
+          "minItems": 0,
+          "title": "Universe",
+          "type": "array"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/$defs/VariantEntry"
+          },
+          "maxItems": 25,
+          "title": "Variants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "case_id",
+        "created_year",
+        "requested_stages"
+      ],
+      "title": "CaseSpec",
+      "type": "object",
+      "x-genoarch-rules": {
+        "CS-01": "a term cannot be both present and excluded",
+        "CS-02": "a pedigree must contain the proband P",
+        "CS-03": "a parent named in the pedigree must be a pedigree member",
+        "CS-04": "every variant needs a call for the proband P",
+        "CS-05": "a variant call may only name a member of the pedigree (when a pedigree is given)",
+        "CS-06": "variant keys must be distinct",
+        "CS-07": "prior_tests_status LISTED requires, and only allows, a non-empty prior_tests list",
+        "CS-08": "prior test ids must be distinct",
+        "CS-09": "at most 60 present and 120 excluded phenotype terms",
+        "CS-10": "pedigree member ids must be distinct",
+        "CS-11": "case_id and f1_case_ref must not look like an email address, phone number, government or record number",
+        "CS-12": "no field name may look like an identifier (name, email, phone, address, date of birth, national or record number)"
+      }
+    },
+    "ImportNote": {
+      "additionalProperties": false,
+      "description": "A non-fatal observation: a code and how many times it happened (no values).",
+      "properties": {
+        "code": {
+          "enum": [
+            "SEX_FOLDED_TO_UNKNOWN",
+            "NON_HPO_FEATURE_DROPPED",
+            "HPO_VERSION_UNREADABLE"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "code",
+        "count"
+      ],
+      "title": "ImportNote",
+      "type": "object"
+    },
+    "ImportReport": {
+      "additionalProperties": false,
+      "description": "What the importer read and what it dropped (SF4 import report, trimmed to the phenotype subset). Holds paths and counts only.",
+      "properties": {
+        "answer_bearing_fields_ignored": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_.<>\\[\\]]{1,300}$",
+            "type": "string"
+          },
+          "title": "Answer Bearing Fields Ignored",
+          "type": "array"
+        },
+        "dropped": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[A-Za-z0-9_.<>\\[\\]]{1,300}$": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "title": "Dropped",
+          "type": "object"
+        },
+        "hpo_resource_version": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._:+-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hpo Resource Version"
+        },
+        "hpo_terms_checked_against_release": {
+          "const": false,
+          "default": false,
+          "title": "Hpo Terms Checked Against Release",
+          "type": "boolean"
+        },
+        "identifier_class_dropped": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_.<>\\[\\]]{1,300}$",
+            "type": "string"
+          },
+          "title": "Identifier Class Dropped",
+          "type": "array"
+        },
+        "profile": {
+          "const": "genoarch_schema.phenopacket.step1/0.1",
+          "default": "genoarch_schema.phenopacket.step1/0.1",
+          "title": "Profile",
+          "type": "string"
+        },
+        "source_type": {
+          "const": "Phenopacket",
+          "default": "Phenopacket",
+          "title": "Source Type",
+          "type": "string"
+        },
+        "spec_hash": {
+          "pattern": "^(sha256|hmac-sha256):[0-9a-f]{64}$",
+          "title": "Spec Hash",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "$ref": "#/$defs/ImportNote"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "warnings",
+        "dropped",
+        "identifier_class_dropped",
+        "answer_bearing_fields_ignored",
+        "hpo_resource_version",
+        "spec_hash"
+      ],
+      "title": "ImportReport",
+      "type": "object"
+    },
+    "Member": {
+      "additionalProperties": false,
+      "description": "A pseudonymous pedigree member (SF4 `Member`).",
+      "properties": {
+        "affected": {
+          "default": "unknown",
+          "enum": [
+            "affected",
+            "unaffected",
+            "unknown"
+          ],
+          "title": "Affected",
+          "type": "string"
+        },
+        "father": {
+          "anyOf": [
+            {
+              "pattern": "^(?:P|F|M|S[1-9][0-9]?)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Father"
+        },
+        "id": {
+          "pattern": "^(?:P|F|M|S[1-9][0-9]?)$",
+          "title": "Id",
+          "type": "string"
+        },
+        "mother": {
+          "anyOf": [
+            {
+              "pattern": "^(?:P|F|M|S[1-9][0-9]?)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mother"
+        },
+        "sex": {
+          "default": "unknown",
+          "enum": [
+            "F",
+            "M",
+            "unknown"
+          ],
+          "title": "Sex",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Member",
+      "type": "object"
+    },
+    "PhenotypeTerm": {
+      "additionalProperties": false,
+      "description": "One HPO term, present or excluded (Phenopacket `excluded: true`; A10 and SF4 call excluded terms absent).",
+      "properties": {
+        "hpo_id": {
+          "pattern": "^HP:[0-9]{7}$",
+          "title": "Hpo Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "present",
+            "excluded"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hpo_id",
+        "status"
+      ],
+      "title": "PhenotypeTerm",
+      "type": "object"
+    },
+    "PriorTest": {
+      "additionalProperties": false,
+      "description": "One row of the prior-testing ledger (S19 `PriorTest`).",
+      "properties": {
+        "analysis_scope": {
+          "enum": [
+            "EXOME_OR_GENOME_WIDE",
+            "GENE_PANEL",
+            "SINGLE_GENE",
+            "TARGETED_VARIANT",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ],
+          "title": "Analysis Scope",
+          "type": "string"
+        },
+        "coverage": {
+          "enum": [
+            "PER_GENE_TABLE",
+            "REGION_FILE",
+            "REPORT_STATEMENT",
+            "NONE",
+            "UNKNOWN"
+          ],
+          "title": "Coverage",
+          "type": "string"
+        },
+        "data_available": {
+          "items": {
+            "enum": [
+              "REPORT_ON_FILE",
+              "VCF",
+              "GVCF",
+              "CRAM_OR_BAM",
+              "FASTQ",
+              "TARGET_BED",
+              "COVERAGE_TABLE"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "title": "Data Available",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "design": {
+          "enum": [
+            "PROBAND_ONLY",
+            "TRIO",
+            "OTHER_FAMILY",
+            "UNKNOWN"
+          ],
+          "title": "Design",
+          "type": "string"
+        },
+        "gene_count": {
+          "enum": [
+            "LT_10",
+            "10_TO_99",
+            "100_TO_999",
+            "GE_1000",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ],
+          "title": "Gene Count",
+          "type": "string"
+        },
+        "genome_build": {
+          "enum": [
+            "GRCh37",
+            "GRCh38",
+            "T2T_CHM13",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ],
+          "title": "Genome Build",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "KARYOTYPE",
+            "FISH",
+            "CMA",
+            "MLPA_OR_TARGETED_CNV",
+            "SANGER_SINGLE_GENE",
+            "TARGETED_PANEL",
+            "EXOME",
+            "GENOME_SHORT_READ",
+            "GENOME_LONG_READ",
+            "RNA_SEQ",
+            "MITOCHONDRIAL",
+            "REPEAT_EXPANSION",
+            "METHYLATION",
+            "BIOCHEMICAL",
+            "OTHER",
+            "UNKNOWN"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "reanalysis": {
+          "enum": [
+            "NONE_SINCE_REPORT",
+            "LAB_REANALYSIS",
+            "RESEARCH_REANALYSIS",
+            "UNKNOWN"
+          ],
+          "title": "Reanalysis",
+          "type": "string"
+        },
+        "report_year": {
+          "anyOf": [
+            {
+              "maximum": 2100,
+              "minimum": 1990,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Report Year"
+        },
+        "result": {
+          "enum": [
+            "NEGATIVE",
+            "VUS_ONLY",
+            "PARTIAL_FINDING",
+            "INCONCLUSIVE_QC",
+            "UNKNOWN"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "setting": {
+          "enum": [
+            "CLINICAL",
+            "RESEARCH",
+            "DIRECT_TO_CONSUMER",
+            "UNKNOWN"
+          ],
+          "title": "Setting",
+          "type": "string"
+        },
+        "test_id": {
+          "pattern": "^T[0-9]{2}$",
+          "title": "Test Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "test_id",
+        "method",
+        "analysis_scope",
+        "gene_count",
+        "setting",
+        "report_year",
+        "result",
+        "genome_build",
+        "design",
+        "reanalysis",
+        "data_available",
+        "coverage"
+      ],
+      "title": "PriorTest",
+      "type": "object"
+    },
+    "ResolveWith": {
+      "additionalProperties": false,
+      "description": "One typed action that would resolve an abstention or a denial (SL06, SX1, SX3, S05 and others use `{action, quantity?}`).\n\nThe closed list of actions (V04 SG-7, OD-044) is not enforced here; see `KNOWN_RESOLVE_ACTIONS`. Fields some specs add (`id`, `needs`,\n`value`; S16) and a date for `wait_until` have no agreed name yet and are not modelled.",
+      "properties": {
+        "action": {
+          "pattern": "^[a-z][a-z0-9_]{1,47}$",
+          "title": "Action",
+          "type": "string"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{1,31}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "ResolveWith",
+      "type": "object"
+    },
+    "VariantEntry": {
+      "additionalProperties": false,
+      "description": "A keyed variant with a genotype call per member (SF4 `VariantEntry`).",
+      "properties": {
+        "calls": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^(?:P|F|M|S[1-9][0-9]?)$": {
+              "enum": [
+                "ref",
+                "het",
+                "hom",
+                "hemi",
+                "nocall"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "Calls",
+          "type": "object"
+        },
+        "key": {
+          "pattern": "^(?:[1-9]|1[0-9]|2[0-2]|X|Y|MT)-[1-9][0-9]{0,9}-[ACGT]{1,50}-[ACGT]{1,50}$",
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "title": "VariantEntry",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The outcome of an import: a CaseSpec with its report, or a refusal in the Abstention shape (`input_out_of_domain`, SF4).",
+  "properties": {
+    "case": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CaseSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "refusal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Abstention"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "report": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ImportReport"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "title": "ImportResult",
+  "type": "object",
+  "x-genoarch-rules": {
+    "CS-01": "a term cannot be both present and excluded",
+    "CS-02": "a pedigree must contain the proband P",
+    "CS-03": "a parent named in the pedigree must be a pedigree member",
+    "CS-04": "every variant needs a call for the proband P",
+    "CS-05": "a variant call may only name a member of the pedigree (when a pedigree is given)",
+    "CS-06": "variant keys must be distinct",
+    "CS-07": "prior_tests_status LISTED requires, and only allows, a non-empty prior_tests list",
+    "CS-08": "prior test ids must be distinct",
+    "CS-09": "at most 60 present and 120 excluded phenotype terms",
+    "CS-10": "pedigree member ids must be distinct",
+    "CS-11": "case_id and f1_case_ref must not look like an email address, phone number, government or record number",
+    "CS-12": "no field name may look like an identifier (name, email, phone, address, date of birth, national or record number)",
+    "PH-01": "an import result holds exactly one of a case (with its report) and a refusal",
+    "ST-01": "detail must not look like an email address, government number or record number"
+  }
+}

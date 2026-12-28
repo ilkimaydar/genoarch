@@ -1,0 +1,66 @@
+{
+  "case_spec": {
+    "case_id": "case_example02",
+    "created_year": 2026,
+    "f1_case_ref": "EXAMPLE-F1-0002",
+    "phenotype_terms": [
+      {
+        "hpo_id": "HP:0001250",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001263",
+        "status": "present"
+      }
+    ],
+    "requested_stages": [
+      "phenotype_rank"
+    ],
+    "schema_version": "2.0"
+  },
+  "description": "Two present terms and nothing else: no onset, no variants, no pedigree, no prior tests, every intake flag unknown. The case is valid; the triage reads READY_WITH_LIMITS and lists what to ask for.",
+  "example_id": "02_sparse",
+  "expect": {
+    "case_spec_valid": true,
+    "spec_hash": "sha256:259df0c586db47a93b164c46418e13e7095332d7064f92f587d466f1ae731965",
+    "unmet_rules": [
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R12",
+      "R14",
+      "R15",
+      "R17",
+      "R18"
+    ],
+    "verdict": "READY_WITH_LIMITS"
+  },
+  "intake": {
+    "ancestry_status": "NOT_DECLARED",
+    "f1_gate": "OPEN",
+    "family": {
+      "affected_relatives": "UNKNOWN",
+      "parental_consanguinity": "UNKNOWN",
+      "parents_available": "UNKNOWN",
+      "pedigree": "UNKNOWN"
+    },
+    "intake_year": 2026,
+    "phenotyping": {
+      "last_review_year": null,
+      "source": "UNKNOWN"
+    },
+    "prior_variants": [],
+    "prior_variants_status": "UNKNOWN",
+    "samples": {
+      "affected_relative_dna": "UNKNOWN",
+      "parent_dna": "UNKNOWN",
+      "proband_dna": "UNKNOWN",
+      "proband_rna_or_tissue": "UNKNOWN",
+      "resampling_possible": "UNKNOWN"
+    },
+    "schema_version": "1.0"
+  },
+  "synthetic": true,
+  "title": "A sparse case"
+}

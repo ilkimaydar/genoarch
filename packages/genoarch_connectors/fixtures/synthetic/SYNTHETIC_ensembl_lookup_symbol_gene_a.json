@@ -1,0 +1,79 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "ensembl_lookup_symbol_gene_a",
+  "adapter": "ensembl.lookup_symbol",
+  "note": "Ensembl lookup by symbol. The request form is from A4 section 2.2 (lookup/symbol/homo_sapiens, expand=1). A4 gives no response keys: every key below is from the author's knowledge of the service (UNVERIFIED). Fake gene, ids and coordinates.",
+  "plan_sections": [
+    "A4 2.2",
+    "S18 3"
+  ],
+  "unverified_fields": [
+    "id",
+    "display_name",
+    "species",
+    "assembly_name",
+    "biotype",
+    "seq_region_name",
+    "start",
+    "end",
+    "strand",
+    "Transcript.id",
+    "Transcript.biotype",
+    "Transcript.is_canonical"
+  ],
+  "request_key": "rk1:519a90ef75e8da83c259d39d895c29e6d656f24fa8ade30840c5e68fa5c5d43a",
+  "request": {
+    "method": "GET",
+    "url": "https://rest.ensembl.org/lookup/symbol/homo_sapiens/GENE_A",
+    "params": [
+      [
+        "expand",
+        "1"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "id": "ENSG00000999901",
+        "display_name": "GENE_A",
+        "species": "homo_sapiens",
+        "assembly_name": "GRCh38",
+        "biotype": "protein_coding",
+        "seq_region_name": "1",
+        "start": 100000,
+        "end": 120000,
+        "strand": 1,
+        "Transcript": [
+          {
+            "id": "ENST00000999901",
+            "biotype": "protein_coding",
+            "is_canonical": 1
+          },
+          {
+            "id": "ENST00000999902",
+            "biotype": "retained_intron",
+            "is_canonical": 0
+          }
+        ]
+      }
+    }
+  }
+}

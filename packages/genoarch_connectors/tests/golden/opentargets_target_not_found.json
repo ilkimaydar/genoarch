@@ -1,0 +1,4 @@
+{
+  "message": "Open Targets Platform GraphQL: HTTP 200: target not found",
+  "raises": "NotFoundError"
+}

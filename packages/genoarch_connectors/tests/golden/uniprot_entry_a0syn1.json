@@ -1,0 +1,35 @@
+{
+  "content_hash": "sha256:1c2d5208d30946b6e187b670e124c24adcbe5be3ab9a33dcf88e1310b355387e",
+  "endpoint": "uniprot.entry",
+  "licence_class": "B",
+  "licence_note": "CC BY 4.0, class B (A10 section 4.1, L02A-26): show the attribution wherever UniProt-derived fields are shown.",
+  "licence_taint": null,
+  "origin": "replay:SYNTHETIC",
+  "query": "fields=accession%2Csequence%2Cft_domain",
+  "record": {
+    "accession": "A0SYN1",
+    "entry_name": "GENEA_SYNTH",
+    "features": [
+      {
+        "description": "Synthetic domain A",
+        "end": 12,
+        "start": 3,
+        "type": "Domain"
+      }
+    ],
+    "gene_names": [
+      "GENE_A"
+    ],
+    "organism_id": 9606,
+    "sequence": "MSYNTHETICGENEAAAKKLLVVTTPPNNDDEEQQRRFFWWYYHHCCIIMMSSGG",
+    "sequence_length": 55
+  },
+  "release": null,
+  "request_key": "rk1:ecfeccd117a5763d92fb2293cacf9c77d808c10d31f9009765b30e272bae60ef",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 1,
+  "source": "UniProt REST",
+  "terms_note": "CC BY 4.0: commercial use and re-serving allowed with attribution (A4 section 2.7, L02A-26). The register read the licence as a snippet through the help API, not the rendered page.",
+  "total_count": 1,
+  "truncated": false
+}

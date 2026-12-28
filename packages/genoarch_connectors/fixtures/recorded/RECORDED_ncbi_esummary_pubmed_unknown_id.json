@@ -1,0 +1,79 @@
+{
+  "fixture_format": 1,
+  "kind": "RECORDED",
+  "synthetic": false,
+  "fixture_id": "ncbi_esummary_pubmed_unknown_id",
+  "adapter": "ncbi.esummary",
+  "recorded_on": "2026-12-23",
+  "note": "PubMed esummary for an id that does not exist: the per-record error shape.",
+  "redactions": [],
+  "plan_sections": [
+    "A4 2.9",
+    "CE-065"
+  ],
+  "request_key": "rk1:8f0dcdefcdc2e683fe2dadb7507a540afa03dd5265ee79134031a67880564e8f",
+  "request": {
+    "method": "GET",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+    "params": [
+      [
+        "db",
+        "pubmed"
+      ],
+      [
+        "id",
+        "999999999"
+      ],
+      [
+        "retmode",
+        "json"
+      ],
+      [
+        "tool",
+        "udp-research"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json; charset=UTF-8"
+      ],
+      [
+        "x-ratelimit-limit",
+        "3"
+      ],
+      [
+        "x-ratelimit-remaining",
+        "1"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "header": {
+          "type": "esummary",
+          "version": "0.3"
+        },
+        "result": {
+          "uids": [
+            "999999999"
+          ],
+          "999999999": {
+            "uid": "999999999",
+            "error": "cannot get document summary"
+          }
+        }
+      }
+    }
+  }
+}

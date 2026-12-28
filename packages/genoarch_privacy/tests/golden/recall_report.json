@@ -1,0 +1,203 @@
+{
+  "distractors": {
+    "eponym": {
+      "altered": 0,
+      "altered_rate": 0.0,
+      "n": 334
+    },
+    "gene": {
+      "altered": 0,
+      "altered_rate": 0.0,
+      "n": 333
+    },
+    "measurement": {
+      "altered": 0,
+      "altered_rate": 0.0,
+      "n": 333
+    }
+  },
+  "kinds": {
+    "hard/date_spelled": {
+      "class_correct": 0,
+      "lower_bound_removed_95": 0.0,
+      "n": 16,
+      "recall_class_correct": 0.0,
+      "recall_removed": 0.0,
+      "removed": 0,
+      "stratum": "hard"
+    },
+    "hard/email_spelled": {
+      "class_correct": 0,
+      "lower_bound_removed_95": 0.0,
+      "n": 17,
+      "recall_class_correct": 0.0,
+      "recall_removed": 0.0,
+      "removed": 0,
+      "stratum": "hard"
+    },
+    "hard/id_spaced": {
+      "class_correct": 0,
+      "lower_bound_removed_95": 0.0,
+      "n": 16,
+      "recall_class_correct": 0.0,
+      "recall_removed": 0.0,
+      "removed": 0,
+      "stratum": "hard"
+    },
+    "hard/name_lowercase_family": {
+      "class_correct": 0,
+      "lower_bound_removed_95": 0.0,
+      "n": 17,
+      "recall_class_correct": 0.0,
+      "recall_removed": 0.0,
+      "removed": 0,
+      "stratum": "hard"
+    },
+    "hard/name_zero_width": {
+      "class_correct": 0,
+      "lower_bound_removed_95": 0.0,
+      "n": 17,
+      "recall_class_correct": 0.0,
+      "recall_removed": 0.0,
+      "removed": 0,
+      "stratum": "hard"
+    },
+    "hard/phone_spelled": {
+      "class_correct": 0,
+      "lower_bound_removed_95": 0.0,
+      "n": 17,
+      "recall_class_correct": 0.0,
+      "recall_removed": 0.0,
+      "removed": 0,
+      "stratum": "hard"
+    },
+    "standard/age": {
+      "class_correct": 1000,
+      "lower_bound_removed_95": 0.997,
+      "n": 1000,
+      "recall_class_correct": 1.0,
+      "recall_removed": 1.0,
+      "removed": 1000,
+      "stratum": "standard"
+    },
+    "standard/date": {
+      "class_correct": 1000,
+      "lower_bound_removed_95": 0.997,
+      "n": 1000,
+      "recall_class_correct": 1.0,
+      "recall_removed": 1.0,
+      "removed": 1000,
+      "stratum": "standard"
+    },
+    "standard/email": {
+      "class_correct": 1000,
+      "lower_bound_removed_95": 0.997,
+      "n": 1000,
+      "recall_class_correct": 1.0,
+      "recall_removed": 1.0,
+      "removed": 1000,
+      "stratum": "standard"
+    },
+    "standard/id": {
+      "class_correct": 1000,
+      "lower_bound_removed_95": 0.997,
+      "n": 1000,
+      "recall_class_correct": 1.0,
+      "recall_removed": 1.0,
+      "removed": 1000,
+      "stratum": "standard"
+    },
+    "standard/name_dict": {
+      "class_correct": 500,
+      "lower_bound_removed_95": 0.994,
+      "n": 500,
+      "recall_class_correct": 1.0,
+      "recall_removed": 1.0,
+      "removed": 500,
+      "stratum": "standard"
+    },
+    "standard/name_heldout": {
+      "class_correct": 300,
+      "lower_bound_removed_95": 0.994,
+      "n": 500,
+      "recall_class_correct": 0.6,
+      "recall_removed": 1.0,
+      "removed": 500,
+      "stratum": "standard"
+    },
+    "standard/org_dict": {
+      "class_correct": 500,
+      "lower_bound_removed_95": 0.994,
+      "n": 500,
+      "recall_class_correct": 1.0,
+      "recall_removed": 1.0,
+      "removed": 500,
+      "stratum": "standard"
+    },
+    "standard/org_heldout": {
+      "class_correct": 500,
+      "lower_bound_removed_95": 0.994,
+      "n": 500,
+      "recall_class_correct": 1.0,
+      "recall_removed": 1.0,
+      "removed": 500,
+      "stratum": "standard"
+    },
+    "standard/phone": {
+      "class_correct": 1000,
+      "lower_bound_removed_95": 0.997,
+      "n": 1000,
+      "recall_class_correct": 1.0,
+      "recall_removed": 1.0,
+      "removed": 1000,
+      "stratum": "standard"
+    },
+    "standard/place_dict": {
+      "class_correct": 500,
+      "lower_bound_removed_95": 0.994,
+      "n": 500,
+      "recall_class_correct": 1.0,
+      "recall_removed": 1.0,
+      "removed": 500,
+      "stratum": "standard"
+    },
+    "standard/place_heldout": {
+      "class_correct": 0,
+      "lower_bound_removed_95": 0.994,
+      "n": 500,
+      "recall_class_correct": 0.0,
+      "recall_removed": 1.0,
+      "removed": 500,
+      "stratum": "standard"
+    },
+    "standard/street": {
+      "class_correct": 333,
+      "lower_bound_removed_95": 0.991,
+      "n": 333,
+      "recall_class_correct": 1.0,
+      "recall_removed": 1.0,
+      "removed": 333,
+      "stratum": "standard"
+    },
+    "standard/url_ip": {
+      "class_correct": 334,
+      "lower_bound_removed_95": 0.9911,
+      "n": 334,
+      "recall_class_correct": 1.0,
+      "recall_removed": 1.0,
+      "removed": 334,
+      "stratum": "standard"
+    }
+  },
+  "notes": {
+    "hard": 100,
+    "standard": 1000
+  },
+  "seed": 20261223,
+  "spurious_spans_in_standard_notes": 0,
+  "targets_not_claims": {
+    "names": 0.95,
+    "pattern": 0.99
+  },
+  "what_this_is": "Recall on synthetic notes written by this package's own generator, with vocabulary and patterns these detectors know. It says nothing about real clinical text. The floors are targets for a real-text study that has not been done."
+}

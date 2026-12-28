@@ -1,0 +1,18 @@
+LABELS_UNOBTAINABLE
+  message:     Release not decided: criterion EXAMPLE-ID has no valid measurement on this candidate (LABELS_UNOBTAINABLE). No release was declared and the previous release stays current. This is not a test failure.
+  resolved by: obtain the labels for EXAMPLE-ID
+LEAKAGE_UNSTRATIFIED
+  message:     Release not decided: criterion EXAMPLE-ID has no valid measurement on this candidate (LEAKAGE_UNSTRATIFIED). No release was declared and the previous release stays current. This is not a test failure.
+  resolved by: declare the items in section 8.2 (1) to (4) and add the overlap and no-overlap strata
+NOT_RUN
+  message:     Release not decided: criterion EXAMPLE-ID has no valid measurement on this candidate (NOT_RUN). No release was declared and the previous release stays current. This is not a test failure.
+  resolved by: run the test for EXAMPLE-ID
+OWNER_INPUT_MISSING
+  message:     Release not decided: criterion EXAMPLE-ID has no valid measurement on this candidate (OWNER_INPUT_MISSING). No release was declared and the previous release stays current. This is not a test failure.
+  resolved by: the owner supplies the missing input for EXAMPLE-ID
+PIN_DRIFT
+  message:     Release not decided: criterion EXAMPLE-ID has no valid measurement on this candidate (PIN_DRIFT). No release was declared and the previous release stays current. This is not a test failure.
+  resolved by: re-measure EXAMPLE-ID on the candidate pins
+SNAPSHOT_UNAPPROVED
+  message:     Release not decided: criterion EXAMPLE-ID has no valid measurement on this candidate (SNAPSHOT_UNAPPROVED). No release was declared and the previous release stays current. This is not a test failure.
+  resolved by: a second approver signs off the changed snapshot for EXAMPLE-ID

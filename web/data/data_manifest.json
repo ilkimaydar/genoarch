@@ -1,0 +1,54 @@
+{
+ "format": "genoarch-data-manifest",
+ "schema_version": "1.0",
+ "read_only": true,
+ "description": "The data release this build holds, read from the metadata of data/index.json.gz and data/calibration.json. It is a record, not a switch: this version holds one release.",
+ "releases": [
+  {
+   "knowledge_as_of": "2026-09-02",
+   "hpo_ontology_release": "2026-09-01",
+   "hpo_annotation_release": "2026-09-02",
+   "index_file": "data/index.json.gz",
+   "index_build_date": "unknown",
+   "index_counts": {
+    "terms": 19178,
+    "diseases": 12865,
+    "genes": 5268,
+    "annotations": 264562
+   },
+   "sources": [
+    {
+     "name": "hp.json",
+     "sha256": "a7b3a012e7b4007a35a7cf8da35f2373b54cc16907f80d13d62470d31f833501",
+     "bytes": 21915519,
+     "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.json"
+    },
+    {
+     "name": "phenotype.hpoa",
+     "sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72",
+     "bytes": 35816037,
+     "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/phenotype.hpoa"
+    },
+    {
+     "name": "genes_to_disease.txt",
+     "sha256": "7937a1b92779dc8614e39ace623b443c7c71dd15e4de11d5e52b14e331ab5978",
+     "bytes": 1492039,
+     "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/genes_to_disease.txt"
+    },
+    {
+     "name": "genes_to_phenotype.txt",
+     "sha256": "507a17bff9c49e6329fbd88b1f91734fa7e9fdea5c06304044c0892eb6ab248c",
+     "bytes": 20821704,
+     "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/genes_to_phenotype.txt"
+    }
+   ],
+   "calibration": {
+    "file": "data/calibration.json",
+    "created_utc": "2026-11-18T22:54:03Z",
+    "variant": "unknown",
+    "fitted_on": "Phenopacket Store 0.1.27",
+    "fitted_on_cases": 3619
+   }
+  }
+ ]
+}

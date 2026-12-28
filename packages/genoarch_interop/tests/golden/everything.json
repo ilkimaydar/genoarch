@@ -1,0 +1,574 @@
+{
+ "abstention": "Converted(shape='code_message_resolves', abstention=Abstention(reason=<AbstentionReason.NO_EVIDENCE_FOUND: 'no_evidence_found'>, detail='no usable evidence', code='NO_EVIDENCE', statistic=None, resolves_with=[ResolveWith(action='supply_annotations', quantity=3, provider=None)]), denial=None, notes=())",
+ "cascade": [],
+ "export": {
+  "artefact": {
+   "id": "exp_chgpllaaahgebdoi",
+   "interpretations": [
+    {
+     "id": "interp-1",
+     "progressStatus": "UNSOLVED"
+    }
+   ],
+   "metaData": {
+    "created": "2026-12-23T00:00:00Z",
+    "createdBy": "genoarch_interop 0.1.0",
+    "externalReferences": [
+     {
+      "description": "Research use only. Not for clinical use and not a diagnosis. This file lists phenotype terms and sex only.",
+      "id": "udp:ruo-notice"
+     }
+    ],
+    "phenopacketSchemaVersion": "2.0",
+    "resources": [
+     {
+      "id": "hp",
+      "iriPrefix": "http://purl.obolibrary.org/obo/HP_",
+      "name": "human phenotype ontology",
+      "namespacePrefix": "HP",
+      "url": "http://purl.obolibrary.org/obo/hp.owl",
+      "version": "2026-12-09"
+     }
+    ]
+   },
+   "phenotypicFeatures": [
+    {
+     "type": {
+      "id": "HP:0001250"
+     }
+    },
+    {
+     "type": {
+      "id": "HP:0001263"
+     }
+    },
+    {
+     "excluded": true,
+     "type": {
+      "id": "HP:0001252"
+     }
+    }
+   ],
+   "subject": {
+    "id": "exp_chgpllaaahgebdoi",
+    "sex": "FEMALE"
+   }
+  },
+  "content_sha256": "42cc4b9a298185416554fca2be0451d2f4a4c1ec94f0a3c1f5e83b6f80802035",
+  "loss_manifest": [
+   {
+    "field": "pedigree",
+    "reason": "no_slot_at_level_1"
+   }
+  ],
+  "ruo_notice": "Research use only. Not for clinical use and not a diagnosis. This file lists phenotype terms and sex only.",
+  "sidecar": {
+   "hpo_resource_version": "2026-12-09",
+   "level": 1,
+   "not_exported": [
+    "pedigree"
+   ],
+   "profile": "phenopacket-v2/out/1",
+   "run_options": {
+    "engine_mode": "blended",
+    "requested_stages": [
+     "phenotype_rank"
+    ],
+    "universe": [
+     "DECIPHER",
+     "OMIM",
+     "ORPHA"
+    ]
+   },
+   "ruo": true,
+   "schema_version": "2.0",
+   "spec_hash": "sha256:2b6888224d9437c023df3f34f8503b53a3c6216ed5a91628644f6e4fb8124d86"
+  }
+ },
+ "hgvs": [
+  {
+   "accession_prefix": "NC",
+   "build": "GRCh38",
+   "code": null,
+   "contig": "7",
+   "coordinate_type": "g",
+   "edit_class": "substitution",
+   "key": "7-117559590-A-G",
+   "notes": [
+    "BUILD_FROM_ACCESSION",
+    "REF_NOT_CHECKED"
+   ],
+   "s19_code": null,
+   "sf4_code": null,
+   "status": "keyed"
+  },
+  {
+   "accession_prefix": "NC",
+   "build": "GRCh37",
+   "code": null,
+   "contig": "7",
+   "coordinate_type": "g",
+   "edit_class": "substitution",
+   "key": "7-117559590-A-G",
+   "notes": [
+    "BUILD_FROM_ACCESSION",
+    "REF_NOT_CHECKED"
+   ],
+   "s19_code": null,
+   "sf4_code": null,
+   "status": "keyed"
+  },
+  {
+   "accession_prefix": "NC",
+   "build": null,
+   "code": "E_HGVS_BUILD_MISSING",
+   "contig": null,
+   "coordinate_type": "m",
+   "edit_class": "substitution",
+   "key": null,
+   "notes": [],
+   "s19_code": "PRIOR_VARIANT_ASSEMBLY_UNKNOWN",
+   "sf4_code": null,
+   "status": "refused"
+  },
+  {
+   "accession_prefix": "NC",
+   "build": "GRCh38",
+   "code": "HGVS_NEEDS_REFERENCE_SEQUENCE",
+   "contig": "7",
+   "coordinate_type": "g",
+   "edit_class": "deletion",
+   "key": null,
+   "notes": [
+    "BUILD_FROM_ACCESSION"
+   ],
+   "s19_code": null,
+   "sf4_code": "VARIANT_NEEDS_NORMALISATION",
+   "status": "unresolved"
+  },
+  {
+   "accession_prefix": "NM",
+   "build": null,
+   "code": "E_HGVS_BUILD_MISSING",
+   "contig": null,
+   "coordinate_type": "c",
+   "edit_class": "deletion",
+   "key": null,
+   "notes": [],
+   "s19_code": "PRIOR_VARIANT_ASSEMBLY_UNKNOWN",
+   "sf4_code": null,
+   "status": "refused"
+  },
+  {
+   "accession_prefix": null,
+   "build": null,
+   "code": "E_HGVS_NO_ACCESSION",
+   "contig": null,
+   "coordinate_type": null,
+   "edit_class": null,
+   "key": null,
+   "notes": [],
+   "s19_code": "HOLD_SCHEMA",
+   "sf4_code": null,
+   "status": "refused"
+  },
+  {
+   "accession_prefix": null,
+   "build": null,
+   "code": "E_HGVS_NO_ACCESSION",
+   "contig": null,
+   "coordinate_type": null,
+   "edit_class": null,
+   "key": null,
+   "notes": [],
+   "s19_code": "HOLD_SCHEMA",
+   "sf4_code": null,
+   "status": "refused"
+  },
+  {
+   "accession_prefix": "NG",
+   "build": null,
+   "code": "E_HGVS_ACCESSION_UNSUPPORTED",
+   "contig": null,
+   "coordinate_type": null,
+   "edit_class": null,
+   "key": null,
+   "notes": [],
+   "s19_code": "HOLD_SCHEMA",
+   "sf4_code": null,
+   "status": "refused"
+  },
+  {
+   "accession_prefix": null,
+   "build": null,
+   "code": "E_HGVS_NO_ACCESSION",
+   "contig": null,
+   "coordinate_type": null,
+   "edit_class": null,
+   "key": null,
+   "notes": [],
+   "s19_code": "HOLD_SCHEMA",
+   "sf4_code": null,
+   "status": "refused"
+  },
+  {
+   "accession_prefix": null,
+   "build": null,
+   "code": "E_HGVS_NO_ACCESSION",
+   "contig": null,
+   "coordinate_type": null,
+   "edit_class": null,
+   "key": null,
+   "notes": [],
+   "s19_code": "HOLD_SCHEMA",
+   "sf4_code": null,
+   "status": "refused"
+  }
+ ],
+ "import_report": {
+  "answer_bearing_fields_ignored": [],
+  "assembly": null,
+  "consanguinity": "UNKNOWN",
+  "dropped": {
+   "family.id": 1,
+   "family.metaData.createdBy": 1,
+   "family.pedigree.persons[].familyId": 3,
+   "family.pedigree.persons[].individualId": 3,
+   "id": 1,
+   "metaData.createdBy": 1,
+   "relatives[].id": 2,
+   "relatives[].metaData.createdBy": 2,
+   "relatives[].subject.id": 2,
+   "relatives[].subject.sex": 2,
+   "subject.id": 1
+  },
+  "hpo_resource_version": "2026-12-09",
+  "hpo_terms_checked_against_release": false,
+  "identifier_class_dropped": [
+   "family.id",
+   "family.metaData.createdBy",
+   "family.pedigree.persons[].familyId",
+   "family.pedigree.persons[].individualId",
+   "id",
+   "metaData.createdBy",
+   "relatives[].id",
+   "relatives[].metaData.createdBy",
+   "relatives[].subject.id",
+   "subject.id"
+  ],
+  "mode": "strict",
+  "pedigree": {
+   "members": 3
+  },
+  "profile": "phenopacket-v2/in/1",
+  "refusals": [],
+  "schema_version_read": "2.0",
+  "schema_version_written": "2.0",
+  "source_type": "Family",
+  "spec_hash": "sha256:2b6888224d9437c023df3f34f8503b53a3c6216ed5a91628644f6e4fb8124d86",
+  "variants": {
+   "from_hgvs_g": 0,
+   "keyed": 0,
+   "unresolved": 0,
+   "unresolved_by_code": {}
+  },
+  "warnings": []
+ },
+ "key": "KeyResult(ok=True, key='7-100000100-C-T', contig='7', pos=100000100, ref='C', alt='T', build='GRCh38', variant_class='snv', alignment='not_needed', code=None, notes=('CHR_PREFIX_STRIPPED',))",
+ "ped": {
+  "code": null,
+  "counts": {
+   "people": 3
+  },
+  "members": [
+   {
+    "affected": "unaffected",
+    "father": null,
+    "id": "F",
+    "mother": null,
+    "sex": "M"
+   },
+   {
+    "affected": "unaffected",
+    "father": null,
+    "id": "M",
+    "mother": null,
+    "sex": "F"
+   },
+   {
+    "affected": "affected",
+    "father": "F",
+    "id": "P",
+    "mother": "M",
+    "sex": "F"
+   }
+  ],
+  "ok": true,
+  "reason": null,
+  "warnings": {}
+ },
+ "report_mode": {
+  "answer_bearing_fields_ignored": [],
+  "assembly": null,
+  "consanguinity": "UNKNOWN",
+  "dropped": {
+   "family.id": 1,
+   "family.metaData.createdBy": 1,
+   "family.pedigree.persons[].familyId": 3,
+   "family.pedigree.persons[].individualId": 3,
+   "id": 1,
+   "metaData.createdBy": 1,
+   "relatives[].id": 2,
+   "relatives[].metaData.createdBy": 2,
+   "relatives[].subject.id": 2,
+   "relatives[].subject.sex": 2,
+   "subject.id": 1
+  },
+  "hpo_resource_version": "2026-12-09",
+  "hpo_terms_checked_against_release": false,
+  "identifier_class_dropped": [
+   "family.id",
+   "family.metaData.createdBy",
+   "family.pedigree.persons[].familyId",
+   "family.pedigree.persons[].individualId",
+   "id",
+   "metaData.createdBy",
+   "relatives[].id",
+   "relatives[].metaData.createdBy",
+   "relatives[].subject.id",
+   "subject.id"
+  ],
+  "mode": "report",
+  "pedigree": {
+   "members": 3
+  },
+  "profile": "phenopacket-v2/in/1",
+  "refusals": [],
+  "schema_version_read": "2.0",
+  "schema_version_written": "2.0",
+  "source_type": "Family",
+  "spec_hash": null,
+  "variants": {
+   "from_hgvs_g": 0,
+   "keyed": 0,
+   "unresolved": 0,
+   "unresolved_by_code": {}
+  },
+  "warnings": []
+ },
+ "vcf": {
+  "build": "GRCh38",
+  "build_evidence": "lengths",
+  "code": null,
+  "counts": {
+   "distinct_keys": 9,
+   "gt_unreadable": 0,
+   "keyed_alleles": 9,
+   "notes": {
+    "ALLELES_UPPERCASED": 1,
+    "CHR_PREFIX_STRIPPED": 9,
+    "MITO_ALIAS_TO_MT": 1,
+    "TRIMMED_COMMON_BASES": 1
+   },
+   "placeholder_alleles": 1,
+   "ploidy_unsupported": 0,
+   "records": 14,
+   "reference_blocks": 1,
+   "unresolved:E_ALIGNMENT_UNVERIFIED": 1,
+   "unresolved:E_ALLELE_AMBIGUOUS_BASE": 1,
+   "unresolved:E_CONTIG_UNKNOWN": 1,
+   "unresolved:E_RECORD_MALFORMED": 1,
+   "unresolved:E_SYMBOLIC_ALLELE": 1,
+   "unresolved_total": 5
+  },
+  "fileformat": "VCFv4.2",
+  "genotype_columns_dropped": 0,
+  "header_dropped": {
+   "command_line": 1,
+   "contig_noncanonical": 1,
+   "date": 1,
+   "other": 1,
+   "path_like": 1,
+   "sample_meta": 2,
+   "source": 1
+  },
+  "ok": true,
+  "samples": [
+   "V1",
+   "V2",
+   "V3"
+  ],
+  "sanitised_header": [
+   "##fileformat=VCFv4.2",
+   "##contig=<ID=chr1,length=248956422>",
+   "##contig=<ID=chr7,length=159345973>",
+   "##contig=<ID=chrX,length=156040895>",
+   "##contig=<ID=chrM,length=16569>",
+   "##INFO=<ID=DP,Number=1,Type=Integer>",
+   "##INFO=<ID=END,Number=1,Type=Integer>",
+   "##FORMAT=<ID=GT,Number=1,Type=String>",
+   "##FORMAT=<ID=DP,Number=1,Type=Integer>",
+   "##FILTER=<ID=LowQual>",
+   "##ALT=<ID=DEL>",
+   "##ALT=<ID=NON_REF>"
+  ],
+  "unresolved": [
+   {
+    "allele": 1,
+    "code": "E_ALIGNMENT_UNVERIFIED",
+    "record": 4
+   },
+   {
+    "allele": 1,
+    "code": "E_SYMBOLIC_ALLELE",
+    "record": 8
+   },
+   {
+    "allele": 1,
+    "code": "E_ALLELE_AMBIGUOUS_BASE",
+    "record": 9
+   },
+   {
+    "allele": 1,
+    "code": "E_CONTIG_UNKNOWN",
+    "record": 10
+   },
+   {
+    "allele": 0,
+    "code": "E_RECORD_MALFORMED",
+    "record": 13
+   }
+  ],
+  "variants": [
+   {
+    "alignment": "not_needed",
+    "allele": 1,
+    "calls": {
+     "V1": "het",
+     "V2": "het",
+     "V3": "ref"
+    },
+    "key": "7-100000100-C-T",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "record": 1
+   },
+   {
+    "alignment": "not_needed",
+    "allele": 1,
+    "calls": {
+     "V1": "het",
+     "V2": "het",
+     "V3": "ref"
+    },
+    "key": "7-100000200-C-T",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "record": 2
+   },
+   {
+    "alignment": "not_needed",
+    "allele": 2,
+    "calls": {
+     "V1": "het",
+     "V2": "ref",
+     "V3": "het"
+    },
+    "key": "7-100000200-C-G",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "record": 2
+   },
+   {
+    "alignment": "not_needed",
+    "allele": 1,
+    "calls": {
+     "V1": "het",
+     "V2": "ref",
+     "V3": "ref"
+    },
+    "key": "7-100000300-CA-C",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "record": 3
+   },
+   {
+    "alignment": "not_needed",
+    "allele": 1,
+    "calls": {
+     "V1": "het",
+     "V2": "ref",
+     "V3": "ref"
+    },
+    "key": "7-100000501-C-T",
+    "notes": [
+     "CHR_PREFIX_STRIPPED",
+     "TRIMMED_COMMON_BASES"
+    ],
+    "record": 5
+   },
+   {
+    "alignment": "not_needed",
+    "allele": 1,
+    "calls": {
+     "V1": "hemi",
+     "V2": "ref",
+     "V3": "ref"
+    },
+    "key": "X-2000000-G-A",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "record": 6
+   },
+   {
+    "alignment": "not_needed",
+    "allele": 1,
+    "calls": {
+     "V1": "hemi",
+     "V2": "hemi",
+     "V3": "hemi"
+    },
+    "key": "MT-5000-A-G",
+    "notes": [
+     "CHR_PREFIX_STRIPPED",
+     "MITO_ALIAS_TO_MT"
+    ],
+    "record": 7
+   },
+   {
+    "alignment": "not_needed",
+    "allele": 1,
+    "calls": {
+     "V1": "het",
+     "V2": "ref",
+     "V3": "ref"
+    },
+    "key": "1-1000101-T-G",
+    "notes": [
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "record": 12
+   },
+   {
+    "alignment": "not_needed",
+    "allele": 1,
+    "calls": {
+     "V1": "nocall",
+     "V2": "ref",
+     "V3": "ref"
+    },
+    "key": "7-100000800-G-A",
+    "notes": [
+     "ALLELES_UPPERCASED",
+     "CHR_PREFIX_STRIPPED"
+    ],
+    "record": 14
+   }
+  ]
+ }
+}

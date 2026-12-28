@@ -1,0 +1,158 @@
+{
+ "example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+ "note": "SYNTHETIC. Copied from the SF3 worked examples (spans there were written by hand: the detector field of NAME, ORG and PLACE spans says ner, which this package never runs). {AT} stands for the at sign so that no file holds an address.",
+ "request": {
+  "as_of": "2026-12-23",
+  "case_id": "case_synth00203",
+  "dest": {
+   "payload": "variants",
+   "service": "example_variant_api",
+   "step": "E2"
+  },
+  "gov": {
+   "contains": {
+    "dates": true,
+    "family_members": true,
+    "free_text": false,
+    "genotype_data": true,
+    "images": false,
+    "includes_minors": true,
+    "phenotype_terms": true
+   },
+   "data_class": "C1",
+   "deid_method": "safe_harbor",
+   "deployment_kind": "hosted_public",
+   "egress_ceiling": "E2",
+   "generative_model_use": "none",
+   "governance_hash": "8e0648291abd8f6cf9f61b3a752be3e756c1e611bef789a624ecbb308bb7bcb2",
+   "governance_id": "gov_synth00203",
+   "processors_allowed": [
+    "example_variant_api"
+   ],
+   "record_version": 1,
+   "reid_tau": 0.05
+  },
+  "texts": [
+   {
+    "id": "note_1",
+    "lang": "en",
+    "text": "Pat Testcase (MRN SYN-0000), seen 2026-03-14 at Example Children's Hospital, Exampleville; mother 555-0100, pat.testcase{AT}example.org. Age 7 y. Global developmental delay, seizures and microcephaly since infancy; features overlap Cornelia de Lange syndrome."
+   }
+  ]
+ },
+ "spec_report": {
+  "abstain": {
+   "code": "PRIV_CLASS_CONTRADICTION",
+   "message": "This case is recorded as C1, but 7 identifiers were found. It is treated as C3 until the record is corrected. Nothing was sent off your device.",
+   "resolves_with": [
+    "F1 re-attestation of the class and contains flags",
+    "remove the free text and run again"
+   ]
+  },
+  "contradictions": [
+   "recorded C1 with contains.free_text false; text note_1 holds 7 identifiers"
+  ],
+  "effective_class": "C3",
+  "field_actions": [],
+  "label": "identifiable",
+  "redacted": [
+   {
+    "text": "[NAME_1] ([ID_1]), seen [DATE_1: day 0] at [ORG_1], [PLACE_1]; mother [CONTACT_1], [CONTACT_2]. Age 5-9 y. Global developmental delay, seizures and microcephaly since infancy; features overlap Cornelia de Lange syndrome.",
+    "text_id": "note_1"
+   }
+  ],
+  "risk": {
+   "corpus_id": "SYNTH-CORPUS-0001",
+   "direct_residual": 0,
+   "genomic": true,
+   "k_hat": null,
+   "public_match": false,
+   "score": 1.0,
+   "tau": 0.05
+  },
+  "spans": [
+   {
+    "action": "replace",
+    "cls": "NAME",
+    "detector": "ner",
+    "end": 12,
+    "start": 0,
+    "text_id": "note_1"
+   },
+   {
+    "action": "replace",
+    "cls": "ID",
+    "detector": "rule",
+    "end": 26,
+    "start": 14,
+    "text_id": "note_1"
+   },
+   {
+    "action": "offset",
+    "cls": "DATE",
+    "detector": "rule",
+    "end": 44,
+    "start": 34,
+    "text_id": "note_1"
+   },
+   {
+    "action": "replace",
+    "cls": "ORG",
+    "detector": "ner",
+    "end": 75,
+    "start": 48,
+    "text_id": "note_1"
+   },
+   {
+    "action": "replace",
+    "cls": "PLACE",
+    "detector": "ner",
+    "end": 89,
+    "start": 77,
+    "text_id": "note_1"
+   },
+   {
+    "action": "keep",
+    "cls": "FAMILY",
+    "detector": "dict",
+    "end": 97,
+    "start": 91,
+    "text_id": "note_1"
+   },
+   {
+    "action": "replace",
+    "cls": "CONTACT",
+    "detector": "rule",
+    "end": 106,
+    "start": 98,
+    "text_id": "note_1"
+   },
+   {
+    "action": "replace",
+    "cls": "CONTACT",
+    "detector": "rule",
+    "end": 132,
+    "start": 108,
+    "text_id": "note_1"
+   },
+   {
+    "action": "band",
+    "cls": "AGE",
+    "detector": "rule",
+    "end": 141,
+    "start": 138,
+    "text_id": "note_1"
+   },
+   {
+    "action": "keep",
+    "cls": "NAME",
+    "detector": "dict",
+    "end": 246,
+    "start": 229,
+    "text_id": "note_1"
+   }
+  ],
+  "verdict": "abstain"
+ },
+ "title": "C. Abstain, PRIV_CLASS_CONTRADICTION (record says C1, free text found)"
+}

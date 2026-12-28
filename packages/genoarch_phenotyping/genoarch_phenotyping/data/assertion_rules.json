@@ -1,0 +1,70 @@
+{
+  "format": "genoarch-phenotyping-assertion-rules",
+  "version": 2,
+  "note": "Written for this package from the S01 section 4 description (rule-based negation and uncertainty triggers). No list was copied from another tool. Each trigger is a lower-case word sequence; matching is on words as the tokeniser cuts them, so punctuation inside a trigger such as r/o is written as separate words (r o). A word sequence may belong to one class only. Not validated on real clinical text.",
+  "windows": {
+    "neg_pre": 8,
+    "neg_post": 6,
+    "unc_pre": 6,
+    "unc_post": 6,
+    "hyp_pre": 6,
+    "family_pre": 10
+  },
+  "classes": {
+    "neg_pre": [
+      "no", "not", "denies", "denied", "deny", "denying", "without", "negative for", "was negative for", "is negative for", "were negative for", "are negative for", "has been negative for",
+      "have been negative for", "tested negative for", "test negative for", "free of", "free from", "absence of", "never",
+      "never had", "never has", "never developed", "lacks", "lacking", "lack of", "no evidence of", "no evidence for", "no history of",
+      "no hx of", "no sign of", "no signs of", "no symptoms of", "no features of", "no complaints of", "no complaint of", "does not have",
+      "do not have", "did not have", "has not had", "have not had", "has no", "had no", "have no", "no known", "not known to have",
+      "not reported to have", "not found to have", "without evidence of", "without any", "not had", "not experienced", "not experiencing"
+    ],
+    "neg_post": [
+      "is absent", "are absent", "was absent", "were absent", "absent", "not present", "not seen", "not observed", "not noted",
+      "not found", "not detected", "not identified", "not reported", "not evident", "not demonstrated", "not appreciated", "not apparent",
+      "is negative", "was negative", "are negative", "were negative", "negative", "ruled out", "was ruled out", "were ruled out",
+      "has been ruled out", "have been ruled out", "is excluded", "was excluded", "were excluded", "excluded", "free", "not a feature",
+      "not a problem", "not a concern", "not an issue"
+    ],
+    "unc_pre": [
+      "possible", "possibly", "probable", "probably", "suspected", "suspect", "suspicion of", "suspicious for", "concern for",
+      "concerning for", "concerns for", "question of", "questionable", "query", "may have", "might have", "could have", "may be", "might be",
+      "could be", "cannot exclude", "can not exclude", "cannot rule out", "can not rule out", "rule out", "rules out", "r o",
+      "differential includes", "differential diagnosis includes", "consider", "considering", "likely", "unlikely", "appears to have",
+      "appears to be", "seems to have", "seems to be", "suggestive of", "suggests", "suggesting", "versus", "vs", "equivocal",
+      "possible history of", "probable history of"
+    ],
+    "unc_post": [
+      "is possible", "was possible", "are possible", "were possible", "is suspected", "was suspected", "are suspected", "is likely",
+      "was likely", "are likely", "is probable", "is unlikely", "are unlikely", "cannot be excluded", "can not be excluded",
+      "cannot be ruled out", "can not be ruled out", "not excluded", "not ruled out", "is questionable", "to be excluded",
+      "to be ruled out", "under investigation", "being investigated", "to be confirmed", "not confirmed", "unconfirmed"
+    ],
+    "hyp_pre": [
+      "risk of", "at risk of", "at risk for", "risk for", "if", "in case of", "in the event of", "to prevent", "prevent", "prevention of",
+      "to avoid", "avoid", "monitor for", "monitoring for", "watch for", "screen for", "screening for", "evaluate for", "evaluation for",
+      "assess for", "assessment for", "work up for", "workup for", "look for", "check for", "to exclude"
+    ],
+    "family_pre": [
+      "family history of", "family history", "family hx of", "family hx", "fhx", "mother", "mothers", "maternal", "father", "fathers",
+      "paternal", "sister", "sisters", "brother", "brothers", "sibling", "siblings", "aunt", "uncle", "cousin", "cousins", "grandmother",
+      "grandfather", "grandparent", "grandparents", "relative", "relatives", "twin", "half sister", "half brother", "niece", "nephew"
+    ]
+  },
+  "pseudo": [
+    "no change", "no changes", "no increase", "no decrease", "no improvement", "no worsening", "not only", "not just", "not necessarily",
+    "not certain", "not sure", "no longer", "no doubt", "not limited to", "not exclusively", "mother reports", "mother reported",
+    "mother states", "mother stated", "mother says", "mother said", "mother noted", "mother noticed", "mother describes",
+    "mother described", "mother observed", "mother worried", "mother concerned", "father reports", "father reported", "father states",
+    "father stated", "father says", "father said", "father noted", "father noticed", "father describes", "father described", "per mother",
+    "per father"
+  ],
+  "terminators": [
+    "but", "however", "although", "though", "except", "except for", "apart from", "aside from", "other than", "which", "who", "whereas",
+    "while", "yet", "and has", "and had", "and have", "and shows", "and showed", "and presents", "and presented", "and developed",
+    "and exhibits", "and demonstrates"
+  ],
+  "family_terminators": [
+    "he", "she", "patient", "proband", "child", "infant", "baby", "boy", "girl", "himself", "herself"
+  ]
+}

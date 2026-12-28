@@ -1,0 +1,335 @@
+{
+  "$defs": {
+    "GateRow": {
+      "additionalProperties": false,
+      "description": "One criterion's result in a verdict (SL10 section 2). A stale or missing measurement is NOT_RUN with a reason code, never a carried value.",
+      "properties": {
+        "alpha": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1.0,
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alpha"
+        },
+        "class": {
+          "enum": [
+            "blocker",
+            "fail_closed",
+            "blocked_allowed",
+            "report_only"
+          ],
+          "title": "Class",
+          "type": "string"
+        },
+        "criterion_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "measured": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measured"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "NOT_RUN",
+                "PIN_DRIFT",
+                "LABELS_UNOBTAINABLE",
+                "OWNER_INPUT_MISSING",
+                "LEAKAGE_UNSTRATIFIED",
+                "SNAPSHOT_UNAPPROVED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason Code"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "FALLBACK",
+            "BLOCKED",
+            "NOT_RUN",
+            "REPORTED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "threshold_ref": {
+          "$ref": "#/$defs/ThresholdRef"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "class",
+        "threshold_ref",
+        "status"
+      ],
+      "title": "GateRow",
+      "type": "object"
+    },
+    "GateVerdict": {
+      "additionalProperties": false,
+      "description": "The gate verdict for one candidate (SL10 section 2).",
+      "properties": {
+        "golden_diff": {
+          "$ref": "#/$defs/GoldenDiff"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Message"
+        },
+        "pins": {
+          "patternProperties": {
+            "^[^\\x00-\\x1f\\x7f]+$": {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 300,
+            "minLength": 1
+          },
+          "title": "Pins",
+          "type": "object"
+        },
+        "release_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "title": "Release Id",
+          "type": "string"
+        },
+        "resolved_by": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved By"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/GateRow"
+          },
+          "maxItems": 500,
+          "title": "Rows",
+          "type": "array"
+        },
+        "target": {
+          "enum": [
+            "R1",
+            "R2"
+          ],
+          "title": "Target",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "RELEASE",
+            "HOLD",
+            "ABSTAINED_NO_DECISION"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "release_id",
+        "target",
+        "pins",
+        "rows",
+        "golden_diff",
+        "verdict"
+      ],
+      "title": "GateVerdict",
+      "type": "object"
+    },
+    "GoldenDiff": {
+      "additionalProperties": false,
+      "description": "Counts of golden cases by outcome (SL10 section 2).",
+      "properties": {
+        "changed_attributed": {
+          "minimum": 0,
+          "title": "Changed Attributed",
+          "type": "integer"
+        },
+        "changed_unattributed": {
+          "minimum": 0,
+          "title": "Changed Unattributed",
+          "type": "integer"
+        },
+        "identical": {
+          "minimum": 0,
+          "title": "Identical",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "identical",
+        "changed_attributed",
+        "changed_unattributed"
+      ],
+      "title": "GoldenDiff",
+      "type": "object"
+    },
+    "ThresholdRef": {
+      "additionalProperties": false,
+      "description": "Where a threshold comes from: spec, section, the text copied from it, and optionally a version (SL10 section 2).",
+      "properties": {
+        "section": {
+          "pattern": "^[0-9]{1,2}(\\.[0-9]{1,2})?$",
+          "title": "Section",
+          "type": "string"
+        },
+        "spec": {
+          "pattern": "^(S[0-9]{2}|SB[0-9]{1,2}|SL[0-9]{2}|SF[0-9]|SX[0-9]|SG[0-9]|ENG[0-9]{2})$",
+          "title": "Spec",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Text",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "spec",
+        "section",
+        "text"
+      ],
+      "title": "ThresholdRef",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The layout of `gate_verdict_synthetic.json`: a label, one or more verdicts and the three verdict rules in words.",
+  "properties": {
+    "_label": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+      "title": "Label",
+      "type": "string"
+    },
+    "verdict_rules": {
+      "additionalProperties": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+        "type": "string"
+      },
+      "title": "Verdict Rules",
+      "type": "object"
+    },
+    "verdicts": {
+      "items": {
+        "$ref": "#/$defs/GateVerdict"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Verdicts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "_label",
+    "verdicts",
+    "verdict_rules"
+  ],
+  "title": "GateVerdictFile",
+  "type": "object",
+  "x-genoarch-rules": {
+    "GV-01": "a NOT_RUN or BLOCKED row carries a reason code; no other row does",
+    "GV-02": "a NOT_RUN or BLOCKED row carries no measured value; every other row carries one",
+    "GV-03": "a row's status must be one its class allows (FALLBACK only for fail_closed; report_only rows are REPORTED or NOT_RUN)",
+    "GV-04": "a BLOCKED row's reason code is LABELS_UNOBTAINABLE",
+    "GV-05": "criterion ids are distinct within a verdict",
+    "GV-06": "a verdict has at least one row",
+    "GV-07": "the verdict equals the one the SL10 rules give for the rows and the golden diff",
+    "GV-08": "an ABSTAINED_NO_DECISION verdict carries the exact SL10 section 5 message for its first abstaining row and a resolved_by; others carry neither",
+    "GV-09": "verdict_rules names exactly RELEASE, HOLD and ABSTAINED_NO_DECISION"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "call_mode": "platform_call",
+  "evidence": [
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/A2_model_api_inventory.md",
+      "note": null,
+      "row": "section 1 matrix, AlphaFold Server row"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/A2_model_api_inventory.md",
+      "note": null,
+      "row": "section 2.1"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/A2_model_api_inventory.md",
+      "note": null,
+      "row": "section 3, B5 and B7"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/licences/L02B_models_services.tsv",
+      "note": null,
+      "row": "L02B-017"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/licences/L02B_models_services.tsv",
+      "note": null,
+      "row": "L02B-018"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/datasets/DS02_corrections.tsv",
+      "note": null,
+      "row": "C13"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/datasets/DS02_corrections.tsv",
+      "note": null,
+      "row": "C20"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "vault/Datasets/Model inputs - AlphaFold Server.md",
+      "note": null,
+      "row": "whole note"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/A13_platform_sources_review.md",
+      "note": null,
+      "row": "section C"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/tracker/owner_decisions.tsv",
+      "note": null,
+      "row": "OD-022"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/A13_platform_sources_review.md",
+      "note": null,
+      "row": "section C, consequences 1 and 5"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/A13_platform_sources_review.md",
+      "note": null,
+      "row": "section C, consequence 3"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/A2_model_api_inventory.md",
+      "note": null,
+      "row": "section 3, B7"
+    },
+    {
+      "date_read": "2026-12-23",
+      "file": "plan/A2_model_api_inventory.md",
+      "note": null,
+      "row": "section 4, stage 7"
+    }
+  ],
+  "licence_class": "NONCOMMERCIAL_ONLY",
+  "model_id": "alphafold_server",
+  "obligations": [],
+  "outcomes": [
+    {
+      "obligations": [],
+      "reason_code": "hand_off_only",
+      "resolves_with": [
+        {
+          "action": "use_hand_off",
+          "actor": "platform",
+          "provider": null,
+          "target": "alphafold_server"
+        }
+      ],
+      "rule": "hand_off_only",
+      "tag": "hand_off_only:alphafold_server",
+      "taint": [],
+      "terminal": false,
+      "text": "AlphaFold Server (web UI, AlphaFold 3 for non-commercial research) has no API: the platform may prepare an input and link out, and never runs a job or accepts a result.",
+      "verdict": "deny"
+    },
+    {
+      "obligations": [],
+      "reason_code": "licence_forbids",
+      "resolves_with": [
+        {
+          "action": "use_hand_off",
+          "actor": "platform",
+          "provider": null,
+          "target": "alphafold_server"
+        }
+      ],
+      "rule": "baseline",
+      "tag": "licence_forbids:alphafold_server:NOT_CALLABLE",
+      "taint": [],
+      "terminal": false,
+      "text": "The registry records that a hosted platform may not call AlphaFold Server (web UI, AlphaFold 3 for non-commercial research) for end users.",
+      "verdict": "deny"
+    }
+  ],
+  "platform_class": "D",
+  "reason": "AlphaFold Server (web UI, AlphaFold 3 for non-commercial research) has no API: the platform may prepare an input and link out, and never runs a job or accepts a result.",
+  "reason_code": "hand_off_only",
+  "reason_tags": [
+    "hand_off_only:alphafold_server",
+    "licence_forbids:alphafold_server:NOT_CALLABLE"
+  ],
+  "resolves_with": [
+    {
+      "action": "use_hand_off",
+      "actor": "platform",
+      "provider": null,
+      "target": "alphafold_server"
+    }
+  ],
+  "taint": [
+    "no_docking_screening",
+    "no_ml_training",
+    "non_commercial_only",
+    "not_cacheable"
+  ],
+  "terminal": false,
+  "verdict": "deny"
+}

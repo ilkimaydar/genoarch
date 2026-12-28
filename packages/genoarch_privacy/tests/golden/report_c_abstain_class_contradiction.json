@@ -1,0 +1,142 @@
+{
+  "abstain": {
+    "code": "PRIV_CLASS_CONTRADICTION",
+    "message": "This case is recorded as C1, but 7 identifiers were found. It is treated as C3 until the record is corrected. Nothing was sent off your device.",
+    "resolves_with": [
+      "F1 re-attestation of the class and contains flags",
+      "remove the free text and run again"
+    ]
+  },
+  "contradictions": [
+    "recorded C1 with contains.free_text false; text note_1 holds 7 identifiers"
+  ],
+  "effective_class": "C3",
+  "field_actions": [],
+  "label": "identifiable",
+  "redacted": [
+    {
+      "text": "[NAME_1] ([ID_1]), seen [DATE_1: day 0] at [ORG_1], [PLACE_1]; mother [CONTACT_1], [CONTACT_2]. Age 5-9 y. Global developmental delay, seizures and microcephaly since infancy; features overlap Cornelia de Lange syndrome.",
+      "text_id": "note_1"
+    }
+  ],
+  "resources": {
+    "corpus_date": "2026-12-23",
+    "corpus_id": "SYNTH-CORPUS-0001",
+    "corpus_sha256": "f5be6dca884e1ef702b40c803a4d637e11833eece6a8c438c2ced014bbb0806b",
+    "date_policy": "day_offset",
+    "detector_build": "genoarch_privacy 0.1.0",
+    "dictionaries_sha256": "9ba77d10227eb429d32800f8d8eb49bf4f871bb68697098108cccb299d502489",
+    "governance_hash": "8e0648291abd8f6cf9f61b3a752be3e756c1e611bef789a624ecbb308bb7bcb2",
+    "hash_scope": "account",
+    "label_table": {
+      "annotation_release": null,
+      "kind": "synthetic",
+      "ontology_version": null,
+      "sha256": "e0de76b81cbbbd6bcf1596e23f428e3aefa78a72e517f3195f73952a9b5221cf",
+      "source_file_sha256": null
+    },
+    "max_ladder_level": "g3",
+    "ner": "off",
+    "notices": [
+      "A genome or variant list can point to you or your relatives even without a name; removing identifiers cannot fully prevent that. This case stays on this device unless you choose otherwise."
+    ],
+    "record_version": 1,
+    "rules_sha256": "58bc701c5d85e1a836d18cc4cf131d69e938f1872d5ef9f2529e679891e287de",
+    "rules_snapshot": {
+      "hhs_page_modified": "2026-03-20",
+      "l02b_read": "2026-12-23"
+    }
+  },
+  "risk": {
+    "corpus_id": "SYNTH-CORPUS-0001",
+    "direct_residual": 0,
+    "genomic": true,
+    "k_hat": null,
+    "public_match": false,
+    "score": 1.0,
+    "tau": 0.05
+  },
+  "spans": [
+    {
+      "action": "replace",
+      "cls": "NAME",
+      "detector": "dict",
+      "end": 12,
+      "start": 0,
+      "text_id": "note_1"
+    },
+    {
+      "action": "replace",
+      "cls": "ID",
+      "detector": "rule",
+      "end": 26,
+      "start": 14,
+      "text_id": "note_1"
+    },
+    {
+      "action": "offset",
+      "cls": "DATE",
+      "detector": "rule",
+      "end": 44,
+      "start": 34,
+      "text_id": "note_1"
+    },
+    {
+      "action": "replace",
+      "cls": "ORG",
+      "detector": "rule",
+      "end": 75,
+      "start": 48,
+      "text_id": "note_1"
+    },
+    {
+      "action": "replace",
+      "cls": "PLACE",
+      "detector": "dict",
+      "end": 89,
+      "start": 77,
+      "text_id": "note_1"
+    },
+    {
+      "action": "keep",
+      "cls": "FAMILY",
+      "detector": "dict",
+      "end": 97,
+      "start": 91,
+      "text_id": "note_1"
+    },
+    {
+      "action": "replace",
+      "cls": "CONTACT",
+      "detector": "rule",
+      "end": 106,
+      "start": 98,
+      "text_id": "note_1"
+    },
+    {
+      "action": "replace",
+      "cls": "CONTACT",
+      "detector": "rule",
+      "end": 132,
+      "start": 108,
+      "text_id": "note_1"
+    },
+    {
+      "action": "band",
+      "cls": "AGE",
+      "detector": "rule",
+      "end": 141,
+      "start": 138,
+      "text_id": "note_1"
+    },
+    {
+      "action": "keep",
+      "cls": "NAME",
+      "detector": "dict",
+      "end": 246,
+      "start": 229,
+      "text_id": "note_1"
+    }
+  ],
+  "verdict": "abstain"
+}

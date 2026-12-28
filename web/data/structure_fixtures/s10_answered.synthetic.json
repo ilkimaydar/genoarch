@@ -1,0 +1,109 @@
+{
+ "synthetic": true,
+ "note": "SYNTHETIC fixture shaped like an S10 result (answered). Accession P0SYN1 and every number are invented. Not real data.",
+ "input": {
+  "case_id": "SYN-S10-0001",
+  "knowledge_asof": "2026-06-30",
+  "alpha": 0.1,
+  "target": {
+   "uniprot": "P0SYN1",
+   "taxid": 9606
+  },
+  "residues": [
+   {
+    "position": 212,
+    "ref_aa": "R",
+    "alt_aa": "W"
+   }
+  ]
+ },
+ "output": {
+  "structure": {
+   "source": "pdb",
+   "entry_id": "0SYN:A",
+   "tier": "E1",
+   "method": "X-ray diffraction",
+   "resolution_A": 1.9,
+   "released": "2024-03-13",
+   "uniprot_range": [
+    20,
+    340
+   ],
+   "observed_fraction": 0.93,
+   "confidence": {
+    "estimand": "experimental_observed",
+    "flags": []
+   },
+   "residues": [
+    {
+     "position": 212,
+     "ref_aa": "R",
+     "model_aa": "R",
+     "ref_matches": true,
+     "observed": true,
+     "plddt": null,
+     "in_site_ranks": [
+      1
+     ]
+    }
+   ],
+   "rejected": []
+  },
+  "sites": [
+   {
+    "rank": 1,
+    "basis": "observed_ligand",
+    "residues": [
+     208,
+     210,
+     212,
+     245,
+     247,
+     301
+    ],
+    "p_site": null,
+    "p_site_lower": null,
+    "contains_query": [
+     212
+    ]
+   },
+   {
+    "rank": 2,
+    "basis": "detector_consensus",
+    "residues": [
+     96,
+     99,
+     100,
+     133,
+     135
+    ],
+    "p_site": 0.41,
+    "p_site_lower": 0.3,
+    "contains_query": []
+   }
+  ],
+  "gate": {
+   "answered": true,
+   "stopped_at": null,
+   "reason": null,
+   "detail_code": null,
+   "message": null,
+   "next_evidence": []
+  },
+  "provenance": {
+   "knowledge_asof": "2026-06-30",
+   "asof_exact": true,
+   "pdb_snapshot": "2026-06-24",
+   "sifts_snapshot": "2026-06-24",
+   "afdb_version": null,
+   "afdb_model_created": null,
+   "uniprot_seq_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "predictor": null,
+   "predictor_rev": null,
+   "predictor_training_cutoff": null,
+   "use_restrictions": [],
+   "licence_class": "A",
+   "contamination_flags": []
+  }
+ }
+}

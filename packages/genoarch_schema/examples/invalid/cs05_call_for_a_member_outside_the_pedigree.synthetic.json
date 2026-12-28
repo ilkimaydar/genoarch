@@ -1,0 +1,55 @@
+{
+  "breaks": "CS-05",
+  "document": {
+    "case_id": "case_example90",
+    "created_year": 2026,
+    "pedigree": [
+      {
+        "affected": "affected",
+        "father": "F",
+        "id": "P",
+        "mother": "M",
+        "sex": "F"
+      },
+      {
+        "id": "F",
+        "sex": "M"
+      },
+      {
+        "id": "M",
+        "sex": "F"
+      }
+    ],
+    "phenotype_terms": [
+      {
+        "hpo_id": "HP:0001250",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001263",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001252",
+        "status": "present"
+      }
+    ],
+    "requested_stages": [
+      "phenotype_rank"
+    ],
+    "schema_version": "2.0",
+    "variants": [
+      {
+        "calls": {
+          "P": "het",
+          "S1": "ref"
+        },
+        "key": "1-100000001-A-G"
+      }
+    ]
+  },
+  "model": "CaseSpec",
+  "rule": "a variant call may only name a member of the pedigree (when a pedigree is given)",
+  "synthetic": true,
+  "what_is_wrong": "The variant has a call for S1, who is not in the pedigree."
+}

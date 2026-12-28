@@ -1,0 +1,78 @@
+{
+  "fixture_format": 1,
+  "kind": "RECORDED",
+  "synthetic": false,
+  "fixture_id": "europepmc_search_lite_zero_hits",
+  "adapter": "europepmc.search",
+  "recorded_on": "2026-12-23",
+  "note": "Europe PMC search for a token that matches nothing: the empty-result shape.",
+  "redactions": [
+    "europepmc_json"
+  ],
+  "plan_sections": [
+    "A4 2.9",
+    "SB3 section 3",
+    "CE-064"
+  ],
+  "request_key": "rk1:1816653693864ff316b90492d6484d73f8226a079e9d0cd5e64fc7a0818b83df",
+  "request": {
+    "method": "GET",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+    "params": [
+      [
+        "query",
+        "genoarchzeroqx"
+      ],
+      [
+        "format",
+        "json"
+      ],
+      [
+        "pageSize",
+        "3"
+      ],
+      [
+        "resultType",
+        "lite"
+      ],
+      [
+        "cursorMark",
+        "*"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json;charset=UTF-8"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "version": "6.9",
+        "hitCount": 0,
+        "request": {
+          "queryString": "genoarchzeroqx",
+          "resultType": "lite",
+          "cursorMark": "*",
+          "pageSize": 3,
+          "sort": "",
+          "synonym": false
+        },
+        "resultList": {
+          "result": []
+        }
+      }
+    }
+  }
+}

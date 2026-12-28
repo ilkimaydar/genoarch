@@ -1,0 +1,24 @@
+{
+  "adapter": "cellgemma",
+  "description": "SYNTHETIC: invented for tests of the adapter contract. It is not the output of any model and carries no real data.",
+  "routes": {
+    "rank_perturbation_effects": {
+      "body": {
+        "decoded": {
+          "tahoe": {
+            "GENEA1": 0.5,
+            "GENEB2": -0.25
+          }
+        },
+        "ranked_tokens": [
+          "+GENEA1",
+          "-GENEB2",
+          "+GENEC3",
+          "-GENED4"
+        ]
+      },
+      "status": 200
+    }
+  },
+  "synthetic": true
+}

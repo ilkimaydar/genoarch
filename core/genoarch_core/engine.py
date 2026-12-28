@@ -114,7 +114,9 @@ class Engine:
             raise QueryError("beta must be >= 0")
         s["null_samples"] = int(null_samples if null_samples is not None else s["null_samples"])
         s["alpha"] = float(alpha if alpha is not None else s["alpha"])
-        s["calibrated"] = bool(fitted) and T is None and beta is None and w is None
+        # SCOPE02-008: the flag says only that the fitted values were used. `calibrated` is its deprecated name, kept for one release (docs/DATA_CARD.md).
+        s["fitted_values"] = bool(fitted) and T is None and beta is None and w is None
+        s["calibrated"] = s["fitted_values"]
         if s["T"] <= 0:
             raise QueryError("T must be positive")
         if not 0 <= s["null_samples"] <= 1000:
@@ -287,10 +289,11 @@ class Engine:
         uidx = u["uidx"]
         if R < 20:
             return {"samples": R, "p_value": None, "abstain": False, "alpha": s["alpha"], "z": None}
-        seed_text = "genoarch-null|{}|{}|{:.4f}|{:.4f}|{}|{}".format(
+        # F03: the seed holds the present terms only, so at the fitted absent weight (0) marking a phenotype absent cannot change the random
+        # patients or p. The trailing "|" keeps the seed text of inputs without absent terms identical to the earlier format.
+        seed_text = "genoarch-null|{}|{}|{:.4f}|{:.4f}|{}|".format(
             s["mode"], s["universe"], s["beta"], s["w"],
             ",".join(kb.term_ids[p] for p in q["present_used"]),
-            ",".join(kb.term_ids[e] for e in q["absent_used"]),
         )
         rng = Mulberry32(fnv1a32(seed_text))
         edges = u["edges"]
@@ -531,7 +534,7 @@ class Engine:
                 "absent_used": [kb.term_label(e) for e in q["absent_used"]],
                 "unresolved": q["unresolved"], "warnings": q["warnings"],
             },
-            "settings": {k: s[k] for k in ("mode", "universe", "T", "beta", "w", "alpha", "null_samples", "calibrated")}
+            "settings": {k: s[k] for k in ("mode", "universe", "T", "beta", "w", "alpha", "null_samples", "fitted_values", "calibrated")}
             | {"n_universe": int(len(uidx)), "excluded_diseases": [kb.disease_ids[d] for d in excl]},
             "research_use_only": RESEARCH_USE_ONLY,
         }
@@ -564,6 +567,9 @@ class Engine:
                 "gene_top1_posterior": float(gpost[gorder[0]]) if len(gorder) else 0.0,
                 "no_known_gene_mass": no_gene, "open_world": null,
             }
+            # F01: "abstained" when the open-world test finds the best match no better than random phenotype sets, else "answered".
+            # With the test off (fewer than 20 random patients) it cannot abstain. Only present when the rank part is computed.
+            result["status"] = "abstained" if null["abstain"] else "answered"
             result["evidence"] = [self.evidence(int(d), q) for d in top[:evidence_k]]
         if "next" in parts:
             result["next_phenotypes"] = self.next_phenotypes(q, s, post, order, n_next)

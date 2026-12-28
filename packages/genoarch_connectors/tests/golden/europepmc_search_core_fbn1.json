@@ -1,0 +1,67 @@
+{
+  "content_hash": "sha256:8224e197623b686017cad074d8ac64c7fc0656678029dd3f1b1ccd706affde89",
+  "endpoint": "europepmc.search",
+  "licence_class": "B",
+  "licence_note": "Licence is per article (A4 section 2.9, CE-064). The metadata returned here is class B (attribution). Each record's `text_licence_class` governs any use of its abstract or full text: CC0 or public domain A, CC BY B, CC BY-SA C, anything else or missing D. That mapping is PROPOSED; the owner confirms it.",
+  "licence_taint": null,
+  "next_cursor_mark": "AoIIQHcK5ig1Njk0NTMyNg==",
+  "origin": "replay:RECORDED:2026-12-23",
+  "query": "cursorMark=%2A&format=json&pageSize=2&query=%22FBN1%22%20AND%20SRC%3AMED&resultType=core",
+  "records": [
+    {
+      "author_string": "Fedotova I, Melnik E, Tilavov J, Sviridov P, Sparber P, Skoblov M.",
+      "cited_by_count": 0,
+      "doi": "10.1002/mgg3.70367",
+      "first_index_date": "2026-12-10",
+      "first_publication_date": "2026-12-01",
+      "id": "43158028",
+      "is_open_access": true,
+      "journal": "Molecular genetics & genomic medicine",
+      "licence": "cc by-nc",
+      "pmcid": "PMC13849520",
+      "pmid": "43158028",
+      "pub_types": [
+        "research-article",
+        "Journal Article",
+        "Case Reports"
+      ],
+      "pub_year": 2026,
+      "retracted": false,
+      "source": "MED",
+      "text_licence_class": "D",
+      "title": "Novel FBN1 and COL1A2 Splice-Site Variants: Molecular Mechanisms and Phenotypic Correlation in a Family."
+    },
+    {
+      "author_string": "Xiao W, Lu Y, Shen N.",
+      "cited_by_count": 0,
+      "doi": "10.3760/cma.j.cn511374-20260520-00225",
+      "first_index_date": "2026-11-20",
+      "first_publication_date": "2026-12-01",
+      "id": "43052039",
+      "is_open_access": false,
+      "journal": "Zhonghua yi xue yi chuan xue za zhi = Zhonghua yixue yichuanxue zazhi = Chinese journal of medical genetics",
+      "licence": null,
+      "pmcid": null,
+      "pmid": "43052039",
+      "pub_types": [
+        "Review",
+        "Journal Article",
+        "English Abstract"
+      ],
+      "pub_year": 2026,
+      "retracted": false,
+      "source": "MED",
+      "text_licence_class": "D",
+      "title": "[Advance in the application of FBN1 genetic testing in genetic counseling and family management of Marfan syndrome]."
+    }
+  ],
+  "release": "6.9",
+  "request_key": "rk1:91f3ca17d802eb00deea090be2d0dc04979245b66cb3d51cce614b83715546ce",
+  "result_type": "core",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 2,
+  "source": "Europe PMC REST",
+  "terms_note": "Use of the public API means accepting the Europe PMC Privacy Notice (A4 section 2.9). Metadata only: abstracts, affiliations and author identifiers are dropped and full text is never fetched. Full text may not be cached or re-served without checking the article's licence (A4 section 2.9, CE-064).",
+  "total_count": 10566,
+  "truncated": true
+}

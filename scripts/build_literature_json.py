@@ -5,7 +5,8 @@ Usage: python scripts/build_literature_json.py <input.tsv> [--out web/data/liter
 
 The TSV must carry the exact header of the record schema and pass scripts/validate_literature.py; on any error nothing is
 written. Entries are sorted by year (descending), first author, id. The fields seed_source and verified_route stay in the
-TSV and are not published. The field flags is kept as the semicolon-separated string of the TSV.
+TSV and are not published. The field flags is kept as the semicolon-separated string of the TSV. A DOI whose parentheses are written
+in web-address form is stored with plain parentheses; nothing else in a DOI is changed.
 --second-pass records that an independent second pass compared every record with its source (the page and docs/LITERATURE.md
 then say so); without it the statement omits that claim.
 """
@@ -20,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from validate_literature import JSON_FIELDS, ROLES, TOPICS, UTC_RE, sort_key, validate_tsv  # noqa: E402
+from validate_literature import JSON_FIELDS, ROLES, TOPICS, UTC_RE, normalise_doi, sort_key, validate_tsv  # noqa: E402
 
 
 def build(rows: list[dict], second_pass: bool, generated_utc: str) -> dict:
@@ -28,6 +29,7 @@ def build(rows: list[dict], second_pass: bool, generated_utc: str) -> dict:
     for row in rows:
         e = {k: row[k] for k in JSON_FIELDS}
         e["year"] = int(e["year"])
+        e["doi"] = normalise_doi(e["doi"])  # the data file carries plain parentheses, whatever spelling the rows use
         entries.append(e)
     entries.sort(key=sort_key)
     meta = {

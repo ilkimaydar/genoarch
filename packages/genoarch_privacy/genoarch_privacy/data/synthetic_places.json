@@ -1,0 +1,21 @@
+{
+ "marker": "SYNTHETIC_NOT_REAL_DATA",
+ "note": "SYNTHETIC: invented strings for tests of a detector. They are not derived from any list of real people, patients, clinicians, places or organisations; any resemblance to a real name is coincidental. Do not use as a real name list.",
+ "places": [
+  "Exampleville",
+  "Testburg",
+  "Samplestown",
+  "Mockfield",
+  "Dummyton",
+  "Synthville",
+  "Fakeford",
+  "Stubhaven",
+  "Specimen Springs",
+  "Nowherefield",
+  "Placeholder Heights",
+  "Pseudoport",
+  "Mocktown",
+  "Fixture Bay",
+  "Testland"
+ ]
+}

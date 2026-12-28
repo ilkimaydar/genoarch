@@ -1,0 +1,369 @@
+{
+ "_label": "SYNTHETIC. Produced by genoarch_phenotyping against web/data/index.json.gz (ontology 2026-09-01). The 1d numbers come from the synthetic calibration and ranking of tests/phen_synthetic.py, not from a calibration run. A port must reproduce `output` from `input`.",
+ "calibration_file": "synthetic_calibration.json",
+ "case": "g05_held_for_review",
+ "input": {
+  "accepted": [],
+  "alpha": 0.1,
+  "calibrated": true,
+  "k_max": 10,
+  "ranking": {
+   "diseases": [
+    {
+     "genes": [
+      "GENE_A"
+     ],
+     "id": "SYNTH:D1",
+     "posterior": 0.41
+    },
+    {
+     "genes": [
+      "GENE_B"
+     ],
+     "id": "SYNTH:D2",
+     "posterior": 0.22
+    },
+    {
+     "genes": [
+      "GENE_B",
+      "GENE_C"
+     ],
+     "id": "SYNTH:D3",
+     "posterior": 0.12
+    },
+    {
+     "genes": [
+      "GENE_A"
+     ],
+     "id": "SYNTH:D4",
+     "posterior": 0.08
+    },
+    {
+     "genes": [
+      "GENE_D"
+     ],
+     "id": "SYNTH:D5",
+     "posterior": 0.05
+    },
+    {
+     "genes": [
+      "GENE_E"
+     ],
+     "id": "SYNTH:D6",
+     "posterior": 0.0468
+    },
+    {
+     "genes": [
+      "GENE_F"
+     ],
+     "id": "SYNTH:D7",
+     "posterior": 0.0436
+    },
+    {
+     "genes": [
+      "GENE_G"
+     ],
+     "id": "SYNTH:D8",
+     "posterior": 0.0404
+    },
+    {
+     "genes": [
+      "GENE_H"
+     ],
+     "id": "SYNTH:D9",
+     "posterior": 0.0372
+    },
+    {
+     "genes": [
+      "GENE_I"
+     ],
+     "id": "SYNTH:D10",
+     "posterior": 0.034
+    },
+    {
+     "genes": [
+      "GENE_J"
+     ],
+     "id": "SYNTH:D11",
+     "posterior": 0.0308
+    },
+    {
+     "genes": [
+      "GENE_K"
+     ],
+     "id": "SYNTH:D12",
+     "posterior": 0.0276
+    },
+    {
+     "genes": [
+      "GENE_L"
+     ],
+     "id": "SYNTH:D13",
+     "posterior": 0.0244
+    },
+    {
+     "genes": [
+      "GENE_M"
+     ],
+     "id": "SYNTH:D14",
+     "posterior": 0.0212
+    },
+    {
+     "genes": [
+      "GENE_N"
+     ],
+     "id": "SYNTH:D15",
+     "posterior": 0.018
+    },
+    {
+     "genes": [
+      "GENE_O"
+     ],
+     "id": "SYNTH:D16",
+     "posterior": 0.0148
+    },
+    {
+     "genes": [
+      "GENE_P"
+     ],
+     "id": "SYNTH:D17",
+     "posterior": 0.0116
+    },
+    {
+     "genes": [
+      "GENE_Q"
+     ],
+     "id": "SYNTH:D18",
+     "posterior": 0.0084
+    },
+    {
+     "genes": [
+      "GENE_R"
+     ],
+     "id": "SYNTH:D19",
+     "posterior": 0.0052
+    },
+    {
+     "genes": [
+      "GENE_S"
+     ],
+     "id": "SYNTH:D20",
+     "posterior": 0.002
+    }
+   ],
+   "n_universe": 60,
+   "name": "worked_example",
+   "next_phenotypes": [
+    {
+     "gain": 0.31,
+     "id": "HP:0001999",
+     "label": "Abnormal facial shape"
+    },
+    {
+     "gain": 0.24,
+     "id": "HP:0011097",
+     "label": "Epileptic spasm"
+    }
+   ],
+   "open_world_abstain": false
+  },
+  "text": "Mother has migraine. Possible strabismus. Seizures since infancy, monitor for hypoglycaemia. No cataract. Global developmental delay.",
+  "typed": []
+ },
+ "lexicon_sha256": "1537a22751e5d4f1cdc9948b0d18bd9e52b215f09e4d61c35a975e19c8466e1f",
+ "output": {
+  "s1a": {
+   "terms": [
+    {
+     "assertion": "present",
+     "conf": 0.87,
+     "extractors": [
+      "lexical"
+     ],
+     "id": "HP:0002076",
+     "label": "Migraine",
+     "needs_review": true,
+     "review_reasons": [
+      "family"
+     ],
+     "spans": [
+      [
+       11,
+       19
+      ]
+     ]
+    },
+    {
+     "assertion": "present",
+     "conf": 0.65,
+     "extractors": [
+      "lexical"
+     ],
+     "id": "HP:0000486",
+     "label": "Strabismus",
+     "needs_review": true,
+     "review_reasons": [
+      "uncertain"
+     ],
+     "spans": [
+      [
+       30,
+       40
+      ]
+     ]
+    },
+    {
+     "assertion": "present",
+     "conf": 0.8,
+     "extractors": [
+      "lexical"
+     ],
+     "id": "HP:0001250",
+     "label": "Seizure",
+     "needs_review": false,
+     "review_reasons": [],
+     "spans": [
+      [
+       42,
+       50
+      ]
+     ]
+    },
+    {
+     "assertion": "present",
+     "conf": 0.67,
+     "extractors": [
+      "lexical"
+     ],
+     "id": "HP:0001943",
+     "label": "Hypoglycemia",
+     "needs_review": true,
+     "review_reasons": [
+      "hypothetical"
+     ],
+     "spans": [
+      [
+       78,
+       91
+      ]
+     ]
+    },
+    {
+     "assertion": "excluded",
+     "conf": 0.81,
+     "extractors": [
+      "lexical"
+     ],
+     "id": "HP:0000518",
+     "label": "Cataract",
+     "needs_review": true,
+     "review_reasons": [
+      "negation"
+     ],
+     "spans": [
+      [
+       96,
+       104
+      ]
+     ]
+    },
+    {
+     "assertion": "present",
+     "conf": 0.94,
+     "extractors": [
+      "lexical"
+     ],
+     "id": "HP:0001263",
+     "label": "Global developmental delay",
+     "needs_review": false,
+     "review_reasons": [],
+     "spans": [
+      [
+       106,
+       132
+      ]
+     ]
+    }
+   ]
+  },
+  "s1b": {
+   "absent": [],
+   "flags": [
+    {
+     "code": "low_confidence",
+     "id": "HP:0000486"
+    },
+    {
+     "code": "low_confidence",
+     "id": "HP:0000518"
+    },
+    {
+     "code": "over_general",
+     "id": "HP:0001250"
+    },
+    {
+     "code": "over_general",
+     "id": "HP:0001263"
+    },
+    {
+     "code": "low_confidence",
+     "id": "HP:0001943"
+    },
+    {
+     "code": "family_history",
+     "id": "HP:0002076"
+    }
+   ],
+   "folded": [],
+   "passthrough": {
+    "inheritance": [],
+    "modifier": [],
+    "onset": []
+   },
+   "present": [
+    "HP:0001250",
+    "HP:0001263"
+   ],
+   "unresolved": []
+  },
+  "s1d": {
+   "conformal_set": {
+    "alpha": 0.1,
+    "diseases": [
+     "SYNTH:D1",
+     "SYNTH:D2"
+    ],
+    "genes": [
+     "GENE_A",
+     "GENE_B"
+    ],
+    "size": 2,
+    "stratum": "text|n1-3|*"
+   },
+   "message": "",
+   "next_evidence": [
+    {
+     "gain": 0.31,
+     "id": "HP:0001999",
+     "type": "phenotype"
+    },
+    {
+     "gain": 0.24,
+     "id": "HP:0011097",
+     "type": "phenotype"
+    }
+   ],
+   "reason_code": "SET_WITHIN_KMAX",
+   "score": null,
+   "selection_record": {
+    "alpha_spent": 0.1,
+    "n_cal": 120,
+    "q_hat": 0.840678,
+    "stratum": "text|n1-3|*"
+   },
+   "threshold": null,
+   "verdict": "proceed"
+  }
+ },
+ "output_sha256": "15033c9636825e9392431319cdd296592b9a11f31491ce0f94ca498bf94be968"
+}

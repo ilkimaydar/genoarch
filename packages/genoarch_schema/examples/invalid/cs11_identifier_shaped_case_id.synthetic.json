@@ -1,0 +1,29 @@
+{
+  "breaks": "CS-11",
+  "document": {
+    "case_id": "case_000000000",
+    "created_year": 2026,
+    "phenotype_terms": [
+      {
+        "hpo_id": "HP:0001250",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001263",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001252",
+        "status": "present"
+      }
+    ],
+    "requested_stages": [
+      "phenotype_rank"
+    ],
+    "schema_version": "2.0"
+  },
+  "model": "CaseSpec",
+  "rule": "case_id and f1_case_ref must not look like an email address, phone number, government or record number",
+  "synthetic": true,
+  "what_is_wrong": "The case id is a run of nine digits, the shape of a national or record number."
+}

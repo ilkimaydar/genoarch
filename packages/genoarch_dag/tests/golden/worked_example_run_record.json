@@ -1,0 +1,696 @@
+{
+ "asof_mode_counts": {
+  "approximate": 1,
+  "exact": 4,
+  "refused": 1
+ },
+ "engine": {
+  "name": "genoarch_dag",
+  "version": "0.1.0"
+ },
+ "environment": {
+  "platform": "synthetic-platform",
+  "python": "synthetic-python"
+ },
+ "finished_at": "2026-12-23T10:00:11.172Z",
+ "hash_scheme": "sha256",
+ "label": "SYNTHETIC EXAMPLE run record. Invented case and resources; no real data.",
+ "ledger": {
+  "available": 25,
+  "ceiling": 30,
+  "entries": [
+   {
+    "amount": 1,
+    "held_after": 1,
+    "hold": "h1",
+    "op": "reserve",
+    "seq": 1,
+    "spent_after": 0,
+    "stage": "toy_live_fetch"
+   },
+   {
+    "amount": 1,
+    "held_after": 0,
+    "hold": "h1",
+    "op": "refund",
+    "reason": "infrastructure",
+    "seq": 2,
+    "spent_after": 0,
+    "stage": "toy_live_fetch"
+   },
+   {
+    "amount": 1,
+    "held_after": 1,
+    "hold": "h2",
+    "op": "reserve",
+    "seq": 3,
+    "spent_after": 0,
+    "stage": "toy_live_fetch"
+   },
+   {
+    "amount": 1,
+    "held_after": 0,
+    "hold": "h2",
+    "op": "settle",
+    "released": 0,
+    "seq": 4,
+    "spent_after": 1,
+    "stage": "toy_live_fetch",
+    "used": 1
+   },
+   {
+    "amount": 1,
+    "held_after": 1,
+    "hold": "h3",
+    "op": "reserve",
+    "seq": 5,
+    "spent_after": 1,
+    "stage": "toy_lookup_release"
+   },
+   {
+    "amount": 1,
+    "held_after": 0,
+    "hold": "h3",
+    "op": "settle",
+    "released": 0,
+    "seq": 6,
+    "spent_after": 2,
+    "stage": "toy_lookup_release",
+    "used": 1
+   },
+   {
+    "amount": 1,
+    "held_after": 1,
+    "hold": "h4",
+    "op": "reserve",
+    "seq": 7,
+    "spent_after": 2,
+    "stage": "toy_permutation_null"
+   },
+   {
+    "amount": 1,
+    "held_after": 0,
+    "hold": "h4",
+    "op": "settle",
+    "released": 0,
+    "seq": 8,
+    "spent_after": 3,
+    "stage": "toy_permutation_null",
+    "used": 1
+   },
+   {
+    "amount": 2,
+    "held_after": 2,
+    "hold": "h5",
+    "op": "reserve",
+    "seq": 9,
+    "spent_after": 3,
+    "stage": "toy_float_reduce_fsum"
+   },
+   {
+    "amount": 2,
+    "held_after": 0,
+    "hold": "h5",
+    "op": "settle",
+    "released": 1,
+    "seq": 10,
+    "spent_after": 4,
+    "stage": "toy_float_reduce_fsum",
+    "used": 1
+   },
+   {
+    "amount": 2,
+    "held_after": 2,
+    "hold": "h6",
+    "op": "reserve",
+    "seq": 11,
+    "spent_after": 4,
+    "stage": "toy_float_reduce_naive"
+   },
+   {
+    "amount": 2,
+    "held_after": 0,
+    "hold": "h6",
+    "op": "settle",
+    "released": 1,
+    "seq": 12,
+    "spent_after": 5,
+    "stage": "toy_float_reduce_naive",
+    "used": 1
+   }
+  ],
+  "held": 0,
+  "refunded": 1,
+  "spent": 5
+ },
+ "plan": {
+  "available": [
+   "case_summary"
+  ],
+  "edges": {
+   "toy_float_reduce_fsum": [
+    {
+     "artifact": "null_summary",
+     "producer": "toy_permutation_null"
+    }
+   ],
+   "toy_float_reduce_naive": [
+    {
+     "artifact": "null_summary",
+     "producer": "toy_permutation_null"
+    }
+   ],
+   "toy_gpu_predict": [
+    {
+     "artifact": "naive_total",
+     "producer": "toy_float_reduce_naive"
+    }
+   ],
+   "toy_live_fetch": [],
+   "toy_lookup_release": [
+    {
+     "artifact": "case_summary",
+     "producer": null
+    }
+   ],
+   "toy_permutation_null": [
+    {
+     "artifact": "case_summary",
+     "producer": null
+    }
+   ]
+  },
+  "estimated_credits": 47,
+  "order": [
+   "toy_live_fetch",
+   "toy_lookup_release",
+   "toy_permutation_null",
+   "toy_float_reduce_fsum",
+   "toy_float_reduce_naive",
+   "toy_gpu_predict"
+  ],
+  "skipped": [],
+  "targets": [
+   "toy_float_reduce_fsum",
+   "toy_float_reduce_naive",
+   "toy_gpu_predict",
+   "toy_live_fetch",
+   "toy_lookup_release",
+   "toy_permutation_null"
+  ]
+ },
+ "profile_hash": "1ce8079f95ebc6588f3c1b14b691b5f4384d3bbe6683766e3b814a24a0621105",
+ "request": {
+  "case_input_hashes": {
+   "case_summary": "480a0b666161fc20c712618ef9e9bfe61675a9487207080929755f16d417cc0c"
+  },
+  "case_ref": "SYN-0001",
+  "ceiling_credits": 30,
+  "governance_id": "SYN-GOV-0001",
+  "knowledge_asof": "2026-11-30",
+  "profile": {
+   "name": "synthetic-default",
+   "params": {
+    "toy_permutation_null": {
+     "n_perm": 20000,
+     "observed": 7.9
+    }
+   }
+  },
+  "root_seed": 20261223,
+  "stages": [
+   "toy_live_fetch",
+   "toy_lookup_release",
+   "toy_permutation_null",
+   "toy_float_reduce_fsum",
+   "toy_float_reduce_naive",
+   "toy_gpu_predict"
+  ]
+ },
+ "resource_pins": [
+  {
+   "artifact_retained": true,
+   "asof_mode": "exact",
+   "licence_class": "B",
+   "pin": "synthetic-synthetic_release_db",
+   "pin_kind": "release_tag",
+   "resource": "synthetic_release_db",
+   "retrieved": "2026-12-23",
+   "sha256": "cf27c6c9c18545dd281be2dffa81fadfe3b73b4e4fb565414936c1dfb3c834a0",
+   "url": "https://example.invalid/udp-synthetic/synthetic_release_db"
+  },
+  {
+   "artifact_retained": true,
+   "asof_mode": "exact",
+   "licence_class": "B",
+   "pin": "synthetic-synthetic_container_image",
+   "pin_kind": "image_digest",
+   "resource": "synthetic_container_image",
+   "retrieved": "2026-12-23",
+   "sha256": "acf278ebc0b8d343a5d120cbbd1bcd9191cf4bab8c61e3194c36dad0964973cc",
+   "url": "https://example.invalid/udp-synthetic/synthetic_container_image"
+  },
+  {
+   "artifact_retained": true,
+   "asof_mode": "exact",
+   "licence_class": "B",
+   "pin": "synthetic-synthetic_model_revision",
+   "pin_kind": "commit_sha",
+   "resource": "synthetic_model_revision",
+   "retrieved": "2026-12-23",
+   "sha256": "f6ad7b68e8778fb69ad095f332445b5b6cc4527dbb8d064f0e09e82d6d0061fd",
+   "url": "https://example.invalid/udp-synthetic/synthetic_model_revision"
+  },
+  {
+   "artifact_retained": true,
+   "asof_mode": "approximate",
+   "licence_class": "B",
+   "pin": "synthetic-synthetic_dated_archive",
+   "pin_kind": "dated_records",
+   "resource": "synthetic_dated_archive",
+   "retrieved": "2026-12-23",
+   "sha256": "fd3b18ce3b6501bde1ea4046050be5ebc76b28164d21295d916e9b924f6c3a79",
+   "url": "https://example.invalid/udp-synthetic/synthetic_dated_archive"
+  },
+  {
+   "artifact_retained": true,
+   "asof_mode": "exact",
+   "licence_class": "B",
+   "pin": "synthetic-synthetic_live_api_cached",
+   "pin_kind": "live_unversioned",
+   "resource": "synthetic_live_api_cached",
+   "retrieved": "2026-12-23",
+   "sha256": "18b9a350917ff688a9259e793b709ee29dfa9614c7e2b1434da37c78f767e1c7",
+   "url": "https://example.invalid/udp-synthetic/synthetic_live_api_cached"
+  },
+  {
+   "artifact_retained": false,
+   "asof_mode": "refused",
+   "licence_class": null,
+   "pin": "synthetic-synthetic_live_api_expired",
+   "pin_kind": "live_unversioned",
+   "resource": "synthetic_live_api_expired",
+   "retrieved": "2026-12-23",
+   "sha256": null,
+   "url": "https://example.invalid/udp-synthetic/synthetic_live_api_expired"
+  }
+ ],
+ "run_id": "run_f87e73f1b1b3",
+ "stage_runs": [
+  {
+   "attempt_group": "g1",
+   "attempts": [
+    {
+     "attempt": 1,
+     "attempt_group": "g1",
+     "backoff_s": 11.171588392405718,
+     "code": "upstream_5xx",
+     "credits_held": 1,
+     "credits_overrun": 0,
+     "credits_used": 0,
+     "failure_class": "infrastructure",
+     "finished_at": "2026-12-23T10:00:00.000Z",
+     "lease_until": "2026-12-23T10:02:00.000Z",
+     "refunded": true,
+     "seed": 11562342189758451090,
+     "started_at": "2026-12-23T10:00:00.000Z",
+     "status": "FAILED",
+     "try_no": 1
+    },
+    {
+     "attempt": 2,
+     "attempt_group": "g1",
+     "backoff_s": null,
+     "code": null,
+     "credits_held": 1,
+     "credits_overrun": 0,
+     "credits_used": 1,
+     "failure_class": null,
+     "finished_at": "2026-12-23T10:00:11.172Z",
+     "lease_until": "2026-12-23T10:02:11.172Z",
+     "refunded": false,
+     "seed": 11562342189758451090,
+     "started_at": "2026-12-23T10:00:11.172Z",
+     "status": "SUCCEEDED",
+     "try_no": 2
+    }
+   ],
+   "cache_hit": false,
+   "container": "sha256:3eb6a351615cba45da4784a84c2a8e23aef4cb29b5271b8a909e64a6f84bf269",
+   "credits": {
+    "reserved": 1,
+    "settled": 1
+   },
+   "determinism_class": "replay_stored_output",
+   "finished_at": "2026-12-23T10:00:11.172Z",
+   "history": [
+    {
+     "at": "2026-12-23T10:00:00.000Z",
+     "status": "READY"
+    },
+    {
+     "at": "2026-12-23T10:00:00.000Z",
+     "status": "RUNNING"
+    },
+    {
+     "at": "2026-12-23T10:00:00.000Z",
+     "status": "READY"
+    },
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "RUNNING"
+    },
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "SUCCEEDED"
+    }
+   ],
+   "idempotency_key": "4a7951becfd612dc90e91fab2b266c6835f06ccf5c13b6f094ae9c9ade2411c4",
+   "input_hash": "6a9dfcb365152461433c36bb9824dc6c36591c5114f1698f33934db3a4e2fed2",
+   "inputs": [],
+   "output_hash": "e1625c1e99a561f858b8ffda942824e1ac8556461c3a22ddb97d6d40945666be",
+   "placement": "t1_api",
+   "replay_source": "retained_response_bytes",
+   "resources": [
+    "synthetic_live_api_cached"
+   ],
+   "seed": 11562342189758451090,
+   "stage": "toy_live_fetch",
+   "started_at": "2026-12-23T10:00:00.000Z",
+   "status": "SUCCEEDED",
+   "unit": "record",
+   "version": "1.0.0"
+  },
+  {
+   "abstention": {
+    "detail": "the synthetic release holds no entry for this case",
+    "next_action": "try a later release of the synthetic database",
+    "origin_reason": null,
+    "origin_stage": null,
+    "reason": "no_evidence_found",
+    "via": []
+   },
+   "attempt_group": "g1",
+   "attempts": [
+    {
+     "attempt": 1,
+     "attempt_group": "g1",
+     "backoff_s": null,
+     "code": null,
+     "credits_held": 1,
+     "credits_overrun": 0,
+     "credits_used": 1,
+     "failure_class": null,
+     "finished_at": "2026-12-23T10:00:11.172Z",
+     "lease_until": "2026-12-23T10:02:11.172Z",
+     "refunded": false,
+     "seed": null,
+     "started_at": "2026-12-23T10:00:11.172Z",
+     "status": "ABSTAINED",
+     "try_no": 1
+    }
+   ],
+   "cache_hit": false,
+   "container": "sha256:70439d29b6149c70d2c878df1c74eefc794e90347eb97bd606b91abad1682721",
+   "credits": {
+    "reserved": 1,
+    "settled": 1
+   },
+   "determinism_class": "exact",
+   "finished_at": "2026-12-23T10:00:11.172Z",
+   "history": [
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "READY"
+    },
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "RUNNING"
+    },
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "ABSTAINED"
+    }
+   ],
+   "idempotency_key": "512ebf89492ebd64f27ad215f93b0ffc066fd27763d6ba0d8d87ffafdf6fc4ef",
+   "input_hash": "dc7ccbed209e9dd170b9251fcc015d6455700e7409efd170a9086dddb22b8ed6",
+   "inputs": [
+    {
+     "artifact": "case_summary",
+     "from": "case",
+     "hash": "480a0b666161fc20c712618ef9e9bfe61675a9487207080929755f16d417cc0c"
+    }
+   ],
+   "output_hash": "1609bcb0b1efd4c71c7e8735a6a81e7adb2abd1e30c7766fccd99ef62b12be96",
+   "placement": "t1_api",
+   "resources": [
+    "synthetic_release_db"
+   ],
+   "seed": null,
+   "stage": "toy_lookup_release",
+   "started_at": "2026-12-23T10:00:11.172Z",
+   "status": "ABSTAINED",
+   "unit": "record",
+   "version": "1.0.0"
+  },
+  {
+   "attempt_group": "g1",
+   "attempts": [
+    {
+     "attempt": 1,
+     "attempt_group": "g1",
+     "backoff_s": null,
+     "code": null,
+     "credits_held": 1,
+     "credits_overrun": 0,
+     "credits_used": 1,
+     "failure_class": null,
+     "finished_at": "2026-12-23T10:00:11.172Z",
+     "lease_until": "2026-12-23T10:02:11.172Z",
+     "refunded": false,
+     "seed": 7301760973060074250,
+     "started_at": "2026-12-23T10:00:11.172Z",
+     "status": "SUCCEEDED",
+     "try_no": 1
+    }
+   ],
+   "cache_hit": false,
+   "container": "sha256:38ef3ed693a4424d718276038256b2ed41dd698a1029894a425bc2e4253c491f",
+   "credits": {
+    "reserved": 1,
+    "settled": 1
+   },
+   "determinism_class": "exact",
+   "finished_at": "2026-12-23T10:00:11.172Z",
+   "history": [
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "READY"
+    },
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "RUNNING"
+    },
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "SUCCEEDED"
+    }
+   ],
+   "idempotency_key": "0ddc9b1689c1238b5a0d4308f5a8163a071f9f6010a6aa31b9e4abebb0f6fafc",
+   "input_hash": "10c93554c747d440f4ac67bf34085fc7be708291fb33bd27f16339b9d6b87e1f",
+   "inputs": [
+    {
+     "artifact": "case_summary",
+     "from": "case",
+     "hash": "480a0b666161fc20c712618ef9e9bfe61675a9487207080929755f16d417cc0c"
+    }
+   ],
+   "output_hash": "d31c808a8f619ca821e7c70662448ffd2bdb2b91ee17db9860a1ebab672c0887",
+   "placement": "t1_api",
+   "resources": [],
+   "seed": 7301760973060074250,
+   "stage": "toy_permutation_null",
+   "started_at": "2026-12-23T10:00:11.172Z",
+   "status": "SUCCEEDED",
+   "unit": "permutation",
+   "version": "1.0.0"
+  },
+  {
+   "attempt_group": "g1",
+   "attempts": [
+    {
+     "attempt": 1,
+     "attempt_group": "g1",
+     "backoff_s": null,
+     "code": null,
+     "credits_held": 2,
+     "credits_overrun": 0,
+     "credits_used": 1,
+     "failure_class": null,
+     "finished_at": "2026-12-23T10:00:11.172Z",
+     "lease_until": "2026-12-23T10:02:11.172Z",
+     "refunded": false,
+     "seed": 6729399057558192266,
+     "started_at": "2026-12-23T10:00:11.172Z",
+     "status": "SUCCEEDED",
+     "try_no": 1
+    }
+   ],
+   "cache_hit": false,
+   "container": "sha256:453a4a4de88ce6b5ea9a05448f2e8475d22254a80b66a8b50a794c9154e7c314",
+   "credits": {
+    "reserved": 2,
+    "settled": 1
+   },
+   "determinism_class": "exact",
+   "finished_at": "2026-12-23T10:00:11.172Z",
+   "history": [
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "READY"
+    },
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "RUNNING"
+    },
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "SUCCEEDED"
+    }
+   ],
+   "idempotency_key": "e91bae458a9263f5c26de2e3f3ae6cca6e23bc22e4dff0ecddcee711b345f420",
+   "input_hash": "76ec76317bc3ae92cf8ec0f35feff3658534f0e50d736e7a59ee7459083ca5f5",
+   "inputs": [
+    {
+     "artifact": "null_summary",
+     "from": "toy_permutation_null",
+     "hash": "e9b80b3adbf83da0690759decffce14d7a290c418e00fa081bb5410f5dce3899"
+    }
+   ],
+   "output_hash": "3007fff427ea2e7798c902e76166fcf796276206d7ff436449b687d9ec1c2b26",
+   "placement": "t3_job",
+   "resources": [],
+   "seed": 6729399057558192266,
+   "stage": "toy_float_reduce_fsum",
+   "started_at": "2026-12-23T10:00:11.172Z",
+   "status": "SUCCEEDED",
+   "unit": "reduction",
+   "version": "1.0.0"
+  },
+  {
+   "attempt_group": "g1",
+   "attempts": [
+    {
+     "attempt": 1,
+     "attempt_group": "g1",
+     "backoff_s": null,
+     "code": null,
+     "credits_held": 2,
+     "credits_overrun": 0,
+     "credits_used": 1,
+     "failure_class": null,
+     "finished_at": "2026-12-23T10:00:11.172Z",
+     "lease_until": "2026-12-23T10:02:11.172Z",
+     "refunded": false,
+     "seed": 6183855116034238891,
+     "started_at": "2026-12-23T10:00:11.172Z",
+     "status": "SUCCEEDED",
+     "try_no": 1
+    }
+   ],
+   "cache_hit": false,
+   "container": "sha256:139004bbb6f5efad5b17055b4d870534b3a737c57267ae897e42ae3941649837",
+   "credits": {
+    "reserved": 2,
+    "settled": 1
+   },
+   "determinism_class": "tolerance",
+   "finished_at": "2026-12-23T10:00:11.172Z",
+   "history": [
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "READY"
+    },
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "RUNNING"
+    },
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "SUCCEEDED"
+    }
+   ],
+   "idempotency_key": "7871fff04b32f629a88ec42c9411a991421e26b819557e63f6d53c82e0c813cd",
+   "input_hash": "76ec76317bc3ae92cf8ec0f35feff3658534f0e50d736e7a59ee7459083ca5f5",
+   "inputs": [
+    {
+     "artifact": "null_summary",
+     "from": "toy_permutation_null",
+     "hash": "e9b80b3adbf83da0690759decffce14d7a290c418e00fa081bb5410f5dce3899"
+    }
+   ],
+   "output_hash": "ffdba3e0cbc32bc9f031f69061e3f0d78ca26ffeaf62d831717865715f67fb92",
+   "placement": "t3_job",
+   "resources": [],
+   "seed": 6183855116034238891,
+   "stage": "toy_float_reduce_naive",
+   "started_at": "2026-12-23T10:00:11.172Z",
+   "status": "SUCCEEDED",
+   "tolerance": {
+    "rel": 1e-12
+   },
+   "unit": "reduction",
+   "version": "1.0.0"
+  },
+  {
+   "attempt_group": "g1",
+   "attempts": [],
+   "cache_hit": false,
+   "container": "sha256:6a30b8e38dc247bed36d3b6a92938cb4fa5a53df586ee0ec672ffc2c9790efce",
+   "credits": {
+    "reserved": 0,
+    "settled": 0
+   },
+   "denial": {
+    "code": "insufficient_credits",
+    "detail": "needs 40 credits, 25 available under the ceiling of 30",
+    "resolves_with": "raise the run ceiling or choose cheaper stages; nothing was sent or charged"
+   },
+   "determinism_class": "replay_stored_output",
+   "finished_at": "2026-12-23T10:00:11.172Z",
+   "history": [
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "READY"
+    },
+    {
+     "at": "2026-12-23T10:00:11.172Z",
+     "status": "DENIED"
+    }
+   ],
+   "idempotency_key": "ea8a753ac4ffa4c71a32aee3962db93a7f39bd876361465d7dcd6c0fc2d8ea62",
+   "input_hash": "5327b626094184b45aae539506a8e09da2111530b8fac80c1f8a11a390dd5805",
+   "inputs": [
+    {
+     "artifact": "naive_total",
+     "from": "toy_float_reduce_naive",
+     "hash": "7505bfb659889b216debf86d0f70250faa3d651b543a37b2d59a93fcf922ae7e"
+    }
+   ],
+   "output_hash": null,
+   "placement": "t2_gpu",
+   "replay_source": "stored_output",
+   "resources": [
+    "synthetic_model_revision"
+   ],
+   "seed": null,
+   "stage": "toy_gpu_predict",
+   "started_at": null,
+   "status": "DENIED",
+   "unit": "case",
+   "version": "1.0.0"
+  }
+ ],
+ "started_at": "2026-12-23T10:00:00.000Z",
+ "status": "PARTIAL"
+}

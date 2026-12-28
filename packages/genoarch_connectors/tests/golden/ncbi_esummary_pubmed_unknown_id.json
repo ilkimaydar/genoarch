@@ -1,0 +1,22 @@
+{
+  "content_hash": "sha256:83932abeae4e6fed4f599b99da3dbe7faa94c6a106a805ecdee7b632b96a13d6",
+  "db": "pubmed",
+  "endpoint": "ncbi.esummary",
+  "licence_class": "B",
+  "licence_note": "A4 section 2.9 says public domain; CE-065 sets class B because abstracts may be publisher copyright. Class B is used.",
+  "licence_taint": null,
+  "missing_ids": [
+    "999999999"
+  ],
+  "origin": "replay:RECORDED:2026-12-23",
+  "query": "db=pubmed&id=999999999&retmode=json&tool=udp-research",
+  "records": [],
+  "release": null,
+  "request_key": "rk1:8f0dcdefcdc2e683fe2dadb7507a540afa03dd5265ee79134031a67880564e8f",
+  "retrieved_at": "2026-12-23T12:00:00Z",
+  "returned_count": 0,
+  "source": "NCBI E-utilities: PubMed",
+  "terms_note": "NLM terms apply (L02A-51). Abstracts may be publisher copyright (CE-065), so this package drops abstracts and affiliations. A4 says `tool` and `email` are required by policy; the project sends no email, so how NCBI treats that is UNVERIFIED.",
+  "total_count": 1,
+  "truncated": false
+}

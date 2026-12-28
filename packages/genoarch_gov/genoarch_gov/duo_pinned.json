@@ -1,0 +1,247 @@
+{
+  "attribution": {
+    "licence": "CC BY 4.0",
+    "licence_source": "SF1 section 3 (GA4GH DUO row: repo CC BY 4.0) and section 10 task 7 (flag: LICENCE CC BY 4.0 attribution)",
+    "proposed_notice": "Contains use-limit term ids from the GA4GH Data Use Ontology (DUO), release 2021-02-23 (Lawson 2021, doi 10.1016/j.xgen.2021.100028; SF1 reference LA21), licensed CC BY 4.0. The abbreviations follow the Genoarch SF1 specification and the full labels are not included. DUO is not validated as a compliance tool for legal frameworks such as GDPR (DUO README, as quoted in SF1 section 3).",
+    "proposed_notice_status": "UNVERIFIED: drafted for this package from the SF1 citation; not checked against the licence text, which was not read",
+    "required_by_sf1": true,
+    "wording_required": "UNVERIFIED: SF1 names the attribution requirement and gives no wording"
+  },
+  "not_a_compliance_tool": "SF1 section 3: the DUO README says DUO is not validated as a compliance tool for legal frameworks such as GDPR",
+  "pinned_table_version": 1,
+  "release": "2021-02-23",
+  "release_source": "SF1 section 3 (OLS4 lists release 2021-02-23); SF1_examples/make_examples.py DUO_RELEASE; every example item carries this version",
+  "status": "ids and abbreviations read in the SF1 plan files only; not checked against OLS4 or the DUO repository (UNVERIFIED)",
+  "terms": [
+    {
+      "abbrev": "NRES",
+      "id": "DUO:0000004",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "permission",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "NRES"
+    },
+    {
+      "abbrev": "NPOA",
+      "id": "DUO:00000044",
+      "id_source": "SF1_examples/gate_reference.py (SF1 section 3 also lists this id with eight digits)",
+      "id_status": "read_in_plan_files_eight_digits_confirm_before_use",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "NPOA"
+    },
+    {
+      "abbrev": "HMB",
+      "id": "DUO:0000006",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "permission",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "HMB"
+    },
+    {
+      "abbrev": "DS",
+      "id": "DUO:0000007",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "permission",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "DS"
+    },
+    {
+      "abbrev": "POA",
+      "id": "DUO:0000011",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "permission",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "POA"
+    },
+    {
+      "abbrev": "RS",
+      "id": "DUO:0000012",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "RS"
+    },
+    {
+      "abbrev": "NMDS",
+      "id": "DUO:0000015",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "NMDS"
+    },
+    {
+      "abbrev": "GSO",
+      "id": "DUO:0000016",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "GSO"
+    },
+    {
+      "abbrev": "NPUNCU",
+      "id": "DUO:0000018",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "NPUNCU"
+    },
+    {
+      "abbrev": "PUB",
+      "id": "DUO:0000019",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "PUB"
+    },
+    {
+      "abbrev": "COL",
+      "id": "DUO:0000020",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "COL"
+    },
+    {
+      "abbrev": "IRB",
+      "id": "DUO:0000021",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "IRB"
+    },
+    {
+      "abbrev": "GS",
+      "id": "DUO:0000022",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "GS"
+    },
+    {
+      "abbrev": "MOR",
+      "id": "DUO:0000024",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "MOR"
+    },
+    {
+      "abbrev": "TS",
+      "id": "DUO:0000025",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "TS"
+    },
+    {
+      "abbrev": "US",
+      "id": "DUO:0000026",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "USR"
+    },
+    {
+      "abbrev": "PS",
+      "id": "DUO:0000027",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "PRJ"
+    },
+    {
+      "abbrev": "IS",
+      "id": "DUO:0000028",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "INS"
+    },
+    {
+      "abbrev": "RTN",
+      "id": "DUO:0000029",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "RTN"
+    },
+    {
+      "abbrev": "GRU",
+      "id": "DUO:0000042",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "permission",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "GRU"
+    },
+    {
+      "abbrev": "CC",
+      "id": "DUO:0000043",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "permission",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "CC"
+    },
+    {
+      "abbrev": "NPU",
+      "id": "DUO:0000045",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "NPU"
+    },
+    {
+      "abbrev": "NCU",
+      "id": "DUO:0000046",
+      "id_source": "SF1_examples/gate_reference.py",
+      "id_status": "read_in_plan_files_not_checked_against_ols4",
+      "kind": "modifier",
+      "label": "UNVERIFIED",
+      "label_status": "UNVERIFIED: no long label for this term appears in SF1 or its examples, only the abbreviation",
+      "reference_name": "NCU"
+    }
+  ]
+}

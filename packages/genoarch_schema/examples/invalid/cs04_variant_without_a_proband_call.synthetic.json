@@ -1,0 +1,37 @@
+{
+  "breaks": "CS-04",
+  "document": {
+    "case_id": "case_example90",
+    "created_year": 2026,
+    "phenotype_terms": [
+      {
+        "hpo_id": "HP:0001250",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001263",
+        "status": "present"
+      },
+      {
+        "hpo_id": "HP:0001252",
+        "status": "present"
+      }
+    ],
+    "requested_stages": [
+      "phenotype_rank"
+    ],
+    "schema_version": "2.0",
+    "variants": [
+      {
+        "calls": {
+          "F": "ref"
+        },
+        "key": "1-100000001-A-G"
+      }
+    ]
+  },
+  "model": "CaseSpec",
+  "rule": "every variant needs a call for the proband P",
+  "synthetic": true,
+  "what_is_wrong": "The variant has a call for F only."
+}

@@ -1,0 +1,120 @@
+# ACTIVATED VARIANT of infra/drafts/pages.yml (UX03-10, SEC01-002): the same workflow, except that the browser job installs Playwright from the
+# hash-pinned lock infra/requirements-browser.lock instead of by version alone. This is the file to copy over .github/workflows/pages.yml;
+# the owner does that (review tier 0, steps in infra/drafts/ACTIVATION.md, section 'Pages gate'). Nothing runs from infra/drafts/.
+# Workflow draft (ENG-004). GitHub runs a workflow only from .github/workflows/; in infra/drafts/ this file does nothing. Copying it over .github/workflows/pages.yml is an owner step
+# (review tier 0); see infra/drafts/ACTIVATION.md.
+#
+# Changes against the active file (ENG-004):
+#  * the deploy waits for CI: the first job runs ci.yml as a reusable workflow, and build and deploy depend on it, in one workflow;
+#  * every job states its own permissions, a timeout and a runner; only the deploy job may write to Pages and ask for the OIDC token;
+#  * the numpy install becomes the hash-pinned runtime lock, so the site is built with the same packages that CI tested;
+#  * the build fails if it changes committed data;
+#  * a deploy is never cancelled by a later push (the later one waits in the same group);
+#  * after the deploy, the live site is fetched once: the research-use-only text and the compact index must be there.
+#  * a real-browser gate (UX03-10): before the site is built for the deploy, tests/browser/test_step1_browser.py loads the Step 1 page in Chrome and
+#    checks the first load, an example, the abstention state, Retry and the skip link. The jsdom suite has no Web Worker and missed a failure that
+#    every first visit in Chrome showed (UX03-02). The gate installs Playwright for Python, version 1.63.0, the version that ran in the integration
+#    session, from infra/requirements-browser.lock (SHA-256 hashes of the wheels, CPython 3.12 on Linux x86_64; the browser binary is not pinned).
+# The commit-pinned actions and the dist/site artifact path are unchanged. The Pages address comes from the deploy step's output,
+# not from this file.
+name: Deploy static build to GitHub Pages
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  ci:
+    name: ci
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+  browser:
+    name: browser
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.lock
+            infra/requirements-browser.lock
+      - name: Install the test lock (hash-pinned)
+        run: python -m pip install --require-hashes --no-deps -r requirements-dev.lock
+      - name: Install Playwright for Python (hash-pinned lock)
+        run: python -m pip install --require-hashes --no-deps -r infra/requirements-browser.lock
+      - name: Use the Chrome of the runner, or fetch Chromium for Playwright
+        run: |
+          set -eu
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "GENOARCH_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Step 1 page in a real browser (first load, example, abstention, Retry, skip link)
+        env:
+          GENOARCH_BROWSER_TESTS: "1"
+        run: python -m pytest -q --no-header tests/browser/test_step1_browser.py
+  build:
+    name: build
+    needs: [ci, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - name: Install the runtime lock (hash-pinned)
+        run: python -m pip install --require-hashes --no-deps -r requirements.lock
+      - name: Build static site from the committed index and calibration
+        run: python scripts/build_static.py
+      - name: Committed data is unchanged by the build
+        run: git diff --exit-code -- web/data
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/site
+  deploy:
+    name: deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Smoke check of the live site
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -eu
+          base="${PAGE_URL%/}"
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 10 --retry-all-errors --output "$RUNNER_TEMP/index.html" "$base/"
+          grep -qi "research use only" "$RUNNER_TEMP/index.html"
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 10 --retry-all-errors --head --output /dev/null "$base/data/index.json.gz"

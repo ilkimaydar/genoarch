@@ -1,0 +1,67 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "chembl_target_by_uniprot_a0syn1",
+  "adapter": "chembl.target_by_uniprot",
+  "note": "ChEMBL target lookup by UniProt accession. The request form is A4 section 2.6 and S11 M0. The plan gives no response keys for it: targets, page_meta.total_count, target_chembl_id, pref_name, target_type and organism are from the author's knowledge (UNVERIFIED). Fake ids. ChEMBL is share-alike (class C): kept SYNTHETIC on purpose.",
+  "plan_sections": [
+    "A4 2.6",
+    "S11 M0"
+  ],
+  "unverified_fields": [
+    "targets",
+    "page_meta.total_count",
+    "targets.target_chembl_id",
+    "targets.pref_name",
+    "targets.target_type",
+    "targets.organism"
+  ],
+  "request_key": "rk1:e6a0a52649fad80f51abcf79158a7e932f196d786896c80978fca29cc9d42fdd",
+  "request": {
+    "method": "GET",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/target.json",
+    "params": [
+      [
+        "target_components__accession",
+        "A0SYN1"
+      ],
+      [
+        "limit",
+        "20"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "page_meta": {
+          "total_count": 1
+        },
+        "targets": [
+          {
+            "target_chembl_id": "CHEMBL9999901",
+            "pref_name": "Synthetic protein A",
+            "target_type": "SINGLE PROTEIN",
+            "organism": "Homo sapiens"
+          }
+        ]
+      }
+    }
+  }
+}

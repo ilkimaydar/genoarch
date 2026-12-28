@@ -1,0 +1,30 @@
+{
+  "_label": "SYNTHETIC - not real patient data",
+  "schema_version": "1.0",
+  "ruleset_version": "S19-rules-0.1",
+  "case_ref": "UNPARSED",
+  "spec_hash": "sha256:2831f911078ae698a05f20f5081d50899bcffe15b8c24be49fb3ffd5790c0f52",
+  "intake_hash": "sha256:ba8a92792780876a2c2df9243dbfd8017b55f12932f79c4a0b4b451df068d159",
+  "verdict": "HOLD",
+  "abstention": {
+    "code": "HOLD_SCHEMA",
+    "message": "The intake was rejected because some fields are not allowed or not coded. Only the field paths are listed, not their values. Replace them with coded choices and submit again.",
+    "fields": [
+      "patient_name",
+      "prior_tests.0.method"
+    ]
+  },
+  "calibration": "NOT_CALIBRATED_V0",
+  "checklist": [],
+  "ledger": [],
+  "prior_variants": [],
+  "requests": [],
+  "feeds": {
+    "s01": {},
+    "s02": {},
+    "s03": {},
+    "s04": {},
+    "s05": {},
+    "s08": {}
+  }
+}

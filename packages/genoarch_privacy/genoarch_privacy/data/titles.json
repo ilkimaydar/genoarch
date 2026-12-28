@@ -1,0 +1,20 @@
+{
+ "marker": "WORDLIST_HAND_WRITTEN",
+ "note": "Title words that put the next capitalised token in a name context.",
+ "words": [
+  "Dr",
+  "Mr",
+  "Mrs",
+  "Ms",
+  "Miss",
+  "Mx",
+  "Prof",
+  "Professor",
+  "Doctor",
+  "Nurse",
+  "Rev",
+  "Fr",
+  "Master",
+  "Sir"
+ ]
+}
