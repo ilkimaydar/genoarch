@@ -47,6 +47,29 @@ def test_the_drawing_golden(capsys) -> None:
     check_golden("worked_drawing.json", out)
 
 
+def _request_with(tmp_path, old: str, new: str):
+    """A copy of the worked request in which `old` is replaced by `new` in the family block (every id here is invented)."""
+    request = json.loads(REQUEST.read_text(encoding="utf-8"))
+    request["family"]["body"] = request["family"]["body"].replace(old, new)
+    path = tmp_path / "changed_request.json"
+    path.write_text(json.dumps(request), encoding="utf-8")
+    return path
+
+
+def test_the_drawing_never_echoes_an_id_that_fails_the_id_shape_rule(tmp_path, capsys) -> None:
+    path = _request_with(tmp_path, "S1 ", "1999-01-02 ")  # a person id of the shape of a date
+    assert "1999-01-02" not in cli([path, "--json"], capsys)[1]  # the full output already hides it
+    code, out = cli([path, "--draw"], capsys)
+    assert code == 2 and out == "not an S16 request: E_ID_SHAPE\n"
+
+
+def test_the_drawing_shows_the_same_safe_family_id_as_the_full_output(tmp_path, capsys) -> None:
+    path = _request_with(tmp_path, "SYN-F1", "1999-01-02")  # a family id of the shape of a date
+    assert json.loads(cli([path, "--json"], capsys)[1])["family_id"] == "FAMILY"
+    code, out = cli([path, "--draw"], capsys)
+    assert code == 0 and "1999-01-02" not in out and json.loads(out)["family_id"] == "FAMILY"
+
+
 def test_the_readme_prints_what_the_command_prints() -> None:
     readme = (PACKAGE_DIR / "README.md").read_text(encoding="utf-8")
     golden = (EXAMPLES / "worked_summary.txt").read_text(encoding="utf-8")

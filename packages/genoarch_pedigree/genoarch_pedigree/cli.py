@@ -18,7 +18,7 @@ from .genotype import clean_genotypes
 from .model import S16InputError
 from .parse import apply_ext, read_family
 from .run import run
-from .validate import validate
+from .validate import echo_safe, validate
 
 USAGE = "usage: python -m genoarch_pedigree REQUEST.json [--json] [--draw]"
 
@@ -48,12 +48,20 @@ def summary_lines(output: dict) -> list[str]:
 
 
 def _drawing_of(request: dict) -> dict:
-    """The drawing data of the request's family: its people, the cleaned genotype calls and the structural findings."""
+    """The drawing data of the request's family: its people, the cleaned genotype calls and the structural findings.
+
+    Like the other outputs of this command, it never echoes an id that fails the id-shape rule (a name, a date or an identifier look): it raises E_ID_SHAPE,
+    which the command reports as a code, without the value.
+    """
     pedigree, _ = apply_ext(read_family(request["family"]).pedigree, request.get("ext"))
     pedigree = replace(pedigree, proband=request.get("proband_id") or pedigree.proband)
     genotypes, _ = clean_genotypes(pedigree, request.get("genotypes"))
     checks = validate(pedigree, mode=(request.get("candidate") or {}).get("inheritance"), require_proband=True)
-    return pedigree_drawing(pedigree, genotypes, checks=checks, synthetic=bool(request.get("synthetic", False)))
+    drawing = pedigree_drawing(pedigree, genotypes, checks=checks, synthetic=bool(request.get("synthetic", False)))
+    shown = {value for row in drawing["table"] for value in (row["id"], row["father"], row["mother"]) if value}
+    if any(echo_safe([value])[0] != value for value in shown):
+        raise S16InputError("E_ID_SHAPE")
+    return drawing
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -68,7 +76,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         request = json.loads(Path(files[0]).read_text(encoding="utf-8"))
         output = run(request, default_as_of=None)
         if "--draw" in flags:
-            print(json.dumps(_drawing_of(request), indent=1, sort_keys=True, ensure_ascii=False))
+            drawing = _drawing_of(request)
+            drawing["family_id"] = output["family_id"]  # the safe family id that the other outputs show
+            print(json.dumps(drawing, indent=1, sort_keys=True, ensure_ascii=False))
             return 0
     except (OSError, ValueError, S16InputError) as error:
         print(f"not an S16 request: {getattr(error, 'code', type(error).__name__)}")
