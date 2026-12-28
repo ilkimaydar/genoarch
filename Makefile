@@ -62,6 +62,25 @@ lint:             ## ruff and node --check, as in CI
 	node --check web/js/board_data.js
 	node --check web/js/report_view.js
 	node --check web/js/report_data.js
+	node --check web/js/pedigree.js
+	node --check web/js/curation.js
+	node --check web/js/limits.js
+	node --check web/js/si1_core.js
+	node --check web/js/si1_client.js
+	node --check web/js/si1_gate.js
+	node --check web/js/si1_gate_data.js
+	node --check web/js/si1_evidence.js
+	node --check web/js/si1_evidence_data.js
+	node --check web/js/si1_asof.js
+	node --check web/js/si1_asof_data.js
+	node --check web/js/si1_runs.js
+	node --check web/js/si1_runs_data.js
+	node --check web/js/si1_export.js
+	node --check web/js/si1_export_data.js
+	node --check web/js/si1_account.js
+	node --check web/js/si1_account_data.js
+	node --check web/js/si1_review.js
+	node --check web/js/si1_review_data.js
 	$(PY) packages/genoarch_gov/scripts/check_gov_calls.py core api
 
 licence-register: ## regenerate docs/LICENCE_REGISTER.md from the seed registers of packages/genoarch_resources
