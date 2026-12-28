@@ -1,0 +1,77 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SB7 row 8f. Local dashboard data. The CSV beside it is the counts-only export.",
+ "status": "ANSWERED",
+ "abstention": null,
+ "counts": {
+  "overall": {
+   "solved": 5,
+   "unsolved": 6,
+   "in_progress": 3,
+   "other_final": 1,
+   "not_reported": 5
+  },
+  "case_type": {
+   "trio_exome": {
+    "solved": 3,
+    "unsolved": 5,
+    "in_progress": 1,
+    "other_final": 0,
+    "not_reported": 3
+   },
+   "singleton_exome": {
+    "solved": 1,
+    "unsolved": 1,
+    "in_progress": 0,
+    "other_final": 1,
+    "not_reported": 2
+   },
+   "trio_genome": {
+    "solved": 1,
+    "unsolved": 0,
+    "in_progress": 2,
+    "other_final": 0,
+    "not_reported": 0
+   }
+  },
+  "client_label": {
+   "client_A": {
+    "solved": 3,
+    "unsolved": 3,
+    "in_progress": 1,
+    "other_final": 1,
+    "not_reported": 3
+   },
+   "client_B": {
+    "solved": 2,
+    "unsolved": 3,
+    "in_progress": 2,
+    "other_final": 0,
+    "not_reported": 2
+   }
+  },
+  "route_solved": {
+   "step_4": 2,
+   "8c": 1,
+   "8a": 1,
+   "step_5": 1
+  }
+ },
+ "bounds": {
+  "solved_over_all": 0.25,
+  "solved_over_reported": 0.4167
+ },
+ "stalled_at": {
+  "S03": 4,
+  "S04": 1,
+  "S05": 10
+ },
+ "csv": {
+  "name": "8f_counts.synthetic.csv",
+  "sha256": "sha256:1cd0c6a3c692932d75852b30782d02c37bb1026db2b523e828655c07af007fb9",
+  "suppressed_cells": 22
+ },
+ "label": "Counts entered by researchers. Not a performance estimate.",
+ "pins": [],
+ "knowledge_asof": null,
+ "output_hash": "sha256:addeeda3d35271b9d782720f82b704a251ed82cc431b2e01780d6ff3a5bc3d89"
+}

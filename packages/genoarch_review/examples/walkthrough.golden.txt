@@ -1,0 +1,37 @@
+SYNTHETIC, not a real person
+Research use only. Not a clinical report and not medical advice.
+run 1: case_synth00001.v1 content cde85909 items 4
+note note_1: tag needs_followup, to L4 as asserted_by=human calibrated=False
+run 2: case_synth00001.v2 content d4af4943 items 4
+diff 7f632ac1: added 1, changed 2, removed 1, unchanged 1
+  added   S04 SYNTHG1 clinvar_record
+  removed S08 SYNTHG1 novelty_check
+  changed S05 SYNTHG1 gate
+  changed S04 SYNTHG1 clinvar_assertion
+  unchanged 1
+apply diff to run 1 gives run 2: True
+note note_1 on run 2: evidence_changed (evidence changed since this note)
+submit naming the author as reviewer: OK, bound fb8f9912
+second read by the author: REVIEWER_RECORDED_DECISIONS: Second read refused: you recorded decisions in this version. Ask the owner to assign another reviewer.
+owner recalls: OK, state DRAFT, bound hash cleared True
+submit naming the reviewer: OK, bound fb8f9912
+flipping the reject to retain would bind 0c0cadab, so endorsement would be refused: True
+endorse: OK (Endorsed: a second reader agreed with the decisions. Research use only.)
+lock: OK, state LOCKED, single_reader False
+computed evidence unchanged by the review: True
+decisions as Phenopacket statuses: SYNTHG1=CANDIDATE, SYNTHG2=REJECTED
+share: OK; Share created. Nothing was sent: tell the collaborator yourself.
+collaborator view: OK, 4 items, watermark acct_collab_c d4af4943bce55ff4
+class D item leaves as id and link only: ['item_key', 'licence_class', 'link', 'predicate', 'source', 'stage', 'subject']
+view after expiry: EXPIRED
+Nothing was sent. This action covers one case, one version and one destination; confirm it for SYNTHETIC-NODE to prepare the file. -> token OK
+prepare: OK, state prepared_not_sent, audit_seq 12
+replay of the same action: TOKEN_USED
+attempt from an API-key session: SESSION_NOT_INTERACTIVE
+user says sent: OK, state user_says_sent (an assertion; the platform sent nothing)
+stale after a newer run: True
+obsidian files ['Candidate SYNTHG1.md', 'Index.md'], link problems 0
+bibtex entries 3, ris records 3, not written 0
+notebook problems 0, evidence rows 4, eln files ['evidence.tsv', 'ro-crate-metadata.json']
+audit rows 13, chain problems 0, actions ['decision.record', 'export.confirm_sent', 'export.permit', 'note.create', 'review.endorse', 'review.lock', 'review.recall', 'review.second_read', 'review.submit', 'share.grant', 'share.view']
+gate check on the record itself (export, level 1): allow

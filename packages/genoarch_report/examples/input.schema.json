@@ -1,0 +1,583 @@
+{
+  "$defs": {
+    "Config": {
+      "additionalProperties": false,
+      "description": "Run configuration (S17 section 2). Secondary findings stay `not_sought` (S17 section 4.6, D-S17-5 recommended option).",
+      "properties": {
+        "allow_causative": {
+          "default": false,
+          "title": "Allow Causative",
+          "type": "boolean"
+        },
+        "require_second_reviewer": {
+          "default": false,
+          "title": "Require Second Reviewer",
+          "type": "boolean"
+        },
+        "secondary_findings": {
+          "const": "not_sought",
+          "default": "not_sought",
+          "title": "Secondary Findings",
+          "type": "string"
+        }
+      },
+      "title": "Config",
+      "type": "object"
+    },
+    "CoverageRow": {
+      "additionalProperties": false,
+      "description": "One gene's typed coverage state from a coverage source (S17 section 4.3).",
+      "properties": {
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "gene": {
+          "title": "Gene",
+          "type": "string"
+        },
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "assessed_adequately",
+            "assessed_with_gaps",
+            "not_assessed"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gene",
+        "state",
+        "ref"
+      ],
+      "title": "CoverageRow",
+      "type": "object"
+    },
+    "CoverageSource": {
+      "additionalProperties": false,
+      "description": "Coverage as supplied. With no source every gene is `coverage_unknown`.",
+      "properties": {
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/CoverageRow"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "title": "CoverageSource",
+      "type": "object"
+    },
+    "Envelope": {
+      "additionalProperties": false,
+      "description": "One stage's result record (S01 to S08 in S15's envelope). Local to this package: it is not `genoarch_schema.StageResult` (see README).",
+      "properties": {
+        "abstentions": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Abstentions",
+          "type": "array"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Version"
+        },
+        "output_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Hash"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "pins": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Pins",
+          "type": "array"
+        },
+        "prov_events": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Prov Events",
+          "type": "array"
+        },
+        "research_use_only": {
+          "const": true,
+          "title": "Research Use Only",
+          "type": "boolean"
+        },
+        "risk_ledger": {
+          "additionalProperties": true,
+          "title": "Risk Ledger",
+          "type": "object"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PENDING",
+            "READY",
+            "RUNNING",
+            "SUCCEEDED",
+            "ABSTAINED",
+            "SKIPPED",
+            "FAILED",
+            "BLOCKED",
+            "DENIED"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "status",
+        "research_use_only",
+        "abstentions",
+        "risk_ledger",
+        "pins",
+        "prov_events",
+        "payload"
+      ],
+      "title": "Envelope",
+      "type": "object"
+    },
+    "HgvsCheck": {
+      "additionalProperties": false,
+      "description": "One validation record for one exact nomenclature string.",
+      "properties": {
+        "check_id": {
+          "title": "Check Id",
+          "type": "string"
+        },
+        "input": {
+          "title": "Input",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "valid",
+            "invalid",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "validator": {
+          "$ref": "#/$defs/HgvsValidator"
+        },
+        "variant_id": {
+          "title": "Variant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "variant_id",
+        "input",
+        "validator",
+        "status"
+      ],
+      "title": "HgvsCheck",
+      "type": "object"
+    },
+    "HgvsValidator": {
+      "additionalProperties": false,
+      "description": "The validator that produced a check: name, version and run date go in the methods block (S17 section 4.5).",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "run_on": {
+          "title": "Run On",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "run_on"
+      ],
+      "title": "HgvsValidator",
+      "type": "object"
+    },
+    "Pin": {
+      "additionalProperties": false,
+      "description": "A resource version pin (S17 section 2; licence classes A to D plus U, unresolved, from SF5).",
+      "properties": {
+        "attribution_req": {
+          "title": "Attribution Req",
+          "type": "string"
+        },
+        "date_quality": {
+          "default": "exact",
+          "enum": [
+            "exact",
+            "approximate",
+            "observed",
+            "unknown"
+          ],
+          "title": "Date Quality",
+          "type": "string"
+        },
+        "licence_class": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "U"
+          ],
+          "title": "Licence Class",
+          "type": "string"
+        },
+        "pin_id": {
+          "title": "Pin Id",
+          "type": "integer"
+        },
+        "published_at": {
+          "title": "Published At",
+          "type": "string"
+        },
+        "resource": {
+          "title": "Resource",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "version_label": {
+          "title": "Version Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pin_id",
+        "resource",
+        "version_label",
+        "published_at",
+        "retrieved_at",
+        "licence_class",
+        "attribution_req"
+      ],
+      "title": "Pin",
+      "type": "object"
+    },
+    "Reviewer": {
+      "additionalProperties": false,
+      "description": "The person who decided. `orcid` is only ever set by an authenticated sign-in, never typed (S17 section 3).",
+      "properties": {
+        "account_id": {
+          "title": "Account Id",
+          "type": "string"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "kind": {
+          "const": "person",
+          "title": "Kind",
+          "type": "string"
+        },
+        "orcid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orcid"
+        },
+        "orcid_authenticated": {
+          "default": false,
+          "title": "Orcid Authenticated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "account_id",
+        "kind"
+      ],
+      "title": "Reviewer",
+      "type": "object"
+    },
+    "SignOff": {
+      "additionalProperties": false,
+      "description": "A person's decision. The platform stores it; it never creates, edits or infers one (S17 section 4.4).",
+      "properties": {
+        "acmg_class": {
+          "default": "not_provided",
+          "enum": [
+            "benign",
+            "likely_benign",
+            "uncertain_significance",
+            "likely_pathogenic",
+            "pathogenic",
+            "not_provided"
+          ],
+          "title": "Acmg Class",
+          "type": "string"
+        },
+        "actor_type": {
+          "const": "human_session",
+          "title": "Actor Type",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._/-]{0,63}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "decided_at": {
+          "title": "Decided At",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "candidate",
+            "rejected",
+            "unknown",
+            "contributory",
+            "causative"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Evidence Sha256",
+          "type": "string"
+        },
+        "reason_code": {
+          "enum": [
+            "evidence_reviewed",
+            "insufficient_evidence",
+            "phenotype_mismatch",
+            "segregation_pending",
+            "technical_artefact_suspected",
+            "other_no_text"
+          ],
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/Reviewer"
+        },
+        "signoff_id": {
+          "title": "Signoff Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "withdrawn"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "subject": {
+          "$ref": "#/$defs/Subject"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes"
+        },
+        "wording_sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Wording Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "signoff_id",
+        "case_id",
+        "subject",
+        "decision",
+        "reason_code",
+        "reviewer",
+        "actor_type",
+        "decided_at",
+        "evidence_sha256",
+        "wording_sha256",
+        "status"
+      ],
+      "title": "SignOff",
+      "type": "object"
+    },
+    "Subject": {
+      "additionalProperties": false,
+      "description": "What a sign-off is about, for example a variant key.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "Subject",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The input of genoarch_report: one envelope per stage, the pin table, coverage rows, sign-off records, nomenclature validator records and the configuration. Keys that start with an underscore are notes and are dropped before validation.",
+  "patternProperties": {
+    "^_": {}
+  },
+  "properties": {
+    "assembled_at": {
+      "title": "Assembled At",
+      "type": "string"
+    },
+    "case_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9:._/-]{0,63}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "config": {
+      "$ref": "#/$defs/Config"
+    },
+    "coverage": {
+      "$ref": "#/$defs/CoverageSource"
+    },
+    "envelopes": {
+      "items": {
+        "$ref": "#/$defs/Envelope"
+      },
+      "title": "Envelopes",
+      "type": "array"
+    },
+    "hgvs_checks": {
+      "items": {
+        "$ref": "#/$defs/HgvsCheck"
+      },
+      "title": "Hgvs Checks",
+      "type": "array"
+    },
+    "knowledge_asof": {
+      "title": "Knowledge Asof",
+      "type": "string"
+    },
+    "pins": {
+      "items": {
+        "$ref": "#/$defs/Pin"
+      },
+      "title": "Pins",
+      "type": "array"
+    },
+    "profile": {
+      "const": "phase_a",
+      "title": "Profile",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "signoffs": {
+      "items": {
+        "$ref": "#/$defs/SignOff"
+      },
+      "title": "Signoffs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "case_id",
+    "run_id",
+    "profile",
+    "knowledge_asof",
+    "assembled_at",
+    "config",
+    "pins",
+    "envelopes"
+  ],
+  "title": "Research findings report input (synthetic or real, research use only)",
+  "type": "object",
+  "x-generator": {
+    "module": "genoarch_report.schema",
+    "pydantic": "2.14.4"
+  }
+}

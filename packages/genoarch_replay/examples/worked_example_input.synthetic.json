@@ -1,0 +1,36 @@
+{
+  "header": "SYNTHETIC, not a real person",
+  "about": "Invented parameters for the genoarch_replay worked example: a 50-case cohort with one dead worker, a 400-case refusal, one sealed run record verified, replayed and diffed, and one month of usage. No real case, person, label, key or number.",
+  "cohort": {
+    "n_cases": 50,
+    "ceiling_credits": 3000,
+    "tier": "lab",
+    "available_credits": 20000,
+    "client_label": "CL-01",
+    "labels": ["CL-01", "CL-02"],
+    "sg4_passed": true,
+    "workers": 1,
+    "kill": {"case": 20, "stage": "expression_evidence"},
+    "planted_outcomes": [
+      {"case": 7, "stage": "target_assessment", "status": "ABSTAINED", "credits": 6},
+      {"case": 23, "stage": "target_assessment", "status": "ABSTAINED", "credits": 6},
+      {"case": 41, "stage": "target_assessment", "status": "ABSTAINED", "credits": 6},
+      {"case": 33, "stage": "repurposing_hypotheses", "status": "SKIPPED", "credits": 0}
+    ],
+    "root_seed": 20261225
+  },
+  "refused_cohort": {"n_cases": 400},
+  "run": {
+    "asof": "2026-12-01",
+    "release_pin": "v2026-11-30",
+    "issued_on": "2026-12-01",
+    "replay_day": "2026-12-25",
+    "account": "acct-syn-1"
+  },
+  "usage": {
+    "workspace": "lab-a",
+    "period": "2026-12",
+    "event_date": "2026-12-02",
+    "label_names": {"CL-01": "Study group", "CL-02": "Core facility"}
+  }
+}

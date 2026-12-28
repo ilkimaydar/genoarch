@@ -1,0 +1,80 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "synthetic-alliance-MGI:SYNTH_A1",
+  "adapter": "alliance.gene_phenotypes",
+  "plan_sections": [
+    "S06 3"
+  ],
+  "unverified_fields": [
+    "the whole response shape: written for this package's parser, not read from the service"
+  ],
+  "title": "alliance-MGI:SYNTH_A1",
+  "label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not engine output on real data.",
+  "request_key": "rk1:76668a313eee6f74b17820f617c943b5af04b7756275fe1f0f35dae44d08497f",
+  "request": {
+    "method": "GET",
+    "url": "https://www.alliancegenome.org/api/gene/MGI:SYNTH_A1/phenotypes",
+    "params": [],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "total": 4,
+        "results": [
+          {
+            "termIds": [
+              "HP:0001250",
+              "HP:0001263",
+              "HP:0001290"
+            ],
+            "negated": false,
+            "evidenceType": "experimental",
+            "genotypeGeneCount": 1
+          },
+          {
+            "termIds": [
+              "HP:0000365"
+            ],
+            "negated": true,
+            "evidenceType": "experimental",
+            "genotypeGeneCount": 1
+          },
+          {
+            "termIds": [
+              "HP:0000252"
+            ],
+            "negated": false,
+            "evidenceType": "inferred_from_orthology",
+            "genotypeGeneCount": 1
+          },
+          {
+            "termIds": [
+              "HP:0001252"
+            ],
+            "negated": false,
+            "evidenceType": "experimental",
+            "genotypeGeneCount": 2
+          }
+        ],
+        "release": "SYNTH-RELEASE-1"
+      }
+    }
+  }
+}

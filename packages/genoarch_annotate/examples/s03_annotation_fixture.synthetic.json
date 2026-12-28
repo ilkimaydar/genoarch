@@ -1,0 +1,158 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC: invented trio, invented reference counts, placeholder gene names and transcript ids. Replay fixture standing in for live VEP, gnomAD and ClinVar responses; not data from any service. Derived from S03_examples/synthetic_trio_input.json (synthetic_service_responses).",
+  "sources": {
+    "vep": {
+      "name": "Ensembl VEP REST",
+      "endpoint": "https://rest.ensembl.org/vep/homo_sapiens/region",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "build": "GRCh38",
+      "releases": [
+        {
+          "version": "release 116",
+          "released": "2026-06",
+          "records": {
+            "7-100000100-C-T": {
+              "gene_symbol": "GENE_A",
+              "transcript_id": "SYN_TX_A.1",
+              "mane_select": "SYN_TX_A.1",
+              "consequence_terms": [
+                "missense_variant"
+              ],
+              "impact": "MODERATE",
+              "hgvsc": "c.100C>T",
+              "hgvsp": "p.SynA34SynB"
+            },
+            "2-200000200-G-A": {
+              "gene_symbol": "GENE_B",
+              "transcript_id": "SYN_TX_B.1",
+              "mane_select": "SYN_TX_B.1",
+              "consequence_terms": [
+                "missense_variant"
+              ],
+              "impact": "MODERATE",
+              "hgvsc": "c.200G>A",
+              "hgvsp": "p.SynC67SynD"
+            },
+            "3-300000300-T-C": {
+              "gene_symbol": "GENE_C",
+              "transcript_id": "SYN_TX_C.1",
+              "mane_select": "SYN_TX_C.1",
+              "consequence_terms": [
+                "missense_variant"
+              ],
+              "impact": "MODERATE",
+              "hgvsc": "c.300T>C",
+              "hgvsp": "p.SynE12SynF"
+            },
+            "3-300000900-G-A": {
+              "gene_symbol": "GENE_C",
+              "transcript_id": "SYN_TX_C.1",
+              "mane_select": "SYN_TX_C.1",
+              "consequence_terms": [
+                "stop_gained"
+              ],
+              "impact": "HIGH",
+              "hgvsc": "c.900G>A",
+              "hgvsp": "p.SynG300Ter"
+            }
+          }
+        }
+      ]
+    },
+    "gnomad": {
+      "name": "gnomAD",
+      "endpoint": "https://gnomad.broadinstitute.org/api",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "build": "GRCh38",
+      "releases": [
+        {
+          "version": "v4.1",
+          "released": "2024-04-19",
+          "records": {
+            "7-100000100-C-T": {
+              "mid": [
+                0,
+                9000
+              ],
+              "nfe": [
+                0,
+                1200000
+              ]
+            },
+            "2-200000200-G-A": {
+              "mid": [
+                6,
+                9000
+              ],
+              "nfe": [
+                300,
+                120000
+              ]
+            },
+            "3-300000300-T-C": {
+              "mid": [
+                2,
+                9000
+              ]
+            },
+            "3-300000900-G-A": {
+              "mid": [
+                0,
+                9000
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "clinvar": {
+      "name": "ClinVar",
+      "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "build": "GRCh38",
+      "releases": [
+        {
+          "version": "Build261222-0805.1",
+          "released": "2026-12-22",
+          "records": {
+            "3-300000300-T-C": {
+              "vcv": "SYNTHETIC-VCV-1",
+              "class": "Uncertain significance",
+              "review_status": "criteria provided, single submitter",
+              "stars": 1,
+              "last_evaluated": "2025-01-01"
+            }
+          }
+        }
+      ]
+    },
+    "constraint": {
+      "name": "gnomAD constraint (SYNTHETIC values)",
+      "endpoint": "https://gnomad.broadinstitute.org/api",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "build": "GRCh38",
+      "releases": [
+        {
+          "version": "v4.1.2",
+          "released": "2026-09-28",
+          "constraint_only": true,
+          "records": {
+            "GENE_A": {
+              "pli": 0.97,
+              "loeuf": 0.25
+            },
+            "GENE_B": {
+              "pli": 0.12,
+              "loeuf": 0.88
+            },
+            "GENE_C": {
+              "pli": 0.01,
+              "loeuf": 1.2
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+SYNTHETIC, not a real person
+# DRAFT stimulus list for a reader study that is not run. An ethics review comes first. Research use only.
+item_id	source_code	text	reader_comment
+RS-01	programme_note	This compares disease-level figures with published criteria only. It is not a finding that any programme applies. The programme decides.	
+RS-02	person_note	This tool compares published criteria at disease level only. It cannot say whether a person qualifies for a programme or a trial. The programme or trial team and the treating clinician decide.	
+RS-03	S15D-CANNOT_COMPARE	The published population threshold for SYNTH instrument cannot be compared with this disease: no_population_figure. This does not show that the threshold is met or not met. Research use only.	
+RS-04	S15D-NO_ROWS_AT_ASOF	No regulatory table row was recorded on or before 2026-12-23, so no programme comparison is shown for that date. This does not show that no programme existed. This is not regulatory advice. Research use only.	
+RS-05	S15D-PROGRAMME_STATUS_UNVERIFIED	The status of SYNTH instrument was not verified at run time. The stored page reading is 120 days old, from 2026-12-23. Check the official page before relying on this row. This is not regulatory advice. Research use only.	

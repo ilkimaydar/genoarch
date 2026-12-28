@@ -1,0 +1,50 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "synthetic-hpa-GENE_C-v25",
+  "adapter": "hpa.gene_json",
+  "plan_sections": [
+    "S06 3"
+  ],
+  "unverified_fields": [
+    "the whole response shape: written for this package's parser, not read from the service"
+  ],
+  "title": "hpa-GENE_C-v25",
+  "label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not engine output on real data.",
+  "request_key": "rk1:5e0742dc84740ec4dfac44c197f84b79a409ba708edd0706318a0bc39b8ac940",
+  "request": {
+    "method": "GET",
+    "url": "https://v25.proteinatlas.org/ENSG_SYNTH_C.json",
+    "params": [],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "Ensembl": "ENSG_SYNTH_C",
+        "RNA tissue specific nTPM": {
+          "brain": 1.0,
+          "cerebral cortex": 1.0,
+          "cerebellum": 1.0,
+          "skeletal muscle tissue": 1.0
+        },
+        "release": "SYNTH"
+      }
+    }
+  }
+}

@@ -1,10 +1,11 @@
 > **DRAFT FOR COUNSEL ONLY. NOT IN FORCE. NOT LEGAL ADVICE.**
 > This text is a draft written by an AI assistant for review by a qualified lawyer. It is not legal advice and it is not in force.
 > Each clause repeats what the repository already says today and names the file it comes from. It decides no question that belongs to the project owner or to counsel. Open questions are listed at the end.
+> One AI model family (Anthropic Claude) wrote this file, and no person has reviewed it.
 
 # Terms of use (draft for counsel)
 
-These draft terms cover the Step 1 Analyze page of Genoarch and its documents. Genoarch is for research use only. It is not a medical device.
+These draft terms cover the Step 1 Analyze page of Genoarch and its documents, and clause 15 mentions the preview pages. Genoarch is for research use only. It is not a medical device.
 A clause in square brackets is a placeholder. The repository holds no text for it.
 
 ## 1. Clauses and where each comes from
@@ -25,13 +26,14 @@ A clause in square brackets is a placeholder. The repository holds no text for i
 | 12 | **Reporting.** Report a problem on the issue tracker of the source repository. Report a security problem by the route in the security policy and not in a public issue. | `README.md`; `SECURITY.md` |
 | 13 | **Limitation of liability, indemnity, governing law, disputes, changes to the terms.** [NO TEXT IN THE REPOSITORY. COUNSEL TO ADVISE WHETHER AND HOW.] | none |
 | 14 | **Responsible party and contact.** [TO BE SUPPLIED BY THE OWNER.] | none; the repository names no entity |
+| 15 | **Preview pages.** The pedigree, curation, limits, report and case board pages show made-up examples in your browser tab. They are previews and not services. Their own text says that they run no step and are connected to nothing. Use only made-up data on them. | `web/pedigree.html`; `web/curation.html`; `web/limits.html`; `web/report.html`; `web/board.html` |
 
 ## 2. Wording rules for any later version
 
 - Keep the research-use-only sentence on every page and in every export.
 - Never show the headline accuracy without the strict figure beside it.
 - Do not describe the tool as giving a diagnosis, clinical advice, or any treatment or examination order.
-- Do not describe a specified step as available. Only part of Step 1 runs today.
+- Do not describe a specified or previewed step as available. Only part of Step 1 runs today as a working page.
 
 ## 3. Questions counsel must answer
 
@@ -45,3 +47,5 @@ A clause in square brackets is a placeholder. The repository holds no text for i
 8. Do the terms of GitHub Pages, as the site's host, limit what the site may do? The repository records that a signed-in or paid product cannot use that host.
 9. Who is the contracting party, and does the owner's institution need to review or approve this text?
 10. What should the terms say about the separate simulation, and about the older copy on Hugging Face?
+11. Do the five preview pages need terms of their own, and does clause 15 say enough about made-up data?
+12. The pedigree page asks a user to tick a sentence that the family is made up or that the user may share its data. Who carries the duty if the sentence is not true?

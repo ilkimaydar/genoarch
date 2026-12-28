@@ -1,0 +1,75 @@
+{
+  "adapter": "gtex.median_gene_expression",
+  "fixture_format": 1,
+  "fixture_id": "synthetic-gtex-GENE_A",
+  "kind": "SYNTHETIC",
+  "label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not output on real data.",
+  "plan_sections": [
+    "S06 3"
+  ],
+  "request": {
+    "body": null,
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "method": "GET",
+    "params": [
+      [
+        "gencodeId",
+        "ENSG_SYNTH_A.1"
+      ],
+      [
+        "datasetId",
+        "gtex_v8"
+      ]
+    ],
+    "url": "https://gtexportal.org/api/v2/expression/medianGeneExpression"
+  },
+  "request_key": "rk1:51d76a1ce178bc6669db6e3d77a59ec70d5a8f2e2b4336cf86aac8e27b0065bc",
+  "response": {
+    "body": {
+      "encoding": "json",
+      "value": {
+        "data": [
+          {
+            "datasetId": "gtex_v8",
+            "median": 90.0,
+            "ontologyId": "SYNTH:ORGAN_A",
+            "tissueSiteDetailId": "SYNTH_ORGAN_A",
+            "unit": "TPM"
+          },
+          {
+            "datasetId": "gtex_v8",
+            "median": 6.0,
+            "ontologyId": "SYNTH:ORGAN_B",
+            "tissueSiteDetailId": "SYNTH_ORGAN_B",
+            "unit": "TPM"
+          },
+          {
+            "datasetId": "gtex_v8",
+            "median": 0.5,
+            "ontologyId": "SYNTH:ORGAN_C",
+            "tissueSiteDetailId": "SYNTH_ORGAN_C",
+            "unit": "TPM"
+          }
+        ]
+      }
+    },
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "status": 200
+  },
+  "synthetic": true,
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "title": "gtex-GENE_A",
+  "unverified_fields": [
+    "the whole response shape: written for this package's parser, not read from the service"
+  ]
+}

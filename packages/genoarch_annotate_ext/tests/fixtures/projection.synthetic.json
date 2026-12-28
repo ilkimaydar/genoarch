@@ -1,0 +1,10 @@
+{
+  "label": "SYNTHETIC. An invented local projection summary: probabilities per coarse group and how many loading sites were present.",
+  "probabilities": {
+    "mid": 0.95,
+    "nfe": 0.05
+  },
+  "sites_present": 93,
+  "sites_total": 100,
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

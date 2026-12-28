@@ -1,0 +1,33 @@
+{
+ "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only.",
+ "run_id": "SYNTH-RUN-0007",
+ "case_id": "SYNTH-SB9-003",
+ "stages": [
+  {
+   "stage": "S09",
+   "status": "ABSTAINED",
+   "reasons": [
+    "VALIDITY_CONFLICT"
+   ],
+   "hold": {
+    "by": "9d",
+    "gate": "hold"
+   }
+  },
+  {
+   "stage": "S10",
+   "status": "ANSWERED",
+   "note": "gene-level only"
+  },
+  {
+   "stage": "S11",
+   "status": "SKIPPED",
+   "reason": "upstream_abstained"
+  },
+  {
+   "stage": "S12",
+   "status": "SKIPPED",
+   "reason": "upstream_abstained"
+  }
+ ]
+}

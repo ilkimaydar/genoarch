@@ -22,7 +22,7 @@
   "phases": [
     {"id": "foundation", "label": "Foundation"},
     {"id": "A", "label": "Phase A: diagnosis"},
-    {"id": "B", "label": "Phase B: drug-discovery planning"},
+    {"id": "B", "label": "Phase B: existing-compound and repurposing hypotheses (planning from public data)"},
     {"id": "layer", "label": "Layer: cross-cutting"}
   ],
   "substeps": {"built": 1, "note": "The register also lists sub-steps (for example 1a to 1d under Step 1). One is built: candidate ranking (1c). The others are specified or proposed in the planning files, and their status is not repeated here."},
@@ -33,7 +33,7 @@
     {"id": "F4", "kind": "Foundation", "phase": "foundation", "name": "Standards and interoperability", "status": "Specified", "release": "Gate for R1", "spec": "SF4", "spec_file": "SF4 - Standards and interoperability.md", "tasks": 19, "note": "The spec also covers layer L9 (8 of its 19 tasks)."},
     {"id": "F5", "kind": "Foundation", "phase": "foundation", "name": "Reference data and genome-build versioning", "status": "Specified", "release": "Gate for R1", "spec": "SF5", "spec_file": "SF5 - Reference data and genome-build versioning.md", "tasks": 18, "note": "The spec also covers the registry rules of layer L2."},
     {"id": "F6", "kind": "Foundation", "phase": "foundation", "name": "Workflow orchestration and reproducibility", "status": "Specified", "release": "Gate for R1", "spec": "SF6", "spec_file": "SF6 - Workflow orchestration and reproducibility.md", "tasks": 16, "note": "The spec also covers layer L5."},
-    {"id": "1", "kind": "Step", "phase": "A", "name": "Deep phenotyping and candidate prioritization", "status": "Built", "status_detail": "ranking only", "release": "R1", "spec": "S01", "spec_file": "S01 - Deep phenotyping and candidate ranking.md", "tasks": 18, "note": "HPO terms to ranked candidate diseases and genes, with a model confidence, an open-world flag, next-phenotype suggestions and gene hypotheses, runs in the browser today. Of the four sub-steps in the register only candidate ranking (1c) is built; 1a (clinical text to HPO terms), 1b (phenotype normalisation) and 1d (specificity gate) are specified, not built."},
+    {"id": "1", "kind": "Step", "phase": "A", "name": "Deep phenotyping and candidate prioritization", "status": "Built", "status_detail": "ranking only", "release": "R1", "spec": "S01", "spec_file": "S01 - Deep phenotyping and candidate ranking.md", "tasks": 18, "note": "HPO terms to ranked candidate diseases and genes, with a model confidence, an open-world flag, the terms that would most change the ranking (a research hypothesis) and gene hypotheses, runs in the browser today. Of the four sub-steps in the register only candidate ranking (1c) is built; 1a (clinical text to HPO terms), 1b (phenotype normalisation) and 1d (specificity gate) are specified, not built."},
     {"id": "2", "kind": "Step", "phase": "A", "name": "Variant ingestion and quality control", "status": "Specified", "release": "R1", "spec": "S02", "spec_file": "S02 - Variant ingestion and QC.md", "tasks": 17, "note": ""},
     {"id": "3", "kind": "Step", "phase": "A", "name": "Annotation and inheritance filtering", "status": "Specified", "release": "R1", "spec": "S03", "spec_file": "S03 - Annotation and inheritance filtering.md", "tasks": 18, "note": ""},
     {"id": "4", "kind": "Step", "phase": "A", "name": "Variant pathogenicity assessment", "status": "Specified", "release": "R1", "spec": "S04", "spec_file": "S04 - Variant pathogenicity assessment.md", "tasks": 15, "note": ""},

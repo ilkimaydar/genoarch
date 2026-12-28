@@ -1,0 +1,681 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "case": {
+  "case_id": "case_synth0001",
+  "run_id": "run_synth0001",
+  "label": "SYNTH-0001",
+  "build": "GRCh38",
+  "knowledge_asof": "2026-12-23",
+  "assembled_at": "2026-12-23T12:00:00Z"
+ },
+ "note": "S07 output and candidates are copied from the genoarch_omics worked example (only the case id is changed); S01 to S04 are report-shaped records carried as given (integration shims).",
+ "pin_rows": [
+  {
+   "pin_id": 41,
+   "resource": "hpo",
+   "release": "v2026-09-01",
+   "published_at": "2026-09-01",
+   "date_quality": "release",
+   "digest": "e6c489b4a7efb1ec0df02f4b142bbbb109364ac15edce01486e0d40e27643dc0"
+  },
+  {
+   "pin_id": 52,
+   "resource": "clinvar",
+   "release": "2026-11 monthly release synthetic",
+   "published_at": "2026-11-02",
+   "date_quality": "release"
+  },
+  {
+   "pin_id": 63,
+   "resource": "byo_reference",
+   "release": "synthetic-reference-1",
+   "published_at": "2026-11-15",
+   "date_quality": "release"
+  }
+ ],
+ "pin_register": {
+  "hpo": {
+   "retrieved_at": "2026-12-01",
+   "licence_class": "B",
+   "attribution_req": "Human Phenotype Ontology, release v2026-09-01 (synthetic attribution string)"
+  },
+  "clinvar": {
+   "retrieved_at": "2026-12-01",
+   "licence_class": "B",
+   "attribution_req": "ClinVar, NCBI (synthetic attribution string)"
+  },
+  "byo_reference": {
+   "retrieved_at": "2026-12-01",
+   "licence_class": "D",
+   "attribution_req": "User-supplied reference; identifier only (synthetic)"
+  }
+ },
+ "pin_lookup": {
+  "SYNTHETIC-byo-reference": 63
+ },
+ "stage_pins": {
+  "S05": [
+   41,
+   52
+  ],
+  "S06": [
+   41
+  ],
+  "S08": [
+   41
+  ]
+ },
+ "stage_prov": {
+  "S05": [
+   3001,
+   3002,
+   3003
+  ],
+  "S06": [
+   4001
+  ],
+  "S07": [
+   5001,
+   5002
+  ],
+  "S08": [
+   6001
+  ]
+ },
+ "s05_output": {
+  "mode": "phenotype_and_genotype",
+  "hypotheses": [
+   {
+    "rank": 1,
+    "disease_id": "SYNTH:0001",
+    "source_ids": [
+     "SYNTH:0001"
+    ],
+    "gene_symbol": "GENE_A",
+    "variants": [
+     "3-50000200-G-A"
+    ],
+    "posterior": 0.45,
+    "log_lr_phenotype": 1.1,
+    "log_lr_genotype": 1.6,
+    "evidence_ids": [
+     "prov_event:3001",
+     "prov_event:3002"
+    ]
+   },
+   {
+    "rank": 2,
+    "disease_id": "SYNTH:0002",
+    "source_ids": [
+     "SYNTH:0002"
+    ],
+    "gene_symbol": "GENE_B",
+    "variants": [
+     "5-70000300-C-T"
+    ],
+    "posterior": 0.3,
+    "log_lr_phenotype": 0.8,
+    "log_lr_genotype": 1.2,
+    "evidence_ids": [
+     "prov_event:3001",
+     "prov_event:3003"
+    ]
+   },
+   {
+    "rank": 3,
+    "disease_id": "SYNTH:0003",
+    "source_ids": [
+     "SYNTH:0003"
+    ],
+    "gene_symbol": "GENE_C",
+    "variants": [
+     "9-30000400-A-G"
+    ],
+    "posterior": 0.15,
+    "log_lr_phenotype": 0.2,
+    "log_lr_genotype": 0.9,
+    "evidence_ids": [
+     "prov_event:3001"
+    ]
+   }
+  ],
+  "nota_mass": 0.1,
+  "temperature": 1.0,
+  "gate": {
+   "answered": true,
+   "confidence": 0.45,
+   "margin": 0.15,
+   "threshold": 0.4,
+   "target_risk": 0.1,
+   "calibration_id": "SYNTH-CAL-0001",
+   "withheld_because": null
+  },
+  "next_evidence": [
+   {
+    "kind": "parental_genotypes",
+    "source": "S04",
+    "target_ranks": [
+     1
+    ],
+    "detail": "Parental genotypes would show whether the rank-1 variant is de novo (synthetic).",
+    "gain": 0.22
+   }
+  ],
+  "carry_forward": [
+   1,
+   2
+  ],
+  "risk_ledger": {
+   "stage": "S05",
+   "guarantee": "marginal",
+   "stratum": "SYNTH-stratum",
+   "n_cal": 500,
+   "alpha_spent": 0.0
+  },
+  "graph_edges": [],
+  "model_version": "reconcile 0.1.0-spec (synthetic, no trained weights)",
+  "knowledge_asof": "2026-12-23",
+  "research_use_only": true
+ },
+ "s06_verdicts": [
+  {
+   "gene": "GENE_A",
+   "verdict": "plausible",
+   "llr": 3.1,
+   "llr_ci80": [
+    1.2,
+    5.0
+   ],
+   "families": [
+    {
+     "name": "variant_effect",
+     "llr": 3.1,
+     "ci80": [
+      1.2,
+      5.0
+     ],
+     "n_cal": 60,
+     "bin": null,
+     "evidence": [],
+     "reason": null
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "gene": "GENE_B",
+   "verdict": "unassessable",
+   "llr": null,
+   "llr_ci80": null,
+   "families": [],
+   "abstentions": [
+    {
+     "code": "FAMILY_COVERAGE_LOW",
+     "message": "Fewer than two independent evidence families have data for GENE_B, so no verdict was issued. Available: splice.",
+     "resolves_with": [
+      {
+       "action": "RNA-seq from a clinically accessible tissue of the patient",
+       "quantity": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "gene": "GENE_C",
+   "verdict": "plausible",
+   "llr": 1.2,
+   "llr_ci80": [
+    0.2,
+    2.2
+   ],
+   "families": [
+    {
+     "name": "organism",
+     "llr": 1.2,
+     "ci80": [
+      0.2,
+      2.2
+     ],
+     "n_cal": 45,
+     "bin": null,
+     "evidence": [],
+     "reason": null
+    }
+   ],
+   "abstentions": []
+  }
+ ],
+ "s07_candidates_in": [
+  {
+   "id": "c1",
+   "gene_symbol": "GENE_A",
+   "variant": "chr3:g.50000200G>A",
+   "prior": 0.45,
+   "mechanism": "LoF_NMD",
+   "s04_bin": null,
+   "expected_fc": 0.5
+  },
+  {
+   "id": "c2",
+   "gene_symbol": "GENE_B",
+   "variant": "chr5:g.70000300C>T",
+   "prior": 0.3,
+   "mechanism": "GoF_DN",
+   "s04_bin": null,
+   "expected_fc": null
+  },
+  {
+   "id": "c3",
+   "gene_symbol": "GENE_C",
+   "variant": "chr9:g.30000400A>G",
+   "prior": 0.15,
+   "mechanism": "splice",
+   "s04_bin": "high",
+   "expected_fc": null
+  }
+ ],
+ "s07_output": {
+  "abstentions": [
+   {
+    "code": "S07-ABSTAIN-POWER",
+    "detail": "S07-ABSTAIN-POWER: allelic of cultured_fibroblast cannot test GENE_A for LoF_NMD. A 60% change would be detected with probability at least 0; the gate is 0.5. This is not evidence for or against GENE_A; its rank is unchanged. To test it: deeper_rna_coverage. Research use only.",
+    "next_action": "deeper_rna_coverage",
+    "reason": "below_threshold",
+    "statistic": {
+     "gate": 0.5,
+     "power_cal_lo": 0.0,
+     "power_model": 0.1678
+    }
+   }
+  ],
+  "calibration_version": "syn-cal-0.1",
+  "candidates": [
+   {
+    "gene_symbol": "GENE_A",
+    "id": "c1",
+    "label": "contradicted",
+    "lanes": [
+     {
+      "calibrated": true,
+      "cell_id": "expr|LoF_NMD|cultured_fibroblast",
+      "code": null,
+      "f_hi": 0.0331,
+      "f_lo": 0.0055,
+      "label": "contradicted",
+      "lane": "expression",
+      "lr": 0.3114,
+      "lr_basis": "cell",
+      "outcome": "no_hit",
+      "p_adj": 1.0,
+      "power_cal_lo": 0.93,
+      "power_model": 0.9907,
+      "reason": null,
+      "s_lo": 0.6989
+     },
+     {
+      "calibrated": false,
+      "cell_id": null,
+      "code": "S07-ABSTAIN-POWER",
+      "f_hi": null,
+      "f_lo": null,
+      "label": "uninformative",
+      "lane": "allelic",
+      "lr": 1.0,
+      "lr_basis": "none",
+      "outcome": "not_testable",
+      "p_adj": null,
+      "power_cal_lo": 0.0,
+      "power_model": 0.1678,
+      "reason": "calibrated power below gate 0.5",
+      "s_lo": null
+     }
+    ],
+    "lr": 0.3114,
+    "lr_neg": 0.3114,
+    "lr_pos": 1.0,
+    "mechanism": "LoF_NMD",
+    "posterior": 0.063,
+    "posterior_rank": 3,
+    "prior": 0.45,
+    "prior_rank": 1,
+    "strength": "supporting_against"
+   },
+   {
+    "gene_symbol": "GENE_B",
+    "id": "c2",
+    "label": "uninformative",
+    "lanes": [
+     {
+      "calibrated": false,
+      "cell_id": null,
+      "code": null,
+      "f_hi": null,
+      "f_lo": null,
+      "label": "uninformative",
+      "lane": "all",
+      "lr": 1.0,
+      "lr_basis": "none",
+      "outcome": "not_testable",
+      "p_adj": null,
+      "power_cal_lo": null,
+      "power_model": null,
+      "reason": "mechanism GoF_DN has no expected RNA or protein signature; absence cannot contradict",
+      "s_lo": null
+     }
+    ],
+    "lr": 1.0,
+    "lr_neg": 1.0,
+    "lr_pos": 1.0,
+    "mechanism": "GoF_DN",
+    "posterior": 0.1349,
+    "posterior_rank": 2,
+    "prior": 0.3,
+    "prior_rank": 2,
+    "strength": "indeterminate"
+   },
+   {
+    "gene_symbol": "GENE_C",
+    "id": "c3",
+    "label": "corroborated",
+    "lanes": [
+     {
+      "calibrated": true,
+      "cell_id": "splice|splice|cultured_fibroblast|s04_high",
+      "code": null,
+      "f_hi": 0.0655,
+      "f_lo": 0.0146,
+      "label": "corroborated",
+      "lane": "splicing",
+      "lr": 11.2251,
+      "lr_basis": "cell",
+      "outcome": "hit",
+      "p_adj": 0.0036,
+      "power_cal_lo": 0.93,
+      "power_model": null,
+      "reason": null,
+      "s_lo": 0.7354
+     }
+    ],
+    "lr": 11.2251,
+    "lr_neg": 1.0,
+    "lr_pos": 11.2251,
+    "mechanism": "splice",
+    "posterior": 0.7571,
+    "posterior_rank": 1,
+    "prior": 0.15,
+    "prior_rank": 3,
+    "strength": "moderate_for"
+   }
+  ],
+  "case_id": "case_synth0001",
+  "evidence_provenance": "user-supplied, not recomputed",
+  "k_tests": 3,
+  "knowledge_asof": "2026-12-23",
+  "long_read_evidence": [],
+  "next_evidence": [
+   {
+    "detail": "c1 allelic lane: at least 40 reads at the variant site",
+    "eig_bits": 0.1757,
+    "kind": "deeper_rna_coverage",
+    "power_model": 0.9568,
+    "target_ranks": [
+     1
+    ]
+   }
+  ],
+  "nota_posterior": 0.045,
+  "nota_prior": 0.1,
+  "notice": "Research use only.",
+  "pins": [
+   "SYNTHETIC-byo-reference"
+  ],
+  "research_use_only": true,
+  "risk_ledger": {
+   "down_rank_risk_upper": 0.3011,
+   "guarantee": "cell",
+   "n_cal": 40,
+   "stage": "S07",
+   "stratum": "expr|LoF_NMD|cultured_fibroblast"
+  },
+  "verdict": "partial"
+ },
+ "s08_output": {
+  "status": "ANSWERED",
+  "cascade_status": "ANSWERED",
+  "abstention": null,
+  "pins": [
+   {
+    "pin_id": 41,
+    "resource": "hpo",
+    "version_label": "v2026-09-01",
+    "published_at": "2026-09-01",
+    "date_quality": "release"
+   }
+  ],
+  "knowledge_asof": "2026-12-23",
+  "notice": "Research use only. Drafts and counts for a person to review; nothing was submitted, deposited or sent.",
+  "output_hash": "sha256:0f6acd8f8ffe4eea543c3f8e2b0a71b1ac2b5c605fd97476e46b058f11b5448d"
+ },
+ "shim_envelopes": {
+  "S01": {
+   "stage": "S01",
+   "status": "SUCCEEDED",
+   "research_use_only": true,
+   "abstentions": [],
+   "risk_ledger": {
+    "stage": "S01",
+    "guarantee": "none",
+    "stratum": null,
+    "n_cal": null,
+    "alpha_spent": null
+   },
+   "pins": [
+    41
+   ],
+   "prov_events": [
+    1001
+   ],
+   "model_version": "phenotype-ranker 0.1.0-spec (synthetic)",
+   "payload": {
+    "n_hpo_terms": 5
+   }
+  },
+  "S02": {
+   "stage": "S02",
+   "status": "SUCCEEDED",
+   "research_use_only": true,
+   "abstentions": [],
+   "risk_ledger": {
+    "stage": "S02",
+    "guarantee": "none",
+    "stratum": null,
+    "n_cal": null,
+    "alpha_spent": null
+   },
+   "pins": [],
+   "prov_events": [
+    1101
+   ],
+   "model_version": null,
+   "payload": {
+    "qc": "passed (synthetic)"
+   }
+  },
+  "S03": {
+   "stage": "S03",
+   "status": "SUCCEEDED",
+   "research_use_only": true,
+   "abstentions": [],
+   "risk_ledger": {
+    "stage": "S03",
+    "guarantee": "none",
+    "stratum": null,
+    "n_cal": null,
+    "alpha_spent": null
+   },
+   "pins": [
+    52
+   ],
+   "prov_events": [
+    1201
+   ],
+   "model_version": null,
+   "payload": {
+    "n_retained": 3
+   }
+  },
+  "S04": {
+   "stage": "S04",
+   "status": "SUCCEEDED",
+   "research_use_only": true,
+   "abstentions": [],
+   "risk_ledger": {
+    "stage": "S04",
+    "guarantee": "none",
+    "stratum": null,
+    "n_cal": null,
+    "alpha_spent": null
+   },
+   "pins": [
+    52
+   ],
+   "prov_events": [
+    2001,
+    2002,
+    2003
+   ],
+   "model_version": "points ruleset tavtigian2020_points v1 (synthetic)",
+   "payload": {
+    "verdict": "complete",
+    "variants": [
+     {
+      "id": "3-50000200-G-A",
+      "gene": "GENE_A",
+      "hgvs": {
+       "transcript": "NM_SYNTH0001.1",
+       "c": "c.100G>A",
+       "p": "p.Gly34Arg"
+      },
+      "evidence": [
+       {
+        "code": "PM2",
+        "status": "met"
+       },
+       {
+        "code": "PP3",
+        "status": "met"
+       }
+      ],
+      "points": {
+       "pathogenic": 4,
+       "benign": 0,
+       "total": 4
+      },
+      "call": {
+       "points_tier": "VUS",
+       "tier": "VUS",
+       "status": "issued"
+      }
+     },
+     {
+      "id": "5-70000300-C-T",
+      "gene": "GENE_B",
+      "hgvs": {
+       "transcript": "NM_SYNTH0002.1",
+       "c": "c.250C>T",
+       "p": "p.Arg84Cys"
+      },
+      "evidence": [
+       {
+        "code": "PM2",
+        "status": "met"
+       },
+       {
+        "code": "PP3",
+        "status": "met"
+       },
+       {
+        "code": "PS2",
+        "status": "met"
+       }
+      ],
+      "points": {
+       "pathogenic": 7,
+       "benign": 0,
+       "total": 7
+      },
+      "call": {
+       "points_tier": "LP",
+       "tier": "LP",
+       "status": "issued"
+      }
+     },
+     {
+      "id": "9-30000400-A-G",
+      "gene": "GENE_C",
+      "hgvs": {
+       "transcript": "NM_SYNTH0003.1",
+       "c": "c.900A>G",
+       "p": "p.Leu300Pro"
+      },
+      "evidence": [
+       {
+        "code": "PM2",
+        "status": "met"
+       }
+      ],
+      "points": {
+       "pathogenic": 2,
+       "benign": 0,
+       "total": 2
+      },
+      "call": {
+       "points_tier": "VUS",
+       "tier": "VUS",
+       "status": "issued"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "source": "S02c (synthetic)",
+  "rows": [
+   {
+    "gene": "GENE_C",
+    "state": "assessed_with_gaps",
+    "ref": "S02c:synthetic-0009",
+    "detail": "exons 2 and 5 below the run's depth threshold (synthetic)"
+   }
+  ]
+ },
+ "review": {
+  "signoff_id": "so_synth0001",
+  "reviewer_display": "Reviewer A (synthetic)",
+  "session": {
+   "session_id": "sess_synth0001",
+   "kind": "interactive_human"
+  },
+  "revision": {
+   "seq": 1,
+   "at": "2026-12-23T10:30:00Z",
+   "decision": {
+    "version_id": "ver_synth0001",
+    "subject": {
+     "gene": "GENEC",
+     "variant": "9-30000400-A-G"
+    },
+    "decision": "reject",
+    "reason_code": "evidence_insufficient",
+    "decided_by": "acct_synth0001",
+    "second_read": {
+     "by": "acct_synth0002",
+     "verdict": "agree",
+     "at": "2026-12-23T11:00:00Z"
+    }
+   }
+  }
+ }
+}

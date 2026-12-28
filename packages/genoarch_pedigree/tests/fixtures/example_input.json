@@ -1,0 +1,123 @@
+{
+ "schema": "udp.s16.in/1",
+ "synthetic": true,
+ "family": {
+  "format": "phenopacket-family",
+  "body": {
+   "id": "SYN-F1",
+   "proband": {
+    "id": "SYN-F1-S6",
+    "subject": {
+     "id": "S6"
+    }
+   },
+   "consanguinous_parents": false,
+   "pedigree": {
+    "persons": [
+     {
+      "family_id": "SYN-F1",
+      "individual_id": "S1",
+      "paternal_id": "0",
+      "maternal_id": "0",
+      "sex": "MALE",
+      "affected_status": "MISSING"
+     },
+     {
+      "family_id": "SYN-F1",
+      "individual_id": "S2",
+      "paternal_id": "0",
+      "maternal_id": "0",
+      "sex": "FEMALE",
+      "affected_status": "AFFECTED"
+     },
+     {
+      "family_id": "SYN-F1",
+      "individual_id": "S3",
+      "paternal_id": "S1",
+      "maternal_id": "S2",
+      "sex": "FEMALE",
+      "affected_status": "AFFECTED"
+     },
+     {
+      "family_id": "SYN-F1",
+      "individual_id": "S4",
+      "paternal_id": "S1",
+      "maternal_id": "S2",
+      "sex": "MALE",
+      "affected_status": "UNAFFECTED"
+     },
+     {
+      "family_id": "SYN-F1",
+      "individual_id": "S9",
+      "paternal_id": "S1",
+      "maternal_id": "S2",
+      "sex": "FEMALE",
+      "affected_status": "UNAFFECTED"
+     },
+     {
+      "family_id": "SYN-F1",
+      "individual_id": "S5",
+      "paternal_id": "0",
+      "maternal_id": "0",
+      "sex": "MALE",
+      "affected_status": "UNAFFECTED"
+     },
+     {
+      "family_id": "SYN-F1",
+      "individual_id": "S6",
+      "paternal_id": "S5",
+      "maternal_id": "S3",
+      "sex": "FEMALE",
+      "affected_status": "AFFECTED"
+     },
+     {
+      "family_id": "SYN-F1",
+      "individual_id": "S7",
+      "paternal_id": "S5",
+      "maternal_id": "S3",
+      "sex": "MALE",
+      "affected_status": "AFFECTED"
+     },
+     {
+      "family_id": "SYN-F1",
+      "individual_id": "S8",
+      "paternal_id": "S5",
+      "maternal_id": "S3",
+      "sex": "FEMALE",
+      "affected_status": "UNAFFECTED"
+     }
+    ]
+   },
+   "meta_data": {
+    "created_by": "S16 synthetic fixture"
+   }
+  }
+ },
+ "proband_id": "S6",
+ "candidate": {
+  "variant_id": "1-100000-A-T",
+  "gene": "GENE_X",
+  "inheritance": "AD"
+ },
+ "genotypes": {
+  "S2": "het",
+  "S3": "het",
+  "S4": "ref",
+  "S5": "ref",
+  "S6": "het",
+  "S7": "het",
+  "S8": "ref"
+ },
+ "model": {
+  "q": 0.0001,
+  "mu": 1e-08,
+  "pen": {
+   "adult": [
+    0.01,
+    0.9,
+    0.9
+   ]
+  }
+ },
+ "as_of": "2026-12-23"
+}

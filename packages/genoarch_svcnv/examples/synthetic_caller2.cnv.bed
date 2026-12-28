@@ -1,0 +1,5 @@
+#SYNTHETIC, not a real person. Second caller: copy-number calls as a BED-like table (BED 0-based half-open). Invented coordinates.
+#chrom	start	end	type	copy_number
+chr3	999899	1180100	DEL	1
+chr5	2000100	2089900	LOSS	1
+chr9	300500	419600	DEL	1

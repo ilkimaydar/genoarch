@@ -1,0 +1,100 @@
+{
+  "_label": "EXACT message and fixed-statement text for SB12 (rows 15b to 15g). The spec's section 5 repeats these strings; sb12_checks.py checks that every string below appears there verbatim. Placeholders in braces are filled by rule. Codes and ids are my pick.",
+  "abstentions": {
+    "S15B-NO_COMPARABLE_STUDIES": {
+      "text": "No comparable registered studies were found for {disease} in the sources searched on {date}. This does not show that no outcome measures have been used: unregistered studies, other registries and other disease names are not covered. Research use only.",
+      "resolves_with": [
+        "broaden_disease_term",
+        "search_another_source"
+      ]
+    },
+    "S15B-LOOKUP_OFF": {
+      "text": "Outcome measures were not retrieved because the trial lookup was switched off for this run. Switch it on to see the outcome measures that studies registered. Research use only.",
+      "resolves_with": [
+        "enable_trial_lookup"
+      ]
+    },
+    "SB12-NO_DISEASE": {
+      "text": "No disease identifier was given, so {block} was not run. Add a disease identifier to run it. Research use only.",
+      "resolves_with": [
+        "provide_disease_identifier"
+      ]
+    },
+    "S15C-NO_REGISTRY_FOUND": {
+      "text": "No patient registry or natural-history study was found for {disease} in the sources searched on {date} ({sources}). This does not show that none exists: many registries are not listed in these sources. Research use only.",
+      "resolves_with": [
+        "search_another_source",
+        "broaden_disease_term"
+      ]
+    },
+    "S15D-PROGRAMME_STATUS_UNVERIFIED": {
+      "text": "The status of {instrument} was not verified at run time. The stored page reading is {age} days old, from {date}. Check the official page before relying on this row. This is not regulatory advice. Research use only.",
+      "resolves_with": [
+        "check_official_page",
+        "reviewer_sign_off"
+      ]
+    },
+    "S15D-CANNOT_COMPARE": {
+      "text": "The published population threshold for {instrument} cannot be compared with this disease: {reason}. This does not show that the threshold is met or not met. Research use only.",
+      "resolves_with": [
+        "pin_population_figure",
+        "provide_disease_identifier"
+      ]
+    },
+    "S15D-NO_ROWS_AT_ASOF": {
+      "text": "No regulatory table row was recorded on or before {date}, so no programme comparison is shown for that date. This does not show that no programme existed. This is not regulatory advice. Research use only.",
+      "resolves_with": [
+        "check_official_page"
+      ]
+    },
+    "S15E-NO_PATENTS_FOUND": {
+      "text": "No patent documents were found for {subject} in the sources searched on {date}. This does not show that no patents exist, and it is not a freedom-to-operate opinion. This is not legal advice. Ask patent counsel. Research use only.",
+      "resolves_with": [
+        "search_another_source",
+        "ask_counsel"
+      ]
+    },
+    "S15E-SOURCE_NOT_ENABLED": {
+      "text": "Patent search is not enabled in this release because the terms of the sources have not been read. This is not legal advice. Ask patent counsel. Research use only.",
+      "resolves_with": [
+        "read_source_terms",
+        "ask_counsel"
+      ]
+    },
+    "S15F-NO_MATCHING_OPPORTUNITY": {
+      "text": "No matching funding opportunity was found for {disease} in {sources} on {date}. This does not show that none exists: other funders and programmes are not covered. Research use only.",
+      "resolves_with": [
+        "broaden_disease_term",
+        "search_another_source"
+      ]
+    },
+    "S15G-NO_SUITABLE_MODEL_SYSTEM": {
+      "text": "No suitable model system was found for {gene} in the sources searched on {date}: {reason}. This does not show that none exists, and it is not advice on how to test the hypothesis. Research use only.",
+      "resolves_with": [
+        "discuss_with_lab_partner",
+        "read_source_terms"
+      ]
+    },
+    "S15G-HANDOFF": {
+      "text": "This tool does not give protocols or bench details. The open evidence gap is {gap}. Public identifiers for discussion: {ids}. Please talk with a laboratory partner. Research use only.",
+      "resolves_with": [
+        "discuss_with_lab_partner"
+      ]
+    }
+  },
+  "refusals": {
+    "S15-REFUSE-UNSIGNED": "Dossier not assembled: {n} regulatory rows have no reviewer sign-off, and a partner-share dossier may not include them. Ask a reviewer to sign them off or use the internal profile.",
+    "S15G-REFUSE-LINT": "Plan not issued: the text at {pointer} holds a quantity, a procedure or a sequence ({rule}). This tool names kinds of assays and public resources only. Nothing was exported.",
+    "SB12-REFUSE-OUTBOUND": "Request not sent: the query held a field that may not leave the platform ({key}). Nothing was sent."
+  },
+  "fixed": {
+    "endpoint_note": "Outcome measures are listed as study sponsors registered them. A listed measure is a record of precedent. It is not a recommendation, and it does not show that any regulator accepts it.",
+    "registry_note": "Registries and natural-history studies are listed as links. A listing does not show that data are available, that access terms allow a given use, or that the list is complete. Ask the registry.",
+    "programme_note": "This compares disease-level figures with published criteria only. It is not a finding that any programme applies. The programme decides.",
+    "person_note": "This tool compares published criteria at disease level only. It cannot say whether a person qualifies for a programme or a trial. The programme or trial team and the treating clinician decide.",
+    "patent_note": "Patent documents are listed from public sources. This is not legal advice and not a freedom-to-operate opinion. Ask patent counsel.",
+    "funding_notice": "This product uses the Grants.gov API but is not endorsed or certified by the U.S. Department of Health and Human Services.",
+    "funding_note": "Funding opportunities change. Check the funder's page for the current notice before acting.",
+    "plan_note": "Plan, not protocol. This card lists kinds of assays and public resources to discuss with a lab partner. It gives no procedures, quantities or conditions."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "_label": "SYNTHETIC registry of two HPO release tags named in the S01 specification. The publication day of each row is taken from its tag name, not read from a release page: the registry task S01-01 supplies the real days.",
+  "releases": [
+    {"tag": "v2026-09-01", "published": "2026-09-01"},
+    {"tag": "v2026-12-09", "published": "2026-12-09"}
+  ]
+}

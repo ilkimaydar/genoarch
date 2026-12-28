@@ -1,0 +1,59 @@
+{
+  "calibrators": [
+    "calibrators/SYN-CAL-PLDDT-0.synthetic.json"
+  ],
+  "evidence": {
+    "curated_features": [
+      {
+        "feature_type": "binding",
+        "residues": [
+          28,
+          30,
+          31
+        ]
+      }
+    ],
+    "pdb_snapshot": "2026-06-24",
+    "sifts_snapshot": "2026-06-24",
+    "uniprot": {
+      "accession": "P0SYN6",
+      "gene_symbol": "SYNG6",
+      "retrieved": "2026-06-24",
+      "sequence": "MRLIKHDSQRCTWASANCRGGRAQFAGEEEKHWVDFFCNCMQYCKGKKLDQLTDHNHKKN"
+    },
+    "user_candidate": {
+      "coordinates_file": "coords/upload-0001.ca.tsv",
+      "file_ref": "upload-0001",
+      "uniprot_range": [
+        1,
+        60
+      ]
+    }
+  },
+  "header": "SYNTHETIC, not a real person",
+  "input": {
+    "allow_prediction": true,
+    "alpha": 0.1,
+    "case_id": "SYN-S10-0006",
+    "knowledge_asof": "2026-06-30",
+    "max_prediction_credits": 240,
+    "residues": [
+      {
+        "alt_aa": "K",
+        "position": 30,
+        "ref_aa": "E"
+      }
+    ],
+    "target": {
+      "taxid": 9606,
+      "uniprot": "P0SYN6"
+    },
+    "user_structure": {
+      "declared_terms": [],
+      "file_ref": "upload-0001",
+      "origin": "alphafold_server"
+    }
+  },
+  "note": "SYNTHETIC. The only structure is an upload tagged as coming from a hosted web predictor: licence class D, the taint no_docking_screening, never persisted.",
+  "synthetic": true
+}

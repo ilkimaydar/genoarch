@@ -203,15 +203,60 @@ def test_f15_the_privacy_draft_row_says_what_the_scan_found():
 
 
 # ------------------------------------------------------------------------------------------------ F17: which version
+def _git(*args: str):
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+
+
+NUMBER_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split())}
+
+
+def _history_gap() -> str | None:
+    """Why this checkout cannot say anything about the named commits (no git work tree, or a shallow clone); None when the history is whole."""
+    inside = _git("rev-parse", "--is-inside-work-tree")
+    if inside.returncode != 0 or inside.stdout.strip() != "true":
+        return "this folder is not a git work tree, so the named commits cannot be looked up"
+    if _git("rev-parse", "--is-shallow-repository").stdout.strip() == "true":
+        return "this checkout is a shallow clone, so it cannot hold the named commits"
+    return None
+
+
 def test_f17_the_guide_names_the_branch_and_a_commit_that_is_in_this_history():
+    """DOC02 (2026-12-25) moved the pin from the r8 branch to the r13 branch; INT11 moved it to the r14 branch; INT13 moved it to the r15 branch; INT14 moved it
+    to the r16 branch; INT15 moved it to the r17 branch and kept the merge commit that the guide was written against. FIX10A (VER32A-001, VER32D-005)
+    reworded the sentence: it no longer calls the named commit the tip (a tip moves with every later commit). FIX12A (INT15-T04, VER33A-008, VER33A-003)
+    reworded it again: the named commit is the last merge of round 16, not the last merge of the branch (a later merge leaves the sentence true), and the
+    sentence gives the count of merges between the base commit and the named commit, which the test reads from the sentence and compares with
+    `git rev-list --merges --count`. The test checks that both commits are in this history (it fails when one is not; it skips only where git cannot
+    hold them at all: no git work tree, or a shallow clone), that the named commit is a merge commit, that the packages folder holds the number of
+    packages the guide states, and that the count of commits and the count of merges between the two commits hold."""
     text = flat(read("GETTING_STARTED.md"))
-    m = re.search(r"on the branch `(integration-r\d+-2026-12-24)`, which is built on the r7 tip ([0-9a-f]{40}) \(`integration-r7-2026-12-24`\)", text)
-    assert m and m.group(1) == "integration-r8-2026-12-24", text[:600]
+    m = re.search(r"on the branch `(integration-r17-2026-12-25)`\. The guide was written against the merge commit ([0-9a-f]{40}), "
+                  r"the last merge of round 16; later rounds add merges and commits above it\. "
+                  r"The branch holds (\d+) packages and is built on the commit ([0-9a-f]{40})\. "
+                  r"From that base commit up to the merge commit there are (\d+) commits, (\w+) of them merges\.", text)
+    assert m, text[:1100]
     assert "A guide cannot hold the hash of the commit that contains it" in text
-    probe = subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", m.group(2), "HEAD"], capture_output=True, text=True)
-    if probe.returncode == 128 or "not a valid commit" in probe.stderr or "Not a valid" in probe.stderr:
-        pytest.skip("this checkout has no git history that holds the named commit")
-    assert probe.returncode == 0, "the commit named in the guide is not an ancestor of this checkout"
+    assert "this round" not in text.split("## What you need")[0], "the sentence must not call the named commit the last merge of this round"
+    folders = [p for p in (ROOT / "packages").iterdir() if p.is_dir() and not p.name.startswith((".", "_"))]
+    assert int(m.group(3)) == len(folders), (m.group(3), len(folders))
+    merge_sha, base_sha, commits, merges_word = m.group(2), m.group(4), m.group(5), m.group(6)
+    assert merges_word in NUMBER_WORDS, f"the guide gives the number of merges as {merges_word!r}, which is not a number word this test knows"
+    gap = _history_gap()
+    if gap:
+        pytest.skip(gap)
+    for sha in (merge_sha, base_sha):
+        probe = _git("merge-base", "--is-ancestor", sha, "HEAD")
+        assert probe.returncode == 0, (
+            f"the commit {sha} named in the guide is not an ancestor of this checkout (git: rc {probe.returncode}, {probe.stderr.strip()[:120]})"
+        )
+    count = _git("rev-list", "--count", f"{base_sha}..{merge_sha}")
+    assert count.returncode == 0 and count.stdout.strip() == commits, (count.stdout, commits)
+    parents = _git("rev-list", "--parents", "-n", "1", merge_sha)
+    assert len(parents.stdout.split()) == 3, f"the commit {merge_sha} named in the guide is not a merge commit (two parents)"
+    merges = _git("rev-list", "--merges", "--count", f"{base_sha}..{merge_sha}")
+    assert merges.returncode == 0 and merges.stdout.strip() == str(NUMBER_WORDS[merges_word]), (
+        f"the guide says {merges_word} merges between its base commit and the named commit; git counts {merges.stdout.strip()}"
+    )
 
 
 def test_f17_the_sentence_about_the_older_public_page_matches_the_state_of_record_row():

@@ -1,0 +1,676 @@
+{
+  "$defs": {
+    "Confidence": {
+      "additionalProperties": false,
+      "properties": {
+        "estimand": {
+          "enum": [
+            "p_local_lddt_ge_tau",
+            "experimental_observed"
+          ],
+          "title": "Estimand",
+          "type": "string"
+        },
+        "tau": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tau"
+        },
+        "p": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P"
+        },
+        "p_lower": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P Lower"
+        },
+        "calibration_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Id"
+        },
+        "flags": {
+          "default": [],
+          "items": {
+            "enum": [
+              "short_sequence",
+              "low_plddt_band",
+              "disordered_region",
+              "no_ligands_modelled",
+              "engineered_mutation_near_site",
+              "isoform_numbering",
+              "asof_approximate"
+            ],
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "estimand"
+      ],
+      "title": "Confidence",
+      "type": "object"
+    },
+    "Gate": {
+      "additionalProperties": false,
+      "properties": {
+        "answered": {
+          "title": "Answered",
+          "type": "boolean"
+        },
+        "stopped_at": {
+          "anyOf": [
+            {
+              "enum": [
+                "structure",
+                "site"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stopped At"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "below_threshold",
+                "no_evidence_found",
+                "ambiguous_mapping",
+                "licence_forbids",
+                "input_out_of_domain",
+                "sequence_too_long",
+                "insufficient_credits"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "detail_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "no_structure",
+                "variant_residue_mismatch",
+                "low_structural_confidence",
+                "disordered_region",
+                "no_site_above_threshold",
+                "use_restricted_input",
+                "coverage_gap_unpredictable"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail Code"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Message"
+        },
+        "next_evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NextEvidence"
+          },
+          "title": "Next Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "answered"
+      ],
+      "title": "Gate",
+      "type": "object"
+    },
+    "NextEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "experimental_structure",
+            "ensemble_or_md",
+            "homolog_with_ligand",
+            "functional_site_evidence",
+            "numbering_check",
+            "reanalysis_later"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "detail"
+      ],
+      "title": "NextEvidence",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "knowledge_asof": {
+          "format": "date",
+          "title": "Knowledge Asof",
+          "type": "string"
+        },
+        "asof_exact": {
+          "title": "Asof Exact",
+          "type": "boolean"
+        },
+        "pdb_snapshot": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pdb Snapshot"
+        },
+        "sifts_snapshot": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sifts Snapshot"
+        },
+        "afdb_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Afdb Version"
+        },
+        "afdb_model_created": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Afdb Model Created"
+        },
+        "uniprot_seq_sha256": {
+          "title": "Uniprot Seq Sha256",
+          "type": "string"
+        },
+        "predictor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Predictor"
+        },
+        "predictor_rev": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Predictor Rev"
+        },
+        "predictor_training_cutoff": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Predictor Training Cutoff"
+        },
+        "use_restrictions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Use Restrictions",
+          "type": "array"
+        },
+        "licence_class": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "title": "Licence Class",
+          "type": "string"
+        },
+        "contamination_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Contamination Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "knowledge_asof",
+        "asof_exact",
+        "uniprot_seq_sha256",
+        "licence_class"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ResidueContext": {
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "title": "Position",
+          "type": "integer"
+        },
+        "ref_aa": {
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY]$",
+          "title": "Ref Aa",
+          "type": "string"
+        },
+        "model_aa": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Aa"
+        },
+        "ref_matches": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref Matches"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed"
+        },
+        "plddt": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plddt"
+        },
+        "in_site_ranks": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "In Site Ranks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "position",
+        "ref_aa"
+      ],
+      "title": "ResidueContext",
+      "type": "object"
+    },
+    "Site": {
+      "additionalProperties": false,
+      "properties": {
+        "rank": {
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "basis": {
+          "enum": [
+            "observed_ligand",
+            "uniprot_curated",
+            "detector_consensus",
+            "detector_single"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "residues": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Residues",
+          "type": "array"
+        },
+        "p_site": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P Site"
+        },
+        "p_site_lower": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P Site Lower"
+        },
+        "calibration_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Id"
+        },
+        "detectors": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "default": {},
+          "title": "Detectors",
+          "type": "object"
+        },
+        "ligands_seen": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Ligands Seen",
+          "type": "array"
+        },
+        "contains_query": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Contains Query",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rank",
+        "basis",
+        "residues"
+      ],
+      "title": "Site",
+      "type": "object"
+    },
+    "StructureRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "pdb",
+            "afdb",
+            "esmfold",
+            "user_upload"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "entry_id": {
+          "title": "Entry Id",
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "E1",
+            "E2",
+            "M",
+            "P",
+            "U"
+          ],
+          "title": "Tier",
+          "type": "string"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "resolution_A": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolution A"
+        },
+        "released": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Released"
+        },
+        "uniprot_range": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Uniprot Range",
+          "type": "array"
+        },
+        "observed_fraction": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Fraction"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "residues": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ResidueContext"
+          },
+          "title": "Residues",
+          "type": "array"
+        },
+        "rejected": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Rejected",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "entry_id",
+        "tier",
+        "method",
+        "uniprot_range",
+        "confidence"
+      ],
+      "title": "StructureRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "structure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StructureRecord"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "sites": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Site"
+      },
+      "title": "Sites",
+      "type": "array"
+    },
+    "gate": {
+      "$ref": "#/$defs/Gate"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    }
+  },
+  "required": [
+    "gate",
+    "provenance"
+  ],
+  "title": "S10Output",
+  "type": "object"
+}

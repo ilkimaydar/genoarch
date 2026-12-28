@@ -1,0 +1,194 @@
+{
+  "_header": "SYNTHETIC, not a real person",
+  "_label": "SYNTHETIC. Invented trio, invented reference counts, placeholder gene names and transcript ids. Not real patient data.",
+  "case_id": "SYN-0001",
+  "proband_id": "SYN-0001-P",
+  "as_of": "2026-12-23",
+  "build": "GRCh38",
+  "variants": [
+    {
+      "id": "7-100000100-C-T",
+      "gt": {
+        "SYN-0001-P": {
+          "gt": "0/1",
+          "dp": 38,
+          "gq": 99,
+          "ad": [
+            19,
+            19
+          ]
+        },
+        "SYN-0001-F": {
+          "gt": "0/0",
+          "dp": 35,
+          "gq": 99,
+          "ad": [
+            35,
+            0
+          ]
+        },
+        "SYN-0001-M": {
+          "gt": "0/0",
+          "dp": 41,
+          "gq": 99,
+          "ad": [
+            41,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "2-200000200-G-A",
+      "gt": {
+        "SYN-0001-P": {
+          "gt": "0/1",
+          "dp": 38,
+          "gq": 99,
+          "ad": [
+            20,
+            18
+          ]
+        },
+        "SYN-0001-F": {
+          "gt": "0/0",
+          "dp": 40,
+          "gq": 99,
+          "ad": [
+            40,
+            0
+          ]
+        },
+        "SYN-0001-M": {
+          "gt": "0/1",
+          "dp": 41,
+          "gq": 99,
+          "ad": [
+            22,
+            19
+          ]
+        }
+      }
+    },
+    {
+      "id": "3-300000300-T-C",
+      "gt": {
+        "SYN-0001-P": {
+          "gt": "0/1",
+          "dp": 38,
+          "gq": 99,
+          "ad": [
+            21,
+            17
+          ]
+        },
+        "SYN-0001-F": {
+          "gt": "0/1",
+          "dp": 38,
+          "gq": 99,
+          "ad": [
+            18,
+            20
+          ]
+        },
+        "SYN-0001-M": {
+          "gt": "0/0",
+          "dp": 39,
+          "gq": 99,
+          "ad": [
+            39,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "3-300000900-G-A",
+      "gt": {
+        "SYN-0001-P": {
+          "gt": "0/1",
+          "dp": 38,
+          "gq": 99,
+          "ad": [
+            18,
+            20
+          ]
+        },
+        "SYN-0001-F": {
+          "gt": "0/0",
+          "dp": 36,
+          "gq": 99,
+          "ad": [
+            36,
+            0
+          ]
+        },
+        "SYN-0001-M": {
+          "gt": "0/1",
+          "dp": 39,
+          "gq": 99,
+          "ad": [
+            20,
+            19
+          ]
+        }
+      }
+    }
+  ],
+  "pedigree": [
+    {
+      "FID": "SYN-0001",
+      "IID": "SYN-0001-P",
+      "PAT": "SYN-0001-F",
+      "MAT": "SYN-0001-M",
+      "SEX": 1,
+      "PHENO": 2
+    },
+    {
+      "FID": "SYN-0001",
+      "IID": "SYN-0001-F",
+      "PAT": "0",
+      "MAT": "0",
+      "SEX": 1,
+      "PHENO": 1
+    },
+    {
+      "FID": "SYN-0001",
+      "IID": "SYN-0001-M",
+      "PAT": "0",
+      "MAT": "0",
+      "SEX": 2,
+      "PHENO": 1
+    }
+  ],
+  "ancestry": {
+    "source": "self",
+    "weights": {
+      "mid": 1.0
+    }
+  },
+  "priors": [
+    {
+      "gene": "GENE_A",
+      "moi": "AD",
+      "prevalence": 0.0005,
+      "allelic_contribution": 0.2,
+      "penetrance": 0.9
+    },
+    {
+      "gene": "GENE_B",
+      "moi": "AD",
+      "prevalence": 0.0005,
+      "allelic_contribution": 0.2,
+      "penetrance": 0.9
+    }
+  ],
+  "params": {
+    "alpha": 0.05,
+    "min_dp": 10,
+    "min_gq": 20
+  },
+  "calibration": {
+    "de_novo": 42
+  }
+}

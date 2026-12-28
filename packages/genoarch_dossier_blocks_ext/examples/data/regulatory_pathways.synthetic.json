@@ -1,0 +1,121 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC regulatory table: invented ids, example.invalid addresses, nothing signed off. Not a real programme list. Research use only.",
+ "table_version": "synth-reg-2026-12-20.1",
+ "rows": [
+  {
+   "id": "SYNTH-US-DESIGNATION",
+   "jurisdiction": "US",
+   "instrument": "Synthetic US designation instrument",
+   "kind": "designation",
+   "status": "in_force",
+   "summary": "Invented summary in own words for a synthetic row.",
+   "source_urls": [
+    "https://example.invalid/reg/synth-us-designation"
+   ],
+   "source_kind": "synthetic",
+   "read_on": "2026-12-20",
+   "recorded_at": "2026-12-20",
+   "verified": false,
+   "caveats": [],
+   "review": {
+    "signed_off": false
+   }
+  },
+  {
+   "id": "SYNTH-EU-DESIGNATION",
+   "jurisdiction": "EU",
+   "instrument": "Synthetic EU designation instrument",
+   "kind": "designation",
+   "status": "in_force",
+   "summary": "Invented summary in own words for a synthetic row.",
+   "source_urls": [
+    "https://example.invalid/reg/synth-eu-designation"
+   ],
+   "source_kind": "synthetic",
+   "read_on": "2026-12-20",
+   "recorded_at": "2026-12-20",
+   "verified": false,
+   "caveats": [],
+   "review": {
+    "signed_off": false
+   }
+  },
+  {
+   "id": "SYNTH-US-PROCESS",
+   "jurisdiction": "US",
+   "instrument": "Synthetic US process instrument",
+   "kind": "process",
+   "status": "in_force",
+   "summary": "Invented summary in own words for a synthetic row.",
+   "source_urls": [
+    "https://example.invalid/reg/synth-us-process"
+   ],
+   "source_kind": "synthetic",
+   "read_on": "2026-12-20",
+   "recorded_at": "2026-12-20",
+   "verified": false,
+   "caveats": [],
+   "review": {
+    "signed_off": false
+   }
+  },
+  {
+   "id": "SYNTH-US-ACCESS",
+   "jurisdiction": "US",
+   "instrument": "Synthetic US access route",
+   "kind": "access_route",
+   "status": "in_force",
+   "summary": "Invented summary in own words for a synthetic row.",
+   "source_urls": [
+    "https://example.invalid/reg/synth-us-access"
+   ],
+   "source_kind": "synthetic",
+   "read_on": "2026-12-20",
+   "recorded_at": "2026-12-20",
+   "verified": false,
+   "caveats": [],
+   "review": {
+    "signed_off": false
+   }
+  },
+  {
+   "id": "SYNTH-EU-ACCESS",
+   "jurisdiction": "EU",
+   "instrument": "Synthetic EU access route",
+   "kind": "access_route",
+   "status": "in_force",
+   "summary": "Invented summary in own words for a synthetic row.",
+   "source_urls": [
+    "https://example.invalid/reg/synth-eu-access"
+   ],
+   "source_kind": "synthetic",
+   "read_on": "2026-12-20",
+   "recorded_at": "2026-12-20",
+   "verified": false,
+   "caveats": [],
+   "review": {
+    "signed_off": false
+   }
+  },
+  {
+   "id": "SYNTH-EU-PORTAL",
+   "jurisdiction": "EU",
+   "instrument": "Synthetic EU trial portal",
+   "kind": "trial_system",
+   "status": "in_force",
+   "summary": "Invented summary in own words for a synthetic row.",
+   "source_urls": [
+    "https://example.invalid/reg/synth-eu-portal"
+   ],
+   "source_kind": "synthetic",
+   "read_on": "2026-12-20",
+   "recorded_at": "2026-12-20",
+   "verified": false,
+   "caveats": [],
+   "review": {
+    "signed_off": false
+   }
+  }
+ ]
+}

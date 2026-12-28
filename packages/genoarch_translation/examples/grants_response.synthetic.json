@@ -1,0 +1,63 @@
+{
+ "_label": "SYNTHETIC Grants.gov-shaped response (record keys as observed on 2026-12-23: id, number, title, agencyCode, oppStatus, openDate as MM/DD/YYYY, closeDate possibly empty). Invented numbers and titles; agency code XX is invented.",
+ "source": "grants.gov",
+ "pin_id": 95,
+ "retrieved_at": "2026-12-23T12:20:00Z",
+ "query": {
+  "keyword": [
+   "SYNTH syndrome 1",
+   "rare disease natural history"
+  ],
+  "status_filter": [
+   "forecasted",
+   "posted"
+  ]
+ },
+ "records": [
+  {
+   "id": "900001",
+   "number": "RFA-XX-25-001",
+   "title": "Reissue of RFA-XX-22-001 - Natural history studies addressing unmet needs in rare diseases (invented)",
+   "agencyCode": "XX",
+   "oppStatus": "posted",
+   "openDate": "07/11/2025",
+   "closeDate": "02/08/2028"
+  },
+  {
+   "id": "900002",
+   "number": "FOR-XX-25-001",
+   "title": "Natural history studies addressing unmet needs in rare diseases (invented)",
+   "agencyCode": "XX",
+   "oppStatus": "forecasted",
+   "openDate": "07/11/2025",
+   "closeDate": ""
+  },
+  {
+   "id": "900003",
+   "number": "FOR-XX-26-009",
+   "title": "SYNTH syndrome 1 consortium for natural history (invented)",
+   "agencyCode": "XX",
+   "oppStatus": "forecasted",
+   "openDate": "11/04/2026",
+   "closeDate": ""
+  },
+  {
+   "id": "900004",
+   "number": "PAR-XX-27-014",
+   "title": "Development and maintenance of rapid response teams (invented)",
+   "agencyCode": "XX",
+   "oppStatus": "posted",
+   "openDate": "11/04/2026",
+   "closeDate": ""
+  },
+  {
+   "id": "900005",
+   "number": "PAR-XX-24-251",
+   "title": "Research on rare diseases &amp; conditions (invented)",
+   "agencyCode": "XX",
+   "oppStatus": "posted",
+   "openDate": "06/20/2024",
+   "closeDate": "05/12/2028"
+  }
+ ]
+}

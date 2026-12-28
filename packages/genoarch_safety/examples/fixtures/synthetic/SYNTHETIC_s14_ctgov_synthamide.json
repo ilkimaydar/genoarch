@@ -1,0 +1,78 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "s14_ctgov_synthamide",
+  "adapter": "s14.ctgov",
+  "note": "SYNTHETIC, not a real person or a real record. Invented identifiers and numbers for contract testing; no live response was read.",
+  "plan_sections": [
+    "S14 3",
+    "S14 4",
+    "S14_examples/S14_worked_example.synthetic.json"
+  ],
+  "unverified_fields": [
+    "envelope: pin, released, release, total_rows, join, state, context",
+    "blocks: studies (field names beyond the ones the specification names)"
+  ],
+  "request_key": "rk1:c1f4505ad36eec47345b958f14004f75398e53ca539d91b4e6ac8ba5f01c7c97",
+  "request": {
+    "method": "GET",
+    "url": "https://clinicaltrials.gov/api/v2/studies",
+    "params": [
+      [
+        "s14_source",
+        "ctgov"
+      ],
+      [
+        "name",
+        "SYNTHAMIDE"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "pin": "ClinicalTrials.gov records read 2026-12-23 (SYNTHETIC pin)",
+        "released": "2026-12-23",
+        "total_rows": 3,
+        "join": "name_only",
+        "blocks": {
+          "studies": [
+            {
+              "nctId": "SYNTH:NCT_A",
+              "overallStatus": "TERMINATED",
+              "whyStopped": "Liver enzyme elevations in two participants",
+              "statusVerifiedDate": "2019-05"
+            },
+            {
+              "nctId": "SYNTH:NCT_B",
+              "overallStatus": "COMPLETED",
+              "statusVerifiedDate": "2018-11"
+            },
+            {
+              "nctId": "SYNTH:NCT_C",
+              "overallStatus": "WITHDRAWN",
+              "whyStopped": "Sponsor decision",
+              "statusVerifiedDate": "2017-02"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

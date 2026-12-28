@@ -1,0 +1,72 @@
+{
+ "_note": "SYNTHETIC, not a real person. Made-up family, made-up genotypes and made-up kinship values for the worked example in README.md. Research use only.",
+ "schema": "udp.s16.in/1",
+ "synthetic": true,
+ "family": {
+  "format": "ped",
+  "body": "# SYNTHETIC, not a real person: a made-up nine-person family for the worked example (columns: family, person, father, mother, sex 1 or 2, phenotype 1 or 2, -9 unknown)\nSYN-F1 S1 0 0 1 -9\nSYN-F1 S2 0 0 2 2\nSYN-F1 S3 S1 S2 2 2\nSYN-F1 S4 S1 S2 1 1\nSYN-F1 S9 S1 S2 2 1\nSYN-F1 S5 0 0 1 1\nSYN-F1 S6 S5 S3 2 2\nSYN-F1 S7 S5 S3 1 2\nSYN-F1 S8 S5 S3 2 1\n"
+ },
+ "proband_id": "S6",
+ "candidate": {
+  "variant_id": "1-100000-A-T",
+  "gene": "GENE_X",
+  "inheritance": "AD"
+ },
+ "genotypes": {
+  "S2": "het",
+  "S3": "het",
+  "S4": "ref",
+  "S5": "ref",
+  "S6": "het",
+  "S7": "het",
+  "S8": "ref"
+ },
+ "relatedness": [
+  {
+   "a": "S2",
+   "b": "S3",
+   "kinship": 0.247,
+   "mendel_error_rate": 0.0004,
+   "state": "ok"
+  },
+  {
+   "a": "S3",
+   "b": "S6",
+   "kinship": 0.253,
+   "mendel_error_rate": 0.0003,
+   "state": "ok"
+  },
+  {
+   "a": "S3",
+   "b": "S4",
+   "kinship": 0.262
+  },
+  {
+   "a": "S5",
+   "b": "S6",
+   "kinship": 0.249
+  },
+  {
+   "a": "S2",
+   "b": "S6",
+   "kinship": 0.118
+  },
+  {
+   "a": "S1",
+   "b": "S5",
+   "kinship": 0.004
+  }
+ ],
+ "model": {
+  "q": 0.0001,
+  "mu": 1e-08,
+  "pen": {
+   "adult": [
+    0.01,
+    0.9,
+    0.9
+   ]
+  }
+ },
+ "as_of": "2026-12-23"
+}

@@ -1,0 +1,16 @@
+SYNTHETIC, not a real person
+action,needs,aal2,human_session,audit_on_allow,audit_on_deny,note
+see_case_content,cap:see,no,no,case.view,auth.denied,content class D1/D2 only; D0 never stored
+run_stage,cap:run,no,no,run.start,auth.denied,runs with the initiator's own keys; no credential pooling
+export_bundle,cap:export,no,no,export.create,export.denied,audit event written before release; manifest carries audit_seq
+grant_basic,cap:share,no,no,grant.create,grant.denied,every grant needs share; flags must be a subset of the grantor's own flags; no self-grant
+grant_privileged,cap:admin,yes,no,grant.create,grant.denied,applies in addition to grant_basic when the flags include review or admin
+record_signoff,cap:review,yes,yes,signoff.record,auth.denied,human session only; never an API session
+attest_consent,cap:admin,yes,yes,consent.attest,auth.denied,human session only; append-only
+read_case_audit,cap:admin|platform:auditor,no,no,audit.read,auth.denied,events only; never case content
+read_audit_all,platform:auditor,yes,no,audit.read,auth.denied,pseudonymous ids only
+delete_case,cap:admin,yes,yes,case.delete,auth.denied,executes through the purge function; receipt returned
+manage_own_key,own_key,no,no,key.store,key.use_denied,store rotate revoke; key use happens inside run_stage with the initiator's own key
+use_other_key,never,no,no,key.use,key.use_denied,always denied; no pooling or sharing of keys
+operator_read_content,platform:operator+break_glass,yes,yes,case.view,auth.denied,time-boxed; owner notified; logged under actor_type operator
+change_policy,platform:operator,yes,yes,policy.change,auth.denied,version bump recorded

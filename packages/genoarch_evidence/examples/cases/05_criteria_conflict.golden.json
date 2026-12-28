@@ -1,0 +1,312 @@
+{
+  "abstentions": [
+    {
+      "code": "CRITERIA_CONFLICT",
+      "message": "Strong evidence in opposite directions was found (PM2, PP3, PS3, BS2); no classification was issued.",
+      "resolves_with": [
+        {
+          "action": "ask_reviewer"
+        }
+      ],
+      "variant": "12-100000100-G-A"
+    }
+  ],
+  "as_of": null,
+  "banners": [],
+  "case_id": "SYN-0105",
+  "graph_edges": [
+    {
+      "from": "alphamissense:12-100000100-G-A",
+      "source": "doi:10.1016/j.gim.2025.101402",
+      "stage": "S04",
+      "to": "PP3:12-100000100-G-A",
+      "type": "supports"
+    },
+    {
+      "from": "esm1b:12-100000100-G-A",
+      "source": "doi:10.1016/j.gim.2025.101402",
+      "stage": "S04",
+      "to": "PP3:12-100000100-G-A",
+      "type": "supports"
+    },
+    {
+      "from": "pmid:1000001",
+      "source": "pmid:1000001",
+      "stage": "S04",
+      "to": "PS3:12-100000100-G-A",
+      "type": "supports"
+    },
+    {
+      "from": "pmid:1000002",
+      "source": "pmid:1000002",
+      "stage": "S04",
+      "to": "BS2:12-100000100-G-A",
+      "type": "opposes"
+    }
+  ],
+  "licence": {
+    "denied": [],
+    "mode": "open_only",
+    "used": [
+      "alphamissense",
+      "esm1b"
+    ]
+  },
+  "notice": "Research use only. This is a research triage of computed and person-entered evidence for a variant. It is not a clinical classification, is not validated for use in care, and must not be used to make decisions about any person.",
+  "refused_evidence": [],
+  "resources": [
+    {
+      "class": "B",
+      "licence": "CC BY 4.0",
+      "name": "alphamissense",
+      "version": "v3 (Zenodo 10813168)"
+    },
+    {
+      "class": "A",
+      "licence": "MIT (repository declaration; portal-score licence UNVERIFIED)",
+      "name": "esm1b",
+      "version": "biohub/esm1b_t33_650M_UR50S"
+    },
+    {
+      "name": "pp3_bp4_calibration",
+      "published": "2025-06",
+      "version": "doi:10.1016/j.gim.2025.101402 Table 1"
+    },
+    {
+      "class": "C_pending_owner_decision",
+      "name": "gnomad",
+      "version": "as stated by the frequency step (S03); not re-read here"
+    }
+  ],
+  "risk_ledger": {
+    "alpha_spent": null,
+    "calibration_asof": null,
+    "guarantee": "none",
+    "n_cal": null,
+    "reason": "calibration map not fitted",
+    "stage": "S04",
+    "stratum": null
+  },
+  "ruleset": {
+    "c": 350.0,
+    "id": "tavtigian2020_points",
+    "prior": 0.1,
+    "spec": "clingen-svi-general",
+    "version": 1
+  },
+  "stage": "S04",
+  "variants": [
+    {
+      "abstention_codes": [
+        "CRITERIA_CONFLICT"
+      ],
+      "banners": [],
+      "call": {
+        "points_tier": "VUS",
+        "status": "withheld",
+        "tier": null
+      },
+      "criteria_evaluated": [
+        "PM2",
+        "BA1/BS1",
+        "PP3/BP4",
+        "PS3",
+        "BS2"
+      ],
+      "evidence": [
+        {
+          "asserted_by": "software_rule",
+          "automation": "auto",
+          "code": "PM2",
+          "direction": "pathogenic",
+          "points": 1,
+          "source": "S03 freq.state RARE_RESOLVED",
+          "status": "met",
+          "strength": "supporting"
+        },
+        {
+          "as_of": "2025-06",
+          "asserted_by": "software_rule",
+          "automation": "auto",
+          "code": "PP3",
+          "detail": {
+            "concordance": {
+              "band": "[-13.9,-12.2]",
+              "points": 2,
+              "predictor": "esm1b",
+              "score": -13.0
+            },
+            "primary": {
+              "band": "[0.906,0.971]",
+              "points": 2,
+              "predictor": "alphamissense",
+              "score": 0.93
+            },
+            "rule": "weaker magnitude of the two predictors"
+          },
+          "direction": "pathogenic",
+          "points": 2,
+          "source": "doi:10.1016/j.gim.2025.101402 Table 1",
+          "status": "met",
+          "strength": "moderate"
+        },
+        {
+          "as_of": "2026-01-15",
+          "asserted_by": "person",
+          "asserted_by_ref": "rev_a",
+          "automation": "person",
+          "code": "PS3",
+          "detail": {
+            "group": "PS3/BS3",
+            "origin": "person"
+          },
+          "direction": "pathogenic",
+          "points": 4,
+          "source": "pmid:1000001",
+          "status": "met",
+          "strength": "strong"
+        },
+        {
+          "as_of": "2026-01-15",
+          "asserted_by": "person",
+          "asserted_by_ref": "rev_a",
+          "automation": "person",
+          "code": "BS2",
+          "detail": {
+            "group": "BS2",
+            "origin": "person"
+          },
+          "direction": "benign",
+          "points": -4,
+          "source": "pmid:1000002",
+          "status": "met",
+          "strength": "strong"
+        }
+      ],
+      "gene": "GENE_B",
+      "hgvs": {},
+      "id": "12-100000100-G-A",
+      "mondrian_class": "missense|unknown|alphamissense+esm1b",
+      "not_evaluated": [
+        {
+          "code": "PS2/PM6",
+          "needs": "parental genotypes"
+        },
+        {
+          "code": "PM3",
+          "needs": "phase and second-variant data"
+        },
+        {
+          "code": "PP1/BS4",
+          "needs": "segregation data"
+        },
+        {
+          "code": "PS4",
+          "needs": "case counts"
+        }
+      ],
+      "points": {
+        "benign": -4,
+        "pathogenic": 7,
+        "total": 3
+      },
+      "points_to": {
+        "LB": -4,
+        "LP": 3
+      },
+      "probability": {
+        "c": 350.0,
+        "calibration_status": "map_not_fitted",
+        "p_bayes": 0.4999,
+        "p_calibrated": null,
+        "p_insilico_only": 0.3246,
+        "prior": 0.1,
+        "prior_sensitivity": [
+          {
+            "c": 350.0,
+            "p": 0.4999,
+            "prior": 0.1,
+            "tier": "VUS"
+          },
+          {
+            "c": 1124.0,
+            "p": 0.3913,
+            "prior": 0.0441,
+            "tier": "VUS"
+          },
+          {
+            "c": 350.0,
+            "p": 0.2933,
+            "prior": 0.0441,
+            "tier": "VUS"
+          },
+          {
+            "c": 350.0,
+            "p": 0.6922,
+            "prior": 0.2,
+            "tier": "VUS"
+          },
+          {
+            "c": 350.0,
+            "p": 0.794,
+            "prior": 0.3,
+            "tier": "VUS"
+          }
+        ]
+      },
+      "route": "missense",
+      "user_message": "Research triage only (not a clinical classification). No tier was issued for this variant; see the abstentions and the evidence list.",
+      "vus_resolution": [
+        {
+          "evidence_code": "PS2",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": 4,
+          "reaches": "LP",
+          "tests": [
+            "PS2/PM6"
+          ]
+        },
+        {
+          "evidence_code": "PS4",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": 4,
+          "reaches": "LP",
+          "tests": [
+            "PS4"
+          ]
+        },
+        {
+          "evidence_code": "PM3+PP1",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": 3,
+          "reaches": "LP",
+          "tests": [
+            "PM3",
+            "PP1/BS4"
+          ]
+        },
+        {
+          "evidence_code": "BS4",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": -4,
+          "reaches": "LB",
+          "tests": [
+            "PP1/BS4"
+          ]
+        }
+      ],
+      "withheld_by_design": [
+        "PP2",
+        "BP1",
+        "PP4",
+        "PP5",
+        "BP6"
+      ]
+    }
+  ],
+  "verdict": "abstained"
+}

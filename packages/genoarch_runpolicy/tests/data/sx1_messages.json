@@ -1,0 +1,59 @@
+{
+  "example_marker": "PROPOSED_TEXT_PENDING_COUNSEL_REVIEW_OD-013",
+  "note": "Fixed texts proposed by SX1 (section 5). Slots are in braces. SF2 and SF5 texts are copied from those specifications where marked. The checks run the shared output guard over every string here.",
+  "F1b": {
+    "QS_NOT_ONE_ID": "Each gene or disease must be one identifier: an HGNC id for a gene, a MONDO or ORPHA id for a disease. Nothing was run.",
+    "QS_VARIANT_R1": "Variants are not accepted in a question in this release. To include one, enter it as a case so consent and use limits apply. Nothing was sent.",
+    "QS_VARIANT_NOT_PUBLIC": "This variant is not a public record. Enter it as a case so consent and use limits apply.",
+    "QS_FIELD_REFUSED": "This field is not accepted in a question. Free text and person or sample fields cannot be entered here. Nothing was run.",
+    "QS_TOO_MANY": "A question takes at most 50 genes and 10 diseases. Nothing was run.",
+    "QS_STAGE_OFF": "This step is not offered for questions in this release. Nothing was run.",
+    "QS_EMPTY": "Enter at least one gene or disease identifier. Nothing was run.",
+    "GOV_USE_NOT_PERMITTED": "Your use limits do not permit this.",
+    "SKIP_NO_CASE": "{stage} needs a patient case and was not run. Enter a case to run it.",
+    "SKIP_NOT_OFFERED": "{stage} is not offered for questions in this release.",
+    "NO_CASE_SENTENCE": "No patient case was analysed.",
+    "SKIP_NOT_REQUESTED": "{stage} was not requested."
+  },
+  "F1c": {
+    "CE_VERSION": "This consent change cannot be matched to one version of the case record. Reload the case and enter it again. Nothing changed.",
+    "CE_KIND": "This consent change type is not recognised. Nothing changed.",
+    "needs_human_session": "This action must be done by you in a signed-in browser session, not by a script or key.",
+    "NOTICE": "Automated notice: a consent change ({kind_label}) was recorded for one of your cases on {date}. {n_acted} items were stopped, marked or queued for deletion. Nothing was sent to anyone else.",
+    "NOTICE_SENT": "{n_sent} export(s) were already sent and cannot be recalled by the platform; the export list marks them. Whether you withdrew them from the recipient is for you to record.",
+    "kind_labels": {
+      "withdrawn": "consent withdrawn",
+      "scope_changed": "use limits narrowed",
+      "recontact_changed": "recontact preference changed",
+      "expired": "approval expired",
+      "relative_withdrawn": "a relative's consent withdrawn"
+    }
+  },
+  "F6a": {
+    "POLICY_ALPHA_NOT_PRESET": "The error budget must be one of 0.05, 0.10 or 0.20, or the stage default.",
+    "POLICY_ALPHA_FLOOR": "An error budget of {alpha} cannot be certified with {n} past solved cases in this group; the smallest budget this group supports is {floor}. Choose a looser setting.",
+    "POLICY_ALPHA_UNAVAILABLE": "{stage} has no threshold table for an error budget of {alpha}. Choose another setting or use the stage default.",
+    "POLICY_ASOF_MISMATCH": "The as-of date in the run request differs from the run policy. Nothing was run.",
+    "ASOF_NO_SNAPSHOT_A": "This run cannot be reproduced as of {date}: no release of {resource} dated {rule_text} that day is held, so nothing was substituted. The earliest held release is dated {earliest}; choose that date or later, or supply an archived copy of {resource} released before it.",
+    "ASOF_NO_SNAPSHOT_B": "This run cannot be reproduced as of {date}: no release of {resource} dated {rule_text} that day is held, so nothing was substituted. {resource} keeps no dated history; use a resource that does, or run without an as-of date.",
+    "BUDGET_NA": "budget not applicable",
+    "BUDGET_NOTE": "The error budget was set on past solved cases. It is not an error rate for this person.",
+    "HEADER": "Run policy: {name}; error budget {alpha_text}; knowledge as of {asof_text}; excluded {excl_text}; carry-forward {cf_text}; policy {hash12}.",
+    "TRIED_ONE": "{n} setting tried on this case version.",
+    "TRIED_MANY": "{n} settings tried on this case version."
+  },
+  "F2b": {
+    "GUARD_REFUSED": "Output withheld: it failed the shared output check (rule {rule}). Nothing from it was shown or stored. This is a platform fault to fix, not a finding about your case. Research use only; not a treatment recommendation.",
+    "REVIEW_REQUIRED": "Access to compound and screening steps is paused for review after repeated blocked requests. A person must clear it. Other steps are not affected."
+  },
+  "E17": {
+    "NOT_MEASURED": "not measured on this release",
+    "LEAKAGE_UNSTRATIFIED": "Figure withheld: no record shows how much of the test material shares a source with its answers.",
+    "CARD_INCOMPLETE": "Method card not built: {stage} lacks a failure class or an applicability limit.",
+    "LABEL_LATEST": "latest-release, {pct}% own-source overlap",
+    "LABEL_STRICT": "with the case's own source withheld (strict, provisional)",
+    "LABEL_ASOF": "as-of {date}",
+    "RUO": "Research use only. This card describes a method; it is not a clinical validation.",
+    "STRICT_MISSING": "Figure withheld: the matching figure with the case's own source removed is missing."
+  }
+}

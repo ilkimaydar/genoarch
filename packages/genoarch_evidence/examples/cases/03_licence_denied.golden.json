@@ -1,0 +1,273 @@
+{
+  "abstentions": [
+    {
+      "code": "LICENCE_DENIED",
+      "message": "REVEL was not used: its licence allows non-commercial use only and this run is open_only.",
+      "resolves_with": [
+        {
+          "action": "choose_academic_nc_run"
+        },
+        {
+          "action": "supply_own_licence"
+        }
+      ],
+      "variant": "12-100000100-G-A"
+    }
+  ],
+  "as_of": null,
+  "banners": [],
+  "case_id": "SYN-0103",
+  "graph_edges": [],
+  "licence": {
+    "denied": [
+      {
+        "id": "revel",
+        "reason": "MODE_FORBIDS"
+      }
+    ],
+    "mode": "open_only",
+    "used": []
+  },
+  "notice": "Research use only. This is a research triage of computed and person-entered evidence for a variant. It is not a clinical classification, is not validated for use in care, and must not be used to make decisions about any person.",
+  "refused_evidence": [],
+  "resources": [
+    {
+      "class": "C_pending_owner_decision",
+      "name": "gnomad",
+      "version": "as stated by the frequency step (S03); not re-read here"
+    }
+  ],
+  "risk_ledger": {
+    "alpha_spent": null,
+    "calibration_asof": null,
+    "guarantee": "none",
+    "n_cal": null,
+    "reason": "calibration map not fitted",
+    "stage": "S04",
+    "stratum": null
+  },
+  "ruleset": {
+    "c": 350.0,
+    "id": "tavtigian2020_points",
+    "prior": 0.1,
+    "spec": "clingen-svi-general",
+    "version": 1
+  },
+  "stage": "S04",
+  "variants": [
+    {
+      "abstention_codes": [
+        "LICENCE_DENIED"
+      ],
+      "banners": [],
+      "call": {
+        "points_tier": "VUS",
+        "status": "issued",
+        "tier": "VUS"
+      },
+      "criteria_evaluated": [
+        "PM2",
+        "BA1/BS1"
+      ],
+      "evidence": [
+        {
+          "asserted_by": "software_rule",
+          "automation": "auto",
+          "code": "PM2",
+          "direction": "pathogenic",
+          "points": 1,
+          "source": "S03 freq.state RARE_RESOLVED",
+          "status": "met",
+          "strength": "supporting"
+        }
+      ],
+      "gene": "GENE_B",
+      "hgvs": {},
+      "id": "12-100000100-G-A",
+      "mondrian_class": "missense|unknown|none",
+      "not_evaluated": [
+        {
+          "code": "PS2/PM6",
+          "needs": "parental genotypes"
+        },
+        {
+          "code": "PM3",
+          "needs": "phase and second-variant data"
+        },
+        {
+          "code": "PP1/BS4",
+          "needs": "segregation data"
+        },
+        {
+          "code": "PS3/BS3",
+          "needs": "calibrated functional assay"
+        },
+        {
+          "code": "PS4",
+          "needs": "case counts"
+        },
+        {
+          "code": "BS2",
+          "needs": "observations in unaffected adults"
+        }
+      ],
+      "points": {
+        "benign": 0,
+        "pathogenic": 1,
+        "total": 1
+      },
+      "points_to": {
+        "LB": -2,
+        "LP": 5
+      },
+      "probability": {
+        "c": 350.0,
+        "calibration_status": "map_not_fitted",
+        "p_bayes": 0.1877,
+        "p_calibrated": null,
+        "p_insilico_only": null,
+        "prior": 0.1,
+        "prior_sensitivity": [
+          {
+            "c": 350.0,
+            "p": 0.1877,
+            "prior": 0.1,
+            "tier": "VUS"
+          },
+          {
+            "c": 1124.0,
+            "p": 0.0999,
+            "prior": 0.0441,
+            "tier": "LB"
+          },
+          {
+            "c": 350.0,
+            "p": 0.0875,
+            "prior": 0.0441,
+            "tier": "LB"
+          },
+          {
+            "c": 350.0,
+            "p": 0.3421,
+            "prior": 0.2,
+            "tier": "VUS"
+          },
+          {
+            "c": 350.0,
+            "p": 0.4713,
+            "prior": 0.3,
+            "tier": "VUS"
+          }
+        ]
+      },
+      "route": "missense",
+      "user_message": "Research triage only (not a clinical classification). Evidence tier VUS: 1 points on the published points scale (0 to 5 points). The LP range starts at 6 points (5 more); the LB range starts at -1 points (2 fewer). Evidence that could move it, fewest items first: PP1+PS3 or PP1+PS4 or PS2+PP1 or PM3+PS3.",
+      "vus_resolution": [
+        {
+          "evidence_code": "PP1+PS3",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": 5,
+          "reaches": "LP",
+          "tests": [
+            "PP1/BS4",
+            "PS3/BS3"
+          ]
+        },
+        {
+          "evidence_code": "PP1+PS4",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": 5,
+          "reaches": "LP",
+          "tests": [
+            "PP1/BS4",
+            "PS4"
+          ]
+        },
+        {
+          "evidence_code": "PS2+PP1",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": 5,
+          "reaches": "LP",
+          "tests": [
+            "PS2/PM6",
+            "PP1/BS4"
+          ]
+        },
+        {
+          "evidence_code": "PM3+PS3",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": 6,
+          "reaches": "LP",
+          "tests": [
+            "PM3",
+            "PS3/BS3"
+          ]
+        },
+        {
+          "evidence_code": "PM3+PS4",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": 6,
+          "reaches": "LP",
+          "tests": [
+            "PM3",
+            "PS4"
+          ]
+        },
+        {
+          "evidence_code": "PS2+PM3",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": 6,
+          "reaches": "LP",
+          "tests": [
+            "PS2/PM6",
+            "PM3"
+          ]
+        },
+        {
+          "evidence_code": "BS2",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": -4,
+          "reaches": "LB",
+          "tests": [
+            "BS2"
+          ]
+        },
+        {
+          "evidence_code": "BS3",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": -4,
+          "reaches": "LB",
+          "tests": [
+            "PS3/BS3"
+          ]
+        },
+        {
+          "evidence_code": "BS4",
+          "gain_per_cost": null,
+          "p_reach_lp": null,
+          "points_if_met": -4,
+          "reaches": "LB",
+          "tests": [
+            "PP1/BS4"
+          ]
+        }
+      ],
+      "withheld_by_design": [
+        "PP2",
+        "BP1",
+        "PP4",
+        "PP5",
+        "BP6"
+      ]
+    }
+  ],
+  "verdict": "partial"
+}

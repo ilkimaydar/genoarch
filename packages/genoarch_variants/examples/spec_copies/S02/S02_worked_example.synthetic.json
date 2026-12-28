@@ -1,0 +1,172 @@
+{
+  "synthetic": true,
+  "_note": "SYNTHETIC. Illustrative values, no real patient data. Build-test numbers are exact-binomial outputs (eps0=0.02, alpha=1e-6, n_min=49; model-based). QC reference sizes and ranks are invented but internally consistent.",
+  "stage": "S02",
+  "verdict": "pass",
+  "qc_tier": "B",
+  "qc_scope": "vcf-derived only",
+  "build": {
+    "determined": "GRCh38",
+    "declared": null,
+    "header_agrees": true,
+    "verified": true,
+    "design": {
+      "eps0": 0.02,
+      "alpha": 1e-06,
+      "n_min": 49
+    },
+    "evidence": {
+      "GRCh38": {
+        "hits": 612,
+        "mismatches": 3,
+        "p_reject": 1.0,
+        "supported": true
+      },
+      "GRCh37": {
+        "hits": 3,
+        "mismatches": 2,
+        "p_reject": 0.00118,
+        "supported": false
+      },
+      "CHM13": {
+        "hits": 4,
+        "mismatches": 3,
+        "p_reject": 3.15e-05,
+        "supported": false
+      }
+    }
+  },
+  "assay": "WES",
+  "counts": {
+    "records": 41207,
+    "snv": 38112,
+    "indel": 3095,
+    "split_multiallelic": 212,
+    "unnormalisable": 0
+  },
+  "lift": null,
+  "sex": {
+    "declared": "M",
+    "inferred": "M",
+    "f_x_nonpar": 0.97,
+    "y_calls": true,
+    "state": "ok"
+  },
+  "qc": [
+    {
+      "metric": "titv",
+      "value": 3.02,
+      "stratum": "WES|EUR|GATK-HC",
+      "n_ref": 412,
+      "p": 0.1816,
+      "gated": true,
+      "state": "ok"
+    },
+    {
+      "metric": "het_hom_ratio",
+      "value": 1.62,
+      "stratum": "WES|EUR|GATK-HC",
+      "n_ref": 412,
+      "p": 0.414,
+      "gated": true,
+      "state": "ok"
+    },
+    {
+      "metric": "indel_ratio",
+      "value": 0.81,
+      "stratum": "WES|EUR|GATK-HC",
+      "n_ref": 412,
+      "p": 0.5666,
+      "gated": true,
+      "state": "ok"
+    },
+    {
+      "metric": "f_roh",
+      "value": 0.012,
+      "stratum": "WES|EUR|GATK-HC",
+      "n_ref": 412,
+      "p": 0.0969,
+      "gated": true,
+      "state": "ok"
+    },
+    {
+      "metric": "variant_count",
+      "value": 41207,
+      "stratum": "WES|EUR|GATK-HC",
+      "n_ref": 412,
+      "p": 0.293,
+      "gated": true,
+      "state": "ok"
+    },
+    {
+      "metric": "mean_dp",
+      "value": 68.4,
+      "stratum": "WES|EUR|GATK-HC",
+      "n_ref": 412,
+      "p": 0.7288,
+      "gated": true,
+      "state": "ok"
+    },
+    {
+      "metric": "allele_balance_het",
+      "value": null,
+      "gated": true,
+      "state": "unassessable",
+      "why": "no AD field"
+    },
+    {
+      "metric": "contamination",
+      "value": null,
+      "gated": true,
+      "state": "unassessable",
+      "why": "needs AD and hom-alt calls"
+    }
+  ],
+  "findings": [],
+  "permits": {
+    "singleton": true,
+    "recessive": true,
+    "denovo": "n/a",
+    "segregation": "n/a",
+    "mito": "n/a"
+  },
+  "ancestry_proximity": {
+    "reference": "1000G-30x-GRCh38",
+    "weights": {
+      "AFR": 0.01,
+      "AMR": 0.04,
+      "EAS": 0.0,
+      "EUR": 0.93,
+      "SAS": 0.02
+    },
+    "assignment_prob": 0.93
+  },
+  "abstentions": [],
+  "resources": [
+    {
+      "name": "build-probe-panel",
+      "version": "SYN-0",
+      "released": "2026-12-23",
+      "sha256": "SYNTHETIC-PLACEHOLDER",
+      "retrieved_utc": "2026-12-23T12:00:00Z"
+    },
+    {
+      "name": "qc-reference-1000G-30x",
+      "version": "SYN-0",
+      "released": "2026-12-23",
+      "sha256": "SYNTHETIC-PLACEHOLDER",
+      "retrieved_utc": "2026-12-23T12:00:00Z"
+    }
+  ],
+  "risk_ledger": {
+    "stage": "S02",
+    "alpha_spent": 0.05,
+    "guarantee": "stratum",
+    "stratum": "B|WES|EUR|GATK-HC",
+    "n_cal": 412
+  },
+  "egress": {
+    "requests": 0,
+    "ledger": []
+  }
+}

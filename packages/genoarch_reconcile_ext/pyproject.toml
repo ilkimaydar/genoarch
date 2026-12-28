@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-reconcile-ext"
+version = "0.1.0"
+description = "Genoarch Step 5 and sub-step leftovers (S05 T1, T2, T8, T10; SB5 01, 07, 08, 10, 12, 13, 15) built under the specs' recommended defaults, each output labelled DEFAULT_ASSUMED; research use only"
+requires-python = ">=3.10"
+# The sibling packages are the repository's own (packages/...), not on an index. genoarch-core (core/) is needed because genoarch-phenotyping imports it.
+dependencies = [
+    "genoarch-reconcile>=0.1.0",
+    "genoarch-schema>=0.1.0",
+    "genoarch-dag>=0.1.0",
+    "genoarch-resources>=0.1.0",
+    "genoarch-routing>=0.1.0",
+    "genoarch-interop>=0.1.0",
+    "genoarch-omics>=0.1.0",
+    "genoarch-pedigree>=0.1.0",
+    "pydantic>=2.5",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8", "hypothesis>=6"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_reconcile_ext*"]
+
+[tool.setuptools.package-data]
+genoarch_reconcile_ext = ["data/*.json"]

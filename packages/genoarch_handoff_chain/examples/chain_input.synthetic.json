@@ -1,0 +1,295 @@
+{
+ "ancestry_status": "NOT_DECLARED",
+ "build_tag": "hg38",
+ "case_label": "SYN-0001",
+ "gene_context": {
+  "GENE_A": {
+   "moi": "AD"
+  },
+  "GENE_B": {
+   "moi": "unknown"
+  },
+  "GENE_C": {
+   "moi": "AR"
+  }
+ },
+ "knowledge_asof": "2026-12-25",
+ "mt_text": "chrM:100:A:G",
+ "s02": {
+  "pedigree": [
+   {
+    "affected": "affected",
+    "father": "file_dad",
+    "id": "file_kid",
+    "mother": "file_mom",
+    "sex": "F"
+   },
+   {
+    "affected": "unaffected",
+    "id": "file_dad",
+    "sex": "M"
+   },
+   {
+    "affected": "unaffected",
+    "id": "file_mom",
+    "sex": "F"
+   }
+  ],
+  "permits": {
+   "denovo": true,
+   "mito": "n/a",
+   "recessive": true,
+   "segregation": "n/a",
+   "singleton": true
+  },
+  "proband_sample": "file_kid",
+  "sample_map": {
+   "S1": "file_kid",
+   "S2": "file_dad",
+   "S3": "file_mom"
+  }
+ },
+ "s03_abstention": {
+  "code": "NO_PEDIGREE",
+  "message": "No pedigree was supplied, so no inheritance model can be tested.",
+  "resolves_with": [
+   {
+    "action": "add parents or a trio",
+    "quantity": null
+   }
+  ]
+ },
+ "s03_output": {
+  "models": {
+   "ad_inherited": [],
+   "ar_comp_het": [
+    {
+     "flags": [],
+     "gene": "GENE_C",
+     "phase": "trans_confirmed",
+     "variants": [
+      "3-300000300-T-C",
+      "3-300000900-G-A"
+     ]
+    }
+   ],
+   "ar_hom": [],
+   "de_novo": [
+    {
+     "flags": [
+      "pm2_withheld",
+      "unresolved_ancestry"
+     ],
+     "gene": "GENE_A",
+     "variants": [
+      "7-100000100-C-T"
+     ]
+    }
+   ],
+   "mt": [],
+   "xl": []
+  },
+  "variants": [
+   {
+    "clinvar": null,
+    "fate": {
+     "reason_codes": [
+      "common_in_patient_group"
+     ],
+     "status": "excluded"
+    },
+    "flags": [],
+    "freq": {
+     "T": 5.556e-05,
+     "an_required": 53922,
+     "groups": {
+      "mid": {
+       "ac": 6,
+       "an": 9000,
+       "lb95": 0.0002904,
+       "ub95": 0.001315
+      },
+      "nfe": {
+       "ac": 300,
+       "an": 120000,
+       "lb95": 0.002268,
+       "ub95": 0.00275
+      }
+     },
+     "state": "COMMON"
+    },
+    "id": "2-200000200-G-A",
+    "pm2_eligible": false,
+    "vep": {
+     "consequence": "missense_variant",
+     "gene": "GENE_B",
+     "hgvsc": "c.200G>A",
+     "hgvsp": "p.SynC67SynD",
+     "impact": "MODERATE",
+     "mane_select": "SYN_TX_B.1"
+    }
+   },
+   {
+    "clinvar": {
+     "class": "Uncertain significance",
+     "last_evaluated": "2025-01-01",
+     "pinned": false,
+     "review_status": "criteria provided, single submitter",
+     "stars": 1,
+     "vcv": "SYNTHETIC-VCV-1"
+    },
+    "fate": {
+     "reason_codes": [],
+     "status": "shortlisted"
+    },
+    "flags": [],
+    "freq": {
+     "T": 0.02,
+     "an_required": 149,
+     "groups": {
+      "mid": {
+       "ac": 2,
+       "an": 9000,
+       "lb95": 3.949e-05,
+       "ub95": 0.0006994
+      }
+     },
+     "state": "RARE_RESOLVED"
+    },
+    "id": "3-300000300-T-C",
+    "pm2_eligible": true,
+    "vep": {
+     "consequence": "missense_variant",
+     "gene": "GENE_C",
+     "hgvsc": "c.300T>C",
+     "hgvsp": "p.SynE12SynF",
+     "impact": "MODERATE",
+     "mane_select": "SYN_TX_C.1"
+    }
+   },
+   {
+    "clinvar": null,
+    "fate": {
+     "reason_codes": [],
+     "status": "shortlisted"
+    },
+    "flags": [],
+    "freq": {
+     "T": 0.02,
+     "an_required": 149,
+     "groups": {
+      "mid": {
+       "ac": 0,
+       "an": 9000,
+       "lb95": 0.0,
+       "ub95": 0.0003328
+      }
+     },
+     "state": "RARE_RESOLVED"
+    },
+    "id": "3-300000900-G-A",
+    "pm2_eligible": true,
+    "vep": {
+     "consequence": "stop_gained",
+     "gene": "GENE_C",
+     "hgvsc": "c.900G>A",
+     "hgvsp": "p.SynG300Ter",
+     "impact": "HIGH",
+     "mane_select": "SYN_TX_C.1"
+    }
+   },
+   {
+    "clinvar": null,
+    "fate": {
+     "reason_codes": [],
+     "status": "shortlisted"
+    },
+    "flags": [
+     "pm2_withheld",
+     "unresolved_ancestry"
+    ],
+    "freq": {
+     "T": 5.556e-05,
+     "an_required": 53922,
+     "groups": {
+      "mid": {
+       "ac": 0,
+       "an": 9000,
+       "lb95": 0.0,
+       "ub95": 0.0003328
+      },
+      "nfe": {
+       "ac": 0,
+       "an": 1200000,
+       "lb95": 0.0,
+       "ub95": 2.496e-06
+      }
+     },
+     "state": "UNRESOLVED_ANCESTRY"
+    },
+    "id": "7-100000100-C-T",
+    "pm2_eligible": false,
+    "vep": {
+     "consequence": "missense_variant",
+     "gene": "GENE_A",
+     "hgvsc": "c.100C>T",
+     "hgvsp": "p.SynA34SynB",
+     "impact": "MODERATE",
+     "mane_select": "SYN_TX_A.1"
+    }
+   }
+  ]
+ },
+ "s16": {
+  "segregation": {
+   "criterion": "PP1",
+   "human_confirmation_required": true,
+   "model": {
+    "mode": "AD"
+   },
+   "points": 3.2,
+   "pp4_coupled": true,
+   "ruleset": "clingen-2024",
+   "status": "OK",
+   "strength_jarvik2016_single_family": "Supporting",
+   "strength_tavtigian": "Moderate"
+  },
+  "variant": "3-300000300-T-C"
+ },
+ "s20_abstentions": [
+  {
+   "code": "TIER_UNSTABLE",
+   "event": "sv-5-2000000-2090000-DEL",
+   "message": "The class changes within this call's breakpoint uncertainty (VUS, LP), so no single class was issued. Points range from 0.30 to 0.90.",
+   "reason": "below_threshold",
+   "resolves_with": [
+    {
+     "action": "junction_resolving_assay",
+     "text": "junction-resolving assay or a caller with a tighter CIPOS"
+    },
+    {
+     "action": "narrow_breakpoint_interval",
+     "text": "narrow the breakpoint interval (now at most +-5000 bp) until one class holds at every corner"
+    }
+   ]
+  },
+  {
+   "code": "COMPLEX_REARRANGEMENT",
+   "event": "sv-3-3000000-3215000-INV",
+   "message": "This is a balanced or complex rearrangement. The 2020 CNV standard scores copy-number loss and gain only, so no class was issued; gene overlap is listed.",
+   "reason": "input_out_of_domain",
+   "resolves_with": [
+    {
+     "action": "long_read_or_optical_mapping",
+     "text": "long-read or optical mapping"
+    }
+   ]
+  }
+ ],
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "universe": [
+  "DECIPHER",
+  "OMIM",
+  "ORPHA"
+ ]
+}

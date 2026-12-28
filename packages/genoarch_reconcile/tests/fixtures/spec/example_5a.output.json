@@ -1,0 +1,174 @@
+{
+  "_label": "SYNTHETIC EXAMPLE for the SB5 spec. Invented numbers, placeholder coordinates, placeholder identifiers (prefix SYNTH / SYNTHG). Not a real case and not a calibrated result.",
+  "abstained": false,
+  "code": null,
+  "message": null,
+  "resolves_with": [],
+  "hypothesis_rank": 2,
+  "disease_id": "SYNTH:0002",
+  "annotation_release": "v2026-09-01",
+  "knowledge_asof": "2026-12-23",
+  "n_annotated_terms": 8,
+  "n_iea_rows_dropped": 0,
+  "checklist": [
+    {
+      "hpo_id": "HP:0001083",
+      "label": "Ectopia lentis",
+      "status": "refinement",
+      "p_recorded": 0.55,
+      "frequency_basis": "max_mixed",
+      "n_obs": 20,
+      "n_rows": 2,
+      "evidence_codes": [
+        "PCS",
+        "TAS"
+      ],
+      "sources": [
+        "OMIM",
+        "ORPHA"
+      ],
+      "by_record_term": "HP:0000517",
+      "onset_note": null,
+      "calibrated_p": null
+    },
+    {
+      "hpo_id": "HP:0000767",
+      "label": "Pectus excavatum",
+      "status": "unexamined",
+      "p_recorded": 0.545,
+      "frequency_basis": "class_or_percent",
+      "n_obs": null,
+      "n_rows": 1,
+      "evidence_codes": [
+        "TAS"
+      ],
+      "sources": [
+        "ORPHA"
+      ],
+      "by_record_term": null,
+      "onset_note": null,
+      "calibrated_p": null
+    },
+    {
+      "hpo_id": "HP:0002616",
+      "label": "Aortic root aneurysm",
+      "status": "unexamined",
+      "p_recorded": 0.5,
+      "frequency_basis": "unknown_half",
+      "n_obs": null,
+      "n_rows": 1,
+      "evidence_codes": [
+        "IEA"
+      ],
+      "sources": [
+        "OMIM"
+      ],
+      "by_record_term": null,
+      "onset_note": null,
+      "calibrated_p": null
+    },
+    {
+      "hpo_id": "HP:0001634",
+      "label": "Mitral valve prolapse",
+      "status": "unexamined",
+      "p_recorded": 0.17,
+      "frequency_basis": "class_or_percent",
+      "n_obs": null,
+      "n_rows": 1,
+      "evidence_codes": [
+        "TAS"
+      ],
+      "sources": [
+        "ORPHA"
+      ],
+      "by_record_term": null,
+      "onset_note": null,
+      "calibrated_p": null
+    },
+    {
+      "hpo_id": "HP:0002650",
+      "label": "Scoliosis",
+      "status": "contradicted",
+      "p_recorded": 0.545,
+      "frequency_basis": "class_or_percent",
+      "n_obs": null,
+      "n_rows": 1,
+      "evidence_codes": [
+        "PCS"
+      ],
+      "sources": [
+        "OMIM"
+      ],
+      "by_record_term": "HP:0002650",
+      "onset_note": null,
+      "calibrated_p": null
+    },
+    {
+      "hpo_id": "HP:0100775",
+      "label": "Dural ectasia",
+      "status": "not_yet_expected",
+      "p_recorded": 0.3636,
+      "frequency_basis": "ratio_laplace",
+      "n_obs": 9,
+      "n_rows": 1,
+      "evidence_codes": [
+        "PCS"
+      ],
+      "sources": [
+        "OMIM"
+      ],
+      "by_record_term": null,
+      "onset_note": "annotated onset Adult onset (from 16 y); recorded age 6 y",
+      "calibrated_p": null
+    },
+    {
+      "hpo_id": "HP:0001166",
+      "label": "Arachnodactyly",
+      "status": "matched",
+      "p_recorded": 0.895,
+      "frequency_basis": "class_or_percent",
+      "n_obs": null,
+      "n_rows": 1,
+      "evidence_codes": [
+        "PCS"
+      ],
+      "sources": [
+        "OMIM"
+      ],
+      "by_record_term": "HP:0001166",
+      "onset_note": null,
+      "calibrated_p": null
+    },
+    {
+      "hpo_id": "HP:0000098",
+      "label": "Tall stature",
+      "status": "matched",
+      "p_recorded": 0.5,
+      "frequency_basis": "unknown_half",
+      "n_obs": null,
+      "n_rows": 1,
+      "evidence_codes": [
+        "TAS"
+      ],
+      "sources": [
+        "OMIM"
+      ],
+      "by_record_term": "HP:0000098",
+      "onset_note": null,
+      "calibrated_p": null
+    }
+  ],
+  "weights": {
+    "matched": 1.395,
+    "contradicted": 0.545,
+    "unexamined": 1.765
+  },
+  "consistency": {
+    "lo": 0.3765,
+    "hi": 0.8529
+  },
+  "recorded_not_annotated": [
+    "HP:0001250"
+  ],
+  "research_use_only": true
+}

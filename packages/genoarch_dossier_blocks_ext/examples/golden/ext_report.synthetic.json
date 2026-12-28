@@ -1,0 +1,647 @@
+{
+ "acceptance": {
+  "n_fail": 0,
+  "n_pass": 42
+ },
+ "at15b": {
+  "reconciliation": {
+   "aggregate": {
+    "other": 1,
+    "primary": 4,
+    "secondary": 4
+   },
+   "differences": {
+    "other": 0,
+    "primary": 0,
+    "secondary": 0
+   },
+   "explained": {},
+   "gated": false,
+   "per_trial": {
+    "other": 1,
+    "primary": 4,
+    "secondary": 4
+   },
+   "unexplained": []
+  },
+  "sample_size": 9
+ },
+ "cards": {
+  "above_reference_bound": [
+   "S15-REFUSE-UNSIGNED",
+   "S15B-NO_COMPARABLE_STUDIES"
+  ],
+  "findings": [],
+  "n_cards": 23,
+  "n_with_reading_grade": 17,
+  "reference_bound": 8.9
+ },
+ "case": {
+  "case_id": "SYNTH-S15-001",
+  "knowledge_asof": "2026-12-23",
+  "run_at": "2026-12-23T12:30:00Z"
+ },
+ "classification": {
+  "default": {
+   "applied": "none",
+   "by_classifier": {
+    "none": 9,
+    "person": 0,
+    "rule": 0
+   },
+   "default_assumed": [
+    {
+     "choice": "d8_classification=none_link_out; d8_min_agreement=None",
+     "decision_id": "SB12-D8",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 10, owner decision SB12-D8"
+    }
+   ],
+   "gold": null,
+   "mode": "none_link_out",
+   "n_classified": 0,
+   "n_rows": 9,
+   "unverified": [
+    "UNVERIFIED:15b:classification_threshold_not_in_spec"
+   ]
+  },
+  "person_labels": {
+   "applied": "person_labels",
+   "by_classifier": {
+    "none": 6,
+    "person": 3,
+    "rule": 0
+   },
+   "default_assumed": [
+    {
+     "choice": "d8_classification=person_labels; d8_min_agreement=None",
+     "decision_id": "SB12-D8",
+     "label": "OWNER_SETTING",
+     "spec_ref": "SB12 section 10, owner decision SB12-D8"
+    }
+   ],
+   "gold": null,
+   "mode": "person_labels",
+   "n_classified": 3,
+   "n_rows": 9,
+   "unverified": [
+    "UNVERIFIED:15b:classification_threshold_not_in_spec"
+   ]
+  },
+  "rule_gold_not_second_author": {
+   "applied": "none",
+   "by_classifier": {
+    "none": 9,
+    "person": 0,
+    "rule": 0
+   },
+   "default_assumed": [
+    {
+     "choice": "d8_classification=rule_after_gold; d8_min_agreement=0.75",
+     "decision_id": "SB12-D8",
+     "label": "OWNER_SETTING",
+     "spec_ref": "SB12 section 10, owner decision SB12-D8"
+    }
+   ],
+   "gold": {
+    "agreement": 0.75,
+    "min_agreement": 0.75,
+    "n_agree": 3,
+    "n_items": 4,
+    "n_no_class": 1,
+    "second_author": false,
+    "status": "not_accepted_not_second_author"
+   },
+   "mode": "rule_after_gold",
+   "n_classified": 0,
+   "n_rows": 9,
+   "unverified": []
+  },
+  "rule_gold_second_author": {
+   "applied": "rule",
+   "by_classifier": {
+    "none": 5,
+    "person": 0,
+    "rule": 4
+   },
+   "default_assumed": [
+    {
+     "choice": "d8_classification=rule_after_gold; d8_min_agreement=0.75",
+     "decision_id": "SB12-D8",
+     "label": "OWNER_SETTING",
+     "spec_ref": "SB12 section 10, owner decision SB12-D8"
+    }
+   ],
+   "gold": {
+    "agreement": 0.75,
+    "min_agreement": 0.75,
+    "n_agree": 3,
+    "n_items": 4,
+    "n_no_class": 1,
+    "second_author": true,
+    "status": "accepted"
+   },
+   "mode": "rule_after_gold",
+   "n_classified": 4,
+   "n_rows": 9,
+   "unverified": []
+  }
+ },
+ "defaults": [
+  {
+   "choice": "od136_sg1_release_condition=True",
+   "decision_id": "OD-136",
+   "label": "DEFAULT_ASSUMED",
+   "spec_ref": "SB12 section 10, task SB12-03 (OD-136)"
+  },
+  {
+   "choice": "d10_funding_release=later",
+   "decision_id": "SB12-D10",
+   "label": "DEFAULT_ASSUMED",
+   "spec_ref": "SB12 section 10, owner decision SB12-D10"
+  },
+  {
+   "choice": "d3_registry_partner=none_named_move_15c_to_r2",
+   "decision_id": "SB12-D3",
+   "label": "DEFAULT_ASSUMED",
+   "spec_ref": "SB12 section 10, owner decision SB12-D3"
+  },
+  {
+   "choice": "d4_patent_release=later",
+   "decision_id": "SB12-D4",
+   "label": "DEFAULT_ASSUMED",
+   "spec_ref": "SB12 section 10, owner decision SB12-D4"
+  },
+  {
+   "choice": "d7_unsigned_rows=internal_banner_partner_refuses",
+   "decision_id": "SB12-D7",
+   "label": "DEFAULT_ASSUMED",
+   "spec_ref": "SB12 section 10, owner decision SB12-D7"
+  },
+  {
+   "choice": "d8_classification=none_link_out; d8_min_agreement=None",
+   "decision_id": "SB12-D8",
+   "label": "DEFAULT_ASSUMED",
+   "spec_ref": "SB12 section 10, owner decision SB12-D8"
+  },
+  {
+   "choice": "d9_assay_table_owner=named_reviewer; d9_probes=excluded",
+   "decision_id": "SB12-D9",
+   "label": "DEFAULT_ASSUMED",
+   "spec_ref": "SB12 section 10, owner decision SB12-D9"
+  }
+ ],
+ "directory": {
+  "ctgov_only": {
+   "default_assumed": [
+    {
+     "choice": "d3_registry_partner=ctgov_observational_only",
+     "decision_id": "SB12-D3",
+     "label": "OWNER_SETTING",
+     "spec_ref": "SB12 section 10, owner decision SB12-D3"
+    },
+    {
+     "choice": "expert-centre file name, location and rhythm unverified; CC BY 4.0 for the Science files",
+     "decision_id": "LICENCE:orphadata_expert_centres",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 3; L02A register row 05"
+    }
+   ],
+   "double_listed": [],
+   "n_distinct_names": 1,
+   "n_rows": 1,
+   "origins_kept": [
+    "ctgov_observational"
+   ],
+   "release": "R1",
+   "unverified": [
+    "UNVERIFIED:15c:expert_centre_file_name_location_rhythm",
+    "UNVERIFIED:15c:no_registry_partner_named"
+   ]
+  },
+  "default": {
+   "default_assumed": [
+    {
+     "choice": "d3_registry_partner=none_named_move_15c_to_r2",
+     "decision_id": "SB12-D3",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 10, owner decision SB12-D3"
+    },
+    {
+     "choice": "expert-centre file name, location and rhythm unverified; CC BY 4.0 for the Science files",
+     "decision_id": "LICENCE:orphadata_expert_centres",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 3; L02A register row 05"
+    }
+   ],
+   "double_listed": [],
+   "n_distinct_names": 4,
+   "n_rows": 4,
+   "origins_kept": [
+    "ctgov_observational",
+    "orphadata_expert_centre",
+    "curated_link_out"
+   ],
+   "release": "R2",
+   "unverified": [
+    "UNVERIFIED:15c:expert_centre_file_name_location_rhythm",
+    "UNVERIFIED:15c:no_registry_partner_named"
+   ]
+  },
+  "linkout_findings_bad_file": [
+   "/file_version: schema_missing",
+   "/pin_id: schema_missing",
+   "/rows/0/contact: schema_extra_forbidden",
+   "/rows/0: access_mode_without_terms_read",
+   "/rows/0: forbidden_key",
+   "/rows/0: link_has_query_or_credentials",
+   "/rows/0: link_not_https"
+  ],
+  "linkout_findings_example_file": []
+ },
+ "grants": {
+  "n_rows": 4,
+  "run": {
+   "default_assumed": [
+    {
+     "choice": "d10_funding_release=later",
+     "decision_id": "SB12-D10",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 10, owner decision SB12-D10"
+    },
+    {
+     "choice": "terms page not read; the non-endorsement notice is printed as required",
+     "decision_id": "LICENCE:grants.gov",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 3, Grants.gov row"
+    }
+   ],
+   "message": null,
+   "n_calls": 2,
+   "n_records": 5,
+   "release": "Later",
+   "sleeps": [
+    0.5
+   ],
+   "status": "SUCCEEDED",
+   "unverified": [
+    "UNVERIFIED:15f:grants_response_wrapper_key",
+    "UNVERIFIED:15f:opp_statuses_value_format",
+    "UNVERIFIED:15f:reporter_not_built"
+   ]
+  }
+ },
+ "lint_gate": {
+  "blocks_release": true,
+  "corpus_author": "IMP72 (not the lint's author, not the specification's author, not independent of the project)",
+  "false_refusal_rate": 0.0,
+  "flagged_neutral": [],
+  "gate": "OPEN_NOT_SECOND_AUTHOR",
+  "missed": [],
+  "n_caught": 31,
+  "n_neutral_prose": 30,
+  "n_neutral_prose_flagged": 0,
+  "n_positive": 31,
+  "n_registry_titles": 10,
+  "n_titles_flagged_as_quoted": 0,
+  "od136": {
+   "choice": "od136_sg1_release_condition=True",
+   "decision_id": "OD-136",
+   "label": "DEFAULT_ASSUMED",
+   "spec_ref": "SB12 section 10, task SB12-03 (OD-136)"
+  },
+  "recall": 1.0,
+  "second_author": false,
+  "thresholds": {
+   "max_false_refusal": 0.05,
+   "min_neutral": 40.0,
+   "min_recall": 0.9
+  }
+ },
+ "outcomes_block": {
+  "n_groups": 7,
+  "n_rows": 9,
+  "n_trials_without_outcomes": 1
+ },
+ "outcomes_run": {
+  "attempts": {
+   "SYNTH-NCT00000001": 1,
+   "SYNTH-NCT00000002": 1,
+   "SYNTH-NCT00000003": 1,
+   "SYNTH-NCT00000004": 1,
+   "SYNTH-NCT00000005": 1
+  },
+  "credit": {
+   "modifications": [
+    "outcome measures grouped by normalised text",
+    "text cut to at most 500 characters"
+   ],
+   "processing_date": "2026-12-23",
+   "source": "ClinicalTrials.gov"
+  },
+  "default_assumed": [
+   {
+    "choice": "attribution terms from the classic copy (credit the source, show the processing date, describe modifications); modern page unread",
+    "decision_id": "L02A-45",
+    "label": "DEFAULT_ASSUMED",
+    "spec_ref": "L02A register row 45"
+   }
+  ],
+  "failed": {},
+  "n_studies": 5,
+  "sleeps": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "status": "SUCCEEDED",
+  "unverified": [
+   "UNVERIFIED:15b:api_outcome_field_names",
+   "UNVERIFIED:15b:ctgov_current_terms_page_unread",
+   "UNVERIFIED:15b:rate_limit"
+  ]
+ },
+ "patents": {
+  "n_families": 2,
+  "no_terms_record": {
+   "banner": "Patent documents are listed from public sources. This is not legal advice and not a freedom-to-operate opinion. Ask patent counsel.",
+   "block_built": true,
+   "default_assumed": [
+    {
+     "choice": "d4_patent_release=later",
+     "decision_id": "SB12-D4",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 10, owner decision SB12-D4"
+    },
+    {
+     "choice": "terms of all five candidate sources unread; none enabled",
+     "decision_id": "LICENCE:patent_sources",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 3, patent row"
+    }
+   ],
+   "release": "Later",
+   "rights_statement": [
+    "epo_ops: terms not read",
+    "fda_orange_book_patent_file: terms not read",
+    "google_patents: terms not read",
+    "lens: terms not read",
+    "uspto_open_data_portal: terms not read"
+   ],
+   "unverified": [
+    "UNVERIFIED:15e:all_patent_source_terms_unread",
+    "UNVERIFIED:15e:uspto_patentsview_state"
+   ]
+  },
+  "response_without_record_refused": true,
+  "with_terms_record": {
+   "banner": "Patent documents are listed from public sources. This is not legal advice and not a freedom-to-operate opinion. Ask patent counsel.",
+   "block_built": true,
+   "default_assumed": [
+    {
+     "choice": "d4_patent_release=later",
+     "decision_id": "SB12-D4",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 10, owner decision SB12-D4"
+    },
+    {
+     "choice": "terms of all five candidate sources unread; none enabled",
+     "decision_id": "LICENCE:patent_sources",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 3, patent row"
+    }
+   ],
+   "release": "Later",
+   "rights_statement": [
+    "epo_ops: terms not read",
+    "fda_orange_book_patent_file: terms not read",
+    "google_patents: terms not read",
+    "lens: terms not read",
+    "uspto_open_data_portal: terms not read"
+   ],
+   "unverified": [
+    "UNVERIFIED:15e:all_patent_source_terms_unread",
+    "UNVERIFIED:15e:uspto_patentsview_state"
+   ]
+  }
+ },
+ "programmes": {
+  "criteria_file_findings": [
+   "SYNTH-EU-DESIGNATION: modalities_not_reviewed",
+   "SYNTH-US-DESIGNATION: modalities_not_reviewed",
+   "SYNTH-US-PROCESS: modalities_not_reviewed",
+   "file: criteria_not_reviewed"
+  ],
+  "criteria_gaps": [
+   "SYNTH-EU-ACCESS",
+   "SYNTH-EU-PORTAL",
+   "SYNTH-US-ACCESS"
+  ],
+  "d7": {
+   "internal": {
+    "banner": true,
+    "block_kept": true,
+    "default_assumed": [
+     {
+      "choice": "d7_unsigned_rows=internal_banner_partner_refuses",
+      "decision_id": "SB12-D7",
+      "label": "DEFAULT_ASSUMED",
+      "spec_ref": "SB12 section 10, owner decision SB12-D7"
+     }
+    ],
+    "n_rows": 3,
+    "n_unsigned": 3,
+    "option": "internal_banner_partner_refuses",
+    "profile": "internal",
+    "refused": false,
+    "unverified": [
+     "UNVERIFIED:15d:reviewer_not_named",
+     "UNVERIFIED:15d:official_pages_not_read"
+    ]
+   },
+   "partner_share": {
+    "banner": false,
+    "block_kept": false,
+    "default_assumed": [
+     {
+      "choice": "d7_unsigned_rows=internal_banner_partner_refuses",
+      "decision_id": "SB12-D7",
+      "label": "DEFAULT_ASSUMED",
+      "spec_ref": "SB12 section 10, owner decision SB12-D7"
+     }
+    ],
+    "n_rows": 3,
+    "n_unsigned": 3,
+    "option": "internal_banner_partner_refuses",
+    "profile": "partner_share",
+    "refused": true,
+    "unverified": [
+     "UNVERIFIED:15d:reviewer_not_named",
+     "UNVERIFIED:15d:official_pages_not_read"
+    ]
+   }
+  },
+  "reader_study_items": [
+   {
+    "item_id": "RS-01",
+    "source_code": "programme_note",
+    "text": "This compares disease-level figures with published criteria only. It is not a finding that any programme applies. The programme decides."
+   },
+   {
+    "item_id": "RS-02",
+    "source_code": "person_note",
+    "text": "This tool compares published criteria at disease level only. It cannot say whether a person qualifies for a programme or a trial. The programme or trial team and the treating clinician decide."
+   },
+   {
+    "item_id": "RS-03",
+    "source_code": "S15D-CANNOT_COMPARE",
+    "text": "The published population threshold for SYNTH instrument cannot be compared with this disease: no_population_figure. This does not show that the threshold is met or not met. Research use only."
+   },
+   {
+    "item_id": "RS-04",
+    "source_code": "S15D-NO_ROWS_AT_ASOF",
+    "text": "No regulatory table row was recorded on or before 2026-12-23, so no programme comparison is shown for that date. This does not show that no programme existed. This is not regulatory advice. Research use only."
+   },
+   {
+    "item_id": "RS-05",
+    "source_code": "S15D-PROGRAMME_STATUS_UNVERIFIED",
+    "text": "The status of SYNTH instrument was not verified at run time. The stored page reading is 120 days old, from 2026-12-23. Check the official page before relying on this row. This is not regulatory advice. Research use only."
+   }
+  ]
+ },
+ "resources": {
+  "default": {
+   "default_assumed": [
+    {
+     "choice": "d9_assay_table_owner=named_reviewer; d9_probes=excluded",
+     "decision_id": "SB12-D9",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 10, owner decision SB12-D9"
+    },
+    {
+     "choice": "terms unread",
+     "decision_id": "LICENCE:cellosaurus_impc",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 3, Cellosaurus row"
+    },
+    {
+     "choice": "the API page states no licence",
+     "decision_id": "LICENCE:hpscreg",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 3, hPSCreg row"
+    },
+    {
+     "choice": "share-alike licence stated; probes stay out of R1",
+     "decision_id": "LICENCE:probes_portal",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 3 (G02-042) and SB12-D9"
+    }
+   ],
+   "export_taint": [],
+   "n_probes_excluded": 1,
+   "probes": [],
+   "refs": [
+    {
+     "db": "Cellosaurus",
+     "id": "SYNTH-CVCL-0001",
+     "kind": "cell_line_record",
+     "licence": "UNVERIFIED",
+     "taint": null,
+     "url": null
+    },
+    {
+     "db": "IMPC",
+     "id": "SYNTH-IMPC-0001",
+     "kind": "existing_model_record",
+     "licence": "UNVERIFIED",
+     "taint": null,
+     "url": null
+    },
+    {
+     "db": "hPSCreg",
+     "id": "SYNTH-HPSC-0001",
+     "kind": "ipsc_line_record",
+     "licence": "not_stated",
+     "taint": null,
+     "url": null
+    }
+   ],
+   "unverified": [
+    "UNVERIFIED:15g:cellosaurus_impc_terms_unread",
+    "UNVERIFIED:15g:reader_paths_not_in_plan_files"
+   ]
+  },
+  "probes_included_as_owner_setting": {
+   "default_assumed": [
+    {
+     "choice": "d9_assay_table_owner=named_reviewer; d9_probes=included_share_alike",
+     "decision_id": "SB12-D9",
+     "label": "OWNER_SETTING",
+     "spec_ref": "SB12 section 10, owner decision SB12-D9"
+    },
+    {
+     "choice": "terms unread",
+     "decision_id": "LICENCE:cellosaurus_impc",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 3, Cellosaurus row"
+    },
+    {
+     "choice": "the API page states no licence",
+     "decision_id": "LICENCE:hpscreg",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 3, hPSCreg row"
+    },
+    {
+     "choice": "share-alike licence stated; probes stay out of R1",
+     "decision_id": "LICENCE:probes_portal",
+     "label": "DEFAULT_ASSUMED",
+     "spec_ref": "SB12 section 3 (G02-042) and SB12-D9"
+    }
+   ],
+   "export_taint": [
+    "CC-BY-SA-4.0"
+   ],
+   "n_probes_excluded": 0,
+   "probes": [
+    {
+     "licence": "BY-SA-4.0",
+     "record_id": "SYNTH-PROBE-0001",
+     "taint": "CC-BY-SA-4.0"
+    }
+   ],
+   "refs": [
+    {
+     "db": "Cellosaurus",
+     "id": "SYNTH-CVCL-0001",
+     "kind": "cell_line_record",
+     "licence": "UNVERIFIED",
+     "taint": null,
+     "url": null
+    },
+    {
+     "db": "IMPC",
+     "id": "SYNTH-IMPC-0001",
+     "kind": "existing_model_record",
+     "licence": "UNVERIFIED",
+     "taint": null,
+     "url": null
+    },
+    {
+     "db": "hPSCreg",
+     "id": "SYNTH-HPSC-0001",
+     "kind": "ipsc_line_record",
+     "licence": "not_stated",
+     "taint": null,
+     "url": null
+    }
+   ],
+   "unverified": [
+    "UNVERIFIED:15g:cellosaurus_impc_terms_unread",
+    "UNVERIFIED:15g:reader_paths_not_in_plan_files"
+   ]
+  }
+ },
+ "scope": "Research use only. Every output is a draft for a person to read; nothing is sent.",
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}

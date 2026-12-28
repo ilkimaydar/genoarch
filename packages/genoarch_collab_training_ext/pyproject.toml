@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-collab-training-ext"
+version = "0.1.0"
+description = "Genoarch leftovers of layers L8 (SL08) and L11 (SL11): panels, match triage, inbox and drafts, wording pack, overlap check, demo-case kinds B and C, built to the spec defaults and labelled DEFAULT_ASSUMED (research use only)"
+requires-python = ">=3.10"
+# the sibling packages are in this repository and are found through conftest.py in the tests; they must be installed or on the path elsewhere
+dependencies = [
+    "genoarch-schema>=0.1.0",
+    "genoarch-prov>=0.1.0",
+    "genoarch-resources>=0.1.0",
+    "genoarch-review>=0.1.0",
+    "genoarch-routing>=0.1.0",
+    "genoarch-training>=0.1.0",
+    "pydantic>=2.5",
+]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_collab_training_ext*"]

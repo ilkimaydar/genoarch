@@ -1,0 +1,16 @@
+{
+  "example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+  "note": "F1b. Allow-list for question runs. A stage with outside_requires is offered to outside users only while every named V04 gate record reads PASS; owners may use it earlier. Steps 12, 13 and user sequences are never listed at R1.",
+  "version": "al-1",
+  "stages": {
+    "4c": {"kind": "sub_block", "parent": "S04"},
+    "6":  {"kind": "envelope", "envelope": "S06"},
+    "9":  {"kind": "envelope", "envelope": "S09"},
+    "11": {"kind": "envelope", "envelope": "S11", "outside_requires": ["SG-1", "SG-2", "SG-3", "SG-4", "SG-5"], "needs_purpose": "drug_development_research"},
+    "14": {"kind": "envelope", "envelope": "S14"},
+    "15": {"kind": "assembler"}
+  },
+  "never_listed": ["10-user-sequence", "12", "13"],
+  "gate_records_example_now": {"SG-1": "NOT_RUN", "SG-2": "NOT_RUN", "SG-3": "NOT_RUN", "SG-4": "NOT_RUN", "SG-5": "NOT_RUN"},
+  "gate_records_example_later": {"SG-1": "PASS", "SG-2": "PASS", "SG-3": "PASS", "SG-4": "PASS", "SG-5": "PASS"}
+}

@@ -1,0 +1,42 @@
+{
+ "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only. Signed state is invented to test the engine; no real reviewer.",
+ "version": "SYN-0.2",
+ "state": "signed",
+ "signed_on": "2026-12-23",
+ "reviewer_ref": "SYNTH-REVIEW-0002",
+ "rows": [
+  {
+   "id": "R-OLIGO-A",
+   "family": "oligonucleotide",
+   "tissues": [
+    "UBERON:9999991"
+   ],
+   "reach_class": "local_compartment",
+   "strength": "assumed",
+   "source_ref": "CH25-intro",
+   "note": "Seeded from a published description by tissue; unreviewed."
+  },
+  {
+   "id": "R-OLIGO-B",
+   "family": "oligonucleotide",
+   "tissues": [
+    "UBERON:9999992"
+   ],
+   "reach_class": "receptor_mediated",
+   "strength": "assumed",
+   "source_ref": "CH25-intro",
+   "note": "Seeded from a published description by tissue; unreviewed."
+  },
+  {
+   "id": "R-REPL-A",
+   "family": "replacement",
+   "tissues": [
+    "UBERON:9999991"
+   ],
+   "reach_class": "vector_tropism",
+   "strength": "assumed",
+   "source_ref": "WA19-aav9",
+   "note": "Seeded from a published review; unreviewed."
+  }
+ ]
+}

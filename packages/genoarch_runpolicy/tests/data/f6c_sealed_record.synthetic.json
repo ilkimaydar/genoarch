@@ -1,0 +1,175 @@
+{
+ "label": "SYNTHETIC EXAMPLE. Invented cases, labels, keys and numbers; no real data.",
+ "note": "Extract: the `sealed` record of the SX2 example f6c_records.synthetic.json, copied unchanged.",
+ "sealed": {
+  "environment": {
+   "engine": "sx2-model-1",
+   "platform": "synthetic-linux"
+  },
+  "label": "SYNTHETIC EXAMPLE. Invented cases, labels, keys and numbers; no real data.",
+  "request": {
+   "input_class": "synthetic",
+   "input_hash": "71f12faeb1281339ec99734f0e1f96efc54ac217c3769384f82a0bf8eac4e18e",
+   "input_hash_scope": "public",
+   "knowledge_asof": "2026-12-01",
+   "profile_hash": "4e7cab94e29ad7d471c9fcb98e2a18df498f4505bd615550542c6c0f8d902878"
+  },
+  "resource_pins": [
+   {
+    "asof_mode": "exact",
+    "pin_kind": "release_tag",
+    "release": "v2026-11-30",
+    "resource": "synth_release_db",
+    "sha256": "769acb4e41c6b7eb42af29d9c7520def70129944dbce8ed52f8dd253cedab8d5"
+   },
+   {
+    "asof_mode": "exact",
+    "pin_kind": "release_tag",
+    "release": "v2019-01-01",
+    "resource": "synth_archive_old",
+    "sha256": "7ec308c1ad89e3502b7fd770797700b1bbee090800e0948340ff7179a318c4c0"
+   }
+  ],
+  "run_id": "run_synth_0001",
+  "seal": {
+   "alg": "sha256",
+   "canon": "sorted-keys-compact-v1",
+   "record_hash": "ef5227686aa3695a8bea0007ed19267ac5936ab3ff30e2e7c6b0352e128dacc0"
+  },
+  "stage_runs": [
+   {
+    "attempt": 1,
+    "attempt_group": "g0",
+    "container": "sha256:3c90f8fb7b67bffc27533deb01e8bdf5ecfdecc69ecaa6e9f39b1825f59ff4e6",
+    "credits": {
+     "reserved": 2,
+     "settled": 2
+    },
+    "determinism_class": "exact",
+    "hash_scope": "public",
+    "input_hash": "74003f9e3a8b2f894b24a7b5fdd23143b48c8bcc4ba2556e320c012a57648a7a",
+    "output_hash": "74003f9e3a8b2f894b24a7b5fdd23143b48c8bcc4ba2556e320c012a57648a7a",
+    "placement": "t1_api",
+    "seed": 16004749103412808456,
+    "spec": {
+     "kind": "exact",
+     "params": {
+      "a": 1,
+      "b": [
+       3,
+       1,
+       2
+      ]
+     },
+     "stage": "toy_exact_hash"
+    },
+    "stage": "toy_exact_hash",
+    "stage_hash": "e824792ab2c1f3ddbb5e21710bc87354affd30cf9780ba30edc7fd6697722913",
+    "status": "SUCCEEDED",
+    "version": "1.0.0"
+   },
+   {
+    "attempt": 1,
+    "attempt_group": "g0",
+    "container": "sha256:6a795ebcd7c436baedab020a3de2ad3edbb3fd8da22ba5e90cda9331d67b4ec7",
+    "credits": {
+     "reserved": 2,
+     "settled": 2
+    },
+    "determinism_class": "exact",
+    "hash_scope": "public",
+    "input_hash": "f63a65fe3c522803a603da4092e3d2fefb86862c0b505746ced6de0a4ce73431",
+    "output_hash": "21a8263a7f5dad4523fcc6d9cda389304c380e2c1a1fd438efd2693e9239f71f",
+    "placement": "t1_api",
+    "seed": 10059471012916344692,
+    "spec": {
+     "kind": "exact",
+     "stage": "toy_seeded_pick"
+    },
+    "stage": "toy_seeded_pick",
+    "stage_hash": "2a299c4bb1cf3d55c33a682f95bb0124905b26ae119691623ebd8cb11d1cea56",
+    "status": "SUCCEEDED",
+    "version": "1.0.0"
+   },
+   {
+    "attempt": 1,
+    "attempt_group": "g0",
+    "container": "sha256:549b0876e0a84ee6a7213c634b5209abab379512996744e7687402b1ab82e7f4",
+    "credits": {
+     "reserved": 2,
+     "settled": 2
+    },
+    "determinism_class": "tolerance",
+    "hash_scope": "public",
+    "input_hash": "4f04090812a0ba6f124618012c466bb34ad8cc2920bab850f965d5b62b95d9d2",
+    "output_hash": "20af4e4e63d07ea2368745326f8ec2074c5a3598f0b02d99b783411f5843b9a6",
+    "output_value": "3.9643796443685675",
+    "placement": "t1_api",
+    "seed": 13123090513637421326,
+    "spec": {
+     "kind": "tolerance",
+     "order": "fwd",
+     "stage": "toy_float_sum",
+     "tolerance_rel": "1e-12"
+    },
+    "stage": "toy_float_sum",
+    "stage_hash": "98bfcb1c09169f94d4f67432472bca64aed8517e3802f9cafc5e1e5035a0792c",
+    "status": "SUCCEEDED",
+    "tolerance_rel": "1e-12",
+    "version": "1.0.0"
+   },
+   {
+    "attempt": 1,
+    "attempt_group": "g0",
+    "container": "sha256:b0611420674f573986e552044407d9ed27e8e378e23b94c1527a7f04869ab0b1",
+    "credits": {
+     "reserved": 2,
+     "settled": 2
+    },
+    "determinism_class": "replay_stored_output",
+    "hash_scope": "public",
+    "input_hash": "f7f68a59a1355811472b8ee332cfe57999dbf71e7b221d499afd907f98f0fc6c",
+    "output_hash": "4faf41f2be08627833419d203e264ebb7967c058aae6b43cac1580de65ab0ea8",
+    "placement": "t1_api",
+    "seed": 15932123805507520896,
+    "spec": {
+     "kind": "replay_stored_output",
+     "stage": "toy_stored_lookup",
+     "stored": {
+      "rows": 3,
+      "table": "synthetic"
+     }
+    },
+    "stage": "toy_stored_lookup",
+    "stage_hash": "ccc6bda53feac0b8a7f2c98aeab508e1d1c7b6b64a6ee1d7da8830803d9332c2",
+    "status": "SUCCEEDED",
+    "version": "1.0.0"
+   },
+   {
+    "attempt": 1,
+    "attempt_group": "g0",
+    "container": "sha256:3125eede54d9955480448c933f7c93acbb4c03e81272b7b13d391ad8f0870ef6",
+    "credits": {
+     "reserved": 2,
+     "settled": 2
+    },
+    "determinism_class": "exact",
+    "hash_scope": "public",
+    "input_hash": "496771f8f8f1958ab361afb2e2952d047125682b01d220509a0c10136444ab6b",
+    "output_hash": "1f6fdd44f29984f24ff328a37e44d48b2dca692d9e2a742ed0e227086ab0f05c",
+    "placement": "t1_api",
+    "seed": 12599831980299449138,
+    "spec": {
+     "kind": "exact",
+     "pin": "synth_archive_old",
+     "stage": "toy_pinned_lookup"
+    },
+    "stage": "toy_pinned_lookup",
+    "stage_hash": "a6e6fc4a59063a6d5583a17384af479022fdfccb8ea035882f8f3127172a8b1e",
+    "status": "SUCCEEDED",
+    "version": "1.0.0"
+   }
+  ],
+  "status": "COMPLETE"
+ }
+}

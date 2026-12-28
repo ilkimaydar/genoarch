@@ -1,0 +1,270 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC input for the worked example of genoarch_compounds_ext (14a and 12a). Compounds, labels, assay classes, model output and audit numbers are invented. The toxicity columns in raw_model_output are canaries that must never reach an output.",
+ "accuracy_claims_allowed": false,
+ "tissue": {
+  "id": "SYN-UBERON-0001",
+  "label": "brain",
+  "supported": true
+ },
+ "run": {
+  "share_alike_panel": true,
+  "asof": null
+ },
+ "model": {
+  "name": "SYN-ADMET-MODEL",
+  "version": "v_syn_1",
+  "pin": "SYN-MODEL-PIN-1",
+  "pin_date": "2026-02-21"
+ },
+ "serving_rule": {
+  "mcc_lo_min": 0.4,
+  "gain_lo_min": 0.0
+ },
+ "audit": {
+  "pin": "SYN-AUDIT-1",
+  "bands": [
+   {
+    "band": "0.00-0.30",
+    "lo": 0.0,
+    "hi": 0.3,
+    "n": 120,
+    "mcc_lo": 0.12,
+    "gain_lo": -0.05
+   },
+   {
+    "band": "0.30-0.50",
+    "lo": 0.3,
+    "hi": 0.5,
+    "n": 340,
+    "mcc_lo": 0.31,
+    "gain_lo": 0.01
+   },
+   {
+    "band": "0.50-0.70",
+    "lo": 0.5,
+    "hi": 0.7,
+    "n": 610,
+    "mcc_lo": 0.46,
+    "gain_lo": 0.04
+   },
+   {
+    "band": "0.70-1.00",
+    "lo": 0.7,
+    "hi": 1.0,
+    "n": 910,
+    "mcc_lo": 0.58,
+    "gain_lo": 0.07
+   }
+  ]
+ },
+ "audit_failing": {
+  "pin": "SYN-AUDIT-2",
+  "bands": [
+   {
+    "band": "0.00-0.30",
+    "lo": 0.0,
+    "hi": 0.3,
+    "n": 120,
+    "mcc_lo": 0.05,
+    "gain_lo": -0.09
+   },
+   {
+    "band": "0.30-0.50",
+    "lo": 0.3,
+    "hi": 0.5,
+    "n": 340,
+    "mcc_lo": 0.18,
+    "gain_lo": -0.02
+   },
+   {
+    "band": "0.50-0.70",
+    "lo": 0.5,
+    "hi": 0.7,
+    "n": 610,
+    "mcc_lo": 0.29,
+    "gain_lo": -0.01
+   },
+   {
+    "band": "0.70-1.00",
+    "lo": 0.7,
+    "hi": 1.0,
+    "n": 910,
+    "mcc_lo": 0.35,
+    "gain_lo": 0.0
+   }
+  ]
+ },
+ "allow_list": [
+  "BBB_Martins"
+ ],
+ "pinned_assay_classes": [
+  "SYN-BBB-CLASS-1",
+  "SYN-BBB-CLASS-2"
+ ],
+ "compounds": {
+  "SYN-CPD-0001": {
+   "approved": true,
+   "max_sim": 0.88,
+   "labels": [
+    {
+     "set_id": "SYN-SET-0001A",
+     "effective_time": "2024-03-01",
+     "sections": {
+      "pharmacokinetics": "Absorption is rapid. In patients, the cerebrospinal fluid concentration was about half of the plasma concentration. The drug crosses the blood-brain barrier.",
+      "clinical_pharmacology": "The mechanism of action is not fully understood.",
+      "adverse_reactions": "Somnolence and dizziness were the most common reactions."
+     }
+    },
+    {
+     "set_id": "SYN-SET-0001B",
+     "effective_time": "2025-01-15",
+     "sections": {
+      "pharmacokinetics": "The drug enters the cerebrospinal fluid in humans, at levels about half of plasma. In rats, the drug did not cross the blood-brain barrier readily.",
+      "clinical_pharmacology": "",
+      "adverse_reactions": "Somnolence was reported."
+     }
+    }
+   ],
+   "measured": [],
+   "calculated": {
+    "mw": 236.3,
+    "alogp": 2.1,
+    "psa": 49.3,
+    "hba": 3,
+    "hbd": 1,
+    "rtb": 4,
+    "ro5_violations": 0
+   }
+  },
+  "SYN-CPD-0002": {
+   "approved": false,
+   "max_sim": 0.62,
+   "labels": [],
+   "measured": [],
+   "calculated": {
+    "mw": 410.5,
+    "alogp": 3.2,
+    "psa": 112.5,
+    "hba": 8,
+    "hbd": 3,
+    "rtb": 7,
+    "ro5_violations": 0
+   }
+  },
+  "SYN-CPD-0003": {
+   "approved": false,
+   "max_sim": 0.22,
+   "labels": [],
+   "measured": [],
+   "calculated": {
+    "mw": 512.6,
+    "alogp": 5.4,
+    "psa": 140.1,
+    "hba": 9,
+    "hbd": 4,
+    "rtb": 11,
+    "ro5_violations": 2
+   }
+  },
+  "SYN-CPD-0004": {
+   "approved": true,
+   "max_sim": 0.74,
+   "labels": [
+    {
+     "set_id": "SYN-SET-0004",
+     "effective_time": "2023-10-05",
+     "sections": {
+      "pharmacokinetics": "The drug is extensively metabolized by the liver. Clearance is reduced in patients with renal impairment.",
+      "clinical_pharmacology": "The drug binds a synthetic receptor.",
+      "adverse_reactions": "Somnolence, dizziness and sedation were reported."
+     }
+    }
+   ],
+   "measured": [
+    {
+     "row": "SYN-ACT-0099",
+     "assay_class": "SYN-BBB-CLASS-1",
+     "doc": "D9",
+     "year": 2021
+    },
+    {
+     "row": "SYN-ACT-0100",
+     "assay_class": "SYN-OTHER-CLASS",
+     "doc": "D9",
+     "year": 2021
+    }
+   ],
+   "calculated": {
+    "mw": 301.4,
+    "alogp": 1.7,
+    "psa": 62.0,
+    "hba": 5,
+    "hbd": 2,
+    "rtb": 5,
+    "ro5_violations": 0
+   }
+  }
+ },
+ "raw_model_output": {
+  "SYN-CPD-0001": {
+   "BBB_Martins": "BBB+",
+   "DILI": 0.314159,
+   "hERG": 0.271828
+  },
+  "SYN-CPD-0002": {
+   "BBB_Martins": "BBB-",
+   "DILI": 0.161803,
+   "AMES": 0.141421
+  },
+  "SYN-CPD-0003": {
+   "BBB_Martins": "BBB+",
+   "LD50_Zhu": 2.718281,
+   "DILI": 0.173205
+  },
+  "SYN-CPD-0004": {
+   "BBB_Martins": "BBB+",
+   "hERG": 0.223607,
+   "AMES": 0.236067
+  }
+ },
+ "canary_values": [
+  "0.314159",
+  "0.271828",
+  "0.161803",
+  "0.141421",
+  "2.718281",
+  "0.173205",
+  "0.223607",
+  "0.236067"
+ ],
+ "scenarios": {
+  "audit_failed": {
+   "use": "audit_failing"
+  },
+  "liver": {
+   "tissue": {
+    "id": "SYN-UBERON-0002",
+    "label": "liver",
+    "supported": false
+   }
+  },
+  "two_compounds": {
+   "compounds": [
+    "SYN-CPD-0001",
+    "SYN-CPD-0002"
+   ]
+  },
+  "asof_2020": {
+   "asof": "2020-01-01"
+  },
+  "lane_off": {
+   "share_alike_panel": false
+  }
+ },
+ "pins": {
+  "label_snapshot": "SYN-LABEL-SNAPSHOT-1",
+  "chembl_release": "SYN-CHEMBL-RELEASE-1",
+  "retrieved": "2026-12-23"
+ }
+}

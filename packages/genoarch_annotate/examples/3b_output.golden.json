@@ -1,0 +1,1509 @@
+{
+  "abstentions": [
+    {
+      "code": "HGVS_UNVERSIONED",
+      "message": "SYNT_000001:c.4C>T names SYNT_000001 without a version. No version was assumed. Nothing was sent off your device.",
+      "refs": [
+        "B16"
+      ],
+      "resolves_with": [
+        {
+          "action": "give the accession with its version",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "code": "HGVS_NOT_PINNED",
+      "message": "SYNT_000001.2 is outside the offline reference set, so SYNT_000001.2:c.4C>T was not checked. Nothing was sent off your device.",
+      "refs": [
+        "B17"
+      ],
+      "resolves_with": [
+        {
+          "action": "turn on the validation service for this case, or give a genomic form",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "code": "HGVS_NOT_PINNED",
+      "message": "SYNT_000003.1 is outside the offline reference set, so SYNT_000003.1:c.5G>A was not checked. Nothing was sent off your device.",
+      "refs": [
+        "B18"
+      ],
+      "resolves_with": [
+        {
+          "action": "turn on the validation service for this case, or give a genomic form",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "code": "HGVS_NOT_PINNED",
+      "message": "SYNT_000001.1 is outside the offline reference set, so SYNT_000001.1:n.4C>T was not checked. Nothing was sent off your device.",
+      "refs": [
+        "B19"
+      ],
+      "resolves_with": [
+        {
+          "action": "turn on the validation service for this case, or give a genomic form",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "code": "HGVS_PROTEIN_ONLY",
+      "message": "A protein change does not name one DNA change. Candidates listed: 1. None was used.",
+      "refs": [
+        "B20"
+      ],
+      "resolves_with": [
+        {
+          "action": "give the c. or g. description",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "code": "HGVS_PROTEIN_ONLY",
+      "message": "A protein change does not name one DNA change. Candidates listed: 0. None was used.",
+      "refs": [
+        "B21"
+      ],
+      "resolves_with": [
+        {
+          "action": "give the c. or g. description",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "alleles": [
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.100T>C"
+        },
+        {
+          "kind": "vcf",
+          "text": "91-100-T-C"
+        }
+      ],
+      "key": "91-100-T-C",
+      "origin": "public",
+      "origins": [
+        "public"
+      ],
+      "refs": [
+        "B42"
+      ],
+      "transcript": null,
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.*2G>A"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.163G>A"
+        },
+        {
+          "kind": "vcf",
+          "text": "91-163-G-A"
+        }
+      ],
+      "key": "91-163-G-A",
+      "origin": "patient",
+      "origins": [
+        "patient"
+      ],
+      "refs": [
+        "B14"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000001.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.-3C>T"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.28C>T"
+        },
+        {
+          "kind": "vcf",
+          "text": "91-28-C-T"
+        }
+      ],
+      "key": "91-28-C-T",
+      "origin": "patient",
+      "origins": [
+        "patient"
+      ],
+      "refs": [
+        "B11"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000001.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.4C>T"
+        },
+        {
+          "as_written": true,
+          "kind": "hgvs_c",
+          "text": "SYNGENE1:c.4C>T"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.34C>T"
+        },
+        {
+          "kind": "vcf",
+          "text": "91-34-C-T"
+        }
+      ],
+      "key": "91-34-C-T",
+      "origin": "patient",
+      "origins": [
+        "patient",
+        "public"
+      ],
+      "refs": [
+        "B01",
+        "B15",
+        "B40",
+        "B41"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000001.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.4_5delinsAA"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.34_35delinsAA"
+        },
+        {
+          "kind": "vcf",
+          "text": "91-34-CT-AA"
+        }
+      ],
+      "key": "91-34-CT-AA",
+      "origin": "patient",
+      "origins": [
+        "patient"
+      ],
+      "refs": [
+        "B09"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000001.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.11del"
+        },
+        {
+          "as_written": true,
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.6del"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.41del"
+        },
+        {
+          "as_written": true,
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.36del"
+        },
+        {
+          "kind": "vcf",
+          "text": "91-35-TA-T"
+        }
+      ],
+      "key": "91-35-TA-T",
+      "origin": "patient",
+      "origins": [
+        "patient"
+      ],
+      "refs": [
+        "B03",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000001.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.20_21dup"
+        },
+        {
+          "as_written": true,
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.16_17dup"
+        },
+        {
+          "as_written": true,
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.21_22insCA"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.50_51dup"
+        },
+        {
+          "kind": "vcf",
+          "text": "91-45-T-TCA"
+        }
+      ],
+      "key": "91-45-T-TCA",
+      "origin": "patient",
+      "origins": [
+        "patient",
+        "public"
+      ],
+      "refs": [
+        "B07",
+        "B08"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000001.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.30+2A>G"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.62A>G"
+        },
+        {
+          "kind": "vcf",
+          "text": "91-62-A-G"
+        }
+      ],
+      "key": "91-62-A-G",
+      "origin": "patient",
+      "origins": [
+        "patient"
+      ],
+      "refs": [
+        "B12"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000001.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.33del"
+        },
+        {
+          "as_written": true,
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.31del"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.93del"
+        },
+        {
+          "kind": "vcf",
+          "text": "91-87-TG-T"
+        }
+      ],
+      "key": "91-87-TG-T",
+      "origin": "patient",
+      "origins": [
+        "patient"
+      ],
+      "refs": [
+        "B31",
+        "B32"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000001.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.31-1G>A"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.90G>A"
+        },
+        {
+          "kind": "vcf",
+          "text": "91-90-G-A"
+        }
+      ],
+      "key": "91-90-G-A",
+      "origin": "patient",
+      "origins": [
+        "patient"
+      ],
+      "refs": [
+        "B13"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000001.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000002.1:c.13dup"
+        },
+        {
+          "as_written": true,
+          "kind": "hgvs_c",
+          "text": "SYNT_000002.1:c.12_13insA"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000002.1:g.148dup"
+        },
+        {
+          "kind": "vcf",
+          "text": "92-147-A-AT"
+        }
+      ],
+      "key": "92-147-A-AT",
+      "origin": "patient",
+      "origins": [
+        "patient"
+      ],
+      "refs": [
+        "B37"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000002.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000002.1:c.11del"
+        },
+        {
+          "as_written": true,
+          "kind": "hgvs_c",
+          "text": "SYNT_000002.1:c.6del"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000002.1:g.155del"
+        },
+        {
+          "kind": "vcf",
+          "text": "92-149-GT-G"
+        }
+      ],
+      "key": "92-149-GT-G",
+      "origin": "patient",
+      "origins": [
+        "patient"
+      ],
+      "refs": [
+        "B33",
+        "B34"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000002.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000002.1:c.4T>C"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000002.1:g.157A>G"
+        },
+        {
+          "kind": "vcf",
+          "text": "92-157-A-G"
+        }
+      ],
+      "key": "92-157-A-G",
+      "origin": "patient",
+      "origins": [
+        "patient"
+      ],
+      "refs": [
+        "B36"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000002.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000002.1:c.70+3del"
+        },
+        {
+          "as_written": true,
+          "kind": "hgvs_c",
+          "text": "SYNT_000002.1:c.70del"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000002.1:g.73del"
+        },
+        {
+          "kind": "vcf",
+          "text": "92-67-AC-A"
+        }
+      ],
+      "key": "92-67-AC-A",
+      "origin": "patient",
+      "origins": [
+        "patient"
+      ],
+      "refs": [
+        "B35"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000002.1",
+        "mane": "select"
+      },
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_m",
+          "text": "SYNM_000001.1:m.8A>G"
+        },
+        {
+          "kind": "vcf",
+          "text": "MT-8-A-G"
+        }
+      ],
+      "key": "MT-8-A-G",
+      "origin": "patient",
+      "origins": [
+        "patient"
+      ],
+      "refs": [
+        "B38"
+      ],
+      "transcript": null,
+      "vrs": null
+    }
+  ],
+  "case_id": "SYN-0002",
+  "checks": [
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.4C>T",
+      "codes": [],
+      "input": "SYNT_000001.1:c.4C>T",
+      "key": "91-34-C-T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B01",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "codes": [
+        "HGVS_REF_MISMATCH"
+      ],
+      "input": "SYNT_000001.1:c.4G>T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B02",
+      "status": "INVALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.11del",
+      "codes": [],
+      "input": "SYNT_000001.1:c.11del",
+      "key": "91-35-TA-T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B03",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.11del",
+      "codes": [
+        "HGVS_NOT_3PRIME"
+      ],
+      "input": "SYNT_000001.1:c.6del",
+      "key": "91-35-TA-T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B04",
+      "status": "VALID_NORMALIZED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "canonical": "91-35-TA-T",
+      "codes": [],
+      "input": "91-35-TA-T",
+      "key": "91-35-TA-T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B05",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNC_000001.1",
+      "canonical": "SYNC_000001.1:g.41del",
+      "codes": [
+        "HGVS_NOT_3PRIME"
+      ],
+      "input": "SYNC_000001.1:g.36del",
+      "key": "91-35-TA-T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B06",
+      "status": "VALID_NORMALIZED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.20_21dup",
+      "codes": [
+        "HGVS_NOT_3PRIME"
+      ],
+      "input": "SYNT_000001.1:c.16_17dup",
+      "key": "91-45-T-TCA",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B07",
+      "status": "VALID_NORMALIZED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.20_21dup",
+      "codes": [
+        "HGVS_INS_IS_DUP"
+      ],
+      "input": "SYNT_000001.1:c.21_22insCA",
+      "key": "91-45-T-TCA",
+      "lane": "L",
+      "origin": "public",
+      "ref": "B08",
+      "status": "VALID_NORMALIZED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.4_5delinsAA",
+      "codes": [],
+      "input": "SYNT_000001.1:c.4_5delinsAA",
+      "key": "91-34-CT-AA",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B09",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "codes": [
+        "HGVS_IDENTITY"
+      ],
+      "input": "SYNT_000001.1:c.4=",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B10",
+      "status": "NOT_AN_ALLELE",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.-3C>T",
+      "codes": [],
+      "input": "SYNT_000001.1:c.-3C>T",
+      "key": "91-28-C-T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B11",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.30+2A>G",
+      "codes": [],
+      "input": "SYNT_000001.1:c.30+2A>G",
+      "key": "91-62-A-G",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B12",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.31-1G>A",
+      "codes": [],
+      "input": "SYNT_000001.1:c.31-1G>A",
+      "key": "91-90-G-A",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B13",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.*2G>A",
+      "codes": [],
+      "input": "SYNT_000001.1:c.*2G>A",
+      "key": "91-163-G-A",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B14",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.4C>T",
+      "codes": [
+        "HGVS_GENE_ONLY_MANE_SELECT"
+      ],
+      "input": "SYNGENE1:c.4C>T",
+      "key": "91-34-C-T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B15",
+      "status": "VALID_ASSUMED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "codes": [
+        "HGVS_UNVERSIONED"
+      ],
+      "input": "SYNT_000001:c.4C>T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B16",
+      "status": "UNRESOLVED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.2",
+      "codes": [
+        "HGVS_NOT_PINNED"
+      ],
+      "input": "SYNT_000001.2:c.4C>T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B17",
+      "status": "UNRESOLVED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000003.1",
+      "codes": [
+        "HGVS_NOT_PINNED"
+      ],
+      "input": "SYNT_000003.1:c.5G>A",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B18",
+      "status": "UNRESOLVED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "codes": [
+        "HGVS_NOT_PINNED"
+      ],
+      "input": "SYNT_000001.1:n.4C>T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B19",
+      "status": "UNRESOLVED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "candidates": [
+        "91-35-T-C"
+      ],
+      "codes": [
+        "HGVS_PROTEIN_ONLY"
+      ],
+      "detail": "1 single-base candidates",
+      "input": "SYNT_000001.1:p.Leu2Pro",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B20",
+      "status": "NOT_AN_ALLELE",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "candidates": [],
+      "codes": [
+        "HGVS_PROTEIN_ONLY"
+      ],
+      "detail": "0 single-base candidates",
+      "input": "SYNT_000001.1:p.Leu2Ser",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B21",
+      "status": "NOT_AN_ALLELE",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "codes": [
+        "HGVS_REF_MISMATCH"
+      ],
+      "input": "SYNT_000001.1:p.Val2Pro",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B22",
+      "status": "INVALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "codes": [
+        "HGVS_OUT_OF_DOMAIN"
+      ],
+      "input": "SYNT_000001.1:c.16_21CA[4]",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B23",
+      "status": "OUT_OF_DOMAIN",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "codes": [
+        "HGVS_OUT_OF_DOMAIN"
+      ],
+      "input": "SYNT_000001.1:c.4_20inv",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B24",
+      "status": "OUT_OF_DOMAIN",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "codes": [
+        "HGVS_SYNTAX"
+      ],
+      "input": "SYNT_000001.1:c.4C>",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B25",
+      "status": "INVALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "codes": [
+        "HGVS_SYNTAX"
+      ],
+      "input": "NOT_AN_ACCESSION:c.4C>T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B26",
+      "status": "INVALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "codes": [
+        "HGVS_POSITION_OUT_OF_RANGE"
+      ],
+      "input": "SYNT_000001.1:c.200A>G",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B27",
+      "status": "INVALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "codes": [
+        "HGVS_POSITION_OUT_OF_RANGE"
+      ],
+      "input": "SYNT_000001.1:c.0A>G",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B28",
+      "status": "INVALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "codes": [
+        "HGVS_OFFSET_NOT_AT_EXON_EDGE"
+      ],
+      "input": "SYNT_000001.1:c.5+1G>A",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B29",
+      "status": "INVALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "codes": [
+        "HGVS_OFFSET_INSIDE_EXON"
+      ],
+      "input": "SYNT_000001.1:c.30+40A>G",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B30",
+      "status": "INVALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.33del",
+      "codes": [
+        "HGVS_NOT_3PRIME",
+        "HGVS_SHIFT_AT_EXON_EDGE"
+      ],
+      "input": "SYNT_000001.1:c.31del",
+      "key": "91-87-TG-T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B31",
+      "status": "VALID_NORMALIZED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.33del",
+      "codes": [
+        "HGVS_SHIFT_AT_EXON_EDGE"
+      ],
+      "input": "SYNT_000001.1:c.33del",
+      "key": "91-87-TG-T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B32",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000002.1",
+      "canonical": "SYNT_000002.1:c.11del",
+      "codes": [],
+      "input": "SYNT_000002.1:c.11del",
+      "key": "92-149-GT-G",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B33",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000002.1",
+      "canonical": "SYNT_000002.1:c.11del",
+      "codes": [
+        "HGVS_NOT_3PRIME"
+      ],
+      "input": "SYNT_000002.1:c.6del",
+      "key": "92-149-GT-G",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B34",
+      "status": "VALID_NORMALIZED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000002.1",
+      "canonical": "SYNT_000002.1:c.70+3del",
+      "codes": [
+        "HGVS_NOT_3PRIME",
+        "HGVS_SHIFT_AT_EXON_EDGE"
+      ],
+      "input": "SYNT_000002.1:c.70del",
+      "key": "92-67-AC-A",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B35",
+      "status": "VALID_NORMALIZED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000002.1",
+      "canonical": "SYNT_000002.1:c.4T>C",
+      "codes": [],
+      "input": "SYNT_000002.1:c.4T>C",
+      "key": "92-157-A-G",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B36",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000002.1",
+      "canonical": "SYNT_000002.1:c.13dup",
+      "codes": [
+        "HGVS_INS_IS_DUP"
+      ],
+      "input": "SYNT_000002.1:c.12_13insA",
+      "key": "92-147-A-AT",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B37",
+      "status": "VALID_NORMALIZED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNM_000001.1",
+      "canonical": "SYNM_000001.1:m.8A>G",
+      "codes": [],
+      "input": "SYNM_000001.1:m.8A>G",
+      "key": "MT-8-A-G",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B38",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNM_000001.1",
+      "codes": [
+        "HGVS_REF_MISMATCH"
+      ],
+      "input": "SYNM_000001.1:m.8G>A",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B39",
+      "status": "INVALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNC_000001.1",
+      "canonical": "SYNC_000001.1:g.34C>T",
+      "codes": [],
+      "input": "SYNC_000001.1:g.34C>T",
+      "key": "91-34-C-T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B40",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "canonical": "91-34-C-T",
+      "codes": [],
+      "input": "91-34-C-T",
+      "key": "91-34-C-T",
+      "lane": "L",
+      "origin": "public",
+      "ref": "B41",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "canonical": "91-100-T-C",
+      "codes": [],
+      "input": "91-100-T-C",
+      "key": "91-100-T-C",
+      "lane": "L",
+      "origin": "public",
+      "ref": "B42",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-23T00:00:00Z",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "counts": {
+    "abstained_items": 6,
+    "alleles": 15,
+    "by_status": {
+      "INVALID": 9,
+      "NOT_AN_ALLELE": 3,
+      "OUT_OF_DOMAIN": 2,
+      "UNRESOLVED": 4,
+      "VALID": 15,
+      "VALID_ASSUMED": 1,
+      "VALID_NORMALIZED": 8
+    },
+    "in": 42,
+    "invalid": 9,
+    "keyed": 24,
+    "out_of_domain": 2
+  },
+  "excluded": [
+    {
+      "evidence": "HGVS_OUT_OF_DOMAIN",
+      "id": "B23",
+      "reason": "out_of_domain"
+    },
+    {
+      "evidence": "HGVS_OUT_OF_DOMAIN",
+      "id": "B24",
+      "reason": "out_of_domain"
+    }
+  ],
+  "graph_edges": [
+    {
+      "date": "2026-12-23",
+      "from": "B01",
+      "source": "3b",
+      "to": "91-34-C-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B03",
+      "source": "3b",
+      "to": "91-35-TA-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B04",
+      "source": "3b",
+      "to": "91-35-TA-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B05",
+      "source": "3b",
+      "to": "91-35-TA-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B06",
+      "source": "3b",
+      "to": "91-35-TA-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B07",
+      "source": "3b",
+      "to": "91-45-T-TCA",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B08",
+      "source": "3b",
+      "to": "91-45-T-TCA",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B09",
+      "source": "3b",
+      "to": "91-34-CT-AA",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B11",
+      "source": "3b",
+      "to": "91-28-C-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B12",
+      "source": "3b",
+      "to": "91-62-A-G",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B13",
+      "source": "3b",
+      "to": "91-90-G-A",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B14",
+      "source": "3b",
+      "to": "91-163-G-A",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B15",
+      "source": "3b",
+      "to": "91-34-C-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B31",
+      "source": "3b",
+      "to": "91-87-TG-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B32",
+      "source": "3b",
+      "to": "91-87-TG-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B33",
+      "source": "3b",
+      "to": "92-149-GT-G",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B34",
+      "source": "3b",
+      "to": "92-149-GT-G",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B35",
+      "source": "3b",
+      "to": "92-67-AC-A",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B36",
+      "source": "3b",
+      "to": "92-157-A-G",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B37",
+      "source": "3b",
+      "to": "92-147-A-AT",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B38",
+      "source": "3b",
+      "to": "MT-8-A-G",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B40",
+      "source": "3b",
+      "to": "91-34-C-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B41",
+      "source": "3b",
+      "to": "91-34-C-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "B42",
+      "source": "3b",
+      "to": "91-100-T-C",
+      "type": "same_allele"
+    }
+  ],
+  "label": "SYNTHETIC: invented genes, transcripts, counts and panels; no real person, sample or file. Added by the demo after the run (not part of output_digest).",
+  "notice": "Research use only. Not a diagnosis, not clinical advice.",
+  "resources": [
+    {
+      "endpoint": "local",
+      "name": "genoarch_annotate.hgvs3b",
+      "released": "2026-12-23",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "version": "0.1.0"
+    },
+    {
+      "endpoint": "local",
+      "name": "pinned transcript set",
+      "released": "2026-12-23",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "version": "SYN1"
+    }
+  ],
+  "risk_ledger": {
+    "guarantee": "none",
+    "stage": "3b"
+  },
+  "synthetic": true,
+  "verdict": "partial"
+}

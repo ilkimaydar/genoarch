@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-release-gate"
+version = "0.1.0"
+description = "Genoarch release gate leftovers (SL10 tasks 1, 2, 3, 5, 6, 8, 10, 13): approvals, T3 replay wiring, release notes, leakage overlap library, model registry, Phase B targets (research use only)"
+requires-python = ">=3.10"
+# the sibling packages are in this repository (packages/); conftest.py puts them on the path for the tests
+dependencies = ["pydantic>=2.5", "genoarch-schema>=0.1.0", "genoarch-dag>=0.1.0", "genoarch-qa>=0.1.0", "genoarch-resources>=0.1.0"]
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8", "hypothesis>=6"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_release_gate*"]

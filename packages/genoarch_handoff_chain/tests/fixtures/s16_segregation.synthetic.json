@@ -1,0 +1,16 @@
+{
+ "segregation": {
+  "criterion": "PP1",
+  "human_confirmation_required": true,
+  "model": {
+   "mode": "AD"
+  },
+  "points": 3.2,
+  "pp4_coupled": true,
+  "ruleset": "clingen-2024",
+  "status": "OK",
+  "strength_jarvik2016_single_family": "Supporting",
+  "strength_tavtigian": "Moderate"
+ },
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}

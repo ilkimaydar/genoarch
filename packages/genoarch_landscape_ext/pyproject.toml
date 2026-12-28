@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-landscape-ext"
+version = "0.1.0"
+description = "Genoarch Step 21 (S21) leftovers: Orphadata and designation-export ingest, treatable-seed checks, hard stop, ClinVar gene lists through the connectors, query audit (research use only)"
+requires-python = ">=3.10"
+# Imported from this repository (not on PyPI): genoarch-landscape (the R12 package), genoarch-connectors, genoarch-schema, genoarch-prov and genoarch-dag (through genoarch-landscape).
+# conftest.py puts them on the path for the tests; elsewhere they must be installed or on the path.
+dependencies = ["pydantic>=2.5"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_landscape_ext*"]

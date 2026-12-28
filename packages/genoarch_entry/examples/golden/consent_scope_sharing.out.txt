@@ -1,0 +1,11 @@
+SYNTHETIC consent event ce_synth03 (scope_changed) by human_admin
+record version 3 -> 4, status active -> active
+receipts 3
+  cgr marked done audit_seq 1
+  export_prepared blocked done audit_seq 2
+  export_sent marked done audit_seq 3
+sent export state user_says_sent, consent_void True, recipient_notice_due True
+use run allow_with_conditions None, use export deny GOV_SHARING_LEVEL
+as-of replay possible
+Automated notice: a consent change (use limits narrowed) was recorded for one of your cases on 2026-12-23. 2 items were stopped, marked or queued for deletion. Nothing was sent to anyone else. 1 export(s) were already sent and cannot be recalled by the platform; the export list marks them. Whether you withdrew them from the recipient is for you to record.
+audit rows 3, chain problems 0

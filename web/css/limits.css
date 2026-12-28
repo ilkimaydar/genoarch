@@ -1,0 +1,95 @@
+/* Genoarch limits and unknowns view, release R2 preview (IMP78, SX3 row 17f, tasks SX3-14 and SX3-11). Own colour tokens so the contrast test can read every pair; no
+   animation; every state is a printed word that also differs by border style, so no state rests on colour. Measured pairs are listed in tests/core/test_limits_static.py
+   (WCAG 2.x: at least 4.5:1 for text, 3:1 for borders and the focus ring). The print rules at the end keep the notice on every printed page and print a draft as a
+   draft. Reflow: no fixed widths, text in rem, a line length of about 70 characters, tables scroll inside their own region. */
+.lv-page {
+  --lv-bg: #ffffff;
+  --lv-surface: #f6f7f8;
+  --lv-ink: #14171a;
+  --lv-ink-2: #4a5159;
+  --lv-ink-3: #5f666f;
+  --lv-rule: #d9dde1;
+  --lv-rule-strong: #737b84;
+  --lv-accent: #1f4e79;
+  --lv-accent-tint: #e8eef5;
+  --lv-warn: #8a4b00;
+  --lv-warn-tint: #fbf1e3;
+}
+
+.lv-page main { max-width: 52rem; }
+.lv-page h1 { margin: 0 0 8px; }
+.lv-page h2 { margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--lv-rule); font-size: 1.1875rem; }
+.lv-page p { margin: 6px 0; max-width: 46rem; }
+.lv-page .meta, .lv-meta { color: var(--lv-ink-2); }
+.lv-page label { color: var(--lv-ink); font-weight: 600; }
+
+.lv-ruo { padding: 8px 12px; border-left: 4px solid var(--lv-accent); background: var(--lv-accent-tint); color: var(--lv-ink); font-weight: 500; }
+.lv-banner { padding: 8px 12px; border: 1px solid var(--lv-warn); border-left-width: 6px; background: var(--lv-warn-tint); color: var(--lv-ink); }
+.lv-audience { color: var(--lv-ink); font-weight: 600; }
+.lv-source { color: var(--lv-ink); font-weight: 600; }
+.lv-mono { font-family: var(--mono); font-size: 0.8125rem; overflow-wrap: anywhere; color: var(--lv-ink); }
+
+.lv-controls { margin: 16px 0; padding: 8px 12px; border: 1px solid var(--lv-rule-strong); background: var(--lv-surface); color: var(--lv-ink); }
+.lv-controls h2 { margin-top: 0; }
+.lv-btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.lv-help { margin: 4px 0 12px; padding-left: 20px; color: var(--lv-ink-2); }
+.lv-help li { margin: 2px 0; }
+.lv-btn { min-height: 28px; min-width: 28px; padding: 4px 12px; font: inherit; color: var(--lv-accent); background: var(--lv-bg); border: 1px solid var(--lv-accent); border-radius: 2px; cursor: pointer; }
+.lv-btn:hover { background: var(--lv-accent-tint); }
+.lv-btn[aria-pressed="true"] { border: 3px double var(--lv-accent); background: var(--lv-accent-tint); font-weight: 700; }
+.lv-page input[type="file"] { max-width: 100%; min-height: 28px; padding: 2px; font: inherit; color: var(--lv-ink); }
+.lv-page :focus-visible { outline: 2px solid var(--lv-accent); outline-offset: 2px; }
+
+.lv-checksbox { margin: 16px 0; }
+.lv-checks, .lv-problems { margin: 6px 0; padding-left: 20px; }
+.lv-checks { list-style: none; padding-left: 0; }
+.lv-checks li, .lv-problems li { margin: 6px 0; color: var(--lv-ink); }
+
+/* state words: the word is always printed; the border style differs too (solid, dashed, double) */
+.lv-tag { display: inline-block; padding: 0 6px; border: 1px solid var(--lv-rule-strong); border-radius: 2px; background: var(--lv-surface); color: var(--lv-ink); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; }
+.lv-tag[data-state="pass"] { border: 1px solid var(--lv-accent); background: var(--lv-accent-tint); color: var(--lv-accent); }
+.lv-tag[data-state="note"] { border: 1px dashed var(--lv-warn); background: var(--lv-warn-tint); color: var(--lv-warn); }
+.lv-tag[data-state="fail"] { border: 3px double var(--lv-warn); background: var(--lv-warn-tint); color: var(--lv-warn); }
+
+/* the limits page itself */
+.lv-article { margin: 16px 0; padding: 4px 0; }
+.lv-article:focus-visible, .lv-abstain h2:focus-visible, .lv-refusal h2:focus-visible { outline-offset: 4px; }
+.lv-draft { margin: 8px 0 16px; padding: 8px 12px; border: 3px double var(--lv-warn); background: var(--lv-warn-tint); color: var(--lv-ink); font-weight: 700; }
+.lv-section { margin-top: 8px; }
+.lv-items { margin: 6px 0; padding-left: 0; list-style: none; }
+.lv-items li { margin: 8px 0; max-width: 46rem; color: var(--lv-ink); line-height: 1.5; }
+.lv-notice { margin: 24px 0 8px; padding: 8px 12px; border: 2px solid var(--lv-ink); background: var(--lv-surface); color: var(--lv-ink); }
+.lv-notice p { max-width: 46rem; }
+.lv-notice-first { font-weight: 700; }
+.lv-abstain, .lv-refusal { margin: 16px 0; padding: 8px 12px; border: 1px solid var(--lv-warn); border-left-width: 6px; background: var(--lv-warn-tint); color: var(--lv-ink); }
+.lv-abstain h2, .lv-refusal h2 { margin-top: 0; border-bottom: 0; color: var(--lv-warn); }
+
+.lv-scroll { overflow-x: auto; }
+.lv-table { width: 100%; min-width: 38rem; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.875rem; }
+.lv-table caption { text-align: left; padding: 4px 0; color: var(--lv-ink-2); }
+.lv-table th, .lv-table td { padding: 6px 8px; border-bottom: 1px solid var(--lv-rule); text-align: left; vertical-align: top; color: var(--lv-ink); overflow-wrap: break-word; min-width: 4.5rem; }
+.lv-table thead th { background: var(--lv-surface); }
+.lv-page .lv-groups p { max-width: 46rem; }
+.lv-page .meta a { display: inline-block; min-height: 24px; padding: 2px 0; }
+
+@media (max-width: 860px) {
+  .lv-btn, .lv-page input[type="file"] { min-height: 44px; min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .lv-page * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .lv-ruo, .lv-banner, .lv-notice, .lv-refusal, .lv-abstain, .lv-draft, .lv-tag, .lv-controls { border: 1px solid CanvasText; } }
+
+/* Print. The notice must be on every printed page. Two parts: the page margin box repeats the research-use-only line at the top of every page, and .lv-printhead sits at the
+   top of the first page in every browser (a browser without margin boxes prints the line on the first page only). The controls, the checks and the groups table are left
+   out. A draft page keeps its draft banner, so a page with a missing card cannot be printed without saying so. */
+.lv-printhead { display: none; }
+@media print {
+  @page { margin: 22mm 14mm 14mm; @top-center { content: "RESEARCH USE ONLY. Limits and unknowns page for research staff. Not for clinical use. Not a medical device. Not for diagnosis."; font-family: sans-serif; font-size: 8pt; font-weight: 700; color: CanvasText; vertical-align: bottom; padding-bottom: 3mm; } }
+  .lv-page { font-size: 11pt; }
+  .lv-page .skip, .lv-page .nav, .lv-controls, .lv-checksbox, .lv-groups, .lv-btn, #lv-live, .lv-page .footer .meta, .lv-page noscript, .lv-page .masthead, .lv-page .meta { display: none !important; }
+  .lv-page main { max-width: none; padding: 0; }
+  .lv-printhead { display: block; max-width: none; margin: 0 0 8px; padding: 0 0 4px; border-bottom: 1px solid var(--lv-ink); color: var(--lv-ink); font-size: 8.5pt; font-weight: 600; }
+  .lv-page a, .lv-page a:hover { color: inherit; text-decoration: none; }
+  .lv-items li, .lv-notice, .lv-draft { break-inside: avoid; }
+  .lv-page h2 { break-after: avoid; }
+  .lv-page h1 { font-size: 15pt; }
+}

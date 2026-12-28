@@ -1,0 +1,88 @@
+{
+  "$comment": "Written for JSON Schema draft 2020-12. No $schema URL is kept here because the package scan refuses URL-shaped text: pass Draft202012Validator explicitly.",
+  "title": "S20Input",
+  "description": "The S20 input record (S20 section 2) as the package reads it. Written from S20Input.from_dict; tests/test_json_schemas.py pins the lists and patterns below to the code constants and checks that every input from_dict refuses for a rule this schema can state is refused here too. Not expressible in this schema and still checked by from_dict: an identifier-shaped case_id or citation, and file names that repeat. File contents are not part of the record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "build", "files"],
+  "properties": {
+    "case_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{1,63}$"},
+    "as_of": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "build": {"enum": ["GRCh38", "GRCh37"]},
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "name"],
+        "properties": {
+          "kind": {"enum": ["sv_vcf", "cnv_bed", "cnv_vcf", "eh_json", "eh_vcf", "strling", "annotsv_tsv", "svanna_out"]},
+          "name": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "sex": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "declared": {"type": ["string", "null"]},
+        "inferred": {"type": ["string", "null"]},
+        "state": {"type": "string"}
+      }
+    },
+    "pedigree": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "proband": {"type": "string", "minLength": 1},
+        "father": {"type": "string", "minLength": 1},
+        "mother": {"type": "string", "minLength": 1}
+      }
+    },
+    "phenotype": {
+      "type": ["array", "null"],
+      "items": {"type": "string", "pattern": "^HP:[0-9]{7}$"}
+    },
+    "gene_posteriors": {
+      "type": ["object", "null"],
+      "propertyNames": {"pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$"},
+      "additionalProperties": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}
+    },
+    "small_variant_models": {
+      "type": ["object", "null"],
+      "additionalProperties": {"type": "array"}
+    },
+    "user_evidence": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["event", "code", "points", "citation"],
+        "properties": {
+          "event": {"type": "string", "pattern": "^sv-(?:[0-9]{1,2}|X|Y|MT)-[0-9]+-[0-9]+-[A-Z]{3}$"},
+          "code": {"enum": ["4A-4C", "4D", "4E", "4F-4H", "4I", "4J", "4K", "4L", "4M", "4N", "5A", "5B", "5C", "5D", "5E", "5F", "5G", "5H"]},
+          "points": {"type": "integer"},
+          "citation": {"type": "string", "pattern": "\\S", "maxLength": 300}
+        }
+      }
+    },
+    "params": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "pass_only": {"type": "boolean"},
+        "overlap_min": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "ruleset": {"const": "clingen_cnv2020"}
+      }
+    },
+    "caller_names": {
+      "type": ["object", "null"],
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "decisions": {
+      "type": ["object", "null"],
+      "additionalProperties": {"type": "string", "minLength": 1}
+    }
+  }
+}

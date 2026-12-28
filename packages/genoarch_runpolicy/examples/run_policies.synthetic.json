@@ -1,0 +1,241 @@
+{
+  "example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+  "note": "F6a. Invented policies, calibration set sizes and snapshot dates. Stage bindings follow the rule in SX1 section 4.3: only stages that carry a calibrated gate take a preset; every other stage reports 'budget not applicable'.",
+  "policies": {
+    "P1": {
+      "policy_name": "baseline",
+      "alpha": "0.10",
+      "asof": {
+        "knowledge_asof": "2024-06-01",
+        "rule": "on_or_before",
+        "resources": [
+          {
+            "resource_id": "HPO",
+            "required": true
+          },
+          {
+            "resource_id": "GENCC",
+            "required": false,
+            "allow_approximate": true
+          }
+        ]
+      },
+      "exclude": {
+        "resource_ids": [
+          "RES_X"
+        ],
+        "licence_classes": [
+          "C"
+        ]
+      },
+      "carry_forward": true
+    },
+    "P1_renamed": {
+      "policy_name": "baseline renamed",
+      "alpha": "0.10",
+      "asof": {
+        "resources": [
+          {
+            "allow_approximate": true,
+            "required": false,
+            "resource_id": "GENCC"
+          },
+          {
+            "required": true,
+            "resource_id": "HPO"
+          }
+        ],
+        "rule": "on_or_before",
+        "knowledge_asof": "2024-06-01"
+      },
+      "exclude": {
+        "licence_classes": [
+          "C"
+        ],
+        "resource_ids": [
+          "RES_X"
+        ]
+      },
+      "carry_forward": true
+    },
+    "P2": {
+      "policy_name": "strict",
+      "alpha": "0.05",
+      "asof": {
+        "knowledge_asof": "2024-06-01",
+        "rule": "on_or_before",
+        "resources": [
+          {
+            "resource_id": "HPO",
+            "required": true
+          }
+        ]
+      },
+      "exclude": {
+        "resource_ids": [],
+        "licence_classes": [
+          "C"
+        ]
+      },
+      "carry_forward": true
+    },
+    "P3": {
+      "policy_name": "loose",
+      "alpha": "0.20",
+      "asof": null,
+      "exclude": {
+        "resource_ids": [],
+        "licence_classes": []
+      },
+      "carry_forward": false
+    },
+    "P_default": {
+      "policy_name": "defaults",
+      "alpha": "stage_default",
+      "asof": null,
+      "exclude": {
+        "resource_ids": [],
+        "licence_classes": []
+      },
+      "carry_forward": false
+    },
+    "P_bad_alpha": {
+      "policy_name": "too tight",
+      "alpha": "0.01",
+      "asof": null,
+      "exclude": {
+        "resource_ids": [],
+        "licence_classes": []
+      },
+      "carry_forward": false
+    },
+    "P_no_snapshot": {
+      "policy_name": "needs gencc",
+      "alpha": "0.10",
+      "asof": {
+        "knowledge_asof": "2024-06-01",
+        "rule": "on_or_before",
+        "resources": [
+          {
+            "resource_id": "GENCC",
+            "required": true
+          }
+        ]
+      },
+      "exclude": {
+        "resource_ids": [],
+        "licence_classes": []
+      },
+      "carry_forward": false
+    },
+    "P_no_history": {
+      "policy_name": "needs undated",
+      "alpha": "0.10",
+      "asof": {
+        "knowledge_asof": "2024-06-01",
+        "rule": "on_or_before",
+        "resources": [
+          {
+            "resource_id": "NOHIST",
+            "required": true
+          }
+        ]
+      },
+      "exclude": {
+        "resource_ids": [],
+        "licence_classes": []
+      },
+      "carry_forward": false
+    }
+  },
+  "calibration_sets": {
+    "S01": {
+      "text|n4-6|mid": 140,
+      "text|n1-3|low": 12,
+      "text|n7p|high": 40
+    },
+    "S05": {
+      "all": 60
+    }
+  },
+  "bindings": {
+    "S01": {
+      "field": "alpha",
+      "kind": "conformal",
+      "supported": "any_above_floor"
+    },
+    "S05": {
+      "field": "alpha",
+      "kind": "ltt_grid",
+      "supported": [
+        "0.10",
+        "0.20"
+      ]
+    },
+    "S09": {
+      "kind": "none"
+    },
+    "S11": {
+      "kind": "none"
+    },
+    "S14": {
+      "kind": "none"
+    }
+  },
+  "held_snapshots": {
+    "HPO": [
+      "2024-01-01",
+      "2025-03-01",
+      "2026-09-01"
+    ],
+    "GENCC": [
+      "2025-09-01"
+    ],
+    "NOHIST": []
+  },
+  "stage_needs": {
+    "S01": [
+      "HPO"
+    ],
+    "S05": [
+      "HPO",
+      "GENCC"
+    ],
+    "S11": [
+      "RES_X"
+    ]
+  },
+  "run_plan": [
+    {
+      "case_id": "case_synth00003",
+      "spec": "aaaaaaaaaaaa",
+      "policy": "P1"
+    },
+    {
+      "case_id": "case_synth00003",
+      "spec": "aaaaaaaaaaaa",
+      "policy": "P1_renamed"
+    },
+    {
+      "case_id": "case_synth00003",
+      "spec": "aaaaaaaaaaaa",
+      "policy": "P2"
+    },
+    {
+      "case_id": "case_synth00003",
+      "spec": "aaaaaaaaaaaa",
+      "policy": "P3"
+    },
+    {
+      "case_id": "case_synth00003",
+      "spec": "bbbbbbbbbbbb",
+      "policy": "P1"
+    },
+    {
+      "case_id": "case_synth00003",
+      "spec": "bbbbbbbbbbbb",
+      "policy": "P_default"
+    }
+  ],
+  "note_run_plan": "Six synthetic runs on one case: a rename does not count as a new setting; a new case version restarts the per-version count but not the per-case count."
+}

@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Validate the SYNTHETIC S14 example against both schemas, recompute direction splitting, ordering, headlines
+and the schema's kind rules from s14_rules.py, lint every user-facing string, and confirm that deliberately
+broken outputs are rejected.  Needs the jsonschema package.  Run:  python3 -I validate_examples.py"""
+import copy, json, os, sys
+here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, here)
+from jsonschema import Draft202012Validator as V
+import s14_rules as R
+
+load = lambda n: json.load(open(os.path.join(here, n)))
+ex, sin, sout = load("S14_worked_example.synthetic.json"), load("s14_input.schema.json"), load("s14_output.schema.json")
+vin, vout = V(sin), V(sout)
+fails = 0
+def check(ok, msg):
+    global fails
+    print(("PASS " if ok else "FAIL ") + msg)
+    fails += 0 if ok else 1
+
+errs = list(vin.iter_errors(ex["input"]))
+check(not errs, f"input valid {[e.message[:80] for e in errs][:2]}")
+
+# 1. the schema's per-kind rules are the same table the engine uses
+rules = {}
+for r in sout["$defs"]["flag"]["allOf"]:
+    kc = r["if"]["properties"].get("kind", {}).get("const")
+    if kc:
+        rules.setdefault(kc, {}).update(r["then"].get("properties", {}))
+same = all(rules[k]["evidence_level"]["const"] == lvl and (rules[k].get("applies_to", {}).get("const") == d if d else "applies_to" not in rules[k]) for k, (lvl, d) in R.KINDS.items())
+check(same and set(rules) == set(R.KINDS), "schema kind rules equal s14_rules.KINDS")
+
+def strings(o):
+    yield o["notice"]; yield o["summary"]["headline"]
+    if "direction_note" in o: yield o["direction_note"]
+    for f in o["flags"]:
+        yield f["statement"]
+        if "text" in f["severity"]: yield f["severity"]["text"]
+    for c in o["coverage"]:
+        for k in ("reason", "message"):
+            if k in c: yield c[k]
+    for c in o.get("context_panel", []): yield c["statement"]
+
+for case in ex["cases"]:
+    o, cands = case["output"], case["candidates"]
+    name = o["subject"]["name"]
+    errs = list(vout.iter_errors(o))
+    check(not errs, f"output {name} valid {[e.message[:80] for e in errs][:2]}")
+    keep, na = R.split_by_direction(cands, o["subject"]["direction"])
+    check(R.order_flags(keep) == o["flags"] and na == o["not_applicable_flags"], f"{name}: direction split and ordering recomputed")
+    a = sum(c["status"] == "ASSESSED" for c in o["coverage"])
+    by = {}
+    for f in o["flags"]: by[f["evidence_level"]] = by.get(f["evidence_level"], 0) + 1
+    check(o["summary"]["headline"] == R.headline(len(o["flags"]), by, a, len(o["coverage"]), name) and o["summary"]["by_level"] == by, f"{name}: headline equals template")
+    check(o["notice"] == R.NOTICE, f"{name}: fixed notice present")
+    check(all(not R.lint(s) for s in strings(o)), f"{name}: every user-facing string passes the never-imply lint")
+    check(all(c["message"] == R.GAP.format(source=c["source"], reason=c["reason"]) for c in o["coverage"] if "message" in c), f"{name}: gap messages equal template")
+    check(not any(f["licence_class"] == "C" for f in o["flags"]), f"{name}: no class C row in flags")
+
+# 2. engine behaviour on direction
+c1 = ex["cases"][0]["candidates"]
+k, n = R.split_by_direction(c1, "increase")
+check({f["kind"] for f in n} >= {"lof_constraint", "haploinsufficiency", "ko_phenotype"} and "triplosensitivity" in {f["kind"] for f in k}, "direction increase moves loss-of-function flags to not_applicable, keeps triplosensitivity")
+k, n = R.split_by_direction(c1, "undetermined")
+check(len(k) == len(c1) and not n, "direction undetermined drops nothing")
+check(R.ot_direction("Inhibition/Decrease/Downregulation") == "decrease" and R.ot_direction("something unseen") == "direction_unknown", "Open Targets direction strings map; unseen strings map to direction_unknown")
+
+# 3. broken outputs must be rejected
+good = ex["cases"][0]["output"]; comp = ex["cases"][1]["output"]
+def schema_rejects(base, fn):
+    o = copy.deepcopy(base); fn(o); return not vout.is_valid(o)
+cases = {
+ "status ABSTAINED": (good, lambda o: o.update(status="ABSTAINED")),
+ "abstentions key present": (good, lambda o: o.update(abstentions=[])),
+ "alpha_spent set": (good, lambda o: o["risk_ledger"].update(alpha_spent=0.1)),
+ "guarantee claimed": (good, lambda o: o["risk_ledger"].update(guarantee="class_conditional")),
+ "score field on a flag": (good, lambda o: o["flags"][0].update(score=0.7)),
+ "probability field on a flag": (good, lambda o: o["flags"][0].update(probability=0.2)),
+ "incidence field on a flag": (comp, lambda o: o["flags"][3].update(incidence=0.01)),
+ "LoF constraint applied to increase": (good, lambda o: o["flags"][0].update(applies_to="increase")),
+ "triplosensitivity applied to decrease": (good, lambda o: o["flags"].append({**ex["cases"][0]["candidates"][5], "applies_to": "decrease"})),
+ "class C row in flags": (good, lambda o: o["flags"][0].update(licence_class="C")),
+ "flag without pin": (good, lambda o: o["flags"][0].pop("pin")),
+ "class D flag persisted": (good, lambda o: o["flags"][4].update(persist=True)),
+ "FAERS flag without counts": (comp, lambda o: o["flags"][3].pop("counts")),
+ "boxed warning at EV3": (comp, lambda o: o["flags"][0].update(evidence_level="EV3")),
+ "ASSESSED coverage without pin": (good, lambda o: o["coverage"][0].pop("pin")),
+ "gap without reason": (good, lambda o: o["coverage"][3].pop("reason")),
+ "share-alike panel not quarantined": (good, lambda o: o.update(share_alike_panel={"licence_class": "C", "excluded_from_verdict": False})),
+ "no coverage block": (good, lambda o: o.update(coverage=[])),
+}
+rej = {k: schema_rejects(b, f) for k, (b, f) in cases.items()}
+for k, v in rej.items(): check(v, f"schema rejects: {k}")
+text_bad = {
+ "headline says safe": "GENE_D is safe to pursue.", "incidence wording": "The incidence of liver injury is 4 per 1,000 patients.",
+ "no risk wording": "No risk was found for this compound.", "advice wording": "Monitor liver enzymes; the patient should avoid it.",
+ "probability wording": "Probability of harm is 0.2.",
+}
+for k, s in text_bad.items(): check(bool(R.lint(s)), f"lint rejects: {k}")
+by_count = sorted(comp["flags"], key=lambda f: -f.get("counts", {}).get("reports", 0))
+check(by_count != comp["flags"], "ordering by FAERS counts differs from the required order (so a count-ordered output is detectable)")
+print("\nALL CHECKS PASSED" if not fails else f"\n{fails} CHECK(S) FAILED")
+sys.exit(1 if fails else 0)

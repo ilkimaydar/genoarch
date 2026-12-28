@@ -1,0 +1,1142 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "s14_output.schema.json",
+ "title": "S14 safety and liability screen: output for one subject (SYNTHETIC examples only in this folder)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "case_id",
+  "subject",
+  "status",
+  "knowledge_asof",
+  "notice",
+  "summary",
+  "flags",
+  "not_applicable_flags",
+  "coverage",
+  "resources",
+  "risk_ledger",
+  "handoff"
+ ],
+ "properties": {
+  "case_id": {
+   "type": "string"
+  },
+  "subject": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "name",
+    "direction"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "target",
+      "compound"
+     ]
+    },
+    "name": {
+     "type": "string"
+    },
+    "gene": {
+     "type": "object"
+    },
+    "compound": {
+     "type": "object"
+    },
+    "direction": {
+     "enum": [
+      "increase",
+      "decrease",
+      "undetermined",
+      "not_applicable"
+     ]
+    }
+   }
+  },
+  "as_of": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "knowledge_asof": {
+   "enum": [
+    "full",
+    "partial",
+    "not_reproducible"
+   ]
+  },
+  "status": {
+   "const": "COMPLETED",
+   "description": "S14 never abstains: no ABSTAINED status and no abstentions key."
+  },
+  "notice": {
+   "type": "string"
+  },
+  "direction_note": {
+   "type": "string"
+  },
+  "summary": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "n_flags",
+    "by_level",
+    "sources_assessed",
+    "sources_total",
+    "headline"
+   ],
+   "properties": {
+    "n_flags": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "by_level": {
+     "type": "object",
+     "propertyNames": {
+      "enum": [
+       "EV1",
+       "EV2",
+       "EV3",
+       "EV4",
+       "EV5"
+      ]
+     },
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "sources_assessed": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "sources_total": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "headline": {
+     "type": "string"
+    }
+   }
+  },
+  "flags": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/flag"
+   }
+  },
+  "not_applicable_flags": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "kind",
+     "applies_to",
+     "subject_direction",
+     "reason"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "applies_to": {
+      "type": "string"
+     },
+     "subject_direction": {
+      "type": "string"
+     },
+     "reason": {
+      "const": "direction_mismatch"
+     }
+    }
+   }
+  },
+  "coverage": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/coverage"
+   }
+  },
+  "context_panel": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "ref",
+     "doi",
+     "statement",
+     "kind"
+    ],
+    "properties": {
+     "ref": {
+      "type": "string"
+     },
+     "doi": {
+      "type": "string"
+     },
+     "statement": {
+      "type": "string"
+     },
+     "kind": {
+      "const": "population_base_rate"
+     }
+    }
+   }
+  },
+  "regulatory_refs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "url",
+     "read_on"
+    ]
+   }
+  },
+  "share_alike_panel": {
+   "type": "object",
+   "required": [
+    "licence_class",
+    "excluded_from_verdict"
+   ],
+   "properties": {
+    "licence_class": {
+     "const": "C"
+    },
+    "excluded_from_verdict": {
+     "const": true
+    }
+   }
+  },
+  "resources": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/resource"
+   }
+  },
+  "risk_ledger": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "stage",
+    "guarantee",
+    "alpha_spent"
+   ],
+   "properties": {
+    "stage": {
+     "const": "S14"
+    },
+    "guarantee": {
+     "const": "none"
+    },
+    "alpha_spent": {
+     "type": "null",
+     "description": "null: no coverage guarantee, so the cascade does not count this stage toward end-to-end risk."
+    }
+   }
+  },
+  "handoff": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "s15"
+   ],
+   "properties": {
+    "s15": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "flag_ids",
+      "coverage_gaps"
+     ],
+     "properties": {
+      "flag_ids": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "coverage_gaps": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "graph_edges": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  }
+ },
+ "$defs": {
+  "flag": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "One flag from one source record. No score, probability, rate or rank field exists, by design.",
+   "required": [
+    "id",
+    "scope",
+    "kind",
+    "evidence_level",
+    "applies_to",
+    "statement",
+    "source",
+    "pin",
+    "as_of_date",
+    "licence_class",
+    "persist",
+    "severity"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^F[0-9]{2,3}$"
+    },
+    "scope": {
+     "enum": [
+      "target",
+      "compound",
+      "class"
+     ]
+    },
+    "kind": {
+     "enum": [
+      "label_boxed",
+      "label_contraindication",
+      "label_change",
+      "rems_submission",
+      "withdrawal",
+      "trial_stop_safety",
+      "trial_serious_events",
+      "lof_constraint",
+      "haploinsufficiency",
+      "human_lof_disease",
+      "triplosensitivity",
+      "human_gof_disease",
+      "phewas_locus",
+      "mendelian_randomisation",
+      "faers_signal",
+      "essentiality",
+      "ko_phenotype",
+      "ot_safety_event",
+      "expression_vital",
+      "in_vitro_liability",
+      "class_prior"
+     ]
+    },
+    "evidence_level": {
+     "enum": [
+      "EV1",
+      "EV2",
+      "EV3",
+      "EV4",
+      "EV5"
+     ],
+     "description": "Function of kind (s14_rules.KINDS). Orders provenance, not harm."
+    },
+    "applies_to": {
+     "enum": [
+      "increase",
+      "decrease",
+      "both",
+      "direction_unknown"
+     ]
+    },
+    "statement": {
+     "type": "string",
+     "maxLength": 300
+    },
+    "organ": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "uberon": {
+       "type": "string"
+      },
+      "hpo": {
+       "type": "string"
+      },
+      "mp": {
+       "type": "string"
+      },
+      "meddra_pt": {
+       "type": "string"
+      }
+     }
+    },
+    "source": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "name"
+     ],
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "datasource": {
+       "type": "string"
+      },
+      "record_id": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      }
+     }
+    },
+    "pin": {
+     "type": "string",
+     "minLength": 1
+    },
+    "as_of_date": {
+     "type": "string",
+     "description": "Date of the underlying record or release, not the retrieval date."
+    },
+    "licence_class": {
+     "enum": [
+      "A",
+      "B",
+      "D"
+     ],
+     "description": "Class C rows live only in share_alike_panel."
+    },
+    "persist": {
+     "type": "boolean"
+    },
+    "severity": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "basis"
+     ],
+     "properties": {
+      "basis": {
+       "enum": [
+        "source_stated",
+        "not_graded"
+       ]
+      },
+      "text": {
+       "type": "string",
+       "maxLength": 120
+      }
+     }
+    },
+    "counts": {
+     "type": "object",
+     "description": "Raw counts exactly as the source gives them; never rates.",
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    "join": {
+     "enum": [
+      "exact_id",
+      "name_only"
+     ]
+    },
+    "same_as": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "regulatory_ref": {
+     "type": "string"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "label_boxed"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV1"
+       },
+       "scope": {
+        "const": "compound"
+       },
+       "applies_to": {
+        "const": "both"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "label_contraindication"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV1"
+       },
+       "scope": {
+        "const": "compound"
+       },
+       "applies_to": {
+        "const": "both"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "label_change"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV1"
+       },
+       "scope": {
+        "const": "compound"
+       },
+       "applies_to": {
+        "const": "both"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "rems_submission"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV1"
+       },
+       "scope": {
+        "const": "compound"
+       },
+       "applies_to": {
+        "const": "both"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "withdrawal"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV1"
+       },
+       "scope": {
+        "const": "compound"
+       },
+       "applies_to": {
+        "const": "both"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "trial_stop_safety"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV2"
+       },
+       "scope": {
+        "const": "compound"
+       },
+       "applies_to": {
+        "const": "both"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "trial_serious_events"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV2"
+       },
+       "scope": {
+        "const": "compound"
+       },
+       "applies_to": {
+        "const": "both"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "lof_constraint"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV3"
+       },
+       "scope": {
+        "const": "target"
+       },
+       "applies_to": {
+        "const": "decrease"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "haploinsufficiency"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV3"
+       },
+       "scope": {
+        "const": "target"
+       },
+       "applies_to": {
+        "const": "decrease"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "human_lof_disease"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV3"
+       },
+       "scope": {
+        "const": "target"
+       },
+       "applies_to": {
+        "const": "decrease"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "triplosensitivity"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV3"
+       },
+       "scope": {
+        "const": "target"
+       },
+       "applies_to": {
+        "const": "increase"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "human_gof_disease"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV3"
+       },
+       "scope": {
+        "const": "target"
+       },
+       "applies_to": {
+        "const": "increase"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "phewas_locus"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV3"
+       },
+       "scope": {
+        "const": "target"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "mendelian_randomisation"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV3"
+       },
+       "scope": {
+        "const": "target"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "faers_signal"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV4"
+       },
+       "scope": {
+        "const": "compound"
+       },
+       "applies_to": {
+        "const": "both"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "essentiality"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV5"
+       },
+       "scope": {
+        "const": "target"
+       },
+       "applies_to": {
+        "const": "decrease"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "ko_phenotype"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV5"
+       },
+       "scope": {
+        "const": "target"
+       },
+       "applies_to": {
+        "const": "decrease"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "ot_safety_event"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV5"
+       },
+       "scope": {
+        "const": "target"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "expression_vital"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV5"
+       },
+       "scope": {
+        "const": "target"
+       },
+       "applies_to": {
+        "const": "both"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "in_vitro_liability"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV5"
+       },
+       "scope": {
+        "const": "compound"
+       },
+       "applies_to": {
+        "const": "both"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "class_prior"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "evidence_level": {
+        "const": "EV5"
+       },
+       "scope": {
+        "const": "class"
+       },
+       "applies_to": {
+        "const": "both"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "licence_class": {
+        "const": "D"
+       }
+      },
+      "required": [
+       "licence_class"
+      ]
+     },
+     "then": {
+      "properties": {
+       "persist": {
+        "const": false
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "faers_signal"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "counts"
+      ]
+     }
+    }
+   ]
+  },
+  "coverage": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "source",
+    "status"
+   ],
+   "properties": {
+    "source": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "ASSESSED",
+      "NOT_ASSESSABLE",
+      "NOT_ASSESSED_LICENCE",
+      "NOT_ASSESSED_ERROR",
+      "CONFLICT",
+      "NOT_APPLICABLE"
+     ]
+    },
+    "n_rows": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "pin": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "message": {
+     "type": "string"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "status": {
+        "const": "ASSESSED"
+       }
+      },
+      "required": [
+       "status"
+      ]
+     },
+     "then": {
+      "required": [
+       "pin",
+       "n_rows"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "status": {
+        "enum": [
+         "NOT_ASSESSABLE",
+         "NOT_ASSESSED_LICENCE",
+         "NOT_ASSESSED_ERROR",
+         "CONFLICT",
+         "NOT_APPLICABLE"
+        ]
+       }
+      },
+      "required": [
+       "status"
+      ]
+     },
+     "then": {
+      "required": [
+       "reason",
+       "message"
+      ]
+     }
+    }
+   ]
+  },
+  "resource": {
+   "type": "object",
+   "required": [
+    "name",
+    "version",
+    "retrieved_utc",
+    "licence_class"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "released": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "endpoint": {
+     "type": "string"
+    },
+    "retrieved_utc": {
+     "type": "string"
+    },
+    "licence_class": {
+     "enum": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    }
+   }
+  }
+ }
+}

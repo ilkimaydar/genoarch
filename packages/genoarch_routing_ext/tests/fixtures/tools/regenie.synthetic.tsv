@@ -1,0 +1,12 @@
+SYNTHETIC, not a real person
+# Placeholder layout for regenie: the real output format of the tool was not read (UNVERIFIED).
+gene	log10p	n_cases
+SYNTHG1	9	7
+SYNTHG2	2.39794	3
+SYNTHG3	0.69897	2
+SYNTHG4	0.30103	1
+SYNTHG5	1.52288	5
+SYNTHG6	0	0
+BAD GENE	0.1	1
+SYNTHG7	-3	2
+SYNTHG1	0.01	9

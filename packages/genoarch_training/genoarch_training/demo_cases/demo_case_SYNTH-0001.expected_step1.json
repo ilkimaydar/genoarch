@@ -1,0 +1,80 @@
+{
+  "_label": "ENGINE OUTPUT on the SYNTHETIC case SYNTH-0001 (not a person). Stored as the expectation for tutorial replay. Values are rounded; the engine lists its top 20 diseases. Research use only.",
+  "case_id": "SYNTH-0001",
+  "spec_hash": "sha256:335f8176ea77aced51e385bbb0b3ac7c203370ec55a221f0fa4a7aa3c75f1e7e",
+  "engine": "genoarch-engine 0.1.0",
+  "index": {
+    "hpo_release": "2026-09-01",
+    "annotation_release": "2026-09-02"
+  },
+  "settings": {
+    "mode": "blended",
+    "universe": "all",
+    "alpha": 0.05,
+    "null_samples": 100,
+    "calibrated": true
+  },
+  "top5": [
+    {
+      "rank": 1,
+      "id": "ORPHA:284984",
+      "name": "Aneurysm-osteoarthritis syndrome",
+      "posterior": 0.1757
+    },
+    {
+      "rank": 2,
+      "id": "OMIM:613795",
+      "name": "Loeys-Dietz syndrome 3",
+      "posterior": 0.1645
+    },
+    {
+      "rank": 3,
+      "id": "ORPHA:558",
+      "name": "Marfan syndrome",
+      "posterior": 0.1566
+    },
+    {
+      "rank": 4,
+      "id": "OMIM:154700",
+      "name": "Marfan syndrome",
+      "posterior": 0.1098
+    },
+    {
+      "rank": 5,
+      "id": "ORPHA:230851",
+      "name": "Cardiac-valvular Ehlers-Danlos syndrome",
+      "posterior": 0.0855
+    }
+  ],
+  "source_disease_ranks_same_name_ids": {
+    "ORPHA:558": 3,
+    "OMIM:154700": 4
+  },
+  "uncertainty": {
+    "top1_posterior": 0.1757,
+    "top1_margin": 0.0111,
+    "open_world": {
+      "p_value": 0.0099,
+      "alpha": 0.05,
+      "samples": 100,
+      "abstain": false
+    }
+  },
+  "next_phenotypes_top3": [
+    {
+      "id": "HP:0002616",
+      "name": "Aortic root aneurysm",
+      "eig_bits": 0.534
+    },
+    {
+      "id": "HP:0004325",
+      "name": "Decreased body weight",
+      "eig_bits": 0.485
+    },
+    {
+      "id": "HP:0011645",
+      "name": "Dilatation of the sinus of Valsalva",
+      "eig_bits": 0.383
+    }
+  ]
+}

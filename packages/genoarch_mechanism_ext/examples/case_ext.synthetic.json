@@ -1,0 +1,383 @@
+{
+  "case_id": "SYN-EXT-01",
+  "knowledge_asof": "2026-12-23",
+  "s06": {
+    "abstentions": [
+      {
+        "code": "TISSUE_NOT_COVERED",
+        "message": "No tissue of the affected set is measured by a resource that counts absence for this stage, so no expression evidence can be given.",
+        "resolves_with": [
+          {
+            "action": "name the affected tissue so that a covered resource can be read",
+            "quantity": null
+          }
+        ]
+      },
+      {
+        "code": "LICENCE_GATE",
+        "message": "A module was withheld by the licence gate for this operator profile. Its row says which module and which licence rule applied.",
+        "resolves_with": [
+          {
+            "action": "use a permitted alternative module for this family",
+            "quantity": null
+          }
+        ]
+      }
+    ],
+    "cellguide": {
+      "pins": [
+        {
+          "published_at": "2026-06-01",
+          "snapshot": "SYNTH-SNAP-1"
+        }
+      ],
+      "snapshot": "SYNTH-SNAP-1"
+    },
+    "gene": {
+      "ensg": "ENSG_SYNTH_A",
+      "symbol": "GENE_A"
+    },
+    "gtex_dataset": "gtex_v8",
+    "gtex_date_record": {
+      "dataset_id": "gtex_v8",
+      "evidence_ref": "SYNTH-GTEX-DATE-NOTE",
+      "published_at": "2020-01-01",
+      "recorded_by_role": "reviewer",
+      "recorded_on": "2026-12-24"
+    },
+    "mapping": {
+      "organ_rows": {
+        "HP:9990001": {
+          "row_review": "UNREVIEWED_DRAFT",
+          "term": {
+            "cell_types": [
+              "SYNTH:CELL_A"
+            ],
+            "organ_system": "nervous_system",
+            "uberon": [
+              "SYNTH:ORGAN_A"
+            ]
+          }
+        },
+        "HP:9990002": {
+          "row_review": "UNREVIEWED_DRAFT",
+          "term": {
+            "cell_types": [
+              "SYNTH:CELL_B"
+            ],
+            "organ_system": "nervous_system",
+            "uberon": [
+              "SYNTH:ORGAN_A",
+              "SYNTH:ORGAN_B"
+            ]
+          }
+        }
+      },
+      "parents": {
+        "HP:9990003": [
+          "HP:9990002"
+        ]
+      }
+    },
+    "operator_profile": "non_commercial_org",
+    "phenotype": {
+      "onset": [
+        "HP:9990010"
+      ],
+      "present": [
+        "HP:9990001",
+        "HP:9990002",
+        "HP:9990003"
+      ]
+    },
+    "splicing": {
+      "mane": {
+        "GENE_A": {
+          "chrom": "5",
+          "exons": [
+            [
+              500000001,
+              500000500
+            ],
+            [
+              500001001,
+              500001500
+            ],
+            [
+              500002001,
+              500002500
+            ]
+          ],
+          "gene": "GENE_A",
+          "transcript": "SYNTH_TX_A1"
+        }
+      },
+      "variants": [
+        {
+          "consequence": "intron_variant",
+          "key": "5-500000501-A-G",
+          "precomputed": {
+            "pangolin": {
+              "annotation_distance": 1,
+              "annotation_transcript": "SYNTH_TX_OTHER",
+              "ds_ag": 0.01,
+              "ds_al": 0.04,
+              "ds_dg": 0.02,
+              "ds_dl": 0.66,
+              "module": "pangolin"
+            },
+            "spliceai": {
+              "annotation_distance": 1,
+              "annotation_transcript": "SYNTH_TX_A1",
+              "ds_ag": 0.02,
+              "ds_al": 0.05,
+              "ds_dg": 0.01,
+              "ds_dl": 0.71,
+              "module": "spliceai"
+            }
+          }
+        },
+        {
+          "consequence": "missense_variant",
+          "key": "5-500001250-C-T",
+          "precomputed": {}
+        }
+      ],
+      "vault": {
+        "label": "SYNTHETIC lookup table, invented events",
+        "sites": {
+          "5-500000501-A-G": [
+            {
+              "fraction": 0.6,
+              "kind": "exon_skipping",
+              "offset_bp": null
+            },
+            {
+              "fraction": 0.2,
+              "kind": "cryptic_donor",
+              "offset_bp": -12
+            }
+          ]
+        }
+      }
+    }
+  },
+  "s07": {
+    "local": {
+      "assay_date": "2026-10-01",
+      "candidates": [
+        {
+          "expected_fc": null,
+          "gene_symbol": "GENE_A",
+          "id": "c1",
+          "mechanism": "splice",
+          "prior": 0.5,
+          "s04_bin": "high",
+          "variant": "5-500000501-A-G"
+        },
+        {
+          "expected_fc": null,
+          "gene_symbol": "GENE_B",
+          "id": "c2",
+          "mechanism": "LoF_other",
+          "prior": 0.3,
+          "s04_bin": null,
+          "variant": "7-100000100-C-T"
+        },
+        {
+          "expected_fc": null,
+          "gene_symbol": "GENE_C",
+          "id": "c3",
+          "mechanism": "GoF_DN",
+          "prior": 0.1,
+          "s04_bin": null,
+          "variant": "9-30000400-A-G"
+        }
+      ],
+      "case_id": "SYN-EXT-01",
+      "knowledge_asof": "2026-12-23",
+      "lab_note": "free text that is not part of the S07 schema and is dropped",
+      "lanes": [
+        {
+          "lane": "expression",
+          "pipeline": {
+            "params": {
+              "max_iter": 20,
+              "seed": 1
+            },
+            "tool": "outrider-class (synthetic)",
+            "version": "SYNTHETIC"
+          },
+          "qc": {
+            "dna_rna_concordance": 0.97,
+            "outlier_sample": false
+          },
+          "reference": {
+            "annotation": "placeholder",
+            "build": "GRCh38",
+            "kind": "byo",
+            "library": "polyA",
+            "licence_class": "D",
+            "n_ref": 96,
+            "paired": true,
+            "sha256": "SYNTHETIC",
+            "strand": "no",
+            "tissue": "cultured_fibroblast"
+          },
+          "rows": [
+            {
+              "candidate_id": "c1",
+              "effect": -0.42,
+              "mu": 380.0,
+              "p": 0.0031,
+              "phi": 0.02,
+              "sample_label": "dropped"
+            }
+          ]
+        }
+      ],
+      "nota_prior": 0.1,
+      "synthetic_notice": "SYNTHETIC, not a real person",
+      "tissue": "cultured_fibroblast"
+    },
+    "metabolite": {
+      "expectations": {
+        "genes": {
+          "GENE_A": [
+            {
+              "direction": "up",
+              "feature_id": "FEAT_1",
+              "pathway": "PATHWAY_1",
+              "source": "Reactome"
+            },
+            {
+              "direction": "down",
+              "feature_id": "FEAT_2",
+              "pathway": "PATHWAY_1",
+              "source": "Reactome"
+            },
+            {
+              "direction": "up",
+              "feature_id": "FEAT_3",
+              "pathway": "PATHWAY_2",
+              "source": "Rhea"
+            }
+          ]
+        },
+        "label": "SYNTHETIC expectation table, invented"
+      },
+      "features": [
+        {
+          "feature_id": "FEAT_1",
+          "n_ref": 60,
+          "ref_mean": 5.0,
+          "ref_sd": 1.2,
+          "value": 9.2
+        },
+        {
+          "feature_id": "FEAT_2",
+          "n_ref": 60,
+          "ref_mean": 3.0,
+          "ref_sd": 0.9,
+          "value": 1.1
+        },
+        {
+          "feature_id": "FEAT_3",
+          "n_ref": 12,
+          "ref_mean": 4.1,
+          "ref_sd": 1.0,
+          "value": 4.0
+        }
+      ],
+      "pipeline": {
+        "params_sha256": "SYNTHETIC",
+        "tool": "metabolite-z-class (synthetic)",
+        "version": "SYNTHETIC"
+      },
+      "qc": {
+        "normalised": true
+      },
+      "reference": {
+        "annotation": "not_applicable",
+        "build": "not_applicable",
+        "kind": "byo",
+        "library": "polyA",
+        "licence_class": "D",
+        "n_ref": 96,
+        "paired": false,
+        "sha256": "SYNTHETIC",
+        "strand": "not_applicable",
+        "tissue": "cultured_fibroblast"
+      }
+    },
+    "protein": {
+      "calls": [
+        {
+          "candidate_id": "c1",
+          "log2_ratio": -1.4,
+          "n_observed": 38,
+          "n_samples": 40,
+          "p": 0.0006
+        },
+        {
+          "candidate_id": "c2",
+          "log2_ratio": -0.1,
+          "n_observed": 40,
+          "n_samples": 40,
+          "p": 0.42
+        },
+        {
+          "candidate_id": "c3",
+          "log2_ratio": 0.0,
+          "n_observed": 8,
+          "n_samples": 40,
+          "p": 0.9
+        }
+      ],
+      "mode": "results",
+      "pipeline": {
+        "params_sha256": "SYNTHETIC",
+        "tool": "protein-outlier-class (synthetic)",
+        "version": "SYNTHETIC"
+      },
+      "qc": {
+        "normalised": true
+      },
+      "reference": {
+        "annotation": "not_applicable",
+        "build": "not_applicable",
+        "kind": "byo",
+        "library": "polyA",
+        "licence_class": "D",
+        "n_ref": 96,
+        "paired": false,
+        "sha256": "SYNTHETIC",
+        "strand": "not_applicable",
+        "tissue": "cultured_fibroblast"
+      }
+    },
+    "reference_checks": [
+      {
+        "claimed_class": "B",
+        "kind": "public",
+        "resource": "zenodo_4646823"
+      },
+      {
+        "claimed_class": "A",
+        "kind": "public",
+        "resource": "gtex_summaries"
+      },
+      {
+        "claimed_class": "D",
+        "kind": "public",
+        "resource": "hmdb"
+      },
+      {
+        "claimed_class": "D",
+        "kind": "public",
+        "resource": "pride"
+      }
+    ]
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

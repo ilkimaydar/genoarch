@@ -1,0 +1,363 @@
+{
+  "abstentions": [
+    {
+      "code": "HGVS_SERVICE_DISAGREES",
+      "message": "The validation service answered for SYNT_000003.1:c.5G>A, but the answer does not agree with the pinned reference genome, so it was dropped.",
+      "refs": [
+        "B18"
+      ],
+      "resolves_with": [
+        {
+          "action": "give a genomic form of the variant, or add the transcript to the pinned set",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "code": "HGVS_SERVICE_NO_ANSWER",
+      "message": "The validation service gave no usable answer for SYNT_000001.1:n.4C>T. The string was sent to it, and no allele was recorded for it.",
+      "refs": [
+        "B19"
+      ],
+      "resolves_with": [
+        {
+          "action": "give a genomic form of the variant, or add the transcript to the pinned set",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "alleles": [
+    {
+      "build": "SYN1",
+      "caid": {
+        "id": "CA-SYN-000042",
+        "looked_up": "2026-12-25"
+      },
+      "forms": [
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.100T>C"
+        },
+        {
+          "kind": "vcf",
+          "text": "91-100-T-C"
+        }
+      ],
+      "key": "91-100-T-C",
+      "origin": "public",
+      "origins": [
+        "public"
+      ],
+      "refs": [
+        "B42"
+      ],
+      "transcript": null,
+      "vrs": null
+    },
+    {
+      "build": "SYN1",
+      "caid": null,
+      "forms": [
+        {
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.1:c.4C>T"
+        },
+        {
+          "as_written": true,
+          "kind": "hgvs_c",
+          "text": "SYNT_000001.2:c.4C>T"
+        },
+        {
+          "kind": "hgvs_g",
+          "text": "SYNC_000001.1:g.34C>T"
+        },
+        {
+          "kind": "vcf",
+          "text": "91-34-C-T"
+        }
+      ],
+      "key": "91-34-C-T",
+      "origin": "patient",
+      "origins": [
+        "patient",
+        "public"
+      ],
+      "refs": [
+        "B01",
+        "B17",
+        "B41"
+      ],
+      "transcript": {
+        "acc_version": "SYNT_000001.1",
+        "mane": "select"
+      },
+      "vrs": null
+    }
+  ],
+  "case_id": "SYN-0003",
+  "checks": [
+    {
+      "accession_version": "SYNT_000001.1",
+      "canonical": "SYNT_000001.1:c.4C>T",
+      "codes": [],
+      "input": "SYNT_000001.1:c.4C>T",
+      "key": "91-34-C-T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B01",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-25T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "codes": [
+        "HGVS_REF_MISMATCH"
+      ],
+      "input": "SYNT_000001.1:c.4G>T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B02",
+      "status": "INVALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-25T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "canonical": "91-34-C-T",
+      "codes": [
+        "HGVS_VIA_SERVICE"
+      ],
+      "input": "SYNT_000001.2:c.4C>T",
+      "key": "91-34-C-T",
+      "lane": "S",
+      "origin": "patient",
+      "ref": "B17",
+      "replay": "replay_stored_output",
+      "status": "VALID",
+      "validator": {
+        "name": "synthetic-worker",
+        "run_utc": "2026-12-25T00:00:00Z",
+        "version": "0.0-synthetic"
+      }
+    },
+    {
+      "accession_version": "SYNT_000003.1",
+      "codes": [
+        "HGVS_NOT_PINNED",
+        "HGVS_SERVICE_DISAGREES"
+      ],
+      "input": "SYNT_000003.1:c.5G>A",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B18",
+      "status": "UNRESOLVED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-25T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "accession_version": "SYNT_000001.1",
+      "codes": [
+        "HGVS_NOT_PINNED",
+        "HGVS_SERVICE_NO_ANSWER"
+      ],
+      "input": "SYNT_000001.1:n.4C>T",
+      "lane": "L",
+      "origin": "patient",
+      "ref": "B19",
+      "status": "UNRESOLVED",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-25T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "canonical": "91-34-C-T",
+      "codes": [],
+      "input": "91-34-C-T",
+      "key": "91-34-C-T",
+      "lane": "L",
+      "origin": "public",
+      "ref": "B41",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-25T00:00:00Z",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "canonical": "91-100-T-C",
+      "codes": [],
+      "input": "91-100-T-C",
+      "key": "91-100-T-C",
+      "lane": "L",
+      "origin": "public",
+      "ref": "B42",
+      "status": "VALID",
+      "validator": {
+        "name": "genoarch_annotate.hgvs3b",
+        "run_utc": "2026-12-25T00:00:00Z",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "counts": {
+    "abstained_items": 2,
+    "alleles": 2,
+    "by_status": {
+      "INVALID": 1,
+      "NOT_AN_ALLELE": 0,
+      "OUT_OF_DOMAIN": 0,
+      "UNRESOLVED": 2,
+      "VALID": 4,
+      "VALID_ASSUMED": 0,
+      "VALID_NORMALIZED": 0
+    },
+    "in": 7,
+    "invalid": 1,
+    "keyed": 4,
+    "out_of_domain": 0
+  },
+  "default_assumed": [
+    {
+      "decision_id": "SB2-D1",
+      "label": "OWNER_VALUE_NOT_THE_DEFAULT",
+      "question": "Service lane (validation by a service for strings outside the pinned set)",
+      "recommended_default": "code ships off (SF4 D-SF4-2 holds), self-hosted worker first; the platform never accepts terms itself",
+      "source": "SB2 section 'Owner decisions' SB2-D1 and SB2-D2 (D2 merges D-S17-8); DEC01_decision_map.tsv",
+      "value": {
+        "destination": "self_hosted_worker",
+        "service": "on",
+        "web_terms_recorded": false
+      }
+    },
+    {
+      "decision_id": "SB2-D3",
+      "label": "DEFAULT_ASSUMED",
+      "question": "Meaning of 'registry': local register plus a read-only CAid for public alleles, writing to the public registry, or none",
+      "recommended_default": "the first option; writing is refused",
+      "source": "SB2 section 'Owner decisions' SB2-D3; SB2-C3 (SF5 D-SF5-6 option a)",
+      "value": {
+        "registry_read": "public_only"
+      }
+    }
+  ],
+  "egress_calls": [
+    [
+      "self_hosted_worker",
+      1
+    ],
+    [
+      "self_hosted_worker",
+      1
+    ],
+    [
+      "self_hosted_worker",
+      1
+    ],
+    [
+      "registry",
+      1
+    ]
+  ],
+  "excluded": [],
+  "graph_edges": [
+    {
+      "date": "2026-12-25",
+      "from": "B01",
+      "source": "3b",
+      "to": "91-34-C-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-25",
+      "from": "B17",
+      "source": "3b",
+      "to": "91-34-C-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-25",
+      "from": "B41",
+      "source": "3b",
+      "to": "91-34-C-T",
+      "type": "same_allele"
+    },
+    {
+      "date": "2026-12-25",
+      "from": "B42",
+      "source": "3b",
+      "to": "91-100-T-C",
+      "type": "same_allele"
+    }
+  ],
+  "label": "SYNTHETIC. Invented sequences, accessions, genes, panels and counts. No real person, sample or file is used.",
+  "lane_counts": {
+    "egress_calls": 4,
+    "service_failed": {
+      "HGVS_SERVICE_DISAGREES": 1,
+      "HGVS_SERVICE_NO_ANSWER": 1,
+      "HGVS_SERVICE_REFUSED": 0
+    },
+    "service_replayed": 0,
+    "service_resolved": 1,
+    "service_sent": 3
+  },
+  "lanes": {
+    "egress_door": "supplied",
+    "registry_read": "public_only",
+    "service": "on"
+  },
+  "notice": "Research use only. Not a diagnosis, not clinical advice.",
+  "registry_keys_asked": [
+    "91-100-T-C"
+  ],
+  "resources": [
+    {
+      "endpoint": "local",
+      "name": "genoarch_annotate.hgvs3b",
+      "released": "2026-12-25",
+      "retrieved_utc": "2026-12-25T00:00:00Z",
+      "version": "0.1.0"
+    },
+    {
+      "endpoint": "local",
+      "name": "pinned transcript set",
+      "released": "2026-12-25",
+      "retrieved_utc": "2026-12-25T00:00:00Z",
+      "version": "SYN1"
+    },
+    {
+      "endpoint": "self_hosted_worker",
+      "name": "synthetic-worker",
+      "released": "UNVERIFIED",
+      "retrieved_utc": "2026-12-25T00:00:00Z",
+      "version": "0.0-synthetic"
+    },
+    {
+      "endpoint": "reg.genome.network",
+      "name": "ClinGen Allele Registry (reads only)",
+      "released": "UNVERIFIED",
+      "retrieved_utc": "2026-12-25T00:00:00Z",
+      "version": "UNVERIFIED"
+    }
+  ],
+  "risk_ledger": {
+    "guarantee": "none",
+    "stage": "3b"
+  },
+  "synthetic": true,
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "verdict": "partial"
+}

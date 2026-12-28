@@ -1,0 +1,60 @@
+{
+  "_label": "SYNTHETIC, not a real person. Invented numbers, placeholder coordinates and identifiers (prefix SYNTH / SYNTHG). Not a calibrated result.",
+  "examples": [
+    {
+      "args": {
+        "certificate": "s05_certificate.synthetic.json",
+        "input": "s05_answered.input.json",
+        "resources": "s05_resources.synthetic.json"
+      },
+      "golden": "golden/s05_answered.json",
+      "id": "s05_answered",
+      "step": "reconcile"
+    },
+    {
+      "args": {
+        "certificate": "s05_certificate.synthetic.json",
+        "input": "s05_abstained.input.json",
+        "resources": "s05_resources.synthetic.json"
+      },
+      "golden": "golden/s05_abstained.json",
+      "id": "s05_abstained",
+      "step": "reconcile"
+    },
+    {
+      "args": {
+        "certificate": "s05_certificate.synthetic.json",
+        "input": "worked_case.input.json",
+        "resources": "s05_resources.synthetic.json"
+      },
+      "golden": "golden/worked_case.json",
+      "id": "worked_case",
+      "step": "reconcile"
+    },
+    {
+      "args": {
+        "input": "5a.input.json",
+        "ontology": "hpo_slice_v2026-09-01.json"
+      },
+      "golden": "golden/5a.json",
+      "id": "5a",
+      "step": "5a"
+    },
+    {
+      "args": {
+        "input": "5b.input.json"
+      },
+      "golden": "golden/5b.json",
+      "id": "5b",
+      "step": "5b"
+    },
+    {
+      "args": {
+        "input": "6a.input.json"
+      },
+      "golden": "golden/6a.json",
+      "id": "6a",
+      "step": "6a"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S21Input (draft contract; research use only). Two nodes: indication_landscape (after S08, before S09) and addressable_population (after S09).",
+  "oneOf": [ { "$ref": "#/$defs/landscape_input" }, { "$ref": "#/$defs/population_input" } ],
+  "$defs": {
+    "disease_id": { "type": "string", "pattern": "^(ORPHA:[0-9]+|MONDO:[0-9]{7}|SYNTH:[A-Z0-9_]+)$" },
+    "gene": {
+      "type": "object", "required": ["ensembl"], "additionalProperties": false,
+      "properties": { "ensembl": { "type": "string", "pattern": "^(ENSG[0-9]{11}|SYNTH:[A-Z0-9_]+)$" }, "hgnc": { "type": "string" }, "symbol": { "type": "string" } }
+    },
+    "landscape_input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["node", "mode", "candidates"],
+      "properties": {
+        "node": { "const": "indication_landscape" },
+        "case_id": { "type": "string", "description": "Kept by the runner. Never sent to any outside service." },
+        "mode": { "enum": ["case", "case_less"], "description": "case_less: the researcher supplies a disease id; no patient data exists." },
+        "as_of": { "type": "string", "format": "date", "description": "Knowledge as-of date D (L2). Default: newest registered snapshot." },
+        "params": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "max_candidates": { "type": "integer", "minimum": 1, "maximum": 5, "default": 3 },
+            "us_designations": { "type": "boolean", "default": true },
+            "eu_designations": { "type": "boolean", "default": false, "description": "Off until an EU register route and its terms are verified." },
+            "treatable_seed": { "type": "boolean", "default": true },
+            "drugcentral": { "type": "boolean", "default": false, "description": "Class C (share-alike if CC BY-SA 4.0). Owner decision." }
+          }
+        },
+        "candidates": {
+          "type": "array", "minItems": 1, "maxItems": 5,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["rank", "origin", "disease"],
+            "properties": {
+              "rank": { "type": "integer", "minimum": 1 },
+              "origin": { "enum": ["S05", "S08", "user"] },
+              "disease": { "type": "object", "required": ["id"], "additionalProperties": false, "properties": { "id": { "$ref": "#/$defs/disease_id" }, "label": { "type": "string" } } },
+              "genes": { "type": "array", "items": { "$ref": "#/$defs/gene" } },
+              "moi": { "enum": ["AD", "AR", "XLD", "XLR", "MT", "unknown"] }
+            }
+          }
+        }
+      }
+    },
+    "population_input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["node", "as_of", "targets"],
+      "properties": {
+        "node": { "const": "addressable_population" },
+        "case_id": { "type": "string" },
+        "as_of": { "type": "string", "format": "date" },
+        "targets": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["gene", "disease", "s09"],
+            "properties": {
+              "gene": { "$ref": "#/$defs/gene" },
+              "disease": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/$defs/disease_id" }, "label": { "type": "string" } } },
+              "s09": {
+                "type": "object", "additionalProperties": false, "required": ["decision", "mechanism_set", "modalities_supported"],
+                "properties": {
+                  "decision": { "enum": ["proceed", "proceed_with_flags", "no_modality_fit", "abstain"] },
+                  "mechanism_set": { "type": "array", "items": { "enum": ["LoF", "GoF", "DN"] } },
+                  "modalities_supported": { "type": "array", "items": { "type": "string" } }
+                }
+              },
+              "variants": {
+                "type": "array",
+                "description": "Stay local: used only to join against a gene-level bulk list. Never placed in an outbound query.",
+                "items": { "type": "object", "required": ["id", "consequence"], "properties": { "id": { "type": "string" }, "consequence": { "type": "string" } } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

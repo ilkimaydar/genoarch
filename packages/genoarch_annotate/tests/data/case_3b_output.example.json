@@ -1,0 +1,265 @@
+{
+ "synthetic": true,
+ "label": "SYNTHETIC: every sequence, accession, gene, panel and case is invented; no real person, sample, accession or file is used.",
+ "verdict": "partial",
+ "abstentions": [
+  {
+   "code": "HGVS_UNVERSIONED",
+   "message": "SYNT_000001:c.4C>T names SYNT_000001 without a version. No version was assumed. Nothing was sent off your device.",
+   "refs": [
+    "B16"
+   ],
+   "resolves_with": [
+    {
+     "action": "give the accession with its version",
+     "quantity": 1
+    }
+   ]
+  },
+  {
+   "code": "HGVS_PROTEIN_ONLY",
+   "message": "A protein change does not name one DNA change. Candidates listed: 1. None was used.",
+   "refs": [
+    "B20"
+   ],
+   "resolves_with": [
+    {
+     "action": "give the c. or g. description",
+     "quantity": 1
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "name": "udp-offline-hgvs",
+   "version": "0.1-synthetic",
+   "released": "2026-12-23",
+   "endpoint": "local",
+   "retrieved_utc": "2026-12-23T00:00:00Z"
+  },
+  {
+   "name": "synthetic pinned transcript set",
+   "version": "SYN1",
+   "released": "2026-12-23",
+   "endpoint": "local",
+   "retrieved_utc": "2026-12-23T00:00:00Z"
+  }
+ ],
+ "checks": [
+  {
+   "input": "SYNT_000001.1:c.6del",
+   "status": "VALID_NORMALIZED",
+   "codes": [
+    "HGVS_NOT_3PRIME"
+   ],
+   "lane": "L",
+   "parsed": {
+    "acc": "SYNT_000001",
+    "ver": 1,
+    "sys": "c",
+    "kind": "del"
+   },
+   "accession_version": "SYNT_000001.1",
+   "key": "91-35-TA-T",
+   "canonical": "SYNT_000001.1:c.11del",
+   "ref": "B04",
+   "origin": "patient",
+   "validator": {
+    "name": "udp-offline-hgvs",
+    "version": "0.1-synthetic",
+    "run_utc": "2026-12-23T00:00:00Z"
+   }
+  },
+  {
+   "input": "91-35-TA-T",
+   "status": "VALID",
+   "codes": [],
+   "lane": "L",
+   "key": "91-35-TA-T",
+   "canonical": "91-35-TA-T",
+   "ref": "B05",
+   "origin": "patient",
+   "validator": {
+    "name": "udp-offline-hgvs",
+    "version": "0.1-synthetic",
+    "run_utc": "2026-12-23T00:00:00Z"
+   }
+  },
+  {
+   "input": "SYNT_000001:c.4C>T",
+   "status": "UNRESOLVED",
+   "codes": [
+    "HGVS_UNVERSIONED"
+   ],
+   "lane": "L",
+   "parsed": {
+    "acc": "SYNT_000001",
+    "sys": "c",
+    "kind": "sub"
+   },
+   "ref": "B16",
+   "origin": "patient",
+   "validator": {
+    "name": "udp-offline-hgvs",
+    "version": "0.1-synthetic",
+    "run_utc": "2026-12-23T00:00:00Z"
+   }
+  },
+  {
+   "input": "SYNT_000001.1:p.Leu2Pro",
+   "status": "NOT_AN_ALLELE",
+   "codes": [
+    "HGVS_PROTEIN_ONLY"
+   ],
+   "lane": "L",
+   "parsed": {
+    "acc": "SYNT_000001",
+    "ver": 1,
+    "sys": "p",
+    "kind": "protein"
+   },
+   "accession_version": "SYNT_000001.1",
+   "candidates": [
+    "91-35-T-C"
+   ],
+   "detail": "1 single-base candidates",
+   "ref": "B20",
+   "origin": "patient",
+   "validator": {
+    "name": "udp-offline-hgvs",
+    "version": "0.1-synthetic",
+    "run_utc": "2026-12-23T00:00:00Z"
+   }
+  },
+  {
+   "input": "SYNT_000002.1:c.70del",
+   "status": "VALID_NORMALIZED",
+   "codes": [
+    "HGVS_NOT_3PRIME",
+    "HGVS_SHIFT_AT_EXON_EDGE"
+   ],
+   "lane": "L",
+   "parsed": {
+    "acc": "SYNT_000002",
+    "ver": 1,
+    "sys": "c",
+    "kind": "del"
+   },
+   "accession_version": "SYNT_000002.1",
+   "key": "92-67-AC-A",
+   "canonical": "SYNT_000002.1:c.70+3del",
+   "ref": "B35",
+   "origin": "patient",
+   "validator": {
+    "name": "udp-offline-hgvs",
+    "version": "0.1-synthetic",
+    "run_utc": "2026-12-23T00:00:00Z"
+   }
+  }
+ ],
+ "alleles": [
+  {
+   "key": "91-35-TA-T",
+   "build": "SYN1",
+   "forms": [
+    {
+     "text": "SYNT_000001.1:c.11del",
+     "kind": "hgvs_c"
+    },
+    {
+     "text": "SYNT_000001.1:c.6del",
+     "kind": "hgvs_c",
+     "as_written": true
+    },
+    {
+     "text": "SYNC_000001.1:g.41del",
+     "kind": "hgvs_g"
+    },
+    {
+     "text": "91-35-TA-T",
+     "kind": "vcf"
+    }
+   ],
+   "refs": [
+    "B04",
+    "B05"
+   ],
+   "origins": [
+    "patient"
+   ],
+   "transcript": {
+    "acc_version": "SYNT_000001.1",
+    "mane": "select"
+   },
+   "origin": "patient",
+   "vrs": null,
+   "caid": null
+  },
+  {
+   "key": "92-67-AC-A",
+   "build": "SYN1",
+   "forms": [
+    {
+     "text": "SYNT_000002.1:c.70+3del",
+     "kind": "hgvs_c"
+    },
+    {
+     "text": "SYNT_000002.1:c.70del",
+     "kind": "hgvs_c",
+     "as_written": true
+    },
+    {
+     "text": "SYNC_000002.1:g.73del",
+     "kind": "hgvs_g"
+    },
+    {
+     "text": "92-67-AC-A",
+     "kind": "vcf"
+    }
+   ],
+   "refs": [
+    "B35"
+   ],
+   "origins": [
+    "patient"
+   ],
+   "transcript": {
+    "acc_version": "SYNT_000002.1",
+    "mane": "select"
+   },
+   "origin": "patient",
+   "vrs": null,
+   "caid": null
+  }
+ ],
+ "excluded": [],
+ "graph_edges": [
+  {
+   "from": "B04",
+   "to": "91-35-TA-T",
+   "type": "same_allele",
+   "source": "3b",
+   "date": "2026-12-23"
+  },
+  {
+   "from": "B05",
+   "to": "91-35-TA-T",
+   "type": "same_allele",
+   "source": "3b",
+   "date": "2026-12-23"
+  },
+  {
+   "from": "B35",
+   "to": "92-67-AC-A",
+   "type": "same_allele",
+   "source": "3b",
+   "date": "2026-12-23"
+  }
+ ],
+ "risk_ledger": {
+  "stage": "3b",
+  "guarantee": "none"
+ },
+ "case_id": "SYN-0002"
+}

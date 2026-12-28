@@ -57,9 +57,9 @@ class Perturbation(StrictModel):
     @model_validator(mode="after")
     def _name_fits_the_kind(self) -> "Perturbation":
         if self.kind == "drug":
-            if re.match(CHEMBL_ID, self.name) is None:
+            if re.fullmatch(CHEMBL_ID, self.name) is None:
                 raise ValueError("a drug perturbation is named by a ChEMBL identifier such as CHEMBL25 and nothing else (S12 and S13 admit identifiers only)")
-        elif re.match(GENE_SYMBOL, self.name) is None:
+        elif re.fullmatch(GENE_SYMBOL, self.name) is None:
             raise ValueError("a gene knockdown or a cytokine is named by an upper-case gene symbol and nothing else (S13 admits identifiers only)")
         if self.kind != "gene_knockdown" and self.kg_sentence is not None:
             raise ValueError("a knowledge-graph sentence belongs to a gene knockdown")
@@ -184,7 +184,7 @@ class CellGemmaAdapter(ModelAdapter):
 
 
 def _is_symbol(text: str) -> bool:
-    return re.match(GENE_SYMBOL, text) is not None
+    return re.fullmatch(GENE_SYMBOL, text) is not None
 
 
 def _parse_decoded(decoded: Any) -> Dict[str, Dict[str, float]]:

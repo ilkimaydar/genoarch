@@ -1,0 +1,51 @@
+{
+  "output": {
+    "gate": {
+      "answered": false,
+      "detail_code": "no_structure",
+      "message": "Structure-based analysis stopped for SYNG4 p.Ser100Pro. No structure that observes residue 100 was found among the supplied candidates, and no prediction was run. What would resolve it: an experimental structure that covers residue 100; reanalysis after later PDB releases. This does not mean the region has no structure or no binding site. Research use only; not clinical advice.",
+      "next_evidence": [
+        {
+          "detail": "structure covering residue 100 of P0SYN4 (any method)",
+          "kind": "experimental_structure"
+        },
+        {
+          "detail": "rerun after a later structure release covering residue 100",
+          "kind": "reanalysis_later"
+        }
+      ],
+      "reason": "no_evidence_found",
+      "stopped_at": "structure"
+    },
+    "provenance": {
+      "afdb_model_created": null,
+      "afdb_version": null,
+      "asof_exact": true,
+      "contamination_flags": [],
+      "knowledge_asof": "2026-06-30",
+      "licence_class": "B",
+      "pdb_snapshot": "2026-06-24",
+      "predictor": null,
+      "predictor_rev": null,
+      "predictor_training_cutoff": null,
+      "sifts_snapshot": "2026-06-24",
+      "uniprot_seq_sha256": "ce6169f545b9a79c69c51e17ad89dc5cb9b42cc443f96fd8428123b6e7ce181f",
+      "use_restrictions": []
+    },
+    "sites": [],
+    "structure": null
+  },
+  "trace": {
+    "calibrators": [],
+    "notes": [],
+    "ranked": [],
+    "rejected": [
+      "no PDB entry maps residue 100 with coordinates (SIFTS lists none)"
+    ],
+    "residues_of_interest": [
+      100
+    ],
+    "spec": "S10 - Structure and binding site (draft-spec-v0.1)",
+    "subject": "SYNG4 p.Ser100Pro"
+  }
+}

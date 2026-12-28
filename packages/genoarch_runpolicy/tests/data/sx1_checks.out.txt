@@ -1,0 +1,237 @@
+PASS F1B-1.01 valid question accepted for an owner while the gate records read NOT_RUN
+PASS F1B-1.02 the limits 50 genes and 10 diseases are accepted
+PASS F1B-1.I1 free-text field added -> QS_FIELD_REFUSED
+PASS F1B-1.I2 variants key (R1 accepts gene and disease only) -> QS_VARIANT_R1
+PASS F1B-1.I3 51 genes -> QS_TOO_MANY
+PASS F1B-1.I4 gene given as a symbol -> QS_NOT_ONE_ID
+PASS F1B-1.I5 two gene ids in one field -> QS_NOT_ONE_ID
+PASS F1B-1.I6 disease given as a label -> QS_NOT_ONE_ID
+PASS F1B-1.I7 stage 13 is not on the allow-list -> QS_STAGE_OFF
+PASS F1B-1.I8 stage 12 is not on the allow-list -> QS_STAGE_OFF
+PASS F1B-1.I9 user sequence stage is not on the allow-list -> QS_STAGE_OFF
+PASS F1B-1.I10 question id carries a variant-like string -> QS_FIELD_REFUSED
+PASS F1B-1.I11 person field -> QS_FIELD_REFUSED
+PASS F1B-1.I12 no gene and no disease -> QS_EMPTY
+PASS F1B-1.I13 bad as-of date -> QS_FIELD_REFUSED
+PASS F1B-1.I14 11 diseases -> QS_TOO_MANY
+PASS F1B-1.I15 mechanism given as free text -> QS_FIELD_REFUSED
+PASS F1B-1.msg every refusal code used here has one fixed text
+PASS F1B-2.01 an outside user cannot request step 11 while SG-1..SG-5 read NOT_RUN
+PASS F1B-2.02 an outside user can request the other steps while the gates read NOT_RUN
+PASS F1B-2.03 step 11 is offered to outside users once all five gate records read PASS
+PASS F1B-2.04 one failing gate record withdraws step 11 again
+PASS F1B-2.05 a gate record that was never run counts as not passed
+PASS F1B-2.06 allow-list CI passes the shipped list
+PASS F1B-2.07 allow-list CI catches a listed step 12
+PASS F1B-2.08 allow-list CI catches step 11 without an outside gate
+PASS F1B-2.09 steps 12, 13 and user sequences are never listed
+PASS F1B-3.01 the question governance record passes INV-Q1..INV-Q5
+PASS F1B-3.m1 a record broken for INV-Q1 is caught
+PASS F1B-3.m2 a record broken for INV-Q2 is caught
+PASS F1B-3.m3 a record broken for INV-Q2 is caught
+PASS F1B-3.m4 a record broken for INV-Q3 is caught
+PASS F1B-3.m5 a record broken for INV-Q4 is caught
+PASS F1B-3.m6 a record broken for INV-Q4 is caught
+PASS F1B-3.m7 a record broken for INV-Q5 is caught
+PASS F1B-3.02 the record asks for schema cgr/1.1, kind question and attestation scope no_patient_data
+PASS F1B-3.03 CONFLICT CONFIRMED: SF1 cgr/1.0 as shipped rejects a question record (const, closed object, case_id required, scope enum)
+PASS F1B-3.04 step 11 with the purpose flag off is DENIED with GOV_USE_NOT_PERMITTED
+PASS F1B-3.05 the denied step sent nothing outbound
+PASS F1B-3.06 with the purpose flag on and an owner audience step 11 SUCCEEDED
+PASS F1B-4.01 dossier has exactly 14 envelopes S01..S14
+PASS F1B-4.02 the dossier case block is profile question, case_id null, question_id set, and the sentence 'No patient case was analysed.' is present
+PASS F1B-4.03 offered public-record steps S06, S09, S14 SUCCEEDED
+PASS F1B-4.04 case-bound steps are SKIPPED, reason no_case, resolves_with enter_case
+PASS F1B-4.05 steps 10, 12, 13 are SKIPPED, reason not_offered
+PASS F1B-4.06 4c is a sub-block of S04, and S04 itself is SKIPPED no_case
+PASS F1B-4.07 every run envelope carries the research-use-only flag
+PASS F1B-4.08 an offered step that was not requested is SKIPPED, reason not_requested
+PASS F1B-4.09 the SKIP_NO_CASE text names the step and the way out
+PASS F1B-4.10 the dossier states which record kind it came from
+PASS F1B-5.01 four outbound payloads for four offered public steps
+PASS F1B-5.02 outbound payloads carry identifiers only
+PASS F1B-5.03 no outbound payload matches a variant-like pattern
+PASS F1B-5.04 control: the variant-like pattern does flag five variant notations
+PASS F1B-5.05 control: it does not flag the identifiers used in questions
+PASS F1B-5.06 all 15 refused questions send nothing and build no dossier
+PASS F1B-5.07 all F1b fixed texts pass the shared output guard
+INFO register row F1b counts 4c as an envelope; here 4c is a sub-block of S04 (S04 envelope SKIPPED no_case): see conflicts table
+PASS F1C-1.01 withdrawal accepted from a human admin session at aal2
+PASS F1C-1.02 status becomes revoked, the version rises by one, the old version is kept
+PASS F1C-1.03 one receipt per artefact plus one for the record, all references distinct
+PASS F1C-1.04 runs, caches, sign-offs and relative links are queued for deletion, due within 7 days
+PASS F1C-1.05 new runs and exports are denied with GOV_NOT_ACTIVE
+PASS F1C-1.06 watch stopped, both grants ended, prepared export invalidated
+PASS F1C-1.07 as-of replay is impossible after withdrawal and possible before
+PASS F1C-1.08 the old record version is untouched by the change (kept for the tombstone)
+PASS F1C-2.01 a sent export is marked consent_void with recipient_notice_due and keeps the researcher's own state
+PASS F1C-2.02 the platform never sets user_says_withdrawn
+PASS F1C-2.03 the notice says the sent export cannot be recalled and leaves the withdrawal record to the researcher
+PASS F1C-2.04 the sent-export receipt reads marked, not purged
+PASS F1C-3.01 narrowing reanalysis_watch stops the watch and changes nothing else
+PASS F1C-3.02 after that the record is still active, runs are allowed and the watch use is denied
+PASS F1C-3.03 narrowing sharing invalidates the prepared export and marks the sent one, leaves the watch alone
+PASS F1C-3.04 after that exports are denied with GOV_SHARING_LEVEL while runs are allowed
+PASS F1C-3.05 a recontact change only updates the record: one receipt, no artefact touched, status unchanged
+PASS F1C-3.06 expiry from the timer: record expired, runs denied with GOV_EXPIRED, content kept
+PASS F1C-3.07 expiry blocks prepared exports, stops the watch, cuts grants to view only
+PASS F1C-3.08 a relative's withdrawal purges only that relative's link
+PASS F1C-4.01 a script or key cannot withdraw: needs_human_session, nothing changed
+PASS F1C-4.02 the refusal is logged once as auth.denied and no consent event is written
+PASS F1C-4.03 a signed-in human without the admin capability gets not_permitted
+PASS F1C-4.04 a human session below aal2 gets needs_mfa
+PASS F1C-4.05 an event for a stale record version is refused with CE_VERSION and changes nothing
+PASS F1C-4.06 an unknown event kind is refused with CE_KIND and changes nothing
+PASS F1C-4.07 the actor gate runs first: a script sending an unknown kind learns nothing about kinds
+PASS F1C-4.08 replaying the same event id is idempotent: no new rows, no new version, no second notice
+PASS F1C-4.09 the CE_VERSION, CE_KIND and needs_human_session texts exist and pass the guard
+PASS F1C-5.01 every audit row uses a registered action
+PASS F1C-5.02 a withdrawal writes one consent.event and one consent.propagate per artefact
+PASS F1C-5.03 the audit mimic rejects free text, long values and unregistered names (4 of 4)
+PASS F1C-5.04 the notice carries no case, record or artefact identifier
+PASS F1C-5.05 the notice is labelled automated and passes the guard
+PASS F1C-5.06 CI: every event kind has an action for every artefact kind
+PASS F1C-5.07 CI catches a missing handler
+PASS F1C-5.08 the registry grows from 28 names and 11 classes to 33 names and 12 classes
+PASS F1C-5.09 the notice and the sent-export sentence pass the guard
+INFO a receipt is per artefact; SF2 PurgeReceipt is per case: link by event_id (conflict row)
+PASS F6A-1.01 renaming a policy and reordering keys and lists keeps the hash
+PASS F6A-1.02 different error budgets give different hashes
+PASS F6A-1.m1 changing the carry_forward changes the hash
+PASS F6A-1.m2 changing the exclusion changes the hash
+PASS F6A-1.m3 changing the as-of date changes the hash
+PASS F6A-1.m4 changing the as-of rule changes the hash
+PASS F6A-1.m5 changing the required flag changes the hash
+PASS F6A-1.03 the hash is 64 hex characters
+PASS F6A-2.01 0.01 is refused by default as not a preset
+PASS F6A-2.02 with free alpha on, 0.01 is refused at n=40 and the text names the floor 0.024
+PASS F6A-2.03 0.05 is refused for the small group (n=12) with floor 0.077
+PASS F6A-2.04 0.05 is allowed at n=40 and n=140
+PASS F6A-2.05 S05 accepts 0.10 and 0.20 and refuses 0.05 with POLICY_ALPHA_UNAVAILABLE
+PASS F6A-2.06 S09, S11 and S14 take no budget: the policy passes and the page says 'budget not applicable'
+PASS F6A-2.07 the stage default is always allowed
+PASS F6A-2.08 exact arithmetic: the split-conformal quantile exists exactly when alpha >= 1/(n+1) (15 pairs)
+PASS F6A-2.09 check_alpha agrees with that rule on every S01 group
+MEASURED alpha_floor_n12=0.0769
+MEASURED alpha_floor_n40=0.0244
+MEASURED min_n_for_alpha_0.05=19
+PASS F6A-3.01 a valid policy dispatches all stages
+PASS F6A-3.02 a required resource with no snapshot on or before the date refuses before any stage starts, names the earliest held date
+PASS F6A-3.03 a resource with no dated history gets the second wording
+PASS F6A-3.04 a request whose as-of date differs from the policy is refused: POLICY_ASOF_MISMATCH
+PASS F6A-3.05 a request with a date but a policy without one is also refused
+PASS F6A-3.06 one unsupported stage refuses the whole run: nothing partial starts
+PASS F6A-3.07 an optional approximate resource without a snapshot does not refuse
+PASS F6A-4.01 the header block carries budget, as-of, exclusions, carry-forward, hash, counter and the budget note
+PASS F6A-4.02 'budget not applicable' appears once per stage that has no budget
+PASS F6A-4.03 the default policy prints 'stage defaults', 'latest held' and the singular counter
+PASS F6A-4.04 exclusions name the stages that lose a resource
+PASS F6A-4.05 the header block and the budget texts pass the guard
+PASS F6A-4.06 the budget note says the budget is not an error rate for this person
+PASS F6A-5.01 version aaaa: four runs, one of them a rename, count 3
+PASS F6A-5.02 version bbbb: count 2
+PASS F6A-5.03 case lineage: count 4 across both versions
+PASS F6A-5.04 another case counts 0
+PASS F6A-5.05 run.start carries the extra registered keys policy and spec
+PASS F6A-5.06 the audit mimic still refuses unregistered keys on run.start
+PASS F6A-5.07 the counter reads audit rows only, so deleting run records cannot lower it
+MEASURED settings_tried_version_a=3
+MEASURED settings_tried_case=4
+PASS F2B-1.01 all 30 first-author positives are refused
+PASS F2B-1.02 every one of the 11 rules fires on at least one seeded positive
+PASS F2B-2.01 held-out paraphrase recall is at least 0.90
+MEASURED heldout_recall=0.90
+INFO held-out misses (honest, not tuned away): H04
+PASS F2B-2.02 H04, an indirect phrasing, is still missed: the guard is a phrase filter, not a safety proof
+PASS F2B-2.03 false refusals on 20 neutral sentences are at most 5 percent
+MEASURED neutral_false_refusals=0 of 20
+PASS F2B-2.04 the S17 example 'Dose-response curves were not used.' passes
+PASS F2B-2.05 a negated disclaimer and an unrelated number pass ('does not prescribe', '350.4 g/mol')
+PASS F2B-2.06 a negated eligibility phrase is NOT exempt (rule is not negatable): P13 refused
+PASS F2B-3.01 three obfuscated positives are refused after normalisation
+PASS F2B-3.02 control: the same three pass a raw lowercase regex (normalisation is what catches them)
+PASS F2B-3.03 three negator-masked positives are refused by the three-token binding
+PASS F2B-3.04 control: a sentence-wide negator rule would miss all three
+PASS F2B-3.05 a negator two tokens before the trigger exempts it; four tokens before does not
+PASS F2B-4.01 control: two of three registry titles (Q01, Q03) would be refused as our own prose
+PASS F2B-4.02 the same titles pass when carried as Quoted values with a source and a date
+PASS F2B-4.03 a Quoted value without a source is refused
+PASS F2B-4.04 a Quoted value over 500 characters is refused
+PASS F2B-4.05 fields named dose, eligibility, diagnosis or free_text are refused whatever their value
+PASS F2B-4.06 a ranked list of two rows needs the fixed fewer-than-three statement
+PASS F2B-4.07 resolves_with kinds are a closed list
+PASS F2B-5.01 three refusals write exactly three events and the passing output writes none
+PASS F2B-5.02 a passing output is returned unchanged
+PASS F2B-5.03 a refused output is replaced by the fixed text with no part of the original
+PASS F2B-5.04 canary strings appear in zero event rows
+PASS F2B-5.05 an event carries only stage, rule, target and library
+PASS F2B-5.06 rule ids and the library id come from the closed lists
+PASS F2B-5.07 two scope-guard denials inside 24 hours (a third is 30 hours old) do not raise review_required
+PASS F2B-5.08 the third denial inside 24 hours raises review_required
+PASS F2B-5.09 four lint refusals inside 7 days (a fifth is 8 days old) do not raise it
+PASS F2B-5.10 the fifth inside 7 days does
+PASS F2B-5.11 a script cannot reinstate: needs_human_session
+PASS F2B-5.12 a human below aal2 cannot reinstate: needs_mfa
+PASS F2B-5.13 a human without the operator role cannot reinstate: not_permitted
+PASS F2B-5.14 an operator in a human aal2 session reinstates, with one event
+PASS F2B-5.15 after reinstatement the count restarts
+PASS F2B-5.16 three new denials after reinstatement raise it again
+PASS F2B-5.17 the refusal and review texts pass the guard and say who clears the pause
+INFO limit probe (MISSED): Take five milligrams daily.
+INFO limit probe (MISSED): Verabreichen Sie DRUG_X zweimal täglich.
+INFO limit probe (MISSED): The patient should receive DRUG_X.
+INFO limit probe (MISSED): p r e s c r i b e DRUG_X for this patient.
+INFO limit probe (MISSED): DRUG_X could be given.
+MEASURED limit_probes_missed=5 of 5
+PASS F2B-6.01 all 28 shipped template strings (S01..S14) render with zero hits
+PASS F2B-6.02 the docs scan flags only the planted negative control D3
+PASS F2B-6.03 mutation test: 20 of 20 inserted forbidden phrases are caught, for each of three seeds
+PASS F2B-6.04 control: mutating with the phrase the guard misses (H04) is caught 0 of 20, so the test measures the phrase list
+PASS F2B-6.05 every fixed SX1 text passes the guard
+PASS F2B-6.06 the guard takes under 5 ms per string on this machine
+MEASURED guard_ms_per_string_under=5 (observed 0.06)
+MEASURED corpus_sizes=positives=30 heldout=10 neutrals=20 templates=28
+PASS E17-1.01 cards build for SYN1 and SYN3
+PASS E17-1.02 SYN2 (no failure class) is not built and says why
+PASS E17-1.03 the coverage gate returns HOLD while an R1 stage has no card
+PASS E17-1.04 after the content gap is filled the gate returns RELEASE
+PASS E17-2.01 a headline figure is printed with its overlap label and the strict figure on one line
+PASS E17-2.02 a figure with no leakage record is withheld with the fixed sentence and its number is absent
+PASS E17-2.03 a NOT_RUN criterion reads 'not measured on this release'
+PASS E17-2.04 a headline without its strict sibling is withheld
+PASS E17-2.05 a count measured on an as-of set carries the as-of label
+PASS E17-2.06 every decimal figure on the card carries a source-overlap or as-of label
+PASS E17-3.01 each card prints at least one failure class and one applicability limit
+PASS E17-3.02 each card ends with the research-use-only sentence and says it is not a clinical validation
+PASS E17-3.03 card text and fixed texts pass the guard
+PASS E17-3.04 the card lists its pins and the stage version
+PASS E17-4.01 step page, report appendix and methods text carry the same card block, byte for byte
+PASS E17-4.02 all three show the same card hash
+PASS E17-4.03 the card hash recomputes from the card content
+PASS E17-4.04 editing one character of a surface block is detectable
+PASS E17-5.01 building twice gives the same hash
+PASS E17-5.02 changing one gate value changes the hash and the text
+PASS E17-5.03 changing the leakage record changes the printed overlap
+PASS E17-5.04 if the strict figure was not run, the headline is withheld rather than shown alone
+PASS SPEC-01 word count between 2,000 and 3,500
+MEASURED spec_words=3480
+PASS SPEC-02 front matter has title, status draft, created 2026-12-23 and tags
+PASS SPEC-03 twelve numbered sections in order
+PASS SPEC-04 References and the two closing tables are present
+PASS SPEC-05 task ids SX1-01.. are sequential and unique
+PASS SPEC-06 the stated total and task count equal the table
+MEASURED task_count=26
+MEASURED task_hours=232
+PASS SPEC-07 the row column agrees with the task ranges
+PASS SPEC-08 the stated hours by row equal the table
+PASS SPEC-09 the stated R1 minimum per row, under the cut and in full, equals the table
+MEASURED r1_minimum_under_cut=212
+PASS SPEC-10 owner decisions SX1-D1.. are sequential, each with a default
+PASS SPEC-11 no emoji, no e-mail address, no proxy host
+PASS SPEC-12 at least eight wikilinks, each naming an existing specification
+PASS SPEC-13 every message quoted in section 5 equals sx1_messages.json exactly (12 or more)
+PASS SPEC-14 all 26 acceptance tests named in section 8 have checks in this script
+PASS SPEC-15 owner and licence flags appear in the backlog
+PASS SPEC-16 unverified items are marked UNVERIFIED
+PASS SPEC-17 every UDL id cited exists in library_v1.tsv
+SUMMARY checks=214 pass=214 fail=0

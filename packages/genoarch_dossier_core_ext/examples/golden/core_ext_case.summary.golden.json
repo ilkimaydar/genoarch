@@ -1,0 +1,552 @@
+{
+  "assumptions": [
+    {
+      "allowed": [
+        "never_skip_s15",
+        "spec_s12_skips_s13_to_s15"
+      ],
+      "basis": "S15 section 4.1 says the dossier is never skipped; S12 section 2 would skip steps 13 to 15 (theme TH30, option a)",
+      "choice": "s12_skip_rule",
+      "decision_id": "S15-T2 (no id in the specification; interface themes TH15, TH28, TH30)",
+      "default": "never_skip_s15"
+    },
+    {
+      "allowed": [
+        "SKIPPED",
+        "ABSTAINED"
+      ],
+      "basis": "interface sketch A18: stub envelopes for the two stages that have no package stand in as SKIPPED",
+      "choice": "stub_status",
+      "decision_id": "S15-T2 (no id in the specification; interface themes TH15, TH28, TH30)",
+      "default": "SKIPPED"
+    },
+    {
+      "allowed": [
+        "SUCCEEDED",
+        "ABSTAINED"
+      ],
+      "basis": "interface sketch A09 marks the S09 decision no_modality_fit as an owner decision; SUCCEEDED keeps the answer that S09 gave",
+      "choice": "no_modality_fit_status",
+      "decision_id": "S15-T2 (no id in the specification; interface themes TH15, TH28, TH30)",
+      "default": "SUCCEEDED"
+    },
+    {
+      "allowed": [
+        "scope_reason",
+        "prose_only"
+      ],
+      "basis": "S15 section 4.3 proposes UNVERIFIED:<scope>:<reason>; OD-044 option (a)",
+      "choice": "flag_grammar",
+      "decision_id": "D-S15-1",
+      "default": "scope_reason"
+    },
+    {
+      "allowed": [
+        "label_unreviewed",
+        "refuse_partner_share_unreviewed"
+      ],
+      "basis": "OD-055 interim label (c): drafts ship labelled unreviewed until a reviewer is found",
+      "choice": "question_review",
+      "decision_id": "D-S15-3",
+      "default": "label_unreviewed"
+    },
+    {
+      "allowed": [
+        "taint_and_statement",
+        "gate_out"
+      ],
+      "basis": "S15 section 4.8: class C rows carry the CC BY-SA 3.0 taint and a fixed statement",
+      "choice": "class_c",
+      "decision_id": "A10-D1",
+      "default": "taint_and_statement"
+    },
+    {
+      "allowed": [
+        "id_link_digest_only",
+        "drop_rows"
+      ],
+      "basis": "S15 section 3: class D keeps id, link and digest only",
+      "choice": "class_d",
+      "decision_id": "A10-D4",
+      "default": "id_link_digest_only"
+    },
+    {
+      "allowed": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "basis": "register row L02A-45 has the verdict ATTRIBUTION; the terms page is script-rendered and unread (the register wins over the specification)",
+      "choice": "ctgov_licence_class",
+      "decision_id": "S15-T8 (LICENCE; register row L02A-45; no decision id in the specification)",
+      "default": "B"
+    },
+    {
+      "allowed": [
+        0.0,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "basis": "S15 section 3: calls are spaced 0.5 s (a pick of the specification)",
+      "choice": "ctgov_min_interval_s",
+      "decision_id": "S15-T8 (LICENCE; register row L02A-45; no decision id in the specification)",
+      "default": 0.5
+    },
+    {
+      "allowed": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "basis": "S15 section 9: the lookup is one to four requests per case",
+      "choice": "ctgov_max_requests",
+      "decision_id": "S15-T8 (LICENCE; register row L02A-45; no decision id in the specification)",
+      "default": 4
+    },
+    {
+      "allowed": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "basis": "the specification names the page-size parameter and no value; 50 is a pick of this package (UNVERIFIED)",
+      "choice": "ctgov_page_size",
+      "decision_id": "S15-T8 (LICENCE; register row L02A-45; no decision id in the specification)",
+      "default": 50
+    },
+    {
+      "allowed": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "basis": "S15 section 3: format and terms of the FDA orphan database were not read; unread terms fail closed to class D",
+      "choice": "orphan_licence_class",
+      "decision_id": "S15-T10 (LICENCE; no register row found; no decision id in the specification)",
+      "default": "D"
+    },
+    {
+      "allowed": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "basis": "register row L02A-05: CC BY 4.0 for the downloads (attribution); row L02A-06 puts the API behind an agreement and is not used",
+      "choice": "orphadata_licence_class",
+      "decision_id": "S15-T12 (LICENCE; register rows L02A-05 and L02A-06; no decision id in the specification)",
+      "default": "B"
+    }
+  ],
+  "case_asof": "2026-12-23",
+  "package": "genoarch_dossier_core_ext",
+  "part_a_adapters": {
+    "assumed": {
+      "choices": [
+        {
+          "choice": "no_modality_fit_status",
+          "decision_id": "S15-T2 (no id in the specification; interface themes TH15, TH28, TH30)",
+          "label": "DEFAULT_ASSUMED",
+          "value": "SUCCEEDED"
+        },
+        {
+          "choice": "s12_skip_rule",
+          "decision_id": "S15-T2 (no id in the specification; interface themes TH15, TH28, TH30)",
+          "label": "DEFAULT_ASSUMED",
+          "value": "never_skip_s15"
+        },
+        {
+          "choice": "stub_status",
+          "decision_id": "S15-T2 (no id in the specification; interface themes TH15, TH28, TH30)",
+          "label": "DEFAULT_ASSUMED",
+          "value": "SKIPPED"
+        }
+      ],
+      "label": "DEFAULT_ASSUMED"
+    },
+    "ledger_gap": null,
+    "move_reasons": [
+      "duplicate_of_documented_flag",
+      "gate_to_documented_place",
+      "stage_list_to_envelope_list"
+    ],
+    "moves": 6,
+    "notes": 26,
+    "pins": {
+      "converted": 26,
+      "drafts": 32,
+      "pin_evidence": "example only: the digest is made from the pin key; a real run supplies register evidence",
+      "with_retrieval_time": 26,
+      "without_evidence": "PIN"
+    },
+    "plan": {
+      "S13": "run",
+      "S14": "run",
+      "S15": "run"
+    },
+    "stages": [
+      {
+        "guarantee": "stratum",
+        "knowledge_asof": "2026-12-23",
+        "n_abstentions": 0,
+        "n_pins": 0,
+        "stage": "S01",
+        "status": "SUCCEEDED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "stratum",
+        "knowledge_asof": "2026-12-23",
+        "n_abstentions": 0,
+        "n_pins": 3,
+        "stage": "S02",
+        "status": "SUCCEEDED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "none",
+        "knowledge_asof": "2026-12-23",
+        "n_abstentions": 3,
+        "n_pins": 4,
+        "stage": "S03",
+        "status": "SUCCEEDED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "none",
+        "knowledge_asof": "2026-12-23",
+        "n_abstentions": 0,
+        "n_pins": 4,
+        "stage": "S04",
+        "status": "SUCCEEDED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "none",
+        "knowledge_asof": "2026-12-23",
+        "n_abstentions": 0,
+        "n_pins": 0,
+        "stage": "S05",
+        "status": "ABSTAINED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "none",
+        "knowledge_asof": "2026-12-23",
+        "n_abstentions": 0,
+        "n_pins": 4,
+        "stage": "S06",
+        "status": "SUCCEEDED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "none",
+        "knowledge_asof": "2026-12-23",
+        "n_abstentions": 1,
+        "n_pins": 1,
+        "stage": "S07",
+        "status": "SUCCEEDED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "none",
+        "knowledge_asof": "2026-12-23",
+        "n_abstentions": 0,
+        "n_pins": 0,
+        "stage": "S08",
+        "status": "SUCCEEDED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "curated_assertion",
+        "knowledge_asof": "2026-12-23",
+        "n_abstentions": 0,
+        "n_pins": 4,
+        "stage": "S09",
+        "status": "SUCCEEDED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "none",
+        "knowledge_asof": "2026-06-30",
+        "n_abstentions": 0,
+        "n_pins": 0,
+        "stage": "S10",
+        "status": "ABSTAINED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "none",
+        "knowledge_asof": "2022-01-01",
+        "n_abstentions": 0,
+        "n_pins": 4,
+        "stage": "S11",
+        "status": "SUCCEEDED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "none",
+        "knowledge_asof": "2026-12-23",
+        "n_abstentions": 1,
+        "n_pins": 0,
+        "stage": "S12",
+        "status": "SKIPPED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "none",
+        "knowledge_asof": "2026-12-23",
+        "n_abstentions": 1,
+        "n_pins": 0,
+        "stage": "S13",
+        "status": "SKIPPED",
+        "uncovered_pointers": []
+      },
+      {
+        "guarantee": "none",
+        "knowledge_asof": "2026-12-23",
+        "n_abstentions": 0,
+        "n_pins": 8,
+        "stage": "S14",
+        "status": "SUCCEEDED",
+        "uncovered_pointers": []
+      }
+    ],
+    "unverified_register": {
+      "flag_rows": 26,
+      "prose_rows": 3,
+      "rows": 29,
+      "stages_adopted": [
+        "S01",
+        "S02",
+        "S03",
+        "S05",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "stages_not_adopted": [
+        "S04",
+        "S06"
+      ]
+    }
+  },
+  "part_b_assembly": {
+    "ctgov": {
+      "api_docs_verified": false,
+      "assumed": {
+        "choices": [
+          {
+            "choice": "ctgov_licence_class",
+            "decision_id": "S15-T8 (LICENCE; register row L02A-45; no decision id in the specification)",
+            "label": "DEFAULT_ASSUMED",
+            "value": "B"
+          },
+          {
+            "choice": "ctgov_max_requests",
+            "decision_id": "S15-T8 (LICENCE; register row L02A-45; no decision id in the specification)",
+            "label": "DEFAULT_ASSUMED",
+            "value": 4
+          },
+          {
+            "choice": "ctgov_min_interval_s",
+            "decision_id": "S15-T8 (LICENCE; register row L02A-45; no decision id in the specification)",
+            "label": "DEFAULT_ASSUMED",
+            "value": 0.5
+          },
+          {
+            "choice": "ctgov_page_size",
+            "decision_id": "S15-T8 (LICENCE; register row L02A-45; no decision id in the specification)",
+            "label": "DEFAULT_ASSUMED",
+            "value": 50
+          }
+        ],
+        "label": "DEFAULT_ASSUMED"
+      },
+      "dropped_first_posted_after_asof": [
+        "SYNTH-NCT00000013"
+      ],
+      "fields_left_out": [
+        "contacts",
+        "eligibility",
+        "locations"
+      ],
+      "mode": "snapshot",
+      "pauses_s": [
+        0.5,
+        0.5
+      ],
+      "requests": 3,
+      "status": "queried",
+      "studies_kept": [
+        "SYNTH-NCT00000002",
+        "SYNTH-NCT00000011",
+        "SYNTH-NCT00000012"
+      ],
+      "unverified": [
+        "UNVERIFIED:ctgov_api:endpoint and parameter names read from secondary sources",
+        "UNVERIFIED:ctgov_api:response field names not read from the service",
+        "UNVERIFIED:ctgov_terms:modern terms page not read",
+        "UNVERIFIED:ctgov_asof:record history not available so existence only"
+      ]
+    },
+    "dossiers": [
+      {
+        "content_sha256": "sha256:2a936ce2c7fc57547ef16a8069c3bb06ec4d3a179025e6a901713957b953117e",
+        "fixed_ids": [
+          "licence_c",
+          "no_dx",
+          "no_e2e",
+          "no_rec",
+          "prepared_not_sent",
+          "reg_note",
+          "safety_note",
+          "trial_note"
+        ],
+        "level2_live": false,
+        "n_evidence_rows": 4,
+        "n_retrieval_rows": 2,
+        "name": "internal",
+        "profile": "internal",
+        "redaction_counts": {
+          "class_d_kept_id_link_digest": 1
+        },
+        "variant_text_left": true
+      },
+      {
+        "content_sha256": "sha256:4270c795ce699af5371a6b77b699e716d5cf567a65ffdf8003f18004c85803f2",
+        "fixed_ids": [
+          "licence_c",
+          "no_dx",
+          "no_e2e",
+          "no_rec",
+          "prepared_not_sent",
+          "redacted_variants",
+          "reg_note",
+          "safety_note",
+          "trial_note"
+        ],
+        "level2_live": false,
+        "n_evidence_rows": 4,
+        "n_retrieval_rows": 2,
+        "name": "partner_share_without_attestation",
+        "profile": "partner_share",
+        "redaction_counts": {
+          "class_d_kept_id_link_digest": 1,
+          "variant_rows_removed": 1,
+          "variant_text_removed": 8
+        },
+        "variant_text_left": false
+      },
+      {
+        "content_sha256": "sha256:86cc01dc8f2200dc8397f16ce34c6b4de002d4ca1f27c1b65703648f982b7335",
+        "fixed_ids": [
+          "licence_c",
+          "no_dx",
+          "no_e2e",
+          "no_rec",
+          "prepared_not_sent",
+          "reg_note",
+          "safety_note",
+          "trial_note"
+        ],
+        "level2_live": true,
+        "n_evidence_rows": 4,
+        "n_retrieval_rows": 2,
+        "name": "partner_share_with_live_level2",
+        "profile": "partner_share",
+        "redaction_counts": {
+          "attestation_taken_from_s08": 1,
+          "class_d_kept_id_link_digest": 1
+        },
+        "variant_text_left": true
+      }
+    ],
+    "expert_centres": {
+      "centres_for_disease_1": [
+        "SYNTH-EC-001"
+      ],
+      "licence_class": "B",
+      "release": "SYNTH-2026-12"
+    },
+    "matchmaking": [
+      {
+        "kind": "phenopacket",
+        "requires": [
+          "human_submission",
+          "consent_attestation_if_level2"
+        ],
+        "status": "prepared_not_sent"
+      },
+      {
+        "kind": "mme",
+        "requires": [
+          "human_submission",
+          "consent_attestation_if_level2"
+        ],
+        "status": "prepared_not_sent"
+      },
+      {
+        "kind": "genematcher",
+        "requires": [
+          "human_submission",
+          "consent_attestation_if_level2"
+        ],
+        "status": "not_prepared"
+      },
+      {
+        "kind": "registry_catalogue_lookup",
+        "requires": [
+          "human_submission"
+        ],
+        "status": "not_prepared"
+      }
+    ],
+    "orphan": {
+      "row_text_kept": false,
+      "sources": [
+        {
+          "licence_class": "D",
+          "n_rows": 1,
+          "source": "fda_orphan_database",
+          "status": "queried"
+        },
+        {
+          "licence_class": "D",
+          "n_rows": 1,
+          "source": "eu_orphan_register",
+          "status": "queried"
+        }
+      ],
+      "status": "queried"
+    },
+    "questions": {
+      "by_state": {
+        "reviewed_unsigned": 1,
+        "signed_off": 0,
+        "unreviewed": 11
+      },
+      "n": 12,
+      "n_unsigned_templates": 12,
+      "template_set_checks": []
+    }
+  },
+  "research_use_notice": "Research use only. Triage material for people who work on this case; it states nothing about care.",
+  "states": [
+    "unreviewed",
+    "reviewed_unsigned",
+    "signed_off"
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "version": "0.1.0"
+}

@@ -1,0 +1,137 @@
+{
+ "_synthetic": true,
+ "_label": "SYNTHETIC, not a real person. Invented counts, copied from the S07 worked example (case SYN-0007); do not edit the values.",
+ "case_id": "SYN-0007",
+ "knowledge_asof": "2026-12-23",
+ "assay_date": "2026-10-01",
+ "tissue": "cultured_fibroblast",
+ "nota_prior": 0.1,
+ "candidates": [
+  {
+   "id": "c1",
+   "gene_symbol": "GENE_A",
+   "variant": "chr3:g.50000200G>A",
+   "prior": 0.45,
+   "mechanism": "LoF_NMD",
+   "s04_bin": null,
+   "expected_fc": 0.5
+  },
+  {
+   "id": "c2",
+   "gene_symbol": "GENE_B",
+   "variant": "chr5:g.70000300C>T",
+   "prior": 0.3,
+   "mechanism": "GoF_DN",
+   "s04_bin": null,
+   "expected_fc": null
+  },
+  {
+   "id": "c3",
+   "gene_symbol": "GENE_C",
+   "variant": "chr9:g.30000400A>G",
+   "prior": 0.15,
+   "mechanism": "splice",
+   "s04_bin": "high",
+   "expected_fc": null
+  }
+ ],
+ "lanes": [
+  {
+   "lane": "expression",
+   "pipeline": {
+    "tool": "outrider-class (synthetic)",
+    "version": "SYNTHETIC",
+    "params_sha256": "SYNTHETIC"
+   },
+   "reference": {
+    "kind": "byo",
+    "n_ref": 96,
+    "sha256": "SYNTHETIC",
+    "licence_class": "D",
+    "build": "GRCh38",
+    "annotation": "placeholder",
+    "strand": "no",
+    "paired": true,
+    "library": "polyA",
+    "tissue": "cultured_fibroblast"
+   },
+   "qc": {
+    "dna_rna_concordance": 0.97,
+    "outlier_sample": false
+   },
+   "rows": [
+    {
+     "candidate_id": "c1",
+     "p": 0.4592,
+     "effect": -0.0346,
+     "mu": 380.0,
+     "phi": 0.02
+    }
+   ]
+  },
+  {
+   "lane": "allelic",
+   "pipeline": {
+    "tool": "mae-class (synthetic)",
+    "version": "SYNTHETIC",
+    "params_sha256": "SYNTHETIC"
+   },
+   "reference": {
+    "kind": "byo",
+    "n_ref": 96,
+    "sha256": "SYNTHETIC",
+    "licence_class": "D",
+    "build": "GRCh38",
+    "annotation": "placeholder",
+    "strand": "no",
+    "paired": true,
+    "library": "polyA",
+    "tissue": "cultured_fibroblast"
+   },
+   "qc": {
+    "dna_rna_concordance": 0.97,
+    "outlier_sample": false
+   },
+   "rows": [
+    {
+     "candidate_id": "c1",
+     "p": 0.3633,
+     "effect": 0.375,
+     "depth": 8,
+     "alt": 3
+    }
+   ]
+  },
+  {
+   "lane": "splicing",
+   "pipeline": {
+    "tool": "fraser-class (synthetic)",
+    "version": "SYNTHETIC",
+    "params_sha256": "SYNTHETIC"
+   },
+   "reference": {
+    "kind": "byo",
+    "n_ref": 96,
+    "sha256": "SYNTHETIC",
+    "licence_class": "D",
+    "build": "GRCh38",
+    "annotation": "placeholder",
+    "strand": "no",
+    "paired": true,
+    "library": "polyA",
+    "tissue": "cultured_fibroblast"
+   },
+   "qc": {
+    "dna_rna_concordance": 0.97,
+    "outlier_sample": false
+   },
+   "rows": [
+    {
+     "candidate_id": "c3",
+     "p": 0.0012,
+     "effect": -0.31
+    }
+   ]
+  }
+ ]
+}

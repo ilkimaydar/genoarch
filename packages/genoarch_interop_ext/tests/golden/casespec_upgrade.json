@@ -1,0 +1,68 @@
+{
+ "abstention": null,
+ "case": {
+  "assembly": "GRCh38",
+  "case_id": "case_synth00001",
+  "created_year": 2026,
+  "engine_mode": "blended",
+  "f1_case_ref": null,
+  "inheritance_models": [
+   "AD"
+  ],
+  "knowledge_asof": null,
+  "modifier_hpo": [],
+  "onset_hpo": null,
+  "pedigree": [],
+  "phenotype_terms": [
+   {
+    "hpo_id": "HP:0001250",
+    "status": "present"
+   },
+   {
+    "hpo_id": "HP:0001252",
+    "status": "excluded"
+   },
+   {
+    "hpo_id": "HP:0001263",
+    "status": "present"
+   }
+  ],
+  "prior_tests": [],
+  "prior_tests_status": "UNKNOWN",
+  "requested_stages": [
+   "phenotype_rank"
+  ],
+  "schema_version": "2.0",
+  "sex": "F",
+  "universe": [
+   "DECIPHER",
+   "OMIM",
+   "ORPHA"
+  ],
+  "variants": [
+   {
+    "calls": {
+     "P": "nocall"
+    },
+    "key": "7-100000100-C-T"
+   },
+   {
+    "calls": {
+     "P": "nocall"
+    },
+    "key": "MT-100-A-G"
+   }
+  ]
+ },
+ "default_assumed": [
+  {
+   "basis": "DEFAULT_ASSUMED",
+   "decision": "D-SF4-1",
+   "value": "A"
+  }
+ ],
+ "notes": [],
+ "spec_hash": "sha256:ca69b9b4dc05357363cc6f771c744d989baeedaab5c2ffdbf91c6573de9279c9",
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "v1_digest": "2bbd70b0cb4f8275233227fe83e6f8f536a8b00070d165e3663f751e25b98c4f"
+}

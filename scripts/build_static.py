@@ -55,8 +55,8 @@ short_description: HPO gene and disease ranking with a model confidence
 # Genoarch
 
 Rank candidate diseases and genes for undiagnosed cases from HPO phenotype terms, with a model confidence, an
-open-world (abstain) test, next-phenotype suggestions and gene-association hypotheses. The analysis runs entirely
-in the browser on a compact index built from the HPO release {hpo}.
+open-world (abstain) test, the terms that would most change the ranking (a research hypothesis) and gene-association
+hypotheses. The analysis runs entirely in the browser on a compact index built from the HPO release {hpo}.
 
 Research use only. Not a medical device. Not for diagnosis or treatment decisions.
 
@@ -134,6 +134,8 @@ def main() -> int:
         raise SystemExit("no link to roadmap.html found in index.html")
     html = html.replace('      <a href="structure.html">Structure viewer</a>\n', "")  # IMP20: the viewer is a separate page, not part of the single file
     html = html.replace('      <a href="models.html">Models and services</a>\n', "")  # IMP21: separate page, not in the single file
+    html = html.replace('      <a href="board.html">Case board</a>\n', "")  # IMP35: separate page, not in the single file
+    html = html.replace('      <a href="report.html">Report viewer</a>\n', "")  # IMP36: separate page, not in the single file
     css, n_fonts = embed_fonts((web / "css" / "app.css").read_text(), web / "fonts")
     eng_js = (web / "js" / "engine.js").read_text().replace("</script", "<\\/script")
     app_js = (web / "js" / "app.js").read_text().replace("</script", "<\\/script")

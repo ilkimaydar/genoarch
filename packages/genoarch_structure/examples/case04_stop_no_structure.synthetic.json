@@ -1,0 +1,34 @@
+{
+  "calibrators": [],
+  "evidence": {
+    "pdb_snapshot": "2026-06-24",
+    "sifts_snapshot": "2026-06-24",
+    "uniprot": {
+      "accession": "P0SYN4",
+      "gene_symbol": "SYNG4",
+      "retrieved": "2026-06-24",
+      "sequence": "GGCIGGALYVEMMRYSCAVFMMQPFYHRMQMLLYYHHKQRDSDVKYLRNFNKKHRSYKFGNFWNIFSLMDRYIGPINLRPDHFYQMDPMWIFLQGLWPASFMPVLYFRHYSSQHNGALPLLQETVCCESMSVKKFWKGFKMHYFYDAGPETDIVWDKAEKHRLPCFLMLAHDIRIKRVLMCDPIRMSDHFINLIRKYLYH"
+    }
+  },
+  "header": "SYNTHETIC, not a real person",
+  "input": {
+    "allow_prediction": true,
+    "alpha": 0.1,
+    "case_id": "SYN-S10-0004",
+    "knowledge_asof": "2026-06-30",
+    "max_prediction_credits": 240,
+    "residues": [
+      {
+        "alt_aa": "P",
+        "position": 100,
+        "ref_aa": "S"
+      }
+    ],
+    "target": {
+      "taxid": 9606,
+      "uniprot": "P0SYN4"
+    }
+  },
+  "note": "SYNTHETIC. No experimental entry and no model were supplied for the target; prediction is not built in this package, so the run stops with no_structure.",
+  "synthetic": true
+}

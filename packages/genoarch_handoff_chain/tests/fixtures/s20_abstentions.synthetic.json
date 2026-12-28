@@ -1,0 +1,33 @@
+{
+ "abstentions": [
+  {
+   "code": "TIER_UNSTABLE",
+   "event": "sv-5-2000000-2090000-DEL",
+   "message": "The class changes within this call's breakpoint uncertainty (VUS, LP), so no single class was issued. Points range from 0.30 to 0.90.",
+   "reason": "below_threshold",
+   "resolves_with": [
+    {
+     "action": "junction_resolving_assay",
+     "text": "junction-resolving assay or a caller with a tighter CIPOS"
+    },
+    {
+     "action": "narrow_breakpoint_interval",
+     "text": "narrow the breakpoint interval (now at most +-5000 bp) until one class holds at every corner"
+    }
+   ]
+  },
+  {
+   "code": "COMPLEX_REARRANGEMENT",
+   "event": "sv-3-3000000-3215000-INV",
+   "message": "This is a balanced or complex rearrangement. The 2020 CNV standard scores copy-number loss and gain only, so no class was issued; gene overlap is listed.",
+   "reason": "input_out_of_domain",
+   "resolves_with": [
+    {
+     "action": "long_read_or_optical_mapping",
+     "text": "long-read or optical mapping"
+    }
+   ]
+  }
+ ],
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}

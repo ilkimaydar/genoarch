@@ -1,0 +1,112 @@
+{
+ "synthetic": true,
+ "label": "SYNTHETIC: every sequence, accession, gene, panel and case is invented; no real person, sample, accession or file is used.",
+ "build": "SYN1",
+ "pinned_set": [
+  "SYNT_000001.1",
+  "SYNT_000002.1"
+ ],
+ "contigs": [
+  {
+   "accession": "SYNC_000001.1",
+   "key_name": "91",
+   "length": 180,
+   "sequence": "GAAGTATAATTTTAGAGTTGGGGCGTTCCCGGTCTAAAAAACGTTCACACAGTGGCTCCAGATCCATGGGCGGCCATACATACCCGTGGGGGGCAATATTGCTGCTCCCCAGCCAGTCCATTTAATCTTTTGATAATCACGTGAAACAGAAGCTTCATTGTAGCAATCTATAATCGACTT"
+  },
+  {
+   "accession": "SYNC_000002.1",
+   "key_name": "92",
+   "length": 180,
+   "sequence": "TACACGTCTAGTGGCGTTTGCTTCTCAAACTAGTTGAGCGTGCCATAGTATGGTAGAGGCAGGGGTACCCCCCTCTCACTTCGAACAGAGCCAATTCATAGAATAACACATTATATTCAACCCAGCCCCCCTACCAGTGAAATAAGATGTTTTTTCAGATAACGAACGCATAGACGCGTC"
+  },
+  {
+   "accession": "SYNM_000001.1",
+   "key_name": "MT",
+   "length": 60,
+   "mito": true,
+   "sequence": "CAGGGAAAGACTGCCAAATGACTAAAGTGCAGGACACCGAACGATCCTACTAACCTGAAC"
+  }
+ ],
+ "transcripts": [
+  {
+   "accession": "SYNT_000001.1",
+   "gene": "SYNGENE1",
+   "contig": "SYNC_000001.1",
+   "strand": "+",
+   "exons": [
+    [
+     21,
+     60
+    ],
+    [
+     91,
+     130
+    ],
+    [
+     151,
+     170
+    ]
+   ],
+   "cds_start_tx": 11,
+   "cds_end_tx": 91,
+   "mane": "select"
+  },
+  {
+   "accession": "SYNT_000002.1",
+   "gene": "SYNGENE2",
+   "contig": "SYNC_000002.1",
+   "strand": "-",
+   "exons": [
+    [
+     31,
+     50
+    ],
+    [
+     71,
+     110
+    ],
+    [
+     131,
+     170
+    ]
+   ],
+   "cds_start_tx": 11,
+   "cds_end_tx": 91,
+   "mane": "select"
+  }
+ ],
+ "genes": [
+  {
+   "symbol": "SYNGENE1",
+   "hgnc_id": "SYN-HGNC:0001"
+  },
+  {
+   "symbol": "SYNGENE2",
+   "hgnc_id": "SYN-HGNC:0002"
+  },
+  {
+   "symbol": "SYNGENE3",
+   "hgnc_id": "SYN-HGNC:0003"
+  },
+  {
+   "symbol": "SYNGENE4",
+   "hgnc_id": "SYN-HGNC:0004"
+  },
+  {
+   "symbol": "SYNGENE5",
+   "hgnc_id": "SYN-HGNC:0005"
+  },
+  {
+   "symbol": "SYNGENE6",
+   "hgnc_id": "SYN-HGNC:0006"
+  },
+  {
+   "symbol": "SYNGENE7",
+   "hgnc_id": "SYN-HGNC:0007"
+  },
+  {
+   "symbol": "SYNGENE8",
+   "hgnc_id": "SYN-HGNC:0008"
+  }
+ ]
+}

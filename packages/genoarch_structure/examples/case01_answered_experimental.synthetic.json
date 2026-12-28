@@ -1,0 +1,177 @@
+{
+  "calibrators": [
+    "calibrators/SYN-CAL-SITE-0.synthetic.json"
+  ],
+  "evidence": {
+    "afdb_candidates": [
+      {
+        "accession": "P0SYN1",
+        "all_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "coordinates_file": "coords/AF-P0SYN1-F1.ca.tsv",
+        "entry_id": "AF-P0SYN1-F1@v6",
+        "latest_version": 6,
+        "model_created": "2025-08-01",
+        "uniprot_range": [
+          1,
+          340
+        ],
+        "version": 6
+      }
+    ],
+    "ligand_contacts": [
+      {
+        "contact_residues": [
+          208,
+          210,
+          212,
+          245,
+          247,
+          301
+        ],
+        "entry_id": "0SYN:A",
+        "ligand_id": "LIG-SYN",
+        "released": "2024-03-13"
+      },
+      {
+        "contact_residues": [
+          150,
+          151
+        ],
+        "entry_id": "0SYN:A",
+        "ligand_id": "ADD-SYN",
+        "released": "2024-03-13"
+      }
+    ],
+    "ligand_exclusion": [
+      "ADD-SYN"
+    ],
+    "pdb_candidates": [
+      {
+        "engineered_positions": [],
+        "entry_id": "0SYN:A",
+        "initial_release_date": "2024-03-13",
+        "mapped_uniprot": "P0SYN1",
+        "mapping": [
+          {
+            "author_residue_number": 212,
+            "structure_aa": "R",
+            "uniprot_position": 212
+          }
+        ],
+        "method": "X-ray diffraction",
+        "method_class": "xray",
+        "observed_fraction": 0.93,
+        "resolution_A": 1.9,
+        "source_rank": 1,
+        "uniprot_range": [
+          20,
+          340
+        ]
+      },
+      {
+        "engineered_positions": [],
+        "entry_id": "0SYM:A",
+        "initial_release_date": "2023-05-02",
+        "mapped_uniprot": "P0SYN1",
+        "mapping": [
+          {
+            "author_residue_number": null,
+            "structure_aa": null,
+            "uniprot_position": 212
+          }
+        ],
+        "method": "X-ray diffraction",
+        "method_class": "xray",
+        "observed_fraction": null,
+        "resolution_A": 2.1,
+        "source_rank": 2,
+        "uniprot_range": [
+          20,
+          340
+        ]
+      }
+    ],
+    "pdb_snapshot": "2026-06-24",
+    "pockets": [
+      {
+        "detector": "p2rank",
+        "native_score": 14.2,
+        "pocket_id": "p2r-1",
+        "residues": [
+          208,
+          210,
+          212,
+          245
+        ]
+      },
+      {
+        "detector": "fpocket",
+        "native_score": 0.52,
+        "pocket_id": "fpk-1",
+        "residues": [
+          210,
+          212,
+          247,
+          301
+        ]
+      },
+      {
+        "detector": "p2rank",
+        "native_score": 6.1,
+        "pocket_id": "p2r-2",
+        "residues": [
+          96,
+          99,
+          100,
+          133,
+          135
+        ]
+      },
+      {
+        "detector": "fpocket",
+        "native_score": 0.33,
+        "pocket_id": "fpk-2",
+        "residues": [
+          99,
+          100,
+          133
+        ]
+      }
+    ],
+    "sifts_snapshot": "2026-06-24",
+    "uniprot": {
+      "accession": "P0SYN1",
+      "gene_symbol": "SYNG1",
+      "retrieved": "2026-06-24",
+      "sequence": "RKSREQVMFAKDPNYFNDMKSICSCMDPIRCCRYFFKDDNPAELFHLMMSGQTNADMMNVFNFQAPLRERVKSGDVHPDYNNGATGTFPFRKSRGMQVVCDVMGRHIVRIPTIWMYPRAMTMAKDPKYRASITVCVMVLFAYDRDIRTYKGSDKPNCGLQCQMTKRQMNPSHKIGTKIAQDISECLVLEWNVPGLPVRWYWRICWWVHHKERCNCGWHYICFSTYDQCYCCFNMGCGINGTFQWKHWHGEMPSVHYHVWFHKEGIVQNMGNKIYRRPTWEIWEWGAYTMGKHQSNCQCLHSCCSRHTKSMKCIPHQRTCHHPFKKWPCHCQNFEPGWYCQ"
+    }
+  },
+  "header": "SYNTHETIC, not a real person",
+  "input": {
+    "allow_prediction": true,
+    "alpha": 0.1,
+    "case_id": "SYN-S10-0001",
+    "knowledge_asof": "2026-06-30",
+    "max_prediction_credits": 240,
+    "residues": [
+      {
+        "alt_aa": "W",
+        "position": 212,
+        "ref_aa": "R"
+      }
+    ],
+    "target": {
+      "taxid": 9606,
+      "uniprot": "P0SYN1"
+    }
+  },
+  "note": "SYNTHETIC. An experimental entry covers residue 212 (tier E1), so the model is not needed. The site list holds an observed-ligand site and a detector consensus below the threshold. The numbers follow the specification's own invented answered fixture.",
+  "synthetic": true
+}

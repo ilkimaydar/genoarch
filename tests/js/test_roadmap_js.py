@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_roadmap_md as R  # noqa: E402
 
 DATA = ROOT / "web" / "data" / "roadmap.json"
+PHASE_B = "Phase B: existing-compound and repurposing hypotheses (planning from public data)"  # SCOPE03-005
 
 
 def run_node(node, tmp_path, doc, filters=(), counts=()):
@@ -61,6 +62,20 @@ def test_count_and_caption_text(node, tmp_path):
     assert out["captions"][0] == f"Genoarch status as of {as_of}, all items."
     assert out["captions"][1] == f"Genoarch status as of {as_of}, filtered to Phase A: diagnosis."
     assert out["captions"][2] == f"Genoarch status as of {as_of}, filtered to Planned."
-    assert out["captions"][3] == f"Genoarch status as of {as_of}, filtered to Phase B: drug-discovery planning, Specified."
+    assert out["captions"][3] == f"Genoarch status as of {as_of}, filtered to {PHASE_B}, Specified."
     assert out["phaseLabels"] == [p["label"] for p in doc["phases"]]
     assert out["unknownPhase"] == "zzz"
+
+
+# SCOPE03-005: the name of Phase B says what the steps do (existing compounds and repurposing, planned from public data); the old name could be read as a
+# drug-discovery service. The name is the owner's roadmap word (owner row FIX11A-O02): reverting the commit that holds this test restores the old name.
+
+
+def test_phase_b_has_the_new_name_in_the_data_the_readme_rows_and_the_bullet():
+    doc = R.load(DATA)
+    assert [p["label"] for p in doc["phases"] if p["id"] == "B"] == [PHASE_B]
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert readme.count(PHASE_B) == sum(1 for r in doc["rows"] if r["phase"] == "B") == 10  # the generated status rows
+    assert "**Existing-compound and repurposing side (Phase B).**" in readme
+    for name, text in (("README.md", readme), ("web/data/roadmap.json", DATA.read_text(encoding="utf-8"))):
+        assert "drug-discovery planning" not in text.lower(), name

@@ -1,0 +1,213 @@
+{
+  "_label": "SYNTHETIC, not a real person. Every record, id, gene and drug name is invented; no real paper, patient or product is described. The audit counts are invented to exercise the gate and are not results. Converted from the SB10 spec example `sb10_11e_reports.synthetic.json`.",
+  "accuracy_claims_allowed": false,
+  "input": {
+    "case": {
+      "gene": "GENE_X",
+      "aliases": [],
+      "alias_collides": false,
+      "disease": "SYN-DIS-0001",
+      "disease_terms": [],
+      "asof": "2024-06-30",
+      "now": "2026-12-23",
+      "sources": [
+        "europepmc",
+        "pubmed"
+      ]
+    },
+    "s11": {
+      "names": {
+        "synthamide": "SYN-CPD-0001",
+        "fictazol": "SYN-CPD-0002"
+      },
+      "withheld_names": {
+        "hazardex": "SYN-CPD-0005"
+      }
+    },
+    "class_lexicon": {
+      "nucleic_acid": [
+        "antisense oligonucleotide",
+        "oligonucleotide"
+      ],
+      "cell_or_gene": [
+        "gene therapy",
+        "cell therapy"
+      ],
+      "diet_or_supplement": [
+        "ketogenic diet",
+        "vitamin"
+      ],
+      "procedure": [
+        "vagus nerve stimulation",
+        "surgery",
+        "resection"
+      ],
+      "biologic": [
+        "monoclonal antibody",
+        "enzyme replacement"
+      ]
+    },
+    "records": [
+      {
+        "id": "SYN-PMID-0001",
+        "source": "MED",
+        "pub_types": [
+          "Case Reports"
+        ],
+        "first_index": "2023-03-10",
+        "first_pub": "2023-03-01",
+        "abstract": "A 6-year-old girl with a GENE_X variant was treated with synthamide. Seizure frequency decreased. Other antiseizure medicines were continued. The dose was 5 mg/kg/day."
+      },
+      {
+        "id": "SYN-PMID-0002",
+        "source": "MED",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "first_index": "2022-05-02",
+        "first_pub": "2022-04-20",
+        "abstract": "Retrospective series of 9 patients with GENE_X-related epilepsy treated with fictazol. Four patients had fewer seizures, three had no change and two had worse seizures. Somnolence was reported in three."
+      },
+      {
+        "id": "SYN-PMID-0003",
+        "source": "MED",
+        "pub_types": [
+          "Journal Article",
+          "Observational Study"
+        ],
+        "first_index": "2021-08-01",
+        "first_pub": "2021-07-15",
+        "abstract": "Cohort of 14 patients with GENE_X variants treated with synthamide. No improvement in seizure frequency was seen."
+      },
+      {
+        "id": "SYN-PPR-0003",
+        "source": "PPR",
+        "pub_types": [
+          "Preprint"
+        ],
+        "first_index": "2020-11-15",
+        "first_pub": "2020-11-10",
+        "abstract": "Cohort of 14 patients with GENE_X variants treated with synthamide. No improvement in seizure frequency was seen."
+      },
+      {
+        "id": "SYN-PMID-0004",
+        "source": "MED",
+        "pub_types": [
+          "Case Reports"
+        ],
+        "first_index": "2024-09-15",
+        "first_pub": "2024-09-01",
+        "abstract": "A 4-year-old girl with a GENE_X variant was treated with fictazol. Fewer seizures were reported."
+      },
+      {
+        "id": "SYN-PMID-0005",
+        "source": "MED",
+        "pub_types": [
+          "Case Reports"
+        ],
+        "first_index": "2022-01-10",
+        "first_pub": "2022-01-05",
+        "abstract": "A 3-year-old boy with a GENE_X variant was treated with fictazol and improved."
+      },
+      {
+        "id": "SYN-PMID-0006",
+        "source": "MED",
+        "pub_types": [
+          "Randomized Controlled Trial"
+        ],
+        "first_index": "2023-11-20",
+        "first_pub": "2023-11-10",
+        "abstract": "Randomized, placebo-controlled trial of synthamide in 30 patients (SYN-NCT-0001). The primary outcome did not differ significantly. Dosing was 2 mg/kg twice daily."
+      },
+      {
+        "id": "SYN-PMID-0007",
+        "source": "MED",
+        "pub_types": [
+          "Case Reports"
+        ],
+        "first_index": "2023-06-01",
+        "first_pub": "2023-05-20",
+        "abstract": "A 9-year-old boy with a GENE_X variant received hazardex and improved."
+      },
+      {
+        "id": "SYN-PMID-0008",
+        "source": "MED",
+        "pub_types": [
+          "Review"
+        ],
+        "first_index": "2023-02-01",
+        "first_pub": "2023-01-20",
+        "abstract": "A narrative review of treatment options in GENE_X-related epilepsy."
+      }
+    ],
+    "preprint_links": {
+      "SYN-PPR-0003": "SYN-PMID-0003"
+    },
+    "crossref_updates": {
+      "SYN-PMID-0005": [
+        {
+          "type": "retraction",
+          "date": "2025-02-01"
+        }
+      ]
+    },
+    "crossref_checked": true,
+    "extraction_audit": {
+      "n": 200,
+      "k": {
+        "design": 196,
+        "n_reported": 192,
+        "interventions": 190,
+        "outcome": 194
+      },
+      "min_lower_bound": 0.9
+    },
+    "resources": [
+      {
+        "name": "europepmc",
+        "version": "SYN-SNAPSHOT-1",
+        "retrieved": "2026-12-23",
+        "licence_class": "B"
+      },
+      {
+        "name": "pubmed",
+        "version": "SYN-SNAPSHOT-1",
+        "retrieved": "2026-12-23",
+        "licence_class": "B"
+      },
+      {
+        "name": "crossref",
+        "version": "SYN-SNAPSHOT-1",
+        "retrieved": "2026-12-23",
+        "licence_class": "D"
+      }
+    ]
+  },
+  "scenarios": {
+    "sparse": {
+      "records": [
+        "SYN-PMID-0001",
+        "SYN-PMID-0005"
+      ]
+    },
+    "none": {
+      "records": [
+        "SYN-PMID-0004",
+        "SYN-PMID-0008"
+      ]
+    },
+    "ambiguous": {
+      "alias_collides": true
+    }
+  },
+  "extraction_audit_failing": {
+    "n": 200,
+    "k": {
+      "design": 196,
+      "n_reported": 192,
+      "interventions": 190,
+      "outcome": 176
+    },
+    "min_lower_bound": 0.9
+  }
+}

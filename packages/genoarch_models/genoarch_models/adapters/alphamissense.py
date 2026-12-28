@@ -130,6 +130,6 @@ class AlphaMissenseAdapter(ModelAdapter):
         score, label = data["score"], data["class_label"]
         if isinstance(score, bool) or not isinstance(score, (int, float)) or not math.isfinite(score):
             raise ResponseParseError("score is not a finite number")
-        if not isinstance(label, str) or not re.match(CLASS_LABEL, label):
+        if not isinstance(label, str) or not re.fullmatch(CLASS_LABEL, label):
             raise ResponseParseError("class_label is not a plain lower-case label")
         return self._response(request, {"found": True, "score": float(score), "class_label": label}, labels=labels)

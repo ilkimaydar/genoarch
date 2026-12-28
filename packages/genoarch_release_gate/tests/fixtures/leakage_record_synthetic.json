@@ -1,0 +1,75 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "_label": "SYNTHETIC EXAMPLE. All values are invented and deliberately unlike the E0 audit numbers. The record shape follows SL10 section 8.2; the guard rule names (LEAKAGE_UNSTRATIFIED) are SL10's.",
+  "records": [
+    {
+      "record_id": "SYNTH-EVAL-001",
+      "declared": {
+        "pins": {
+          "hpo": "release B (synthetic)",
+          "phenopacket_store": "0.1.27"
+        },
+        "split_unit_made_disjoint": "disease",
+        "reference_date_rule": "earliest of four PubMed date fields",
+        "label_type": "latest-release",
+        "date_granularity": "per case"
+      },
+      "own_source_overlap": {
+        "definition": "the case's source publication is cited in index rows of its own disease",
+        "calibration_share": 0.5,
+        "evaluation_share": 0.7,
+        "note": "lower bound: citations in OMIM and Orphanet records are untraceable"
+      },
+      "stratified_metrics": [
+        {
+          "metric": "disease top-1",
+          "overlap": 0.6,
+          "no_overlap": 0.3,
+          "within_disease_difference": 0.25
+        },
+        {
+          "metric": "ECE",
+          "overlap": 0.15,
+          "no_overlap": 0.1
+        }
+      ],
+      "shift_check": {
+        "overlap_share_difference": 0.2,
+        "tolerated_shift": "UNSET: first baseline needed",
+        "per_stratum_ece_reported": true
+      },
+      "intervention": {
+        "kind": "none yet",
+        "planned": [
+          "own-source deletion rerun",
+          "as-of rerun dated before the source"
+        ]
+      },
+      "guard_result": {
+        "status": "PASS_WITH_LABEL",
+        "may_publish": "numbers only as 'latest-release, 70% own-source overlap' beside each headline number",
+        "accuracy_claim_allowed": false,
+        "golden_cases_use": "regression_only"
+      }
+    },
+    {
+      "record_id": "SYNTH-EVAL-002",
+      "declared": {
+        "pins": {
+          "hpo": "release B (synthetic)"
+        },
+        "split_unit_made_disjoint": "not stated",
+        "reference_date_rule": null,
+        "label_type": null
+      },
+      "own_source_overlap": null,
+      "stratified_metrics": [],
+      "guard_result": {
+        "status": "LEAKAGE_UNSTRATIFIED",
+        "may_publish": "nothing",
+        "message": "Release not decided: criterion EVAL-LEAKAGE has no valid measurement on this candidate (LEAKAGE_UNSTRATIFIED). No release was declared and the previous release stays current. This is not a test failure.",
+        "resolved_by": "declare the items in section 8.2 (1) to (4) and add the overlap and no-overlap strata"
+      }
+    }
+  ]
+}

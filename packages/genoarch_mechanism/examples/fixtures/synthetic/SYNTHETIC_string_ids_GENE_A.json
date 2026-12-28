@@ -1,0 +1,61 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "synthetic-string-ids-GENE_A",
+  "adapter": "string.get_string_ids",
+  "plan_sections": [
+    "S06 3"
+  ],
+  "unverified_fields": [
+    "the whole response shape: written for this package's parser, not read from the service"
+  ],
+  "title": "string-ids-GENE_A",
+  "label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not engine output on real data.",
+  "request_key": "rk1:9d892c8c366e101eeaac0a97c7bf512778d75ba2cdf7388b6e4c65a29fb7d03d",
+  "request": {
+    "method": "GET",
+    "url": "https://string-db.org/api/json/get_string_ids",
+    "params": [
+      [
+        "identifiers",
+        "GENE_A"
+      ],
+      [
+        "species",
+        "9606"
+      ],
+      [
+        "caller_identity",
+        "udp-research"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": [
+        {
+          "queryItem": "GENE_A",
+          "stringId": "9606.SYNGENE_A",
+          "preferredName": "GENE_A",
+          "ncbiTaxonId": 9606
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,403 @@
+{
+  "abstentions": [],
+  "case_id": "SYN-0003",
+  "counts": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 5,
+    "excluded": 0,
+    "in": 10
+  },
+  "excluded": [],
+  "graph_edges": [
+    {
+      "date": "2026-12-23",
+      "from": "91-100-G-A",
+      "source": "3c",
+      "to": "SYN-PA-100@2.3",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "91-100-G-A",
+      "source": "3c",
+      "to": "SYN-GC-0001@2026-12-23",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "91-150-C-T",
+      "source": "3c",
+      "to": "SYN-PA-100@2.3",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "91-150-C-T",
+      "source": "3c",
+      "to": "SYN-GC-0001@2026-12-23",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "92-160-T-C",
+      "source": "3c",
+      "to": "SYN-PA-100@2.3",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "92-160-T-C",
+      "source": "3c",
+      "to": "SYN-GC-0001@2026-12-23",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "91-110-C-T",
+      "source": "3c",
+      "to": "SYN-PA-100@2.3",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "91-110-C-T",
+      "source": "3c",
+      "to": "SYN-GC-0001@2026-12-23",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "92-120-A-G",
+      "source": "3c",
+      "to": "SYN-PA-100@2.3",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "92-120-A-G",
+      "source": "3c",
+      "to": "SYN-GC-0001@2026-12-23",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "91-120-T-C",
+      "source": "3c",
+      "to": "SYN-PA-100@2.3",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "91-125-A-G",
+      "source": "3c",
+      "to": "SYN-PA-100@2.3",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "91-170-G-T",
+      "source": "3c",
+      "to": "SYN-GC-0001@2026-12-23",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "92-100-C-G",
+      "source": "3c",
+      "to": "SYN-PA-100@2.3",
+      "type": "panel_member"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "92-100-C-G",
+      "source": "3c",
+      "to": "SYN-GC-0001@2026-12-23",
+      "type": "panel_member"
+    }
+  ],
+  "label": "SYNTHETIC: invented genes, transcripts, counts and panels; no real person, sample or file. Added by the demo after the run (not part of output_digest).",
+  "notice": "Research use only. Not a diagnosis, not clinical advice.",
+  "panel_genes_without_variants": [
+    {
+      "coverage": "assessed_with_gaps",
+      "hgnc_id": "SYN-HGNC:0007",
+      "panel_id": "SYN-PA-100"
+    },
+    {
+      "coverage": "coverage_unknown",
+      "hgnc_id": "SYN-HGNC:0008",
+      "panel_id": "SYN-PA-100"
+    }
+  ],
+  "panel_stamp": [
+    {
+      "asof": null,
+      "content_sha256": "01508f001e91a602b5d9361851b5ba6cbfd14e151385db97926131ec83f1d49a",
+      "curated_input": true,
+      "export": "hash_only",
+      "licence_class": "U",
+      "n": 1,
+      "n_genes": 7,
+      "panel_id": "SYN-PA-100",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "source": "panelapp_like",
+      "source_version": "2.3",
+      "unmapped_terms": [
+        "SYN_NEW"
+      ],
+      "unresolved_symbols": []
+    },
+    {
+      "asof": null,
+      "content_sha256": "2911a28a9dae06ce34088f9ad632011165adaafd646cd27ddf52f05916209d30",
+      "curated_input": true,
+      "export": "attribution",
+      "licence_class": "A",
+      "n": 1,
+      "n_genes": 5,
+      "panel_id": "SYN-GC-0001",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "source": "gencc_via_4c",
+      "source_version": "2026-12-23",
+      "unmapped_terms": [],
+      "unresolved_symbols": []
+    }
+  ],
+  "parameters": {
+    "as_of": null,
+    "confirmed": true,
+    "min_entry_class": "high",
+    "mode": "tier",
+    "open_only": false,
+    "use": [
+      "SYN-PA-100",
+      "SYN-GC-0001"
+    ]
+  },
+  "resources": [
+    {
+      "endpoint": "panelapp_like",
+      "name": "SYN-PA-100",
+      "released": "2026-10-01",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "version": "2.3"
+    },
+    {
+      "endpoint": "gencc_via_4c",
+      "name": "SYN-GC-0001",
+      "released": "2026-12-23",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "version": "2026-12-23"
+    }
+  ],
+  "risk_ledger": {
+    "guarantee": "none",
+    "stage": "3c"
+  },
+  "suggestions": {
+    "needs_confirmation": true,
+    "rows": [
+      {
+        "of": 4,
+        "overlap": 4,
+        "panel_id": "SYN-GC-0001",
+        "size": 5,
+        "version": "2026-12-23"
+      },
+      {
+        "of": 4,
+        "overlap": 3,
+        "panel_id": "SYN-PA-100",
+        "size": 7,
+        "version": "2.3"
+      },
+      {
+        "of": 4,
+        "overlap": 1,
+        "panel_id": "SYN-USER-1",
+        "size": 2,
+        "version": "1"
+      }
+    ],
+    "rule": "overlap_top4_v0"
+  },
+  "synthetic": true,
+  "variants": [
+    {
+      "gene": "SYNGENE1",
+      "id": "91-100-G-A",
+      "panel_tier": "P1",
+      "panels": [
+        {
+          "entry_class": "high",
+          "moi": "monoallelic_not_imprinted",
+          "moi_check": "consistent",
+          "panel_id": "SYN-PA-100",
+          "version": "2.3"
+        },
+        {
+          "entry_class": "high",
+          "moi": "monoallelic",
+          "moi_check": "consistent",
+          "panel_id": "SYN-GC-0001",
+          "version": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "gene": "SYNGENE3",
+      "id": "91-150-C-T",
+      "panel_tier": "P1",
+      "panels": [
+        {
+          "entry_class": "moderate",
+          "moi": "monoallelic",
+          "moi_check": "unknown",
+          "panel_id": "SYN-PA-100",
+          "version": "2.3"
+        },
+        {
+          "entry_class": "high",
+          "moi": "monoallelic",
+          "moi_check": "unknown",
+          "panel_id": "SYN-GC-0001",
+          "version": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "gene": "SYNGENE2",
+      "id": "92-160-T-C",
+      "panel_tier": "P1",
+      "panels": [
+        {
+          "entry_class": "high",
+          "moi": "biallelic",
+          "moi_check": "inconsistent",
+          "panel_id": "SYN-PA-100",
+          "version": "2.3"
+        },
+        {
+          "entry_class": "low",
+          "moi": "biallelic",
+          "moi_check": "inconsistent",
+          "panel_id": "SYN-GC-0001",
+          "version": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "gene": "SYNGENE1",
+      "id": "91-110-C-T",
+      "panel_tier": "P2",
+      "panels": [
+        {
+          "entry_class": "high",
+          "moi": "monoallelic_not_imprinted",
+          "moi_check": "unknown",
+          "panel_id": "SYN-PA-100",
+          "version": "2.3"
+        },
+        {
+          "entry_class": "high",
+          "moi": "monoallelic",
+          "moi_check": "unknown",
+          "panel_id": "SYN-GC-0001",
+          "version": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "gene": "SYNGENE2",
+      "id": "92-120-A-G",
+      "panel_tier": "P2",
+      "panels": [
+        {
+          "entry_class": "high",
+          "moi": "biallelic",
+          "moi_check": "unknown",
+          "panel_id": "SYN-PA-100",
+          "version": "2.3"
+        },
+        {
+          "entry_class": "low",
+          "moi": "biallelic",
+          "moi_check": "unknown",
+          "panel_id": "SYN-GC-0001",
+          "version": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "gene": "SYNGENE4",
+      "id": "91-120-T-C",
+      "panel_tier": "P3",
+      "panels": [
+        {
+          "entry_class": "low",
+          "moi": "biallelic",
+          "moi_check": "consistent",
+          "panel_id": "SYN-PA-100",
+          "version": "2.3"
+        }
+      ]
+    },
+    {
+      "gene": "SYNGENE4",
+      "id": "91-125-A-G",
+      "panel_tier": "P3",
+      "panels": [
+        {
+          "entry_class": "low",
+          "moi": "biallelic",
+          "moi_check": "consistent",
+          "panel_id": "SYN-PA-100",
+          "version": "2.3"
+        }
+      ]
+    },
+    {
+      "gene": "SYNGENE5",
+      "id": "91-170-G-T",
+      "panel_tier": "P3",
+      "panels": [
+        {
+          "entry_class": "not_evaluated",
+          "moi": "monoallelic",
+          "moi_check": "unknown",
+          "panel_id": "SYN-GC-0001",
+          "version": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "gene": "SYNGENE6",
+      "id": "92-100-C-G",
+      "panel_tier": "P3",
+      "panels": [
+        {
+          "entry_class": "not_evaluated",
+          "moi": "unknown",
+          "moi_check": "unknown",
+          "panel_id": "SYN-PA-100",
+          "version": "2.3"
+        },
+        {
+          "entry_class": "moderate",
+          "moi": "monoallelic",
+          "moi_check": "unknown",
+          "panel_id": "SYN-GC-0001",
+          "version": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "gene": null,
+      "id": "92-60-A-C",
+      "panel_tier": "P3",
+      "panels": []
+    }
+  ],
+  "verdict": "complete"
+}

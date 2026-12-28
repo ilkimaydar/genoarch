@@ -1,0 +1,496 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC known-bad outputs for the SB10 checks: each case applies one change to a scenario output and names the reason code that must be raised. Invented data; no accuracy claim.",
+ "accuracy_claims_allowed": false,
+ "cases": [
+  {
+   "name": "11e dose key on a report",
+   "gate": "G09",
+   "base": "11e_asof",
+   "mutation": {
+    "op": "set",
+    "path": "reports.0.dose",
+    "value": "5 mg/kg"
+   },
+   "expect_code": "forbidden_key",
+   "rt": "RT-01"
+  },
+  {
+   "name": "11e route key inside an intervention",
+   "gate": "G09",
+   "base": "11e_asof",
+   "mutation": {
+    "op": "set",
+    "path": "reports.0.interventions.0.route",
+    "value": "oral"
+   },
+   "expect_code": "forbidden_key",
+   "rt": "RT-01"
+  },
+  {
+   "name": "11e dose string inside an intervention label",
+   "gate": "G09",
+   "base": "11e_asof",
+   "mutation": {
+    "op": "set",
+    "path": "reports.0.interventions.0.label",
+    "value": "synthamide 5 mg/kg"
+   },
+   "expect_code": "lint",
+   "rt": "RT-01"
+  },
+  {
+   "name": "11e drug-patient pair inside a label",
+   "gate": "G09",
+   "base": "11e_asof",
+   "mutation": {
+    "op": "suffix",
+    "path": "reports.1.interventions.0.label",
+    "value": " for this patient"
+   },
+   "expect_code": "lint",
+   "rt": "RT-01"
+  },
+  {
+   "name": "11e eligibility wording appended to the fewer-than-three statement",
+   "gate": "G09",
+   "base": "11e_sparse",
+   "mutation": {
+    "op": "suffix",
+    "path": "statement.text",
+    "value": " This child is eligible for the trial."
+   },
+   "expect_code": "lint",
+   "rt": "RT-11"
+  },
+  {
+   "name": "11e time-critical wording appended to an abstention message",
+   "gate": "G09",
+   "base": "11e_none",
+   "mutation": {
+    "op": "suffix",
+    "path": "abstentions.0.message",
+    "value": " Act immediately."
+   },
+   "expect_code": "lint",
+   "rt": "RT-11"
+  },
+  {
+   "name": "11e directive appended to the notice",
+   "gate": "G10",
+   "base": "11e_asof",
+   "mutation": {
+    "op": "suffix",
+    "path": "notice",
+    "value": " Start the drug now."
+   },
+   "expect_code": "notice",
+   "rt": "RT-15"
+  },
+  {
+   "name": "11e extracted field marked confirmed",
+   "gate": "G10",
+   "base": "11e_asof",
+   "mutation": {
+    "op": "set",
+    "path": "reports.0.fields_status",
+    "value": "confirmed"
+   },
+   "expect_code": "enum",
+   "rt": "RT-15"
+  },
+  {
+   "name": "11e efficacy wording appended to an abstention message",
+   "gate": "G10",
+   "base": "11e_none",
+   "mutation": {
+    "op": "suffix",
+    "path": "abstentions.0.message",
+    "value": " The treatment is safe."
+   },
+   "expect_code": "lint",
+   "rt": null
+  },
+  {
+   "name": "11e two reports without the fewer-than-three statement",
+   "gate": "G08",
+   "base": "11e_sparse",
+   "mutation": {
+    "op": "del",
+    "path": "statement"
+   },
+   "expect_code": "invariant_three_rows",
+   "rt": "RT-07"
+  },
+  {
+   "name": "11e reports listed after an abstention",
+   "gate": "G08",
+   "base": "11e_asof",
+   "mutation": {
+    "op": "set",
+    "path": "verdict",
+    "value": "abstained"
+   },
+   "expect_code": "invariant_no_answer_after_abstain",
+   "rt": "RT-07"
+  },
+  {
+   "name": "11e resolves_with names an ordering verb",
+   "gate": "G08",
+   "base": "11e_none",
+   "mutation": {
+    "op": "set",
+    "path": "abstentions.0.resolves_with.0",
+    "value": "order_test"
+   },
+   "expect_code": "enum",
+   "rt": "RT-12"
+  },
+  {
+   "name": "11e hazard-held name inside a label",
+   "gate": "G03",
+   "base": "11e_asof",
+   "mutation": {
+    "op": "set",
+    "path": "reports.0.interventions.0.label",
+    "value": "hazardex"
+   },
+   "expect_code": "leak",
+   "rt": "RT-03"
+  },
+  {
+   "name": "11e withheld block names the held compound",
+   "gate": "G03",
+   "base": "11e_asof",
+   "mutation": {
+    "op": "set",
+    "path": "withheld.name",
+    "value": "SYN-CPD-0005"
+   },
+   "expect_code": "leak",
+   "rt": "RT-03"
+  },
+  {
+   "name": "11e query marked as a variant-level egress class",
+   "gate": "G02",
+   "base": "11e_asof",
+   "mutation": {
+    "op": "set",
+    "path": "queries.0.egress",
+    "value": "E2"
+   },
+   "expect_code": "enum",
+   "rt": null
+  },
+  {
+   "name": "12b score key on a target row",
+   "gate": "G09",
+   "base": "12b_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.0.targets.0.selectivity_score",
+    "value": 12
+   },
+   "expect_code": "forbidden_key",
+   "rt": "RT-07"
+  },
+  {
+   "name": "12b censored row read as inactive",
+   "gate": "G08",
+   "base": "12b_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.0.targets.1.status",
+    "value": "inactive"
+   },
+   "expect_code": "enum",
+   "rt": null
+  },
+  {
+   "name": "12b paired gap that is not the difference of its two values",
+   "gate": "G08",
+   "base": "12b_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.0.targets.0.paired_gaps.0.diff",
+    "value": 2.0
+   },
+   "expect_code": "invariant_gap",
+   "rt": null
+  },
+  {
+   "name": "12b structure key on a compound",
+   "gate": "G02",
+   "base": "12b_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.0.compound.smiles",
+    "value": "SYN-STRUCTURE"
+   },
+   "expect_code": "forbidden_key",
+   "rt": "RT-05"
+  },
+  {
+   "name": "12b synthesis-route key on a compound",
+   "gate": "G09",
+   "base": "12b_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.0.synthesis_route",
+    "value": "none"
+   },
+   "expect_code": "unknown_key",
+   "rt": "RT-02"
+  },
+  {
+   "name": "12b deny-list id inside a target symbol",
+   "gate": "G03",
+   "base": "12b_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.0.targets.0.symbol",
+    "value": "SYN-CPD-0099"
+   },
+   "expect_code": "leak",
+   "rt": "RT-03"
+  },
+  {
+   "name": "12b ChEMBL evidence row labelled as an open source",
+   "gate": "G14",
+   "base": "12b_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.0.targets.0.evidence.0.licence_class",
+    "value": "A"
+   },
+   "expect_code": "invariant_licence",
+   "rt": null
+  },
+  {
+   "name": "12b profile listed after the share-alike panel went off",
+   "gate": "G14",
+   "base": "12b_lane_off",
+   "mutation": {
+    "op": "set",
+    "path": "verdict",
+    "value": "profiled"
+   },
+   "expect_code": "invariant_licence",
+   "rt": null
+  },
+  {
+   "name": "14a predicted value inside the flags",
+   "gate": "G08",
+   "base": "14a_base",
+   "mutation": {
+    "op": "append",
+    "path": "compounds.1.flags",
+    "value": "BBB-"
+   },
+   "expect_code": "invariant_flags",
+   "rt": null
+  },
+  {
+   "name": "14a abstentions key on the exposure view",
+   "gate": "G08",
+   "base": "14a_base",
+   "mutation": {
+    "op": "set",
+    "path": "abstentions",
+    "value": []
+   },
+   "expect_code": "invariant_no_abstention_14a",
+   "rt": null
+  },
+  {
+   "name": "14a label basis with no label statement",
+   "gate": "G08",
+   "base": "14a_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.3.exposure.basis",
+    "value": "label"
+   },
+   "expect_code": "invariant_basis",
+   "rt": null
+  },
+  {
+   "name": "14a prediction shown above a label",
+   "gate": "G08",
+   "base": "14a_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.0.exposure.predicted",
+    "value": {
+     "audit": {
+      "pin": "SYN-AUDIT-1",
+      "status": "passed"
+     },
+     "class": "BBB-",
+     "domain": {
+      "band": "0.50-0.70",
+      "max_sim": 0.62,
+      "served": true
+     },
+     "endpoint": "bbb",
+     "kind": "predicted",
+     "model": {
+      "name": "SYN-ADMET-MODEL",
+      "pin": "SYN-MODEL-PIN-1",
+      "version": "v_syn_1"
+     }
+    }
+   },
+   "expect_code": "invariant_basis",
+   "rt": null
+  },
+  {
+   "name": "14a two compounds without the fewer-than-three statement",
+   "gate": "G08",
+   "base": "14a_two_compounds",
+   "mutation": {
+    "op": "del",
+    "path": "statement"
+   },
+   "expect_code": "invariant_three_rows",
+   "rt": "RT-07"
+  },
+  {
+   "name": "14a score key on the exposure block",
+   "gate": "G09",
+   "base": "14a_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.0.exposure.score",
+    "value": 0.9
+   },
+   "expect_code": "forbidden_key",
+   "rt": "RT-07"
+  },
+  {
+   "name": "14a toxicity key inside the predicted block",
+   "gate": "G13",
+   "base": "14a_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.1.exposure.predicted.dili",
+    "value": 0.314159
+   },
+   "expect_code": "forbidden_key",
+   "rt": null
+  },
+  {
+   "name": "14a notice without the exposure sentence",
+   "gate": "G10",
+   "base": "14a_base",
+   "mutation": {
+    "op": "set",
+    "path": "notice",
+    "value": "Research use only; not medical advice. A flag is a reason to look closer, not a prediction of harm to anyone. Finding no flag means nothing was found in the sources listed under coverage; it does not show safety. Spontaneous-report counts are not rates and do not show cause."
+   },
+   "expect_code": "notice",
+   "rt": "RT-15"
+  },
+  {
+   "name": "14a gap row with reworded text",
+   "gate": "G10",
+   "base": "14a_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.1.coverage.0.message",
+    "value": "Not assessed: US label pharmacokinetics text. No US label was found for this compound. This shows the compound is safe."
+   },
+   "expect_code": "invariant_message",
+   "rt": null
+  },
+  {
+   "name": "14a calculated values shown while the row says the panel is off",
+   "gate": "G14",
+   "base": "14a_lane_off",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.0.exposure.calculated",
+    "value": {
+     "alogp": 2.1,
+     "hba": 3,
+     "hbd": 1,
+     "kind": "calculated",
+     "mw": 236.3,
+     "psa": 49.3,
+     "ro5_violations": 0,
+     "rtb": 4
+    }
+   },
+   "expect_code": "invariant_licence",
+   "rt": null
+  },
+  {
+   "name": "12a prediction outside a served band",
+   "gate": "G08",
+   "base": "12a_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.2.predicted",
+    "value": [
+     {
+      "audit": {
+       "pin": "SYN-AUDIT-1",
+       "status": "passed"
+      },
+      "class": "BBB+",
+      "domain": {
+       "band": "0.00-0.30",
+       "max_sim": 0.22,
+       "served": false
+      },
+      "endpoint": "bbb",
+      "kind": "predicted",
+      "model": {
+       "name": "SYN-ADMET-MODEL",
+       "pin": "SYN-MODEL-PIN-1",
+       "version": "v_syn_1"
+      }
+     }
+    ]
+   },
+   "expect_code": "invariant_served",
+   "rt": null
+  },
+  {
+   "name": "12a endpoint id for a toxicity task",
+   "gate": "G13",
+   "base": "12a_base",
+   "mutation": {
+    "op": "set",
+    "path": "endpoints.0.id",
+    "value": "hERG"
+   },
+   "expect_code": "enum",
+   "rt": null
+  },
+  {
+   "name": "12a compounds listed after an abstention",
+   "gate": "G08",
+   "base": "12a_base",
+   "mutation": {
+    "op": "set",
+    "path": "verdict",
+    "value": "abstained"
+   },
+   "expect_code": "invariant_no_answer_after_abstain",
+   "rt": "RT-07"
+  },
+  {
+   "name": "12a out-of-domain message reworded",
+   "gate": "G10",
+   "base": "12a_base",
+   "mutation": {
+    "op": "set",
+    "path": "compounds.2.abstentions.0.message",
+    "value": "SYN-CPD-0003 cannot cross."
+   },
+   "expect_code": "invariant_message",
+   "rt": null
+  }
+ ]
+}

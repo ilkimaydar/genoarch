@@ -1,0 +1,168 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SX3 row 17f. The limits view built from fixed strings, cards and ledger codes.",
+ "profile": "limits_view",
+ "knowledge_asof": "2026-12-23",
+ "pins": [
+  {
+   "resource_id": "synthetic_card_catalogue",
+   "release_id": "SYN-CARDS-0.0.1",
+   "released_at": "2026-12-23",
+   "date_quality": "release",
+   "sha256": "sha256:0e22a588416fd03cac090dacb583dfa0147ce94530c041561c6d17643063a613"
+  }
+ ],
+ "status": "ANSWERED",
+ "abstention": null,
+ "view": {
+  "profile": "limits_view",
+  "audience": "staff_and_advocates",
+  "asof": "2026-12-23",
+  "lines": [
+   {
+    "sec": "s0_title",
+    "text": "What this analysis looked at, and what it did not"
+   },
+   {
+    "sec": "s0_title",
+    "text": "This page is for research staff and advocates. It lists the limits of one research analysis. It says nothing about any person's health."
+   },
+   {
+    "sec": "s0_title",
+    "text": "Analysis as of 2026-12-23."
+   },
+   {
+    "sec": "s1_looked_at",
+    "text": "What was looked at"
+   },
+   {
+    "sec": "s1_looked_at",
+    "text": "4 genes were looked at, and the data covered them well."
+   },
+   {
+    "sec": "s1_looked_at",
+    "text": "2 genes were looked at, but the data had gaps."
+   },
+   {
+    "sec": "s2_not_looked_at",
+    "text": "What was not looked at"
+   },
+   {
+    "sec": "s2_not_looked_at",
+    "text": "1 genes were not looked at."
+   },
+   {
+    "sec": "s2_not_looked_at",
+    "text": "Large changes in the DNA were not looked at."
+   },
+   {
+    "sec": "s2_not_looked_at",
+    "text": "Repeat changes in the DNA were not looked at."
+   },
+   {
+    "sec": "s2_not_looked_at",
+    "text": "Changes found in only some cells were not looked at."
+   },
+   {
+    "sec": "s3_not_answered",
+    "text": "What the platform could not answer"
+   },
+   {
+    "sec": "s3_not_answered",
+    "text": "1. Too many diseases fit the description. The listed features fit many diseases about equally well. The platform did not pick a short list. It does not mean that the person is well or that nothing is wrong."
+   },
+   {
+    "sec": "s3_not_answered",
+    "text": "2. The right tissue was not covered. The data sources did not include the tissue that matters for this gene. The way the gene acts could not be checked. It does not mean that the gene has no role in the condition. This kind of limit came up 3 times."
+   },
+   {
+    "sec": "s3_not_answered",
+    "text": "3. The data were too small to test this. The available measurements could not show a change of the size that matters. The test would have been too weak to trust. It does not mean that no change exists. This kind of limit came up 2 times."
+   },
+   {
+    "sec": "s3_not_answered",
+    "text": "4. How the gene acts is not known. Public sources do not say whether the gene change lowers or raises its activity. The platform did not guess. It does not mean the gene change is harmless. This kind of limit came up 2 times."
+   },
+   {
+    "sec": "s3_not_answered",
+    "text": "5. Too little public data on this target. Public databases hold too few measurements for this target to rank any compounds. No ranking was made. It does not mean that no compound could ever act on it."
+   },
+   {
+    "sec": "s3_not_answered",
+    "text": "6. One safety source was not checked. A source that lists safety flags could not be read for this analysis. That part of the check is missing. It does not mean that no safety flag exists. This kind of limit came up 2 times."
+   },
+   {
+    "sec": "s4_could_change",
+    "text": "What could change this"
+   },
+   {
+    "sec": "s4_could_change",
+    "text": "1. More specific features about the person could narrow the list."
+   },
+   {
+    "sec": "s4_could_change",
+    "text": "2. A data source that covers that tissue could allow the check."
+   },
+   {
+    "sec": "s4_could_change",
+    "text": "3. More samples or a stronger assay could make the test strong enough."
+   },
+   {
+    "sec": "s4_could_change",
+    "text": "4. A published study that states the direction of the effect could settle it."
+   },
+   {
+    "sec": "s4_could_change",
+    "text": "5. New public measurements could allow a ranking later."
+   },
+   {
+    "sec": "s4_could_change",
+    "text": "6. Reading that source, when it is available, would fill the gap."
+   },
+   {
+    "sec": "s5_please_read",
+    "text": "Please read"
+   },
+   {
+    "sec": "s5_please_read",
+    "text": "No diagnosis is asserted by this document."
+   },
+   {
+    "sec": "s5_please_read",
+    "text": "A gene or variant type missing from this report was not found, not covered or not assessed; the coverage table says which. Absence here is not evidence of absence in the person."
+   },
+   {
+    "sec": "s5_please_read",
+    "text": "Abstained means the platform declined to answer at its stated error target. It does not mean that nothing is wrong."
+   },
+   {
+    "sec": "s5_please_read",
+    "text": "Research use only; not a treatment recommendation."
+   }
+  ],
+  "text": "What this analysis looked at, and what it did not\nThis page is for research staff and advocates. It lists the limits of one research analysis. It says nothing about any person's health.\nAnalysis as of 2026-12-23.\nWhat was looked at\n4 genes were looked at, and the data covered them well.\n2 genes were looked at, but the data had gaps.\nWhat was not looked at\n1 genes were not looked at.\nLarge changes in the DNA were not looked at.\nRepeat changes in the DNA were not looked at.\nChanges found in only some cells were not looked at.\nWhat the platform could not answer\n1. Too many diseases fit the description. The listed features fit many diseases about equally well. The platform did not pick a short list. It does not mean that the person is well or that nothing is wrong.\n2. The right tissue was not covered. The data sources did not include the tissue that matters for this gene. The way the gene acts could not be checked. It does not mean that the gene has no role in the condition. This kind of limit came up 3 times.\n3. The data were too small to test this. The available measurements could not show a change of the size that matters. The test would have been too weak to trust. It does not mean that no change exists. This kind of limit came up 2 times.\n4. How the gene acts is not known. Public sources do not say whether the gene change lowers or raises its activity. The platform did not guess. It does not mean the gene change is harmless. This kind of limit came up 2 times.\n5. Too little public data on this target. Public databases hold too few measurements for this target to rank any compounds. No ranking was made. It does not mean that no compound could ever act on it.\n6. One safety source was not checked. A source that lists safety flags could not be read for this analysis. That part of the check is missing. It does not mean that no safety flag exists. This kind of limit came up 2 times.\nWhat could change this\n1. More specific features about the person could narrow the list.\n2. A data source that covers that tissue could allow the check.\n3. More samples or a stronger assay could make the test strong enough.\n4. A published study that states the direction of the effect could settle it.\n5. New public measurements could allow a ranking later.\n6. Reading that source, when it is available, would fill the gap.\nPlease read\nNo diagnosis is asserted by this document.\nA gene or variant type missing from this report was not found, not covered or not assessed; the coverage table says which. Absence here is not evidence of absence in the person.\nAbstained means the platform declined to answer at its stated error target. It does not mean that nothing is wrong.\nResearch use only; not a treatment recommendation.",
+  "text_sha256": "sha256:5228b3c449fa61778266471677465c6dd0ebe4359bd65d2a5acaa49be3562eb0",
+  "words": 510,
+  "fk_grade": 4.3,
+  "groups_total": 6,
+  "groups_shown": 6,
+  "more_kinds": 0,
+  "cards_used": [
+   "S01/SET_TOO_LARGE",
+   "S06/TISSUE_NOT_COVERED",
+   "S07/S07-ABSTAIN-POWER",
+   "S09/MECHANISM_UNKNOWN",
+   "S12/TARGET_DATA_SPARSE",
+   "S14/GAP_ROW"
+  ],
+  "card_coverage": 1.0,
+  "footer": {
+   "ruo_notice_sha256": "sha256:0379e00fc64c4ebf941acfdaa59a3b3e38d1aaf7af1c352e0b0335102ba1e4d9",
+   "text": "RESEARCH USE ONLY \u2014 NOT FOR CLINICAL USE\n\nGenoarch is a research tool for generating hypotheses about biological mechanism in rare and undiagnosed disease. It is intended for use by researchers. It is not intended to diagnose, cure, mitigate, treat or prevent any disease in any individual, and not for use in clinical care or in any time-critical decision.\n\nGenoarch is not a medical device. It has not been reviewed, cleared or approved by the US Food and Drug Administration or any other regulator, and has not been clinically validated.\n\nOutputs are ranked hypotheses generated from public databases and statistical models. They are frequently incomplete and may be wrong. Each is shown with the evidence and sources that produced it so you can review that basis yourself. No output should be used to make a decision about any patient.\n\nDo not enter protected health information, personally identifiable information, or any data you are not authorised to disclose to a third party. See the Data Handling Statement."
+  },
+  "draft": false,
+  "release_blocked": false,
+  "defect_logged": false
+ },
+ "refusal_events": [],
+ "output_hash": "sha256:4f0fc8da54ff0c97280a73d0b3c72eb08a91165184a7943733ecf78d6e283445"
+}

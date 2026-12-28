@@ -1,0 +1,36 @@
+{
+ "_label": "SYNTHETIC, not a real person. Golden output of the genoarch_casebook worked example (17f_view_refused.json).",
+ "abstention": {
+  "detail": "A sentence failed the wording check, so this page was not built.",
+  "next_action": "A person must fix the template. Research use only.",
+  "reason": "lint_refused",
+  "resolves_with": "report_template_issue",
+  "statistic": {
+   "families": 1.0
+  }
+ },
+ "knowledge_asof": "2026-12-23",
+ "output_hash": "sha256:2c52e6572fad673602064b4823a640e288fcfc9dd7e93fcd08a59cfc630e8ef7",
+ "pins": [
+  {
+   "date_quality": "release",
+   "release_id": "SYN-CARDS-0.0.1",
+   "released_at": "2026-12-23",
+   "resource_id": "synthetic_card_catalogue",
+   "sha256": "sha256:0e22a588416fd03cac090dacb583dfa0147ce94530c041561c6d17643063a613"
+  }
+ ],
+ "profile": "limits_view",
+ "refusal_events": [
+  {
+   "action": "refusal",
+   "ids": [
+    "ruled_out"
+   ],
+   "rule_id": "S17F-LINT",
+   "stage": "S17"
+  }
+ ],
+ "status": "ABSTAINED",
+ "view": null
+}

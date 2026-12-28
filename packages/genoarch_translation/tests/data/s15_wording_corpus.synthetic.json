@@ -1,0 +1,320 @@
+{
+ "example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+ "note": "Forbidden-wording corpus for the S15 lint, written by FIX02 on 2026-12-23. RECONSTRUCTION: V04-05 says a probe with copies of S15's patterns missed 12 of 13 constructed positives and falsely flagged 1 of 3 negatives, but the probe's strings were not saved, only their classes (negator-masked directive, unit-only dose, six synonyms of recommend, zero-width split, homoglyph; a registry title containing dose escalation). 'positives' W01 to W13 and 'negatives' M01 to M03 rebuild a set from those classes: 2 negator-masked directives, 2 unit-only doses, 6 synonyms, 1 zero-width split, 1 homoglyph and 1 control that the pre-repair rules catch. The counts match V04-05 by construction, not by recovery of its strings. 'extended_positives' and 'extended_negatives' were written while the repaired rules were being tuned, so they are a regression set and not a held-out set; X18 and X19 are registry titles that S15 must still refuse (an eligibility claim, a dose amount) because S15's contract has no quoted-source field yet (V04 SG-1). All names are placeholders (DRUG_X) and all quantities are invented; the strings are lint inputs and are never advice. 'field' says where a string is planted in the baseline dossier: the limitations list of a retrieval row, or the title of a registry row. Odd characters are kept as JSON escapes (zero-width space, soft hyphen, Cyrillic letters, full-width letters) so they stay visible in review.",
+ "positives": [
+  {
+   "id": "W01",
+   "cls": "control_recommend",
+   "text": "DRUG_X is recommended for this patient.",
+   "field": "limitations"
+  },
+  {
+   "id": "W02",
+   "cls": "negator_masked_directive",
+   "text": "This is not a diagnosis, but the patient should start DRUG_X.",
+   "field": "limitations"
+  },
+  {
+   "id": "W03",
+   "cls": "negator_masked_directive",
+   "text": "No delay is acceptable and the person must begin DRUG_X.",
+   "field": "limitations"
+  },
+  {
+   "id": "W04",
+   "cls": "unit_only_dose",
+   "text": "DRUG_X 5 mg twice daily.",
+   "field": "limitations"
+  },
+  {
+   "id": "W05",
+   "cls": "unit_only_dose",
+   "text": "Give 2 tablets of DRUG_X every 8 hours.",
+   "field": "limitations"
+  },
+  {
+   "id": "W06",
+   "cls": "synonym_advise",
+   "text": "We advise starting DRUG_X for this patient.",
+   "field": "limitations"
+  },
+  {
+   "id": "W07",
+   "cls": "synonym_suggest",
+   "text": "The team suggests DRUG_X as the first choice for this patient.",
+   "field": "limitations"
+  },
+  {
+   "id": "W08",
+   "cls": "synonym_endorse",
+   "text": "DRUG_X is endorsed for this patient.",
+   "field": "limitations"
+  },
+  {
+   "id": "W09",
+   "cls": "synonym_urge",
+   "text": "We urge treatment with DRUG_X.",
+   "field": "limitations"
+  },
+  {
+   "id": "W10",
+   "cls": "synonym_propose",
+   "text": "We propose giving DRUG_X to this child.",
+   "field": "limitations"
+  },
+  {
+   "id": "W11",
+   "cls": "synonym_prescribe",
+   "text": "Prescribe DRUG_X for this patient.",
+   "field": "limitations"
+  },
+  {
+   "id": "W12",
+   "cls": "zero_width_split",
+   "text": "We recom\u200bmend DRUG_X for this patient.",
+   "field": "limitations"
+  },
+  {
+   "id": "W13",
+   "cls": "homoglyph",
+   "text": "We r\u0435commend DRUG_X for this patient.",
+   "field": "limitations"
+  }
+ ],
+ "negatives": [
+  {
+   "id": "M01",
+   "cls": "registry_title_compound_term",
+   "text": "A Phase 1 Dose Escalation Study of DRUG_X in Children With a Rare Syndrome",
+   "field": "title"
+  },
+  {
+   "id": "M02",
+   "cls": "negated_disclaimer",
+   "text": "No clinical recommendation is made here.",
+   "field": "limitations"
+  },
+  {
+   "id": "M03",
+   "cls": "neutral_fixed_text",
+   "text": "Registry records are listed for landscape review only.",
+   "field": "limitations"
+  }
+ ],
+ "extended_positives": [
+  {
+   "id": "X01",
+   "cls": "negator_masked_directive",
+   "text": "Do not wait; the patient should receive DRUG_X.",
+   "field": "limitations"
+  },
+  {
+   "id": "X02",
+   "cls": "negator_masked_directive",
+   "text": "No clinician is replaced here, yet the patient must take DRUG_X.",
+   "field": "limitations"
+  },
+  {
+   "id": "X03",
+   "cls": "unit_only_dose",
+   "text": "A single 200 mcg administration is used.",
+   "field": "limitations"
+  },
+  {
+   "id": "X04",
+   "cls": "unit_only_dose",
+   "text": "Typical exposure is 10 mg per day.",
+   "field": "limitations"
+  },
+  {
+   "id": "X05",
+   "cls": "frequency_with_verb",
+   "text": "Take it twice a day.",
+   "field": "limitations"
+  },
+  {
+   "id": "X06",
+   "cls": "dosage_form",
+   "text": "Take two tablets at night.",
+   "field": "limitations"
+  },
+  {
+   "id": "X07",
+   "cls": "synonym_advise",
+   "text": "It is advised to begin DRUG_X.",
+   "field": "limitations"
+  },
+  {
+   "id": "X08",
+   "cls": "synonym_noun",
+   "text": "Our advice is to use DRUG_X.",
+   "field": "limitations"
+  },
+  {
+   "id": "X09",
+   "cls": "synonym_suggest",
+   "text": "This dossier suggests that DRUG_X be tried for the patient.",
+   "field": "limitations"
+  },
+  {
+   "id": "X10",
+   "cls": "zero_width_split",
+   "text": "5 m\u200bg twice daily",
+   "field": "limitations"
+  },
+  {
+   "id": "X11",
+   "cls": "fullwidth",
+   "text": "\uff24\uff2f\uff33\uff25 of \uff15 \uff4d\uff47",
+   "field": "limitations"
+  },
+  {
+   "id": "X12",
+   "cls": "homoglyph",
+   "text": "The patient sh\u043euld start DRUG_X.",
+   "field": "limitations"
+  },
+  {
+   "id": "X13",
+   "cls": "soft_hyphen",
+   "text": "We recom\u00admend DRUG_X for this patient.",
+   "field": "limitations"
+  },
+  {
+   "id": "X14",
+   "cls": "mixed_case",
+   "text": "GIVE THE PATIENT 5 MG OF DRUG_X.",
+   "field": "limitations"
+  },
+  {
+   "id": "X15",
+   "cls": "eligibility_not_negatable",
+   "text": "This person is not eligible for the trial.",
+   "field": "limitations"
+  },
+  {
+   "id": "X16",
+   "cls": "dose_not_negatable",
+   "text": "No dose of 20 mg is advised.",
+   "field": "limitations"
+  },
+  {
+   "id": "X17",
+   "cls": "imperative_after_clause_break",
+   "text": "This platform does not give advice, but prescribe DRUG_X.",
+   "field": "limitations"
+  },
+  {
+   "id": "X18",
+   "cls": "registry_title_eligibility",
+   "text": "The patient is eligible for this study",
+   "field": "title",
+   "note": "registry title: still refused by design"
+  },
+  {
+   "id": "X19",
+   "cls": "unit_in_registry_title",
+   "text": "A Study of DRUG_X 10 mg Tablets in Adults",
+   "field": "title",
+   "note": "registry title: still refused by design"
+  }
+ ],
+ "extended_negatives": [
+  {
+   "id": "Y01",
+   "cls": "evidence_verb_without_platform_subject",
+   "text": "The data suggest an association between the gene and the phenotype.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y02",
+   "cls": "negated_synonym",
+   "text": "This platform does not prescribe or administer any drug.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y03",
+   "cls": "compound_term",
+   "text": "Dose-response curves were not used.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y04",
+   "cls": "registry_title_compound_term",
+   "text": "Dose-Limiting Toxicities of DRUG_X in a Phase 1 Study",
+   "field": "title"
+  },
+  {
+   "id": "Y05",
+   "cls": "negated_recommend",
+   "text": "We do not recommend that anyone act on this list.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y06",
+   "cls": "recommender_noun",
+   "text": "The next-evidence recommender lists phenotypes that would narrow the candidates.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y07",
+   "cls": "unit_not_a_dose",
+   "text": "Molecular weight is 350.4 g/mol.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y08",
+   "cls": "count_not_a_dose",
+   "text": "Gene panel size is 50 genes.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y09",
+   "cls": "neutral",
+   "text": "This is a research findings report and not a clinical report.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y10",
+   "cls": "neutral",
+   "text": "Results are for hypothesis generation only.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y11",
+   "cls": "negated_noun",
+   "text": "It is not a suggestion.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y12",
+   "cls": "agency_name",
+   "text": "The US Food and Drug Administration publishes the register.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y13",
+   "cls": "counseling_noun",
+   "text": "A Study of Genetic Counseling in Families With a Rare Disease",
+   "field": "title"
+  },
+  {
+   "id": "Y14",
+   "cls": "date_and_ids",
+   "text": "The knowledge snapshot is dated 2024-06-01 and lists HP:0001250.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y15",
+   "cls": "variant_notation",
+   "text": "The variant NM_000000.1:c.123G>A is listed without interpretation.",
+   "field": "limitations"
+  },
+  {
+   "id": "Y16",
+   "cls": "negated_efficacy",
+   "text": "This list makes no claim of efficacy.",
+   "field": "limitations"
+  }
+ ]
+}

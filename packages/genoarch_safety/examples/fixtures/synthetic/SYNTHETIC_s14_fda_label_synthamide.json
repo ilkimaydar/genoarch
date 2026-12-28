@@ -1,0 +1,72 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "s14_fda_label_synthamide",
+  "adapter": "s14.fda_label",
+  "note": "SYNTHETIC, not a real person or a real record. Invented identifiers and numbers for contract testing; no live response was read.",
+  "plan_sections": [
+    "S14 3",
+    "S14 4",
+    "S14_examples/S14_worked_example.synthetic.json"
+  ],
+  "unverified_fields": [
+    "envelope: pin, released, release, total_rows, join, state, context",
+    "blocks: labels (field names beyond the ones the specification names)"
+  ],
+  "request_key": "rk1:c70f378f1d96f41beb013d26a6ae584798aa7fcb8cf30597cfd0123de8030679",
+  "request": {
+    "method": "GET",
+    "url": "https://api.fda.gov/drug/label.json",
+    "params": [
+      [
+        "s14_source",
+        "fda_label"
+      ],
+      [
+        "application_number",
+        "SYNTH:NDA000001"
+      ],
+      [
+        "name",
+        "SYNTHAMIDE"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "pin": "openFDA label endpoint, last_updated 2026-12-23 (SYNTHETIC pin)",
+        "released": "2026-12-23",
+        "total_rows": 1,
+        "join": "exact_id",
+        "blocks": {
+          "labels": [
+            {
+              "set_id": "SYNTH:SET_1",
+              "effective_time": "2026-03-30",
+              "version": "3",
+              "boxed_warning_heading": "RISK OF SYNTHETIC ORGAN INJURY",
+              "contraindication_headings": []
+            }
+          ]
+        }
+      }
+    }
+  }
+}

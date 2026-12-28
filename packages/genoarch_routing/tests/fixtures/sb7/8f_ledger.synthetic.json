@@ -1,0 +1,48 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SB7 row 8f. Twenty invented cases, 16 invented ledger entries (case cr_04 has one superseded entry), two invented client labels.",
+ "closed_lists": {
+  "case_type": ["trio_exome", "singleton_exome", "trio_genome", "singleton_genome", "panel", "other"],
+  "client_label": ["client_A", "client_B"],
+  "route": ["step_3", "step_4", "step_5", "8a", "8c", "8e", "outside_platform", "other"]
+ },
+ "registry_cases": [
+  {"case_ref": "cr_01", "case_type": "trio_exome", "client_label": "client_A", "last_abstain_stage": null},
+  {"case_ref": "cr_02", "case_type": "trio_exome", "client_label": "client_A", "last_abstain_stage": null},
+  {"case_ref": "cr_03", "case_type": "trio_exome", "client_label": "client_B", "last_abstain_stage": null},
+  {"case_ref": "cr_04", "case_type": "trio_exome", "client_label": "client_A", "last_abstain_stage": "S05"},
+  {"case_ref": "cr_05", "case_type": "trio_exome", "client_label": "client_A", "last_abstain_stage": "S05"},
+  {"case_ref": "cr_06", "case_type": "trio_exome", "client_label": "client_B", "last_abstain_stage": "S05"},
+  {"case_ref": "cr_07", "case_type": "trio_exome", "client_label": "client_B", "last_abstain_stage": "S03"},
+  {"case_ref": "cr_08", "case_type": "trio_exome", "client_label": "client_A", "last_abstain_stage": "S03"},
+  {"case_ref": "cr_09", "case_type": "trio_exome", "client_label": "client_B", "last_abstain_stage": "S05"},
+  {"case_ref": "cr_10", "case_type": "trio_exome", "client_label": "client_A", "last_abstain_stage": "S05"},
+  {"case_ref": "cr_11", "case_type": "trio_exome", "client_label": "client_B", "last_abstain_stage": "S05"},
+  {"case_ref": "cr_12", "case_type": "trio_exome", "client_label": "client_A", "last_abstain_stage": "S04"},
+  {"case_ref": "cr_13", "case_type": "singleton_exome", "client_label": "client_A", "last_abstain_stage": null},
+  {"case_ref": "cr_14", "case_type": "singleton_exome", "client_label": "client_B", "last_abstain_stage": "S05"},
+  {"case_ref": "cr_15", "case_type": "singleton_exome", "client_label": "client_A", "last_abstain_stage": "S03"},
+  {"case_ref": "cr_16", "case_type": "singleton_exome", "client_label": "client_B", "last_abstain_stage": "S05"},
+  {"case_ref": "cr_17", "case_type": "singleton_exome", "client_label": "client_A", "last_abstain_stage": "S03"},
+  {"case_ref": "cr_18", "case_type": "trio_genome", "client_label": "client_B", "last_abstain_stage": null},
+  {"case_ref": "cr_19", "case_type": "trio_genome", "client_label": "client_A", "last_abstain_stage": "S05"},
+  {"case_ref": "cr_20", "case_type": "trio_genome", "client_label": "client_B", "last_abstain_stage": "S05"}
+ ],
+ "ledger": [
+  {"entry_id": "en_01", "case_ref": "cr_01", "month": "2026-10", "outcome": "SOLVED", "route": "step_4", "supersedes": null, "snapshot": {"case_type": "trio_exome", "client_label": "client_A"}},
+  {"entry_id": "en_02", "case_ref": "cr_02", "month": "2026-11", "outcome": "SOLVED", "route": "8c", "supersedes": null, "snapshot": {"case_type": "trio_exome", "client_label": "client_A"}},
+  {"entry_id": "en_03", "case_ref": "cr_03", "month": "2026-12", "outcome": "SOLVED", "route": "step_4", "supersedes": null, "snapshot": {"case_type": "trio_exome", "client_label": "client_B"}},
+  {"entry_id": "en_04a", "case_ref": "cr_04", "month": "2026-10", "outcome": "IN_PROGRESS", "route": null, "supersedes": null, "snapshot": {"case_type": "trio_exome", "client_label": "client_A"}},
+  {"entry_id": "en_04b", "case_ref": "cr_04", "month": "2026-12", "outcome": "UNSOLVED", "route": null, "supersedes": "en_04a", "snapshot": {"case_type": "trio_exome", "client_label": "client_A"}},
+  {"entry_id": "en_05", "case_ref": "cr_05", "month": "2026-10", "outcome": "UNSOLVED", "route": null, "supersedes": null, "snapshot": {"case_type": "trio_exome", "client_label": "client_A"}},
+  {"entry_id": "en_06", "case_ref": "cr_06", "month": "2026-11", "outcome": "UNSOLVED", "route": null, "supersedes": null, "snapshot": {"case_type": "trio_exome", "client_label": "client_B"}},
+  {"entry_id": "en_07", "case_ref": "cr_07", "month": "2026-12", "outcome": "UNSOLVED", "route": null, "supersedes": null, "snapshot": {"case_type": "trio_exome", "client_label": "client_B"}},
+  {"entry_id": "en_08", "case_ref": "cr_08", "month": "2026-09", "outcome": "UNSOLVED", "route": null, "supersedes": null, "snapshot": {"case_type": "trio_exome", "client_label": "client_A"}},
+  {"entry_id": "en_09", "case_ref": "cr_09", "month": "2026-10", "outcome": "IN_PROGRESS", "route": null, "supersedes": null, "snapshot": {"case_type": "trio_exome", "client_label": "client_B"}},
+  {"entry_id": "en_13", "case_ref": "cr_13", "month": "2026-10", "outcome": "SOLVED", "route": "8a", "supersedes": null, "snapshot": {"case_type": "singleton_exome", "client_label": "client_A"}},
+  {"entry_id": "en_14", "case_ref": "cr_14", "month": "2026-11", "outcome": "UNSOLVED", "route": null, "supersedes": null, "snapshot": {"case_type": "singleton_exome", "client_label": "client_B"}},
+  {"entry_id": "en_15", "case_ref": "cr_15", "month": "2026-12", "outcome": "COMPLETED", "route": null, "supersedes": null, "snapshot": {"case_type": "singleton_exome", "client_label": "client_A"}},
+  {"entry_id": "en_18", "case_ref": "cr_18", "month": "2026-11", "outcome": "SOLVED", "route": "step_5", "supersedes": null, "snapshot": {"case_type": "trio_genome", "client_label": "client_B"}},
+  {"entry_id": "en_19", "case_ref": "cr_19", "month": "2026-12", "outcome": "IN_PROGRESS", "route": null, "supersedes": null, "snapshot": {"case_type": "trio_genome", "client_label": "client_A"}},
+  {"entry_id": "en_20", "case_ref": "cr_20", "month": "2026-09", "outcome": "IN_PROGRESS", "route": null, "supersedes": null, "snapshot": {"case_type": "trio_genome", "client_label": "client_B"}}
+ ]
+}

@@ -1,0 +1,519 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SX3 row 5c. Outputs for the five synthetic queries in 5c_input.synthetic.json.",
+ "outputs": [
+  {
+   "query_id": "Q-A",
+   "n_terms": 4,
+   "stratum": "4-5",
+   "masked_publications": [
+    "SYN-PUB-002"
+   ],
+   "n_masked_cases": 2,
+   "link_outs": [
+    {
+     "id": "pubcasefinder_home",
+     "label": "PubCaseFinder (case-report search)",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    },
+    {
+     "id": "decipher_home",
+     "label": "DECIPHER",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    },
+    {
+     "id": "phenomecentral_home",
+     "label": "PhenomeCentral",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    }
+   ],
+   "egress": {
+    "level": "E0",
+    "outbound_calls": 0
+   },
+   "knowledge_asof": "2026-12-23",
+   "status": "ANSWERED",
+   "abstention": null,
+   "header": "Published cases only, from corpus SYN-0.0.1 (2026-06-09). This is a similarity ranking, not a count of similar patients.",
+   "rows": [
+    {
+     "rank": 1,
+     "score": 2.304,
+     "store_case_id": "SYN-CASE-01",
+     "source": {
+      "id_type": "SYNTHETIC_PUB",
+      "id": "SYN-PUB-001"
+     },
+     "corpus_release": "SYN-0.0.1",
+     "reported_gene": [
+      "SYNGENE_A"
+     ],
+     "reported_disease": {
+      "id": "SYN:D1",
+      "label": "synthetic disease one"
+     },
+     "shared": [
+      {
+       "query_term": "SYN:0011",
+       "case_term": "SYN:0011",
+       "sim": 2.1
+      },
+      {
+       "query_term": "SYN:0013",
+       "case_term": "SYN:0013",
+       "sim": 3.6
+      },
+      {
+       "query_term": "SYN:0021",
+       "case_term": "SYN:0021",
+       "sim": 2.2
+      }
+     ],
+     "differing": {
+      "query_only": [
+       "SYN:0031"
+      ],
+      "case_only": []
+     },
+     "flags": []
+    },
+    {
+     "rank": 2,
+     "score": 2.071,
+     "store_case_id": "SYN-CASE-02",
+     "source": {
+      "id_type": "SYNTHETIC_PUB",
+      "id": "SYN-PUB-001"
+     },
+     "corpus_release": "SYN-0.0.1",
+     "reported_gene": [
+      "SYNGENE_A"
+     ],
+     "reported_disease": {
+      "id": "SYN:D1",
+      "label": "synthetic disease one"
+     },
+     "shared": [
+      {
+       "query_term": "SYN:0011",
+       "case_term": "SYN:0011",
+       "sim": 2.1
+      },
+      {
+       "query_term": "SYN:0013",
+       "case_term": "SYN:0012",
+       "sim": 2.4
+      },
+      {
+       "query_term": "SYN:0031",
+       "case_term": "SYN:0031",
+       "sim": 2.6
+      }
+     ],
+     "differing": {
+      "query_only": [
+       "SYN:0021"
+      ],
+      "case_only": []
+     },
+     "flags": []
+    },
+    {
+     "rank": 3,
+     "score": 1.804,
+     "store_case_id": "SYN-CASE-14",
+     "source": {
+      "id_type": "SYNTHETIC_PUB",
+      "id": "SYN-PUB-007"
+     },
+     "corpus_release": "SYN-0.0.1",
+     "reported_gene": [
+      "SYNGENE_C"
+     ],
+     "reported_disease": {
+      "id": "SYN:D3",
+      "label": "synthetic disease three"
+     },
+     "shared": [
+      {
+       "query_term": "SYN:0013",
+       "case_term": "SYN:0013",
+       "sim": 3.6
+      },
+      {
+       "query_term": "SYN:0021",
+       "case_term": "SYN:0021",
+       "sim": 2.2
+      }
+     ],
+     "differing": {
+      "query_only": [
+       "SYN:0011",
+       "SYN:0031"
+      ],
+      "case_only": [
+       "SYN:0041"
+      ]
+     },
+     "flags": []
+    }
+   ],
+   "few_rows_note": null,
+   "floor": 1.644,
+   "pins": [
+    {
+     "resource_id": "synthetic_case_corpus",
+     "release_id": "SYN-0.0.1",
+     "released_at": "2026-06-09",
+     "date_quality": "release",
+     "sha256": "sha256:6b7e3104d453c4b2bae0fc8f05362885ab648187fcf6edfc02f3c4038d064460"
+    },
+    {
+     "resource_id": "synthetic_ic_table",
+     "release_id": "SYN-IC-0.0.1",
+     "released_at": "2026-09-01",
+     "date_quality": "release",
+     "sha256": "sha256:dcb42e13b4c57741497a93e3631fc003f6254a38878e5216a24949104bb6dce4"
+    }
+   ],
+   "output_hash": "sha256:f5b0e77b092e0bf308a54e285e0c1ca23a02bf3efec3d915d94d242ea3232b7a"
+  },
+  {
+   "query_id": "Q-B",
+   "n_terms": 4,
+   "stratum": "4-5",
+   "masked_publications": [],
+   "n_masked_cases": 0,
+   "link_outs": [
+    {
+     "id": "pubcasefinder_home",
+     "label": "PubCaseFinder (case-report search)",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    },
+    {
+     "id": "decipher_home",
+     "label": "DECIPHER",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    },
+    {
+     "id": "phenomecentral_home",
+     "label": "PhenomeCentral",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    }
+   ],
+   "egress": {
+    "level": "E0",
+    "outbound_calls": 0
+   },
+   "knowledge_asof": "2026-12-23",
+   "status": "ABSTAINED",
+   "abstention": {
+    "reason": "no_case_above_floor",
+    "detail": "No published case in corpus SYN-0.0.1 shares enough features with this phenotype to be listed. This does not show that no similar patient exists.",
+    "statistic": {
+     "best_score": 0.0,
+     "floor": 1.644
+    },
+    "next_action": "Add specific features, or search again after a newer corpus release is pinned. Research use only.",
+    "resolves_with": "extra_hpo_terms"
+   },
+   "header": null,
+   "rows": [],
+   "few_rows_note": null,
+   "floor": 1.644,
+   "pins": [
+    {
+     "resource_id": "synthetic_case_corpus",
+     "release_id": "SYN-0.0.1",
+     "released_at": "2026-06-09",
+     "date_quality": "release",
+     "sha256": "sha256:6b7e3104d453c4b2bae0fc8f05362885ab648187fcf6edfc02f3c4038d064460"
+    },
+    {
+     "resource_id": "synthetic_ic_table",
+     "release_id": "SYN-IC-0.0.1",
+     "released_at": "2026-09-01",
+     "date_quality": "release",
+     "sha256": "sha256:dcb42e13b4c57741497a93e3631fc003f6254a38878e5216a24949104bb6dce4"
+    }
+   ],
+   "output_hash": "sha256:d2c9e10f4c353b7fddf97cfba5e93203227489b70e17fa2de3b3c57ce2f8f7c1"
+  },
+  {
+   "query_id": "Q-C",
+   "n_terms": 6,
+   "stratum": "6-8",
+   "masked_publications": [],
+   "n_masked_cases": 0,
+   "link_outs": [
+    {
+     "id": "pubcasefinder_home",
+     "label": "PubCaseFinder (case-report search)",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    },
+    {
+     "id": "decipher_home",
+     "label": "DECIPHER",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    },
+    {
+     "id": "phenomecentral_home",
+     "label": "PhenomeCentral",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    }
+   ],
+   "egress": {
+    "level": "E0",
+    "outbound_calls": 0
+   },
+   "knowledge_asof": "2026-12-23",
+   "status": "ANSWERED",
+   "abstention": null,
+   "header": "Published cases only, from corpus SYN-0.0.1 (2026-06-09). This is a similarity ranking, not a count of similar patients.",
+   "rows": [
+    {
+     "rank": 1,
+     "score": 2.408,
+     "store_case_id": "SYN-CASE-07",
+     "source": {
+      "id_type": "SYNTHETIC_PUB",
+      "id": "SYN-PUB-004"
+     },
+     "corpus_release": "SYN-0.0.1",
+     "reported_gene": [
+      "SYNGENE_B"
+     ],
+     "reported_disease": {
+      "id": "SYN:D2",
+      "label": "synthetic disease two"
+     },
+     "shared": [
+      {
+       "query_term": "SYN:0022",
+       "case_term": "SYN:0022",
+       "sim": 2.9
+      },
+      {
+       "query_term": "SYN:0032",
+       "case_term": "SYN:0032",
+       "sim": 3.3
+      },
+      {
+       "query_term": "SYN:0042",
+       "case_term": "SYN:0042",
+       "sim": 3.1
+      }
+     ],
+     "differing": {
+      "query_only": [
+       "SYN:0011",
+       "SYN:0013",
+       "SYN:0021"
+      ],
+      "case_only": []
+     },
+     "flags": []
+    },
+    {
+     "rank": 2,
+     "score": 2.325,
+     "store_case_id": "SYN-CASE-04",
+     "source": {
+      "id_type": "SYNTHETIC_PUB",
+      "id": "SYN-PUB-002"
+     },
+     "corpus_release": "SYN-0.0.1",
+     "reported_gene": [
+      "SYNGENE_A"
+     ],
+     "reported_disease": {
+      "id": "SYN:D1",
+      "label": "synthetic disease one"
+     },
+     "shared": [
+      {
+       "query_term": "SYN:0013",
+       "case_term": "SYN:0013",
+       "sim": 3.6
+      },
+      {
+       "query_term": "SYN:0022",
+       "case_term": "SYN:0022",
+       "sim": 2.9
+      }
+     ],
+     "differing": {
+      "query_only": [
+       "SYN:0011",
+       "SYN:0021",
+       "SYN:0032",
+       "SYN:0042"
+      ],
+      "case_only": []
+     },
+     "flags": []
+    }
+   ],
+   "few_rows_note": "Only 2 published cases passed the similarity floor. This does not show that no other similar case exists.",
+   "floor": 2.317,
+   "pins": [
+    {
+     "resource_id": "synthetic_case_corpus",
+     "release_id": "SYN-0.0.1",
+     "released_at": "2026-06-09",
+     "date_quality": "release",
+     "sha256": "sha256:6b7e3104d453c4b2bae0fc8f05362885ab648187fcf6edfc02f3c4038d064460"
+    },
+    {
+     "resource_id": "synthetic_ic_table",
+     "release_id": "SYN-IC-0.0.1",
+     "released_at": "2026-09-01",
+     "date_quality": "release",
+     "sha256": "sha256:dcb42e13b4c57741497a93e3631fc003f6254a38878e5216a24949104bb6dce4"
+    }
+   ],
+   "output_hash": "sha256:c166055643ba97bfde7cb36f20881b6513caa609761821578ca0c83e6d8616f7"
+  },
+  {
+   "query_id": "Q-D",
+   "n_terms": 4,
+   "stratum": "4-5",
+   "masked_publications": [],
+   "n_masked_cases": 0,
+   "link_outs": [
+    {
+     "id": "pubcasefinder_home",
+     "label": "PubCaseFinder (case-report search)",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    },
+    {
+     "id": "decipher_home",
+     "label": "DECIPHER",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    },
+    {
+     "id": "phenomecentral_home",
+     "label": "PhenomeCentral",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    }
+   ],
+   "egress": {
+    "level": "E0",
+    "outbound_calls": 0
+   },
+   "knowledge_asof": "2026-12-23",
+   "status": "ABSTAINED",
+   "abstention": {
+    "reason": "corpus_pin_missing",
+    "detail": "No case corpus is pinned for this run, so no published cases were searched.",
+    "statistic": {},
+    "next_action": "A person must pin a corpus release first. Research use only.",
+    "resolves_with": "pin_corpus"
+   },
+   "header": null,
+   "rows": [],
+   "few_rows_note": null,
+   "floor": null,
+   "pins": [
+    {
+     "resource_id": "synthetic_ic_table",
+     "release_id": "SYN-IC-0.0.1",
+     "released_at": "2026-09-01",
+     "date_quality": "release",
+     "sha256": "sha256:dcb42e13b4c57741497a93e3631fc003f6254a38878e5216a24949104bb6dce4"
+    }
+   ],
+   "output_hash": "sha256:54cdb8c0cb5b8c0f81fdf47a9d794ecf6cfb928691ac6df4f5d6672969d58bd5"
+  },
+  {
+   "query_id": "Q-E",
+   "n_terms": 3,
+   "stratum": "4-5",
+   "masked_publications": [],
+   "n_masked_cases": 0,
+   "link_outs": [
+    {
+     "id": "pubcasefinder_home",
+     "label": "PubCaseFinder (case-report search)",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    },
+    {
+     "id": "decipher_home",
+     "label": "DECIPHER",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    },
+    {
+     "id": "phenomecentral_home",
+     "label": "PhenomeCentral",
+     "kind": "static_landing",
+     "params": [],
+     "terms_read": false
+    }
+   ],
+   "egress": {
+    "level": "E0",
+    "outbound_calls": 0
+   },
+   "knowledge_asof": "2026-12-23",
+   "status": "ABSTAINED",
+   "abstention": {
+    "reason": "phenotype_nonspecific",
+    "detail": "Fewer than four specific features, or Step 1 declined to rank this phenotype. No published cases were searched.",
+    "statistic": {
+     "n_terms": 3.0,
+     "min_terms": 4.0
+    },
+    "next_action": "Add specific features, then search again. Research use only.",
+    "resolves_with": "extra_hpo_terms"
+   },
+   "header": null,
+   "rows": [],
+   "few_rows_note": null,
+   "floor": 1.644,
+   "pins": [
+    {
+     "resource_id": "synthetic_case_corpus",
+     "release_id": "SYN-0.0.1",
+     "released_at": "2026-06-09",
+     "date_quality": "release",
+     "sha256": "sha256:6b7e3104d453c4b2bae0fc8f05362885ab648187fcf6edfc02f3c4038d064460"
+    },
+    {
+     "resource_id": "synthetic_ic_table",
+     "release_id": "SYN-IC-0.0.1",
+     "released_at": "2026-09-01",
+     "date_quality": "release",
+     "sha256": "sha256:dcb42e13b4c57741497a93e3631fc003f6254a38878e5216a24949104bb6dce4"
+    }
+   ],
+   "output_hash": "sha256:ee177bea1e984f6c89c47c985e63cd434e363fa65e798268eb78670165b8e830"
+  }
+ ]
+}

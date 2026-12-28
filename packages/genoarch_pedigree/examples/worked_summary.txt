@@ -1,0 +1,7 @@
+verdict: complete  family: SYN-F1  synthetic: True
+people: 9, typed: 7
+origin: inherited_maternal
+bayes factor 25.83, worst case over 36 settings 11.16, points 3.2 (PP1, Moderate), ruleset clingen-2024
+research triage item: a human must confirm it before it is used
+Research use only. This is a research triage item for a human reviewer: not a clinical result, and not advice for any person or family.
+output digest: fe245a4dd7528947

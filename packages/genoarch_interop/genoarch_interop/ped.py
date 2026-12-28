@@ -24,7 +24,7 @@ PED_CODES: dict[str, tuple[str, tuple[str, ...]]] = {
     "E_PED_INPUT_TYPE": ("the input must be text or an iterable of text lines", ()),
     "E_PED_EMPTY": ("the file has no person rows", ()),
     "E_PED_COLUMNS": ("a person row has fewer than six columns", ()),
-    "E_PED_MULTIPLE_FAMILIES": ("the rows name more than one family; send one family per case", ("split_cohort_per_case",)),
+    "E_PED_MULTIPLE_FAMILIES": ("the rows name more than one family; give one family per case", ("split_cohort_per_case",)),
     "E_PED_PROBAND_AMBIGUOUS": ("no proband was named and more than one person is affected", ("name_the_proband",)),
     "E_PED_PROBAND_UNKNOWN": ("no proband was named and no person is marked affected", ("name_the_proband",)),
     "E_CAP_PEDIGREE": ("the pedigree has more than 12 people", ("choose_family_members",)),

@@ -1,0 +1,135 @@
+SYNTHETIC, not a real person
+Input: release_candidate.synthetic.json. Research use only. Every number below is invented; nothing was sent anywhere and no real person is described.
+
+[1] Owner decisions built as their recommended default (label DEFAULT_ASSUMED)
+  D-SL10-2  reference-date rule for as-of labels: earliest (used by task 8)
+  D-SL10-3  who may change a golden value or gate threshold: 2 approvers, never in the commit under test (used by task 1, 2, 10)
+  D-SL10-4  quoting Step 1 accuracy before E0b and S01 A6 report: allow_labelled (used by task 8)
+  D-SL10-8  R1 scope for rows without acceptance tests: no_row_without_test (used by task 1)
+  settings in use: min_approvers 2, accuracy_before_e0b allow_labelled, reference_date_rule earliest, r1_without_test no_row_without_test
+
+[2] Golden comparison, attribution and approval (tasks 1, 2, 5)
+  R0 integrity (S08 4.4 f): reproduced
+  SYN-014: identical (hash differs, field rules pass)
+  SYN-021: changed, cause data pin
+  golden diff: identical 1, attributed 1, unattributed 0
+  update SYN-021 with one approver: SNAPSHOT_UNAPPROVED (a second approver signs off the changed snapshot for SL10-GOLDEN)
+  update SYN-021 with two approvers: APPROVED
+  SL10-GOLDEN: PASS; S08-a: PASS (20 of 20 replays identical)
+
+[3] Leakage guard (task 8)
+  own-source overlap: calibration 0.250 (8 known, 0 unknown), evaluation 0.467 (15 known, 1 unknown)
+  disease top-1: overlap 0.714 (n 7), no overlap 0.375 (n 8), within-disease difference 0.250 over 3 disease(s)
+  gene top-1: overlap 1.000 (n 7), no overlap 0.125 (n 8), within-disease difference 1.000 over 3 disease(s)
+  ECE, 15 bins: overlap 0.264, no overlap 0.306; deletion units 6
+  guard: PASS_WITH_LABEL; publish: numbers only as 'latest-release, 46.7% own-source overlap' beside each headline number
+  D-SL10-4 allow_labelled: allowed True, label "latest-release, 46.7% own-source overlap" (DEFAULT_ASSUMED)
+  D-SL10-4 block: allowed False (DEFAULT_ASSUMED)
+  EVAL-LEAKAGE: PASS (1 record(s) complete)
+
+[4] Model registry (task 10; licence rows come from a fixture and stay UNVERIFIED)
+  seed: registered genoarch_calibration_index version 1
+  promote:1: version 1 is current (replaced None); licence status UNVERIFIED; DEFAULT_ASSUMED D-SL10-3
+  register:2: registered version 2
+  promote:2: refused: LICENCE_UNRESOLVED
+  register:3: registered version 3
+  promote:3: version 3 is current (replaced 1); licence status UNVERIFIED; DEFAULT_ASSUMED D-SL10-3
+  rollback: rolled back; version 1 is current again
+  aliases: candidate None, current 1, deprecated 3; events 7
+
+[5] Phase B targets and event corpus (task 13; label licences UNVERIFIED, so no claim is allowed)
+  PB-S09: STRATA_BELOW_MINIMUM; licence UNRESOLVED_CLASS; claims allowed False; 3 observable of 3 outputs, coverage 1.000, 2 positive
+  PB-S10-C1: NO_CORPUS; licence NO_LABEL_SOURCE; claims allowed False; no records
+  PB-S10-C2: NO_CORPUS; licence NO_LABEL_SOURCE; claims allowed False; no records
+  PB-S11: guarantee: none; licence UNVERIFIED; claims allowed False; 3 observable of 4 outputs, coverage 0.750, 2 positive
+  PB-S12: NO_CORPUS; licence NO_LABEL_SOURCE; claims allowed False; no records
+  PB-S13: leakage_unknown; licence UNRESOLVED_CLASS; claims allowed False; 2 observable of 2 outputs, coverage 1.000, 1 positive
+  PB-E2E: MINIMUM_UNSET; licence UNVERIFIED; claims allowed False; 2 observable of 3 outputs, coverage 0.667, 1 positive
+  refused records: LABEL_NOT_AFTER_ASOF 1, NO_EVIDENCE_TIMESTAMP 1, UNKNOWN_ROW 1
+
+[6] Gate verdict (task 1)
+  S01-A1: blocker PASS
+  S01-A5: fail_closed FALLBACK
+  S05-A2: fail_closed NOT_RUN (PIN_DRIFT)
+  S08-a: blocker PASS
+  S08-b: blocker NOT_RUN (NOT_RUN)
+  STEP-2a: blocker NOT_RUN (NOT_RUN)
+  EVAL-LEAKAGE: blocker PASS
+  SL10-GOLDEN: blocker PASS
+  SL10-NOTES: blocker PASS
+  SL10-RUO-LINT: blocker NOT_RUN (OWNER_INPUT_MISSING)
+  verdict: ABSTAINED_NO_DECISION
+  Release not decided: criterion S05-A2 has no valid measurement on this candidate (PIN_DRIFT). No release was declared and the previous release stays current. This is not a test failure.
+  full R1 registry: 81 of 108 criteria have an acceptance test; 27 have none (D-SL10-8, DEFAULT_ASSUMED)
+
+[7] Release notes (task 6), lint: RUO_NOTICE_UNSET
+-----
+# Release notes: R1-rc3-SYNTHETIC (SYNTHETIC EXAMPLE)
+
+SYNTHETIC EXAMPLE. Every case, number and release id below is invented to show the layout; none comes from a real run.
+
+[Approved notice text from the A9 compliance note goes here.]
+
+HPO release shown unaltered: release B (synthetic), dated 2026-11-01.
+
+Date: 2026-12-25. Status: candidate, not released (see "Not run").
+
+## In plain words
+
+This candidate changes 1 pinned resource(s) (hpo). 1 registered number(s) moved on the reference cases. 4 gate row(s) could not be run on this candidate. No release has been declared and the previous release stays current.
+
+## Numbers that moved
+
+- Top disease for reference case SYN-021 moved from D4 to D7 (as-of label: latest release; cause: data pin); the old number may be quoted only with its as-of label (latest release).
+
+Not compared (the case or field is missing from one manifest): N-003.
+
+## Added
+
+- Reference case SYN-ABS-01 for the no-measured-actives abstention.
+
+## Changed
+
+- Pin hpo: release A (synthetic) to release B (synthetic).
+- S01-A5: the fallback ships (margin-threshold gate ships).
+
+## Deprecated
+
+- None.
+
+## Removed
+
+- None.
+
+## Fixed
+
+- None.
+
+## Security
+
+- None.
+
+## Not run
+
+- S05-A2: reason code PIN_DRIFT. Resolved by: re-measure S05-A2 on the candidate pins.
+- S08-b: reason code NOT_RUN. Resolved by: run the test for S08-b.
+- STEP-2a: reason code NOT_RUN. Resolved by: run the test for STEP-2a.
+- SL10-RUO-LINT: reason code OWNER_INPUT_MISSING. Resolved by: the owner supplies the missing input for SL10-RUO-LINT.
+
+## Pins
+
+| Resource | Before | After |
+|---|---|---|
+| hpo | release A (synthetic) | release B (synthetic) |
+| phenopacket_store | 0.1.27 | 0.1.27 |
+
+## Evaluation labels
+
+Step 1 accuracy numbers are quoted only as "latest-release, 46.7% own-source overlap" until an own-source deletion or an as-of rerun has reported (SL10 section 8.2, item 5). This reading is DEFAULT_ASSUMED (D-SL10-4).
+Reference cases check that answers do not change without a cause; they do not show that an answer is correct.
+
+## Earlier releases
+
+- R1-rc2-SYNTHETIC (2026-12-23)
+- R1-rc1-SYNTHETIC (2026-12-20) [YANKED]. Reason: a reference case changed without an attribution
+-----

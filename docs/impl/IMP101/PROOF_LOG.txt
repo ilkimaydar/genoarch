@@ -1,0 +1,90 @@
+IMP101 flip proofs on the committed tree (research use only; synthetic data only). Python 3.12; pytest -q -p no:cacheprovider; run from the repository root.
+One scratch runner held one CPU slot for all steps. 'Old suite' means the package suite with the two new test files ignored (1,178 passed and 4 skipped on the base).
+Flip names: F1 MAX_PRESENT_TERMS 60 to 61; F2 MAX_EXCLUDED_TERMS 120 to 121; F3 eight identifier stems dropped (street, postcode, zipcode, nhs, passport,
+nationalid, patientid, contact); F3c the other nine stems dropped; F4 one character of EXAMPLE_MARKER changed; F5 the first and last of the four ETHICS_BASES
+dropped; F5c the middle two dropped; F6 the CS-09 comparison for excluded terms changed from greater-than to greater-or-equal.
+After every flip the source file was restored with git checkout and the count of modified tracked files printed (0).
+Kept lines: step headings, the applied flips as diff lines, failing test names and the last lines of each run.
+
+## START 16:42:13
+## STEP 0: working tree before the proof (clean expected)
+## tracked files modified (none expected): 0
+## STEP 1: both new files on the unchanged source
+30 passed in 0.35s
+## STEP 2: screen run of 3 flips F3 F4 F5 (case.py stems, governance.py marker, governance.py bases): old suite, new files ignored
+applied F3 in case.py
+applied F4 in governance.py
+applied F5 in governance.py
+-    "name", "email", "phone", "mobile", "address", "street", "postcode", "zipcode", "dob", "birth", "ssn", "mrn", "nhs", "passport",
+-    "nationalid", "patientid", "contact",
++    "name", "email", "phone", "mobile", "address", "dob", "birth", "ssn", "mrn",
+-EXAMPLE_MARKER = "SYNTHETIC_EXAMPLE_NOT_REAL_DATA"
++EXAMPLE_MARKER = "SYNTHETIC_EXAMPLE_NOT_REAL_DATB"
+-ETHICS_BASES = frozenset(EthicsBasis.__args__)  # type: ignore[attr-defined]
++ETHICS_BASES = frozenset(EthicsBasis.__args__[1:-1])  # type: ignore[attr-defined]
+1178 passed, 4 skipped in 7.35s
+## STEP 2b: the new files under the same 3 flips
+FAILED packages/genoarch_schema/tests/test_pins_r15_case.py::test_this_file_has_a_case_for_every_stem_of_the_table
+FAILED packages/genoarch_schema/tests/test_pins_r15_case.py::test_a_field_name_that_carries_the_stem_is_an_identifier_name_and_breaks_cs_12[street]
+FAILED packages/genoarch_schema/tests/test_pins_r15_case.py::test_a_field_name_that_carries_the_stem_is_an_identifier_name_and_breaks_cs_12[postcode]
+FAILED packages/genoarch_schema/tests/test_pins_r15_case.py::test_a_field_name_that_carries_the_stem_is_an_identifier_name_and_breaks_cs_12[zipcode]
+FAILED packages/genoarch_schema/tests/test_pins_r15_case.py::test_a_field_name_that_carries_the_stem_is_an_identifier_name_and_breaks_cs_12[nhs]
+FAILED packages/genoarch_schema/tests/test_pins_r15_case.py::test_a_field_name_that_carries_the_stem_is_an_identifier_name_and_breaks_cs_12[passport]
+FAILED packages/genoarch_schema/tests/test_pins_r15_case.py::test_a_field_name_that_carries_the_stem_is_an_identifier_name_and_breaks_cs_12[nationalid]
+FAILED packages/genoarch_schema/tests/test_pins_r15_case.py::test_a_field_name_that_carries_the_stem_is_an_identifier_name_and_breaks_cs_12[patientid]
+FAILED packages/genoarch_schema/tests/test_pins_r15_case.py::test_a_field_name_that_carries_the_stem_is_an_identifier_name_and_breaks_cs_12[contact]
+FAILED packages/genoarch_schema/tests/test_pins_r15_governance.py::test_ethics_bases_are_the_four_ethics_bases_and_the_record_accepts_only_those_and_the_two_public_bases
+FAILED packages/genoarch_schema/tests/test_pins_r15_governance.py::test_each_ethics_basis_meets_the_ethics_clause_of_a_deidentified_record[non_human_subjects_determination]
+FAILED packages/genoarch_schema/tests/test_pins_r15_governance.py::test_each_ethics_basis_meets_the_ethics_clause_of_a_deidentified_record[other_ethics_approval]
+FAILED packages/genoarch_schema/tests/test_pins_r15_governance.py::test_an_ethics_basis_without_a_determination_reference_breaks_inv_05_and_nothing_else[non_human_subjects_determination]
+FAILED packages/genoarch_schema/tests/test_pins_r15_governance.py::test_an_ethics_basis_without_a_determination_reference_breaks_inv_05_and_nothing_else[other_ethics_approval]
+14 failed, 16 passed in 0.15s
+## tracked files modified (none expected): 0
+## STEP 3: screen run of flip F6 alone (excluded comparison greater-than to greater-or-equal): old suite
+applied F6 in case.py
+-        if len(present) > MAX_PRESENT_TERMS or len(excluded) > MAX_EXCLUDED_TERMS:
++        if len(present) > MAX_PRESENT_TERMS or len(excluded) >= MAX_EXCLUDED_TERMS:
+1178 passed, 4 skipped in 7.33s
+## STEP 3b: the boundary test under F6
+FAILED packages/genoarch_schema/tests/test_pins_r15_case.py::test_120_excluded_terms_are_accepted_and_121_are_refused_as_cs_09
+1 failed, 18 deselected in 0.12s
+## tracked files modified (none expected): 0
+## STEP 4: flip F1 alone (MAX_PRESENT_TERMS 60 to 61): old suite
+applied F1 in case.py
+-MAX_PRESENT_TERMS = 60  # SF4 casespec_v2.py cap, "my pick" there; UNVERIFIED as an owner decision
++MAX_PRESENT_TERMS = 61  # SF4 casespec_v2.py cap, "my pick" there; UNVERIFIED as an owner decision
+FAILED packages/genoarch_schema/tests/test_case.py::test_term_count_caps_are_enforced_as_cs_09
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 74 passed in 0.91s
+## tracked files modified (none expected): 0
+## STEP 5: flip F2 alone (MAX_EXCLUDED_TERMS 120 to 121): old suite, then the boundary test
+applied F2 in case.py
+-MAX_EXCLUDED_TERMS = 120  # same source and status
++MAX_EXCLUDED_TERMS = 121  # same source and status
+FAILED packages/genoarch_schema/tests/test_examples.py::test_an_invalid_example_breaks_exactly_the_rule_it_names[cs09]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 224 passed in 1.17s
+FAILED packages/genoarch_schema/tests/test_pins_r15_case.py::test_120_excluded_terms_are_accepted_and_121_are_refused_as_cs_09
+1 failed, 18 deselected in 0.26s
+## tracked files modified (none expected): 0
+## STEP 6: flip F3c alone (the nine stems that old tests name are dropped): old suite
+applied F3c in case.py
+-    "name", "email", "phone", "mobile", "address", "street", "postcode", "zipcode", "dob", "birth", "ssn", "mrn", "nhs", "passport",
+-    "nationalid", "patientid", "contact",
++    "street", "postcode", "zipcode", "nhs", "passport", "nationalid", "patientid", "contact",
+FAILED packages/genoarch_schema/tests/test_case.py::test_identifier_like_field_names_are_rejected_as_cs_12[name]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 104 passed in 0.82s
+## tracked files modified (none expected): 0
+## STEP 7: flip F5c alone (irb_exempt_determination and irb_approved dropped): old suite
+applied F5c in governance.py
+-ETHICS_BASES = frozenset(EthicsBasis.__args__)  # type: ignore[attr-defined]
++ETHICS_BASES = frozenset(EthicsBasis.__args__[::3])  # type: ignore[attr-defined]
+FAILED packages/genoarch_schema/tests/test_governance.py::test_sf1_valid_records_validate_and_reproduce_their_stored_entry_hash[c1_deidentified]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 294 passed in 1.26s
+## tracked files modified (none expected): 0
+## STEP 8: ruff 0.17.8 and 0.4.0 on the two new files
+All checks passed!
+All checks passed!
+## END 16:42:42

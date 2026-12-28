@@ -1,0 +1,19 @@
+##fileformat=VCFv4.5
+##SYNTHETIC=true
+##ALT=<ID=NON_REF,Description="synthetic symbolic allele">
+##GVCFBlock0-20=minGQ=0(inclusive),maxGQ=20(exclusive)
+##contig=<ID=chrSYN1,length=1000000>
+##contig=<ID=chrSYN2,length=800000>
+##contig=<ID=chrSYN3,length=600000>
+##source=SynCallerA v3.2.1
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	PATIENT_CANARY_7731
+chrSYN1	1101	.	A	<NON_REF>	.	.	END=1180	GT:DP:GQ:MIN_DP	0/0:40:60:34
+chrSYN1	1181	.	C	<NON_REF>	.	.	END=1202	GT:DP:GQ:MIN_DP	0/0:15:40:12
+chrSYN1	1999	.	G	<NON_REF>	.	.	END=2049	GT:DP:GQ:MIN_DP	0/0:50:99:45
+chrSYN1	2050	.	A	G,<NON_REF>	60	PASS	.	GT:DP:GQ:MIN_DP	0/1:38:99:.
+chrSYN1	2051	.	T	<NON_REF>	.	.	END=2152	GT:DP:GQ:MIN_DP	0/0:45:99:41
+chrSYN1	5041	.	C	<NON_REF>	.	.	END=5102	GT:DP:GQ:MIN_DP	0/0:.:.:.
+chrSYN1	5499	.	G	<NON_REF>	.	.	END=5602	GT:DP:GQ:MIN_DP	0/0:31:15:29
+chrSYN1	5999	.	A	<NON_REF>	.	.	END=6060	GT:DP:GQ:MIN_DP	0/0:36:70:33
+chrSYN2	1001	.	A	<*>	.	.	.	GT:DP:GQ:LEN	0/0:52:99:102
+chrSYN2	1499	.	C	<*>	.	.	.	GT:DP:GQ:LEN	0/0:48:99:62

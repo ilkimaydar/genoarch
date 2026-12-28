@@ -1,0 +1,4 @@
+{
+  "_label": "SNAPSHOT of six strings read from the S08 contract file on 2026-12-23; used only when that file is not beside this folder",
+  "reasons": ["consent_missing", "identifier_detected", "integrity_mismatch", "no_nominated_candidate", "payload_below_minimum", "undatable_resource"]
+}

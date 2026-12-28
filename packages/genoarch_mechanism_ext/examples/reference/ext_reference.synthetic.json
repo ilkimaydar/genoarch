@@ -1,0 +1,49 @@
+{
+  "_label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not output on real data.",
+  "attribution": {
+    "STRING": "SYNTHETIC placeholder attribution text for STRING"
+  },
+  "gencode_ids": {
+    "gtex_v8": {
+      "ENSG_SYNTH_A": "ENSG_SYNTH_A.1"
+    }
+  },
+  "label": "SYNTHETIC reference bundle for the genoarch_mechanism_ext examples: the organ rows are invented and have had no clinician review",
+  "organ_table": {},
+  "pins": {
+    "gtex": [],
+    "pangolin": [
+      {
+        "published_at": "2026-01-01",
+        "version": "SYNTH-1"
+      }
+    ],
+    "spliceai": [
+      {
+        "published_at": "2026-01-01",
+        "version": "SYNTH-1"
+      }
+    ]
+  },
+  "stage_order": [
+    "prenatal_onset",
+    "neonatal_onset",
+    "infantile_onset",
+    "childhood_onset",
+    "adult_onset"
+  ],
+  "stage_table": {
+    "HP:9990010": "neonatal_onset"
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "tissue_coverage": {
+    "GTEx": [
+      "SYNTH:ORGAN_A",
+      "SYNTH:ORGAN_B",
+      "SYNTH:ORGAN_C"
+    ],
+    "HPA": [
+      "SYNTH:ORGAN_A"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-mito-validity-ext"
+version = "0.1.0"
+description = "Genoarch SB3 leftovers: pinned tables, spec_id hook, consumer views of the validity resolver, literature clients and text-mining adapters under recorded defaults; research use only"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "genoarch-mito-validity>=0.1.0",
+    "genoarch-schema>=0.1.0",
+    "genoarch-prov>=0.1.0",
+    "genoarch-resources>=0.1.0",
+    "genoarch-connectors>=0.1.0",
+    "genoarch-svcnv>=0.1.0",
+    "genoarch-evidence>=0.1.0",
+    "genoarch-target>=0.1.0",
+    "pydantic>=2.5",
+]  # sibling packages from packages/ in this repository
+
+[tool.setuptools.packages.find]
+include = ["genoarch_mito_validity_ext*"]

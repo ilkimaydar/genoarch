@@ -1,0 +1,7 @@
+SYNTHETIC, not a real person
+# DRAFT for a named registry partner to read for one disease. Nothing is sent. Research use only.
+registry_key	name	kind	origin	disease_match	state	link	partner_confirms	partner_correction
+ctgov:SYNTH-NCT00000003	Synthetic natural-history study (invented)	unclassified	ctgov_observational	exact	recruiting	https://example.invalid/ctgov/SYNTH-NCT00000003		
+curated:SYNTH-REG-001	SYNTH syndrome 1 patient registry (invented)	patient_registry	curated_link_out	exact	active	https://example.invalid/synth-reg-001		
+curated:SYNTH-REG-002	Rare neurodevelopmental disorders data platform (invented)	data_platform	curated_link_out	broader	unknown	https://example.invalid/synth-reg-002		
+orphadata:SYNTH-EC-001	SYNTH Centre for Rare Disease (invented)	expert_centre_network	orphadata_expert_centre	exact	unknown			

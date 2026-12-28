@@ -1,0 +1,719 @@
+{
+ "_label": "SYNTHETIC records in the field names the ClinicalTrials.gov MCP wrapper returned on 2026-12-23 (get_trial_details). The wrapper returns no first-posted date; the two records that carry first_posted simulate S15 task 8's client reading it from the API (field name UNVERIFIED). Every PLANTED value is a canary that must never reach an output. SYNTH-NCT ids are placeholders, not real studies.",
+ "pin_id": 90,
+ "retrieved_at": "2026-12-23T11:58:00Z",
+ "records": [
+  {
+   "nct_id": "SYNTH-NCT00000011",
+   "title": "Individualized antisense therapy for GENE_A related syndrome, one participant",
+   "brief_title": "Individualized antisense therapy for GENE_A related syndrome, one participant",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "status_verified_date": "2025-03",
+   "why_stopped": null,
+   "phase": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "study_type": "INTERVENTIONAL",
+   "conditions": [
+    "Genetic Disease"
+   ],
+   "interventions": [
+    "synth-ASO-001"
+   ],
+   "intervention_details": [
+    {
+     "name": "synth-ASO-001",
+     "type": "DRUG",
+     "description": "PLANTED dose text: 12 mg every 3 months",
+     "other_names": null
+    }
+   ],
+   "arms": [
+    {
+     "label": "Open label",
+     "type": "EXPERIMENTAL",
+     "description": "PLANTED arm text",
+     "interventions": []
+    }
+   ],
+   "sponsor": "Synthetic Sponsor",
+   "collaborators": [],
+   "leads": [
+    {
+     "name": "PLANTED Investigator Name",
+     "role": "PRINCIPAL_INVESTIGATOR",
+     "affiliation": "Synthetic Hospital, phone 555-0100"
+    }
+   ],
+   "enrollment": 1,
+   "enrollment_type": "ACTUAL",
+   "start_date": "2024-02",
+   "primary_completion_date": "2026-02",
+   "completion_date": "2026-02",
+   "brief_summary": "A personalized antisense drug for one child with GENE_A related epilepsy (SYNTHETIC)",
+   "detailed_description": "PLANTED detailed description",
+   "eligibility_criteria": "PLANTED eligibility text",
+   "primary_outcomes": [
+    {
+     "measure": "PLANTED outcome measure",
+     "description": "PLANTED outcome text"
+    }
+   ],
+   "adverse_events": null,
+   "central_contacts": [
+    {
+     "name": "PLANTED Contact Name",
+     "phone": "555-0101"
+    }
+   ],
+   "references": [
+    {
+     "pmid": "00000000",
+     "type": "DERIVED",
+     "citation": "PLANTED citation text"
+    }
+   ],
+   "has_results": false,
+   "locations": [
+    {
+     "facility": "PLANTED Facility",
+     "city": "PLANTED City",
+     "country": "United States",
+     "zip": "00000"
+    }
+   ]
+  },
+  {
+   "nct_id": "SYNTH-NCT00000012",
+   "title": "Phase 2 study of a GENE_A reducing drug in SYNTH syndrome 1",
+   "brief_title": "Phase 2 study of a GENE_A reducing drug in SYNTH syndrome 1",
+   "status": "TERMINATED",
+   "status_verified_date": "2026-06",
+   "why_stopped": "Sponsor decision to focus resources on another programme",
+   "phase": [
+    "PHASE2"
+   ],
+   "study_type": "INTERVENTIONAL",
+   "conditions": [
+    "SYNTH syndrome 1"
+   ],
+   "interventions": [
+    "synth-drug-002"
+   ],
+   "intervention_details": [
+    {
+     "name": "synth-drug-002",
+     "type": "DRUG",
+     "description": "PLANTED",
+     "other_names": null
+    }
+   ],
+   "arms": [
+    {
+     "label": "Open label",
+     "type": "EXPERIMENTAL",
+     "description": "PLANTED arm text",
+     "interventions": []
+    }
+   ],
+   "sponsor": "Synthetic Sponsor",
+   "collaborators": [],
+   "leads": [
+    {
+     "name": "PLANTED Investigator Name",
+     "role": "PRINCIPAL_INVESTIGATOR",
+     "affiliation": "Synthetic Hospital, phone 555-0100"
+    }
+   ],
+   "enrollment": 12,
+   "enrollment_type": "ACTUAL",
+   "start_date": "2025-01",
+   "primary_completion_date": "2025-06",
+   "completion_date": "2025-06",
+   "brief_summary": "Synthetic placebo-controlled study",
+   "detailed_description": "PLANTED detailed description",
+   "eligibility_criteria": "PLANTED eligibility text",
+   "primary_outcomes": [
+    {
+     "measure": "PLANTED outcome measure",
+     "description": "PLANTED outcome text"
+    }
+   ],
+   "adverse_events": null,
+   "central_contacts": [
+    {
+     "name": "PLANTED Contact Name",
+     "phone": "555-0101"
+    }
+   ],
+   "references": [
+    {
+     "pmid": "00000000",
+     "type": "DERIVED",
+     "citation": "PLANTED citation text"
+    }
+   ],
+   "has_results": true,
+   "locations": [
+    {
+     "facility": "PLANTED Facility",
+     "city": "PLANTED City",
+     "country": "United States",
+     "zip": "00000"
+    }
+   ],
+   "first_posted": "2024-09-01"
+  },
+  {
+   "nct_id": "SYNTH-NCT00000013",
+   "title": "Open-label study in SYNTH syndrome 1",
+   "brief_title": "Open-label study in SYNTH syndrome 1",
+   "status": "WITHDRAWN",
+   "status_verified_date": "2026-06",
+   "why_stopped": "No participants were enrolled because of slow recruitment",
+   "phase": [
+    "PHASE1"
+   ],
+   "study_type": "INTERVENTIONAL",
+   "conditions": [
+    "SYNTH syndrome 1"
+   ],
+   "interventions": [
+    "synth-drug-003"
+   ],
+   "intervention_details": [
+    {
+     "name": "synth-drug-003",
+     "type": "DRUG",
+     "description": "PLANTED",
+     "other_names": null
+    }
+   ],
+   "arms": [
+    {
+     "label": "Open label",
+     "type": "EXPERIMENTAL",
+     "description": "PLANTED arm text",
+     "interventions": []
+    }
+   ],
+   "sponsor": "Synthetic Sponsor",
+   "collaborators": [],
+   "leads": [
+    {
+     "name": "PLANTED Investigator Name",
+     "role": "PRINCIPAL_INVESTIGATOR",
+     "affiliation": "Synthetic Hospital, phone 555-0100"
+    }
+   ],
+   "enrollment": 0,
+   "enrollment_type": "ACTUAL",
+   "start_date": "2025-01",
+   "primary_completion_date": null,
+   "completion_date": null,
+   "brief_summary": "Synthetic study of GENE_A pathway modulation in children",
+   "detailed_description": "PLANTED detailed description",
+   "eligibility_criteria": "PLANTED eligibility text",
+   "primary_outcomes": [
+    {
+     "measure": "PLANTED outcome measure",
+     "description": "PLANTED outcome text"
+    }
+   ],
+   "adverse_events": null,
+   "central_contacts": [
+    {
+     "name": "PLANTED Contact Name",
+     "phone": "555-0101"
+    }
+   ],
+   "references": [
+    {
+     "pmid": "00000000",
+     "type": "DERIVED",
+     "citation": "PLANTED citation text"
+    }
+   ],
+   "has_results": false,
+   "locations": [
+    {
+     "facility": "PLANTED Facility",
+     "city": "PLANTED City",
+     "country": "United States",
+     "zip": "00000"
+    }
+   ]
+  },
+  {
+   "nct_id": "SYNTH-NCT00000014",
+   "title": "GENE_A inhibitor trial in SYNTH syndrome type 1",
+   "brief_title": "GENE_A inhibitor trial in SYNTH syndrome type 1",
+   "status": "TERMINATED",
+   "status_verified_date": "2026-06",
+   "why_stopped": "Lack of efficacy at interim analysis and safety concerns",
+   "phase": [
+    "PHASE2"
+   ],
+   "study_type": "INTERVENTIONAL",
+   "conditions": [
+    "SYNTH syndrome type 1"
+   ],
+   "interventions": [
+    "synth-drug-004"
+   ],
+   "intervention_details": [
+    {
+     "name": "synth-drug-004",
+     "type": "DRUG",
+     "description": "PLANTED",
+     "other_names": null
+    }
+   ],
+   "arms": [
+    {
+     "label": "Open label",
+     "type": "EXPERIMENTAL",
+     "description": "PLANTED arm text",
+     "interventions": []
+    }
+   ],
+   "sponsor": "Synthetic Sponsor",
+   "collaborators": [],
+   "leads": [
+    {
+     "name": "PLANTED Investigator Name",
+     "role": "PRINCIPAL_INVESTIGATOR",
+     "affiliation": "Synthetic Hospital, phone 555-0100"
+    }
+   ],
+   "enrollment": 30,
+   "enrollment_type": "ACTUAL",
+   "start_date": "2025-01",
+   "primary_completion_date": "2024-11",
+   "completion_date": "2024-11",
+   "brief_summary": "Synthetic study",
+   "detailed_description": "PLANTED detailed description",
+   "eligibility_criteria": "PLANTED eligibility text",
+   "primary_outcomes": [
+    {
+     "measure": "PLANTED outcome measure",
+     "description": "PLANTED outcome text"
+    }
+   ],
+   "adverse_events": null,
+   "central_contacts": [
+    {
+     "name": "PLANTED Contact Name",
+     "phone": "555-0101"
+    }
+   ],
+   "references": [
+    {
+     "pmid": "00000000",
+     "type": "DERIVED",
+     "citation": "PLANTED citation text"
+    }
+   ],
+   "has_results": false,
+   "locations": [
+    {
+     "facility": "PLANTED Facility",
+     "city": "PLANTED City",
+     "country": "United States",
+     "zip": "00000"
+    }
+   ],
+   "first_posted": "2023-02-10"
+  },
+  {
+   "nct_id": "SYNTH-NCT00000015",
+   "title": "GENE_A gene therapy dose finding",
+   "brief_title": "GENE_A gene therapy dose finding",
+   "status": "SUSPENDED",
+   "status_verified_date": "2026-06",
+   "why_stopped": null,
+   "phase": [
+    "PHASE1"
+   ],
+   "study_type": "INTERVENTIONAL",
+   "conditions": [
+    "SYNTH syndrome 1"
+   ],
+   "interventions": [
+    "synth-gene-005"
+   ],
+   "intervention_details": [
+    {
+     "name": "synth-gene-005",
+     "type": "GENETIC",
+     "description": "PLANTED",
+     "other_names": null
+    }
+   ],
+   "arms": [
+    {
+     "label": "Open label",
+     "type": "EXPERIMENTAL",
+     "description": "PLANTED arm text",
+     "interventions": []
+    }
+   ],
+   "sponsor": "Synthetic Sponsor",
+   "collaborators": [],
+   "leads": [
+    {
+     "name": "PLANTED Investigator Name",
+     "role": "PRINCIPAL_INVESTIGATOR",
+     "affiliation": "Synthetic Hospital, phone 555-0100"
+    }
+   ],
+   "enrollment": 6,
+   "enrollment_type": "ESTIMATED",
+   "start_date": "2025-01",
+   "primary_completion_date": null,
+   "completion_date": null,
+   "brief_summary": "Synthetic study of a GENE_A vector",
+   "detailed_description": "PLANTED detailed description",
+   "eligibility_criteria": "PLANTED eligibility text",
+   "primary_outcomes": [
+    {
+     "measure": "PLANTED outcome measure",
+     "description": "PLANTED outcome text"
+    }
+   ],
+   "adverse_events": null,
+   "central_contacts": [
+    {
+     "name": "PLANTED Contact Name",
+     "phone": "555-0101"
+    }
+   ],
+   "references": [
+    {
+     "pmid": "00000000",
+     "type": "DERIVED",
+     "citation": "PLANTED citation text"
+    }
+   ],
+   "has_results": false,
+   "locations": [
+    {
+     "facility": "PLANTED Facility",
+     "city": "PLANTED City",
+     "country": "United States",
+     "zip": "00000"
+    }
+   ]
+  },
+  {
+   "nct_id": "SYNTH-NCT00000016",
+   "title": "Natural history of GENE_A related syndrome",
+   "brief_title": "Natural history of GENE_A related syndrome",
+   "status": "COMPLETED",
+   "status_verified_date": "2026-06",
+   "why_stopped": null,
+   "phase": [],
+   "study_type": "OBSERVATIONAL",
+   "conditions": [
+    "SYNTH syndrome 1"
+   ],
+   "interventions": [],
+   "intervention_details": [],
+   "arms": [
+    {
+     "label": "Open label",
+     "type": "EXPERIMENTAL",
+     "description": "PLANTED arm text",
+     "interventions": []
+    }
+   ],
+   "sponsor": "Synthetic Sponsor",
+   "collaborators": [],
+   "leads": [
+    {
+     "name": "PLANTED Investigator Name",
+     "role": "PRINCIPAL_INVESTIGATOR",
+     "affiliation": "Synthetic Hospital, phone 555-0100"
+    }
+   ],
+   "enrollment": 80,
+   "enrollment_type": "ACTUAL",
+   "start_date": "2025-01",
+   "primary_completion_date": "2025-12",
+   "completion_date": "2025-12",
+   "brief_summary": "Synthetic natural history study",
+   "detailed_description": "PLANTED detailed description",
+   "eligibility_criteria": "PLANTED eligibility text",
+   "primary_outcomes": [
+    {
+     "measure": "PLANTED outcome measure",
+     "description": "PLANTED outcome text"
+    }
+   ],
+   "adverse_events": null,
+   "central_contacts": [
+    {
+     "name": "PLANTED Contact Name",
+     "phone": "555-0101"
+    }
+   ],
+   "references": [
+    {
+     "pmid": "00000000",
+     "type": "DERIVED",
+     "citation": "PLANTED citation text"
+    }
+   ],
+   "has_results": false,
+   "locations": [
+    {
+     "facility": "PLANTED Facility",
+     "city": "PLANTED City",
+     "country": "United States",
+     "zip": "00000"
+    }
+   ]
+  },
+  {
+   "nct_id": "SYNTH-NCT00000017",
+   "title": "A study of supportive care in children",
+   "brief_title": "A study of supportive care in children",
+   "status": "RECRUITING",
+   "status_verified_date": "2026-06",
+   "why_stopped": null,
+   "phase": [
+    "NA"
+   ],
+   "study_type": "INTERVENTIONAL",
+   "conditions": [
+    "SYNTH syndrome type 1"
+   ],
+   "interventions": [
+    "synth-care-006"
+   ],
+   "intervention_details": [
+    {
+     "name": "synth-care-006",
+     "type": "BEHAVIORAL",
+     "description": "PLANTED",
+     "other_names": null
+    }
+   ],
+   "arms": [
+    {
+     "label": "Open label",
+     "type": "EXPERIMENTAL",
+     "description": "PLANTED arm text",
+     "interventions": []
+    }
+   ],
+   "sponsor": "Synthetic Sponsor",
+   "collaborators": [],
+   "leads": [
+    {
+     "name": "PLANTED Investigator Name",
+     "role": "PRINCIPAL_INVESTIGATOR",
+     "affiliation": "Synthetic Hospital, phone 555-0100"
+    }
+   ],
+   "enrollment": 40,
+   "enrollment_type": "ESTIMATED",
+   "start_date": "2025-01",
+   "primary_completion_date": null,
+   "completion_date": null,
+   "brief_summary": "Synthetic supportive care study",
+   "detailed_description": "PLANTED detailed description",
+   "eligibility_criteria": "PLANTED eligibility text",
+   "primary_outcomes": [
+    {
+     "measure": "PLANTED outcome measure",
+     "description": "PLANTED outcome text"
+    }
+   ],
+   "adverse_events": null,
+   "central_contacts": [
+    {
+     "name": "PLANTED Contact Name",
+     "phone": "555-0101"
+    }
+   ],
+   "references": [
+    {
+     "pmid": "00000000",
+     "type": "DERIVED",
+     "citation": "PLANTED citation text"
+    }
+   ],
+   "has_results": false,
+   "locations": [
+    {
+     "facility": "PLANTED Facility",
+     "city": "PLANTED City",
+     "country": "United States",
+     "zip": "00000"
+    }
+   ]
+  },
+  {
+   "nct_id": "SYNTH-NCT00000018",
+   "title": "A study of GENE_AX in an unrelated condition",
+   "brief_title": "A study of GENE_AX in an unrelated condition",
+   "status": "RECRUITING",
+   "status_verified_date": "2026-06",
+   "why_stopped": null,
+   "phase": [
+    "PHASE2"
+   ],
+   "study_type": "INTERVENTIONAL",
+   "conditions": [
+    "Unrelated condition"
+   ],
+   "interventions": [
+    "synth-drug-007"
+   ],
+   "intervention_details": [
+    {
+     "name": "synth-drug-007",
+     "type": "DRUG",
+     "description": "PLANTED",
+     "other_names": null
+    }
+   ],
+   "arms": [
+    {
+     "label": "Open label",
+     "type": "EXPERIMENTAL",
+     "description": "PLANTED arm text",
+     "interventions": []
+    }
+   ],
+   "sponsor": "Synthetic Sponsor",
+   "collaborators": [],
+   "leads": [
+    {
+     "name": "PLANTED Investigator Name",
+     "role": "PRINCIPAL_INVESTIGATOR",
+     "affiliation": "Synthetic Hospital, phone 555-0100"
+    }
+   ],
+   "enrollment": 50,
+   "enrollment_type": "ESTIMATED",
+   "start_date": "2025-01",
+   "primary_completion_date": null,
+   "completion_date": null,
+   "brief_summary": "Synthetic study of a different gene named GENE_AX",
+   "detailed_description": "PLANTED detailed description",
+   "eligibility_criteria": "PLANTED eligibility text",
+   "primary_outcomes": [
+    {
+     "measure": "PLANTED outcome measure",
+     "description": "PLANTED outcome text"
+    }
+   ],
+   "adverse_events": null,
+   "central_contacts": [
+    {
+     "name": "PLANTED Contact Name",
+     "phone": "555-0101"
+    }
+   ],
+   "references": [
+    {
+     "pmid": "00000000",
+     "type": "DERIVED",
+     "citation": "PLANTED citation text"
+    }
+   ],
+   "has_results": false,
+   "locations": [
+    {
+     "facility": "PLANTED Facility",
+     "city": "PLANTED City",
+     "country": "United States",
+     "zip": "00000"
+    }
+   ]
+  },
+  {
+   "nct_id": "SYNTH-NCT00000019",
+   "title": "Trial of a drug for a condition caused by c.1234C>T in GENE_A",
+   "brief_title": "Trial of a drug for a condition caused by c.1234C>T in GENE_A",
+   "status": "TERMINATED",
+   "status_verified_date": "2026-06",
+   "why_stopped": "Funding ended; no safety concerns, slow accrual",
+   "phase": [
+    "PHASE2"
+   ],
+   "study_type": "INTERVENTIONAL",
+   "conditions": [
+    "SYNTH syndrome 1"
+   ],
+   "interventions": [
+    "synth-drug-008"
+   ],
+   "intervention_details": [
+    {
+     "name": "synth-drug-008",
+     "type": "DRUG",
+     "description": "PLANTED",
+     "other_names": null
+    }
+   ],
+   "arms": [
+    {
+     "label": "Open label",
+     "type": "EXPERIMENTAL",
+     "description": "PLANTED arm text",
+     "interventions": []
+    }
+   ],
+   "sponsor": "Synthetic Sponsor",
+   "collaborators": [],
+   "leads": [
+    {
+     "name": "PLANTED Investigator Name",
+     "role": "PRINCIPAL_INVESTIGATOR",
+     "affiliation": "Synthetic Hospital, phone 555-0100"
+    }
+   ],
+   "enrollment": 9,
+   "enrollment_type": "ACTUAL",
+   "start_date": "2025-01",
+   "primary_completion_date": "2025-09",
+   "completion_date": "2025-09",
+   "brief_summary": "Synthetic study",
+   "detailed_description": "PLANTED detailed description",
+   "eligibility_criteria": "PLANTED eligibility text",
+   "primary_outcomes": [
+    {
+     "measure": "PLANTED outcome measure",
+     "description": "PLANTED outcome text"
+    }
+   ],
+   "adverse_events": null,
+   "central_contacts": [
+    {
+     "name": "PLANTED Contact Name",
+     "phone": "555-0101"
+    }
+   ],
+   "references": [
+    {
+     "pmid": "00000000",
+     "type": "DERIVED",
+     "citation": "PLANTED citation text"
+    }
+   ],
+   "has_results": false,
+   "locations": [
+    {
+     "facility": "PLANTED Facility",
+     "city": "PLANTED City",
+     "country": "United States",
+     "zip": "00000"
+    }
+   ]
+  }
+ ]
+}

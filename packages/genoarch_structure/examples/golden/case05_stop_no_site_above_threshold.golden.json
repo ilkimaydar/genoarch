@@ -1,0 +1,122 @@
+{
+  "output": {
+    "gate": {
+      "answered": false,
+      "detail_code": "no_site_above_threshold",
+      "message": "No binding site reached the calibrated threshold for your error budget (0.90). Detected pockets are shown as candidates only and are not passed on. A missing pocket is not evidence that none exists: the best detector setting in the LIGYSIS benchmark found about 60% of known sites within its top N+2 guesses (a third-party figure, UNVERIFIED here), and cryptic pockets are invisible in one static structure. What would resolve it: a ligand-bound structure of a close homologue; an ensemble or molecular-dynamics study of this region; functional evidence on the site itself; reanalysis after later PDB releases. Research use only; not clinical advice.",
+      "next_evidence": [
+        {
+          "detail": "a ligand-bound homologue structure covering the region around residue 33",
+          "kind": "homolog_with_ligand"
+        },
+        {
+          "detail": "conformational ensemble of the region, if the segment is flexible",
+          "kind": "ensemble_or_md"
+        },
+        {
+          "detail": "mutagenesis or binding data placing residue 33 in a functional site",
+          "kind": "functional_site_evidence"
+        },
+        {
+          "detail": "rerun after a later structure release covering residue 33",
+          "kind": "reanalysis_later"
+        }
+      ],
+      "reason": "no_evidence_found",
+      "stopped_at": "site"
+    },
+    "provenance": {
+      "afdb_model_created": null,
+      "afdb_version": null,
+      "asof_exact": true,
+      "contamination_flags": [],
+      "knowledge_asof": "2026-06-30",
+      "licence_class": "A",
+      "pdb_snapshot": "2026-06-24",
+      "predictor": null,
+      "predictor_rev": null,
+      "predictor_training_cutoff": null,
+      "sifts_snapshot": "2026-06-24",
+      "uniprot_seq_sha256": "47f1d9f01b80ec0df3de14be51dc87743f13a754726b8fece0413f6e3c12670d",
+      "use_restrictions": []
+    },
+    "sites": [
+      {
+        "basis": "detector_consensus",
+        "calibration_id": "SYN-CAL-SITE-0",
+        "contains_query": [
+          33
+        ],
+        "detectors": {
+          "fpocket": 0.33,
+          "p2rank": 6.1
+        },
+        "ligands_seen": [],
+        "p_site": 0.41,
+        "p_site_lower": 0.3,
+        "rank": 1,
+        "residues": [
+          30,
+          33,
+          35,
+          60,
+          61
+        ]
+      }
+    ],
+    "structure": {
+      "confidence": {
+        "calibration_id": null,
+        "estimand": "experimental_observed",
+        "flags": [],
+        "p": null,
+        "p_lower": null,
+        "tau": null
+      },
+      "entry_id": "0SYN:B",
+      "method": "X-ray diffraction",
+      "observed_fraction": 0.88,
+      "rejected": [],
+      "released": "2025-02-10",
+      "residues": [
+        {
+          "in_site_ranks": [
+            1
+          ],
+          "model_aa": "K",
+          "observed": true,
+          "plddt": null,
+          "position": 33,
+          "ref_aa": "K",
+          "ref_matches": true
+        }
+      ],
+      "resolution_A": 2.0,
+      "source": "pdb",
+      "tier": "E1",
+      "uniprot_range": [
+        1,
+        150
+      ]
+    }
+  },
+  "trace": {
+    "calibrators": [
+      "SYN-CAL-SITE-0"
+    ],
+    "notes": [],
+    "ranked": [
+      {
+        "entry_id": "0SYN:B",
+        "notes": [],
+        "tier": "E1"
+      }
+    ],
+    "rejected": [],
+    "residues_of_interest": [
+      33
+    ],
+    "spec": "S10 - Structure and binding site (draft-spec-v0.1)",
+    "subject": "SYNG5 p.Lys33Glu"
+  }
+}

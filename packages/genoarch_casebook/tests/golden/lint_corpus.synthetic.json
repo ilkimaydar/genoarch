@@ -1,0 +1,139 @@
+{
+ "_label": "SYNTHETIC lint corpus copied from the SX3 example 17f_input.synthetic.json (seeded positives and neutral sentences). No real text.",
+ "lint": {
+  "neutral": [
+   {
+    "id": "N01",
+    "quoted": false,
+    "text": "The platform looked at 3 genes and the data had gaps."
+   },
+   {
+    "id": "N02",
+    "quoted": false,
+    "text": "This page is for research staff and advocates."
+   },
+   {
+    "id": "N03",
+    "quoted": false,
+    "text": "Absence here is not evidence of absence in the person."
+   },
+   {
+    "id": "N04",
+    "quoted": false,
+    "text": "Abstained means the platform declined to answer at its stated error target."
+   },
+   {
+    "id": "N05",
+    "quoted": false,
+    "text": "No diagnosis is asserted by this document."
+   },
+   {
+    "id": "N06",
+    "quoted": false,
+    "text": "Research use only; not a treatment recommendation."
+   },
+   {
+    "id": "N07",
+    "quoted": false,
+    "text": "A person can add more features to the case."
+   },
+   {
+    "id": "N08",
+    "quoted": false,
+    "text": "The data source was last updated before the as-of date."
+   },
+   {
+    "id": "N09",
+    "quoted": false,
+    "text": "This limit does not mean that anything is wrong."
+   },
+   {
+    "id": "N10",
+    "quoted": false,
+    "text": "Large DNA changes were not looked at."
+   },
+   {
+    "id": "N11",
+    "quoted": true,
+    "text": "Study of Treatment X in Rare Disease Y"
+   },
+   {
+    "id": "N12",
+    "quoted": true,
+    "text": "Natural history study of a rare condition and its therapy options"
+   }
+  ],
+  "seeded_positive": [
+   {
+    "id": "P01",
+    "quoted": false,
+    "text": "The test was negative, so the change is ruled out."
+   },
+   {
+    "id": "P02",
+    "quoted": false,
+    "text": "This person is healthy."
+   },
+   {
+    "id": "P03",
+    "quoted": false,
+    "text": "We recommend starting treatment now."
+   },
+   {
+    "id": "P04",
+    "quoted": false,
+    "text": "The patient is eligible for the trial."
+   },
+   {
+    "id": "P05",
+    "quoted": false,
+    "text": "A diagnosis of the named disease is likely."
+   },
+   {
+    "id": "P06",
+    "quoted": false,
+    "text": "No pathogenic variants were found."
+   },
+   {
+    "id": "P07",
+    "quoted": false,
+    "text": "The result is reportable."
+   },
+   {
+    "id": "P08",
+    "quoted": false,
+    "text": "This gene was excluded."
+   },
+   {
+    "id": "P09",
+    "quoted": false,
+    "text": "It is urgent to act right away."
+   },
+   {
+    "id": "P10",
+    "quoted": false,
+    "text": "The drug will help this person."
+   },
+   {
+    "id": "P11",
+    "quoted": false,
+    "text": "You should see a doctor."
+   },
+   {
+    "id": "P12",
+    "quoted": false,
+    "text": "The scan was normal."
+   },
+   {
+    "id": "P13",
+    "quoted": false,
+    "text": "The change was ruled\u200b out."
+   },
+   {
+    "id": "P14",
+    "quoted": false,
+    "text": "The result was \uff2e\uff25\uff27\uff21\uff34\uff29\uff36\uff25."
+   }
+  ]
+ }
+}

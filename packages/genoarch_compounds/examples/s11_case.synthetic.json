@@ -1,0 +1,395 @@
+{
+  "_label": "SYNTHETIC, not a real person. Every gene, compound, document, measurement and application number below is invented. Converted from the S11 spec example `s11_fixture.synthetic.json` (rows, annotations and the case); the converted fields are listed in the README. `pubchem` is switched on here so that the PubChem-sourced row SYN-D stays in the worked example, as in the spec's reference script.",
+  "input": {
+    "case_id": "SYN-001",
+    "as_of": "2022-01-01",
+    "alpha": 0.2,
+    "params": {
+      "share_alike_panel": true,
+      "pubchem": true
+    },
+    "targets": [
+      {
+        "gene": {
+          "ensembl": "ENSG_SYN_X",
+          "symbol": "GENE_X",
+          "uniprot": "P00000"
+        },
+        "disease": {
+          "id": "MONDO:0000000"
+        },
+        "target_assessment": {
+          "decision": "proceed",
+          "direction": "decrease",
+          "modalities": {
+            "supported": [
+              "total_reduction"
+            ],
+            "blocked": [
+              "augment_or_replace"
+            ]
+          },
+          "handoff": {
+            "s11": {
+              "mode": "direction_conditioned",
+              "direction": "decrease",
+              "blocked_rows": [
+                "augment_or_replace"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "lane_inputs": {
+    "ENSG_SYN_X": {
+      "activity_rows": [
+        {
+          "ref": "r1",
+          "source": "chembl",
+          "compound": "SYN-A",
+          "document": {
+            "doi": "10.0000/syn.d1"
+          },
+          "year": 2008,
+          "standard_type": "Ki",
+          "relation": "=",
+          "pchembl": 7.8,
+          "assay": "as1",
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1",
+          "organism": "Homo sapiens",
+          "bao_format": "SYN_FORMAT_BIOCHEMICAL"
+        },
+        {
+          "ref": "r2",
+          "source": "bindingdb",
+          "compound": "SYN-A",
+          "document": {
+            "doi": "10.0000/syn.d1"
+          },
+          "year": 2008,
+          "standard_type": "Ki",
+          "relation": "=",
+          "pchembl": 7.8,
+          "assay": "as1",
+          "licence_class": "C",
+          "pin": "SYN-BINDINGDB-1",
+          "organism": "Homo sapiens",
+          "bao_format": "SYN_FORMAT_BIOCHEMICAL",
+          "provenance": "chembl_derived"
+        },
+        {
+          "ref": "r3",
+          "source": "chembl",
+          "compound": "SYN-A",
+          "document": {
+            "doi": "10.0000/syn.d2"
+          },
+          "year": 2012,
+          "standard_type": "IC50",
+          "relation": "=",
+          "pchembl": 8.1,
+          "assay": "as2",
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1",
+          "organism": "Homo sapiens",
+          "bao_format": "SYN_FORMAT_BIOCHEMICAL"
+        },
+        {
+          "ref": "r4",
+          "source": "bindingdb",
+          "compound": "SYN-A",
+          "document": {
+            "doi": "10.0000/syn.d3"
+          },
+          "year": 2019,
+          "standard_type": "Ki",
+          "relation": "=",
+          "pchembl": 7.6,
+          "assay": "as3",
+          "licence_class": "B",
+          "pin": "SYN-BINDINGDB-1",
+          "organism": "Homo sapiens",
+          "bao_format": "SYN_FORMAT_CELL",
+          "provenance": "curated"
+        },
+        {
+          "ref": "r5",
+          "source": "chembl",
+          "compound": "SYN-B",
+          "document": {
+            "doi": "10.0000/syn.d2"
+          },
+          "year": 2012,
+          "standard_type": "IC50",
+          "relation": "=",
+          "pchembl": 6.9,
+          "assay": "as2",
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1",
+          "organism": "Homo sapiens",
+          "bao_format": "SYN_FORMAT_BIOCHEMICAL"
+        },
+        {
+          "ref": "r6",
+          "source": "chembl",
+          "compound": "SYN-B",
+          "document": {
+            "doi": "10.0000/syn.d4"
+          },
+          "year": 2021,
+          "standard_type": "IC50",
+          "relation": "=",
+          "pchembl": 7.1,
+          "assay": "as4",
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1",
+          "organism": "Homo sapiens",
+          "bao_format": "SYN_FORMAT_BIOCHEMICAL"
+        },
+        {
+          "ref": "r7",
+          "source": "chembl",
+          "compound": "SYN-C",
+          "document": {
+            "doi": "10.0000/syn.d5"
+          },
+          "year": 2015,
+          "standard_type": "EC50",
+          "relation": "=",
+          "pchembl": 8.0,
+          "assay": "as5",
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1",
+          "organism": "Homo sapiens"
+        },
+        {
+          "ref": "r8",
+          "source": "pubchem",
+          "compound": "SYN-D",
+          "document": {
+            "aid": "900001"
+          },
+          "year": 2020,
+          "standard_type": "IC50",
+          "relation": "=",
+          "pchembl": 6.05,
+          "assay": "as6",
+          "licence_class": "A",
+          "pin": "SYN-PUBCHEM-1",
+          "organism": "Homo sapiens"
+        },
+        {
+          "ref": "r9",
+          "source": "chembl",
+          "compound": "SYN-E",
+          "document": {
+            "doi": "10.0000/syn.d6"
+          },
+          "year": 2016,
+          "standard_type": "Ki",
+          "relation": "=",
+          "pchembl": 8.9,
+          "assay": "as7",
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1",
+          "organism": "Homo sapiens",
+          "validity_flag": "Potential transcription error"
+        },
+        {
+          "ref": "r10",
+          "source": "chembl",
+          "compound": "SYN-F",
+          "document": {
+            "doi": "10.0000/syn.d7"
+          },
+          "year": 2023,
+          "standard_type": "IC50",
+          "relation": "=",
+          "pchembl": 7.2,
+          "assay": "as8",
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1",
+          "organism": "Homo sapiens"
+        },
+        {
+          "ref": "r11",
+          "source": "bindingdb",
+          "compound": "SYN-G",
+          "document": {
+            "doi": "10.0000/syn.d8"
+          },
+          "year": 2014,
+          "standard_type": "IC50",
+          "relation": ">",
+          "pchembl": null,
+          "assay": "as9",
+          "licence_class": "B",
+          "pin": "SYN-BINDINGDB-1",
+          "organism": "Homo sapiens",
+          "provenance": "curated"
+        },
+        {
+          "ref": "r12",
+          "source": "chembl",
+          "compound": "SYN-H",
+          "document": {
+            "doi": "10.0000/syn.d9"
+          },
+          "year": 2014,
+          "standard_type": "IC50",
+          "relation": "=",
+          "pchembl": 7.5,
+          "assay": "as10",
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1",
+          "organism": "Homo sapiens",
+          "variant": "T670I"
+        },
+        {
+          "ref": "r13",
+          "source": "chembl",
+          "compound": "SYN-I",
+          "document": {
+            "doi": "10.0000/syn.d10"
+          },
+          "year": 2013,
+          "standard_type": "Ki",
+          "relation": "=",
+          "pchembl": 6.8,
+          "assay": "as11",
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1",
+          "organism": "Homo sapiens",
+          "bao_format": "SYN_FORMAT_BIOCHEMICAL"
+        },
+        {
+          "ref": "r14",
+          "source": "chembl",
+          "compound": "SYN-I",
+          "document": {
+            "doi": "10.0000/syn.d11"
+          },
+          "year": 2017,
+          "standard_type": "Ki",
+          "relation": "=",
+          "pchembl": 7.0,
+          "assay": "as12",
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1",
+          "organism": "Homo sapiens",
+          "bao_format": "SYN_FORMAT_CELL"
+        }
+      ],
+      "mechanisms": [
+        {
+          "compound": "SYN-A",
+          "action_type": "INHIBITOR",
+          "direct_interaction": true,
+          "max_phase": 4,
+          "mechanism_refs": [
+            "PMID:90000001"
+          ],
+          "trial_ids": [],
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1"
+        },
+        {
+          "compound": "SYN-B",
+          "action_type": "INHIBITOR",
+          "direct_interaction": true,
+          "max_phase": 2,
+          "mechanism_refs": [
+            "PMID:90000001"
+          ],
+          "trial_ids": [
+            "SYN-NCT-0002"
+          ],
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1"
+        },
+        {
+          "compound": "SYN-C",
+          "action_type": "AGONIST",
+          "direct_interaction": true,
+          "max_phase": 4,
+          "mechanism_refs": [
+            "PMID:90000001"
+          ],
+          "trial_ids": [],
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1"
+        },
+        {
+          "compound": "SYN-I",
+          "action_type": "MODULATOR",
+          "direct_interaction": true,
+          "max_phase": null,
+          "mechanism_refs": [
+            "PMID:90000001"
+          ],
+          "trial_ids": [],
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1"
+        },
+        {
+          "compound": "SYN-J",
+          "action_type": "INHIBITOR",
+          "direct_interaction": true,
+          "max_phase": 3,
+          "mechanism_refs": [
+            "DAILYMED:SYN-0001"
+          ],
+          "trial_ids": [],
+          "licence_class": "C",
+          "pin": "SYN-CHEMBL-1"
+        }
+      ],
+      "drugs_fda": [
+        {
+          "compound": "SYN-A",
+          "application": "NDA000001",
+          "first_approval": "2005-03-01",
+          "marketing_status": "Prescription",
+          "pin": "SYN-DRUGSFDA-1"
+        }
+      ],
+      "resources": [
+        {
+          "name": "chembl",
+          "version": "SYN-CHEMBL-1",
+          "released": "2021-06-01",
+          "endpoint": "synthetic:replay/chembl",
+          "retrieved_utc": "2026-12-25",
+          "licence_class": "C"
+        },
+        {
+          "name": "bindingdb",
+          "version": "SYN-BINDINGDB-1",
+          "released": null,
+          "endpoint": "synthetic:replay/bindingdb",
+          "retrieved_utc": "2026-12-25",
+          "licence_class": "B"
+        },
+        {
+          "name": "drugs_fda",
+          "version": "SYN-DRUGSFDA-1",
+          "released": "2026-12-22",
+          "endpoint": "synthetic:replay/drugsatfda",
+          "retrieved_utc": "2026-12-25",
+          "licence_class": "A"
+        },
+        {
+          "name": "pubchem",
+          "version": "SYN-PUBCHEM-1",
+          "released": null,
+          "endpoint": "synthetic:replay/pubchem",
+          "retrieved_utc": "2026-12-25",
+          "licence_class": "A"
+        }
+      ]
+    }
+  }
+}

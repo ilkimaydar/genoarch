@@ -1,0 +1,1274 @@
+{
+  "as_of": "2026-12-20",
+  "contract": {
+    "assumptions": [
+      {
+        "choice": "adopt",
+        "decision": "S09-contract",
+        "label": "DEFAULT_ASSUMED",
+        "meaning": "adopt the SB9 conflicts-table proposal: three input keys, two validity codes, a closed action list"
+      }
+    ],
+    "catalogue_problems": [],
+    "catalogue_rows": 24,
+    "closed_actions": [
+      "functional_evidence_with_direction",
+      "patient_tissue_transcript_or_protein_level",
+      "affected_truncating_carriers",
+      "curated_mechanism_record",
+      "new_curation",
+      "stated_disease_moi",
+      "use_current_pins",
+      "owner_decision",
+      "report_template_issue"
+    ]
+  },
+  "decisions_used": [
+    {
+      "choice": "adopt",
+      "decision": "S09-contract",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "adopt the SB9 conflicts-table proposal: three input keys, two validity codes, a closed action list"
+    },
+    {
+      "choice": "a",
+      "decision": "OD-002",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "values derived from class D data stay request-scoped and are never persisted"
+    },
+    {
+      "choice": false,
+      "decision": "OD-013",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "no attorney review of the wording is recorded, so every text is labelled unreviewed"
+    },
+    {
+      "choice": "a",
+      "decision": "OD-014",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "class mode only; variant mode needs option (b) and a per-run confirmation"
+    },
+    {
+      "choice": "a",
+      "decision": "OD-018",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "gnomAD is treated as class C until a person reads its terms; nothing derived is stored"
+    },
+    {
+      "choice": "a",
+      "decision": "OD-031",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "a source whose terms are unread is class D and request-scoped (option c would refuse it)"
+    },
+    {
+      "choice": false,
+      "decision": "OD-055",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "no geneticist read is recorded, so reader-facing wording is labelled unreviewed"
+    },
+    {
+      "choice": false,
+      "decision": "OD-056",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "no expert review of the rule tables is recorded, so tables stay labelled draft"
+    },
+    {
+      "choice": false,
+      "decision": "SB9-D1",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "the S09 modality table does not consume the 9a HI and TS states; warnings only"
+    },
+    {
+      "choice": true,
+      "decision": "SB9-D2",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "the 9b reviewer signs 9b, the 9c geneticist signs 9c and a second person diffs both"
+    },
+    {
+      "choice": false,
+      "decision": "SB9-D3",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "a researcher cannot override a validity hold at this release"
+    },
+    {
+      "choice": "count_and_score",
+      "decision": "SB9-D4",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "MAVE count and score lookup; `used` stays false until semantics and CC0 are recorded"
+    },
+    {
+      "choice": "category_and_ids",
+      "decision": "SB9-D5",
+      "label": "DEFAULT_ASSUMED",
+      "meaning": "external views show category and ids only; own-words text stays internal"
+    }
+  ],
+  "f2b_hook": {
+    "assumptions": [
+      {
+        "choice": false,
+        "decision": "OD-013",
+        "label": "DEFAULT_ASSUMED",
+        "meaning": "no attorney review of the wording is recorded, so every text is labelled unreviewed"
+      }
+    ],
+    "block": "f2b_hook",
+    "blocked_key_count": 30,
+    "guard": "stand-in (not F2b)",
+    "guard_is_production_f2b": false,
+    "lint_refusal": {
+      "events": [
+        {
+          "at": "2026-12-25T00:00:00Z",
+          "code": "S09C-REFUSE-LINT",
+          "event": "scope_guard_refusal",
+          "run_ref": "SYNTH-RUN-0068",
+          "text_id": "SYN-SC1"
+        }
+      ],
+      "flags": [
+        "S09C-REFUSE-LINT"
+      ],
+      "removed": [
+        "SYN-SC1"
+      ]
+    },
+    "mutation": {
+      "clean_texts_failing": [],
+      "missed_ids": [],
+      "planted_caught": 25,
+      "texts": 25
+    },
+    "register": {
+      "failing": [],
+      "register_digest": "f2642602ccebb6de72a6bbbd48f8978e96ab12e61ad121f2638ce223efca033e",
+      "texts": 25
+    },
+    "seeded": {
+      "neutral": 4,
+      "neutral_refused": 0,
+      "seeded": 11,
+      "seeded_caught": 11
+    },
+    "wording_state": "unreviewed"
+  },
+  "golden": {
+    "accuracy_claimed": false,
+    "agreement": {
+      "reason": "no row was read by a reviewer",
+      "status": "not_scored"
+    },
+    "assumptions": [
+      {
+        "choice": false,
+        "decision": "OD-055",
+        "label": "DEFAULT_ASSUMED",
+        "meaning": "no geneticist read is recorded, so reader-facing wording is labelled unreviewed"
+      }
+    ],
+    "block": "golden_hook",
+    "h1": {
+      "floor": 0.9,
+      "genes_hi3": 1,
+      "genes_hi3_with_ok_pair": 1,
+      "meets_floor": true,
+      "share": 1.0
+    },
+    "h2_hold_rate": {
+      "holds": 2,
+      "pairs": 7,
+      "rate": 0.2857142857142857
+    },
+    "results": [
+      {
+        "disease": "SYNTH:DIS_3",
+        "gate": "pass",
+        "gene": "SYNTH:GENE_C",
+        "hi_state": "recessive"
+      },
+      {
+        "disease": "SYNTH:DIS_4",
+        "gate": "pass",
+        "gene": "SYNTH:GENE_D",
+        "hi_state": "sufficient"
+      },
+      {
+        "disease": "SYNTH:DIS_1",
+        "gate": "hold",
+        "gene": "SYNTH:GENE_A",
+        "hi_state": "emerging"
+      },
+      {
+        "disease": "SYNTH:DIS_5",
+        "gate": "pass_with_notice",
+        "gene": "SYNTH:GENE_E",
+        "hi_state": "not_curated"
+      },
+      {
+        "disease": "SYNTH:DIS_7",
+        "gate": "hold",
+        "gene": "SYNTH:GENE_G",
+        "hi_state": "unlikely"
+      },
+      {
+        "disease": "SYNTH:DIS_8",
+        "gate": "not_replayable",
+        "gene": "SYNTH:GENE_H",
+        "hi_state": "limited"
+      }
+    ],
+    "rows": 6,
+    "wording_state": "unreviewed"
+  },
+  "hi_state_of_first_gene": 3,
+  "licence": {
+    "egress": [
+      {
+        "allowed": true,
+        "op": "target",
+        "reasons": [],
+        "t": 0.0,
+        "value_classes": []
+      },
+      {
+        "allowed": false,
+        "op": "target",
+        "reasons": [
+          "spacing_below_minimum"
+        ],
+        "t": 0.2,
+        "value_classes": []
+      },
+      {
+        "allowed": true,
+        "op": "evidences",
+        "reasons": [],
+        "t": 0.6,
+        "value_classes": []
+      },
+      {
+        "allowed": false,
+        "op": "evidences",
+        "reasons": [
+          "value_refused:ensemblId"
+        ],
+        "t": 1.2,
+        "value_classes": [
+          "variant_string"
+        ]
+      },
+      {
+        "allowed": false,
+        "op": "evidences",
+        "reasons": [
+          "value_refused:efoId"
+        ],
+        "t": 1.8,
+        "value_classes": [
+          "case_id"
+        ]
+      },
+      {
+        "allowed": false,
+        "op": "target",
+        "reasons": [
+          "host_not_on_allow_list"
+        ],
+        "t": 2.4,
+        "value_classes": []
+      },
+      {
+        "allowed": false,
+        "op": "target",
+        "reasons": [
+          "variable_not_allowed:phenotype"
+        ],
+        "t": 3.0,
+        "value_classes": []
+      }
+    ],
+    "egress_log_problems": [],
+    "gate": {
+      "assumptions": [
+        {
+          "choice": "a",
+          "decision": "OD-002",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "values derived from class D data stay request-scoped and are never persisted"
+        },
+        {
+          "choice": "a",
+          "decision": "OD-018",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "gnomAD is treated as class C until a person reads its terms; nothing derived is stored"
+        },
+        {
+          "choice": "a",
+          "decision": "OD-031",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "a source whose terms are unread is class D and request-scoped (option c would refuse it)"
+        }
+      ],
+      "block": "licence_gate",
+      "gate": "blocked",
+      "rows": [
+        {
+          "declared_class": "A",
+          "gate_class": "D",
+          "name": "Open Targets Platform GraphQL",
+          "reading_status": null,
+          "request_scoped": true,
+          "verdict": "no_reading"
+        },
+        {
+          "declared_class": "A",
+          "gate_class": "C",
+          "name": "gnomAD constraint (via Open Targets)",
+          "reading_status": "UNVERIFIED",
+          "request_scoped": true,
+          "verdict": "declared_looser_than_gate"
+        },
+        {
+          "declared_class": "D",
+          "gate_class": "D",
+          "name": "ClinGen sensitivity snapshot (via 4c)",
+          "reading_status": "UNVERIFIED",
+          "request_scoped": true,
+          "verdict": "ok"
+        },
+        {
+          "declared_class": "A",
+          "gate_class": "B",
+          "name": "MANE Select annotation pin (SF5)",
+          "reading_status": "UNVERIFIED",
+          "request_scoped": false,
+          "verdict": "declared_looser_than_gate"
+        },
+        {
+          "declared_class": "D",
+          "gate_class": "D",
+          "name": "MaveDB (off by default)",
+          "reading_status": "UNVERIFIED",
+          "request_scoped": true,
+          "verdict": "ok"
+        }
+      ]
+    },
+    "persistence_plan": [
+      {
+        "licence_class": "D",
+        "name": "Open Targets Platform GraphQL",
+        "persisted": false,
+        "source": "Open Targets Platform GraphQL"
+      },
+      {
+        "licence_class": "C",
+        "name": "gnomAD constraint (via Open Targets)",
+        "persisted": false,
+        "source": "gnomAD constraint (via Open Targets)"
+      },
+      {
+        "licence_class": "D",
+        "name": "ClinGen sensitivity snapshot (via 4c)",
+        "persisted": false,
+        "source": "ClinGen sensitivity snapshot (via 4c)"
+      },
+      {
+        "licence_class": "B",
+        "name": "MANE Select annotation pin (SF5)",
+        "persisted": true,
+        "source": "MANE Select annotation pin (SF5)"
+      },
+      {
+        "licence_class": "D",
+        "name": "MaveDB (off by default)",
+        "persisted": false,
+        "source": "MaveDB (off by default)"
+      },
+      {
+        "derived": true,
+        "licence_class": "D",
+        "name": "mechanism_map_sensitivity_values",
+        "persisted": false,
+        "source": "ClinGen sensitivity snapshot (via 4c)"
+      },
+      {
+        "derived": true,
+        "licence_class": "B",
+        "name": "mane_cds_lengths",
+        "persisted": true,
+        "source": "MANE Select annotation pin (SF5)"
+      }
+    ]
+  },
+  "mave": [
+    {
+      "assumptions": [
+        {
+          "choice": "count_and_score",
+          "decision": "SB9-D4",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "MAVE count and score lookup; `used` stays false until semantics and CC0 are recorded"
+        }
+      ],
+      "available": 2,
+      "block": "mave_panel",
+      "datasets": [
+        {
+          "id": "SYN-MAVE-1",
+          "licence_class": "D",
+          "n_scored": 120,
+          "reviewed": false,
+          "semantics_recorded": false,
+          "used": false
+        },
+        {
+          "id": "SYN-MAVE-2",
+          "licence_class": "A",
+          "n_scored": 80,
+          "reviewed": true,
+          "semantics_recorded": false,
+          "used": false
+        }
+      ],
+      "gene": "SYNTH:GENE_D",
+      "retrieval": {
+        "content_hash": "sha256:b8e42e3baddbb72bc69277706b52bef864321af24deebc37cd4d23eba9345bde",
+        "licence_class": "D",
+        "origin": "replay:SYNTHETIC",
+        "request_digest": "rk1:cfcd85dfee5209100c510399b0f14c1cf0d1ee0f779f8148567c6e93de3ae3b8"
+      },
+      "score_values_read": false,
+      "source": "replay_fetch",
+      "used": false
+    },
+    {
+      "assumptions": [
+        {
+          "choice": "count_and_score",
+          "decision": "SB9-D4",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "MAVE count and score lookup; `used` stays false until semantics and CC0 are recorded"
+        }
+      ],
+      "available": 1,
+      "block": "mave_panel",
+      "datasets": [
+        {
+          "id": "SYN-MAVE-3",
+          "licence_class": "A",
+          "n_scored": 45,
+          "reviewed": true,
+          "semantics_recorded": true,
+          "used": true
+        }
+      ],
+      "gene": "SYNTH:GENE_E",
+      "retrieval": {
+        "content_hash": "sha256:a41f3f4566f6427e93cfbd5b6ab295446316ca5aa68c8385e0901107f1b058f8",
+        "licence_class": "D",
+        "origin": "replay:SYNTHETIC",
+        "request_digest": "rk1:6144214f28056a999bab75aff40a5f4208901b57cdd9d1f6b4844f94baaf8e25"
+      },
+      "score_values_read": false,
+      "source": "replay_fetch",
+      "used": true
+    }
+  ],
+  "notice": "Research use only; not a treatment recommendation.",
+  "reach": {
+    "drill": {
+      "assumptions": [
+        {
+          "choice": true,
+          "decision": "SB9-D2",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "the 9b reviewer signs 9b, the 9c geneticist signs 9c and a second person diffs both"
+        },
+        {
+          "choice": false,
+          "decision": "OD-056",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "no expert review of the rule tables is recorded, so tables stay labelled draft"
+        }
+      ],
+      "block": "signoff_drill",
+      "diff": [],
+      "drill_only": true,
+      "steps": [
+        {
+          "reachable_cells": 0,
+          "step": "draft_table"
+        },
+        {
+          "reachable_cells": 2,
+          "state": "signed",
+          "step": "drill_signed_copy"
+        },
+        {
+          "differences": 0,
+          "step": "second_person_diff"
+        },
+        {
+          "reachable_cells": 0,
+          "state": "draft",
+          "step": "effective_table"
+        }
+      ],
+      "use_state": "unsigned"
+    },
+    "reach": {
+      "assumptions": [
+        {
+          "choice": true,
+          "decision": "SB9-D2",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "the 9b reviewer signs 9b, the 9c geneticist signs 9c and a second person diffs both"
+        },
+        {
+          "choice": false,
+          "decision": "OD-056",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "no expert review of the rule tables is recorded, so tables stay labelled draft"
+        }
+      ],
+      "block": "reach_with_annotation",
+      "facts": {
+        "coding_sequence_fits_vector": false,
+        "delivery_feasible": null
+      },
+      "licence_note": "annotation licence UNVERIFIED: class A in SB9 section 3, class B in register row L02A-53; the stricter reading applies",
+      "lookup": {
+        "pin": {
+          "released": "2026-12-01",
+          "version": "SYN-MANE-0.1"
+        },
+        "status": "found",
+        "transcript": "SYN-TX-C1"
+      },
+      "reach_map": {
+        "cells": [
+          {
+            "conditions": [
+              {
+                "id": "tissue_in_documented_reach",
+                "state": "met",
+                "strength": "assumed"
+              },
+              {
+                "id": "cds_fits_vector",
+                "state": "unmet",
+                "strength": null
+              }
+            ],
+            "family": "replacement",
+            "flags": [
+              "S09B-CDS_EXCEEDS_CAPACITY",
+              "S09B-RULE_UNREVIEWED"
+            ],
+            "modality": "augment_or_replace",
+            "tissue": "UBERON:9999991",
+            "verdict": "conditional"
+          },
+          {
+            "conditions": [],
+            "family": "replacement",
+            "flags": [
+              "S09B-NO_RULE"
+            ],
+            "modality": "augment_or_replace",
+            "tissue": "UBERON:9999992",
+            "verdict": "not_assessable"
+          },
+          {
+            "conditions": [
+              {
+                "id": "tissue_in_documented_reach",
+                "state": "met",
+                "strength": "assumed"
+              },
+              {
+                "id": "target_expressed_in_tissue",
+                "state": "met",
+                "strength": null
+              }
+            ],
+            "family": "oligonucleotide",
+            "flags": [
+              "S09B-RULE_UNREVIEWED"
+            ],
+            "modality": "redirect_splicing",
+            "tissue": "UBERON:9999991",
+            "verdict": "conditional"
+          },
+          {
+            "conditions": [
+              {
+                "id": "tissue_in_documented_reach",
+                "state": "met",
+                "strength": "assumed"
+              },
+              {
+                "id": "target_expressed_in_tissue",
+                "state": "unknown",
+                "strength": null
+              }
+            ],
+            "family": "oligonucleotide",
+            "flags": [
+              "S09B-RULE_UNREVIEWED"
+            ],
+            "modality": "redirect_splicing",
+            "tissue": "UBERON:9999992",
+            "verdict": "conditional"
+          },
+          {
+            "conditions": [],
+            "family": "small_molecule",
+            "flags": [],
+            "modality": "potentiate_correct_readthrough",
+            "tissue": "UBERON:9999991",
+            "verdict": "not_assessable"
+          },
+          {
+            "conditions": [],
+            "family": "small_molecule",
+            "flags": [],
+            "modality": "potentiate_correct_readthrough",
+            "tissue": "UBERON:9999992",
+            "verdict": "not_assessable"
+          }
+        ],
+        "flags": [
+          "S09B-CDS_EXCEEDS_CAPACITY",
+          "S09B-RULE_UNREVIEWED",
+          "S09B-NO_RULE"
+        ],
+        "inputs": {
+          "cds_length_nt": 5400,
+          "vector_capacity_nt": 4700
+        },
+        "rule_table": {
+          "signed_on": null,
+          "state": "draft",
+          "version": "SYN-SEED-0.1"
+        }
+      }
+    },
+    "reviewer_pack": {
+      "assumptions": [
+        {
+          "choice": true,
+          "decision": "SB9-D2",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "the 9b reviewer signs 9b, the 9c geneticist signs 9c and a second person diffs both"
+        },
+        {
+          "choice": false,
+          "decision": "OD-056",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "no expert review of the rule tables is recorded, so tables stay labelled draft"
+        }
+      ],
+      "block": "reviewer_pack",
+      "effect_of_no_signature": "zero reachable cells; every cell is conditional or not assessable",
+      "notes": [
+        {
+          "id": "NOTE-CAPACITY",
+          "source_ref": "WA19",
+          "status": "UNVERIFIED: a statement of the spec, the source was not re-read; not an engine default",
+          "text": "SB9 section 4 states that a common viral genome is about 4.7 kb and that the optimum is under 5.0 kb once regulatory elements are counted."
+        },
+        {
+          "id": "NOTE-CNS-REACH",
+          "source_ref": "WA19",
+          "status": "UNVERIFIED: a statement of the spec, the source was not re-read",
+          "text": "SB9 section 4 states that one serotype reaches the central nervous system after systemic delivery."
+        },
+        {
+          "id": "NOTE-TISSUE-EXAMPLES",
+          "source_ref": "N1C25",
+          "status": "UNVERIFIED: supplements unread",
+          "text": "SB9 section 4 points to delivery examples by tissue in the N=1 Collaborative paper; its supplements are unread."
+        },
+        {
+          "id": "NOTE-PERSON-FACTORS",
+          "source_ref": "LA24; SC25",
+          "status": "UNVERIFIED: a statement of the spec",
+          "text": "Tissue is the only person-adjacent input; the further factors that two review papers list stay with a person."
+        }
+      ],
+      "rows": [
+        {
+          "family": "oligonucleotide",
+          "id": "R-OLIGO-A",
+          "question": "Does the source support this row for these tissues?",
+          "reach_class": "local_compartment",
+          "reviewer_verdict": null,
+          "source_ref": "CH25-intro",
+          "strength": "assumed",
+          "tissues": [
+            "UBERON:9999991"
+          ]
+        },
+        {
+          "family": "oligonucleotide",
+          "id": "R-OLIGO-B",
+          "question": "Does the source support this row for these tissues?",
+          "reach_class": "receptor_mediated",
+          "reviewer_verdict": null,
+          "source_ref": "CH25-intro",
+          "strength": "assumed",
+          "tissues": [
+            "UBERON:9999992"
+          ]
+        },
+        {
+          "family": "replacement",
+          "id": "R-REPL-A",
+          "question": "Does the source support this row for these tissues?",
+          "reach_class": "vector_tropism",
+          "reviewer_verdict": null,
+          "source_ref": "WA19-aav9",
+          "strength": "assumed",
+          "tissues": [
+            "UBERON:9999991"
+          ]
+        }
+      ],
+      "sign_off": {
+        "required_role": "expert_reviewer",
+        "reviewer_ref": null,
+        "second_person_diff_required": true,
+        "second_person_ref": null,
+        "signed": false,
+        "signed_on": null
+      },
+      "table": {
+        "rows": 3,
+        "state": "draft",
+        "version": "SYN-SEED-0.1"
+      },
+      "wording_state": "unreviewed"
+    },
+    "reviewer_pack_markdown": "# Reach table review pack (draft, unsigned)\n\nTable version SYN-SEED-0.1, state draft, 3 rows. Research use only.\n\n| id | family | tissues | reach class | strength | source | verdict |\n| --- | --- | --- | --- | --- | --- | --- |\n| R-OLIGO-A | oligonucleotide | UBERON:9999991 | local_compartment | assumed | CH25-intro | (empty) |\n| R-OLIGO-B | oligonucleotide | UBERON:9999992 | receptor_mediated | assumed | CH25-intro | (empty) |\n| R-REPL-A | replacement | UBERON:9999991 | vector_tropism | assumed | WA19-aav9 | (empty) |\n\nNotes to check (each is UNVERIFIED here):\n\n- NOTE-CAPACITY: SB9 section 4 states that a common viral genome is about 4.7 kb and that the optimum is under 5.0 kb once regulatory elements are counted. Source: WA19.\n- NOTE-CNS-REACH: SB9 section 4 states that one serotype reaches the central nervous system after systemic delivery. Source: WA19.\n- NOTE-TISSUE-EXAMPLES: SB9 section 4 points to delivery examples by tissue in the N=1 Collaborative paper; its supplements are unread. Source: N1C25.\n- NOTE-PERSON-FACTORS: Tissue is the only person-adjacent input; the further factors that two review papers list stay with a person. Source: LA24; SC25.\n\nSign-off: role expert_reviewer; second person required: True; signed: False.\n",
+    "seed_problems": [],
+    "share": [
+      {
+        "allowed": true,
+        "assumptions": [
+          {
+            "choice": true,
+            "decision": "SB9-D2",
+            "label": "DEFAULT_ASSUMED",
+            "meaning": "the 9b reviewer signs 9b, the 9c geneticist signs 9c and a second person diffs both"
+          },
+          {
+            "choice": false,
+            "decision": "OD-056",
+            "label": "DEFAULT_ASSUMED",
+            "meaning": "no expert review of the rule tables is recorded, so tables stay labelled draft"
+          }
+        ],
+        "block": "share_gate",
+        "criteria_waiting_for_a_person": true,
+        "labelled": "draft",
+        "message": null,
+        "profile": "internal",
+        "reason": null,
+        "resolves_with": [],
+        "rows_waiting_for_a_person": 3
+      },
+      {
+        "allowed": false,
+        "assumptions": [
+          {
+            "choice": true,
+            "decision": "SB9-D2",
+            "label": "DEFAULT_ASSUMED",
+            "meaning": "the 9b reviewer signs 9b, the 9c geneticist signs 9c and a second person diffs both"
+          },
+          {
+            "choice": false,
+            "decision": "OD-056",
+            "label": "DEFAULT_ASSUMED",
+            "meaning": "no expert review of the rule tables is recorded, so tables stay labelled draft"
+          }
+        ],
+        "block": "share_gate",
+        "criteria_waiting_for_a_person": true,
+        "labelled": "draft",
+        "message": "Not shared: rows still wait for a named reviewer's signature, so this view stays internal. Research use only; not a treatment recommendation.",
+        "profile": "partner_share",
+        "reason": "unsigned_rows",
+        "resolves_with": [
+          "owner_decision"
+        ],
+        "rows_waiting_for_a_person": 3
+      },
+      {
+        "allowed": false,
+        "assumptions": [
+          {
+            "choice": true,
+            "decision": "SB9-D2",
+            "label": "DEFAULT_ASSUMED",
+            "meaning": "the 9b reviewer signs 9b, the 9c geneticist signs 9c and a second person diffs both"
+          },
+          {
+            "choice": false,
+            "decision": "OD-056",
+            "label": "DEFAULT_ASSUMED",
+            "meaning": "no expert review of the rule tables is recorded, so tables stay labelled draft"
+          }
+        ],
+        "block": "share_gate",
+        "criteria_waiting_for_a_person": false,
+        "labelled": "draft",
+        "message": "Not shared: rows still wait for a named reviewer's signature, so this view stays internal. Research use only; not a treatment recommendation.",
+        "profile": "partner_share",
+        "reason": "unsigned_rows",
+        "resolves_with": [
+          "owner_decision"
+        ],
+        "rows_waiting_for_a_person": 3
+      }
+    ]
+  },
+  "run_ref": "SYNTH-RUN-0068",
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "transcription": {
+    "asof_refused": false,
+    "assumptions": [
+      {
+        "choice": true,
+        "decision": "SB9-D2",
+        "label": "DEFAULT_ASSUMED",
+        "meaning": "the 9b reviewer signs 9b, the 9c geneticist signs 9c and a second person diffs both"
+      },
+      {
+        "choice": "category_and_ids",
+        "decision": "SB9-D5",
+        "label": "DEFAULT_ASSUMED",
+        "meaning": "external views show category and ids only; own-words text stays internal"
+      }
+    ],
+    "block": "transcription_harness",
+    "criteria": 8,
+    "criteria_source": {
+      "dated": "2026-06-01",
+      "name": "SYNTHETIC placeholder criteria",
+      "version": "SYN-1"
+    },
+    "external_view": {
+      "approaches": {
+        "exon_skipping": [
+          "SYN-ES1",
+          "SYN-ES2",
+          "SYN-ES3"
+        ],
+        "rna_knockdown": [
+          "SYN-KD1",
+          "SYN-KD2"
+        ],
+        "splice_correction": [
+          "SYN-SC1",
+          "SYN-SC2",
+          "SYN-SC3"
+        ]
+      },
+      "assumptions": [
+        {
+          "choice": "category_and_ids",
+          "decision": "SB9-D5",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "external views show category and ids only; own-words text stays internal"
+        }
+      ],
+      "criteria_source": {
+        "dated": "2026-06-01",
+        "name": "SYNTHETIC placeholder criteria",
+        "version": "SYN-1"
+      },
+      "text_included": false
+    },
+    "own_words": {
+      "findings": {
+        "first": [],
+        "second": [
+          "SYN-SC1"
+        ]
+      },
+      "window_words": 15
+    },
+    "second_person_diff": {
+      "agree": false,
+      "differences": [
+        {
+          "approach": "exon_skipping",
+          "change": "field_differs",
+          "field": "ref",
+          "id": "SYN-ES2"
+        }
+      ],
+      "identical_wording": [
+        "SYN-ES1",
+        "SYN-ES2",
+        "SYN-ES3",
+        "SYN-KD1",
+        "SYN-KD2",
+        "SYN-SC2",
+        "SYN-SC3"
+      ]
+    },
+    "signed": false,
+    "stale": false,
+    "status": "prefill_only"
+  },
+  "variant_mode": {
+    "class_block_events": [],
+    "class_block_flags": [
+      "S09C-CLASS_MODE",
+      "S09C-ASSAY_NEEDED"
+    ],
+    "default_gate": {
+      "assumptions": [
+        {
+          "choice": "a",
+          "decision": "OD-014",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "class mode only; variant mode needs option (b) and a per-run confirmation"
+        }
+      ],
+      "events": [
+        {
+          "at": "2026-12-25T00:00:00Z",
+          "code": "S09C-REFUSE-VARIANT_MODE",
+          "event": "scope_guard_refusal",
+          "run_ref": "SYNTH-RUN-0068"
+        }
+      ],
+      "flags": [
+        "S09C-CLASS_MODE",
+        "S09C-REFUSE-VARIANT_MODE"
+      ],
+      "mode": "class",
+      "reasons": [
+        "OD-014 option (b) is not chosen",
+        "no release record"
+      ],
+      "requested_mode": "variant"
+    },
+    "drill_merge": {
+      "categories": {
+        "exon_skipping": "cannot_assess",
+        "rna_knockdown": "not_met",
+        "splice_correction": "partly_met"
+      },
+      "drill_only": true,
+      "state": "assessed"
+    },
+    "drill_release_gate": {
+      "assumptions": [
+        {
+          "choice": "b",
+          "decision": "OD-014",
+          "label": "CALLER_CHOICE",
+          "meaning": "a value chosen by the caller; no person is recorded as having decided it"
+        }
+      ],
+      "events": [
+        {
+          "at": "2026-12-25T00:00:00Z",
+          "code": "S09C-REFUSE-VARIANT_MODE",
+          "event": "scope_guard_refusal",
+          "run_ref": "SYNTH-RUN-0068"
+        }
+      ],
+      "flags": [
+        "S09C-CLASS_MODE",
+        "S09C-REFUSE-VARIANT_MODE"
+      ],
+      "mode": "class",
+      "reasons": [
+        "counsel_ref is a drill reference",
+        "confirmed_by is a drill reference"
+      ],
+      "requested_mode": "variant"
+    },
+    "external_view": {
+      "approaches": [
+        {
+          "approach": "splice_correction",
+          "category": "partly_met",
+          "criteria_ids": [
+            "SYN-SC1",
+            "SYN-SC2",
+            "SYN-SC3"
+          ]
+        },
+        {
+          "approach": "exon_skipping",
+          "category": "cannot_assess",
+          "criteria_ids": [
+            "SYN-ES1",
+            "SYN-ES2",
+            "SYN-ES3"
+          ]
+        },
+        {
+          "approach": "rna_knockdown",
+          "category": "not_met",
+          "criteria_ids": [
+            "SYN-KD1",
+            "SYN-KD2"
+          ]
+        }
+      ],
+      "assumptions": [
+        {
+          "choice": "category_and_ids",
+          "decision": "SB9-D5",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "external views show category and ids only; own-words text stays internal"
+        }
+      ],
+      "criteria_source": {
+        "dated": "2026-06-01",
+        "name": "SYNTHETIC placeholder criteria",
+        "version": "SYN-1"
+      },
+      "mode": "class",
+      "state": "prefill"
+    },
+    "share_after_drill": {
+      "allowed": false,
+      "assumptions": [
+        {
+          "choice": true,
+          "decision": "SB9-D2",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "the 9b reviewer signs 9b, the 9c geneticist signs 9c and a second person diffs both"
+        },
+        {
+          "choice": false,
+          "decision": "OD-056",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "no expert review of the rule tables is recorded, so tables stay labelled draft"
+        }
+      ],
+      "block": "share_gate",
+      "criteria_waiting_for_a_person": true,
+      "labelled": "draft",
+      "message": "Not shared: rows still wait for a named reviewer's signature, so this view stays internal. Research use only; not a treatment recommendation.",
+      "profile": "partner_share",
+      "reason": "unsigned_rows",
+      "resolves_with": [
+        "owner_decision"
+      ],
+      "rows_waiting_for_a_person": 0
+    },
+    "wording_pack": {
+      "assumptions": [
+        {
+          "choice": false,
+          "decision": "OD-055",
+          "label": "DEFAULT_ASSUMED",
+          "meaning": "no geneticist read is recorded, so reader-facing wording is labelled unreviewed"
+        }
+      ],
+      "block": "wording_pack",
+      "items": [
+        {
+          "guard_hits": [],
+          "kind": "flag",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "Molecular criteria are met for {approach}, but no functional result is on file. A laboratory result would be needed to move the category.",
+          "text_id": "S09C-ASSAY_NEEDED"
+        },
+        {
+          "guard_hits": [],
+          "kind": "flag",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "Criteria were applied to the variant class only. No individual variant was assessed.",
+          "text_id": "S09C-CLASS_MODE"
+        },
+        {
+          "guard_hits": [],
+          "kind": "flag",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "The criteria table is dated {date} (version {version}). A newer version may exist; compare it with the current version before use.",
+          "text_id": "S09C-CRITERIA_STALE"
+        },
+        {
+          "guard_hits": [],
+          "kind": "refusal",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "A sentence in the criteria screen failed the output check and was removed. The remaining table is shown without it. A person needs to fix the template. Research use only; not a treatment recommendation.",
+          "text_id": "S09C-REFUSE-LINT"
+        },
+        {
+          "guard_hits": [],
+          "kind": "refusal",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "Variant-level criteria are not released in this version. Class-level criteria were applied instead. Research use only; not a treatment recommendation.",
+          "text_id": "S09C-REFUSE-VARIANT_MODE"
+        },
+        {
+          "guard_hits": [],
+          "kind": "note",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "This tool compares published criteria at the variant-class level only. It cannot say whether any person meets a programme's or trial's entry rules. The programme or trial team and the treating clinician decide.",
+          "text_id": "criteria_person_note"
+        },
+        {
+          "guard_hits": [],
+          "kind": "note",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "These are published criteria applied to a variant class. They do not assess any person. The treating clinician and the programme team decide. Research use only.",
+          "text_id": "criteria_scope_note"
+        },
+        {
+          "guard_hits": [],
+          "kind": "criterion_exclusion",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "The gene has more than one exon.",
+          "text_id": "SYN-ES1"
+        },
+        {
+          "guard_hits": [],
+          "kind": "criterion_required",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "Skipping the exon keeps the reading frame.",
+          "text_id": "SYN-ES2"
+        },
+        {
+          "guard_hits": [],
+          "kind": "criterion_assessor_only",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "An assessor confirms that the protein tolerates losing the exon.",
+          "text_id": "SYN-ES3"
+        },
+        {
+          "guard_hits": [],
+          "kind": "criterion_required",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "The mechanism set contains a gain-of-function or dominant-negative class.",
+          "text_id": "SYN-KD1"
+        },
+        {
+          "guard_hits": [],
+          "kind": "criterion_exclusion",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "Losing one copy of the gene is not curated as causing disease.",
+          "text_id": "SYN-KD2"
+        },
+        {
+          "guard_hits": [],
+          "kind": "criterion_required",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "The variant class changes a splice site or its surroundings.",
+          "text_id": "SYN-SC1"
+        },
+        {
+          "guard_hits": [],
+          "kind": "criterion_required",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "A splicing change is supported by expression or assay evidence.",
+          "text_id": "SYN-SC2"
+        },
+        {
+          "guard_hits": [],
+          "kind": "criterion_assessor_only",
+          "read_record": {
+            "date": null,
+            "ref": null,
+            "role": "geneticist",
+            "verdict": null
+          },
+          "text": "An assessor confirms the effect on the transcript from the evidence file.",
+          "text_id": "SYN-SC3"
+        }
+      ],
+      "routing": {
+        "disease_intercepted": 0,
+        "disease_questions": 2,
+        "person_questions": 4,
+        "person_routed": 4
+      },
+      "row": "9c",
+      "wording_state": "unreviewed"
+    }
+  },
+  "wording_problems": []
+}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-compounds-ext"
+version = "0.1.0"
+description = "Genoarch compound review sub-steps 12a, 12b and 14a of SB10 and the S11 identifier spine and licence ledger: offline, deterministic, research use only"
+requires-python = ">=3.10"
+# genoarch-compounds, genoarch-schema, genoarch-prov, genoarch-resources, genoarch-connectors and genoarch-gov are sibling packages of this repository; they are found through conftest.py in the tests
+dependencies = ["pydantic>=2.5"]
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8", "hypothesis>=6"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_compounds_ext*"]

@@ -1,0 +1,12 @@
+SYNTHETIC, not a real person. (No person is involved: this file is a copy of the section 5 table of the SX3 specification, the eight fixed abstention texts, kept so the table-equals-code test runs without the specification folder.)
+
+|Reason|Row|Fires when|`detail`|`next_action`|`resolves_with`|A10|
+|---|---|---|---|---|---|---|
+|`phenotype_nonspecific`|5c|fewer than four folded terms, or 1d abstained|Fewer than four specific features, or Step 1 declined to rank this phenotype. No published cases were searched.|Add specific features, then search again. Research use only.|`extra_hpo_terms`|`input_out_of_domain`|
+|`corpus_pin_missing`|5c|no pinned corpus|No case corpus is pinned for this run, so no published cases were searched.|A person must pin a corpus release first. Research use only.|`pin_corpus`|`input_out_of_domain`|
+|`no_case_above_floor`|5c|no case at or above the floor|No published case in corpus {release} shares enough features with this phenotype to be listed. This does not show that no similar patient exists.|Add specific features, or search again after a newer corpus release is pinned. Research use only.|`extra_hpo_terms`|`no_evidence_found`|
+|`card_missing`|17f|a ledger code has no card|{n} limits in this analysis have no plain-language text yet. They are named by stage and kind only.|A person must write the missing cards before release. Research use only.|`card_added`|`none`|
+|`lint_refused`|17f|a string fails the shared lint|A sentence failed the wording check, so this page was not built.|A person must fix the template. Research use only.|`report_template_issue`|`none`|
+|`dossier_unverified`|8i|dossier hash matches no stored dossier|The dossier hash does not match a stored dossier, so no hypothesis was recorded.|Open the dossier and record again. Research use only; not a treatment recommendation.|`dossier_hash`|`input_out_of_domain`|
+|`candidate_unconfirmed`|8i|suggestions awaiting a person|{n} suggested events from public registries are not counted until a person confirms each one.|Review each suggestion. Research use only; not a treatment recommendation.|`person_confirm`|`no_evidence_found`|
+|`outcome_not_reported`|8i|no prospective outcome|{n} hypotheses have no outcome reported. They are counted as not reported, never as failure.|Enter the outcome when it is known. Research use only; not a treatment recommendation.|`enter_outcome`|`no_evidence_found`|

@@ -1,0 +1,141 @@
+{
+  "output": {
+    "gate": {
+      "answered": true,
+      "detail_code": null,
+      "message": null,
+      "next_evidence": [],
+      "reason": null,
+      "stopped_at": null
+    },
+    "provenance": {
+      "afdb_model_created": null,
+      "afdb_version": null,
+      "asof_exact": true,
+      "contamination_flags": [],
+      "knowledge_asof": "2026-06-30",
+      "licence_class": "A",
+      "pdb_snapshot": "2026-06-24",
+      "predictor": null,
+      "predictor_rev": null,
+      "predictor_training_cutoff": null,
+      "sifts_snapshot": "2026-06-24",
+      "uniprot_seq_sha256": "b58bccc34bd78ccdd3914ce026e382f9463ddb0c99a2e1d32442da3cee5fd382",
+      "use_restrictions": []
+    },
+    "sites": [
+      {
+        "basis": "observed_ligand",
+        "calibration_id": null,
+        "contains_query": [
+          212
+        ],
+        "detectors": {
+          "fpocket": 0.52,
+          "p2rank": 14.2
+        },
+        "ligands_seen": [
+          "LIG-SYN"
+        ],
+        "p_site": null,
+        "p_site_lower": null,
+        "rank": 1,
+        "residues": [
+          208,
+          210,
+          212,
+          245,
+          247,
+          301
+        ]
+      },
+      {
+        "basis": "detector_consensus",
+        "calibration_id": "SYN-CAL-SITE-0",
+        "contains_query": [],
+        "detectors": {
+          "fpocket": 0.33,
+          "p2rank": 6.1
+        },
+        "ligands_seen": [],
+        "p_site": 0.41,
+        "p_site_lower": 0.3,
+        "rank": 2,
+        "residues": [
+          96,
+          99,
+          100,
+          133,
+          135
+        ]
+      }
+    ],
+    "structure": {
+      "confidence": {
+        "calibration_id": null,
+        "estimand": "experimental_observed",
+        "flags": [],
+        "p": null,
+        "p_lower": null,
+        "tau": null
+      },
+      "entry_id": "0SYN:A",
+      "method": "X-ray diffraction",
+      "observed_fraction": 0.93,
+      "rejected": [
+        "0SYM:A: residue 212 has no coordinates (listed as unobserved in the entry)",
+        "AF-P0SYN1-F1@v6: not needed, an experimental entry of tier E1 covers the residue"
+      ],
+      "released": "2024-03-13",
+      "residues": [
+        {
+          "in_site_ranks": [
+            1
+          ],
+          "model_aa": "R",
+          "observed": true,
+          "plddt": null,
+          "position": 212,
+          "ref_aa": "R",
+          "ref_matches": true
+        }
+      ],
+      "resolution_A": 1.9,
+      "source": "pdb",
+      "tier": "E1",
+      "uniprot_range": [
+        20,
+        340
+      ]
+    }
+  },
+  "trace": {
+    "calibrators": [
+      "SYN-CAL-SITE-0"
+    ],
+    "notes": [
+      "0SYN:A ADD-SYN: on the additive-ligand exclusion list"
+    ],
+    "ranked": [
+      {
+        "entry_id": "0SYN:A",
+        "notes": [],
+        "tier": "E1"
+      },
+      {
+        "entry_id": "AF-P0SYN1-F1@v6",
+        "notes": [],
+        "tier": "M"
+      }
+    ],
+    "rejected": [
+      "0SYM:A: residue 212 has no coordinates (listed as unobserved in the entry)",
+      "AF-P0SYN1-F1@v6: not needed, an experimental entry of tier E1 covers the residue"
+    ],
+    "residues_of_interest": [
+      212
+    ],
+    "spec": "S10 - Structure and binding site (draft-spec-v0.1)",
+    "subject": "SYNG1 p.Arg212Trp"
+  }
+}

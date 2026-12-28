@@ -174,7 +174,7 @@ about 0.14.
   GitHub-side asset digests of the downloads or the run commit named in the repository documents; E0b leaves these caveats
   in place.
 * **Undiagnosed patients.** No evaluation here uses cases that are not yet published.
-* **Next-phenotype suggestions.** The simulation reported in the Model card ran with the case's own paper in the index;
+* **Terms that would most change the ranking (a research hypothesis).** The simulation reported in the Model card ran with the case's own paper in the index;
   E0b did not repeat it without that paper.
 
 ## Sources and provenance

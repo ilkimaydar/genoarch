@@ -1,0 +1,61 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "note": "Invented inputs for the walk-through. The data tables it reads sit in tests/fixtures (each starts with the same notice). Nothing here is real, nothing is sent.",
+  "day": "2026-12-23",
+  "at": "2026-12-23T12:00:00Z",
+  "now": "2026-12-23T12:00:00+00:00",
+  "attestation": {
+    "account": "usr_synth00001",
+    "role": "investigator",
+    "scope": "repository_deposit",
+    "consent_basis": "explicit_consent",
+    "jurisdiction": "US",
+    "ethics_ref": "SYN-ETHICS-001",
+    "attested_at": "2026-12-01T10:00:00+00:00",
+    "expires_at": "2027-06-30",
+    "wording_text": "Synthetic wording shown to the person in the walk-through. Not a legal text."
+  },
+  "governance_projection": {
+    "governance_id": "gov_synth00201",
+    "record_version": 1,
+    "data_class": "C2",
+    "deid_method": "limited_data_set",
+    "governance_hash": "6099c482dca0341ea442cd68ce0a256734a5781ade727fe8c587bbdf3ec7b207",
+    "deployment_kind": "institution_hosted",
+    "egress_ceiling": "E3",
+    "processors_allowed": [],
+    "generative_model_use": "none",
+    "contains": {"genotype_data": true, "phenotype_terms": false, "free_text": false, "dates": false, "images": false, "family_members": false, "includes_minors": false},
+    "reid_tau": 0.05
+  },
+  "deposit": {"input": "spec_sb7/8d_input.synthetic.json", "template": "template.synthetic.json"},
+  "cohort": {
+    "input": "spec_sb7/8e_input.synthetic.json",
+    "kinship_pairs": [
+      {"a": "cr_000001", "b": "cr_000002", "kinship": 0.25},
+      {"a": "cr_000003", "b": "cr_000004", "kinship": 0.01}
+    ]
+  },
+  "tool_table": {
+    "tool": "ramedies",
+    "file": "tools/ramedies.synthetic.tsv",
+    "params": {"cohort_families": 40, "min_families": 30, "tested_genes": 18000, "correction": "bonferroni", "alpha": 0.05}
+  },
+  "match_worksheet": {"input": "spec_sb7/8g_input.synthetic.json", "ontology": "ontology.synthetic.json", "term_map": {"HP:0001250": "HP:9990011", "HP:0001263": "HP:9990012", "HP:0000252": "HP:9990021", "HP:0001252": "HP:9990022"}},
+  "monitor": {"releases": "clinvar_pins.synthetic.json", "case_id": "SYN-0001", "observed_on": "2026-12-24", "signed": {"7:g.1000200G>A": "likely_pathogenic", "3:g.3000400G>A": "uncertain_significance"}},
+  "look": {
+    "case_ref": "cr_synth0001",
+    "alpha_case": 0.05,
+    "horizon_looks": 36,
+    "prev": {"status": "ABSTAINED", "answer": null},
+    "new": {"status": "ANSWERED", "answer": "plausible"}
+  },
+  "dossier": {"input": "spec_s08/example_r0.input.json", "novel_at": "2026-10-02"},
+  "withdrawal": {
+    "case_id": "SYN-0001",
+    "exports": [
+      {"export_id": "exp_synth_1", "kind": "mme", "state": "user_says_sent"},
+      {"export_id": "exp_synth_2", "kind": "phenopacket", "state": "prepared_not_sent"}
+    ]
+  }
+}

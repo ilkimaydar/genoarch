@@ -47,10 +47,16 @@ class Pedigree:
     id_map: dict[str, str]
 
 
+def _parents(person: Person):
+    """The listed parents of one person. An empty slot is left out: the walk below uses `None` to mean that the parents are used up, so an empty
+    father slot in front of a mother would end the walk before the mother."""
+    return iter([key for key in (person.father, person.mother) if key is not None])
+
+
 def _has_loop(by_key: dict[str, Person]) -> bool:
     state: dict[str, int] = {}
     for start in sorted(by_key):
-        stack = [(start, iter((by_key[start].father, by_key[start].mother)))]
+        stack = [(start, _parents(by_key[start]))]
         if state.get(start):
             continue
         state[start] = 1
@@ -67,7 +73,7 @@ def _has_loop(by_key: dict[str, Person]) -> bool:
                 return True
             if not state.get(nxt):
                 state[nxt] = 1
-                stack.append((nxt, iter((by_key[nxt].father, by_key[nxt].mother))))
+                stack.append((nxt, _parents(by_key[nxt])))
     return False
 
 

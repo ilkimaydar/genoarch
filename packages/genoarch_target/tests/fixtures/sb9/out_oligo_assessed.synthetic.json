@@ -1,0 +1,108 @@
+{
+ "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only.",
+ "mode": "class",
+ "state": "assessed",
+ "criteria_source": {
+  "name": "SYNTHETIC placeholder criteria",
+  "version": "SYN-1",
+  "dated": "2026-06-01"
+ },
+ "approaches": [
+  {
+   "approach": "splice_correction",
+   "category": "partly_met",
+   "functional_evidence": "not_searched",
+   "basis": null,
+   "criteria": [
+    {
+     "id": "SYN-SC1",
+     "state": "met",
+     "by": "machine",
+     "kind": "required",
+     "ref": "SYN-DOC-1 item 1"
+    },
+    {
+     "id": "SYN-SC2",
+     "state": "met",
+     "by": "machine",
+     "kind": "required",
+     "ref": "SYN-DOC-1 item 2"
+    },
+    {
+     "id": "SYN-SC3",
+     "state": "met",
+     "by": "assessor",
+     "kind": "assessor_only",
+     "ref": "SYN-DOC-1 item 3"
+    }
+   ],
+   "assay_needed": true
+  },
+  {
+   "approach": "exon_skipping",
+   "category": "not_met",
+   "functional_evidence": "not_searched",
+   "basis": "molecular_unlikely",
+   "criteria": [
+    {
+     "id": "SYN-ES1",
+     "state": "unknown",
+     "by": "machine",
+     "kind": "exclusion",
+     "ref": "SYN-DOC-1 item 4"
+    },
+    {
+     "id": "SYN-ES2",
+     "state": "unknown",
+     "by": "machine",
+     "kind": "required",
+     "ref": "SYN-DOC-1 item 5"
+    },
+    {
+     "id": "SYN-ES3",
+     "state": "not_met",
+     "by": "assessor",
+     "kind": "assessor_only",
+     "ref": "SYN-DOC-1 item 6"
+    }
+   ],
+   "assay_needed": false
+  },
+  {
+   "approach": "rna_knockdown",
+   "category": "not_met",
+   "functional_evidence": "not_searched",
+   "basis": "molecular_unlikely",
+   "criteria": [
+    {
+     "id": "SYN-KD1",
+     "state": "not_met",
+     "by": "machine",
+     "kind": "required",
+     "ref": "SYN-DOC-1 item 7"
+    },
+    {
+     "id": "SYN-KD2",
+     "state": "met",
+     "by": "machine",
+     "kind": "exclusion",
+     "ref": "SYN-DOC-1 item 8"
+    }
+   ],
+   "assay_needed": false
+  }
+ ],
+ "assessor": {
+  "role": "clinical_geneticist_reviewer",
+  "ref": "SYNTH-REVIEW-0001",
+  "date": "2026-12-23",
+  "tool": "manual",
+  "tool_version": null,
+  "criteria_version": "SYN-1"
+ },
+ "note_id": "criteria_scope_note",
+ "flags": [
+  "S09C-CLASS_MODE",
+  "S09C-ASSAY_NEEDED"
+ ]
+}

@@ -1,0 +1,129 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "release_tag": "synthetic-store-0.0.1",
+  "released_at": "2026-06-09",
+  "date_quality": "release",
+  "note": "Invented store-like cases in this package's own simplified shape, not the Phenopacket Store layout.",
+  "ontology": {
+    "SYN:0001": {
+      "label": "synthetic root",
+      "parent": null,
+      "ic": 0.0
+    },
+    "SYN:0010": {
+      "label": "synthetic neuro group",
+      "parent": "SYN:0001",
+      "ic": 0.9
+    },
+    "SYN:0011": {
+      "label": "synthetic neuro feature a",
+      "parent": "SYN:0010",
+      "ic": 2.1
+    },
+    "SYN:0012": {
+      "label": "synthetic neuro feature b",
+      "parent": "SYN:0010",
+      "ic": 2.4
+    },
+    "SYN:0020": {
+      "label": "synthetic skeletal group",
+      "parent": "SYN:0001",
+      "ic": 1.0
+    },
+    "SYN:0021": {
+      "label": "synthetic skeletal feature a",
+      "parent": "SYN:0020",
+      "ic": 2.2
+    }
+  },
+  "floor": {
+    "4-5": 1.644,
+    "6-8": 2.317,
+    "9-12": 2.2,
+    "13+": 2.0
+  },
+  "cases": [
+    {
+      "store_case_id": "SYN-CASE-01",
+      "publication": {
+        "id_type": "SYNTHETIC_PUB",
+        "id": "SYN-PUB-001"
+      },
+      "subject": {
+        "age": "invented",
+        "sex": "invented"
+      },
+      "phenotypic_features": [
+        {
+          "term": "SYN:0011",
+          "excluded": false
+        },
+        {
+          "term": "SYN:0021",
+          "excluded": false
+        },
+        {
+          "term": "SYN:0012",
+          "excluded": true
+        }
+      ],
+      "genes": [
+        "SYNGENE_A"
+      ],
+      "disease": {
+        "id": "SYN:D1",
+        "label": "synthetic disease one"
+      },
+      "notes": "invented free text"
+    },
+    {
+      "store_case_id": "SYN-CASE-02",
+      "publication": {
+        "id_type": "SYNTHETIC_PUB",
+        "id": "SYN-PUB-002"
+      },
+      "subject": {
+        "age": "invented",
+        "sex": "invented"
+      },
+      "phenotypic_features": [
+        {
+          "term": "SYN:0012",
+          "excluded": false
+        },
+        {
+          "term": "SYN:0011",
+          "excluded": false
+        }
+      ],
+      "genes": [
+        "SYNGENE_B",
+        "SYNGENE_A"
+      ],
+      "disease": {
+        "id": "SYN:D2",
+        "label": "synthetic disease two"
+      }
+    },
+    {
+      "store_case_id": "SYN-CASE-03",
+      "publication": {
+        "id_type": "SYNTHETIC_PUB",
+        "id": "SYN-PUB-002"
+      },
+      "phenotypic_features": [
+        {
+          "term": "SYN:9999",
+          "excluded": false
+        }
+      ],
+      "genes": [
+        "SYNGENE_C"
+      ],
+      "disease": {
+        "id": "SYN:D3",
+        "label": "synthetic disease three"
+      }
+    }
+  ]
+}

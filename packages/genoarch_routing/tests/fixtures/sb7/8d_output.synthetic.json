@@ -1,0 +1,20 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SB7 row 8d. output_hash is the SHA-256 of the canonical JSON of the other fields. Nothing here was submitted anywhere.",
+ "status": "ANSWERED",
+ "cascade_status": "ANSWERED",
+ "abstention": null,
+ "package": {
+  "package_id": "pkg_a91c3e07",
+  "target": "clinvar_table",
+  "template_pin": 90,
+  "files": [{"name": "8d_clinvar_draft.synthetic.tsv", "rows": 2, "sha256": "sha256:fa4bb07470dbd3492c36982721683e65edbd2288e6888480c3c520ecfe8aa896"}],
+  "held_back": [{"item": "SYNTHG3 3:g.3000400G>A", "reason": "signoff_missing"}],
+  "checklist": [{"step": "Confirm the archive account and submitter organization", "owner": "person", "state": "needs_person"}, {"step": "Read the archive terms for this use and record the outcome", "owner": "person", "state": "needs_person"}, {"step": "Compare the draft with the archive's current template", "owner": "person", "state": "needs_person"}, {"step": "Submit through the archive's own portal", "owner": "person", "state": "needs_person"}],
+  "loss_manifest": ["case id", "free text", "dates", "reviewer identity", "genotype files", "phenotype terms"],
+  "classification_source": "signoff",
+  "submitted": false
+ },
+ "pins": [{"pin_id": 90, "resource": "archive_template_placeholder", "version_label": "UNVERIFIED", "published_at": "2026-12-23", "date_quality": "observed"}],
+ "knowledge_asof": null,
+ "output_hash": "sha256:17cd40a18f25021ba205d23fdfc8f84441ab8c29b2d095c3afd2007342bb477e"
+}

@@ -1,0 +1,86 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "s14_gwas_gene_c",
+  "adapter": "s14.gwas",
+  "note": "SYNTHETIC, not a real person or a real record. Invented identifiers and numbers for contract testing; no live response was read.",
+  "plan_sections": [
+    "S14 3",
+    "S14 4",
+    "S14_examples/S14_worked_example.synthetic.json"
+  ],
+  "unverified_fields": [
+    "envelope: pin, released, release, total_rows, join, state, context",
+    "blocks: associations (field names beyond the ones the specification names)"
+  ],
+  "request_key": "rk1:2b53f5187d5bc536126df5b9f91b4024d9e7b1d8fbcb24600739fbada7c94e1d",
+  "request": {
+    "method": "GET",
+    "url": "https://example.org/synthetic/gwas-catalog",
+    "params": [
+      [
+        "s14_source",
+        "gwas"
+      ],
+      [
+        "gene",
+        "SYNTH:GENE_C"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "pin": "GWAS Catalog read 2026-12-23 (SYNTHETIC pin)",
+        "released": "2026-12-23",
+        "total_rows": 12,
+        "context": {
+          "gene_start": 100000,
+          "gene_end": 120000
+        },
+        "blocks": {
+          "associations": [
+            {
+              "variant": "SYNTH:VAR_1",
+              "trait": "synthetic trait one",
+              "pos": 105000,
+              "mlogp": 6.1,
+              "consequence": "coding",
+              "effect": "decrease"
+            },
+            {
+              "variant": "SYNTH:VAR_2",
+              "trait": "synthetic trait two",
+              "pos": 190000,
+              "mlogp": 9.0,
+              "consequence": "non_coding"
+            },
+            {
+              "variant": "SYNTH:VAR_3",
+              "trait": "synthetic trait three",
+              "pos": 110000,
+              "mlogp": 7.29,
+              "consequence": "non_coding"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

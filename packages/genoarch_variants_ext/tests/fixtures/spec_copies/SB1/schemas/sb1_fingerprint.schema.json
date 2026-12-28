@@ -1,0 +1,315 @@
+{
+ "$id": "sb1-pipeline-fingerprint/1.0",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "caller_family": {
+   "pattern": "^([A-Z][A-Z0-9_-]{1,40}|unknown)$",
+   "type": "string"
+  },
+  "calling_mode": {
+   "enum": [
+    "single_sample",
+    "joint_called",
+    "merged_single_sample",
+    "unknown"
+   ]
+  },
+  "consequences": {
+   "additionalProperties": false,
+   "properties": {
+    "denovo_permit": {
+     "enum": [
+      "ok",
+      "limited",
+      "not_assessed"
+     ]
+    },
+    "stratum_caller_family": {
+     "pattern": "^([A-Z][A-Z0-9_-]{1,40}|unknown)$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "stratum_caller_family",
+    "denovo_permit"
+   ],
+   "type": "object"
+  },
+  "discarded": {
+   "additionalProperties": false,
+   "properties": {
+    "command_line": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "other_unlisted": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "path_like": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "sample_like": {
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "path_like",
+    "sample_like",
+    "command_line",
+    "other_unlisted"
+   ],
+   "type": "object"
+  },
+  "file_format": {
+   "enum": [
+    "VCFv4.0",
+    "VCFv4.1",
+    "VCFv4.2",
+    "VCFv4.3",
+    "VCFv4.4",
+    "VCFv4.5",
+    "other"
+   ]
+  },
+  "gvcf": {
+   "additionalProperties": false,
+   "properties": {
+    "banded": {
+     "type": "boolean"
+    },
+    "present": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "present",
+    "banded"
+   ],
+   "type": "object"
+  },
+  "n_sample_columns": {
+   "maximum": 100000,
+   "minimum": 0,
+   "type": "integer"
+  },
+  "platform": {
+   "additionalProperties": false,
+   "properties": {
+    "evidence": {
+     "enum": [
+      "declared",
+      "none"
+     ]
+    },
+    "value": {
+     "enum": [
+      "short_read",
+      "long_read",
+      "unknown"
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "evidence"
+   ],
+   "type": "object"
+  },
+  "raw_data_pointers": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "handle": {
+      "pattern": "^R\\d{1,2}$",
+      "type": "string"
+     },
+     "held_by": {
+      "enum": [
+       "user",
+       "lab",
+       "repository",
+       "unknown"
+      ]
+     },
+     "kind": {
+      "enum": [
+       "VCF",
+       "GVCF",
+       "CRAM_OR_BAM",
+       "FASTQ"
+      ]
+     }
+    },
+    "required": [
+     "kind",
+     "held_by",
+     "handle"
+    ],
+    "type": "object"
+   },
+   "maxItems": 8,
+   "type": "array"
+  },
+  "recommendations": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "match_codes": {
+      "items": {
+       "enum": [
+        "PLATFORM_MATCH",
+        "BUILD_MATCH"
+       ]
+      },
+      "type": "array"
+     },
+     "registry_id": {
+      "pattern": "^[A-Z][A-Z0-9_-]{1,40}$",
+      "type": "string"
+     }
+    },
+    "required": [
+     "registry_id",
+     "match_codes"
+    ],
+    "type": "object"
+   },
+   "maxItems": 8,
+   "type": "array"
+  },
+  "ref_call_support": {
+   "additionalProperties": false,
+   "properties": {
+    "basis": {
+     "enum": [
+      "not_computed",
+      "insufficient_calls",
+      "share_with_dp_gt_0"
+     ]
+    },
+    "n_hom_ref": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "value": {
+     "maximum": 1,
+     "minimum": 0,
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "n_hom_ref",
+    "basis"
+   ],
+   "type": "object"
+  },
+  "reference_flavour": {
+   "additionalProperties": false,
+   "properties": {
+    "contig_set_id": {
+     "pattern": "^hmac12:[0-9a-f]{12}$",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "evidence": {
+     "enum": [
+      "file_header",
+      "declared",
+      "none"
+     ]
+    },
+    "value": {
+     "pattern": "^([A-Z][A-Z0-9_]{1,40}|unlisted|unknown)$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "value",
+    "evidence",
+    "contig_set_id"
+   ],
+   "type": "object"
+  },
+  "schema": {
+   "const": "sb1-pipeline-fingerprint/1.0"
+  },
+  "stamps": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "evidence": {
+      "enum": [
+       "file_header",
+       "declared",
+       "provenance_file"
+      ]
+     },
+     "role": {
+      "enum": [
+       "caller",
+       "aligner",
+       "merger"
+      ]
+     },
+     "tool": {
+      "pattern": "^[A-Z][A-Z0-9_-]{1,40}$",
+      "type": "string"
+     },
+     "version": {
+      "pattern": "^\\d{1,3}(\\.\\d{1,3})?$",
+      "type": "string"
+     }
+    },
+    "required": [
+     "role",
+     "tool",
+     "version",
+     "evidence"
+    ],
+    "type": "object"
+   },
+   "maxItems": 12,
+   "type": "array"
+  },
+  "state": {
+   "enum": [
+    "complete",
+    "partial",
+    "absent"
+   ]
+  },
+  "synthetic": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "schema",
+  "synthetic",
+  "state",
+  "file_format",
+  "platform",
+  "reference_flavour",
+  "stamps",
+  "caller_family",
+  "calling_mode",
+  "n_sample_columns",
+  "gvcf",
+  "ref_call_support",
+  "raw_data_pointers",
+  "discarded",
+  "recommendations",
+  "consequences"
+ ],
+ "title": "SB1 2a pipeline fingerprint (SYNTHETIC examples)",
+ "type": "object"
+}

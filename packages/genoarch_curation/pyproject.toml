@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-curation"
+version = "0.1.0"
+description = "Genoarch SB4 slice: non-coding and splice routing with a lane table (4b), a dated mechanism and inheritance source (4e), a case-evidence bridge that drafts items for a person (4f) and a curation workspace with a replayable history (4g). Research use only."
+requires-python = ">=3.10"
+# The siblings are the in-repository packages (packages/genoarch_schema, genoarch_interop, genoarch_prov, genoarch_resources); the tests find them through
+# conftest.py, other callers install them or put them on the path. pydantic is their requirement; this package imports no other third-party module.
+dependencies = ["genoarch-schema>=0.1.0", "genoarch-interop>=0.1.0", "genoarch-prov>=0.1.0", "genoarch-resources>=0.1.0", "pydantic>=2.5"]
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8", "hypothesis>=6"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_curation*"]

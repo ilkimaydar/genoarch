@@ -1,0 +1,12 @@
+SYNTHETIC, not a real person
+# Placeholder layout for trapd: the real output format of the tool was not read (UNVERIFIED).
+gene	p_value	n_cases
+SYNTHG1	1e-09	7
+SYNTHG2	0.004	3
+SYNTHG3	0.2	2
+SYNTHG4	0.5	1
+SYNTHG5	0.03	5
+SYNTHG6	1	0
+BAD GENE	0.1	1
+SYNTHG7	1.5	2
+SYNTHG1	0.01	9

@@ -1,0 +1,76 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "knowledge_asof": "2024-06-01",
+  "rule": "on_or_before",
+  "mode": "approximate",
+  "replay": "possible",
+  "pins": [
+    {
+      "resource_id": "hpo.ontology",
+      "release_id": "v2024-04-26",
+      "sha256": "0c22cd9b5363c953ca87baa4a8eb7cb05b5f580b401547ad03cc535f5fee2a74",
+      "released_at": "2024-04-26",
+      "date_quality": "release",
+      "source_url": "https://example.invalid/udp-synthetic/hpo.ontology/v2024-04-26",
+      "licence_class": "B",
+      "mirror_allowed": true,
+      "status": "exact",
+      "direction": null,
+      "why": null,
+      "snapshot_gap_days": 36
+    },
+    {
+      "resource_id": "hpo.annotations",
+      "release_id": "v2024-04-26",
+      "sha256": "e61c0d12941569f90ee6c555ea2896dce914915abaf1fb39895f1fef33af85f6",
+      "released_at": "2024-04-26",
+      "date_quality": "release",
+      "source_url": "https://example.invalid/udp-synthetic/hpo.annotations/v2024-04-26",
+      "licence_class": "U",
+      "mirror_allowed": false,
+      "status": "exact",
+      "direction": null,
+      "why": null,
+      "snapshot_gap_days": 36
+    },
+    {
+      "resource_id": "gnomad.release",
+      "release_id": "v4.1",
+      "sha256": "ae37613a4057978f7ce8813c414ea02cf924a65095262be2b4dc7f619c28b04e",
+      "released_at": "2024-04-19",
+      "date_quality": "release",
+      "source_url": "https://example.invalid/udp-synthetic/gnomad.release/v4.1",
+      "licence_class": "U",
+      "mirror_allowed": false,
+      "status": "exact",
+      "direction": null,
+      "why": null,
+      "snapshot_gap_days": 43
+    },
+    {
+      "resource_id": "ucsc.chain.hg19ToHg38",
+      "release_id": "replaced-file",
+      "sha256": "06a3d57afb2f13a69af28140045361336c5202f224434ba57188e7a8d04ea00e",
+      "released_at": "2013-12-31",
+      "date_quality": "release",
+      "source_url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz.replaced",
+      "licence_class": "D",
+      "mirror_allowed": false,
+      "status": "approximate",
+      "direction": "stale",
+      "why": "completeness_unproven",
+      "snapshot_gap_days": 3805
+    }
+  ],
+  "withheld": [
+    {
+      "resource_id": "gencc.submissions",
+      "reason": "no_release_before_asof"
+    }
+  ],
+  "newest_pin_gap_days": 36,
+  "oldest_pin_gap_days": 3805,
+  "abstention": null,
+  "replay_notices": [],
+  "_synthetic": "SYNTHETIC FIXTURE (SF5). Digests hash label strings, not real files; placeholders are marked. Assumes OWNER DECISION D-SF5-1 option (a) was recorded."
+}

@@ -1,0 +1,76 @@
+{
+ "artefact": {
+  "body": {
+   "patient": {
+    "contact": {
+     "href": "https://example.invalid/contact",
+     "name": "Synthetic Reviewer"
+    },
+    "disorders": [
+     {
+      "id": "MIM:999001"
+     }
+    ],
+    "features": [
+     {
+      "id": "HP:0001250",
+      "observed": "yes"
+     },
+     {
+      "id": "HP:0001252",
+      "observed": "no"
+     },
+     {
+      "id": "HP:0001263",
+      "observed": "yes"
+     }
+    ],
+    "genomicFeatures": [
+     {
+      "gene": {
+       "id": "ENSG00000999001"
+      },
+      "variant": {
+       "alternateBases": "T",
+       "assembly": "GRCh38",
+       "end": 100000100,
+       "referenceBases": "C",
+       "referenceName": "7",
+       "start": 100000099
+      },
+      "zygosity": 1
+     }
+    ],
+    "id": "exp_mgppomkglkhckbmm",
+    "sex": "FEMALE"
+   }
+  },
+  "kind": "mme",
+  "media_type": "application/vnd.ga4gh.matchmaker.v1.0+json",
+  "prepared_not_sent": true
+ },
+ "content_sha256": "5861fba9fb2c47d13ddd8208cd28b3e71a2995b8e023879627f6e455f0e36112",
+ "loss_manifest": [
+  {
+   "field": "pedigree",
+   "reason": "no_slot"
+  }
+ ],
+ "ruo_notice": "Research use only. Not medical advice. Output is triage for research and says nothing about a person.",
+ "sidecar": {
+  "default_assumed": [
+   {
+    "basis": "DEFAULT_ASSUMED",
+    "decision": "D-SF4-3",
+    "value": "a"
+   }
+  ],
+  "level": 2,
+  "licence_status": "UNVERIFIED",
+  "profile": "mme/out/1",
+  "ruo": true,
+  "spec_hash": "sha256:e7d36f433ca4f290eb38d2a8a223892f7fdd56c090c74bc07ee92757e47ee2b2",
+  "unresolved": []
+ },
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}

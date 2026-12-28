@@ -1,0 +1,181 @@
+{
+  "as_of": "2026-12-11",
+  "case_id": "SYN-0620",
+  "constraint_rows": [
+    {
+      "hgnc_id": "HGNC:1001",
+      "oe_lof_upper": 0.2,
+      "release": "v4.1.1"
+    },
+    {
+      "hgnc_id": "HGNC:1002",
+      "oe_lof_upper": 0.9,
+      "release": "v4.1.1"
+    }
+  ],
+  "cspec_list": [
+    {
+      "gene": "GENE_A",
+      "published": "2026-03-01",
+      "spec_id": "SYN-SPEC-0001",
+      "status": "released",
+      "version": "1.0.0"
+    },
+    {
+      "gene": "GENE_A",
+      "published": "2027-02-01",
+      "spec_id": "SYN-SPEC-0002",
+      "status": "released",
+      "version": "2.0.0"
+    }
+  ],
+  "forms": [
+    {
+      "as_of": "2026-06",
+      "asserted_by_ref": "rev_A",
+      "citation": "pmid:90000002",
+      "code": "PS3",
+      "strength": "strong",
+      "variant": "1-200000100-C-T"
+    },
+    {
+      "as_of": "2026-07",
+      "asserted_by_ref": "rev_A",
+      "citation": "pmid:90000003",
+      "code": "BS2",
+      "strength": "strong",
+      "variant": "1-200000100-C-T"
+    }
+  ],
+  "g2p": {
+    "archives": [
+      {
+        "archive_date": "2026-01-05",
+        "csv": "SYNTHETIC, not a real person\nhgnc_id,disease_id,allelic_requirement,mutation_consequence\nHGNC:1001,SYN:D1,mono,lof\nHGNC:1001,SYN:D1,mono,dn\nHGNC:1002,SYN:D2,bi,lof\n"
+      },
+      {
+        "archive_date": "2026-06-01",
+        "csv": "SYNTHETIC, not a real person\nhgnc_id,disease_id,allelic_requirement,mutation_consequence\nHGNC:1001,SYN:D1,mono,lof\nHGNC:1001,SYN:D1,mono,dn\nHGNC:1002,SYN:D2,bi,lof\n"
+      }
+    ],
+    "pin": {
+      "path": "fixtures/g2p_synthetic.csv",
+      "sha256": "b8d91ac1d34ee86a0b3379122af90b7494c7bdbead60415fdddd33a0fa0c8998",
+      "size": 164
+    }
+  },
+  "haplo_rows": [
+    {
+      "archive_date": "2026-06-01",
+      "hgnc_id": "HGNC:1001",
+      "hi_score": 3
+    },
+    {
+      "archive_date": "2026-06-01",
+      "hgnc_id": "HGNC:1002",
+      "hi_score": 0
+    }
+  ],
+  "note": "Invented case for the genoarch_evidence_ext worked example. Every variant, gene, release, score, date, reviewer and citation is made up.",
+  "predictors": [
+    "alphamissense",
+    "revel",
+    "spliceai",
+    "alphagenome"
+  ],
+  "run_at": "2026-12-11T09:00:00Z",
+  "splice": {
+    "deltas": {
+      "1-200000100-C-T": {
+        "DS_AG": 0.31,
+        "DS_AL": 0.02,
+        "DS_DG": 0.0,
+        "DS_DL": 0.0
+      }
+    },
+    "release": "SYN-REL-1"
+  },
+  "svi": {
+    "bridge": {
+      "gene": "GENE_A",
+      "person": {
+        "phenotype_level": "L_mid"
+      },
+      "s02": {
+        "permits": {
+          "denovo": true,
+          "segregation": "n/a"
+        },
+        "state": "OK"
+      },
+      "s16": {
+        "origin": "de_novo_candidate",
+        "segregation": {
+          "status": "NOT_APPLICABLE"
+        }
+      },
+      "variant": "1-200000100-C-T"
+    },
+    "copy_a": {
+      "citation_ref": "SYN-CITE-1",
+      "pm3": {
+        "1": 1,
+        "2": 2
+      },
+      "pm6": {
+        "L_high": 2
+      },
+      "ps2": {
+        "L_high": 4,
+        "L_mid": 2
+      },
+      "transcribed_on": "2026-12-01",
+      "transcriber_ref": "rev_A"
+    },
+    "copy_b": {
+      "citation_ref": "SYN-CITE-1",
+      "pm3": {
+        "1": 1,
+        "2": 2
+      },
+      "pm6": {
+        "L_high": 2
+      },
+      "ps2": {
+        "L_high": 4,
+        "L_mid": 2
+      },
+      "transcribed_on": "2026-12-02",
+      "transcriber_ref": "rev_B"
+    }
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "variants": [
+    {
+      "build": "GRCh38",
+      "gene": "GENE_A",
+      "id": "1-200000100-C-T",
+      "location_class": "splice_region",
+      "mane_transcript": "SYN-T1"
+    }
+  ],
+  "workspace": {
+    "citation_map": {
+      "SYN-CASE-1": "pmid:90000001"
+    },
+    "decision": {
+      "action": "accept",
+      "actor": "rev_A",
+      "at": "2026-12-03T10:00:00Z",
+      "reason_code": "PHENOTYPE_STATED"
+    },
+    "ingest_at": "2026-12-01T09:00:00Z",
+    "item": {
+      "citation_ref": "SYN-CASE-1",
+      "code": "PS2",
+      "evidence_date": "2026-10-01",
+      "points": 2,
+      "variant": "1-200000100-C-T"
+    }
+  }
+}

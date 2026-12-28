@@ -1,0 +1,156 @@
+{
+ "output": {
+  "abstentions": [],
+  "asof": {
+   "date": "2016-12-31",
+   "mode": "approximate"
+  },
+  "compounds": [
+   {
+    "abstentions": [],
+    "compound": {
+     "parent_chembl": "SYN-CPD-0001"
+    },
+    "excluded": {
+     "after_cutoff": 14,
+     "cell_or_unchecked": 0,
+     "duplicate_rows": 1,
+     "non_human": 0,
+     "non_single_protein": 0,
+     "validity_flagged": 0
+    },
+    "index_target": {
+     "by_type": [
+      {
+       "censored": [],
+       "earliest_year": 2015,
+       "formats": [
+        "binding"
+       ],
+       "mad": null,
+       "median_pchembl": 7.7,
+       "n_independent_documents": 1,
+       "type": "Ki"
+      }
+     ],
+     "symbol": "GENE_X",
+     "uniprot": "SYN-UP-0001"
+    },
+    "targets": [
+     {
+      "by_type": [
+       {
+        "censored": [],
+        "earliest_year": 2015,
+        "formats": [
+         "binding"
+        ],
+        "mad": null,
+        "median_pchembl": 6.4,
+        "n_independent_documents": 1,
+        "type": "Ki"
+       }
+      ],
+      "chembl_targets": [
+       "SYN-TGT-02"
+      ],
+      "evidence": [
+       {
+        "doc_key": "D1",
+        "licence_class": "C",
+        "pin": "SYN-CHEMBL-RELEASE-1",
+        "ref": "A05",
+        "source": "chembl",
+        "year": 2015
+       }
+      ],
+      "flags": [],
+      "paired_gaps": [
+       {
+        "diff": 1.3,
+        "doc_key": "D1",
+        "format": "binding",
+        "index_pchembl": 7.7,
+        "this_pchembl": 6.4,
+        "type": "Ki"
+       }
+      ],
+      "status": "MEASURED",
+      "symbol": "TGT_B",
+      "uniprot": "SYN-UP-0002"
+     }
+    ]
+   },
+   {
+    "abstentions": [
+     {
+      "code": "NO_MEASURED_PROFILE",
+      "message": "No measured activity of SYN-CPD-0003 against a protein other than GENE_X was found in ChEMBL as of 2016-12-31. This does not show that it binds nothing else or that it is selective. Research use only.",
+      "resolves_with": [
+       {
+        "action": "published_measurement"
+       },
+       {
+        "action": "user_assay_table"
+       }
+      ],
+      "scope": "compound"
+     }
+    ],
+    "compound": {
+     "parent_chembl": "SYN-CPD-0003"
+    },
+    "excluded": {
+     "after_cutoff": 2,
+     "cell_or_unchecked": 0,
+     "duplicate_rows": 0,
+     "non_human": 0,
+     "non_single_protein": 0,
+     "validity_flagged": 0
+    },
+    "index_target": {
+     "by_type": [],
+     "symbol": "GENE_X",
+     "uniprot": "SYN-UP-0001"
+    },
+    "targets": []
+   }
+  ],
+  "default_assumed": [
+   {
+    "assumed": "unsigned: panel rows and the lexicon audit are labelled unreviewed",
+    "decision_id": "OD-056",
+    "label": "DEFAULT_ASSUMED"
+   },
+   {
+    "assumed": "(b) none at R1; (a) a curated, versioned, reviewed list at R2 with OD-056 sign-off",
+    "decision_id": "SB10-D6",
+    "label": "DEFAULT_ASSUMED"
+   },
+   {
+    "assumed": "(a) R1 as a ChEMBL-only slice behind the share-alike panel",
+    "decision_id": "SB10-D7",
+    "label": "DEFAULT_ASSUMED"
+   }
+  ],
+  "lane": "share_alike_panel",
+  "notice": "Research use only; not a treatment recommendation. These are evidence records, not suggestions. A blank means nothing was found in the sources listed; it does not show that a compound is selective.",
+  "resources": [
+   {
+    "licence_class": "C",
+    "name": "chembl",
+    "retrieved": "2026-12-23",
+    "version": "SYN-CHEMBL-RELEASE-1"
+   }
+  ],
+  "risk_ledger": {
+   "alpha_spent": null,
+   "guarantee": "none",
+   "stage": "compound_profile"
+  },
+  "stage": "compound_profile",
+  "verdict": "profiled"
+ },
+ "settings": "share_alike_panel on; as-of 2016-12-31",
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}

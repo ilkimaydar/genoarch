@@ -1,0 +1,1476 @@
+{
+  "$defs": {
+    "CardRef": {
+      "additionalProperties": false,
+      "description": "A 17e method card carried in the appendix; the hash is the card block's hash (bare hexadecimal, as in the card text).",
+      "properties": {
+        "card_id": {
+          "title": "Card Id",
+          "type": "string"
+        },
+        "card_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Card Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "card_id",
+        "card_sha256"
+      ],
+      "title": "CardRef",
+      "type": "object"
+    },
+    "Cascade": {
+      "additionalProperties": false,
+      "properties": {
+        "end_to_end_guarantee": {
+          "const": "none_claimed",
+          "title": "End To End Guarantee",
+          "type": "string"
+        },
+        "stage_ledger": {
+          "items": {
+            "$ref": "#/$defs/StageGuarantee"
+          },
+          "title": "Stage Ledger",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stage_ledger",
+        "end_to_end_guarantee"
+      ],
+      "title": "Cascade",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "description": "A statement or number of the report and the evidence it rests on. Added by this package; not in S17 section 2 (UNVERIFIED).",
+      "properties": {
+        "claim_id": {
+          "pattern": "^clm-[0-9]{4,}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "number",
+            "hypothesis",
+            "assessment",
+            "review",
+            "nomenclature",
+            "coverage",
+            "verdict"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "pointer": {
+          "title": "Pointer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "kind",
+        "pointer",
+        "evidence_ids"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "CoverageReport": {
+      "additionalProperties": false,
+      "properties": {
+        "default_state": {
+          "const": "coverage_unknown",
+          "title": "Default State",
+          "type": "string"
+        },
+        "genes": {
+          "items": {
+            "$ref": "#/$defs/GeneCoverage"
+          },
+          "title": "Genes",
+          "type": "array"
+        },
+        "modalities": {
+          "items": {
+            "$ref": "#/$defs/ModalityCoverage"
+          },
+          "title": "Modalities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "genes",
+        "modalities",
+        "default_state"
+      ],
+      "title": "CoverageReport",
+      "type": "object"
+    },
+    "DowngradedBy": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "label"
+      ],
+      "title": "DowngradedBy",
+      "type": "object"
+    },
+    "EvidenceRecord": {
+      "additionalProperties": false,
+      "description": "What an evidence id resolved to: an event of a stage, a pin of the table, or a stage's risk ledger.",
+      "properties": {
+        "digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Digest"
+        },
+        "evidence_id": {
+          "pattern": "^(?:prov_event:[0-9]+|pin:[0-9]+|ledger:S[0-9]{2})$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "prov_event",
+            "pin",
+            "ledger"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "input_envelope",
+            "pin_table",
+            "stage_ledger",
+            "own_ledger",
+            "provenance_log"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "kind",
+        "stage",
+        "source"
+      ],
+      "title": "EvidenceRecord",
+      "type": "object"
+    },
+    "Exports": {
+      "additionalProperties": false,
+      "description": "The Phenopacket fragment S17 prepares (S17 section 4.4). It leaves only on the investigator's opt-in.",
+      "properties": {
+        "phenopacket_interpretations": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Phenopacket Interpretations",
+          "type": "array"
+        },
+        "progressStatus": {
+          "enum": [
+            "IN_PROGRESS",
+            "UNKNOWN_PROGRESS"
+          ],
+          "title": "Progressstatus",
+          "type": "string"
+        }
+      },
+      "required": [
+        "phenopacket_interpretations",
+        "progressStatus"
+      ],
+      "title": "Exports",
+      "type": "object"
+    },
+    "FixedStatement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "FixedStatement",
+      "type": "object"
+    },
+    "GeneCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Detail"
+        },
+        "gene": {
+          "title": "Gene",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ref"
+        },
+        "state": {
+          "enum": [
+            "assessed_adequately",
+            "assessed_with_gaps",
+            "not_assessed",
+            "coverage_unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "statement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Statement"
+        }
+      },
+      "required": [
+        "gene",
+        "state",
+        "ref",
+        "detail"
+      ],
+      "title": "GeneCoverage",
+      "type": "object"
+    },
+    "Header": {
+      "additionalProperties": false,
+      "description": "The banner and the fixed statements (S17 section 5). `content_sha256` leaves out the assembly time.",
+      "properties": {
+        "assembled_at": {
+          "title": "Assembled At",
+          "type": "string"
+        },
+        "assembler_version": {
+          "title": "Assembler Version",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._/-]{0,63}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "fixed": {
+          "items": {
+            "$ref": "#/$defs/FixedStatement"
+          },
+          "title": "Fixed",
+          "type": "array"
+        },
+        "knowledge_asof": {
+          "title": "Knowledge Asof",
+          "type": "string"
+        },
+        "layout": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Layout",
+          "type": "array"
+        },
+        "report_kind": {
+          "const": "research_findings_report",
+          "title": "Report Kind",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "ruo_notice": {
+          "title": "Ruo Notice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ruo_notice",
+        "report_kind",
+        "fixed",
+        "case_id",
+        "run_id",
+        "knowledge_asof",
+        "assembled_at",
+        "assembler_version",
+        "layout",
+        "content_sha256"
+      ],
+      "title": "Header",
+      "type": "object"
+    },
+    "Hypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "disease_id": {
+          "title": "Disease Id",
+          "type": "string"
+        },
+        "gene_symbol": {
+          "title": "Gene Symbol",
+          "type": "string"
+        },
+        "posterior": {
+          "$ref": "#/$defs/Measured"
+        },
+        "rank": {
+          "title": "Rank",
+          "type": "integer"
+        },
+        "s06": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "S06"
+        },
+        "s07": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "S07"
+        },
+        "variants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Variants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rank",
+        "disease_id",
+        "gene_symbol",
+        "variants",
+        "posterior",
+        "s06",
+        "s07"
+      ],
+      "title": "Hypothesis",
+      "type": "object"
+    },
+    "LedgerEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Code"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "resolves_with": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resolves With"
+        },
+        "source_pointer": {
+          "title": "Source Pointer",
+          "type": "string"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Subject"
+        }
+      },
+      "required": [
+        "stage",
+        "kind",
+        "code",
+        "message",
+        "resolves_with",
+        "source_pointer",
+        "subject"
+      ],
+      "title": "LedgerEntry",
+      "type": "object"
+    },
+    "Measured": {
+      "additionalProperties": false,
+      "description": "A number with its unit, the evidence ids it cites and a label that says what kind of number it is (S17 section 2).",
+      "properties": {
+        "label": {
+          "enum": [
+            "calibrated_stratum",
+            "calibrated_marginal",
+            "uncalibrated",
+            "reported_by_source",
+            "derived"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "prov": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Prov",
+          "type": "array"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "prov",
+        "label"
+      ],
+      "title": "Measured",
+      "type": "object"
+    },
+    "MethodStage": {
+      "additionalProperties": false,
+      "properties": {
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model Version"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PENDING",
+            "READY",
+            "RUNNING",
+            "SUCCEEDED",
+            "ABSTAINED",
+            "SKIPPED",
+            "FAILED",
+            "BLOCKED",
+            "DENIED"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "status",
+        "model_version"
+      ],
+      "title": "MethodStage",
+      "type": "object"
+    },
+    "Methods": {
+      "additionalProperties": true,
+      "description": "The methods block. S17 section 2 lists `methods` without fields, so unknown keys are kept (`extra=\"allow\"`); the known keys are typed here.",
+      "properties": {
+        "assembler": {
+          "title": "Assembler",
+          "type": "string"
+        },
+        "author_only_items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Author Only Items",
+          "type": "array"
+        },
+        "method_cards": {
+          "items": {
+            "$ref": "#/$defs/CardRef"
+          },
+          "title": "Method Cards",
+          "type": "array"
+        },
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/$defs/MethodStage"
+          },
+          "title": "Stages",
+          "type": "array"
+        },
+        "template_set": {
+          "$ref": "#/$defs/TemplateSetRef"
+        },
+        "validators": {
+          "items": {
+            "$ref": "#/$defs/ValidatorRef"
+          },
+          "title": "Validators",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stages",
+        "assembler",
+        "rule",
+        "author_only_items",
+        "validators",
+        "template_set"
+      ],
+      "title": "Methods",
+      "type": "object"
+    },
+    "ModalityCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "modality": {
+          "title": "Modality",
+          "type": "string"
+        },
+        "owner_stages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Owner Stages",
+          "type": "array"
+        },
+        "state": {
+          "enum": [
+            "assessed_see_gene_coverage",
+            "not_assessed"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "modality",
+        "state",
+        "owner_stages"
+      ],
+      "title": "ModalityCoverage",
+      "type": "object"
+    },
+    "Nomenclature": {
+      "additionalProperties": false,
+      "properties": {
+        "printed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Printed",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "validated",
+            "not_printed_unvalidated"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "printed",
+        "status"
+      ],
+      "title": "Nomenclature",
+      "type": "object"
+    },
+    "PinRow": {
+      "additionalProperties": false,
+      "properties": {
+        "age_days_at_asof": {
+          "$ref": "#/$defs/Measured"
+        },
+        "attribution": {
+          "title": "Attribution",
+          "type": "string"
+        },
+        "licence_class": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "U"
+          ],
+          "title": "Licence Class",
+          "type": "string"
+        },
+        "pin_id": {
+          "title": "Pin Id",
+          "type": "integer"
+        },
+        "published_at": {
+          "title": "Published At",
+          "type": "string"
+        },
+        "resource": {
+          "title": "Resource",
+          "type": "string"
+        },
+        "version_label": {
+          "title": "Version Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pin_id",
+        "resource",
+        "version_label",
+        "published_at",
+        "age_days_at_asof",
+        "licence_class",
+        "attribution"
+      ],
+      "title": "PinRow",
+      "type": "object"
+    },
+    "PlatformAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "call_status": {
+          "title": "Call Status",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "points_tier": {
+          "title": "Points Tier",
+          "type": "string"
+        },
+        "points_total": {
+          "$ref": "#/$defs/Measured"
+        }
+      },
+      "required": [
+        "label",
+        "points_tier",
+        "call_status",
+        "points_total"
+      ],
+      "title": "PlatformAssessment",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "description": "A variant's investigator review state. A decision or class appears only when `state` is `live`.",
+      "properties": {
+        "acmg_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acmg Class"
+        },
+        "decided_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decided At"
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "enum": [
+                "candidate",
+                "rejected",
+                "unknown",
+                "contributory",
+                "causative"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decision"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason Code"
+        },
+        "reviewer_display": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Display"
+        },
+        "signoff_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signoff Id"
+        },
+        "state": {
+          "enum": [
+            "live",
+            "stale",
+            "not_reviewed",
+            "needs_second_review"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "statement"
+      ],
+      "title": "Review",
+      "type": "object"
+    },
+    "ReviewSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "n_not_reviewed": {
+          "title": "N Not Reviewed",
+          "type": "integer"
+        },
+        "n_reviewed": {
+          "title": "N Reviewed",
+          "type": "integer"
+        },
+        "n_stale": {
+          "title": "N Stale",
+          "type": "integer"
+        },
+        "n_total": {
+          "title": "N Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "n_total",
+        "n_reviewed",
+        "n_stale",
+        "n_not_reviewed"
+      ],
+      "title": "ReviewSummary",
+      "type": "object"
+    },
+    "SecondaryFindings": {
+      "additionalProperties": false,
+      "properties": {
+        "list_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "List Version"
+        },
+        "policy": {
+          "const": "not_sought",
+          "title": "Policy",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy",
+        "list_version",
+        "statement"
+      ],
+      "title": "SecondaryFindings",
+      "type": "object"
+    },
+    "SignoffLogRow": {
+      "additionalProperties": false,
+      "properties": {
+        "acmg_class": {
+          "title": "Acmg Class",
+          "type": "string"
+        },
+        "decided_at": {
+          "title": "Decided At",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "candidate",
+            "rejected",
+            "unknown",
+            "contributory",
+            "causative"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "reason_code": {
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/SignoffReviewer"
+        },
+        "signoff_id": {
+          "title": "Signoff Id",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "live",
+            "stale",
+            "superseded",
+            "withdrawn"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "subject": {
+          "$ref": "#/$defs/Subject"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supersedes"
+        }
+      },
+      "required": [
+        "signoff_id",
+        "subject",
+        "state",
+        "decision",
+        "acmg_class",
+        "reason_code",
+        "reviewer",
+        "decided_at",
+        "supersedes"
+      ],
+      "title": "SignoffLogRow",
+      "type": "object"
+    },
+    "SignoffReviewer": {
+      "additionalProperties": false,
+      "properties": {
+        "account_id": {
+          "title": "Account Id",
+          "type": "string"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Display Name"
+        }
+      },
+      "required": [
+        "display_name",
+        "account_id"
+      ],
+      "title": "SignoffReviewer",
+      "type": "object"
+    },
+    "StageGuarantee": {
+      "additionalProperties": false,
+      "properties": {
+        "guarantee": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Guarantee"
+        },
+        "n_cal": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "N Cal"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "stratum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stratum"
+        }
+      },
+      "required": [
+        "stage",
+        "guarantee",
+        "stratum",
+        "n_cal"
+      ],
+      "title": "StageGuarantee",
+      "type": "object"
+    },
+    "StageLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "label"
+      ],
+      "title": "StageLabel",
+      "type": "object"
+    },
+    "Subject": {
+      "additionalProperties": false,
+      "description": "What a sign-off is about, for example a variant key.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "Subject",
+      "type": "object"
+    },
+    "TemplateSetRef": {
+      "additionalProperties": false,
+      "description": "The template set the report was built with (a stored report renders with this set, never a newer one).",
+      "properties": {
+        "digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest"
+      ],
+      "title": "TemplateSetRef",
+      "type": "object"
+    },
+    "Trace": {
+      "additionalProperties": false,
+      "description": "The claim-to-evidence register: every claim, every evidence id the claims cite and where each resolved.",
+      "properties": {
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "evidence_index": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRecord"
+          },
+          "title": "Evidence Index",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claims",
+        "evidence_index"
+      ],
+      "title": "Trace",
+      "type": "object"
+    },
+    "UnverifiedEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "pointer": {
+          "title": "Pointer",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pointer",
+        "reason"
+      ],
+      "title": "UnverifiedEntry",
+      "type": "object"
+    },
+    "ValidatorRef": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "run_on": {
+          "title": "Run On",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "run_on"
+      ],
+      "title": "ValidatorRef",
+      "type": "object"
+    },
+    "VariantRow": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinates": {
+          "title": "Coordinates",
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Evidence Sha256",
+          "type": "string"
+        },
+        "gene": {
+          "title": "Gene",
+          "type": "string"
+        },
+        "investigator_review": {
+          "$ref": "#/$defs/Review"
+        },
+        "nomenclature": {
+          "$ref": "#/$defs/Nomenclature"
+        },
+        "platform_assessment": {
+          "$ref": "#/$defs/PlatformAssessment"
+        },
+        "variant_id": {
+          "title": "Variant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "variant_id",
+        "gene",
+        "coordinates",
+        "nomenclature",
+        "platform_assessment",
+        "investigator_review",
+        "evidence_sha256"
+      ],
+      "title": "VariantRow",
+      "type": "object"
+    },
+    "Verdict": {
+      "additionalProperties": false,
+      "description": "The composed status. It carries no number and never claims a composed guarantee (S17 section 4.2).",
+      "properties": {
+        "answer_withheld": {
+          "title": "Answer Withheld",
+          "type": "boolean"
+        },
+        "carry_forward": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Carry Forward",
+          "type": "array"
+        },
+        "caveats": {
+          "items": {
+            "$ref": "#/$defs/StageLabel"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "composed_guarantee": {
+          "const": "none_claimed",
+          "title": "Composed Guarantee",
+          "type": "string"
+        },
+        "downgraded_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DowngradedBy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "resolving_evidence": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Resolving Evidence",
+          "type": "array"
+        },
+        "rule": {
+          "const": "monotone_downgrade_v1",
+          "title": "Rule",
+          "type": "string"
+        },
+        "s08_routing_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "S08 Routing Status"
+        },
+        "status": {
+          "enum": [
+            "answered",
+            "candidate",
+            "abstained"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "supports": {
+          "items": {
+            "$ref": "#/$defs/StageLabel"
+          },
+          "title": "Supports",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "answer_withheld",
+        "rule",
+        "message",
+        "downgraded_by",
+        "supports",
+        "caveats",
+        "carry_forward",
+        "s08_routing_status",
+        "composed_guarantee",
+        "resolving_evidence"
+      ],
+      "title": "Verdict",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The S17 research findings report as produced by genoarch_report. Every object forbids extra fields except `methods`, which keeps unknown keys. Not a clinical report: it states no diagnosis, no treatment, dose or recommendation.",
+  "patternProperties": {
+    "^_": {}
+  },
+  "properties": {
+    "abstention_ledger": {
+      "items": {
+        "$ref": "#/$defs/LedgerEntry"
+      },
+      "title": "Abstention Ledger",
+      "type": "array"
+    },
+    "cascade": {
+      "$ref": "#/$defs/Cascade"
+    },
+    "coverage": {
+      "$ref": "#/$defs/CoverageReport"
+    },
+    "exports": {
+      "$ref": "#/$defs/Exports"
+    },
+    "header": {
+      "$ref": "#/$defs/Header"
+    },
+    "hypotheses": {
+      "items": {
+        "$ref": "#/$defs/Hypothesis"
+      },
+      "title": "Hypotheses",
+      "type": "array"
+    },
+    "investigator_review_summary": {
+      "$ref": "#/$defs/ReviewSummary"
+    },
+    "methods": {
+      "$ref": "#/$defs/Methods"
+    },
+    "pins": {
+      "items": {
+        "$ref": "#/$defs/PinRow"
+      },
+      "title": "Pins",
+      "type": "array"
+    },
+    "secondary_findings": {
+      "$ref": "#/$defs/SecondaryFindings"
+    },
+    "signoff_log": {
+      "items": {
+        "$ref": "#/$defs/SignoffLogRow"
+      },
+      "title": "Signoff Log",
+      "type": "array"
+    },
+    "trace": {
+      "$ref": "#/$defs/Trace"
+    },
+    "unverified_register": {
+      "items": {
+        "$ref": "#/$defs/UnverifiedEntry"
+      },
+      "title": "Unverified Register",
+      "type": "array"
+    },
+    "variants": {
+      "items": {
+        "$ref": "#/$defs/VariantRow"
+      },
+      "title": "Variants",
+      "type": "array"
+    },
+    "verdict": {
+      "$ref": "#/$defs/Verdict"
+    }
+  },
+  "required": [
+    "header",
+    "verdict",
+    "hypotheses",
+    "variants",
+    "investigator_review_summary",
+    "signoff_log",
+    "coverage",
+    "secondary_findings",
+    "cascade",
+    "abstention_ledger",
+    "unverified_register",
+    "methods",
+    "pins",
+    "exports",
+    "trace"
+  ],
+  "title": "Research findings report (research use only)",
+  "type": "object",
+  "x-generator": {
+    "module": "genoarch_report.schema",
+    "pydantic": "2.14.4"
+  }
+}

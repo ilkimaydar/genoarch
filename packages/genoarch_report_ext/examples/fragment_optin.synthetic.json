@@ -1,0 +1,8 @@
+{
+ "actor_type": "human_session",
+ "decided_at": "2026-12-25T10:00:00Z",
+ "investigator_ref": "acct-synth-01",
+ "report_content_digest": "sha256:2f199980f0d413a8ba119c6240efd94fad45a83924cccbae67744c4bd51a0b70",
+ "scope": "phenopacket_fragment_export",
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}

@@ -1,0 +1,287 @@
+{
+  "abstentions": [],
+  "asof": {
+    "date": "2024-06-30",
+    "mode": "exact"
+  },
+  "excluded": [
+    {
+      "id": "SYN-PMID-0004",
+      "reason": "after_cutoff"
+    },
+    {
+      "id": "SYN-PMID-0008",
+      "reason": "review"
+    }
+  ],
+  "groups": [
+    {
+      "id": "GRP-001",
+      "members": [
+        "SYN-PMID-0003",
+        "SYN-PPR-0003"
+      ],
+      "n_counted": 14
+    }
+  ],
+  "handoff": {
+    "s15": {
+      "report_ids": [
+        "SYN-PMID-0006",
+        "SYN-PMID-0003",
+        "SYN-PMID-0002",
+        "SYN-PMID-0001",
+        "SYN-PMID-0005"
+      ],
+      "trial_ids_opaque": [
+        "SYN-NCT-0001"
+      ]
+    }
+  },
+  "notice": "Research use only; not a treatment recommendation. These are published reports, not suggestions. They are ordered by study design and size, never by outcome, and every extracted field is unconfirmed.",
+  "queries": [
+    {
+      "egress": "E1",
+      "kind": "tag",
+      "source": "europepmc",
+      "text_sha256": "fc7bd208d71a794eea9a651395bd7dda6811a8807a5524de643569e40c550af2"
+    },
+    {
+      "egress": "E1",
+      "kind": "text",
+      "source": "europepmc",
+      "text_sha256": "ccb4fed683dd3970b2d6eedd675b275f7f780ef188171ee4908179cde2c1deec"
+    },
+    {
+      "egress": "E1",
+      "kind": "tag",
+      "source": "pubmed",
+      "text_sha256": "8c0df7a4fe0c4c3fd8ba147cbb160e5beda93b8e18dbbc4d7029dd4569f22224"
+    },
+    {
+      "egress": "E1",
+      "kind": "text",
+      "source": "pubmed",
+      "text_sha256": "4e4e38ef288ee9500078cfddba6e7fc7ce1aa013db134709a1c710858c6728f2"
+    }
+  ],
+  "reports": [
+    {
+      "design": "randomized_trial",
+      "fields_status": "unconfirmed",
+      "first_index": "2023-11-20",
+      "first_pub": "2023-11-10",
+      "id": "SYN-PMID-0006",
+      "interventions": [
+        {
+          "class": "small_molecule",
+          "label": "synthamide",
+          "offset": [
+            40,
+            50
+          ],
+          "parent_chembl": "SYN-CPD-0001"
+        }
+      ],
+      "licence_class": "B",
+      "n_reported": {
+        "offset": [
+          54,
+          65
+        ],
+        "size_band": "n10_49",
+        "value": 30
+      },
+      "outcome": {
+        "attribution": "single",
+        "category": "no_improvement_reported",
+        "harm_reported": false,
+        "offset": [
+          82,
+          131
+        ]
+      },
+      "status": "clear"
+    },
+    {
+      "design": "cohort_or_series",
+      "fields_status": "unconfirmed",
+      "first_index": "2021-08-01",
+      "first_pub": "2021-07-15",
+      "group": "GRP-001",
+      "id": "SYN-PMID-0003",
+      "interventions": [
+        {
+          "class": "small_molecule",
+          "label": "synthamide",
+          "offset": [
+            56,
+            66
+          ],
+          "parent_chembl": "SYN-CPD-0001"
+        }
+      ],
+      "licence_class": "B",
+      "n_reported": {
+        "offset": [
+          10,
+          21
+        ],
+        "size_band": "n10_49",
+        "value": 14
+      },
+      "outcome": {
+        "attribution": "single",
+        "category": "no_improvement_reported",
+        "harm_reported": false,
+        "offset": [
+          68,
+          113
+        ]
+      },
+      "status": "clear"
+    },
+    {
+      "design": "cohort_or_series",
+      "fields_status": "unconfirmed",
+      "first_index": "2022-05-02",
+      "first_pub": "2022-04-20",
+      "id": "SYN-PMID-0002",
+      "interventions": [
+        {
+          "class": "small_molecule",
+          "label": "fictazol",
+          "offset": [
+            77,
+            85
+          ],
+          "parent_chembl": "SYN-CPD-0002"
+        }
+      ],
+      "licence_class": "B",
+      "n_reported": {
+        "offset": [
+          24,
+          34
+        ],
+        "size_band": "n2_9",
+        "value": 9
+      },
+      "outcome": {
+        "attribution": "single",
+        "category": "mixed",
+        "harm_reported": true,
+        "offset": [
+          87,
+          168
+        ]
+      },
+      "status": "clear"
+    },
+    {
+      "design": "case_report",
+      "fields_status": "unconfirmed",
+      "first_index": "2023-03-10",
+      "first_pub": "2023-03-01",
+      "id": "SYN-PMID-0001",
+      "interventions": [
+        {
+          "class": "small_molecule",
+          "label": "synthamide",
+          "offset": [
+            57,
+            67
+          ],
+          "parent_chembl": "SYN-CPD-0001"
+        }
+      ],
+      "licence_class": "B",
+      "n_reported": {
+        "offset": [
+          0,
+          17
+        ],
+        "size_band": "n1",
+        "value": 1
+      },
+      "outcome": {
+        "attribution": "not_separable",
+        "category": "improvement_reported",
+        "harm_reported": false,
+        "offset": [
+          69,
+          97
+        ]
+      },
+      "status": "clear"
+    },
+    {
+      "design": "case_report",
+      "fields_status": "unconfirmed",
+      "first_index": "2022-01-10",
+      "first_pub": "2022-01-05",
+      "id": "SYN-PMID-0005",
+      "interventions": [
+        {
+          "class": "small_molecule",
+          "label": "fictazol",
+          "offset": [
+            56,
+            64
+          ],
+          "parent_chembl": "SYN-CPD-0002"
+        }
+      ],
+      "licence_class": "B",
+      "n_reported": {
+        "offset": [
+          0,
+          16
+        ],
+        "size_band": "n1",
+        "value": 1
+      },
+      "outcome": {
+        "attribution": "single",
+        "category": "improvement_reported",
+        "harm_reported": false,
+        "offset": [
+          0,
+          78
+        ]
+      },
+      "status": "clear"
+    }
+  ],
+  "resources": [
+    {
+      "licence_class": "B",
+      "name": "europepmc",
+      "retrieved": "2026-12-23",
+      "version": "SYN-SNAPSHOT-1"
+    },
+    {
+      "licence_class": "B",
+      "name": "pubmed",
+      "retrieved": "2026-12-23",
+      "version": "SYN-SNAPSHOT-1"
+    },
+    {
+      "licence_class": "D",
+      "name": "crossref",
+      "retrieved": "2026-12-23",
+      "version": "SYN-SNAPSHOT-1"
+    }
+  ],
+  "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "stage": "treatment_reports"
+  },
+  "stage": "treatment_reports",
+  "verdict": "listed",
+  "withheld": {
+    "code": "HAZARD_WITHHELD",
+    "n": 1
+  }
+}

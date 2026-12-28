@@ -1,0 +1,45 @@
+{
+ "_label": "SYNTHETIC scenario for SB12. Invented gene GENE_A and disease SYNTH:DIS_1 (as in S15_examples), invented registry, opportunity, patent and resource ids, invented numbers. Not a real case. Research use only.",
+ "profile": "internal",
+ "case_id": "SYNTH-S15-001",
+ "run_id": "run_SYNTH_0016",
+ "knowledge_asof": "2026-12-23",
+ "run_at": "2026-12-23T12:30:00Z",
+ "disease": {
+  "id": "SYNTH:DIS_1",
+  "label": "SYNTH syndrome 1",
+  "mapping": "exact"
+ },
+ "genes": [
+  {
+   "hgnc": "GENE_A"
+  }
+ ],
+ "s09": {
+  "decision": "proceed_with_flags",
+  "direction": "decrease",
+  "mechanism_set": [
+   "GoF"
+  ],
+  "modalities_supported": [
+   "allele_selective_reduction"
+  ]
+ },
+ "s21": {
+  "band_per_100k": {
+   "low": 0.5,
+   "high": 3.0
+  },
+  "pin_id": 77
+ },
+ "pins": {
+  "ctgov": 90,
+  "orphadata_index": 91,
+  "curated_registry_file": 92,
+  "regulatory_table": 93,
+  "alliance": 94,
+  "grants": 95,
+  "assay_table": 96,
+  "patent_source": 97
+ }
+}

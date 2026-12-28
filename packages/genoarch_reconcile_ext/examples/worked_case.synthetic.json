@@ -1,0 +1,78 @@
+{
+  "all_results_entered": true,
+  "all_results_entered_note": "Stands in for a person's own attestation that every result held for the variant is listed.",
+  "case_id": "SYNTH-EXT-0001",
+  "case_variant": {
+    "gene": "SYNTHG2",
+    "id": "1-2000300-T-C",
+    "protein": "p.Arg123Cys",
+    "transcript": "NM_SYNTH0002.1"
+  },
+  "knowledge_asof": "2026-12-23",
+  "mondo_terms": [
+    {
+      "mondo_id": "MONDO:9000001",
+      "xrefs": [
+        "OMIM:900001",
+        "Orphanet:900002"
+      ]
+    },
+    {
+      "mondo_id": "MONDO:9000002",
+      "xrefs": [
+        "OMIM:900003"
+      ]
+    },
+    {
+      "mondo_id": "MONDO:9000003",
+      "xrefs": [
+        "OMIM:900003"
+      ]
+    }
+  ],
+  "pins": [
+    {
+      "file": "hpoa_slice.synthetic.tsv",
+      "release": "SYNTH-2026-09-01",
+      "release_date": "2026-09-01",
+      "resource": "hpo"
+    },
+    {
+      "file": "s05_resources.synthetic.json",
+      "release": "SYNTH-2026-12-01",
+      "release_date": "2026-12-01",
+      "resource": "gencc"
+    },
+    {
+      "file": "s05_certificate.synthetic.json",
+      "release": "SYNTH-2026-11-01",
+      "release_date": "2026-11-01",
+      "resource": "mondo"
+    }
+  ],
+  "pins_note": "Release labels and dates are placeholders; the file bytes are those of the examples in this folder.",
+  "reruns": [
+    "run-1",
+    "run-2"
+  ],
+  "s07_items": [
+    {
+      "detail": "SYNTH example row",
+      "eig_bits": 0.4,
+      "kind": "alternative_tissue_rna",
+      "power_model": 0.8,
+      "target_ranks": [
+        1
+      ]
+    }
+  ],
+  "s19_items": [
+    {
+      "effect": "SYNTH example effect",
+      "item_code": "SYNTH-ITEM-1",
+      "priority": "HIGH",
+      "rule": "SYNTH-RULE-1"
+    }
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

@@ -1,0 +1,116 @@
+{
+  "_label": "SYNTHETIC EXAMPLE for the SB5 spec. Invented numbers, placeholder coordinates, placeholder identifiers (prefix SYNTH / SYNTHG). Not a real case and not a calibrated result.",
+  "case_id": "SYNTH-CASE-0001",
+  "knowledge_asof": "2026-12-23",
+  "hypothesis_rank": 2,
+  "disease_id": "SYNTH:0002",
+  "annotation_release": "v2026-09-01",
+  "annotations": [
+    {
+      "source_db": "OMIM",
+      "hpo_id": "HP:0001083",
+      "qualifier": "",
+      "evidence": "PCS",
+      "frequency": "11/20",
+      "onset": null,
+      "reference": "PMID:SYNTH001"
+    },
+    {
+      "source_db": "ORPHA",
+      "hpo_id": "HP:0001083",
+      "qualifier": "",
+      "evidence": "TAS",
+      "frequency": "HP:0040282",
+      "onset": null,
+      "reference": "ORPHA:SYNTH"
+    },
+    {
+      "source_db": "OMIM",
+      "hpo_id": "HP:0001166",
+      "qualifier": "",
+      "evidence": "PCS",
+      "frequency": "HP:0040281",
+      "onset": null,
+      "reference": "PMID:SYNTH001"
+    },
+    {
+      "source_db": "OMIM",
+      "hpo_id": "HP:0000098",
+      "qualifier": "",
+      "evidence": "TAS",
+      "frequency": "",
+      "onset": null,
+      "reference": "OMIM:SYNTH"
+    },
+    {
+      "source_db": "OMIM",
+      "hpo_id": "HP:0002650",
+      "qualifier": "",
+      "evidence": "PCS",
+      "frequency": "HP:0040282",
+      "onset": null,
+      "reference": "PMID:SYNTH001"
+    },
+    {
+      "source_db": "ORPHA",
+      "hpo_id": "HP:0001634",
+      "qualifier": "",
+      "evidence": "TAS",
+      "frequency": "HP:0040283",
+      "onset": null,
+      "reference": "ORPHA:SYNTH"
+    },
+    {
+      "source_db": "OMIM",
+      "hpo_id": "HP:0002616",
+      "qualifier": "",
+      "evidence": "IEA",
+      "frequency": "",
+      "onset": null,
+      "reference": "OMIM:SYNTH"
+    },
+    {
+      "source_db": "OMIM",
+      "hpo_id": "HP:0100775",
+      "qualifier": "",
+      "evidence": "PCS",
+      "frequency": "3/9",
+      "onset": "HP:0003581",
+      "reference": "PMID:SYNTH002"
+    },
+    {
+      "source_db": "ORPHA",
+      "hpo_id": "HP:0000767",
+      "qualifier": "",
+      "evidence": "TAS",
+      "frequency": "HP:0040282",
+      "onset": null,
+      "reference": "ORPHA:SYNTH"
+    }
+  ],
+  "recorded": [
+    {
+      "hpo_id": "HP:0001166",
+      "status": "present"
+    },
+    {
+      "hpo_id": "HP:0000098",
+      "status": "present"
+    },
+    {
+      "hpo_id": "HP:0000517",
+      "status": "present"
+    },
+    {
+      "hpo_id": "HP:0001250",
+      "status": "present"
+    },
+    {
+      "hpo_id": "HP:0002650",
+      "status": "excluded"
+    }
+  ],
+  "age_years": 6.0,
+  "iea_policy": "show_labelled",
+  "min_terms": 5
+}

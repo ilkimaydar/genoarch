@@ -1,0 +1,513 @@
+{
+  "$defs": {
+    "LRCall": {
+      "additionalProperties": false,
+      "properties": {
+        "alt": {
+          "anyOf": [
+            {
+              "pattern": "^[ACGT]{1,200}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alt"
+        },
+        "chrom": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Chrom",
+          "type": "string"
+        },
+        "class": {
+          "enum": [
+            "snv",
+            "sv"
+          ],
+          "title": "Class",
+          "type": "string"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "gene": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$",
+          "title": "Gene",
+          "type": "string"
+        },
+        "gt": {
+          "pattern": "^[0-9.][|/][0-9.]$",
+          "title": "Gt",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "pos": {
+          "minimum": 1,
+          "title": "Pos",
+          "type": "integer"
+        },
+        "ps": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ps"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "pattern": "^[ACGT]{1,200}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        },
+        "svtype": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Svtype"
+        }
+      },
+      "required": [
+        "chrom",
+        "pos",
+        "gene",
+        "class",
+        "id",
+        "gt"
+      ],
+      "title": "LRCall",
+      "type": "object"
+    },
+    "LRCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "alt": {
+          "anyOf": [
+            {
+              "pattern": "^[ACGT]{1,200}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alt"
+        },
+        "chrom": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Chrom",
+          "type": "string"
+        },
+        "class": {
+          "enum": [
+            "snv",
+            "sv"
+          ],
+          "title": "Class",
+          "type": "string"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "gene": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$",
+          "title": "Gene",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "pos": {
+          "minimum": 1,
+          "title": "Pos",
+          "type": "integer"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "pattern": "^[ACGT]{1,200}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        },
+        "svtype": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Svtype"
+        }
+      },
+      "required": [
+        "chrom",
+        "pos",
+        "gene",
+        "class",
+        "id"
+      ],
+      "title": "LRCandidate",
+      "type": "object"
+    },
+    "LongReadSet": {
+      "additionalProperties": false,
+      "properties": {
+        "build": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Build",
+          "type": "string"
+        },
+        "callable": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+                "type": "string"
+              },
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "minimum": 1,
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Callable",
+          "type": "array"
+        },
+        "calls": {
+          "items": {
+            "$ref": "#/$defs/LRCall"
+          },
+          "title": "Calls",
+          "type": "array"
+        },
+        "identity_concordance": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Identity Concordance",
+          "type": "number"
+        },
+        "pipeline": {
+          "$ref": "#/$defs/PipelineStamp"
+        },
+        "set_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+          "title": "Set Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "set_id",
+        "build",
+        "pipeline",
+        "identity_concordance",
+        "callable",
+        "calls"
+      ],
+      "title": "LongReadSet",
+      "type": "object"
+    },
+    "Pair": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+          "title": "A",
+          "type": "string"
+        },
+        "b": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+          "title": "B",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "a",
+        "b"
+      ],
+      "title": "Pair",
+      "type": "object"
+    },
+    "PipelineEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "caller": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Caller",
+          "type": "string"
+        },
+        "platform": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Platform",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "versions": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Versions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "platform",
+        "caller",
+        "versions",
+        "source"
+      ],
+      "title": "PipelineEntry",
+      "type": "object"
+    },
+    "PipelineRegistry": {
+      "additionalProperties": false,
+      "properties": {
+        "min_identity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Min Identity",
+          "type": "number"
+        },
+        "pipelines": {
+          "items": {
+            "$ref": "#/$defs/PipelineEntry"
+          },
+          "title": "Pipelines",
+          "type": "array"
+        },
+        "registry_version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Registry Version",
+          "type": "string"
+        },
+        "supported_builds": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Supported Builds",
+          "type": "array"
+        },
+        "sv_match": {
+          "$ref": "#/$defs/SvMatch"
+        }
+      },
+      "required": [
+        "registry_version",
+        "supported_builds",
+        "pipelines",
+        "min_identity",
+        "sv_match"
+      ],
+      "title": "PipelineRegistry",
+      "type": "object"
+    },
+    "PipelineStamp": {
+      "additionalProperties": false,
+      "properties": {
+        "caller": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Caller",
+          "type": "string"
+        },
+        "platform": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Platform",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "platform",
+        "caller",
+        "version"
+      ],
+      "title": "PipelineStamp",
+      "type": "object"
+    },
+    "ShortRead": {
+      "additionalProperties": false,
+      "properties": {
+        "build": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Build",
+          "type": "string"
+        }
+      },
+      "required": [
+        "build"
+      ],
+      "title": "ShortRead",
+      "type": "object"
+    },
+    "SvMatch": {
+      "additionalProperties": false,
+      "description": "Structural-variant matching parameters. UNVERIFIED: the values come from S20 (SB6 conflict row 6); the example file holds fixture values.",
+      "properties": {
+        "_note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "max_start_diff_bp": {
+          "minimum": 0,
+          "title": "Max Start Diff Bp",
+          "type": "integer"
+        },
+        "min_size_ratio": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Min Size Ratio",
+          "type": "number"
+        }
+      },
+      "required": [
+        "max_start_diff_bp",
+        "min_size_ratio"
+      ],
+      "title": "SvMatch",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/LRCandidate"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "case_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "genes_of_interest": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$",
+        "type": "string"
+      },
+      "title": "Genes Of Interest",
+      "type": "array"
+    },
+    "long_read_sets": {
+      "items": {
+        "$ref": "#/$defs/LongReadSet"
+      },
+      "title": "Long Read Sets",
+      "type": "array"
+    },
+    "pairs": {
+      "items": {
+        "$ref": "#/$defs/Pair"
+      },
+      "title": "Pairs",
+      "type": "array"
+    },
+    "registry": {
+      "$ref": "#/$defs/PipelineRegistry"
+    },
+    "short_read": {
+      "$ref": "#/$defs/ShortRead"
+    }
+  },
+  "required": [
+    "case_id",
+    "registry",
+    "short_read",
+    "candidates",
+    "long_read_sets"
+  ],
+  "title": "LongReadCase",
+  "type": "object"
+}

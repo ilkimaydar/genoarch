@@ -1,0 +1,242 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC EXAMPLE for SX3 row 17f. Invented dossier ledger with real message-register code names, invented plain-language cards, invented lint sentences. No real case.",
+ "asof": "2026-12-23",
+ "catalogue_release": "SYN-CARDS-0.0.1",
+ "catalogue_date": "2026-12-23",
+ "ruo_notice": "RESEARCH USE ONLY \u2014 NOT FOR CLINICAL USE\n\nGenoarch is a research tool for generating hypotheses about biological mechanism in rare and undiagnosed disease. It is intended for use by researchers. It is not intended to diagnose, cure, mitigate, treat or prevent any disease in any individual, and not for use in clinical care or in any time-critical decision.\n\nGenoarch is not a medical device. It has not been reviewed, cleared or approved by the US Food and Drug Administration or any other regulator, and has not been clinically validated.\n\nOutputs are ranked hypotheses generated from public databases and statistical models. They are frequently incomplete and may be wrong. Each is shown with the evidence and sources that produced it so you can review that basis yourself. No output should be used to make a decision about any patient.\n\nDo not enter protected health information, personally identifiable information, or any data you are not authorised to disclose to a third party. See the Data Handling Statement.",
+ "s17_fixed": {
+  "no_dx": "No diagnosis is asserted by this document.",
+  "reading_negative": "A gene or variant type missing from this report was not found, not covered or not assessed; the coverage table says which. Absence here is not evidence of absence in the person.",
+  "reading_abstain": "Abstained means the platform declined to answer at its stated error target. It does not mean that nothing is wrong."
+ },
+ "strings": {
+  "lv_title": "What this analysis looked at, and what it did not",
+  "lv_intro": "This page is for research staff and advocates. It lists the limits of one research analysis. It says nothing about any person's health.",
+  "lv_asof": "Analysis as of {date}.",
+  "h1": "What was looked at",
+  "h2": "What was not looked at",
+  "h3": "What the platform could not answer",
+  "h4": "What could change this",
+  "h5": "Please read",
+  "st_adequate": "{n} genes were looked at, and the data covered them well.",
+  "st_gaps": "{n} genes were looked at, but the data had gaps.",
+  "st_not": "{n} genes were not looked at.",
+  "st_unknown": "For {n} genes, the platform does not know how well the data covered them.",
+  "md_structural_cnv": "Large changes in the DNA were not looked at.",
+  "md_repeat_expansion": "Repeat changes in the DNA were not looked at.",
+  "md_mitochondrial": "The small mitochondrial genome was not looked at.",
+  "md_mosaic": "Changes found in only some cells were not looked at.",
+  "grp_count": "This kind of limit came up {n} times.",
+  "lv_more": "{k} more kinds of limit are listed in the full report.",
+  "nocard_item": "Step {stage}: {reason}. This limit has no plain-language text yet.",
+  "nocard_change": "A person needs to write the plain-language text for this limit.",
+  "no_rec": "Research use only; not a treatment recommendation.",
+  "a10_plain": {
+   "below_threshold": "the evidence did not reach the needed level",
+   "no_evidence_found": "no evidence was found",
+   "ambiguous_mapping": "the match was unclear",
+   "licence_forbids": "a licence did not allow it",
+   "input_out_of_domain": "the input was outside what the step handles",
+   "upstream_abstained": "an earlier step did not answer",
+   "sequence_too_long": "the input was too long",
+   "insufficient_credits": "the account had too few credits"
+  }
+ },
+ "cards": [
+  {
+   "key": {
+    "stage": "S01",
+    "code": "SET_TOO_LARGE"
+   },
+   "a10_reason": "below_threshold",
+   "plain": {
+    "headline": "Too many diseases fit the description",
+    "what_happened": "The listed features fit many diseases about equally well. The platform did not pick a short list.",
+    "not_meaning": "It does not mean that the person is well or that nothing is wrong.",
+    "what_would_change_it": "More specific features about the person could narrow the list.",
+    "read_more": "docs:limits-01"
+   }
+  },
+  {
+   "key": {
+    "stage": "S06",
+    "code": "TISSUE_NOT_COVERED"
+   },
+   "a10_reason": "no_evidence_found",
+   "plain": {
+    "headline": "The right tissue was not covered",
+    "what_happened": "The data sources did not include the tissue that matters for this gene. The way the gene acts could not be checked.",
+    "not_meaning": "It does not mean that the gene has no role in the condition.",
+    "what_would_change_it": "A data source that covers that tissue could allow the check.",
+    "read_more": "docs:limits-02"
+   }
+  },
+  {
+   "key": {
+    "stage": "S07",
+    "code": "S07-ABSTAIN-POWER"
+   },
+   "a10_reason": "below_threshold",
+   "plain": {
+    "headline": "The data were too small to test this",
+    "what_happened": "The available measurements could not show a change of the size that matters. The test would have been too weak to trust.",
+    "not_meaning": "It does not mean that no change exists.",
+    "what_would_change_it": "More samples or a stronger assay could make the test strong enough.",
+    "read_more": "docs:limits-03"
+   }
+  },
+  {
+   "key": {
+    "stage": "S09",
+    "code": "MECHANISM_UNKNOWN"
+   },
+   "a10_reason": "no_evidence_found",
+   "plain": {
+    "headline": "How the gene acts is not known",
+    "what_happened": "Public sources do not say whether the gene change lowers or raises its activity. The platform did not guess.",
+    "not_meaning": "It does not mean the gene change is harmless.",
+    "what_would_change_it": "A published study that states the direction of the effect could settle it.",
+    "read_more": "docs:limits-04"
+   }
+  },
+  {
+   "key": {
+    "stage": "S12",
+    "code": "TARGET_DATA_SPARSE"
+   },
+   "a10_reason": "no_evidence_found",
+   "plain": {
+    "headline": "Too little public data on this target",
+    "what_happened": "Public databases hold too few measurements for this target to rank any compounds. No ranking was made.",
+    "not_meaning": "It does not mean that no compound could ever act on it.",
+    "what_would_change_it": "New public measurements could allow a ranking later.",
+    "read_more": "docs:limits-05"
+   }
+  },
+  {
+   "key": {
+    "stage": "S14",
+    "code": "GAP_ROW"
+   },
+   "a10_reason": "no_evidence_found",
+   "plain": {
+    "headline": "One safety source was not checked",
+    "what_happened": "A source that lists safety flags could not be read for this analysis. That part of the check is missing.",
+    "not_meaning": "It does not mean that no safety flag exists.",
+    "what_would_change_it": "Reading that source, when it is available, would fill the gap.",
+    "read_more": "docs:limits-06"
+   }
+  }
+ ],
+ "dossier": {
+  "dossier_id": "SYNTH-17F-001",
+  "ledger": [
+   {
+    "stage": "S01",
+    "code": "SET_TOO_LARGE",
+    "a10_reason": "below_threshold",
+    "count": 1
+   },
+   {
+    "stage": "S06",
+    "code": "TISSUE_NOT_COVERED",
+    "a10_reason": "no_evidence_found",
+    "count": 3
+   },
+   {
+    "stage": "S07",
+    "code": "S07-ABSTAIN-POWER",
+    "a10_reason": "below_threshold",
+    "count": 2
+   },
+   {
+    "stage": "S09",
+    "code": "MECHANISM_UNKNOWN",
+    "a10_reason": "no_evidence_found",
+    "count": 2
+   },
+   {
+    "stage": "S12",
+    "code": "TARGET_DATA_SPARSE",
+    "a10_reason": "no_evidence_found",
+    "count": 1
+   },
+   {
+    "stage": "S14",
+    "code": "GAP_ROW",
+    "a10_reason": "no_evidence_found",
+    "count": 2
+   }
+  ],
+  "coverage_counts": {
+   "assessed_adequately": 4,
+   "assessed_with_gaps": 2,
+   "not_assessed": 1,
+   "coverage_unknown": 0
+  },
+  "modalities_not_assessed": [
+   "structural_cnv",
+   "repeat_expansion",
+   "mosaic"
+  ]
+ },
+ "dossier_nocard": {
+  "dossier_id": "SYNTH-17F-002",
+  "ledger": [
+   {
+    "stage": "S01",
+    "code": "SET_TOO_LARGE",
+    "a10_reason": "below_threshold",
+    "count": 1
+   },
+   {
+    "stage": "S06",
+    "code": "TISSUE_NOT_COVERED",
+    "a10_reason": "no_evidence_found",
+    "count": 3
+   },
+   {
+    "stage": "S07",
+    "code": "S07-ABSTAIN-POWER",
+    "a10_reason": "below_threshold",
+    "count": 2
+   },
+   {
+    "stage": "S09",
+    "code": "MECHANISM_UNKNOWN",
+    "a10_reason": "no_evidence_found",
+    "count": 2
+   },
+   {
+    "stage": "S12",
+    "code": "TARGET_DATA_SPARSE",
+    "a10_reason": "no_evidence_found",
+    "count": 1
+   },
+   {
+    "stage": "S14",
+    "code": "GAP_ROW",
+    "a10_reason": "no_evidence_found",
+    "count": 2
+   },
+   {
+    "stage": "S10",
+    "code": "no_structure",
+    "a10_reason": "no_evidence_found",
+    "count": 2
+   }
+  ],
+  "coverage_counts": {
+   "assessed_adequately": 4,
+   "assessed_with_gaps": 2,
+   "not_assessed": 1,
+   "coverage_unknown": 0
+  },
+  "modalities_not_assessed": [
+   "structural_cnv",
+   "repeat_expansion",
+   "mosaic"
+  ]
+ }
+}

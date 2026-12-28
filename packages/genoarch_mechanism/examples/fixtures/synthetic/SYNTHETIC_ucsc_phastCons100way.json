@@ -1,0 +1,73 @@
+{
+  "fixture_format": 1,
+  "kind": "SYNTHETIC",
+  "synthetic": true,
+  "fixture_id": "synthetic-ucsc-phastCons100way",
+  "adapter": "ucsc.get_data_track",
+  "plan_sections": [
+    "S06 3"
+  ],
+  "unverified_fields": [
+    "the whole response shape: written for this package's parser, not read from the service"
+  ],
+  "title": "ucsc-phastCons100way",
+  "label": "SYNTHETIC, not a real person. Invented identifiers, numbers and response shapes for tests and the README example; not engine output on real data.",
+  "request_key": "rk1:260d8fd034947c4a894e54ba3931d7995e5eefdcb56fd0339310e8dd7a459492",
+  "request": {
+    "method": "GET",
+    "url": "https://api.genome.ucsc.edu/getData/track",
+    "params": [
+      [
+        "genome",
+        "hg38"
+      ],
+      [
+        "track",
+        "phastCons100way"
+      ],
+      [
+        "chrom",
+        "chr5"
+      ],
+      [
+        "start",
+        "500000499"
+      ],
+      [
+        "end",
+        "500000500"
+      ]
+    ],
+    "headers": [
+      [
+        "accept",
+        "application/json"
+      ]
+    ],
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": {
+      "encoding": "json",
+      "value": {
+        "genome": "hg38",
+        "track": "phastCons100way",
+        "chrom": "chr5",
+        "phastCons100way": [
+          {
+            "start": 500000499,
+            "end": 500000500,
+            "value": 0.98
+          }
+        ]
+      }
+    }
+  }
+}

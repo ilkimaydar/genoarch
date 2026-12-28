@@ -1,0 +1,25 @@
+SYNTHETIC, not a real person
+1 SYNTH:DIS_A SUCCEEDED mapping=exact stratum=K4 stop=proceed_with_context
+2 SYNTH:DIS_B SUCCEEDED mapping=exact stratum=K3 stop=proceed
+3 SYNTH:DIS_C_GROUP ABSTAINED mapping=ambiguous stratum=none stop=stop_for_review
+GENE_B group=variant frame=cluster (F2.some_observations)
+GENE_D group=mechanism_group frame=broader (F3.many_observations)
+GENE_E group=variant frame=individualized (F1.few_observations)
+banner: US designations only
+orphadata used=SYNTHETIC-2026-12 fell_back=False contract_ok=[True, True]
+oopd acquisition=manual_export status=ASSESSED rows=4 queued=0
+seed policy=static_dated_table rows=2 second_keying_agrees=True held_out_overlap=1/2
+clinvar requests=6 audit_findings=0
+frame GENE_B label=cluster (cut-offs of the settings; lower bound 4 over 1 variant(s))
+frame GENE_D label=broader (cut-offs of the settings; lower bound 14 over 1 variant(s))
+frame GENE_E label=individualized (cut-offs of the settings; lower bound 0 over 1 variant(s))
+gate rank=1 SYNTH:DIS_A outcome=proceed_with_context mode=soft step9_may_run=True
+gate rank=2 SYNTH:DIS_B outcome=proceed mode=soft step9_may_run=True
+gate rank=3 SYNTH:DIS_C_GROUP outcome=stop_for_review mode=soft step9_may_run=True
+decision D-S21-2 (OD-086) stop_mode=soft DEFAULT_ASSUMED
+decision D-S21-4 (OD-087) oopd_acquisition=manual_export DEFAULT_ASSUMED
+decision D-S21-5 (OD-088) seed_policy=static_dated_table DEFAULT_ASSUMED
+decision D-S21-7 (OD-089) cluster_max=9 DEFAULT_ASSUMED
+decision D-S21-1 (OD-044;OD-050) node_placement=addressable_population+indication_landscape DEFAULT_ASSUMED
+decision D-S21-3 (OD-017) class_c_source=False DEFAULT_ASSUMED
+decision D-S21-6 (OD-089) strata_thresholds=discordance_ratio:5,pubs_min:5 DEFAULT_ASSUMED

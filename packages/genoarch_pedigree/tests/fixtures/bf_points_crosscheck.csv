@@ -1,0 +1,11 @@
+scenario,informative_meioses_k,bf_fully_penetrant,two_pow_k,bf_pen0.9_phenocopy0.01,bayes_points_continuous,points_reported_capped_truncated,clingen2024_ad_heuristic_points,jarvik2016_single_family,tavtigian_strength,synthetic
+proband + 1 affected carrier sibs,1,1.9999999999969997,2,1.9777318479112207,0.9466098875203919,0.9,1.0,None,None,true
+proband + 2 affected carrier sibs,2,3.9999999999829994,4,3.9109558760434995,1.8932197750390767,1.8,2.0,None,Supporting,true
+proband + 3 affected carrier sibs,3,7.999999999925001,8,7.73216122483948,2.8398296625545187,2.8,3.0,Supporting,Moderate,true
+proband + 4 affected carrier sibs,4,15.999999999695001,16,15.280365092302304,3.786439550063729,3.7,4.0,Moderate,Moderate,true
+proband + 5 affected carrier sibs,5,31.99999999879701,32,30.172567329483588,4.7330494375608625,4.7,5.0,Strong,Strong,true
+proband + 6 affected carrier sibs,6,63.99999999530302,64,59.485249310476426,5.679659325034416,5.0,5.0,Strong,Strong,true
+"proband + 2 affected carrier sibs + 1 unaffected adult sib typed ref, penetrance 0.9",,,,7.107217745135109,2.678229061042451,2.6,,None,Moderate,true
+"proband + 2 affected carrier sibs + 1 unaffected adult sib typed het, penetrance 0.9",,,,0.7179007823368795,-0.4526154831782942,-0.4,,None,None,true
+"proband + 2 affected carrier sibs + 1 unaffected adult sib typed ref, penetrance 0.5",,,,5.107799659184073,2.2270909188005197,2.2,,None,Moderate,true
+"proband + 2 affected carrier sibs + 1 unaffected adult sib typed het, penetrance 0.5",,,,2.5796967975677134,1.2942064673162956,1.2,,None,Supporting,true

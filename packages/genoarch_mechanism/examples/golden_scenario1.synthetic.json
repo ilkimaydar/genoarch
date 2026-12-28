@@ -1,0 +1,439 @@
+{
+  "affected": {
+    "cell_types": [
+      "CL:0000127",
+      "CL:0000540"
+    ],
+    "coverage_weight": {
+      "GTEx": 1.0,
+      "HPA": 1.0
+    },
+    "mapping": "organ_system_table",
+    "stage": "neonatal_onset",
+    "stage_note": "GTEx and HPA tissue data are postnatal: expression absence is not counted as evidence against a mechanism for this onset",
+    "tissues": [
+      "UBERON:0000955",
+      "UBERON:0000956",
+      "UBERON:0002037"
+    ]
+  },
+  "graph_edges": [
+    {
+      "date": "2026-12-23",
+      "from": "GENE_A",
+      "source": "Alliance",
+      "stage": "S06",
+      "to": "HP:0001250",
+      "type": "ortholog_model_phenotype_concordant"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "GENE_A",
+      "source": "Alliance",
+      "stage": "S06",
+      "to": "HP:0001263",
+      "type": "ortholog_model_phenotype_concordant"
+    },
+    {
+      "date": "2026-12-23",
+      "from": "GENE_A",
+      "source": "Alliance",
+      "stage": "S06",
+      "to": "HP:0001290",
+      "type": "ortholog_model_phenotype_concordant"
+    }
+  ],
+  "notice": "Research use only. Not a clinical report and not medical advice. This screen of mechanism evidence supports research triage and nothing else.",
+  "resources": [
+    {
+      "attribution_req": "SYNTHETIC placeholder attribution text for Alliance",
+      "licence_class": "B",
+      "name": "Alliance",
+      "pin_kind": "release",
+      "release_date": "2026-12-01",
+      "retrieved_at": "2026-12-25T12:00:00Z",
+      "version": "SYNTH-RELEASE-1"
+    },
+    {
+      "attribution_req": "SYNTHETIC placeholder attribution text for HPA",
+      "licence_class": "C",
+      "name": "HPA",
+      "pin_kind": "release",
+      "release_date": "2026-11-11",
+      "retrieved_at": "2026-12-25T12:00:00Z",
+      "version": "26.0"
+    },
+    {
+      "attribution_req": "SYNTHETIC placeholder attribution text for STRING",
+      "licence_class": "B",
+      "name": "STRING",
+      "pin_kind": "release",
+      "release_date": "2024-01-01",
+      "retrieved_at": "2026-12-25T12:00:00Z",
+      "version": "12.0"
+    },
+    {
+      "attribution_req": "SYNTHETIC placeholder attribution text for UCSC",
+      "licence_class": "B",
+      "name": "UCSC",
+      "pin_kind": "assembly",
+      "release_date": "2020-01-01",
+      "version": "hg38"
+    }
+  ],
+  "risk_ledger": {
+    "alpha_spent": null,
+    "guarantee": "none",
+    "n_cal": 62,
+    "stage": "S06",
+    "stratum": "nervous_system"
+  },
+  "run_flags": {
+    "licence_taint": "CC-BY-SA-3.0",
+    "modules_blocked": [
+      {
+        "module": "alphagenome",
+        "reason": "non-commercial organisations only; operator_profile=commercial"
+      },
+      {
+        "module": "gtex",
+        "reason": "input_out_of_domain: publication dates not recorded, so no as-of replay (section 6)"
+      },
+      {
+        "module": "pangolin",
+        "reason": "weights licence UNVERIFIED (fails closed); operator_profile=commercial"
+      },
+      {
+        "module": "spliceai",
+        "reason": "weights CC BY-NC 4.0; operator_profile=commercial"
+      },
+      {
+        "module": "splicevault",
+        "reason": "licence UNVERIFIED (fails closed); operator_profile=commercial"
+      }
+    ],
+    "stale_evidence": false
+  },
+  "verdicts": [
+    {
+      "abstentions": [],
+      "families": [
+        {
+          "bin": "E5",
+          "ci80": [
+            0.5,
+            1.7
+          ],
+          "evidence": [
+            {
+              "key": "expr_pctile",
+              "payload_sha256": "276a1687970924ec851cf6ca92f90312e121b21bae79b9465b4abbae4e853f73",
+              "source": "HPA",
+              "url": "https://www.proteinatlas.org/ENSG_SYNTH_A",
+              "value": 90.0,
+              "version": "26.0"
+            }
+          ],
+          "llr": 1.1,
+          "n_cal": 410,
+          "name": "expression"
+        },
+        {
+          "bin": "N3",
+          "ci80": [
+            0.1,
+            1.3
+          ],
+          "evidence": [
+            {
+              "key": "degree_matched_z_vs_seed_genes",
+              "note": "seeds 5, matched null 20, channels: experiments and databases at 0.7",
+              "payload_sha256": "459e6bd409e87974a583d47542b9c3c55f6a6c744ab504b160b0b9d61749c04d",
+              "source": "STRING",
+              "url": "https://string-db.org/api/json/network",
+              "value": 3.8,
+              "version": "12.0"
+            }
+          ],
+          "llr": 0.7,
+          "n_cal": 388,
+          "name": "network"
+        },
+        {
+          "bin": "O4",
+          "ci80": [
+            0.6,
+            2.0
+          ],
+          "evidence": [
+            {
+              "key": "jaccard",
+              "note": "experimental annotations only: negated, orthology-inferred and multi-gene genotypes dropped; exact-term Jaccard, no ontology propagation; one ortholog per species kept (best rank)",
+              "payload_sha256": "99307eee04b42dac4425c110bf4184b8ae8390afd23d8cace9b5997470897aec",
+              "source": "Alliance",
+              "url": "https://www.alliancegenome.org/api/gene/MGI:SYNTH_A1/phenotypes",
+              "value": 0.75,
+              "version": "SYNTH-RELEASE-1"
+            },
+            {
+              "key": "n_species",
+              "source": "Alliance",
+              "value": 2,
+              "version": "SYNTH-RELEASE-1"
+            }
+          ],
+          "llr": 1.3,
+          "n_cal": 297,
+          "name": "organism"
+        },
+        {
+          "evidence": [],
+          "llr": null,
+          "name": "variant_effect",
+          "reason": "coding variant; no regulatory or splice module applies"
+        }
+      ],
+      "gene": "GENE_A",
+      "llr": 3.1,
+      "llr_ci80": [
+        2.03,
+        4.18
+      ],
+      "verdict": "plausible"
+    },
+    {
+      "abstentions": [
+        {
+          "code": "FAMILY_COVERAGE_LOW",
+          "message": "Fewer than two independent evidence families have data for GENE_B, so no verdict was issued. Available: expression.",
+          "resolves_with": [
+            {
+              "action": "supply data for the network family from a permitted module"
+            },
+            {
+              "action": "supply data for the organism family from a permitted module"
+            },
+            {
+              "action": "enable a splice predictor whose licence permits this deployment (owner decision)"
+            }
+          ]
+        },
+        {
+          "code": "LICENCE_GATE",
+          "message": "alphagenome was not run because its licence does not allow this deployment; the verdict was computed without it.",
+          "resolves_with": [
+            {
+              "action": "owner decision on the operator profile and the licence of alphagenome (S06-D1)"
+            },
+            {
+              "action": "use a permitted alternative module"
+            }
+          ]
+        },
+        {
+          "code": "LICENCE_GATE",
+          "message": "pangolin was not run because its licence does not allow this deployment; the verdict was computed without it.",
+          "resolves_with": [
+            {
+              "action": "owner decision on the operator profile and the licence of pangolin (S06-D1)"
+            },
+            {
+              "action": "use a permitted alternative module"
+            }
+          ]
+        },
+        {
+          "code": "LICENCE_GATE",
+          "message": "spliceai was not run because its licence does not allow this deployment; the verdict was computed without it.",
+          "resolves_with": [
+            {
+              "action": "owner decision on the operator profile and the licence of spliceai (S06-D1)"
+            },
+            {
+              "action": "use a permitted alternative module"
+            }
+          ]
+        },
+        {
+          "code": "LICENCE_GATE",
+          "message": "splicevault was not run because its licence does not allow this deployment; the verdict was computed without it.",
+          "resolves_with": [
+            {
+              "action": "owner decision on the operator profile and the licence of splicevault (S06-D1)"
+            },
+            {
+              "action": "use a permitted alternative module"
+            }
+          ]
+        }
+      ],
+      "families": [
+        {
+          "bin": "E3",
+          "ci80": [
+            -0.4,
+            1.0
+          ],
+          "evidence": [
+            {
+              "key": "expr_pctile",
+              "payload_sha256": "29a72da6973c6f02f2001da617fa0dd0ada4a5318f1eab6d29b06a0790834f95",
+              "source": "HPA",
+              "url": "https://www.proteinatlas.org/ENSG_SYNTH_B",
+              "value": 45.0,
+              "version": "26.0"
+            }
+          ],
+          "llr": 0.3,
+          "n_cal": 410,
+          "name": "expression"
+        },
+        {
+          "evidence": [],
+          "llr": null,
+          "name": "network",
+          "reason": "ambiguous_mapping: no exact STRING identifier match, so the gene leaves the network family (section 7)"
+        },
+        {
+          "evidence": [],
+          "llr": null,
+          "name": "organism",
+          "reason": "no ortholog of this gene in the ortholog table"
+        },
+        {
+          "evidence": [
+            {
+              "key": "phyloP100way",
+              "note": "display only: no calibration source is named for conservation tracks (section 4.5)",
+              "payload_sha256": "ba1fd944a62e9977fba9c7c298a1508bffa7fd974b7f5d772e2963134f6baf62",
+              "source": "UCSC",
+              "url": "https://api.genome.ucsc.edu/getData/track",
+              "value": 4.2,
+              "version": "hg38"
+            },
+            {
+              "key": "phastCons",
+              "note": "display only: no calibration source is named for conservation tracks (section 4.5)",
+              "payload_sha256": "e8bb89696980330ad1778b50ac824143bebe8619139f8034d8dba4c719e81d6e",
+              "source": "UCSC",
+              "url": "https://api.genome.ucsc.edu/getData/track",
+              "value": 0.98,
+              "version": "hg38"
+            }
+          ],
+          "llr": null,
+          "name": "variant_effect",
+          "reason": "no permitted splice predictor under operator_profile=commercial"
+        }
+      ],
+      "gene": "GENE_B",
+      "llr": null,
+      "llr_ci80": null,
+      "verdict": "unassessable"
+    },
+    {
+      "abstentions": [
+        {
+          "code": "IMPLAUSIBLE_WITHHELD",
+          "message": "The evidence for GENE_C points against a mechanism (likelihood ratio 0.41), but this stratum has 62 calibration cases and an implausible verdict needs 100 to carry an error guarantee. The evidence is shown, not counted.",
+          "resolves_with": [
+            {
+              "action": "more solved cases in stratum nervous_system",
+              "quantity": 38
+            }
+          ]
+        }
+      ],
+      "families": [
+        {
+          "bin": "E1",
+          "ci80": [
+            0.0,
+            0.0
+          ],
+          "evidence": [
+            {
+              "key": "expr_pctile",
+              "payload_sha256": "525fad0268ddcb73df7d3e4df26b81cf2c8c96bfd4931c6657c4fc97acf7300d",
+              "source": "HPA",
+              "url": "https://www.proteinatlas.org/ENSG_SYNTH_C",
+              "value": 15.0,
+              "version": "26.0"
+            },
+            {
+              "key": "absence_rule",
+              "note": "onset stage has no matching expression dataset: presence counts, absence never does",
+              "source": "S06_stage_rule",
+              "value": null,
+              "version": "section_4.1"
+            }
+          ],
+          "llr": 0.0,
+          "n_cal": 410,
+          "name": "expression"
+        },
+        {
+          "bin": "N1",
+          "ci80": [
+            -1.0,
+            0.2
+          ],
+          "evidence": [
+            {
+              "key": "degree_matched_z_vs_seed_genes",
+              "note": "seeds 5, matched null 20, channels: experiments and databases at 0.7",
+              "payload_sha256": "acc629550edf39f9570c4a0966c6a8f85c352bbae2410d61241d30a2d7fff9ea",
+              "source": "STRING",
+              "url": "https://string-db.org/api/json/network",
+              "value": -0.2,
+              "version": "12.0"
+            }
+          ],
+          "llr": -0.4,
+          "n_cal": 388,
+          "name": "network"
+        },
+        {
+          "bin": "O1",
+          "ci80": [
+            -1.1,
+            0.1
+          ],
+          "evidence": [
+            {
+              "key": "jaccard",
+              "note": "experimental annotations only: negated, orthology-inferred and multi-gene genotypes dropped; exact-term Jaccard, no ontology propagation",
+              "payload_sha256": "c9ada1ab4c7f99bdbc171795a6e1a382b7cd8d4c905acf43f098d667f8eb5d89",
+              "source": "Alliance",
+              "url": "https://www.alliancegenome.org/api/gene/MGI:SYNTH_C1/phenotypes",
+              "value": 0.0,
+              "version": "SYNTH-RELEASE-1"
+            },
+            {
+              "key": "n_species",
+              "source": "Alliance",
+              "value": 0,
+              "version": "SYNTH-RELEASE-1"
+            }
+          ],
+          "llr": -0.5,
+          "n_cal": 297,
+          "name": "organism"
+        },
+        {
+          "evidence": [],
+          "llr": null,
+          "name": "variant_effect",
+          "reason": "coding variant; no regulatory or splice module applies"
+        }
+      ],
+      "gene": "GENE_C",
+      "llr": -0.9,
+      "llr_ci80": [
+        -1.73,
+        -0.02
+      ],
+      "verdict": "unassessable"
+    }
+  ]
+}

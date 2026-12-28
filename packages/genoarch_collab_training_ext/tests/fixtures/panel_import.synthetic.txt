@@ -1,0 +1,7 @@
+SYNTHETIC, not a real person
+# SYNTHETIC panel for tests: invented symbols only
+hgnc_symbol
+SYNTHG3
+SYNTHG1
+SYNTHG2
+SYNTHG1

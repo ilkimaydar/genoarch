@@ -25,6 +25,7 @@ RUN pip install --no-cache-dir --require-hashes --no-deps -r requirements.lock
 COPY core ./core
 COPY api ./api
 COPY web ./web
+RUN sed -i 's|<head>|<head>\n<meta name="genoarch-server" content="detect">|' web/index.html
 RUN useradd --create-home --uid 1000 genoarch
 USER genoarch
 

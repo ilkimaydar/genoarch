@@ -1,0 +1,164 @@
+{
+  "$defs": {
+    "MethylCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "gene_symbol": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$",
+          "title": "Gene Symbol",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "mechanism": {
+          "enum": [
+            "LoF_NMD",
+            "LoF_other",
+            "splice",
+            "dosage",
+            "GoF_DN",
+            "unknown"
+          ],
+          "title": "Mechanism",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "gene_symbol",
+        "mechanism"
+      ],
+      "title": "MethylCandidate",
+      "type": "object"
+    },
+    "MethylRow": {
+      "additionalProperties": false,
+      "description": "SB6 section 2 `MethylRow`: one per signature the researcher's classifier ran; no beta values, no reads. `score` is shown, never used.",
+      "properties": {
+        "call": {
+          "enum": [
+            "match",
+            "no_match",
+            "inconclusive"
+          ],
+          "title": "Call",
+          "type": "string"
+        },
+        "classifier": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Classifier",
+          "type": "string"
+        },
+        "n_reference_controls": {
+          "minimum": 0,
+          "title": "N Reference Controls",
+          "type": "integer"
+        },
+        "platform": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Platform",
+          "type": "string"
+        },
+        "qc_pass": {
+          "title": "Qc Pass",
+          "type": "boolean"
+        },
+        "reference_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Id"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "sex_concordant": {
+          "title": "Sex Concordant",
+          "type": "boolean"
+        },
+        "signature_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+          "title": "Signature Id",
+          "type": "string"
+        },
+        "tissue": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+ -]{0,63}$",
+          "title": "Tissue",
+          "type": "string"
+        }
+      },
+      "required": [
+        "signature_id",
+        "classifier",
+        "platform",
+        "tissue",
+        "call",
+        "n_reference_controls",
+        "qc_pass",
+        "sex_concordant"
+      ],
+      "title": "MethylRow",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "assay_date": {
+      "format": "date",
+      "title": "Assay Date",
+      "type": "string"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/MethylCandidate"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "case_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "knowledge_asof": {
+      "format": "date",
+      "title": "Knowledge Asof",
+      "type": "string"
+    },
+    "rows": {
+      "items": {
+        "$ref": "#/$defs/MethylRow"
+      },
+      "title": "Rows",
+      "type": "array"
+    }
+  },
+  "required": [
+    "case_id",
+    "knowledge_asof",
+    "assay_date",
+    "candidates",
+    "rows"
+  ],
+  "title": "Methylation7dCase",
+  "type": "object"
+}

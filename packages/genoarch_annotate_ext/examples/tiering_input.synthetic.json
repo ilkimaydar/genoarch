@@ -1,0 +1,473 @@
+{
+  "case": {
+    "case_id": "SYN-0003",
+    "coverage": {
+      "SYN-HGNC:0007": "assessed_with_gaps"
+    },
+    "label": "SYNTHETIC: every sequence, accession, gene, panel and case is invented; no real person, sample, accession or file is used.",
+    "models": {
+      "ad_inherited": [
+        {
+          "gene": "SYNGENE1",
+          "variants": [
+            "91-100-G-A"
+          ]
+        }
+      ],
+      "ar_comp_het": [
+        {
+          "gene": "SYNGENE4",
+          "phase": "unknown",
+          "variants": [
+            "91-120-T-C",
+            "91-125-A-G"
+          ]
+        }
+      ],
+      "ar_hom": [],
+      "de_novo": [
+        {
+          "gene": "SYNGENE2",
+          "variants": [
+            "92-160-T-C"
+          ]
+        }
+      ],
+      "mt": [],
+      "xl": []
+    },
+    "s01_genes": [
+      {
+        "hgnc_id": "SYN-HGNC:0001",
+        "rank": 1
+      },
+      {
+        "hgnc_id": "SYN-HGNC:0002",
+        "rank": 2
+      },
+      {
+        "hgnc_id": "SYN-HGNC:0003",
+        "rank": 3
+      },
+      {
+        "hgnc_id": "SYN-HGNC:0005",
+        "rank": 4
+      },
+      {
+        "hgnc_id": "SYN-HGNC:0006",
+        "rank": 5
+      }
+    ],
+    "shortlist": [
+      {
+        "id": "91-100-G-A",
+        "vep": {
+          "consequence": "stop_gained",
+          "gene": "SYNGENE1",
+          "impact": "HIGH"
+        }
+      },
+      {
+        "id": "91-110-C-T",
+        "vep": {
+          "consequence": "missense_variant",
+          "gene": "SYNGENE1",
+          "impact": "MODERATE"
+        }
+      },
+      {
+        "id": "92-160-T-C",
+        "vep": {
+          "consequence": "missense_variant",
+          "gene": "SYNGENE2",
+          "impact": "MODERATE"
+        }
+      },
+      {
+        "id": "92-120-A-G",
+        "vep": {
+          "consequence": "synonymous_variant",
+          "gene": "SYNGENE2",
+          "impact": "LOW"
+        }
+      },
+      {
+        "id": "91-150-C-T",
+        "vep": {
+          "consequence": "stop_gained",
+          "gene": "SYNGENE3",
+          "impact": "HIGH"
+        }
+      },
+      {
+        "id": "91-170-G-T",
+        "vep": {
+          "consequence": "frameshift_variant",
+          "gene": "SYNGENE5",
+          "impact": "HIGH"
+        }
+      },
+      {
+        "id": "92-100-C-G",
+        "vep": {
+          "consequence": "missense_variant",
+          "gene": "SYNGENE6",
+          "impact": "MODERATE"
+        }
+      },
+      {
+        "id": "92-60-A-C",
+        "vep": {
+          "consequence": "intergenic_variant",
+          "gene": null,
+          "impact": "MODIFIER"
+        }
+      },
+      {
+        "id": "91-120-T-C",
+        "vep": {
+          "consequence": "missense_variant",
+          "gene": "SYNGENE4",
+          "impact": "MODERATE"
+        }
+      },
+      {
+        "id": "91-125-A-G",
+        "vep": {
+          "consequence": "missense_variant",
+          "gene": "SYNGENE4",
+          "impact": "MODERATE"
+        }
+      }
+    ],
+    "synthetic": true
+  },
+  "chosen": [
+    "SYN-PA-100",
+    "SYN-GC-0001"
+  ],
+  "genes": [
+    {
+      "hgnc_id": "SYN-HGNC:0001",
+      "symbol": "SYNGENE1"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0002",
+      "symbol": "SYNGENE2"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0003",
+      "symbol": "SYNGENE3"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0004",
+      "symbol": "SYNGENE4"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0005",
+      "symbol": "SYNGENE5"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0006",
+      "symbol": "SYNGENE6"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0007",
+      "symbol": "SYNGENE7"
+    },
+    {
+      "hgnc_id": "SYN-HGNC:0008",
+      "symbol": "SYNGENE8"
+    }
+  ],
+  "label": "SYNTHETIC. Invented panels, genes and case; the later snapshots differ in one panel version.",
+  "run_utc": "2026-12-25T00:00:00Z",
+  "settings": {
+    "min_entry_class": "high"
+  },
+  "snapshots": [
+    {
+      "content_sha256": "01508f001e91a602b5d9361851b5ba6cbfd14e151385db97926131ec83f1d49a",
+      "entries": [
+        {
+          "hgnc_id": "SYN-HGNC:0001",
+          "moi": "monoallelic_not_imprinted",
+          "source_term": "SYN_GREEN",
+          "symbol": "SYNGENE1"
+        },
+        {
+          "hgnc_id": "SYN-HGNC:0002",
+          "moi": "biallelic",
+          "source_term": "SYN_GREEN",
+          "symbol": "SYNGENE2"
+        },
+        {
+          "hgnc_id": "SYN-HGNC:0003",
+          "moi": "monoallelic",
+          "source_term": "SYN_AMBER",
+          "symbol": "SYNGENE3"
+        },
+        {
+          "hgnc_id": "SYN-HGNC:0004",
+          "moi": "biallelic",
+          "source_term": "SYN_RED",
+          "symbol": "SYNGENE4"
+        },
+        {
+          "hgnc_id": "SYN-HGNC:0006",
+          "moi": "unknown",
+          "source_term": "SYN_NEW",
+          "symbol": "SYNGENE6"
+        },
+        {
+          "hgnc_id": "SYN-HGNC:0007",
+          "moi": "biallelic",
+          "source_term": "SYN_GREEN",
+          "symbol": "SYNGENE7"
+        },
+        {
+          "hgnc_id": "SYN-HGNC:0008",
+          "moi": "xlinked_monoallelic",
+          "source_term": "SYN_GREEN",
+          "symbol": "SYNGENE8"
+        }
+      ],
+      "export": "hash_only",
+      "history": "none",
+      "kind": "gene_panel",
+      "licence_class": "U",
+      "n": 1,
+      "panel_id": "SYN-PA-100",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "source": "panelapp_like",
+      "source_version": "2.3",
+      "term_map": {
+        "SYN_AMBER": "moderate",
+        "SYN_GREEN": "high",
+        "SYN_RED": "low"
+      },
+      "terms_recorded": true,
+      "version_created": "2026-10-01T00:00:00Z"
+    },
+    {
+      "content_sha256": "2911a28a9dae06ce34088f9ad632011165adaafd646cd27ddf52f05916209d30",
+      "entries": [
+        {
+          "entry_class": "high",
+          "hgnc_id": "SYN-HGNC:0001",
+          "moi": "monoallelic",
+          "source_term": "OK:Strong",
+          "symbol": "SYNGENE1"
+        },
+        {
+          "entry_class": "low",
+          "hgnc_id": "SYN-HGNC:0002",
+          "moi": "biallelic",
+          "source_term": "LIMITED_OR_BELOW:Limited",
+          "symbol": "SYNGENE2"
+        },
+        {
+          "entry_class": "high",
+          "hgnc_id": "SYN-HGNC:0003",
+          "moi": "monoallelic",
+          "source_term": "OK:Strong",
+          "symbol": "SYNGENE3"
+        },
+        {
+          "entry_class": "not_evaluated",
+          "hgnc_id": "SYN-HGNC:0005",
+          "moi": "monoallelic",
+          "source_term": "CONFLICT:Limited",
+          "symbol": "SYNGENE5"
+        },
+        {
+          "entry_class": "moderate",
+          "hgnc_id": "SYN-HGNC:0006",
+          "moi": "monoallelic",
+          "source_term": "OK:Moderate",
+          "symbol": "SYNGENE6"
+        }
+      ],
+      "export": "attribution",
+      "history": "snapshot_from_now",
+      "kind": "gene_panel",
+      "licence_class": "A",
+      "n": 1,
+      "panel_id": "SYN-GC-0001",
+      "pinned_at": "2026-12-23",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "source": "gencc_via_4c",
+      "source_version": "2026-12-23",
+      "term_map": {},
+      "terms_recorded": true
+    },
+    {
+      "content_sha256": "08d76ff8f44b0077c2a90ea35c558f7fa0378768028dd8dda3f636b4c3428abb",
+      "created": "2026-06-01",
+      "entries": [
+        {
+          "hgnc_symbol": "SYNGENE5"
+        },
+        {
+          "hgnc_symbol": "SYNGENE8"
+        }
+      ],
+      "export": "private",
+      "history": "user_versioned",
+      "kind": "gene_panel",
+      "licence_class": "lab",
+      "n": 1,
+      "panel_id": "SYN-USER-1",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "source": "user",
+      "source_version": "1",
+      "term_map": {
+        "user_listed": "high"
+      },
+      "terms_recorded": true
+    }
+  ],
+  "snapshots_later": [
+    {
+      "content_sha256": "01508f001e91a602b5d9361851b5ba6cbfd14e151385db97926131ec83f1d49a",
+      "entries": [
+        {
+          "hgnc_id": "SYN-HGNC:0001",
+          "moi": "monoallelic_not_imprinted",
+          "source_term": "SYN_GREEN",
+          "symbol": "SYNGENE1"
+        },
+        {
+          "hgnc_id": "SYN-HGNC:0002",
+          "moi": "biallelic",
+          "source_term": "SYN_GREEN",
+          "symbol": "SYNGENE2"
+        },
+        {
+          "hgnc_id": "SYN-HGNC:0003",
+          "moi": "monoallelic",
+          "source_term": "SYN_AMBER",
+          "symbol": "SYNGENE3"
+        },
+        {
+          "hgnc_id": "SYN-HGNC:0004",
+          "moi": "biallelic",
+          "source_term": "SYN_RED",
+          "symbol": "SYNGENE4"
+        },
+        {
+          "hgnc_id": "SYN-HGNC:0006",
+          "moi": "unknown",
+          "source_term": "SYN_NEW",
+          "symbol": "SYNGENE6"
+        },
+        {
+          "hgnc_id": "SYN-HGNC:0007",
+          "moi": "biallelic",
+          "source_term": "SYN_GREEN",
+          "symbol": "SYNGENE7"
+        },
+        {
+          "hgnc_id": "SYN-HGNC:0008",
+          "moi": "xlinked_monoallelic",
+          "source_term": "SYN_GREEN",
+          "symbol": "SYNGENE8"
+        }
+      ],
+      "export": "hash_only",
+      "history": "none",
+      "kind": "gene_panel",
+      "licence_class": "U",
+      "n": 1,
+      "panel_id": "SYN-PA-100",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "source": "panelapp_like",
+      "source_version": "2.4",
+      "term_map": {
+        "SYN_AMBER": "moderate",
+        "SYN_GREEN": "high",
+        "SYN_RED": "low"
+      },
+      "terms_recorded": true,
+      "version_created": "2026-10-01T00:00:00Z"
+    },
+    {
+      "content_sha256": "2911a28a9dae06ce34088f9ad632011165adaafd646cd27ddf52f05916209d30",
+      "entries": [
+        {
+          "entry_class": "high",
+          "hgnc_id": "SYN-HGNC:0001",
+          "moi": "monoallelic",
+          "source_term": "OK:Strong",
+          "symbol": "SYNGENE1"
+        },
+        {
+          "entry_class": "low",
+          "hgnc_id": "SYN-HGNC:0002",
+          "moi": "biallelic",
+          "source_term": "LIMITED_OR_BELOW:Limited",
+          "symbol": "SYNGENE2"
+        },
+        {
+          "entry_class": "high",
+          "hgnc_id": "SYN-HGNC:0003",
+          "moi": "monoallelic",
+          "source_term": "OK:Strong",
+          "symbol": "SYNGENE3"
+        },
+        {
+          "entry_class": "not_evaluated",
+          "hgnc_id": "SYN-HGNC:0005",
+          "moi": "monoallelic",
+          "source_term": "CONFLICT:Limited",
+          "symbol": "SYNGENE5"
+        },
+        {
+          "entry_class": "moderate",
+          "hgnc_id": "SYN-HGNC:0006",
+          "moi": "monoallelic",
+          "source_term": "OK:Moderate",
+          "symbol": "SYNGENE6"
+        }
+      ],
+      "export": "attribution",
+      "history": "snapshot_from_now",
+      "kind": "gene_panel",
+      "licence_class": "A",
+      "n": 1,
+      "panel_id": "SYN-GC-0001",
+      "pinned_at": "2026-12-23",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "source": "gencc_via_4c",
+      "source_version": "2026-12-23",
+      "term_map": {},
+      "terms_recorded": true
+    },
+    {
+      "content_sha256": "08d76ff8f44b0077c2a90ea35c558f7fa0378768028dd8dda3f636b4c3428abb",
+      "created": "2026-06-01",
+      "entries": [
+        {
+          "hgnc_symbol": "SYNGENE5"
+        },
+        {
+          "hgnc_symbol": "SYNGENE8"
+        }
+      ],
+      "export": "private",
+      "history": "user_versioned",
+      "kind": "gene_panel",
+      "licence_class": "lab",
+      "n": 1,
+      "panel_id": "SYN-USER-1",
+      "retrieved_utc": "2026-12-23T00:00:00Z",
+      "source": "user",
+      "source_version": "1",
+      "term_map": {
+        "user_listed": "high"
+      },
+      "terms_recorded": true
+    }
+  ],
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

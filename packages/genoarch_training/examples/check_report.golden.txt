@@ -1,0 +1,7 @@
+PASS SYNTH-0001 phenotype_rank (digest identical)
+MISMATCH SYNTH-0002 phenotype_rank (digest differs; 3 of 25 field rules fail)
+  top5[0].id exact: value differs; expected "ORPHA:100", actual "OMIM:617425"
+  top5[0].posterior abs_tol: outside the tolerance; expected 0.2688, actual 0.2788
+  top5[1].id exact: value differs; expected "OMIM:617425", actual "ORPHA:100"
+PASS_WITHIN_TOLERANCE SYNTH-0003 phenotype_rank (digest differs; all 25 field rules pass)
+SUMMARY 1 pass, 1 pass within tolerance, 1 mismatch, 0 not run

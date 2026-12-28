@@ -1,0 +1,80 @@
+{
+  "_label": "ENGINE OUTPUT on the SYNTHETIC case SYNTH-0002 (not a person). Stored as the expectation for tutorial replay. Values are rounded; the engine lists its top 20 diseases. Research use only.",
+  "case_id": "SYNTH-0002",
+  "spec_hash": "sha256:b7f014209f681ece6e8696e30e1a9a49e06e1ea9cf91712c61af6618c0bda449",
+  "engine": "genoarch-engine 0.1.0",
+  "index": {
+    "hpo_release": "2026-09-01",
+    "annotation_release": "2026-09-02"
+  },
+  "settings": {
+    "mode": "blended",
+    "universe": "all",
+    "alpha": 0.05,
+    "null_samples": 100,
+    "calibrated": true
+  },
+  "top5": [
+    {
+      "rank": 1,
+      "id": "ORPHA:100",
+      "name": "Ataxia-telangiectasia",
+      "posterior": 0.2688
+    },
+    {
+      "rank": 2,
+      "id": "OMIM:617425",
+      "name": "Immunoskeletal dysplasia with neurodevelopmental abnormalities",
+      "posterior": 0.0459
+    },
+    {
+      "rank": 3,
+      "id": "OMIM:601457",
+      "name": "Severe combined immunodeficiency, autosomal recessive, T cell-negative, B cell-negative, NK cell-positive",
+      "posterior": 0.0375
+    },
+    {
+      "rank": 4,
+      "id": "OMIM:607944",
+      "name": "Spondyloenchondrodysplasia with immune dysregulation",
+      "posterior": 0.037
+    },
+    {
+      "rank": 5,
+      "id": "OMIM:615688",
+      "name": "Vasculitis, autoinflammation, immunodeficiency, and hematologic defects syndrome",
+      "posterior": 0.0321
+    }
+  ],
+  "source_disease_ranks_same_name_ids": {
+    "ORPHA:100": 1,
+    "OMIM:208900": 19
+  },
+  "uncertainty": {
+    "top1_posterior": 0.2688,
+    "top1_margin": 0.2229,
+    "open_world": {
+      "p_value": 0.0099,
+      "alpha": 0.05,
+      "samples": 100,
+      "abstain": false
+    }
+  },
+  "next_phenotypes_top3": [
+    {
+      "id": "HP:0002167",
+      "name": "Abnormal speech pattern",
+      "eig_bits": 0.643
+    },
+    {
+      "id": "HP:0002910",
+      "name": "Elevated circulating hepatic transaminase concentration",
+      "eig_bits": 0.624
+    },
+    {
+      "id": "HP:0000486",
+      "name": "Strabismus",
+      "eig_bits": 0.608
+    }
+  ]
+}

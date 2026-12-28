@@ -1,0 +1,247 @@
+{
+  "abstentions": [
+    {
+      "action_texts": [
+        [
+          "add_parents_or_a_trio",
+          "add parents or a trio"
+        ]
+      ],
+      "actions": [
+        "add_parents_or_a_trio"
+      ],
+      "code": "NO_PEDIGREE",
+      "detail": "No pedigree was supplied, so no inheritance model can be tested.",
+      "notes": [],
+      "reason": "no_evidence_found",
+      "reason_origin": "DEFAULT_ASSUMED TH13 (UNVERIFIED)",
+      "stage": "S03"
+    },
+    {
+      "action_texts": [
+        [
+          "junction_resolving_assay",
+          "junction-resolving assay or a caller with a tighter CIPOS"
+        ],
+        [
+          "narrow_breakpoint_interval",
+          "narrow the breakpoint interval (now at most +-5000 bp) until one class holds at every corner"
+        ]
+      ],
+      "actions": [
+        "junction_resolving_assay",
+        "narrow_breakpoint_interval"
+      ],
+      "code": "TIER_UNSTABLE",
+      "detail": "The class changes within this call's breakpoint uncertainty (VUS, LP), so no single class was issued. Points range from 0.30 to 0.90. [event sv-5-2000000-2090000-DEL]",
+      "notes": [
+        "EVENT_CARRIED_IN_DETAIL"
+      ],
+      "reason": "below_threshold",
+      "reason_origin": "stated by the stage",
+      "stage": "S20"
+    },
+    {
+      "action_texts": [
+        [
+          "long_read_or_optical_mapping",
+          "long-read or optical mapping"
+        ]
+      ],
+      "actions": [
+        "long_read_or_optical_mapping"
+      ],
+      "code": "COMPLEX_REARRANGEMENT",
+      "detail": "This is a balanced or complex rearrangement. The 2020 CNV standard scores copy-number loss and gain only, so no class was issued; gene overlap is listed. [event sv-3-3000000-3215000-INV]",
+      "notes": [
+        "EVENT_CARRIED_IN_DETAIL"
+      ],
+      "reason": "input_out_of_domain",
+      "reason_origin": "stated by the stage",
+      "stage": "S20"
+    }
+  ],
+  "build": {
+    "supported": true,
+    "word": "GRCh38"
+  },
+  "case_id": "case_vqctfcgtllnmjbyu",
+  "members": {
+    "ped_rows": [
+      {
+        "FID": "FAM1",
+        "IID": "F",
+        "MAT": "0",
+        "PAT": "0",
+        "PHENO": "1",
+        "SEX": "1"
+      },
+      {
+        "FID": "FAM1",
+        "IID": "M",
+        "MAT": "0",
+        "PAT": "0",
+        "PHENO": "1",
+        "SEX": "2"
+      },
+      {
+        "FID": "FAM1",
+        "IID": "P",
+        "MAT": "M",
+        "PAT": "F",
+        "PHENO": "2",
+        "SEX": "2"
+      }
+    ],
+    "sample_to_member": {
+      "S1": "P",
+      "S2": "F",
+      "S3": "M"
+    },
+    "unmapped": []
+  },
+  "permits": {
+    "default_assumed": [
+      "DEFAULT_ASSUMED TH17 (UNVERIFIED)"
+    ],
+    "dropped_families": [
+      [
+        "mt",
+        "mito"
+      ]
+    ],
+    "notes": []
+  },
+  "s01_universe": "all",
+  "s03_ancestry": {
+    "source": "unknown",
+    "weights": {}
+  },
+  "s04": {
+    "criteria": {
+      "2-200000200-G-A": [
+        "BS1"
+      ],
+      "3-300000300-T-C": [
+        "PM2"
+      ],
+      "3-300000900-G-A": [
+        "PM2"
+      ],
+      "7-100000100-C-T": []
+    },
+    "default_assumed": [
+      "DEFAULT_ASSUMED TH18 (UNVERIFIED)"
+    ],
+    "flags": {
+      "2-200000200-G-A": {
+        "ba1_candidate": false,
+        "bs1_candidate": true,
+        "pm2_eligible": false,
+        "state": "COMMON"
+      },
+      "3-300000300-T-C": {
+        "ba1_candidate": false,
+        "bs1_candidate": false,
+        "pm2_eligible": true,
+        "state": "RARE_RESOLVED"
+      },
+      "3-300000900-G-A": {
+        "ba1_candidate": false,
+        "bs1_candidate": false,
+        "pm2_eligible": true,
+        "state": "RARE_RESOLVED"
+      },
+      "7-100000100-C-T": {
+        "ba1_candidate": false,
+        "bs1_candidate": false,
+        "pm2_eligible": false,
+        "state": "UNRESOLVED_ANCESTRY"
+      }
+    },
+    "notes": [
+      "COMMON_VARIANT_KEPT_FOR_S04"
+    ],
+    "withheld": []
+  },
+  "s05": {
+    "gene_moi": {
+      "GENE_A": [
+        "AD"
+      ],
+      "GENE_C": [
+        "AR"
+      ]
+    },
+    "held_models": [
+      [
+        "de_novo",
+        "MODEL_ENTRY_HELD"
+      ]
+    ],
+    "held_variants": [
+      [
+        "7-100000100-C-T",
+        "P_BAYES_MISSING"
+      ]
+    ],
+    "notes": [
+      "VUS_GAIN_UNIT_DIFFERS"
+    ],
+    "variants": [
+      {
+        "freq_state": "COMMON",
+        "id": "2-200000200-G-A",
+        "p_bayes": 0.0059,
+        "tier": null
+      },
+      {
+        "freq_state": "RARE_RESOLVED",
+        "id": "3-300000300-T-C",
+        "p_bayes": 0.1877,
+        "tier": "VUS"
+      },
+      {
+        "freq_state": "RARE_RESOLVED",
+        "id": "3-300000900-G-A",
+        "p_bayes": 0.1877,
+        "tier": "VUS"
+      }
+    ]
+  },
+  "s05_id_gate": {
+    "accepted": [
+      "2-200000200-G-A",
+      "3-300000300-T-C",
+      "3-300000900-G-A",
+      "7-100000100-C-T"
+    ],
+    "held": [
+      [
+        "MT-100-A-G",
+        "S05_PATTERN_REFUSES_MT"
+      ]
+    ]
+  },
+  "s16_evidence": {
+    "default_assumed": [
+      "DEFAULT_ASSUMED D-S16-4 (UNVERIFIED)"
+    ],
+    "item": {
+      "as_of": "2026-12-25",
+      "asserted_by_ref": "rev_syn1",
+      "citation": "pmid:1234567",
+      "code": "PP1",
+      "origin": "person",
+      "strength": "moderate",
+      "variant": "3-300000300-T-C"
+    },
+    "notes": [
+      "HUMAN_CONFIRMATION_REQUIRED",
+      "POINTS_NOT_FORWARDED",
+      "PP4_COUPLED_NOT_FORWARDED",
+      "RULESET_NOT_FORWARDED"
+    ]
+  },
+  "synthetic_notice": "SYNTHETIC, not a real person"
+}

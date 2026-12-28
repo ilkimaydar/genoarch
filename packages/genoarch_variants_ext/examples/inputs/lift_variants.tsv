@@ -1,0 +1,8 @@
+SYNTHETIC, not a real person
+contig	pos	ref	alt
+chrSYN1	10	A	C
+chrSYN1	20	A	G
+chrSYN1	43	A	C
+chrSYN2	5	C	A
+chrSYN2	6	G	A
+chrM	5	A	C

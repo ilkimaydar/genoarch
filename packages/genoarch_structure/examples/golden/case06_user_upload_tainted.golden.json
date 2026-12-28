@@ -1,0 +1,125 @@
+{
+  "output": {
+    "gate": {
+      "answered": true,
+      "detail_code": null,
+      "message": null,
+      "next_evidence": [],
+      "reason": null,
+      "stopped_at": null
+    },
+    "provenance": {
+      "afdb_model_created": null,
+      "afdb_version": null,
+      "asof_exact": true,
+      "contamination_flags": [
+        "detectors_not_run"
+      ],
+      "knowledge_asof": "2026-06-30",
+      "licence_class": "D",
+      "pdb_snapshot": "2026-06-24",
+      "predictor": null,
+      "predictor_rev": null,
+      "predictor_training_cutoff": null,
+      "sifts_snapshot": "2026-06-24",
+      "uniprot_seq_sha256": "da41d5f071dbe94963bd0b9b67929803428a041b6e12d88f37e67b9e3dd2b2de",
+      "use_restrictions": [
+        "no_docking_screening"
+      ]
+    },
+    "sites": [
+      {
+        "basis": "uniprot_curated",
+        "calibration_id": null,
+        "contains_query": [
+          30
+        ],
+        "detectors": {},
+        "ligands_seen": [],
+        "p_site": null,
+        "p_site_lower": null,
+        "rank": 1,
+        "residues": [
+          28,
+          30,
+          31
+        ]
+      }
+    ],
+    "structure": {
+      "confidence": {
+        "calibration_id": "SYN-CAL-PLDDT-0",
+        "estimand": "p_local_lddt_ge_tau",
+        "flags": [
+          "short_sequence",
+          "no_ligands_modelled"
+        ],
+        "p": 0.96,
+        "p_lower": 0.94,
+        "tau": 0.7
+      },
+      "entry_id": "user_upload:upload-0001",
+      "method": "user-supplied structure",
+      "observed_fraction": null,
+      "rejected": [
+        "no PDB entry maps residue 30 with coordinates (SIFTS lists none)"
+      ],
+      "released": null,
+      "residues": [
+        {
+          "in_site_ranks": [
+            1
+          ],
+          "model_aa": "E",
+          "observed": null,
+          "plddt": 95.0,
+          "position": 30,
+          "ref_aa": "E",
+          "ref_matches": true
+        }
+      ],
+      "resolution_A": null,
+      "source": "user_upload",
+      "tier": "U",
+      "uniprot_range": [
+        1,
+        60
+      ]
+    }
+  },
+  "trace": {
+    "c1": [
+      {
+        "band": "very_high",
+        "p": 0.96,
+        "p_lower": 0.94,
+        "position": 30,
+        "window_end": 36,
+        "window_plddt": 95.0,
+        "window_size": 13,
+        "window_start": 24
+      }
+    ],
+    "calibrators": [
+      "SYN-CAL-PLDDT-0"
+    ],
+    "notes": [
+      "no pocket records were supplied: the detectors did not run, so detector sites are unresolved (never read this as no site)"
+    ],
+    "ranked": [
+      {
+        "entry_id": "user_upload:upload-0001",
+        "notes": [],
+        "tier": "U"
+      }
+    ],
+    "rejected": [
+      "no PDB entry maps residue 30 with coordinates (SIFTS lists none)"
+    ],
+    "residues_of_interest": [
+      30
+    ],
+    "spec": "S10 - Structure and binding site (draft-spec-v0.1)",
+    "subject": "SYNG6 p.Glu30Lys"
+  }
+}

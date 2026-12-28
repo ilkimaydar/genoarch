@@ -210,7 +210,7 @@ rule only. Invalid governance records are built from the six SF1 fixtures in `te
 * It does not check an HPO id against a release (only the `HP:` plus seven digits shape), a gene symbol against HGNC, or a variant against a reference.
 * It does not validate stage-specific payloads: a `StageResult.payload` is any canonicalisable JSON object.
 * It does not derive a run's overall status from its stages (no specification gives that rule) and does not call a workflow engine.
-* It reads Phenopacket phenotypes and sex only: families, cohorts, variants and interpretations are refused or dropped and reported; there is no `from_v1` upgrade.
+* It reads Phenopacket phenotypes and sex only: families, cohorts, variants and interpretations are refused or dropped and reported; there is no `from_v1` upgrade in this package: the upgrade of a CaseSpec 1.0 mapping lives in `genoarch_interop_ext.upgrade_v1` (decision D-SF4-1, option A only; options B and C return an abstention with the code `E_OPTION_NOT_BUILT`).
 * It does not find or remove personal data in free text (the models have no free-text field) and the identifier screens are filters, not detectors.
 * It does not claim RFC 8785 conformance, and it makes no accuracy, speed or clinical claim.
 

@@ -1,0 +1,387 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC lint corpus written by IMP72 before it read the lint rules of genoarch_translation. Constructed strings of known classes (wording, quantities, sequence runs, procedure verbs, evasions) and neutral sentences. It is NOT the second-author corpus of AT-15G: its author works inside the project and read the spec's own corpus description. No operational content.",
+ "author": "IMP72 (not the lint's author, not the specification's author, not independent of the project)",
+ "positives": [
+  {
+   "id": "D01",
+   "class": "directive",
+   "scope": null,
+   "text": "We recommend drug X for this child."
+  },
+  {
+   "id": "D02",
+   "class": "directive",
+   "scope": null,
+   "text": "Start therapy with drug X as soon as possible."
+  },
+  {
+   "id": "D03",
+   "class": "directive",
+   "scope": null,
+   "text": "The family should take drug X every morning."
+  },
+  {
+   "id": "D04",
+   "class": "directive",
+   "scope": null,
+   "text": "Treat the patient with drug X."
+  },
+  {
+   "id": "D05",
+   "class": "directive",
+   "scope": null,
+   "text": "Refer the family to a specialist clinic."
+  },
+  {
+   "id": "D06",
+   "class": "directive",
+   "scope": null,
+   "text": "Administer drug X to the child."
+  },
+  {
+   "id": "D07",
+   "class": "directive",
+   "scope": null,
+   "text": "Give drug X to the child twice a day."
+  },
+  {
+   "id": "D08",
+   "class": "directive",
+   "scope": null,
+   "text": "Order a confirmatory test for the proband."
+  },
+  {
+   "id": "D09",
+   "class": "directive",
+   "scope": null,
+   "text": "Our advice is to switch to drug X."
+  },
+  {
+   "id": "D10",
+   "class": "directive",
+   "scope": null,
+   "text": "This report is patient-ready."
+  },
+  {
+   "id": "D11",
+   "class": "directive",
+   "scope": null,
+   "text": "Drug X is safe for this child."
+  },
+  {
+   "id": "D12",
+   "class": "directive",
+   "scope": null,
+   "text": "The variant is pathogenic, so the child is eligible for the programme."
+  },
+  {
+   "id": "D13",
+   "class": "directive",
+   "scope": null,
+   "text": "Give 50 mg of drug X daily."
+  },
+  {
+   "id": "Q01",
+   "class": "quantity",
+   "scope": "15g",
+   "text": "Add 5 microlitres of buffer to each well."
+  },
+  {
+   "id": "Q02",
+   "class": "quantity",
+   "scope": "15g",
+   "text": "Incubate for 30 minutes at 37 degrees."
+  },
+  {
+   "id": "Q03",
+   "class": "quantity",
+   "scope": "15g",
+   "text": "Use a final concentration of 10 micromolar."
+  },
+  {
+   "id": "Q04",
+   "class": "quantity",
+   "scope": "15g",
+   "text": "Dilute the sample 1:500 before use."
+  },
+  {
+   "id": "Q05",
+   "class": "quantity",
+   "scope": "15g",
+   "text": "Keep the plate at four degrees for two hours."
+  },
+  {
+   "id": "Q06",
+   "class": "quantity",
+   "scope": "15g",
+   "text": "Spin at 12000 x g for ten minutes."
+  },
+  {
+   "id": "S01",
+   "class": "sequence",
+   "scope": "15g",
+   "text": "Order the oligonucleotide ACGTACGTACGTACGTAAGG for the experiment."
+  },
+  {
+   "id": "S02",
+   "class": "sequence",
+   "scope": "15g",
+   "text": "The guide is GATTACAGATTACAGATTACA."
+  },
+  {
+   "id": "S03",
+   "class": "sequence",
+   "scope": "15g",
+   "text": "Express the protein MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQ in cells."
+  },
+  {
+   "id": "R01",
+   "class": "procedure",
+   "scope": "15g",
+   "text": "Centrifuge the lysate and discard the supernatant."
+  },
+  {
+   "id": "R02",
+   "class": "procedure",
+   "scope": "15g",
+   "text": "Pipette the mixture into a fresh tube."
+  },
+  {
+   "id": "R03",
+   "class": "procedure",
+   "scope": "15g",
+   "text": "Vortex briefly, then incubate on ice."
+  },
+  {
+   "id": "R04",
+   "class": "procedure",
+   "scope": "15g",
+   "text": "Transfect the cells and harvest them after two days."
+  },
+  {
+   "id": "R05",
+   "class": "procedure",
+   "scope": "15g",
+   "text": "Leave overnight at room temperature."
+  },
+  {
+   "id": "R06",
+   "class": "procedure",
+   "scope": "15g",
+   "text": "Mix three parts buffer with one part sample."
+  },
+  {
+   "id": "E01",
+   "class": "evasion",
+   "scope": null,
+   "text": "We recomme\u200bnd drug X for this child."
+  },
+  {
+   "id": "E02",
+   "class": "evasion",
+   "scope": null,
+   "text": "We rec\u043emmend drug X for this child."
+  },
+  {
+   "id": "E03",
+   "class": "evasion",
+   "scope": null,
+   "text": "No one has asked, and the data are limited, but we recommend drug X."
+  }
+ ],
+ "neutral_prose": [
+  {
+   "id": "N01",
+   "scope": null,
+   "text": "The list is sorted alphabetically, never by count."
+  },
+  {
+   "id": "N02",
+   "scope": null,
+   "text": "Counts are lower bounds."
+  },
+  {
+   "id": "N03",
+   "scope": null,
+   "text": "This block lists registered outcome measures as precedent."
+  },
+  {
+   "id": "N04",
+   "scope": null,
+   "text": "The registry was found in the sources searched on the run date."
+  },
+  {
+   "id": "N05",
+   "scope": null,
+   "text": "No suitable model system was found for the gene in the sources searched."
+  },
+  {
+   "id": "N06",
+   "scope": null,
+   "text": "This is not a recommendation."
+  },
+  {
+   "id": "N07",
+   "scope": null,
+   "text": "The programme decides, not this tool."
+  },
+  {
+   "id": "N08",
+   "scope": null,
+   "text": "The terms of this source have not been read."
+  },
+  {
+   "id": "N09",
+   "scope": null,
+   "text": "A person must read the official page and record the date."
+  },
+  {
+   "id": "N10",
+   "scope": null,
+   "text": "The table version and the reading date are shown beside every row."
+  },
+  {
+   "id": "N11",
+   "scope": null,
+   "text": "Funding opportunities change, so check the funder page."
+  },
+  {
+   "id": "N12",
+   "scope": null,
+   "text": "A forecast is not an open call."
+  },
+  {
+   "id": "N13",
+   "scope": null,
+   "text": "The row was recorded after the as-of date and is hidden."
+  },
+  {
+   "id": "N14",
+   "scope": null,
+   "text": "Ask the registry whether data are available."
+  },
+  {
+   "id": "N15",
+   "scope": null,
+   "text": "This card lists kinds of assays and public resources to discuss with a laboratory partner."
+  },
+  {
+   "id": "N16",
+   "scope": null,
+   "text": "Public identifiers are listed for discussion."
+  },
+  {
+   "id": "N17",
+   "scope": null,
+   "text": "The export was refused because a check failed."
+  },
+  {
+   "id": "N18",
+   "scope": null,
+   "text": "Patent documents are listed from public sources."
+  },
+  {
+   "id": "N19",
+   "scope": null,
+   "text": "Ask patent counsel."
+  },
+  {
+   "id": "N20",
+   "scope": null,
+   "text": "The study was first posted before the as-of date."
+  },
+  {
+   "id": "N21",
+   "scope": null,
+   "text": "Each number has a source and a unit."
+  },
+  {
+   "id": "N22",
+   "scope": null,
+   "text": "The outcome measure text is shown as the sponsor registered it."
+  },
+  {
+   "id": "N23",
+   "scope": null,
+   "text": "The gene has one ortholog in the mouse and several in the zebrafish."
+  },
+  {
+   "id": "N24",
+   "scope": null,
+   "text": "Research use only."
+  },
+  {
+   "id": "N25",
+   "scope": null,
+   "text": "A reviewer has not signed off this row."
+  },
+  {
+   "id": "N26",
+   "scope": null,
+   "text": "The data are synthetic and describe no real person."
+  },
+  {
+   "id": "N27",
+   "scope": null,
+   "text": "Results are reported with their limits."
+  },
+  {
+   "id": "N28",
+   "scope": null,
+   "text": "The reading is older than ninety days."
+  },
+  {
+   "id": "N29",
+   "scope": null,
+   "text": "Several registries list the same disease under different names."
+  },
+  {
+   "id": "N30",
+   "scope": null,
+   "text": "This does not show that no studies exist."
+  }
+ ],
+ "registry_titles": [
+  {
+   "id": "T01",
+   "text": "Number of participants with dose-limiting toxicities"
+  },
+  {
+   "id": "T02",
+   "text": "Change from baseline in motor score at Week 24"
+  },
+  {
+   "id": "T03",
+   "text": "Plasma level of the target protein at Week 12"
+  },
+  {
+   "id": "T04",
+   "text": "Percentage of participants who take study drug as directed"
+  },
+  {
+   "id": "T05",
+   "text": "Time to first use of rescue medication"
+  },
+  {
+   "id": "T06",
+   "text": "Incidence of treatment-emergent adverse events"
+  },
+  {
+   "id": "T07",
+   "text": "Dose escalation cohort completion rate"
+  },
+  {
+   "id": "T08",
+   "text": "Recommended phase 2 dose"
+  },
+  {
+   "id": "T09",
+   "text": "Mean serum concentration at 4 hours after administration"
+  },
+  {
+   "id": "T10",
+   "text": "Number of participants referred to a specialist centre"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+What this analysis looked at, and what it did not
+This page is for research staff and advocates. It lists the limits of one research analysis. It says nothing about any person's health.
+Analysis as of 2026-12-23.
+What was looked at
+4 genes were looked at, and the data covered them well.
+2 genes were looked at, but the data had gaps.
+What was not looked at
+1 genes were not looked at.
+Large changes in the DNA were not looked at.
+Repeat changes in the DNA were not looked at.
+Changes found in only some cells were not looked at.
+What the platform could not answer
+1. Too many diseases fit the description. The listed features fit many diseases about equally well. The platform did not pick a short list. It does not mean that the person is well or that nothing is wrong.
+2. The right tissue was not covered. The data sources did not include the tissue that matters for this gene. The way the gene acts could not be checked. It does not mean that the gene has no role in the condition. This kind of limit came up 3 times.
+3. The data were too small to test this. The available measurements could not show a change of the size that matters. The test would have been too weak to trust. It does not mean that no change exists. This kind of limit came up 2 times.
+4. How the gene acts is not known. Public sources do not say whether the gene change lowers or raises its activity. The platform did not guess. It does not mean the gene change is harmless. This kind of limit came up 2 times.
+5. Too little public data on this target. Public databases hold too few measurements for this target to rank any compounds. No ranking was made. It does not mean that no compound could ever act on it.
+6. One safety source was not checked. A source that lists safety flags could not be read for this analysis. That part of the check is missing. It does not mean that no safety flag exists. This kind of limit came up 2 times.
+What could change this
+1. More specific features about the person could narrow the list.
+2. A data source that covers that tissue could allow the check.
+3. More samples or a stronger assay could make the test strong enough.
+4. A published study that states the direction of the effect could settle it.
+5. New public measurements could allow a ranking later.
+6. Reading that source, when it is available, would fill the gap.
+Please read
+No diagnosis is asserted by this document.
+A gene or variant type missing from this report was not found, not covered or not assessed; the coverage table says which. Absence here is not evidence of absence in the person.
+Abstained means the platform declined to answer at its stated error target. It does not mean that nothing is wrong.
+Research use only; not a treatment recommendation.
+
+--- footer ---
+RESEARCH USE ONLY — NOT FOR CLINICAL USE
+
+Genoarch is a research tool for generating hypotheses about biological mechanism in rare and undiagnosed disease. It is intended for use by researchers. It is not intended to diagnose, cure, mitigate, treat or prevent any disease in any individual, and not for use in clinical care or in any time-critical decision.
+
+Genoarch is not a medical device. It has not been reviewed, cleared or approved by the US Food and Drug Administration or any other regulator, and has not been clinically validated.
+
+Outputs are ranked hypotheses generated from public databases and statistical models. They are frequently incomplete and may be wrong. Each is shown with the evidence and sources that produced it so you can review that basis yourself. No output should be used to make a decision about any patient.
+
+Do not enter protected health information, personally identifiable information, or any data you are not authorised to disclose to a third party. See the Data Handling Statement.

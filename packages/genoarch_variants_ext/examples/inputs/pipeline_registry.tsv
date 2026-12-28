@@ -1,0 +1,5 @@
+SYNTHETIC, not a real person
+registry_id	name	platforms	builds	entry_points	licence_class	link	releases	date_read
+SYN_PIPELINE_1	Synthetic pipeline one	short_read	GRCh38	FASTQ,GVCF	open	https://example.invalid/syn-pipeline-1	v1|2026-01-10;v2|2026-06-01	2026-12-01
+SYN_PIPELINE_2	Synthetic pipeline two	short_read,long_read	GRCh37,GRCh38	CRAM_OR_BAM,VCF	open	https://example.invalid/syn-pipeline-2	v0.9|2025-11-30	2026-12-01
+SYN_UNREAD_3	Placeholder with no licence read	-	-	-	unread	https://example.invalid/syn-unread-3	-	2026-12-01

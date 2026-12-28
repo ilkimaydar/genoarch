@@ -1,0 +1,66 @@
+{
+  "_label": "DRAFT generator policy for the SL11 spec. Values marked 'my pick' are untuned. This file states rules only; it contains no patient data, real or realistic. Research use only.",
+  "policy_version": "0.1-draft",
+  "case_spec_fields": ["schema_version", "present_phenotypes", "absent_phenotypes", "variants", "assembly", "inheritance", "sex", "onset_hpo", "requested_stages", "engine_mode", "universe"],
+  "envelope": {
+    "allowed_keys": ["_label", "case_id", "kind", "ui_banner", "case_spec", "spec_hash", "known_answer", "circularity", "use", "accuracy_claims_allowed", "genotype", "generator", "overlap_check", "attribution"]
+  },
+  "id_format": {"A_profile_sample": "^SYNTH-\\d{4}$"},
+  "forbidden_keys": ["name", "patient_name", "given_name", "family_name", "dob", "date_of_birth", "birth_date", "age", "mrn", "medical_record_number", "patient_id", "subject_id", "identifier", "identifiers", "address", "postcode", "zip", "city", "country", "hospital", "clinic", "email", "phone", "free_text", "clinical_text", "notes", "note", "comment", "comments"],
+  "kinds": {
+    "A_profile_sample": {
+      "meaning": "Random draw from disease-level annotations. Not a person, not a patient record, not a published case.",
+      "allowed_disease_prefixes": ["ORPHA"],
+      "blocked_until_owner_clears": {
+        "OMIM": "HPO says annotation rows derived from OMIM need OMIM's permission (licence register row L02A-04)",
+        "DECIPHER": "terms not read"
+      },
+      "min_annotations": 30,
+      "min_annotations_basis": "my pick: a profile this wide cannot be one family's description",
+      "params": {"k_present": 7, "n_distractor": 1, "n_absent": 1, "weights": "annotation frequency; unknown frequency counts as 0.17"},
+      "required_flags": {"circularity.step1": "circular", "use": "workflow_demo_only", "accuracy_claims_allowed": false},
+      "may_ship_in": ["T0 static demo (no network)", "T1 app", "documentation tutorials", "L10 regression fixtures (output-drift checks only)"],
+      "must_not_be_used_for": ["calibration", "accuracy or benchmark tables", "any claim that the platform works on real cases"]
+    },
+    "B_published_phenopacket": {
+      "meaning": "A real, published case-report individual from a public collection. Not synthetic. Shown with its PMID.",
+      "label": "Real published individual (publication shown). Not synthetic.",
+      "required_fields": ["pmid", "store_release_tag", "citation", "licence_notice"],
+      "fetch": "from a pinned release at build or run time; no copies committed to this repository",
+      "never_ships_in": ["T0 static demo (it makes no network calls)", "git history of the platform repository"],
+      "may_be_used_for": ["tutorials with a known answer", "dated-knowledge replay (L10 golden cases)", "accuracy evidence only under as-of rules"]
+    },
+    "C_spiked_genotype": {
+      "meaning": "A causal variant inserted into a background VCF so that Steps 2 to 7 can be demonstrated.",
+      "default_background": "fully simulated toy VCF that is nobody's genome",
+      "owner_decision": "D-SL11-4: spiking into 1000 Genomes or GIAB samples needs per-collection reuse statements that were not read",
+      "variant_rule": "to be fixed with the S03 and S04 owners; never a private variant from a single published family",
+      "tooling": "PhEval 'create-spiked-vcfs' as an external process (Apache-2.0); template VCF origin not stated"
+    }
+  },
+  "resemblance": {
+    "no_individual_fields": "CaseSpec holds HPO ids and variants only; sex defaults to 'unknown'; no age, date, place or free text",
+    "overlap_check": {
+      "against": "every case in the pinned Phenopacket Store release, using the same pin as the golden cases",
+      "metric": "Jaccard on present-phenotype sets (prototype). Production: add ancestor closure and a semantic similarity; threshold untuned",
+      "max_jaccard": 0.8,
+      "max_jaccard_basis": "my pick, untuned",
+      "on_fail": "reject and redraw with the next seed; log the nearest published id, never print its content"
+    },
+    "gallery_selection": "owner and one clinical reviewer pick well-known multi-system diseases; no ultra-rare disease whose literature is a few families"
+  },
+  "labelling": {
+    "first_key": "_label starts with the word SYNTHETIC",
+    "file_name": "*.synthetic.json",
+    "ui": "a persistent banner reading 'Synthetic example: generated from disease descriptions, not from a person'; also on exported dossiers",
+    "ids": "SYNTH-nnnn; never an id that could be mistaken for a PMID_ id or a real accession"
+  },
+  "public_collections": [
+    {"name": "Phenopacket Store", "licence": "BSD-3-Clause (repository); no separate data licence stated; Zenodo record licence UNVERIFIED", "reuse": "kind B only, from a pinned release; keep the BSD-3 notice; cite Danis 2025", "pin": "owner decision D-SL11-7 (0.1.27 or 0.1.28)"},
+    {"name": "Exomiser example files (Pfeiffer phenopacket, VCFs, quartet)", "licence": "repository AGPL-3.0; example-data licence and provenance not stated (UNVERIFIED)", "reuse": "not copied; format model only, or run as an external process"},
+    {"name": "PhEval spiked-VCF utility", "licence": "Apache-2.0 (tool)", "reuse": "external process at build time; output is kind C"},
+    {"name": "phenopacket-tools", "licence": "GPL-3.0", "reuse": "external validator in CI; never bundled"},
+    {"name": "RareBench subsets", "licence": "dataset card says apache-2.0; consent and terms of the underlying case sources not stated", "reuse": "excluded from the gallery"},
+    {"name": "1000 Genomes / IGSR", "licence": "EMBL-EBI terms plus per-collection reuse statements (not read)", "reuse": "only after D-SL11-4"}
+  ]
+}

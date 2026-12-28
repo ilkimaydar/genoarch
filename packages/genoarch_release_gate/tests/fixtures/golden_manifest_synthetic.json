@@ -1,0 +1,224 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "_label": "SYNTHETIC EXAMPLE. Case ids, phenotype sets, values and hashes are invented for illustration. No patient data. The Store tag is a real pin from the Evaluation Protocol; its hash is shortened here.",
+  "manifest_version": "synthetic-1",
+  "pins": {
+    "phenopacket_store": {
+      "tag": "0.1.27",
+      "sha256": "d0c70005...f205a (shortened in this example)"
+    }
+  },
+  "tiers": {
+    "T1": "invented fixtures, owned by the step specs",
+    "T2": "public cases by reference: pinned tag, id, sha256; content fetched at test time, never copied (Evaluation Protocol rule 10)",
+    "T3": "as-of replay of the 20 solved phenopacket cases (A10 task 36 cohort)"
+  },
+  "cases": [
+    {
+      "case_id": "SYN-014",
+      "tier": "T1",
+      "synthetic": true,
+      "input_ref": "invented phenotype set with placeholder term ids (HP:SYN-1, HP:SYN-2, HP:SYN-3)",
+      "stage_scope": [
+        "S01"
+      ],
+      "asof": null,
+      "expected": {
+        "output_hash": "SYNTHETIC-HASH-0001",
+        "fields": [
+          {
+            "path": "genes[0:3]",
+            "rule": "rank_set",
+            "value": [
+              "G1",
+              "G2",
+              "G3"
+            ]
+          },
+          {
+            "path": "calibrated_confidence",
+            "rule": "abs_tol",
+            "value": 0.5,
+            "abs_tol": 1e-09
+          }
+        ]
+      },
+      "licence_class": "A",
+      "use": "regression_only",
+      "approved_by": [
+        "owner",
+        "second-reviewer"
+      ],
+      "approved_on": "2026-12-23"
+    },
+    {
+      "case_id": "SYN-021",
+      "tier": "T1",
+      "synthetic": true,
+      "input_ref": "invented phenotype set with placeholder term ids",
+      "stage_scope": [
+        "S01"
+      ],
+      "asof": null,
+      "expected": {
+        "output_hash": "SYNTHETIC-HASH-0002",
+        "fields": [
+          {
+            "path": "diseases[0]",
+            "rule": "exact",
+            "value": "D4"
+          }
+        ]
+      },
+      "licence_class": "A",
+      "use": "regression_only",
+      "approved_by": [
+        "owner",
+        "second-reviewer"
+      ],
+      "approved_on": "2026-12-23"
+    },
+    {
+      "case_id": "SYN-ABS-01",
+      "tier": "T1",
+      "synthetic": true,
+      "input_ref": "invented target with no measured actives",
+      "stage_scope": [
+        "S11"
+      ],
+      "asof": null,
+      "expected": {
+        "fields": [
+          {
+            "path": "abstention.code",
+            "rule": "exact",
+            "value": "NO_MEASURED_ACTIVES"
+          },
+          {
+            "path": "abstention.a10_reason",
+            "rule": "exact",
+            "value": "no_evidence_found"
+          },
+          {
+            "path": "rows",
+            "rule": "exact",
+            "value": []
+          }
+        ]
+      },
+      "licence_class": "A",
+      "use": "regression_only",
+      "approved_by": [
+        "owner",
+        "second-reviewer"
+      ],
+      "approved_on": "2026-12-23"
+    },
+    {
+      "case_id": "T2-SYN-0001",
+      "tier": "T2",
+      "synthetic": true,
+      "source_ref": {
+        "resource": "phenopacket_store",
+        "tag": "0.1.27",
+        "id": "PMID_SYNTHETIC_1",
+        "sha256": "SYNTHETIC-PLACEHOLDER"
+      },
+      "note": "A real T2 entry has the same shape. The case content is fetched by tag and id at test time and checked against the hash.",
+      "stage_scope": [
+        "S01"
+      ],
+      "asof": null,
+      "expected": {
+        "output_hash": "SYNTHETIC-HASH-0003",
+        "fields": [
+          {
+            "path": "genes[0:3]",
+            "rule": "rank_set",
+            "value": [
+              "G7",
+              "G8",
+              "G9"
+            ]
+          }
+        ]
+      },
+      "licence_class": "B",
+      "use": "regression_only",
+      "approved_by": [
+        "owner",
+        "second-reviewer"
+      ],
+      "approved_on": "2026-12-23"
+    },
+    {
+      "case_id": "T3-SYN-ASOF-001",
+      "tier": "T3",
+      "synthetic": true,
+      "source_ref": {
+        "resource": "phenopacket_store",
+        "tag": "0.1.27",
+        "id": "PMID_SYNTHETIC_2",
+        "sha256": "SYNTHETIC-PLACEHOLDER"
+      },
+      "stage_scope": [
+        "S01",
+        "S03",
+        "S04"
+      ],
+      "asof": "2024-01-04",
+      "replay": {
+        "runs": 2,
+        "must_match": "output_hash",
+        "integrity_check": "R0 replayed as of its own date reproduces R0 output_hash"
+      },
+      "expected": {
+        "output_hash": "SYNTHETIC-HASH-0004"
+      },
+      "licence_class": "B",
+      "use": "regression_only",
+      "approved_by": [
+        "owner",
+        "second-reviewer"
+      ],
+      "approved_on": "2026-12-23"
+    }
+  ],
+  "abstention_code_map": [
+    {
+      "stage": "S11",
+      "stage_code": "NO_MEASURED_ACTIVES",
+      "a10_reason": "no_evidence_found"
+    },
+    {
+      "stage": "S11",
+      "stage_code": "EVIDENCE_FLOOR_NOT_MET",
+      "a10_reason": "below_threshold"
+    },
+    {
+      "stage": "S11",
+      "stage_code": "DIRECTION_ALL_OPPOSED",
+      "a10_reason": "no_evidence_found"
+    },
+    {
+      "stage": "S13",
+      "stage_code": "COVERAGE_CELLTYPE",
+      "a10_reason": "input_out_of_domain"
+    },
+    {
+      "stage": "S13",
+      "stage_code": "NO_GATED_EVIDENCE",
+      "a10_reason": "below_threshold"
+    },
+    {
+      "stage": "S13",
+      "stage_code": "LICENCE_BLOCKED",
+      "a10_reason": "licence_forbids"
+    }
+  ],
+  "rules": [
+    "A case used for an accuracy claim needs a leakage record (SL10 section 8.2); otherwise use is regression_only.",
+    "licence_class is the highest A10 class of any field in the expected output.",
+    "Changing an expected value is an explicit update command that records approver and reason; the commit may not also change the code under test."
+  ]
+}

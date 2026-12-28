@@ -1,0 +1,79 @@
+{
+  "_label": "ENGINE OUTPUT on the SYNTHETIC case SYNTH-0003 (not a person). Stored as the expectation for tutorial replay. Values are rounded; the engine lists its top 20 diseases. Research use only.",
+  "case_id": "SYNTH-0003",
+  "spec_hash": "sha256:45d47855956507971ffb2a0a26cf278faa5e5dee34bae4b7a6a31d3d49fcdc43",
+  "engine": "genoarch-engine 0.1.0",
+  "index": {
+    "hpo_release": "2026-09-01",
+    "annotation_release": "2026-09-02"
+  },
+  "settings": {
+    "mode": "blended",
+    "universe": "all",
+    "alpha": 0.05,
+    "null_samples": 100,
+    "calibrated": true
+  },
+  "top5": [
+    {
+      "rank": 1,
+      "id": "ORPHA:10",
+      "name": "48,XXYY syndrome",
+      "posterior": 0.2352
+    },
+    {
+      "rank": 2,
+      "id": "OMIM:610253",
+      "name": "Kleefstra syndrome 1",
+      "posterior": 0.06
+    },
+    {
+      "rank": 3,
+      "id": "OMIM:618505",
+      "name": "Stolerman neurodevelopmental syndrome",
+      "posterior": 0.0584
+    },
+    {
+      "rank": 4,
+      "id": "ORPHA:96263",
+      "name": "48,XXXY syndrome",
+      "posterior": 0.0573
+    },
+    {
+      "rank": 5,
+      "id": "OMIM:619503",
+      "name": "Neurodevelopmental disorder with hypotonia and dysmorphic facies",
+      "posterior": 0.0324
+    }
+  ],
+  "source_disease_ranks_same_name_ids": {
+    "ORPHA:10": 1
+  },
+  "uncertainty": {
+    "top1_posterior": 0.2352,
+    "top1_margin": 0.1752,
+    "open_world": {
+      "p_value": 0.2475,
+      "alpha": 0.05,
+      "samples": 100,
+      "abstain": true
+    }
+  },
+  "next_phenotypes_top3": [
+    {
+      "id": "HP:0000027",
+      "name": "Azoospermia",
+      "eig_bits": 0.605
+    },
+    {
+      "id": "HP:0000144",
+      "name": "Decreased fertility",
+      "eig_bits": 0.604
+    },
+    {
+      "id": "HP:0000789",
+      "name": "Infertility",
+      "eig_bits": 0.604
+    }
+  ]
+}

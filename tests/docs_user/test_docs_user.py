@@ -35,8 +35,9 @@ ROOT = Path(__file__).resolve().parents[2]
 USER = ROOT / "docs" / "user"
 HERE = Path(__file__).resolve().parent
 FILES = ["GETTING_STARTED.md", "HOW_TO_READ_A_RESULT.md", "LIMITATIONS.md", "FAQ.md", "GLOSSARY.md", "DATA_AND_LICENCES_FOR_USERS.md", "PRIVACY_DRAFT.md",
-         "TERMS_DRAFT.md", "INDEX.md"]
-LONG_FILES = {"FAQ.md", "GLOSSARY.md"}
+         "TERMS_DRAFT.md", "WHAT_IS_BUILT.md", "PREVIEW_PAGES.md", "INDEX.md"]  # the two files before INDEX.md were added by DOC02 (2026-12-25)
+# WHAT_IS_BUILT.md holds one generated row for each folder of packages/ (67 on the r14 branch), so it is longer than 2,500 words by construction (DOC02).
+LONG_FILES = {"FAQ.md", "GLOSSARY.md", "WHAT_IS_BUILT.md"}
 DRAFTS = ["PRIVACY_DRAFT.md", "TERMS_DRAFT.md"]
 
 

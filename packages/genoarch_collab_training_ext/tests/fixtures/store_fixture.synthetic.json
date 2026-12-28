@@ -1,0 +1,19 @@
+{
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "store_tag": "0.1.27",
+  "licence_status": "UNVERIFIED",
+  "note": "Invented ids in a range that is not an ontology range; the real store and the real ontology file are not read.",
+  "parents": {
+    "HP:9990011": ["HP:9990001"], "HP:9990012": ["HP:9990001"], "HP:9990013": ["HP:9990001"], "HP:9990014": ["HP:9990001"], "HP:9990015": ["HP:9990001"],
+    "HP:9990021": ["HP:9990011"], "HP:9990022": ["HP:9990012"], "HP:9990023": ["HP:9990013"], "HP:9990024": ["HP:9990014"], "HP:9990025": ["HP:9990015"]
+  },
+  "cases": {
+    "STORE-SYN-0001": ["HP:9990021", "HP:9990022", "HP:9990023", "HP:9990024", "HP:9990025"],
+    "STORE-SYN-0002": ["HP:9990031", "HP:9990032", "HP:9990033"]
+  },
+  "candidates": {
+    "CAND-1": ["HP:9990021", "HP:9990022", "HP:9990023", "HP:9990024", "HP:9990015"],
+    "CAND-2": ["HP:9990041", "HP:9990042"],
+    "CAND-3": ["HP:9990021", "HP:9990031", "HP:9990043"]
+  }
+}

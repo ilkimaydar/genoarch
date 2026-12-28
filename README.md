@@ -8,7 +8,8 @@ extend to existing-compound and repurposing hypotheses from public data: retriev
 compounds, discovers no drugs and gives no clinical advice.
 
 **Only part of the first step exists today.** Step 1 ranks candidate diseases and genes from a patient's Human Phenotype Ontology
-(HPO) terms, in your browser, with a model confidence, an abstain flag, next-phenotype suggestions and gene hypotheses. Everything
+(HPO) terms, in your browser, with a model confidence, an abstain flag, the terms that would most change the ranking (a research
+hypothesis) and gene hypotheses. Everything
 else in this README is a written specification or a plan. The repository also holds tested library code for some of those items
 (listed under "How the code is organized today"); the website and the API do not use it, and it has not been run on real cases.
 The status table below says which is which, item by item.
@@ -38,7 +39,7 @@ Only part of Step 1 exists today in the released site. Three more items have a p
 
 | ID | Name | Phase | Status | Release target | Specification | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Deep phenotyping and candidate prioritization | Phase A: diagnosis | Built (ranking only) | R1 | S01 (18 tasks) | HPO terms to ranked candidate diseases and genes, with a model confidence, an open-world flag, next-phenotype suggestions and gene hypotheses, runs in the browser today. Of the four sub-steps in the register only candidate ranking (1c) is built; 1a (clinical text to HPO terms), 1b (phenotype normalisation) and 1d (specificity gate) are specified, not built. |
+| 1 | Deep phenotyping and candidate prioritization | Phase A: diagnosis | Built (ranking only) | R1 | S01 (18 tasks) | HPO terms to ranked candidate diseases and genes, with a model confidence, an open-world flag, the terms that would most change the ranking (a research hypothesis) and gene hypotheses, runs in the browser today. Of the four sub-steps in the register only candidate ranking (1c) is built; 1a (clinical text to HPO terms), 1b (phenotype normalisation) and 1d (specificity gate) are specified, not built. |
 | 2 | Variant ingestion and quality control | Phase A: diagnosis | Specified | R1 | S02 (17 tasks) |  |
 | 3 | Annotation and inheritance filtering | Phase A: diagnosis | Specified | R1 | S03 (18 tasks) |  |
 | 4 | Variant pathogenicity assessment | Phase A: diagnosis | Specified | R1 | S04 (15 tasks) |  |
@@ -46,20 +47,20 @@ Only part of Step 1 exists today in the released site. Three more items have a p
 | 6 | Mechanism and functional evidence | Phase A: diagnosis | Specified | R1 | S06 (13 tasks) |  |
 | 7 | Multi-omics corroboration | Phase A: diagnosis | Specified | R2 | S07 (17 tasks) |  |
 | 8 | Unsolved-case routing | Phase A: diagnosis | Specified | R1 | S08 (14 tasks) |  |
-| 9 | Target assessment | Phase B: drug-discovery planning | Specified | R1 | S09 (14 tasks) |  |
-| 10 | Structure and binding site | Phase B: drug-discovery planning | Preview built (structure viewer) | R2 | S10 (16 tasks) | A structure viewer page is built and tested on a local branch with fixture data; it is not deployed. The rest of the specification is not built. |
-| 11 | Compound and repurposing retrieval | Phase B: drug-discovery planning | Specified | R1 | S11 (15 tasks) |  |
-| 12 | Virtual screening and affinity estimation | Phase B: drug-discovery planning | Specified | R2 | S12 (11 tasks) |  |
-| 13 | Perturbation and simulation screens | Phase B: drug-discovery planning | Specified | R2 | S13 (16 tasks) |  |
-| 14 | Safety and liability screen | Phase B: drug-discovery planning | Specified | R1 | S14 (17 tasks) |  |
-| 15 | Translation package | Phase B: drug-discovery planning | Specified | R1 | S15 (19 tasks) |  |
+| 9 | Target assessment | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R1 | S09 (14 tasks) |  |
+| 10 | Structure and binding site | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Preview built (structure viewer) | R2 | S10 (16 tasks) | A structure viewer page is built and tested on a local branch with fixture data; it is not deployed. The rest of the specification is not built. |
+| 11 | Compound and repurposing retrieval | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R1 | S11 (15 tasks) |  |
+| 12 | Virtual screening and affinity estimation | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R2 | S12 (11 tasks) |  |
+| 13 | Perturbation and simulation screens | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R2 | S13 (16 tasks) |  |
+| 14 | Safety and liability screen | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R1 | S14 (17 tasks) |  |
+| 15 | Translation package | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R1 | S15 (19 tasks) |  |
 | 16 | Pedigree construction and segregation analysis | Phase A: diagnosis | Specified | R1 | S16 (17 tasks) |  |
 | 17 | Research findings report | Phase A: diagnosis | Specified | R1 | S17 (15 tasks) |  |
-| 18 | Genetic-medicine feasibility screen | Phase B: drug-discovery planning | Specified | R2 | S18 (14 tasks) |  |
+| 18 | Genetic-medicine feasibility screen | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R2 | S18 (14 tasks) |  |
 | 19 | Case intake and completeness triage | Phase A: diagnosis | Preview built (intake page triage) | R2 | S19 (17 tasks) | The 17 tasks include one optional task. The completeness triage on the intake page is built and tested on a local branch and is not deployed; the rest of the specification is not built. |
 | 20 | Structural variant and copy-number analysis | Phase A: diagnosis | Specified | R2 | S20 (16 tasks) |  |
-| 21 | Indication and unmet-need landscape | Phase B: drug-discovery planning | Specified | R2 | S21 (14 tasks) |  |
-| 22 | Small-population trial-design options | Phase B: drug-discovery planning | Specified | Later | S22 (15 tasks) |  |
+| 21 | Indication and unmet-need landscape | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | R2 | S21 (14 tasks) |  |
+| 22 | Small-population trial-design options | Phase B: existing-compound and repurposing hypotheses (planning from public data) | Specified | Later | S22 (15 tasks) |  |
 
 ### Layers (L1 to L11)
 
@@ -104,7 +105,7 @@ The same table, with filters by phase and status, is on the [Roadmap page](https
   phenotype ranking (Step 1), variant ingestion and quality control, annotation and inheritance filtering, pathogenicity,
   phenotype-genotype reconciliation, mechanism and functional evidence, multi-omics, structural variants, pedigrees and
   segregation, unsolved-case routing, case intake triage and a research findings report (Steps 1 to 8, 16, 17, 19 and 20).
-* **Drug-discovery planning side (Phase B).** From a candidate gene and mechanism to a planning package built from public data:
+* **Existing-compound and repurposing side (Phase B).** From a candidate gene and mechanism to a planning package built from public data:
   target assessment, structure and binding site, compound and repurposing retrieval, virtual screening and affinity estimates,
   perturbation screens, safety and liability screens, a genetic-medicine feasibility screen, the indication and unmet-need
   landscape, options for small-population trial design and a translation package (Steps 9 to 15, 18, 21 and 22). These steps
@@ -271,19 +272,29 @@ package runs its own tests in its own pytest session (`make test`). The integrat
 | --- | --- |
 | `packages/genoarch_schema` | typed case, completeness-triage, stage-result and abstention records as pydantic models, JSON Schema files, canonical JSON and hashing, a Phenopacket converter for the Step 1 subset |
 | `packages/genoarch_phenotyping` | Step 1, deterministic parts: a lexical text-to-HPO proposer, id normalisation, and a specificity gate that proceeds or abstains |
+| `packages/genoarch_phenotyping_ext` | Step 1 leftovers around that package: the provenance stamp, typed-term input and its confidence tables, seeded marginalisation over uncertain terms, the selection export for the risk ledger and next-evidence lists, an as-of evaluation harness and an abstention-by-depth report (research use only) |
 | `packages/genoarch_dag` | stage registry, planner and in-process runner with the stage state machine, and replay of a run record |
 | `packages/genoarch_prov` | append-only hash-chained provenance log and a run-crate exporter with its validator |
 | `packages/genoarch_resources` | resource register read from the licence registers, licence classes (unknown fails closed), version pins and a verifying cache; generates `docs/LICENCE_REGISTER.md` |
 | `packages/genoarch_connectors` | adapters for public research APIs behind an injected transport; tests replay stored fixtures, and live access refuses to send unless an environment variable allows it |
 | `packages/genoarch_dossier` | research findings dossier in canonical JSON, Markdown and HTML, with checks for personal data, wording and numbers |
+| `packages/genoarch_dossier_core_ext` | Leftover tasks of Step 15, written under the specification's defaults and labelled DEFAULT_ASSUMED: stage adapters, UNVERIFIED flag grammar and register, ClinicalTrials.gov client behind an injected transport (replay only), orphan-register fixture reader, expert-centre options, matchmaking panel, review state of the 14 question templates, redaction profiles; imports `genoarch_connectors`, `genoarch_routing` and `genoarch_translation` |
+| `packages/genoarch_evidence` | Step 4 (S04) as a research triage: evidence-item models, the computational-evidence combiners with the threshold bands of BG25 Table 1 (from the specification's reference file, not re-read in the paper), a rule engine with abstention codes and reasons, a screen for person-entered evidence, and calibration machinery that issues no firm tier until a calibration set exists; scores are supplied and no predictor is run |
+| `packages/genoarch_annotate_ext` | Step 3 leftovers (annotation) built on `genoarch_annotate` by import, under recommended defaults that its README labels DEFAULT_ASSUMED; SYNTHETIC replay only |
+| `packages/genoarch_privacy_ext` | SF3 leftovers beside `genoarch_privacy`: the generalisation ladder, the egress choke point, a canary audit, a recall harness and an acceptance report; imports `genoarch_privacy`, `genoarch_gov`, `genoarch_prov` and `genoarch_variants` |
+| `packages/genoarch_review` | Layer L8 (SL08), collaboration and review, offline: records for a dossier version, notes, decisions, a second read, a read-only share record, exports and the record of an outward step; it sends nothing |
+| `packages/genoarch_landscape` | Step 21 (S21), indication and unmet-need landscape: labels how well a candidate rare disease is documented and how many reported observations a gene-disease target has; all its examples are synthetic and it gives no recommendation about care; imports `genoarch_connectors`, `genoarch_dag`, `genoarch_prov` and `genoarch_schema` |
+| `packages/genoarch_landscape_ext` | Step 21 leftovers built on `genoarch_landscape` by import: ingest of Orphadata releases and of an FDA designation export, treatable-seed checks, a hard stop with an acknowledgement, a gene-level ClinVar list through `genoarch_connectors`, edges from S05 and S09, and a query audit with a stricter wording lint; imports `genoarch_connectors` and `genoarch_landscape`; its examples are synthetic |
 | `web/intake.html` | browser case intake page that computes a completeness triage and writes a case file; not linked from the navigation, and its file is not yet accepted by `genoarch_schema` as it is |
+
+The table above names a first set of packages only. Every other folder under `packages/` has its own README, and [docs/user/WHAT_IS_BUILT.md](docs/user/WHAT_IS_BUILT.md) lists every folder under `packages/`, built by a script; a test fails for a folder that has no row there.
 
 The guard tests in `tests/guards/` (secrets, workflows, lock files, identifiers, no network) and the drafts in `infra/drafts/` (inert until
 the owner activates them) are listed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Deployment, including Cloudflare in front of genoarch.ai:
 [docs/DEPLOY.md](docs/DEPLOY.md). Data: [docs/DATA_CARD.md](docs/DATA_CARD.md). Model and evaluation:
-[docs/MODEL_CARD.md](docs/MODEL_CARD.md). Literature: [docs/LITERATURE.md](docs/LITERATURE.md). Interface rules: [docs/DESIGN.md](docs/DESIGN.md).
+[docs/MODEL_CARD.md](docs/MODEL_CARD.md). Literature: [docs/LITERATURE.md](docs/LITERATURE.md). Interface rules: [docs/DESIGN.md](docs/DESIGN.md). Model and service matrix: [docs/impl/MODEL01/model_matrix.md](docs/impl/MODEL01/model_matrix.md).
 
 ## Accounts, subscriptions and payments
 

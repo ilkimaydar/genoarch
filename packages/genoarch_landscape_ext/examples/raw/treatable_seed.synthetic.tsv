@@ -1,0 +1,4 @@
+SYNTHETIC, not a real person
+row_id	orpha_id	disorder	therapy	evidence_level	source_table
+SYNTH:TID_ROW_07	SYNTH:ORPHA_1001	Synthetic vitamin-responsive disorder A	synthetic supplement S1	SYNTH-2	2
+SYNTH:TID_ROW_08	SYNTH:ORPHA_9001	Synthetic disorder Z	synthetic diet D1	SYNTH-1	3

@@ -1,0 +1,528 @@
+{
+  "$defs": {
+    "AbstentionRecord": {
+      "additionalProperties": false,
+      "description": "The A10 abstention shape (reason, detail, statistic, next_action) with the S07 `code`. `detail` holds the exact message of the section.",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "next_action": {
+          "title": "Next Action",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "below_threshold",
+            "no_evidence_found",
+            "input_out_of_domain"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "statistic": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Statistic",
+          "type": "object"
+        }
+      },
+      "required": [
+        "reason",
+        "code",
+        "detail",
+        "statistic",
+        "next_action"
+      ],
+      "title": "AbstentionRecord",
+      "type": "object"
+    },
+    "CandidateVerdict": {
+      "additionalProperties": false,
+      "description": "S07 section 2, per candidate: lr_pos, lr_neg, lr, strength, prior, posterior, label (corroborated, contradicted, weakly_against, ...).",
+      "properties": {
+        "gene_symbol": {
+          "title": "Gene Symbol",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "enum": [
+            "corroborated",
+            "contradicted",
+            "weakly_against",
+            "uninformative",
+            "discordant"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "lanes": {
+          "items": {
+            "$ref": "#/$defs/LaneVerdict"
+          },
+          "title": "Lanes",
+          "type": "array"
+        },
+        "lr": {
+          "title": "Lr",
+          "type": "number"
+        },
+        "lr_neg": {
+          "title": "Lr Neg",
+          "type": "number"
+        },
+        "lr_pos": {
+          "title": "Lr Pos",
+          "type": "number"
+        },
+        "mechanism": {
+          "title": "Mechanism",
+          "type": "string"
+        },
+        "posterior": {
+          "title": "Posterior",
+          "type": "number"
+        },
+        "posterior_rank": {
+          "title": "Posterior Rank",
+          "type": "integer"
+        },
+        "prior": {
+          "title": "Prior",
+          "type": "number"
+        },
+        "prior_rank": {
+          "title": "Prior Rank",
+          "type": "integer"
+        },
+        "strength": {
+          "title": "Strength",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "gene_symbol",
+        "mechanism",
+        "prior",
+        "lr_pos",
+        "lr_neg",
+        "lr",
+        "strength",
+        "posterior",
+        "label",
+        "prior_rank",
+        "posterior_rank",
+        "lanes"
+      ],
+      "title": "CandidateVerdict",
+      "type": "object"
+    },
+    "LaneVerdict": {
+      "additionalProperties": false,
+      "description": "One (candidate, lane) test. S07 section 2: outcome, p_adj, power_model, power_cal_lo, s_lo, f_lo, f_hi, lr, cell_id, calibrated, reason.",
+      "properties": {
+        "calibrated": {
+          "default": false,
+          "title": "Calibrated",
+          "type": "boolean"
+        },
+        "cell_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cell Id"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "f_hi": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "F Hi"
+        },
+        "f_lo": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "F Lo"
+        },
+        "label": {
+          "default": "uninformative",
+          "enum": [
+            "corroborated",
+            "contradicted",
+            "weakly_against",
+            "uninformative"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "lane": {
+          "title": "Lane",
+          "type": "string"
+        },
+        "lr": {
+          "default": 1.0,
+          "title": "Lr",
+          "type": "number"
+        },
+        "lr_basis": {
+          "default": "none",
+          "enum": [
+            "cell",
+            "v1_cap_default",
+            "none"
+          ],
+          "title": "Lr Basis",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "hit",
+            "no_hit",
+            "not_testable"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "p_adj": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P Adj"
+        },
+        "power_cal_lo": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Power Cal Lo"
+        },
+        "power_model": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Power Model"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "s_lo": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "S Lo"
+        }
+      },
+      "required": [
+        "lane",
+        "outcome"
+      ],
+      "title": "LaneVerdict",
+      "type": "object"
+    },
+    "NextEvidence": {
+      "additionalProperties": false,
+      "description": "S05's NextEvidence model plus `power_model` and `eig_bits` (S07 section 2).",
+      "properties": {
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "eig_bits": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eig Bits"
+        },
+        "kind": {
+          "enum": [
+            "alternative_tissue_rna",
+            "deeper_rna_coverage",
+            "nmd_inhibited_rna",
+            "matched_reference_cohort",
+            "proteomics",
+            "dna_rna_sample_check"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "power_model": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Power Model"
+        },
+        "target_ranks": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Target Ranks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "target_ranks",
+        "detail"
+      ],
+      "title": "NextEvidence",
+      "type": "object"
+    },
+    "RiskLedger": {
+      "additionalProperties": false,
+      "description": "The L1 ledger entry of S07 section 5: `down_rank_risk_upper = 1 - s_lo` of the strongest contradiction in force.",
+      "properties": {
+        "down_rank_risk_upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Down Rank Risk Upper"
+        },
+        "guarantee": {
+          "enum": [
+            "cell",
+            "none"
+          ],
+          "title": "Guarantee",
+          "type": "string"
+        },
+        "n_cal": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Cal"
+        },
+        "stage": {
+          "const": "S07",
+          "default": "S07",
+          "title": "Stage",
+          "type": "string"
+        },
+        "stratum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stratum"
+        }
+      },
+      "required": [
+        "guarantee"
+      ],
+      "title": "RiskLedger",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "S07 section 2 `S07Output`.",
+  "properties": {
+    "abstentions": {
+      "items": {
+        "$ref": "#/$defs/AbstentionRecord"
+      },
+      "title": "Abstentions",
+      "type": "array"
+    },
+    "calibration_version": {
+      "title": "Calibration Version",
+      "type": "string"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/CandidateVerdict"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "evidence_provenance": {
+      "default": "user-supplied, not recomputed",
+      "title": "Evidence Provenance",
+      "type": "string"
+    },
+    "k_tests": {
+      "title": "K Tests",
+      "type": "integer"
+    },
+    "knowledge_asof": {
+      "format": "date",
+      "title": "Knowledge Asof",
+      "type": "string"
+    },
+    "long_read_evidence": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Long Read Evidence",
+      "type": "array"
+    },
+    "next_evidence": {
+      "items": {
+        "$ref": "#/$defs/NextEvidence"
+      },
+      "title": "Next Evidence",
+      "type": "array"
+    },
+    "nota_posterior": {
+      "title": "Nota Posterior",
+      "type": "number"
+    },
+    "nota_prior": {
+      "title": "Nota Prior",
+      "type": "number"
+    },
+    "notice": {
+      "default": "Research use only.",
+      "title": "Notice",
+      "type": "string"
+    },
+    "pins": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Pins",
+      "type": "array"
+    },
+    "research_use_only": {
+      "const": true,
+      "default": true,
+      "title": "Research Use Only",
+      "type": "boolean"
+    },
+    "risk_ledger": {
+      "$ref": "#/$defs/RiskLedger"
+    },
+    "verdict": {
+      "enum": [
+        "complete",
+        "partial",
+        "abstained",
+        "skipped"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "knowledge_asof",
+    "verdict",
+    "k_tests",
+    "calibration_version",
+    "candidates",
+    "nota_prior",
+    "nota_posterior",
+    "abstentions",
+    "next_evidence",
+    "pins",
+    "risk_ledger"
+  ],
+  "title": "S07Output",
+  "type": "object"
+}

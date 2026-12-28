@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-handoff-target"
+version = "0.1.0"
+description = "Genoarch hand-off adapters for the target to translation chain (S05 to S09, S09 to S10, S09 to S11, S11 to S14, S09 to S18, S14 and S18 to S15, S15 to S17) and NOT_BUILT stub envelopes for S12 and S13 (research use only)"
+requires-python = ">=3.10"
+# the sibling packages are in-repository packages under packages/; the tests find them through conftest.py
+dependencies = [
+    "genoarch-schema>=0.1.0",
+    "genoarch-prov>=0.1.0",
+    "genoarch-target>=0.1.0",
+    "genoarch-structure>=0.1.0",
+    "genoarch-compounds>=0.1.0",
+    "genoarch-safety>=0.1.0",
+    "genoarch-feasibility>=0.1.0",
+    "genoarch-landscape>=0.1.0",
+    "genoarch-translation>=0.1.0",
+    "genoarch-report>=0.1.0",
+    "genoarch-reconcile>=0.1.0",
+    "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_handoff_target*"]

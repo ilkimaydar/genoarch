@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genoarch-routing"
+version = "0.1.0"
+description = "Genoarch Step 8 unsolved-case routing: routing rules, consent-gated level-1 exports, dossier, release-delta attribution, deposit draft, cohort test, yield counts, match triage, trigger registry (research use only, drafts only)"
+requires-python = ">=3.10"
+dependencies = ["genoarch-schema>=0.1.0", "genoarch-interop>=0.1.0", "genoarch-gov>=0.1.0", "genoarch-prov>=0.1.0", "numpy>=1.24", "pydantic>=2.5"]  # the genoarch-* packages are in this repository (packages/)
+
+[project.optional-dependencies]
+# tests and tooling only
+test = ["pytest>=8", "hypothesis>=6", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+include = ["genoarch_routing*"]

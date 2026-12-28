@@ -1,0 +1,92 @@
+{
+  "calibrators": [
+    "calibrators/SYN-CAL-PLDDT-0.synthetic.json"
+  ],
+  "evidence": {
+    "afdb_candidates": [
+      {
+        "accession": "P0SYN7",
+        "all_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "coordinates_file": "coords/AF-P0SYN7-F1.ca.tsv",
+        "entry_id": "AF-P0SYN7-F1@v6",
+        "latest_version": 6,
+        "model_created": "2026-08-15",
+        "uniprot_range": [
+          1,
+          100
+        ],
+        "version": 6
+      }
+    ],
+    "curated_features": [
+      {
+        "feature_type": "binding",
+        "residues": [
+          48,
+          50,
+          51
+        ]
+      }
+    ],
+    "pdb_candidates": [
+      {
+        "engineered_positions": [],
+        "entry_id": "0SYZ:A",
+        "initial_release_date": "2026-09-01",
+        "mapped_uniprot": "P0SYN7",
+        "mapping": [
+          {
+            "author_residue_number": 50,
+            "structure_aa": "L",
+            "uniprot_position": 50
+          }
+        ],
+        "method": "X-ray diffraction",
+        "method_class": "xray",
+        "observed_fraction": 0.9,
+        "resolution_A": 1.8,
+        "source_rank": 1,
+        "uniprot_range": [
+          1,
+          100
+        ]
+      }
+    ],
+    "pdb_snapshot": "2026-06-24",
+    "sifts_snapshot": "2026-06-24",
+    "uniprot": {
+      "accession": "P0SYN7",
+      "gene_symbol": "SYNG7",
+      "retrieved": "2026-06-24",
+      "sequence": "VMYFMWFVTRTAHRLKATRTFLFVTYICELILTGVSQFDSFAGELETLELVWWNGLSMDGVNEDNCKHWRRLSRWQRHQEKVPGHYVVGEMVIHWAKWPL"
+    }
+  },
+  "header": "SYNTHETIC, not a real person",
+  "input": {
+    "allow_prediction": true,
+    "alpha": 0.1,
+    "case_id": "SYN-S10-0007",
+    "knowledge_asof": "2026-06-30",
+    "max_prediction_credits": 240,
+    "residues": [
+      {
+        "alt_aa": "P",
+        "position": 50,
+        "ref_aa": "L"
+      }
+    ],
+    "target": {
+      "taxid": 9606,
+      "uniprot": "P0SYN7"
+    }
+  },
+  "note": "SYNTHETIC. The only experimental entry was released after the as-of date and is dropped; the model was created after it too, so asof_exact is false.",
+  "synthetic": true
+}

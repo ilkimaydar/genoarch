@@ -1,0 +1,190 @@
+{
+ "_label": "SYNTHETIC. Invented genes, diseases, variants, curation panels, criteria and numbers; resource pins are illustrative. Not real patient data. Research use only.",
+ "blocks": [
+  "mechanism_map",
+  "reach_map",
+  "oligo_criteria",
+  "validity_gate"
+ ],
+ "score_state": {
+  "3": "sufficient",
+  "2": "emerging",
+  "1": "limited",
+  "0": "none",
+  "30": "recessive",
+  "40": "unlikely",
+  "-1": "not_evaluated",
+  "null": "not_curated"
+ },
+ "state_extra": [
+  "unavailable"
+ ],
+ "gate": [
+  "pass",
+  "pass_with_notice",
+  "hold",
+  "not_replayable"
+ ],
+ "gate_map": {
+  "OK": "pass",
+  "UNKNOWN": "pass_with_notice",
+  "UNGRADED": "pass_with_notice",
+  "CONFLICT": "hold",
+  "LIMITED_OR_BELOW": "hold"
+ },
+ "notice_flags": [
+  "S09D-NOTICE_UNCURATED",
+  "S09D-NOTICE_UNGRADED"
+ ],
+ "reach_verdict": [
+  "reachable",
+  "conditional",
+  "not_assessable"
+ ],
+ "reach_family": [
+  "replacement",
+  "oligonucleotide",
+  "small_molecule"
+ ],
+ "modality_family": {
+  "augment_or_replace": "replacement",
+  "potentiate_correct_readthrough": "small_molecule",
+  "redirect_splicing": "oligonucleotide",
+  "allele_selective_reduction": "oligonucleotide",
+  "total_reduction": "oligonucleotide",
+  "substrate_or_pathway_offset": "small_molecule"
+ },
+ "condition_state": [
+  "met",
+  "unmet",
+  "unknown"
+ ],
+ "strength": [
+  "curated",
+  "assumed",
+  null
+ ],
+ "criteria_category": [
+  "met",
+  "partly_met",
+  "not_met",
+  "cannot_assess"
+ ],
+ "approach": [
+  "splice_correction",
+  "exon_skipping",
+  "rna_knockdown"
+ ],
+ "functional_evidence": [
+  "supports",
+  "contradicts",
+  "none",
+  "not_searched"
+ ],
+ "criterion_state": [
+  "met",
+  "not_met",
+  "unknown"
+ ],
+ "criterion_kind": [
+  "required",
+  "exclusion",
+  "assessor_only"
+ ],
+ "criterion_by": [
+  "machine",
+  "assessor"
+ ],
+ "basis": [
+  "molecular_exclusion",
+  "molecular_unlikely",
+  "functional_failure",
+  "insufficient"
+ ],
+ "oligo_state": [
+  "prefill",
+  "assessed"
+ ],
+ "oligo_mode": [
+  "class",
+  "variant"
+ ],
+ "assessor_tool": [
+  "manual",
+  "n1c_calculator",
+  "avec"
+ ],
+ "action": [
+  "new_curation",
+  "stated_disease_moi",
+  "use_current_pins",
+  "owner_decision",
+  "report_template_issue"
+ ],
+ "abstention_codes": [
+  "VALIDITY_CONFLICT",
+  "VALIDITY_LIMITED_OR_BELOW"
+ ],
+ "flag_codes": [
+  "S09A-INCREASE_WITH_TS",
+  "S09A-TS_NOT_CLEARED",
+  "S09A-REDUCE_WITH_HI",
+  "S09A-HI_NOT_CLEARED",
+  "S09A-HI_CONSTRAINT_DISCORDANT",
+  "S09A-PARENT_NOT_IN_SET",
+  "S09B-RULE_UNREVIEWED",
+  "S09B-CAPACITY_MISSING",
+  "S09B-CDS_EXCEEDS_CAPACITY",
+  "S09B-NO_RULE",
+  "S09B-NO_TISSUE",
+  "S09C-CLASS_MODE",
+  "S09C-CRITERIA_STALE",
+  "S09C-ASSAY_NEEDED",
+  "S09C-REFUSE-VARIANT_MODE",
+  "S09C-REFUSE-LINT",
+  "S09D-NOTICE_UNCURATED",
+  "S09D-NOTICE_UNGRADED",
+  "S09D-SOURCE_DISAGREE",
+  "S09D-NOT_REPLAYABLE"
+ ],
+ "fixed_notes": [
+  "criteria_scope_note",
+  "criteria_person_note"
+ ],
+ "resource_fields": [
+  "name",
+  "version",
+  "released",
+  "endpoint",
+  "retrieved_utc",
+  "licence_class"
+ ],
+ "sources": [
+  {
+   "name": "4c resolver output (GenCC pin, ClinGen snapshot)",
+   "access": "public"
+  },
+  {
+   "name": "Open Targets Platform GraphQL (S09's two queries per gene)",
+   "access": "public"
+  },
+  {
+   "name": "MaveDB availability and scores (SB9-D4; off by default)",
+   "access": "public"
+  },
+  {
+   "name": "Pinned MANE Select annotation (SF5)",
+   "access": "public"
+  }
+ ],
+ "controlled_access_names": [
+  "dbgap",
+  "ega",
+  "uk biobank",
+  "controlled access",
+  "all of us"
+ ],
+ "egress_hosts": [
+  "api.platform.opentargets.org"
+ ]
+}

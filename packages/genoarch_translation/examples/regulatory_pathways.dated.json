@@ -1,0 +1,118 @@
+{
+  "_label": "Information-level regulatory map for S15, first version. Each row is a human-reviewed reading of a public source, not legal advice and not a determination that any route applies to a case. recorded_at is when the platform learned the row; effective_from and effective_to are when the rule applies. retrieved_at is the timestamp of the stored page copy the fetch tool reported, or null where it was not captured; read_on is the date the page was read. Rows with verified false are title-level or secondary only. review.signed_off is false everywhere: no regulatory-affairs reviewer has signed this table (owner decision D-S15-2).",
+  "table_version": "reg-2026-12-23.1",
+  "rows": [
+    {
+      "id": "US-ORPHAN-DESIGNATION", "jurisdiction": "US", "instrument": "Orphan drug designation (FDA, Office of Orphan Products Development)", "kind": "designation", "status": "in_force",
+      "summary": "Designation for a drug or biologic aimed at a rare disease. The statute defines this as fewer than 200,000 affected people in the United States, or no reasonable expectation of recovering development costs. The request must come before a marketing application, and the applicant consents to public notice. Listed incentives are tax credits for qualified clinical trials, an exemption from user fees and potential seven-year market exclusivity after approval.",
+      "source_urls": ["https://www.fda.gov/industry/medical-products-rare-diseases-and-conditions/designating-orphan-product-drugs-and-biological-products", "https://www.law.cornell.edu/uscode/text/21/360bb"],
+      "source_kind": "official_page_and_statute_text", "retrieved_at": null, "read_on": "2026-12-23", "content_current": null, "effective_from": null, "effective_to": null, "recorded_at": "2026-12-23", "verified": true,
+      "caveats": ["The statute was read as reproduced by Cornell LII, not on the official code site.", "Designation database format and download terms not read (UNVERIFIED)."],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "US-RPD-DESIGNATION-VOUCHER", "jurisdiction": "US", "instrument": "Rare pediatric disease designation and priority review voucher program (FDA)", "kind": "designation", "status": "sunsetting",
+      "summary": "A designation that can be requested before a marketing application, stating whether orphan or fast-track status is also requested. The FDA page says that under the Consolidated Appropriations Act, 2026 (enacted 2026-02-03) no vouchers are awarded after 2029-09-30. The page does not give the definition of a rare pediatric disease and points to draft guidance.",
+      "source_urls": ["https://www.fda.gov/industry/medical-products-rare-diseases-and-conditions/rare-pediatric-disease-designation-and-priority-review-voucher-programs"],
+      "source_kind": "official_page", "retrieved_at": null, "read_on": "2026-12-23", "content_current": null, "effective_from": "2026-02-03", "effective_to": "2029-09-30", "recorded_at": "2026-12-23", "verified": true,
+      "caveats": ["Definition of rare pediatric disease not read (UNVERIFIED)."],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "US-PLAUSIBLE-MECHANISM-DRAFT", "jurisdiction": "US", "instrument": "Plausible mechanism framework, draft guidance (CBER and CDER)", "kind": "guidance", "status": "draft",
+      "summary": "Draft, non-binding guidance on individualized therapies that target a specific genetic condition with a known biological cause, discussing genome editing and RNA-based products. It applies where clinical evidence from a limited number of patients will be available, and names nonclinical, clinical and manufacturing evidence elements. Docket FDA-2026-D-1256; Federal Register notice 2026-02-25 (91 FR 9283); comment deadline 2026-04-27. Whether it has been finalized is UNVERIFIED.",
+      "source_urls": ["https://www.federalregister.gov/documents/2026/02/25/2026-03713/considerations-for-the-use-of-the-plausible-mechanism-framework-to-develop-individualized-therapies"],
+      "source_kind": "federal_register_notice_and_official_page", "retrieved_at": null, "read_on": "2026-12-23", "content_current": null, "effective_from": "2026-02-25", "effective_to": null, "recorded_at": "2026-12-23", "verified": true,
+      "caveats": ["Match between this draft and the 2025 journal description of the pathway was not checked."],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "US-GENOME-EDITING-BLA-DRAFT", "jurisdiction": "US", "instrument": "Individualized human genome editing products, draft guidance on BLA submission and postapproval management", "kind": "guidance", "status": "draft",
+      "summary": "A Federal Register notice dated 2026-10-28 (document 2026-21954) announces draft guidance with this title. Only the title and date were seen, in a search result; the page itself could not be fetched, so scope, docket and comment deadline are unknown.",
+      "source_urls": ["https://www.federalregister.gov/documents/2026/10/28/2026-21954/individualized-human-genome-editing-products-considerations-for-bla-submission-and-postapproval"],
+      "source_kind": "search_result_title_only", "retrieved_at": null, "read_on": "2026-12-23", "content_current": null, "effective_from": "2026-10-28", "effective_to": null, "recorded_at": "2026-12-23", "verified": false,
+      "caveats": ["Title-level only (UNVERIFIED)."],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "US-RDEP", "jurisdiction": "US", "instrument": "Rare Disease Evidence Principles (CDER and CBER)", "kind": "process", "status": "in_force",
+      "summary": "A process for therapies aimed at very small populations (generally fewer than 1,000 people in the United States) where a known inborn genetic defect drives the disease, progression is rapid or severe, and no adequate alternative changes the course. The page describes substantial evidence from one adequate and well-controlled study, which may be single-arm, plus robust confirmatory evidence. A request goes to an existing IND before a pivotal trial, with a meeting request, and is separate from orphan designation. Page dated 2025-09-03.",
+      "source_urls": ["https://www.fda.gov/industry/fda-rare-disease-innovation-hub/cdercber-rare-disease-evidence-principles-rdep"],
+      "source_kind": "official_page", "retrieved_at": "2026-12-19T09:15:00Z", "read_on": "2026-12-23", "content_current": "2025-09-03", "effective_from": "2025-09-03", "effective_to": null, "recorded_at": "2026-12-23", "verified": true,
+      "caveats": ["The page calls the process proposed; later changes not checked."],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "US-EXPANDED-ACCESS", "jurisdiction": "US", "instrument": "Expanded access (individual patient, emergency, intermediate-size population, treatment IND)", "kind": "access_route", "status": "in_force",
+      "summary": "Access to an investigational product outside a trial. Under 21 CFR 312.305(a) FDA must find a serious or immediately life-threatening condition with no comparable alternative, benefit that justifies the risks, and no interference with trials that could support approval. A new expanded-access IND takes effect 30 days after receipt or earlier on FDA notice. A physician's individual request uses Form FDA 3926, usually with the developer's letter of authorization; emergency use can begin on FDA authorization, with IRB notice within 5 business days. Non-emergency requests need IRB review.",
+      "source_urls": ["https://www.fda.gov/news-events/expanded-access/expanded-access-how-submit-request-forms", "https://www.law.cornell.edu/cfr/text/21/312.305"],
+      "source_kind": "official_page_and_regulation_text", "retrieved_at": "2026-12-17T23:01:00Z", "read_on": "2026-12-23", "content_current": null, "effective_from": null, "effective_to": null, "recorded_at": "2026-12-23", "verified": true,
+      "caveats": ["The retrieved_at stamp belongs to the regulation page; the forms page stamp was not captured."],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "US-RIGHT-TO-TRY", "jurisdiction": "US", "instrument": "Federal Right to Try pathway", "kind": "access_route", "status": "in_force",
+      "summary": "A route outside FDA review of individual requests. The FDA page lists conditions on the person (life-threatening condition, approved options exhausted and no trial access, certified by a physician, written informed consent) and on the product (phase 1 completed, not approved for any use, active development with an IND or a filed application, no clinical hold). The law does not require a sponsor to supply the product. Sponsors that do supply it file an annual report by March 31 on Form FDA 5023. The page does not give the year of enactment.",
+      "source_urls": ["https://www.fda.gov/patients/learn-about-expanded-access-and-other-treatment-options/right-try"],
+      "source_kind": "official_page", "retrieved_at": "2026-12-19T06:58:00Z", "read_on": "2026-12-23", "content_current": null, "effective_from": null, "effective_to": null, "recorded_at": "2026-12-23", "verified": true,
+      "caveats": [],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "US-INDIVIDUALIZED-ASO-DRAFT", "jurisdiction": "US", "instrument": "IND submissions for individualized antisense oligonucleotide drug products, draft guidance (CDER)", "kind": "guidance", "status": "draft",
+      "summary": "Draft guidance dated December 2021 (docket FDA-2021-D-1140) on the clinical content expected in IND submissions covering individualized antisense oligonucleotide products for severely debilitating or life-threatening diseases. It addresses clinical topics, not chemistry, manufacturing and controls. Whether a companion manufacturing guidance exists, and whether this draft was finalized, is UNVERIFIED.",
+      "source_urls": ["https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigational-new-drug-application-submissions-individualized-antisense-oligonucleotide-drug-0"],
+      "source_kind": "official_page", "retrieved_at": "2026-12-20T11:15:00Z", "read_on": "2026-12-23", "content_current": null, "effective_from": "2021-12-01", "effective_to": null, "recorded_at": "2026-12-23", "verified": true,
+      "caveats": ["Finalization status UNVERIFIED."],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "EU-ORPHAN-DESIGNATION", "jurisdiction": "EU", "instrument": "Orphan designation (EMA committee COMP, European Commission decision)", "kind": "designation", "status": "in_force",
+      "summary": "The condition must be life-threatening or chronically debilitating and affect no more than 5 in 10,000 people in the EU, or be unlikely to repay development costs; no satisfactory authorised method must exist, or the product must offer significant benefit. COMP evaluates within 90 days of validation and EMA sends its opinion to the Commission, which grants the designation. Listed incentives: protocol assistance, fee reductions (academic applicants for protocol assistance since 2020-06-19) and market exclusivity (10 years once designation is maintained at authorisation, plus 2 for paediatric study results). The EU pharmaceutical reform row may change the exclusivity terms.",
+      "source_urls": ["https://www.ema.europa.eu/en/human-regulatory-overview/orphan-designation-overview"],
+      "source_kind": "official_page", "retrieved_at": null, "read_on": "2026-12-23", "content_current": null, "effective_from": null, "effective_to": null, "recorded_at": "2026-12-23", "verified": true,
+      "caveats": ["Register of designations and its download terms not read (UNVERIFIED)."],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "EU-COMPASSIONATE-USE", "jurisdiction": "EU", "instrument": "Compassionate use (Article 83, Regulation (EC) No 726/2004)", "kind": "access_route", "status": "in_force",
+      "summary": "Access to a not-yet-authorised medicine for people with a disease that lacks a satisfactory authorised treatment and who cannot join a trial; the medicine must be in trials or under authorisation review. Member States coordinate and run the programmes under their own rules. EMA's committee CHMP can give advice on request from national authorities, which creates no legal framework, and manufacturers should not request it. Named-patient supply by a doctor from a manufacturer is distinct and need not be reported to EMA.",
+      "source_urls": ["https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compassionate-use"],
+      "source_kind": "official_page", "retrieved_at": "2026-11-03T15:40:00Z", "read_on": "2026-12-23", "content_current": null, "effective_from": null, "effective_to": null, "recorded_at": "2026-12-23", "verified": true,
+      "caveats": ["National rules differ and were not mapped."],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "EU-CTIS", "jurisdiction": "EU", "instrument": "Clinical Trials Information System and public portal (Regulation (EU) No 536/2014)", "kind": "trial_system", "status": "in_force",
+      "summary": "CTIS handles trial applications and results under the EU Clinical Trials Regulation. The public portal at euclinicaltrials.eu (live since 2022-01-31) offers a trial search and map showing the EU trial number, therapeutic area, sponsor, recruitment and dates. Trials started before 2023-01-31 under the older Directive sit in a separate register (clinicaltrialsregister.eu). The EMA page mentions no bulk download or public API, so S15 links out and does not query it.",
+      "source_urls": ["https://www.ema.europa.eu/en/human-regulatory-overview/research-development/clinical-trials-human-medicines/clinical-trials-information-system"],
+      "source_kind": "official_page", "retrieved_at": "2026-12-07T17:39:00Z", "read_on": "2026-12-23", "content_current": null, "effective_from": "2022-01-31", "effective_to": null, "recorded_at": "2026-12-23", "verified": true,
+      "caveats": ["Programmatic access UNVERIFIED."],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "EU-PHARMA-PACKAGE-PENDING", "jurisdiction": "EU", "instrument": "EU pharmaceutical legislation reform (new Regulation and Directive)", "kind": "pending_reform", "status": "pending",
+      "summary": "The Council page records a Council and Parliament agreement on 2025-12-11 and an orphan market exclusivity of up to 11 years for breakthrough products. A law-firm summary dated 2026-11-26 (secondary) reports Parliament approval at second reading on 2026-11-25, a nine-year baseline and application 24 months after entry into force, with signature and Official Journal publication still to come. Primary text not read; treat every figure as provisional.",
+      "source_urls": ["https://www.consilium.europa.eu/en/policies/pharma-pack/", "https://cms.law/en/aut/legal-updates/eu-pharmaceutical-package-adopted-what-the-final-texts-mean-for-companies"],
+      "source_kind": "official_page_and_secondary_law_firm", "retrieved_at": null, "read_on": "2026-12-23", "content_current": "2026-11-26", "effective_from": null, "effective_to": null, "recorded_at": "2026-12-23", "verified": false,
+      "caveats": ["Primary legal text not read (UNVERIFIED)."],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "INT-WHO-ICTRP", "jurisdiction": "INT", "instrument": "WHO International Clinical Trials Registry Platform", "kind": "trial_system", "status": "in_force",
+      "summary": "A search portal at trialsearch.who.int that also searches other registries, with an API web service linked from the WHO page and bulk record sets available to institutions through a request form. Access terms for the API were not stated on the page, so S15 links out and does not query it.",
+      "source_urls": ["https://www.who.int/tools/clinical-trials-registry-platform"],
+      "source_kind": "official_page", "retrieved_at": null, "read_on": "2026-12-23", "content_current": null, "effective_from": null, "effective_to": null, "recorded_at": "2026-12-23", "verified": true,
+      "caveats": ["API terms UNVERIFIED."],
+      "review": {"signed_off": false, "reviewer": null}
+    },
+    {
+      "id": "INT-OTHER-JURISDICTIONS", "jurisdiction": "INT", "instrument": "Other jurisdictions (for example Japan, United Kingdom, Canada, Australia)", "kind": "not_mapped", "status": "not_mapped",
+      "summary": "Not mapped in this version. A published comparison of orphan regulation across the FDA, EMA and Japan's PMDA exists in the project library (UDL-06261), read at abstract level only.",
+      "source_urls": [],
+      "source_kind": "none", "retrieved_at": null, "read_on": "2026-12-23", "content_current": null, "effective_from": null, "effective_to": null, "recorded_at": "2026-12-23", "verified": false,
+      "caveats": ["No primary source read (UNVERIFIED)."],
+      "review": {"signed_off": false, "reviewer": null}
+    }
+  ]
+}

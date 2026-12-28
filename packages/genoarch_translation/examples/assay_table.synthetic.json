@@ -1,0 +1,108 @@
+{
+ "_label": "DRAFT assay-class table, my pick, class names only, unreviewed. A functional-genomics reviewer owns the real table and each row must cite a source before release (owner decision SB12-D9). It holds no procedure, quantity or condition.",
+ "table_version": "assay-classes-SYNTH-0",
+ "reviewed": false,
+ "rows": [
+  {
+   "row_id": "A1",
+   "mechanism": "LoF",
+   "assay_class": "protein_function_readout",
+   "model_classes": [
+    "engineered_cell_line",
+    "ipsc_derived_cell",
+    "patient_derived_cell_line"
+   ]
+  },
+  {
+   "row_id": "A2",
+   "mechanism": "LoF",
+   "assay_class": "rescue_readout",
+   "model_classes": [
+    "engineered_cell_line",
+    "zebrafish",
+    "mouse"
+   ]
+  },
+  {
+   "row_id": "A3",
+   "mechanism": "LoF",
+   "assay_class": "organismal_phenotype_readout",
+   "model_classes": [
+    "mouse",
+    "zebrafish",
+    "fly",
+    "worm",
+    "rat"
+   ]
+  },
+  {
+   "row_id": "A4",
+   "mechanism": "GoF",
+   "assay_class": "protein_function_readout",
+   "model_classes": [
+    "engineered_cell_line",
+    "ipsc_derived_cell",
+    "patient_derived_cell_line"
+   ]
+  },
+  {
+   "row_id": "A5",
+   "mechanism": "GoF",
+   "assay_class": "pathway_reporter_readout",
+   "model_classes": [
+    "engineered_cell_line",
+    "ipsc_derived_cell"
+   ]
+  },
+  {
+   "row_id": "A6",
+   "mechanism": "GoF",
+   "assay_class": "allele_specific_expression_readout",
+   "model_classes": [
+    "patient_derived_cell_line",
+    "ipsc_derived_cell"
+   ]
+  },
+  {
+   "row_id": "A7",
+   "mechanism": "GoF",
+   "assay_class": "organismal_phenotype_readout",
+   "model_classes": [
+    "mouse",
+    "zebrafish",
+    "fly",
+    "worm",
+    "rat"
+   ]
+  },
+  {
+   "row_id": "A8",
+   "mechanism": "DN",
+   "assay_class": "protein_function_readout",
+   "model_classes": [
+    "engineered_cell_line",
+    "ipsc_derived_cell",
+    "patient_derived_cell_line"
+   ]
+  },
+  {
+   "row_id": "A9",
+   "mechanism": "DN",
+   "assay_class": "localisation_readout",
+   "model_classes": [
+    "engineered_cell_line",
+    "ipsc_derived_cell"
+   ]
+  },
+  {
+   "row_id": "A10",
+   "mechanism": "any",
+   "assay_class": "expression_level_readout",
+   "model_classes": [
+    "patient_derived_cell_line",
+    "ipsc_derived_cell",
+    "engineered_cell_line"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+SYNTHETIC, not a real person
+# DRAFT for a qualified reviewer. Criteria come from the official page, in the reviewer's own words, no digits. Nothing is sent. Research use only.
+reg_id	jurisdiction	instrument	source_urls	criterion_text_own_words	criterion_kind	reviewer_signs_off	read_on
+SYNTH-EU-ACCESS	EU	Synthetic EU access route	https://example.invalid/reg/synth-eu-access				
+SYNTH-EU-PORTAL	EU	Synthetic EU trial portal	https://example.invalid/reg/synth-eu-portal				
+SYNTH-US-ACCESS	US	Synthetic US access route	https://example.invalid/reg/synth-us-access				

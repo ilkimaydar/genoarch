@@ -1,7 +1,7 @@
 # How to read a Genoarch result
 
 This guide follows the Analyze page from top to bottom, in the order the page prints each part. It says what each label means and what it does not mean. A term from the Human Phenotype Ontology (HPO) is a standard name and identifier for one clinical feature, such as Arachnodactyly. Words that are new to you are explained in [GLOSSARY.md](GLOSSARY.md).
-Genoarch is for research use only. It is not a medical device, and a result is a research lead, not a diagnosis.
+Genoarch is for research use only. It is not a medical device, and a result is a research lead, not a diagnosis. One AI model family (Anthropic Claude) wrote this file, and no person has reviewed it.
 The accuracy figures here are provisional runs by AI agents on solved, published cases. They are not measurements on undiagnosed patients.
 
 ## The two kinds of accuracy figure
@@ -93,3 +93,9 @@ A true disease in the first ten rows is a benchmark event on solved cases. For a
 - It does not mean ten different conditions. The index lists OMIM, Orphanet and DECIPHER entries separately and does not merge them, so one condition can fill two rows.
 - It does not mean a gene is linked to the person whose terms you entered. A gene hypothesis is a phenotype overlap, and the strict top-10 gene figure of 0.489 holds for solved, published cases only.
 - It does not replace variant analysis, family data, an examination or a clinician. Genoarch uses phenotype terms only in this version.
+
+## The Method view, column by column
+
+The Method view prints a table of accuracy figures with two figure columns. The column "Case's own paper in the index" is the headline run, and each figure in it carries its 95% interval from the E0b file. The column "Case's own paper withheld" is the strict run. The strict column stands beside the headline column for every row.
+Where the E0b run did not measure a row, the headline column prints "not measured in E0b" and the strict column prints "not measured". Three rows are marked this way: the negative log-likelihood, the expected calibration error before temperature scaling, and the gene expected calibration error. The page used to print a number in these places.
+The sentence that explains a percentage says the same about the gene value: it was not measured in E0b. Read such a cell as "no figure exists to compare". It is not a good result and it is not a bad one.

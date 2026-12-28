@@ -1,0 +1,170 @@
+{
+  "accounts": {
+    "analyst": "acct_analyst_a",
+    "collaborator": "acct_collab_c",
+    "owner": "acct_owner_o",
+    "reviewer": "acct_reviewer_b"
+  },
+  "candidates": [
+    "SYNTHG1",
+    "SYNTHG2"
+  ],
+  "case_id": "case_synth00001",
+  "governance_record": "cgr_c0_public_case.synthetic.json",
+  "header": "SYNTHETIC, not a real person",
+  "references": [
+    {
+      "authors": [
+        "Jacobsen, Julius O. B. and others"
+      ],
+      "doi": "10.1038/s41587-022-01357-4",
+      "journal": "Nature Biotechnology",
+      "kind": "article",
+      "ref_id": "pmid35705716",
+      "title": "The {GA4GH} Phenopacket schema defines a computable representation of clinical data",
+      "year": 2022
+    },
+    {
+      "kind": "dataset",
+      "ref_id": "pin_synthetic_clinvar",
+      "retrieved": "2026-12-06",
+      "title": "synthetic_clinvar_extract",
+      "version": "2026-11-05"
+    },
+    {
+      "doi": "10.1000/synthetic.0001",
+      "kind": "article",
+      "ref_id": "paper_doi_only"
+    }
+  ],
+  "synthetic": true,
+  "v1": {
+    "assembled_at": "2026-12-02T09:00:00Z",
+    "items": [
+      {
+        "label": "gate",
+        "object": "reconciliation",
+        "predicate": "gate",
+        "source": "s05_engine",
+        "stage": "S05",
+        "subject": "SYNTHG1",
+        "value": {
+          "score": 0.384,
+          "threshold": 0.78,
+          "verdict": "ABSTAINED"
+        }
+      },
+      {
+        "label": "expression",
+        "licence_class": "D",
+        "link": "https://example.invalid/synthetic/record/SYN-EXP-0001",
+        "object": "tissue_panel",
+        "predicate": "expression",
+        "source": "synthetic_expression_table",
+        "stage": "S06",
+        "subject": "SYNTHG1",
+        "value": {
+          "level": "high",
+          "tissue": "synthetic_tissue"
+        }
+      },
+      {
+        "attribution": "SYNTHETIC attribution string for the invented ClinVar-like resource, shown exactly as the resource record gives it.",
+        "licence_class": "B",
+        "object": "assertion",
+        "predicate": "clinvar_assertion",
+        "source": "synthetic_clinvar_extract",
+        "stage": "S04",
+        "subject": "SYNTHG1",
+        "value": {
+          "assertion": "none"
+        }
+      },
+      {
+        "object": "novelty",
+        "predicate": "novelty_check",
+        "source": "s08_engine",
+        "stage": "S08",
+        "subject": "SYNTHG1",
+        "value": {
+          "novelty": "absent"
+        }
+      }
+    ],
+    "knowledge_asof": "2026-10-01",
+    "pins": [
+      {
+        "resource": "synthetic_clinvar_extract",
+        "version": "2026-10-01"
+      }
+    ],
+    "profile": "internal",
+    "run_id": "run_syn_0001"
+  },
+  "v2": {
+    "assembled_at": "2026-12-06T09:00:00Z",
+    "items": [
+      {
+        "label": "gate",
+        "object": "reconciliation",
+        "predicate": "gate",
+        "source": "s05_engine",
+        "stage": "S05",
+        "subject": "SYNTHG1",
+        "value": {
+          "score": 0.512,
+          "threshold": 0.78,
+          "verdict": "ABSTAINED"
+        }
+      },
+      {
+        "label": "expression",
+        "licence_class": "D",
+        "link": "https://example.invalid/synthetic/record/SYN-EXP-0001",
+        "object": "tissue_panel",
+        "predicate": "expression",
+        "source": "synthetic_expression_table",
+        "stage": "S06",
+        "subject": "SYNTHG1",
+        "value": {
+          "level": "high",
+          "tissue": "synthetic_tissue"
+        }
+      },
+      {
+        "attribution": "SYNTHETIC attribution string for the invented ClinVar-like resource, shown exactly as the resource record gives it.",
+        "licence_class": "B",
+        "object": "assertion",
+        "predicate": "clinvar_assertion",
+        "source": "synthetic_clinvar_extract",
+        "stage": "S04",
+        "subject": "SYNTHG1",
+        "value": {
+          "assertion": "recorded"
+        }
+      },
+      {
+        "attribution": "SYNTHETIC attribution string for the invented ClinVar-like resource, shown exactly as the resource record gives it.",
+        "licence_class": "B",
+        "object": "record",
+        "predicate": "clinvar_record",
+        "source": "synthetic_clinvar_extract",
+        "stage": "S04",
+        "subject": "SYNTHG1",
+        "value": {
+          "accession": "SYN-REC-0001",
+          "release": "2026-11-05"
+        }
+      }
+    ],
+    "knowledge_asof": "2026-11-05",
+    "pins": [
+      {
+        "resource": "synthetic_clinvar_extract",
+        "version": "2026-11-05"
+      }
+    ],
+    "profile": "partner_share",
+    "run_id": "run_syn_0002"
+  }
+}

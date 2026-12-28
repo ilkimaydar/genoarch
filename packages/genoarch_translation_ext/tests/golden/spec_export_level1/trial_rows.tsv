@@ -1,0 +1,16 @@
+# udp_header_lines: 7
+# udp_ruo: RESEARCH USE ONLY — NOT FOR CLINICAL USE Genoarch is a research tool for generating hypotheses about biological mechanism in rare and undiagnosed disease. It is intended for use by researchers. It is not intended to diagnose, cure, mitigate, treat or prevent any disease in any individual, and not for use in clinical care or in any time-critical decision. Genoarch is not a medical device. It has not been reviewed, cleared or approved by the US Food and Drug Administration or any other regulator, and has not been clinically validated. Outputs are ranked hypotheses generated from public databases and statistical models. They are frequently incomplete and may be wrong. Each is shown with the evidence and sources that produced it so you can review that basis yourself. No output should be used to make a decision about any patient. Do not enter protected health information, personally identifiable information, or any data you are not authorised to disclose to a third party. See the Data Handling Statement.
+# udp_as_of: 2026-12-23
+# udp_dossier_sha256: sha256:51b6bf5d89137901f31e4d9f6d901ce9a83d222204f265469809bb4d1abde558
+# udp_dictionary_version: sb13-dict-1
+# udp_level: 1
+# udp_formula_guard: a text cell that starts with = + - or @ carries a leading apostrophe
+nct_id	status	phases	match_confidence	match_basis	generic_condition	n_of_1	variant_mention	stop_classes	enrollment
+SYNTH-NCT00000011	active_not_recruiting	PHASE1;PHASE2	high	gene_in_title;listed_by_s21	true	both	withheld		1
+SYNTH-NCT00000012	terminated	PHASE2	high	gene_in_title;condition_term;listed_by_s21	false	none	withheld	business	12
+SYNTH-NCT00000013	withdrawn	PHASE1	medium	gene_in_summary;condition_term	false	none	withheld	enrollment	0
+SYNTH-NCT00000014	terminated	PHASE2	high	gene_in_title;condition_term	false	none	withheld	efficacy;safety	30
+SYNTH-NCT00000015	suspended	PHASE1	high	gene_in_title;condition_term	false	none	withheld	unknown	6
+SYNTH-NCT00000016	completed		medium	gene_in_title;condition_term	false	none	withheld		80
+SYNTH-NCT00000017	recruiting	NA	low	condition_term	false	none	withheld		40
+SYNTH-NCT00000019	terminated	PHASE2	high	gene_in_title;condition_term	false	none	withheld	business;enrollment	9

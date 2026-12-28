@@ -1,0 +1,22 @@
+{
+  "_synthetic": "SYNTHETIC, not a real person. Invented values for a worked example; not a real variant, gene, patient or measurement. Research use only.",
+  "_case": "No criterion can be evaluated: the tier is withheld and the message says this is not an uncertain-significance result.",
+  "case_id": "SYN-0102",
+  "build": "GRCh38",
+  "variants": [
+    {
+      "id": "12-100000100-G-A",
+      "vep": {
+        "gene": "GENE_B",
+        "consequence": "missense_variant"
+      },
+      "scores": {}
+    }
+  ],
+  "user_evidence": [],
+  "params": {
+    "primary_predictor": "alphamissense",
+    "second_predictor": "esm1b",
+    "licence_mode": "open_only"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "allowlist": {
+    "never_listed": [
+      "10-user-sequence",
+      "12",
+      "13"
+    ],
+    "stages": {
+      "11": {
+        "envelope": "S11",
+        "kind": "envelope",
+        "needs_purpose": "drug_development_research",
+        "outside_requires": [
+          "SG-1",
+          "SG-2",
+          "SG-3",
+          "SG-4",
+          "SG-5"
+        ]
+      },
+      "14": {
+        "envelope": "S14",
+        "kind": "envelope"
+      },
+      "15": {
+        "kind": "assembler"
+      },
+      "4c": {
+        "kind": "sub_block",
+        "parent": "S04"
+      },
+      "6": {
+        "envelope": "S06",
+        "kind": "envelope"
+      },
+      "9": {
+        "envelope": "S09",
+        "kind": "envelope"
+      }
+    },
+    "version": "al-1"
+  },
+  "audience": "owner",
+  "example_marker": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA",
+  "gate_records": {
+    "SG-1": "NOT_RUN",
+    "SG-2": "NOT_RUN",
+    "SG-3": "NOT_RUN",
+    "SG-4": "NOT_RUN",
+    "SG-5": "NOT_RUN"
+  },
+  "header": "SYNTHETIC, not a real person",
+  "note": "F1b. One invented question (identifiers outside the live HGNC, MONDO and ORPHA ranges). The gate records read NOT_RUN, so an outside user could not ask for step 11.",
+  "question": {
+    "diseases": [
+      {
+        "curie": "MONDO:9000001"
+      }
+    ],
+    "genes": [
+      {
+        "hgnc_id": "HGNC:900001"
+      }
+    ],
+    "knowledge_asof": "2025-06-01",
+    "mechanism_set": [
+      "GoF"
+    ],
+    "question_id": "q_synth00001",
+    "spec_version": "1",
+    "stages": [
+      "4c",
+      "6",
+      "9",
+      "11",
+      "14",
+      "15"
+    ]
+  }
+}

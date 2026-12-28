@@ -13,7 +13,7 @@ import pytest
 from genoarch_resources import FetchResponse, RangeNotSatisfiableError, Resource, TransientFetchError
 
 PACKAGE_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_PLAN_DIR = "/home/claude/udp/plan"
+PLAN_DIR_VARIABLE = "GENOARCH_PLAN_DIR"
 
 DS_HEADER = [
     "dataset_id",
@@ -75,10 +75,16 @@ def seed_paths() -> List[Path]:
 
 @pytest.fixture
 def plan_dir() -> Path:
-    """The plan folder with the real licence and dataset registers; the test is skipped when it is absent."""
-    path = Path(os.environ.get("GENOARCH_PLAN_DIR", DEFAULT_PLAN_DIR))
+    """The plan folder with the real licence and dataset registers, taken from GENOARCH_PLAN_DIR; no machine path is built in.
+
+    The test is skipped, with one sentence that names the folder it expects, when the variable is unset or does not name a folder.
+    """
+    value = os.environ.get(PLAN_DIR_VARIABLE)
+    if not value:
+        pytest.skip("GENOARCH_PLAN_DIR is not set; set it to the plan folder (the one that holds licences/ and datasets/) to check the real registers")
+    path = Path(value)
     if not path.is_dir():
-        pytest.skip(f"plan folder {path} is not present (set GENOARCH_PLAN_DIR to run the checks against the real registers)")
+        pytest.skip("GENOARCH_PLAN_DIR does not name an existing folder; it must be the plan folder that holds licences/ and datasets/")
     return path
 
 

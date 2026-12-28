@@ -1,0 +1,279 @@
+{
+ "_note": "SYNTHETIC. DEVICE-ONLY: holds coordinates; never exported, never sent.",
+ "device_only": true,
+ "regions": [
+  {
+   "contig": "chrSYN1",
+   "end": 1202,
+   "exon_rank": 2,
+   "gene": "SYN_GENE_A",
+   "not_callable": [
+    [
+     1180,
+     1202
+    ]
+   ],
+   "positions_known": true,
+   "start": 1100,
+   "state": "PARTIAL",
+   "test_id": "RUN"
+  },
+  {
+   "contig": "chrSYN1",
+   "end": 3100,
+   "exon_rank": 4,
+   "gene": "SYN_GENE_A",
+   "not_callable": [
+    [
+     2998,
+     3100
+    ]
+   ],
+   "positions_known": true,
+   "start": 2998,
+   "state": "NONE",
+   "test_id": "RUN"
+  },
+  {
+   "contig": "chrSYN1",
+   "end": 5602,
+   "exon_rank": 2,
+   "gene": "SYN_GENE_B",
+   "not_callable": [
+    [
+     5498,
+     5602
+    ]
+   ],
+   "positions_known": true,
+   "start": 5498,
+   "state": "NONE",
+   "test_id": "RUN"
+  },
+  {
+   "contig": "chrSYN1",
+   "end": 5102,
+   "exon_rank": 3,
+   "gene": "SYN_GENE_B",
+   "not_callable": [
+    [
+     5040,
+     5102
+    ]
+   ],
+   "positions_known": true,
+   "start": 5040,
+   "state": "UNKNOWN",
+   "test_id": "RUN"
+  },
+  {
+   "contig": "chrSYN3",
+   "end": 500,
+   "exon_rank": 1,
+   "gene": "SYN_GENE_D",
+   "not_callable": [
+    [
+     200,
+     500
+    ]
+   ],
+   "positions_known": true,
+   "start": 200,
+   "state": "UNKNOWN",
+   "test_id": "RUN"
+  },
+  {
+   "contig": "chrSYN1",
+   "end": 1202,
+   "exon_rank": 2,
+   "gene": "SYN_GENE_A",
+   "not_callable": [
+    [
+     1100,
+     1202
+    ]
+   ],
+   "positions_known": true,
+   "start": 1100,
+   "state": "UNKNOWN",
+   "test_id": "T01"
+  },
+  {
+   "contig": "chrSYN1",
+   "end": 2152,
+   "exon_rank": 3,
+   "gene": "SYN_GENE_A",
+   "not_callable": [
+    [
+     1998,
+     2152
+    ]
+   ],
+   "positions_known": true,
+   "start": 1998,
+   "state": "UNKNOWN",
+   "test_id": "T01"
+  },
+  {
+   "contig": "chrSYN1",
+   "end": 3100,
+   "exon_rank": 4,
+   "gene": "SYN_GENE_A",
+   "not_callable": [
+    [
+     2998,
+     3100
+    ]
+   ],
+   "positions_known": true,
+   "start": 2998,
+   "state": "UNKNOWN",
+   "test_id": "T01"
+  },
+  {
+   "contig": "chrSYN1",
+   "end": 6060,
+   "exon_rank": 1,
+   "gene": "SYN_GENE_B",
+   "not_callable": [
+    [
+     5998,
+     6060
+    ]
+   ],
+   "positions_known": true,
+   "start": 5998,
+   "state": "UNKNOWN",
+   "test_id": "T01"
+  },
+  {
+   "contig": "chrSYN1",
+   "end": 5602,
+   "exon_rank": 2,
+   "gene": "SYN_GENE_B",
+   "not_callable": [
+    [
+     5498,
+     5602
+    ]
+   ],
+   "positions_known": true,
+   "start": 5498,
+   "state": "UNKNOWN",
+   "test_id": "T01"
+  },
+  {
+   "contig": "chrSYN1",
+   "end": 5102,
+   "exon_rank": 3,
+   "gene": "SYN_GENE_B",
+   "not_callable": [
+    [
+     5040,
+     5102
+    ]
+   ],
+   "positions_known": true,
+   "start": 5040,
+   "state": "NONE",
+   "test_id": "T01"
+  },
+  {
+   "contig": "chrSYN2",
+   "end": 1102,
+   "exon_rank": 1,
+   "gene": "SYN_GENE_C",
+   "not_callable": [
+    [
+     1000,
+     1102
+    ]
+   ],
+   "positions_known": true,
+   "start": 1000,
+   "state": "NONE",
+   "test_id": "T01"
+  },
+  {
+   "contig": "chrSYN2",
+   "end": 1560,
+   "exon_rank": 2,
+   "gene": "SYN_GENE_C",
+   "not_callable": [
+    [
+     1498,
+     1560
+    ]
+   ],
+   "positions_known": true,
+   "start": 1498,
+   "state": "NONE",
+   "test_id": "T01"
+  },
+  {
+   "contig": "chrSYN3",
+   "end": 500,
+   "exon_rank": 1,
+   "gene": "SYN_GENE_D",
+   "not_callable": [
+    [
+     200,
+     500
+    ]
+   ],
+   "positions_known": true,
+   "start": 200,
+   "state": "NONE",
+   "test_id": "T01"
+  },
+  {
+   "contig": "chrSYN1",
+   "end": 2152,
+   "exon_rank": 3,
+   "gene": "SYN_GENE_A",
+   "not_callable": [],
+   "positions_known": false,
+   "start": 1998,
+   "state": "PARTIAL",
+   "test_id": "T02"
+  },
+  {
+   "contig": "chrSYN1",
+   "end": 3100,
+   "exon_rank": 4,
+   "gene": "SYN_GENE_A",
+   "not_callable": [],
+   "positions_known": false,
+   "start": 2998,
+   "state": "NONE",
+   "test_id": "T02"
+  },
+  {
+   "contig": "chrSYN1",
+   "end": 5102,
+   "exon_rank": 3,
+   "gene": "SYN_GENE_B",
+   "not_callable": [],
+   "positions_known": false,
+   "start": 5040,
+   "state": "PARTIAL",
+   "test_id": "T02"
+  },
+  {
+   "contig": "chrSYN3",
+   "end": 500,
+   "exon_rank": 1,
+   "gene": "SYN_GENE_D",
+   "not_callable": [
+    [
+     200,
+     500
+    ]
+   ],
+   "positions_known": true,
+   "start": 200,
+   "state": "UNKNOWN",
+   "test_id": "T02"
+  }
+ ]
+}

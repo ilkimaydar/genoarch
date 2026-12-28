@@ -1,0 +1,789 @@
+{
+ "schema": "genoarch-si1-screen",
+ "schema_version": "1.0",
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "screen": "evidence",
+ "spec_screens": [
+  "SC12",
+  "SC13"
+ ],
+ "tasks": [
+  "SI1-T09"
+ ],
+ "page": {
+  "title": {
+   "text": "Evidence drawer and method card",
+   "source": "SI1 wireframe evidence_drawer"
+  },
+  "ruo": {
+   "text": "Research use only. Not a medical device. Not for diagnosis.",
+   "source": "SI1 wireframe evidence_drawer"
+  },
+  "lede": {
+   "text": "Every number in it carries a provenance id; a number without one is not shown.",
+   "source": "SI1 wireframe evidence_drawer"
+  },
+  "case": {
+   "text": "Figures on the method card are copied from the published Step 1 method card, not recomputed.",
+   "source": "SI1 wireframe evidence_drawer"
+  }
+ },
+ "messages_used": [
+  "SI1-M149",
+  "SI1-M164",
+  "SI1-M071"
+ ],
+ "extra": {
+  "source": "SI1 wireframe evidence_drawer",
+  "toggle_label": "Evidence",
+  "close_label": "Close",
+  "not_shown": "not shown",
+  "withheld_label": "withheld",
+  "no_prov": "no provenance id",
+  "withheld_reason": "No resolvable provenance. Every number must trace to a dated source.",
+  "numbers_caption": "Numbers in this answer",
+  "numbers_headers": [
+   "Number",
+   "Value",
+   "Label",
+   "Provenance id"
+  ],
+  "label_words": {
+   "calibrated": "model confidence, fitted on solved cases; over-confident with the case's own paper withheld",
+   "computed": "computed from other numbers here",
+   "reported": "reported by the method card, solved cases only"
+  },
+  "provenance_ids": [
+   "prov_event:1842",
+   "prov_event:1843",
+   "prov_event:1844",
+   "pin:3",
+   "ledger:S01"
+  ],
+  "numbers": [
+   {
+    "key": "confidence",
+    "name": "Confidence in the top-ranked disease",
+    "value": "0.91",
+    "label": "calibrated",
+    "prov": "prov_event:1842"
+   },
+   {
+    "key": "margin",
+    "name": "Margin over the second disease",
+    "value": "0.34",
+    "label": "computed",
+    "prov": "prov_event:1843"
+   },
+   {
+    "key": "chance",
+    "name": "Chance that a random phenotype set fits this well",
+    "value": "p = 0.009",
+    "label": "computed",
+    "prov": "prov_event:1844"
+   },
+   {
+    "key": "gap",
+    "name": "Newest release used, days before the as-of day",
+    "value": "36",
+    "label": "computed",
+    "prov": "pin:3"
+   },
+   {
+    "key": "rate",
+    "name": "Rate of 0.9 to 1.0 confidence answers that were right, with the case's own paper in the index (inflated by source-publication overlap)",
+    "value": "1,856 of 1,915",
+    "label": "reported",
+    "prov": "ledger:S01"
+   },
+   {
+    "key": "freq",
+    "name": "Disease annotation frequency (example row)",
+    "value": null,
+    "label": "withheld",
+    "prov": null
+   }
+  ],
+  "terms": {
+   "template": "{n}. Matched to this disease: {m}. Not matched: {k} (listed below).",
+   "labels": {
+    "present": "Present terms entered",
+    "matched": "Matched",
+    "unmatched": "Not matched",
+    "absent": "Absent terms entered"
+   },
+   "absent_template": "{n}. Weight in the ranking: none. The fitted weight is 0, so absent terms do not change the order.",
+   "present": [
+    {
+     "id": "HP:0000001",
+     "label": "example label A",
+     "matched": true
+    },
+    {
+     "id": "HP:0000002",
+     "label": "example label B",
+     "matched": true
+    },
+    {
+     "id": "HP:0000003",
+     "label": "example label C",
+     "matched": true
+    },
+    {
+     "id": "HP:0000004",
+     "label": "example label D",
+     "matched": false
+    },
+    {
+     "id": "HP:0000005",
+     "label": "example label E",
+     "matched": false
+    }
+   ],
+   "absent_count": 1
+  }
+ },
+ "sections": [
+  {
+   "id": "card",
+   "heading": {
+    "text": "Step 1 card (excerpt)",
+    "source": "SI1 wireframe evidence_drawer"
+   },
+   "blocks": [
+    {
+     "type": "group",
+     "id": "stepcard",
+     "heading": {
+      "text": "Step 1: Disease and gene ranking",
+      "source": "SI1 wireframe evidence_drawer"
+     },
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Answered",
+       "source": "SI1 wireframe evidence_drawer"
+      },
+      {
+       "type": "text",
+       "text": "Ran in your browser. Knowledge as of 2024-06-01, approximate.",
+       "source": "SI1 wireframe evidence_drawer"
+      },
+      {
+       "type": "text",
+       "text": "Top-ranked disease: DISEASE_A (gene GENE_A). Confidence 0.91.",
+       "source": "SI1 wireframe evidence_drawer"
+      },
+      {
+       "type": "text",
+       "text": "With the case's own paper in the index (inflated by source-publication overlap), the top-ranked disease was the right one in 1,856 of 1,915 past test cases where the tool showed 0.9 to 1.0 confidence. These were solved, published cases. With that paper withheld (strict leave-publication-out, provisional), disease top-1 is 0.232 (95% CI 0.175 to 0.284) and mean top-1 confidence is 0.318. For undiagnosed cases the rate is expected to be lower.",
+       "source": "SI1 wireframe evidence_drawer"
+      },
+      {
+       "type": "text",
+       "text": "The count 1,856 is 0.9692 of 1,915, rounded; both bin figures come from the published reliability table of the Step 1 app, which was measured with the case's own paper in the index (inflated by source-publication overlap).",
+       "source": "SI1 wireframe evidence_drawer",
+       "cls": "note"
+      },
+      {
+       "type": "slot",
+       "id": "toggle",
+       "label": {
+        "text": "Evidence",
+        "source": "SI1 wireframe evidence_drawer"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "heading": {
+    "text": "Evidence",
+    "source": "SI1 wireframe evidence_drawer"
+   },
+   "blocks": [
+    {
+     "type": "group",
+     "id": "drawer",
+     "heading": {
+      "text": "Evidence: Step 1, DISEASE_A",
+      "source": "SI1 wireframe evidence_drawer"
+     },
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Focus lands on this heading when the drawer opens. Escape closes it and returns focus to the Evidence button.",
+       "source": "SI1 wireframe evidence_drawer",
+       "cls": "note"
+      },
+      {
+       "type": "slot",
+       "id": "close",
+       "label": {
+        "text": "Close",
+        "source": "SI1 wireframe evidence_drawer"
+       }
+      },
+      {
+       "type": "group",
+       "id": "numbers",
+       "heading": {
+        "text": "Numbers in this answer",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Each number, how it is labelled, and where it came from.",
+         "source": "SI1 wireframe evidence_drawer",
+         "cls": "note"
+        },
+        {
+         "type": "slot",
+         "id": "numbers",
+         "label": {
+          "text": "Numbers in this answer",
+          "source": "SI1 wireframe evidence_drawer"
+         }
+        },
+        {
+         "type": "message",
+         "message": "SI1-M071",
+         "values": {
+          "pointer": "numbers[5]"
+         }
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "id": "terms",
+       "heading": {
+        "text": "Terms",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       "blocks": [
+        {
+         "type": "slot",
+         "id": "terms",
+         "label": {
+          "text": "Terms",
+          "source": "SI1 wireframe evidence_drawer"
+         }
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "id": "sources",
+       "heading": {
+        "text": "Sources and releases",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Dated stamps for each source used by this step. Release dates are the publisher's; \"retrieved\" is when the platform fetched it.",
+         "source": "SI1 wireframe evidence_drawer",
+         "cls": "note"
+        },
+        {
+         "type": "table",
+         "id": "sources",
+         "caption": {
+          "text": "Sources and releases",
+          "source": "SI1 wireframe evidence_drawer"
+         },
+         "headers": [
+          {
+           "text": "Source",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "Release",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "Released",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "Retrieved",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "Pin kind",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "Days before as-of",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "Terms of use",
+           "source": "SI1 wireframe evidence_drawer"
+          }
+         ],
+         "rows": [
+          [
+           {
+            "text": "HPO ontology",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "v2024-04-26",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "2024-04-26",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "2026-12-23",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "archived release",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "36",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "Show version and date; do not alter the files.",
+            "source": "SI1 wireframe evidence_drawer"
+           }
+          ],
+          [
+           {
+            "text": "HPO annotations",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "v2024-04-26",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "2024-04-26",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "2026-12-23",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "archived release",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "36",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "Unresolved. Held by hash only; this run cannot be exported until a person records the terms.",
+            "source": "SI1 wireframe evidence_drawer"
+           }
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "id": "links",
+       "heading": {
+        "text": "Evidence links",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Each link says what connects to what, from which source and on which date. A strength is shown only if the step reports one.",
+         "source": "SI1 wireframe evidence_drawer",
+         "cls": "note"
+        },
+        {
+         "type": "table",
+         "id": "links",
+         "caption": {
+          "text": "Typed links behind the answer (text version of the graph).",
+          "source": "SI1 wireframe evidence_drawer"
+         },
+         "headers": [
+          {
+           "text": "From",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "Link type",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "To",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "Source",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "Date",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "Strength",
+           "source": "SI1 wireframe evidence_drawer"
+          }
+         ],
+         "rows": [
+          [
+           {
+            "text": "HP:0000001",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "annotated to",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "DISEASE_A",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "HPO annotations v2024-04-26",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "2024-04-26",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "not reported",
+            "source": "SI1 wireframe evidence_drawer"
+           }
+          ],
+          [
+           {
+            "text": "HP:0000002",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "annotated to",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "DISEASE_A",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "HPO annotations v2024-04-26",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "2024-04-26",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "not reported",
+            "source": "SI1 wireframe evidence_drawer"
+           }
+          ],
+          [
+           {
+            "text": "DISEASE_A",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "linked to gene",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "GENE_A",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "HPO annotations v2024-04-26",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "2024-04-26",
+            "source": "SI1 wireframe evidence_drawer"
+           },
+           {
+            "text": "not reported",
+            "source": "SI1 wireframe evidence_drawer"
+           }
+          ]
+         ]
+        },
+        {
+         "type": "list",
+         "items": [
+          {
+           "text": "HP:0000001 annotated to DISEASE_A",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "HP:0000002 annotated to DISEASE_A",
+           "source": "SI1 wireframe evidence_drawer"
+          },
+          {
+           "text": "HP:0000003 annotated to DISEASE_A",
+           "source": "SI1 wireframe evidence_drawer"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "The graph is never the only form: the table and the outline carry the same links, in reading order. The strength column is empty on purpose where the step gives none.",
+         "source": "SI1 wireframe evidence_drawer",
+         "cls": "note"
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "id": "licence",
+       "heading": {
+        "text": "Licence and attribution",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Each source shows the attribution text its terms require. Material that may not be shown is listed as withheld with its reason, never silently dropped.",
+         "source": "SI1 wireframe evidence_drawer"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "heading": {
+    "text": "Method and validation: Step 1, disease and gene ranking",
+    "source": "SI1 wireframe evidence_drawer"
+   },
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Card generated from the registry; engine 0.1.0. Shown with every Step 1 output and in the report appendix.",
+     "source": "SI1 wireframe evidence_drawer"
+    },
+    {
+     "type": "kv",
+     "items": [
+      {
+       "label": {
+        "text": "Intended use",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       "text": {
+        "text": "Research prioritisation of candidate diseases and genes for undiagnosed cases from a set of HPO phenotype terms, with a model confidence, the terms that would most change the ranking and gene-association hypotheses.",
+        "source": "SI1 wireframe evidence_drawer"
+       }
+      },
+      {
+       "label": {
+        "text": "Intended users",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       "text": {
+        "text": "Researchers who can judge a ranked hypothesis. Not patients or the public.",
+        "source": "SI1 wireframe evidence_drawer"
+       }
+      },
+      {
+       "label": {
+        "text": "Not intended for",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       "text": {
+        "text": "Clinical diagnosis or treatment decisions; screening of individuals; use as a medical device; variant interpretation (no genotype input in this version).",
+        "source": "SI1 wireframe evidence_drawer"
+       }
+      },
+      {
+       "label": {
+        "text": "Inputs",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       "text": {
+        "text": "HPO term identifiers marked present or absent. Alternative and obsolete identifiers are mapped to current terms.",
+        "source": "SI1 wireframe evidence_drawer"
+       }
+      },
+      {
+       "label": {
+        "text": "Output",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       "text": {
+        "text": "A ranked list of at least three candidates",
+        "source": "SI1 wireframe evidence_drawer"
+       }
+      },
+      {
+       "label": {
+        "text": "Validation",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       "text": {
+        "text": "Measured on solved, published cases (Phenopacket Store 0.1.27, test slice, 6,726 cases, 537 diseases). Computed on the latest release; 79.5% own-source overlap.",
+        "source": "SI1 wireframe evidence_drawer"
+       }
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "criteria",
+     "caption": {
+      "text": "Validation",
+      "source": "SI1 wireframe evidence_drawer"
+     },
+     "headers": [
+      {
+       "text": "Criterion",
+       "source": "SI1 wireframe evidence_drawer"
+      },
+      {
+       "text": "Value",
+       "source": "SI1 wireframe evidence_drawer"
+      },
+      {
+       "text": "Status",
+       "source": "SI1 wireframe evidence_drawer"
+      },
+      {
+       "text": "How to read it",
+       "source": "SI1 wireframe evidence_drawer"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "Disease ranked first, with the case's own paper in the index",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       {
+        "text": "0.613",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       {
+        "text": "Measured",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       {
+        "text": "In about 61 of 100 solved test cases the true disease was ranked first. With the case's own paper withheld (strict leave-publication-out, E0b, provisional) it was ranked first in about 23 of 100 (0.232, 95% CI 0.175 to 0.284; gene 0.305, 0.244 to 0.360).",
+        "source": "SI1 wireframe evidence_drawer"
+       }
+      ],
+      [
+       {
+        "text": "Accuracy on undiagnosed cases",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       {
+        "message": "SI1-M164"
+       },
+       {
+        "text": "Not run",
+        "source": "SI1 wireframe evidence_drawer"
+       },
+       {
+        "text": "No open cohort of undiagnosed patients was available; the figures above describe solved cases and are expected to be higher than for undiagnosed ones.",
+        "source": "SI1 wireframe evidence_drawer"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "message",
+     "message": "SI1-M149"
+    },
+    {
+     "type": "group",
+     "id": "fails",
+     "heading": {
+      "text": "Known ways it fails",
+      "source": "SI1 wireframe evidence_drawer"
+     },
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        {
+         "text": "Phenotype-only: no variant, segregation or inheritance input; ranks reflect HPO annotation similarity only.",
+         "source": "SI1 wireframe evidence_drawer"
+        },
+        {
+         "text": "Knowledge is limited to diseases and gene links annotated in the HPO release; incomplete or biased annotations carry into the ranking.",
+         "source": "SI1 wireframe evidence_drawer"
+        },
+        {
+         "text": "Calibration was fitted on one disease-disjoint slice of Phenopacket Store; confidence may be off for other populations or phenotyping styles.",
+         "source": "SI1 wireframe evidence_drawer"
+        },
+        {
+         "text": "Gene hypotheses come from phenotype overlap only and are not evidence of causality.",
+         "source": "SI1 wireframe evidence_drawer"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "code",
+     "heading": {
+      "text": "Data and code",
+      "source": "SI1 wireframe evidence_drawer"
+     },
+     "blocks": [
+      {
+       "type": "kv",
+       "items": [
+        {
+         "label": {
+          "text": "HPO ontology and annotations",
+          "source": "SI1 wireframe evidence_drawer"
+         },
+         "text": {
+          "text": "Releases dated 2026-09-01 and 2026-09-02 (latest-release run); 19,178 terms; 12,865 diseases; 5,268 genes; 264,562 annotations. File hashes are in the registry.",
+          "source": "SI1 wireframe evidence_drawer"
+         }
+        },
+        {
+         "label": {
+          "text": "Fitted on",
+          "source": "SI1 wireframe evidence_drawer"
+         },
+         "text": {
+          "text": "Phenopacket Store 0.1.27, a disease-disjoint calibration slice of 3,619 cases and 241 diseases.",
+          "source": "SI1 wireframe evidence_drawer"
+         }
+        },
+        {
+         "label": {
+          "text": "Code and AI use",
+          "source": "SI1 wireframe evidence_drawer"
+         },
+         "text": {
+          "text": "MIT licence. Code, documentation and evaluation scripts were written with assistance from an AI model under the direction of the project owner; reported numbers come from logged runs.",
+          "source": "SI1 wireframe evidence_drawer"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

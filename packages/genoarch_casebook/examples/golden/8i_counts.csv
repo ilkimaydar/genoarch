@@ -1,0 +1,12 @@
+metric,count
+hypotheses_active,19
+with_prospective_outcome,15
+pre_asof_only,<5
+not_reported,<5
+tombstoned,<5
+events_approval,<5
+events_own_test,<5
+events_trial_result,7
+candidates_suggested,<5
+candidates_accepted,<5
+candidates_dismissed,<5

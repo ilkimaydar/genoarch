@@ -1,0 +1,57 @@
+SYNTHETIC, not a real person. One invented case with placeholder gene symbols and identifiers; the contact fields are placeholders to be typed by a person at export. Input for genoarch_routing.walkthrough. Nothing here was sent anywhere.
+Research use only. Drafts and counts for a person to review; nothing was submitted, deposited or sent.
+
+1. Routing plan (18 routes; nothing runs by itself)
+   R02 export_phenopacket: proposed
+   R02 export_mme: proposed
+   R02 export_genematcher: proposed
+   R03 novel_gene_dossier: proposed
+   R04 watch_reanalysis: proposed
+   R05 next_evidence: proposed
+   R05 next_evidence: proposed
+   R05 next_evidence: proposed
+   R06 matchmaking_mme: proposed
+   R06 matchmaking_genematcher: proposed
+   R07 deposit_clinvar_table: proposed
+   R07 deposit_ega_metadata: deferred
+   R07 deposit_dbgap_metadata: deferred
+   R07 deposit_decipher_checklist: deferred
+   R08 cohort_discovery: proposed
+   R09 match_triage: proposed
+   R10 yield_tracking: proposed
+   R11 trigger_registry: proposed
+   by state: deferred=3, proposed=15
+
+2. Export files, level 1 (status ANSWERED; files are for a person to review and submit in the node's own page)
+   phenopacket: exp_eflnnpcioemaglmg sha256:471f9741197b
+   mme: exp_eflnnpcioemaglmg sha256:f3f9c6002660
+   genematcher: exp_eflnnpcioemaglmg sha256:a3984f3b0c65
+   leaves: terms=3 genes=SYNTHG1 variants=0
+   held back by settings: absent terms; variants (level 2 only); genes of candidates that are not plausible
+   level 2 without a live attestation: DENIED (consent_missing)
+
+3. Evidence inventory (ANSWERED)
+   Informal evidence inventory. Not a ClinGen classification. No points, no tier.
+   gene SYNTHG1, counts case_level=1, context=1
+   gap: No second unrelated proband.
+   gap: No segregation data: parents not sequenced.
+   gap: No functional assay.
+
+4. Release attribution on a toy replay (exhaustive, 3 replays)
+   minimal sets [[57]], necessary [57], first flip 57
+
+5. Deposit draft (ANSWERED)
+   rows 2, held back 1, submitted false
+   checklist owners: person
+
+6. Cohort test (ANSWERED, 36 families in, 4 excluded)
+   significant after bonferroni over 18000 genes: SYNTHG1
+
+7. Yield counts (ANSWERED)
+   solved=5, unsolved=6, in_progress=3, other_final=1, not_reported=5; Counts entered by researchers. Not a performance estimate.
+
+8. Match triage (ANSWERED, outbound calls 0)
+   order m1:tier1, m2:tier2, m5:tier2, m3:tier3, m4:tier4
+
+9. Trigger registry (ANSWERED)
+   proposals: SYN-0001->S01, SYN-0002->S03, SYN-0003->S04, SYN-0004->S03 (all open; none started)

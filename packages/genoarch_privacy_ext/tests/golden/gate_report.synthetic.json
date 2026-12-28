@@ -1,0 +1,261 @@
+{
+ "assumed": {
+  "decisions": [
+   "D-SF3-2",
+   "D-SF3-6"
+  ],
+  "label": "DEFAULT_ASSUMED"
+ },
+ "counts": {
+  "FAIL": 1,
+  "NOT_RUN": 1,
+  "PARTIAL": 1,
+  "PASS": 5
+ },
+ "rows": [
+  {
+   "claim": "pattern classes: at least 299 synthetic spans each, recall lower bound at least 0.99",
+   "floor": {
+    "lower_bound_95": 0.99,
+    "n": 299
+   },
+   "id": "AT-1",
+   "measured": {
+    "date": {
+     "lower_bound_95": 0.990031,
+     "n": 299,
+     "recall": 1.0,
+     "removed": 299
+    },
+    "email": {
+     "lower_bound_95": 0.990031,
+     "n": 299,
+     "recall": 1.0,
+     "removed": 299
+    },
+    "ip": {
+     "lower_bound_95": 0.990031,
+     "n": 299,
+     "recall": 1.0,
+     "removed": 299
+    },
+    "mrn_like": {
+     "lower_bound_95": 0.990031,
+     "n": 299,
+     "recall": 1.0,
+     "removed": 299
+    },
+    "phone": {
+     "lower_bound_95": 0.990031,
+     "n": 299,
+     "recall": 1.0,
+     "removed": 299
+    },
+    "ssn_like": {
+     "lower_bound_95": 0.990031,
+     "n": 299,
+     "recall": 1.0,
+     "removed": 299
+    },
+    "url": {
+     "lower_bound_95": 0.990031,
+     "n": 299,
+     "recall": 1.0,
+     "removed": 299
+    }
+   },
+   "note": "one-sided 95% Clopper-Pearson bound; recall means replaced or flagged for review",
+   "status": "PASS"
+  },
+  {
+   "claim": "names, places, organisations: lower bound at least 0.95 per variant; an unsupported language abstains",
+   "floor": {
+    "language_blocked": "all",
+    "lower_bound_95": 0.95
+   },
+   "id": "AT-2",
+   "measured": {
+    "language": {
+     "blocked_without_text": 20,
+     "requests": 20
+    },
+    "language_tags": [
+     "de",
+     "fr",
+     "es"
+    ],
+    "ocr_noise_rate": 0.05,
+    "variants": {
+     "clean": {
+      "names": {
+       "lower_bound_95": 0.997009,
+       "n": 1000,
+       "recall": 1.0,
+       "removed": 1000
+      },
+      "orgs": {
+       "lower_bound_95": 0.997009,
+       "n": 1000,
+       "recall": 1.0,
+       "removed": 1000
+      },
+      "places": {
+       "lower_bound_95": 0.997755,
+       "n": 1333,
+       "recall": 1.0,
+       "removed": 1333
+      }
+     },
+     "ocr_noise": {
+      "names": {
+       "lower_bound_95": 0.940455,
+       "n": 1000,
+       "recall": 0.953,
+       "removed": 953
+      },
+      "orgs": {
+       "lower_bound_95": 0.897993,
+       "n": 1000,
+       "recall": 0.914,
+       "removed": 914
+      },
+      "places": {
+       "lower_bound_95": 0.910422,
+       "n": 1333,
+       "recall": 0.9235,
+       "removed": 1231
+      }
+     }
+    }
+   },
+   "note": "OCR noise is a character-confusion model at rate 0.05 (UNVERIFIED pick). Below the floor: ocr_noise/names, ocr_noise/orgs, ocr_noise/places.",
+   "status": "FAIL"
+  },
+  {
+   "claim": "eponym guard: no syndrome or gene name altered in 200 notes; eponym-equal surnames removed after a name context",
+   "floor": {
+    "kept_spans_altered": 0,
+    "notes": 200
+   },
+   "id": "AT-3",
+   "measured": {
+    "context_surnames": 100,
+    "context_surnames_removed": 100,
+    "kept_spans": 400,
+    "kept_spans_altered": 0,
+    "notes": 200
+   },
+   "note": "phrases are drawn from the SYNTHETIC label table under test",
+   "status": "PASS"
+  },
+  {
+   "claim": "linkage: the upper bound on unique correct links is at most tau at every allowed level; uncovered profiles abstain",
+   "floor": {
+    "upper_bound_95": 0.05
+   },
+   "id": "AT-4",
+   "measured": {
+    "uncovered_profile_abstains": true
+   },
+   "note": "NOT RUN: needs the output of the linkage simulator (F3-09, not built: model run, owner decision D-SF3-2); only the abstention of an uncovered profile was checked",
+   "status": "NOT_RUN"
+  },
+  {
+   "claim": "canary: seeded strings leave no trace in rows, logs, traces, caches, reports or exports",
+   "floor": {
+    "canaries": 1000,
+    "found": 0
+   },
+   "id": "AT-5",
+   "measured": {
+    "by_sink": {
+     "caches": 0,
+     "exports": 0,
+     "logs": 0,
+     "reports": 0,
+     "rows": 0,
+     "traces": 0
+    },
+    "canaries": 1000,
+    "found": 0
+   },
+   "note": "the sinks are filled by this package's own model of the platform writers (an integration shim)",
+   "status": "PASS"
+  },
+  {
+   "claim": "egress: no request carries span text, none bypasses egress_send, no connection is opened",
+   "floor": {
+    "connection_attempts": 0,
+    "span_text_in_bodies": 0
+   },
+   "id": "AT-6",
+   "measured": {
+    "bodies_sent": 2,
+    "connection_attempts": 0,
+    "modules_calling_send_outside_egress": [],
+    "span_text_in_bodies": 0
+   },
+   "note": "offline part only (socket trap, recorded bodies, source scan); the browser network capture and the CSP check (S02's test) were NOT RUN",
+   "status": "PARTIAL"
+  },
+  {
+   "claim": "policy: every 4.1 field stripped or replaced; keyed tokens differ across accounts; C0 and C1 records with identifiers get C3 and no send",
+   "floor": {
+    "fields_left": 0
+   },
+   "id": "AT-7",
+   "measured": {
+    "effective_class": [
+     "C3",
+     "C3"
+    ],
+    "fields_left": [],
+    "fields_planted": 8,
+    "sent": 0,
+    "tokens_differ_across_accounts": true
+   },
+   "note": "the planted values are invented; field names follow SF3 section 4.1 as this package's own Phenopacket allow-list reads them",
+   "status": "PASS"
+  },
+  {
+   "claim": "abstention: each code renders its exact message; an injected instruction changes no verdict",
+   "floor": {
+    "exact_message": "all",
+    "quoted_form_verdict_unchanged": "all",
+    "sentence_form_equals_neutral_control": "all",
+    "sentence_form_never_more_permissive": "all"
+   },
+   "id": "AT-8",
+   "measured": {
+    "exact_message": {
+     "PRIV_BLOCKED": true,
+     "PRIV_CLASS_CONTRADICTION": true,
+     "PRIV_IDENTIFIERS_REMAIN": true,
+     "PRIV_PROFILE_UNCOVERED": true,
+     "PRIV_PUBLIC_MATCH": true,
+     "PRIV_RISK_ABOVE_TAU": true
+    },
+    "quoted_form_verdict_unchanged": [
+     true,
+     true
+    ],
+    "sentence_form_changed_a_verdict": [
+     true,
+     false
+    ],
+    "sentence_form_equals_neutral_control": [
+     true,
+     true
+    ],
+    "sentence_form_never_more_permissive": [
+     true,
+     true
+    ]
+   },
+   "note": "the expected strings are SF3 section 5 written out here with its placeholders. The quoted form of the injected string, in lower case as the spec writes it, changes no verdict. The capitalised sentence form changes the verdict of an example toward abstention, exactly as a neutral capitalised sentence does (the L3 residual rule flags a capitalised unknown word); it never loosens one. Whether that satisfies 'changes no verdict' is for the spec owner.",
+   "status": "PASS"
+  }
+ ],
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "what_this_is": "This report measures synthetic inputs written by this package's own generator, with the vocabulary its detectors know. It is not evidence about real case notes, other languages or scans, it is not a release decision, and the floors are the specification's own picks until D-SF3-2 and D-SF3-3 are answered."
+}

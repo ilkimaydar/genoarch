@@ -27,7 +27,8 @@ from genoarch_models.vocab import (
 IMP03_LICENCE_CLASSES = [
     "OPEN_CC0", "OPEN_CC_BY", "OPEN_ATTRIBUTION_OTHER", "OPEN_SHAREALIKE", "NONCOMMERCIAL_ONLY", "ACADEMIC_ONLY", "RESTRICTED_DUA", "PAID", "UNKNOWN",
 ]
-IMP03_ENUMS = Path("/home/claude/udp/impl/IMP03/genoarch/packages/genoarch_resources/genoarch_resources/enums.py")
+# IMP03's module ships in this repository as the sibling package genoarch_resources; it is read by a path relative to this file, so no machine path is needed
+IMP03_ENUMS = Path(__file__).resolve().parents[2] / "genoarch_resources" / "genoarch_resources" / "enums.py"
 
 
 def test_licence_classes_use_the_imp03_names_and_values():
@@ -40,7 +41,7 @@ def test_cost_and_commercial_use_vocabularies():
     assert {member.value for member in CommercialUse} == {"YES", "NO", "NEEDS_LICENCE", "UNKNOWN"}
 
 
-@pytest.mark.skipif(not IMP03_ENUMS.is_file(), reason="IMP03's package is not present in this checkout")
+@pytest.mark.skipif(not IMP03_ENUMS.is_file(), reason="the sibling package genoarch_resources is not in this checkout, so its enums.py cannot be read")
 def test_licence_classes_agree_with_the_imp03_source_when_it_is_present():
     tree = ast.parse(IMP03_ENUMS.read_text(encoding="utf-8"))
     found = {}

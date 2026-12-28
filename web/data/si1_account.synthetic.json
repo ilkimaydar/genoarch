@@ -1,0 +1,107 @@
+{
+ "schema": "genoarch-si1-screen",
+ "schema_version": "1.0",
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "screen": "account",
+ "spec_screens": [
+  "SC19"
+ ],
+ "tasks": [
+  "SI1-T13"
+ ],
+ "page": {
+  "title": {
+   "text": "Account",
+   "source": "SI1 2"
+  },
+  "ruo": {
+   "text": "Research use only. Not a medical device. Not for diagnosis.",
+   "source": "SI1 wireframe case_board"
+  },
+  "lede": {
+   "text": "No password is stored. API keys are separate and have limited scopes; they can never accept terms, buy credits or attest.",
+   "source": "SI1 wireframe consent_gate"
+  },
+  "case": {
+   "text": "Invented example.",
+   "source": "SI1 wireframe asof_control"
+  }
+ },
+ "messages_used": [
+  "SI1-M112",
+  "SI1-M113",
+  "SI1-M114",
+  "SI1-M115",
+  "SI1-M116",
+  "SI1-M117",
+  "SI1-M118",
+  "SI1-M119",
+  "SI1-M120",
+  "SI1-M121",
+  "SI1-M137",
+  "SI1-M139"
+ ],
+ "sections": [
+  {
+   "id": "items",
+   "heading": {
+    "text": "credits, keys, terms, export, delete",
+    "source": "SI1 2"
+   },
+   "blocks": [
+    {
+     "type": "message",
+     "message": "SI1-M112"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M113"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M114"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M115"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M116"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M117"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M118"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M119"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M120"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M121"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M137"
+    },
+    {
+     "type": "message",
+     "message": "SI1-M139",
+     "values": {
+      "date": "2026-12-01",
+      "v": "2026-12"
+     }
+    }
+   ]
+  }
+ ]
+}

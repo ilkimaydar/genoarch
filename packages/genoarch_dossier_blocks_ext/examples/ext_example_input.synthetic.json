@@ -1,0 +1,112 @@
+{
+ "synthetic_notice": "SYNTHETIC, not a real person",
+ "_label": "SYNTHETIC inputs of the worked example of genoarch_dossier_blocks_ext. Every name, id and number is invented. Research use only.",
+ "lexicon": {
+  "version": "SYNTH-lexicon-0",
+  "best_terms": {
+   "monitoring": [
+    "plasma level"
+   ],
+   "safety": [
+    "toxicities",
+    "adverse"
+   ],
+   "prognostic": [
+    "annualized change"
+   ]
+  },
+  "coa_terms": {
+   "clinician_reported": [
+    "motor score"
+   ],
+   "patient_reported": [
+    "caregiver-reported"
+   ]
+  }
+ },
+ "person_labels": [
+  {
+   "measure_text": "Number of participants with dose-limiting toxicities",
+   "best": "safety"
+  },
+  {
+   "measure_text": "Plasma level of SYNTH protein",
+   "best": "monitoring"
+  }
+ ],
+ "gold": [
+  {
+   "text": "Number of participants with dose-limiting toxicities",
+   "best": "safety"
+  },
+  {
+   "text": "Plasma level of SYNTH protein",
+   "best": "monitoring"
+  },
+  {
+   "text": "Annualized change in SYNTH motor score",
+   "best": "prognostic"
+  },
+  {
+   "text": "Seizure frequency per month",
+   "best": "monitoring"
+  }
+ ],
+ "aggregate_counts": {
+  "primary": 4,
+  "secondary": 4,
+  "other": 1
+ },
+ "aggregate_explanations": {
+  "other": "the aggregate view counts the caregiver item once under secondary"
+ },
+ "linkout_bad": {
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "rows": [
+   {
+    "id": "SYNTH-REG-901",
+    "name": "Invented registry with a contact field",
+    "kind": "patient_registry",
+    "disease_match": "exact",
+    "state": "active",
+    "link": "http://example.invalid/synth-reg-901?x=1",
+    "contact": "not a real contact",
+    "access": {
+     "mode": "open",
+     "terms_state": "not_read"
+    },
+    "retrieved_at": "2026-12-20T09:00:00Z"
+   }
+  ]
+ },
+ "terms_records": [
+  {
+   "resource_id": "SYNTH-PATENT-SOURCE",
+   "terms_state": "read",
+   "terms_read_on": "2026-12-22",
+   "url": "https://example.invalid/terms"
+  }
+ ],
+ "resource_records": [
+  {
+   "db": "Cellosaurus",
+   "kind": "cell_line_record",
+   "id": "SYNTH-CVCL-0001"
+  },
+  {
+   "db": "hPSCreg",
+   "kind": "ipsc_line_record",
+   "id": "SYNTH-HPSC-0001"
+  },
+  {
+   "db": "IMPC",
+   "kind": "existing_model_record",
+   "id": "SYNTH-IMPC-0001"
+  },
+  {
+   "db": "ChemicalProbesPortal",
+   "kind": "probe_record",
+   "id": "SYNTH-PROBE-0001"
+  }
+ ]
+}

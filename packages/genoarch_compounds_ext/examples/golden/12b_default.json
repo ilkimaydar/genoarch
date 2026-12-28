@@ -1,0 +1,66 @@
+{
+ "output": {
+  "abstentions": [
+   {
+    "code": "NOT_ASSESSED_LICENCE",
+    "message": "Not assessed: ChEMBL-derived rows. The share-alike panel is off. This is a gap in what was checked, not a finding.",
+    "resolves_with": [
+     {
+      "action": "source_enabled"
+     }
+    ],
+    "scope": "target"
+   }
+  ],
+  "asof": {
+   "mode": "none"
+  },
+  "compounds": [],
+  "default_assumed": [
+   {
+    "assumed": "panel off; 12b returns NOT_ASSESSED_LICENCE",
+    "decision_id": "OD-017",
+    "label": "DEFAULT_ASSUMED"
+   },
+   {
+    "assumed": "unsigned: panel rows and the lexicon audit are labelled unreviewed",
+    "decision_id": "OD-056",
+    "label": "DEFAULT_ASSUMED"
+   },
+   {
+    "assumed": "off: lane reads OFF_LICENCE and the empty result is NOT_ASSESSED_LICENCE",
+    "decision_id": "S11-D1",
+    "label": "DEFAULT_ASSUMED"
+   },
+   {
+    "assumed": "(b) none at R1; (a) a curated, versioned, reviewed list at R2 with OD-056 sign-off",
+    "decision_id": "SB10-D6",
+    "label": "DEFAULT_ASSUMED"
+   },
+   {
+    "assumed": "(a) R1 as a ChEMBL-only slice behind the share-alike panel",
+    "decision_id": "SB10-D7",
+    "label": "DEFAULT_ASSUMED"
+   }
+  ],
+  "lane": "OFF_LICENCE",
+  "notice": "Research use only; not a treatment recommendation. These are evidence records, not suggestions. A blank means nothing was found in the sources listed; it does not show that a compound is selective.",
+  "resources": [
+   {
+    "licence_class": "C",
+    "name": "chembl",
+    "retrieved": "2026-12-23",
+    "version": "SYN-CHEMBL-RELEASE-1"
+   }
+  ],
+  "risk_ledger": {
+   "alpha_spent": null,
+   "guarantee": "none",
+   "stage": "compound_profile"
+  },
+  "stage": "compound_profile",
+  "verdict": "abstained"
+ },
+ "settings": "defaults",
+ "synthetic_notice": "SYNTHETIC, not a real person"
+}

@@ -1,0 +1,89 @@
+{
+  "_label": "SYNTHETIC_EXAMPLE_NOT_REAL_DATA: 17e. Invented stages, numbers and sources. No figure here describes a real step. The strict-pair rule (project decision D-130) is exercised on invented values.",
+  "cards": [
+    {
+      "card": {
+        "card_id": "SYN1@0.3.0",
+        "card_sha256": "329695f92f75ac8e05eaf9f0b76fcf2eefcf39de5650a5317f867a5d6a0dc2fa",
+        "failure_class_ids": [
+          "FC-SYN-1",
+          "FC-SYN-2"
+        ],
+        "limit_ids": [
+          "AL-SYN-1"
+        ],
+        "not_measured": [
+          {
+            "criterion_id": "SYN1-A2",
+            "reason": "LEAKAGE_UNSTRATIFIED"
+          },
+          {
+            "criterion_id": "SYN1-A3",
+            "reason": "NOT_RUN"
+          },
+          {
+            "criterion_id": "SYN1-A4",
+            "reason": "STRICT_PAIR_MISSING"
+          }
+        ],
+        "stage": "SYN1",
+        "text": "Method card: SYN1 (version 0.3.0)\nIntended use: Ranks invented candidates from invented terms for hypothesis generation.\nInputs: terms\nPins: HPO 2026-09-01 a1b2c3d4e5f6\nValidation:\n  top-1 rate: 0.50 (latest-release, 70% own-source overlap); 0.20 with the case's own source withheld (strict, provisional)\n  gene top-1 rate: Figure withheld: no record shows how much of the test material shares a source with its answers.\n  as-of top-1 rate: not measured on this release\n  disease top-1 rate: Figure withheld: the matching figure with the case's own source removed is missing.\nKnown failure classes:\n  Cases with very few terms are ranked from little evidence.\n  A case whose source paper is in the index is ranked more easily than a new one.\nApplicability limits:\n  Not validated for cases outside the invented test population.\nResearch use only. This card describes a method; it is not a clinical validation.",
+        "validation": [
+          {
+            "criterion_id": "SYN1-A1",
+            "leakage_record_id": "LR-1",
+            "strict": 0.2,
+            "value": 0.5
+          }
+        ]
+      },
+      "stage": "SYN1",
+      "surfaces": {
+        "methods_text": "Methods. The following card was generated from the stage registry.\n<<CARD\nMethod card: SYN1 (version 0.3.0)\nIntended use: Ranks invented candidates from invented terms for hypothesis generation.\nInputs: terms\nPins: HPO 2026-09-01 a1b2c3d4e5f6\nValidation:\n  top-1 rate: 0.50 (latest-release, 70% own-source overlap); 0.20 with the case's own source withheld (strict, provisional)\n  gene top-1 rate: Figure withheld: no record shows how much of the test material shares a source with its answers.\n  as-of top-1 rate: not measured on this release\n  disease top-1 rate: Figure withheld: the matching figure with the case's own source removed is missing.\nKnown failure classes:\n  Cases with very few terms are ranked from little evidence.\n  A case whose source paper is in the index is ranked more easily than a new one.\nApplicability limits:\n  Not validated for cases outside the invented test population.\nResearch use only. This card describes a method; it is not a clinical validation.\nCARD>>\nsha256:329695f92f75ac8e05eaf9f0b76fcf2eefcf39de5650a5317f867a5d6a0dc2fa",
+        "report_appendix": "## Appendix: method and validation card for SYN1\n<<CARD\nMethod card: SYN1 (version 0.3.0)\nIntended use: Ranks invented candidates from invented terms for hypothesis generation.\nInputs: terms\nPins: HPO 2026-09-01 a1b2c3d4e5f6\nValidation:\n  top-1 rate: 0.50 (latest-release, 70% own-source overlap); 0.20 with the case's own source withheld (strict, provisional)\n  gene top-1 rate: Figure withheld: no record shows how much of the test material shares a source with its answers.\n  as-of top-1 rate: not measured on this release\n  disease top-1 rate: Figure withheld: the matching figure with the case's own source removed is missing.\nKnown failure classes:\n  Cases with very few terms are ranked from little evidence.\n  A case whose source paper is in the index is ranked more easily than a new one.\nApplicability limits:\n  Not validated for cases outside the invented test population.\nResearch use only. This card describes a method; it is not a clinical validation.\nCARD>>\nsha256:329695f92f75ac8e05eaf9f0b76fcf2eefcf39de5650a5317f867a5d6a0dc2fa\n",
+        "step_view": "<section class='method-card'>\n<<CARD\nMethod card: SYN1 (version 0.3.0)\nIntended use: Ranks invented candidates from invented terms for hypothesis generation.\nInputs: terms\nPins: HPO 2026-09-01 a1b2c3d4e5f6\nValidation:\n  top-1 rate: 0.50 (latest-release, 70% own-source overlap); 0.20 with the case's own source withheld (strict, provisional)\n  gene top-1 rate: Figure withheld: no record shows how much of the test material shares a source with its answers.\n  as-of top-1 rate: not measured on this release\n  disease top-1 rate: Figure withheld: the matching figure with the case's own source removed is missing.\nKnown failure classes:\n  Cases with very few terms are ranked from little evidence.\n  A case whose source paper is in the index is ranked more easily than a new one.\nApplicability limits:\n  Not validated for cases outside the invented test population.\nResearch use only. This card describes a method; it is not a clinical validation.\nCARD>>\nsha256:329695f92f75ac8e05eaf9f0b76fcf2eefcf39de5650a5317f867a5d6a0dc2fa\n</section>"
+      }
+    },
+    {
+      "card": {
+        "card_id": "SYN3@0.1.0",
+        "card_sha256": "e0547f7c33d25b1d22251f5b60d2f447672d9fba7dd98d16768fe784f7fc7a31",
+        "failure_class_ids": [
+          "FC-SYN-3"
+        ],
+        "limit_ids": [
+          "AL-SYN-2"
+        ],
+        "not_measured": [],
+        "stage": "SYN3",
+        "text": "Method card: SYN3 (version 0.1.0)\nIntended use: Retrieves invented public records for a gene identifier.\nInputs: gene_id\nPins: none\nValidation:\n  records found: 12 (as-of 2026-12-02)\nKnown failure classes:\n  Genes with no public record return nothing.\nApplicability limits:\n  Reads public records only; says nothing about a person.\nResearch use only. This card describes a method; it is not a clinical validation.",
+        "validation": [
+          {
+            "criterion_id": "SYN3-B1",
+            "leakage_record_id": "LR-2",
+            "strict": null,
+            "value": 12
+          }
+        ]
+      },
+      "stage": "SYN3",
+      "surfaces": {
+        "methods_text": "Methods. The following card was generated from the stage registry.\n<<CARD\nMethod card: SYN3 (version 0.1.0)\nIntended use: Retrieves invented public records for a gene identifier.\nInputs: gene_id\nPins: none\nValidation:\n  records found: 12 (as-of 2026-12-02)\nKnown failure classes:\n  Genes with no public record return nothing.\nApplicability limits:\n  Reads public records only; says nothing about a person.\nResearch use only. This card describes a method; it is not a clinical validation.\nCARD>>\nsha256:e0547f7c33d25b1d22251f5b60d2f447672d9fba7dd98d16768fe784f7fc7a31",
+        "report_appendix": "## Appendix: method and validation card for SYN3\n<<CARD\nMethod card: SYN3 (version 0.1.0)\nIntended use: Retrieves invented public records for a gene identifier.\nInputs: gene_id\nPins: none\nValidation:\n  records found: 12 (as-of 2026-12-02)\nKnown failure classes:\n  Genes with no public record return nothing.\nApplicability limits:\n  Reads public records only; says nothing about a person.\nResearch use only. This card describes a method; it is not a clinical validation.\nCARD>>\nsha256:e0547f7c33d25b1d22251f5b60d2f447672d9fba7dd98d16768fe784f7fc7a31\n",
+        "step_view": "<section class='method-card'>\n<<CARD\nMethod card: SYN3 (version 0.1.0)\nIntended use: Retrieves invented public records for a gene identifier.\nInputs: gene_id\nPins: none\nValidation:\n  records found: 12 (as-of 2026-12-02)\nKnown failure classes:\n  Genes with no public record return nothing.\nApplicability limits:\n  Reads public records only; says nothing about a person.\nResearch use only. This card describes a method; it is not a clinical validation.\nCARD>>\nsha256:e0547f7c33d25b1d22251f5b60d2f447672d9fba7dd98d16768fe784f7fc7a31\n</section>"
+      }
+    }
+  ],
+  "coverage_gate": {
+    "held_stages": [
+      "SYN2"
+    ],
+    "state": "HOLD"
+  },
+  "stages_without_card": [
+    {
+      "message": "Method card not built: SYN2 lacks a failure class or an applicability limit.",
+      "stage": "SYN2"
+    }
+  ]
+}

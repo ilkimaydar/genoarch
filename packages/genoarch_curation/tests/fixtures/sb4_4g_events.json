@@ -1,0 +1,261 @@
+{
+ "_synthetic": true,
+ "_note": "SYNTHETIC fixtures: invented items, reviewers (rev_A, rev_B are placeholders, not people), citation keys and dates. No patient data. Points are placeholders for illustration.",
+ "base_points": {
+  "PM2": 1,
+  "PP3": 1
+ },
+ "reason_codes": [
+  "SOURCE_CHECKED",
+  "COUNT_CONFIRMED",
+  "PHENOTYPE_STATED",
+  "PARENTAGE_CONFIRMED",
+  "PHASE_CONFIRMED",
+  "STRENGTH_LOWERED",
+  "DUPLICATE_COHORT",
+  "SOURCE_RETRACTED",
+  "NOT_APPLICABLE",
+  "OUTSIDE_SCOPE"
+ ],
+ "items": [
+  {
+   "item_id": "it1",
+   "kind": "4f",
+   "payload": {
+    "variant": "1-200000100-C-T",
+    "code": "PS2",
+    "points": 2,
+    "evidence_date": "2026-10-01",
+    "citation_key": "SYN-CASE-1"
+   },
+   "payload_sha256": "8c9f2e4a40411fe31fe3c201c054d3f5f44b70a8da16978e4623329a23583615"
+  },
+  {
+   "item_id": "it2",
+   "kind": "6a",
+   "payload": {
+    "variant": "1-200000100-C-T",
+    "code": "PS3",
+    "points": 2,
+    "evidence_date": "2026-11-20",
+    "citation_key": "SYN-ASSAY-1"
+   },
+   "payload_sha256": "740977574fa0036a8acfd0a39d976df85d447c5f8efb8deb4b828238256bbb3b"
+  },
+  {
+   "item_id": "it3",
+   "kind": "4d",
+   "payload": {
+    "variant": "1-200000100-C-T",
+    "code": "PS4",
+    "points": 1,
+    "evidence_date": "2026-09-10",
+    "citation_key": "SYN-COHORT-1"
+   },
+   "payload_sha256": "1df211fdefc4b766fb4b331a4f35c39139e874215b1670585b7459a55d852da7"
+  },
+  {
+   "item_id": "it4",
+   "kind": "6a",
+   "payload": {
+    "variant": "1-200000100-C-T",
+    "code": "PS4",
+    "points": 1,
+    "evidence_date": "2026-09-10",
+    "citation_key": "SYN-COHORT-1"
+   },
+   "payload_sha256": "1df211fdefc4b766fb4b331a4f35c39139e874215b1670585b7459a55d852da7"
+  },
+  {
+   "item_id": "it5",
+   "kind": "6a",
+   "payload": {
+    "variant": "1-200000100-C-T",
+    "code": "PS3",
+    "points": 1,
+    "evidence_date": "2026-12-30",
+    "citation_key": "SYN-ASSAY-2"
+   },
+   "payload_sha256": "0a9d817794aa0622de569afa17989fbd017a1680b5818a73f51df9499767e6ea"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "t": "2026-12-01T09:00:00Z",
+   "actor": "machine",
+   "action": "draft",
+   "item_id": "it1"
+  },
+  {
+   "seq": 2,
+   "t": "2026-12-01T09:00:01Z",
+   "actor": "machine",
+   "action": "draft",
+   "item_id": "it2"
+  },
+  {
+   "seq": 3,
+   "t": "2026-12-01T09:00:02Z",
+   "actor": "machine",
+   "action": "draft",
+   "item_id": "it3"
+  },
+  {
+   "seq": 4,
+   "t": "2026-12-01T09:00:03Z",
+   "actor": "machine",
+   "action": "draft",
+   "item_id": "it5"
+  },
+  {
+   "seq": 5,
+   "t": "2026-12-03T10:00:00Z",
+   "actor": "rev_A",
+   "action": "accept",
+   "item_id": "it1",
+   "reason_code": "PHENOTYPE_STATED",
+   "bound_sha256": "8c9f2e4a40411fe31fe3c201c054d3f5f44b70a8da16978e4623329a23583615"
+  },
+  {
+   "seq": 6,
+   "t": "2026-12-04T11:00:00Z",
+   "actor": "rev_A",
+   "action": "reject",
+   "item_id": "it2",
+   "reason_code": "NOT_APPLICABLE",
+   "bound_sha256": "740977574fa0036a8acfd0a39d976df85d447c5f8efb8deb4b828238256bbb3b"
+  },
+  {
+   "seq": 7,
+   "t": "2026-12-05T12:00:00Z",
+   "actor": "rev_A",
+   "action": "accept",
+   "item_id": "it3",
+   "reason_code": "COUNT_CONFIRMED",
+   "bound_sha256": "1df211fdefc4b766fb4b331a4f35c39139e874215b1670585b7459a55d852da7"
+  },
+  {
+   "seq": 8,
+   "t": "2026-12-08T08:00:00Z",
+   "actor": "rev_A",
+   "action": "accept",
+   "item_id": "it5",
+   "reason_code": "SOURCE_CHECKED",
+   "bound_sha256": "0a9d817794aa0622de569afa17989fbd017a1680b5818a73f51df9499767e6ea"
+  },
+  {
+   "seq": 9,
+   "t": "2026-12-10T08:00:00Z",
+   "actor": "rev_B",
+   "action": "endorse",
+   "item_id": "it1",
+   "reason_code": "SOURCE_CHECKED",
+   "bound_sha256": "8c9f2e4a40411fe31fe3c201c054d3f5f44b70a8da16978e4623329a23583615"
+  },
+  {
+   "seq": 10,
+   "t": "2026-12-20T00:00:00Z",
+   "actor": "system",
+   "action": "payload_changed",
+   "item_id": "it3",
+   "new_sha256": "74d933b869af0d707871c74ce49d57873c5dadf901d7aaed6338264b324964cb"
+  }
+ ],
+ "expected_chain_head": "6c0a804b8532a0d4775b6e417c282c88054e75699cfb54a16cb8520e635a5c2d",
+ "replay_expect": [
+  {
+   "as_of": "2026-12-02T00:00:00Z",
+   "policy": "single",
+   "counted": [],
+   "total": 2,
+   "tier": "VUS"
+  },
+  {
+   "as_of": "2026-12-06T00:00:00Z",
+   "policy": "single",
+   "counted": [
+    "it1",
+    "it3"
+   ],
+   "total": 5,
+   "tier": "VUS"
+  },
+  {
+   "as_of": "2026-12-06T00:00:00Z",
+   "policy": "two_person",
+   "counted": [],
+   "total": 2,
+   "tier": "VUS"
+  },
+  {
+   "as_of": "2026-12-09T00:00:00Z",
+   "policy": "single",
+   "counted": [
+    "it1",
+    "it3"
+   ],
+   "total": 5,
+   "tier": "VUS",
+   "flags": [
+    "DATE_INCONSISTENT:it5"
+   ]
+  },
+  {
+   "as_of": "2026-12-11T00:00:00Z",
+   "policy": "two_person",
+   "counted": [
+    "it1"
+   ],
+   "total": 4,
+   "tier": "VUS"
+  },
+  {
+   "as_of": "2027-01-10T00:00:00Z",
+   "policy": "single",
+   "counted": [
+    "it1",
+    "it5"
+   ],
+   "total": 5,
+   "tier": "VUS",
+   "stale": [
+    "it3"
+   ]
+  },
+  {
+   "as_of": "2027-01-10T00:00:00Z",
+   "policy": "two_person",
+   "counted": [
+    "it1"
+   ],
+   "total": 4,
+   "tier": "VUS",
+   "stale": [
+    "it3"
+   ]
+  }
+ ],
+ "it3_changed_sha256": "74d933b869af0d707871c74ce49d57873c5dadf901d7aaed6338264b324964cb",
+ "notes_ok": [
+  "Count confirmed from the cited table.",
+  "Parentage shown by the kinship check."
+ ],
+ "notes_refused": [
+  "Order testing for the mother.",
+  "Start 5 mg daily.",
+  "Design an antisense oligonucleotide for this site."
+ ],
+ "audit_detail_ok": [
+  {
+   "subject": "it1",
+   "decision": "accept"
+  }
+ ],
+ "audit_detail_bad": [
+  {
+   "subject": "Reviewer wrote a long free text explanation of the choice here",
+   "decision": "accept"
+  }
+ ]
+}

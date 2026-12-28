@@ -1,0 +1,113 @@
+{
+  "_label": "SYNTHETIC, not a real person. Three invented stages with every card field filled, for the genoarch_training worked example. Research use only.",
+  "source": "invented for the worked example",
+  "stages": [
+    {
+      "name": "toy_rank",
+      "step": "1",
+      "tier": "t1_cpu",
+      "resources": [
+        "synthetic_release_db"
+      ],
+      "typical_cost": "0 credits (invented)",
+      "version": "1.0.0",
+      "inputs": [
+        "case_terms"
+      ],
+      "outputs": [
+        "ranked_list"
+      ],
+      "failure_classes": [
+        "abstained: no_evidence_found (invented)",
+        "failed: infrastructure (invented)"
+      ],
+      "validation_evidence": [
+        "Checked only on invented inputs by the package tests; no accuracy is claimed."
+      ],
+      "licences": [
+        {
+          "resource": "synthetic_release_db",
+          "licence": "SYNTHETIC licence text for synthetic_release_db"
+        }
+      ],
+      "version_history": [
+        "1.0.0: invented first version"
+      ],
+      "limitations": [
+        "Invented stage: it exists only to show the card layout."
+      ],
+      "ai_use_disclosure": "This card was written by an AI agent from invented data; a person has not reviewed it.",
+      "synthetic": true,
+      "no_external_resources": false
+    },
+    {
+      "name": "toy_filter",
+      "step": "2",
+      "tier": "t1_cpu",
+      "resources": [],
+      "typical_cost": "0 credits (invented)",
+      "version": "1.0.0",
+      "inputs": [
+        "ranked_list"
+      ],
+      "outputs": [
+        "filtered_list"
+      ],
+      "failure_classes": [
+        "abstained: no_evidence_found (invented)",
+        "failed: infrastructure (invented)"
+      ],
+      "validation_evidence": [
+        "Checked only on invented inputs by the package tests; no accuracy is claimed."
+      ],
+      "licences": [],
+      "version_history": [
+        "1.0.0: invented first version"
+      ],
+      "limitations": [
+        "Invented stage: it exists only to show the card layout."
+      ],
+      "ai_use_disclosure": "This card was written by an AI agent from invented data; a person has not reviewed it.",
+      "synthetic": true,
+      "no_external_resources": true
+    },
+    {
+      "name": "toy_report",
+      "step": "3",
+      "tier": "t1_cpu",
+      "resources": [
+        "synthetic_release_db"
+      ],
+      "typical_cost": "0 credits (invented)",
+      "version": "1.0.0",
+      "inputs": [
+        "filtered_list"
+      ],
+      "outputs": [
+        "report"
+      ],
+      "failure_classes": [
+        "abstained: no_evidence_found (invented)",
+        "failed: infrastructure (invented)"
+      ],
+      "validation_evidence": [
+        "Checked only on invented inputs by the package tests; no accuracy is claimed."
+      ],
+      "licences": [
+        {
+          "resource": "synthetic_release_db",
+          "licence": "SYNTHETIC licence text for synthetic_release_db"
+        }
+      ],
+      "version_history": [
+        "1.0.0: invented first version"
+      ],
+      "limitations": [
+        "Invented stage: it exists only to show the card layout."
+      ],
+      "ai_use_disclosure": "This card was written by an AI agent from invented data; a person has not reviewed it.",
+      "synthetic": true,
+      "no_external_resources": false
+    }
+  ]
+}

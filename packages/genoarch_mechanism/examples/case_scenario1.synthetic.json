@@ -1,0 +1,75 @@
+{
+ "_label": "SYNTHETIC, not a real person. Input block of scenario 1 copied from S06_examples/S06_worked_example.synthetic.json (gene symbols GENE_A to GENE_C, SYNTH ids); the original file is not edited.",
+ "case_id": "SYNTH-001",
+ "as_of": "2026-12-23",
+ "build": "GRCh38",
+ "phenotype": {
+  "present": [
+   "HP:0001290",
+   "HP:0001263",
+   "HP:0001250",
+   "HP:0000252"
+  ],
+  "absent": [
+   "HP:0000365"
+  ],
+  "onset": [
+   "HP:0003623"
+  ]
+ },
+ "operator_profile": "commercial",
+ "candidates": [
+  {
+   "gene": {
+    "symbol": "GENE_A",
+    "hgnc": "SYNTH:A",
+    "ensg": "ENSG_SYNTH_A"
+   },
+   "prior": 0.47,
+   "variants": [
+    {
+     "id": "7-100000100-C-T",
+     "consequence": "missense_variant"
+    }
+   ]
+  },
+  {
+   "gene": {
+    "symbol": "GENE_B",
+    "hgnc": "SYNTH:B",
+    "ensg": "ENSG_SYNTH_B"
+   },
+   "prior": 0.12,
+   "variants": [
+    {
+     "id": "5-500000500-A-G",
+     "consequence": "intron_variant",
+     "splice_dist": 8
+    }
+   ]
+  },
+  {
+   "gene": {
+    "symbol": "GENE_C",
+    "hgnc": "SYNTH:C",
+    "ensg": "ENSG_SYNTH_C"
+   },
+   "prior": 0.05,
+   "variants": [
+    {
+     "id": "3-300000300-T-C",
+     "consequence": "missense_variant"
+    },
+    {
+     "id": "3-300000900-G-A",
+     "consequence": "missense_variant"
+    }
+   ]
+  }
+ ],
+ "params": {
+  "alpha6": 0.05,
+  "min_families": 2,
+  "lr_plausible": 4
+ }
+}

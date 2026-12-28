@@ -1,0 +1,22 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SB7 row 8d. Invented case, placeholder genes, coordinates and hashes. Scope repository_deposit is the value SB7 proposes for SF1. The signoffs array stands in for the S17 SignOff records the builder reads.",
+ "case_id": "SYN-0001",
+ "spec_hash": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+ "run_id": "run_SYN_0001_R1",
+ "target": "clinvar_table",
+ "items": [{"signoff_id": "so_SYN_001", "gene_symbol": "SYNTHG1", "variant": "7:g.1000200G>A", "condition": {"mondo": "MONDO:0000001"}, "allele_origin": "de_novo"}, {"signoff_id": "so_SYN_002", "gene_symbol": "SYNTHG2", "variant": "12:g.2000300C>T", "condition": {"mondo": "MONDO:0000001"}, "allele_origin": "unknown"}, {"signoff_id": null, "gene_symbol": "SYNTHG3", "variant": "3:g.3000400G>A", "condition": {"mondo": "MONDO:0000001"}, "allele_origin": "unknown"}],
+ "submitter_label": "Synthetic Lab A",
+ "consent": {
+  "attestation_id": "att_SYN_01",
+  "attested_by": "usr_SYN_01",
+  "attested_at": "2026-12-01T10:00:00Z",
+  "scope": "repository_deposit",
+  "consent_basis": "explicit_consent",
+  "jurisdiction": "US",
+  "ethics_ref": "SYN-ETHICS-001",
+  "expires_at": "2027-06-30",
+  "revoked_at": null,
+  "statement_sha256": "sha256:d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+ },
+ "signoffs": [{"signoff_id": "so_SYN_001", "subject": "SYNTHG1 7:g.1000200G>A", "decision": "candidate", "acmg_class": "LP", "actor_type": "human_session", "status": "active"}, {"signoff_id": "so_SYN_002", "subject": "SYNTHG2 12:g.2000300C>T", "decision": "unknown", "acmg_class": "VUS", "actor_type": "human_session", "status": "active"}]
+}

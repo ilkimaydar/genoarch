@@ -1,0 +1,1016 @@
+{
+  "_label": "SYNTHETIC, not a real person. Invented genes, diseases and records; no real patient data; research use only.",
+  "precedent_fixtures": {
+    "T1": {
+      "pubmed": {
+        "pin": 103,
+        "records": [
+          {
+            "entry_date": "2024-05-02",
+            "id": "SYN-PM-0001",
+            "pub_types": [
+              "Case Reports",
+              "Journal Article"
+            ],
+            "retrieved_by": [
+              "gene"
+            ],
+            "title": "Synthetic report of a splice-switching antisense oligonucleotide in one child with GENE_A disease"
+          },
+          {
+            "entry_date": "2023-09-10",
+            "id": "SYN-PM-0002",
+            "pub_types": [
+              "Review"
+            ],
+            "retrieved_by": [
+              "disease"
+            ],
+            "title": "Synthetic review of exon skipping across recessive disorders"
+          },
+          {
+            "entry_date": "2026-02-11",
+            "id": "SYN-PM-0003",
+            "pub_types": [
+              "Journal Article"
+            ],
+            "retrieved_by": [
+              "gene"
+            ],
+            "title": "Synthetic AAV gene addition in a mouse model of GENE_A disease"
+          },
+          {
+            "entry_date": "2027-03-01",
+            "id": "SYN-PM-0004",
+            "pub_types": [
+              "Journal Article"
+            ],
+            "retrieved_by": [
+              "gene"
+            ],
+            "title": "Synthetic post-dated record on exon skipping in GENE_A disease"
+          },
+          {
+            "entry_date": "2022-01-15",
+            "id": "SYN-PM-0005",
+            "pub_types": [
+              "Journal Article"
+            ],
+            "retrieved_by": [
+              "gene",
+              "disease"
+            ],
+            "title": "Synthetic natural history of GENE_A disease"
+          },
+          {
+            "entry_date": "2025-04-04",
+            "id": "SYN-PM-0006",
+            "pub_types": [
+              "Case Reports"
+            ],
+            "retrieved_by": [
+              "gene"
+            ],
+            "title": "Synthetic antisense strand transcript in GENE_A expression biology"
+          }
+        ],
+        "status": "ok"
+      },
+      "registry": {
+        "records": [
+          {
+            "enrollment": 1,
+            "first_posted": "2025-03-01",
+            "id": "SYN-NCT-0001",
+            "references": [
+              "SYN-PM-0001"
+            ],
+            "study_type": "interventional",
+            "summary": "",
+            "title": "Synthetic personalized splice-switching oligonucleotide for GENE_A disease"
+          },
+          {
+            "enrollment": 24,
+            "first_posted": "2025-08-20",
+            "id": "SYN-NCT-0002",
+            "references": [],
+            "study_type": "interventional",
+            "summary": "Synthetic investigational therapy",
+            "title": "Synthetic phase 1/2 study of CODE-77 in GENE_A disease"
+          },
+          {
+            "enrollment": 60,
+            "first_posted": "2024-02-02",
+            "id": "SYN-NCT-0003",
+            "references": [],
+            "study_type": "observational",
+            "summary": "",
+            "title": "Synthetic natural history study of GENE_A disease"
+          }
+        ],
+        "status": "ok"
+      }
+    },
+    "T2": {
+      "pubmed": {
+        "pin": 103,
+        "records": [
+          {
+            "entry_date": "2025-10-10",
+            "id": "SYN-PM-0007",
+            "pub_types": [
+              "Journal Article"
+            ],
+            "retrieved_by": [
+              "gene"
+            ],
+            "title": "Synthetic AAV gene addition for GENE_B disease"
+          },
+          {
+            "entry_date": "2026-05-05",
+            "id": "SYN-PM-0008",
+            "pub_types": [
+              "Case Reports"
+            ],
+            "retrieved_by": [
+              "gene",
+              "disease"
+            ],
+            "title": "Synthetic allele-specific antisense oligonucleotides in two patients with GENE_B disease"
+          }
+        ],
+        "status": "ok"
+      },
+      "registry": {
+        "records": [
+          {
+            "enrollment": 12,
+            "first_posted": "2026-01-12",
+            "id": "SYN-NCT-0004",
+            "references": [],
+            "study_type": "interventional",
+            "summary": "",
+            "title": "Synthetic gapmer antisense study in GENE_B disease"
+          }
+        ],
+        "status": "ok"
+      }
+    },
+    "T6": {
+      "pubmed": {
+        "records": [],
+        "status": "error"
+      },
+      "registry": {
+        "records": [],
+        "status": "ok"
+      }
+    }
+  },
+  "regulatory_table": {
+    "pin": 102,
+    "rows": [
+      {
+        "id": "US-ORPHAN-DESIGNATION",
+        "recorded_at": "2026-12-23",
+        "signed_off": false,
+        "verified": true
+      },
+      {
+        "id": "US-PLAUSIBLE-MECHANISM-DRAFT",
+        "recorded_at": "2026-12-23",
+        "signed_off": false,
+        "verified": true
+      },
+      {
+        "id": "US-INDIVIDUALIZED-ASO-DRAFT",
+        "recorded_at": "2026-12-23",
+        "signed_off": false,
+        "verified": true
+      }
+    ],
+    "table_version": "SYN-reg-0.1"
+  },
+  "request": {
+    "asof": "2026-12-23",
+    "case_ref": "SYNTH-S18-001",
+    "egress_ceiling": "E2",
+    "purpose": "drug_development_research",
+    "run_record": {
+      "run_id": "RUN-SYNTH-001",
+      "s09_sha256": {
+        "T1": "d4829d34a9898040fd6de38bdd8f5c0e0aeb77bd4a19c74f89ff41b2da9997d0",
+        "T2": "51cd8ab7d08dbca4dca11a786aa8f4094581e8d59c968625c1b576aee49a8a5e",
+        "T3": "e60aad1928ca27e03acd4047c80a2225aa9a3c696be9b5600707188cedd954cb",
+        "T4": "22833441d355ed465d714fb08187ebf24ddd5fa115e9ca966c49fb6d065fb5e5",
+        "T5": "4ad655099b45f92c31c8d256ed5583ed541d2d44e6a456056e36541305bb4f38",
+        "T6": "c27d874f6fbc8b73be1d205fdaa2d4f4e047fd47ddb663366815b6c5f22cbb48",
+        "T7": "4ad655099b45f92c31c8d256ed5583ed541d2d44e6a456056e36541305bb4f38"
+      }
+    },
+    "targets": [
+      {
+        "disease": {
+          "id": "SYNTH:DIS_A",
+          "mesh": "SYNTH-MESH-A"
+        },
+        "documents": [
+          "US-PLAUSIBLE-MECHANISM-DRAFT",
+          "US-INDIVIDUALIZED-ASO-DRAFT",
+          "US-ORPHAN-DESIGNATION"
+        ],
+        "gene": {
+          "ensembl": "SYNTH:GENE_A",
+          "species": "human",
+          "symbol": "GENE_A"
+        },
+        "gene_facts": {
+          "cds_length_nt": 3100,
+          "genomic_span_nt": 45000,
+          "isoform_scope": "mane_select_only",
+          "mane_select": "SYNTH:TX_3100",
+          "n_coding_exons": 12,
+          "source": {
+            "asof": "exact",
+            "name": "MANE Select annotation pin (SF5)",
+            "pin": 101
+          }
+        },
+        "s09": {
+          "decision": "proceed",
+          "direction": "increase",
+          "mechanism": {
+            "moi": "AR",
+            "set": [
+              "LoF"
+            ],
+            "tier": 2
+          },
+          "mechanism_map": {
+            "warnings": [
+              {
+                "applies_to": [
+                  "augment_or_replace"
+                ],
+                "code": "S09A-INCREASE_WITH_TS"
+              }
+            ]
+          },
+          "modalities": {
+            "blocked": [
+              "allele_selective_reduction",
+              "total_reduction"
+            ],
+            "conditional": [
+              {
+                "id": "augment_or_replace",
+                "unmet": [
+                  "delivery_feasible",
+                  "coding_sequence_fits_vector"
+                ]
+              },
+              {
+                "id": "redirect_splicing",
+                "unmet": [
+                  "frame_preserved_if_skipping"
+                ]
+              }
+            ],
+            "facts": {
+              "pathway_context_available": true,
+              "residual_protein_or_premature_stop": true,
+              "variant_alters_splicing_with_evidence": true
+            },
+            "not_applicable": [],
+            "not_offered": [],
+            "supported": [
+              "potentiate_correct_readthrough",
+              "substrate_or_pathway_offset"
+            ]
+          },
+          "oligo_criteria": {
+            "approaches": [
+              {
+                "approach": "splice_correction",
+                "category": "partly_met"
+              },
+              {
+                "approach": "exon_skipping",
+                "category": "not_met"
+              },
+              {
+                "approach": "rna_knockdown",
+                "category": "not_met"
+              }
+            ],
+            "criteria_source": {
+              "name": "SYNTHETIC placeholder criteria",
+              "version": "SYN-1"
+            },
+            "flags": [
+              "S09C-CLASS_MODE"
+            ],
+            "mode": "class",
+            "state": "prefill"
+          },
+          "reach_map": {
+            "cells": [
+              {
+                "conditions": [
+                  {
+                    "id": "tissue_in_documented_reach",
+                    "state": "met",
+                    "strength": "assumed"
+                  },
+                  {
+                    "id": "target_expressed_in_tissue",
+                    "state": "met",
+                    "strength": null
+                  }
+                ],
+                "family": "replacement",
+                "flags": [
+                  "S09B-RULE_UNREVIEWED"
+                ],
+                "modality": "augment_or_replace",
+                "tissue": "UBERON:9999991",
+                "verdict": "conditional"
+              },
+              {
+                "conditions": [],
+                "family": "small_molecule",
+                "flags": [],
+                "modality": "potentiate_correct_readthrough",
+                "tissue": "UBERON:9999991",
+                "verdict": "not_assessable"
+              },
+              {
+                "conditions": [
+                  {
+                    "id": "tissue_in_documented_reach",
+                    "state": "met",
+                    "strength": "assumed"
+                  },
+                  {
+                    "id": "target_expressed_in_tissue",
+                    "state": "met",
+                    "strength": null
+                  }
+                ],
+                "family": "oligonucleotide",
+                "flags": [
+                  "S09B-RULE_UNREVIEWED"
+                ],
+                "modality": "redirect_splicing",
+                "tissue": "UBERON:9999991",
+                "verdict": "conditional"
+              },
+              {
+                "conditions": [],
+                "family": "small_molecule",
+                "flags": [],
+                "modality": "substrate_or_pathway_offset",
+                "tissue": "UBERON:9999991",
+                "verdict": "not_assessable"
+              }
+            ],
+            "flags": [
+              "S09B-RULE_UNREVIEWED"
+            ],
+            "inputs": {
+              "cds_length_nt": 3100,
+              "vector_capacity_nt": null
+            },
+            "rule_table": {
+              "signed_on": null,
+              "state": "draft",
+              "version": "SYN-0.1"
+            }
+          },
+          "run_id": "RUN-SYNTH-001",
+          "sha256": "d4829d34a9898040fd6de38bdd8f5c0e0aeb77bd4a19c74f89ff41b2da9997d0"
+        },
+        "s21": {
+          "epidemiology": {
+            "band_per_100k": "0.1 to 1"
+          },
+          "population": {
+            "counts": {
+              "lower_bound": true,
+              "n_variant_observations": 2,
+              "unit": "independent_reported_observations"
+            },
+            "frame": {
+              "label": "individualized",
+              "rule_id": "SYN-FRAME-1"
+            }
+          },
+          "therapy_triage": {
+            "rows": [],
+            "scope": {
+              "searched_on": "2026-12-23",
+              "sources": [
+                "synthetic_seed"
+              ]
+            },
+            "status": "NO_THERAPY_FOUND_IN_SCOPE"
+          }
+        },
+        "target_id": "T1",
+        "tissues": [
+          "UBERON:9999991"
+        ]
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_B",
+          "mesh": "SYNTH-MESH-B"
+        },
+        "gene": {
+          "ensembl": "SYNTH:GENE_B",
+          "species": "human",
+          "symbol": "GENE_B"
+        },
+        "gene_facts": {
+          "cds_length_nt": 5200,
+          "genomic_span_nt": 90000,
+          "isoform_scope": "mane_select_only",
+          "mane_select": "SYNTH:TX_5200",
+          "n_coding_exons": 20,
+          "source": {
+            "asof": "exact",
+            "name": "MANE Select annotation pin (SF5)",
+            "pin": 101
+          }
+        },
+        "s09": {
+          "decision": "proceed",
+          "direction": "decrease",
+          "mechanism": {
+            "moi": "AD",
+            "set": [
+              "GoF"
+            ],
+            "tier": 2
+          },
+          "mechanism_map": {
+            "warnings": []
+          },
+          "modalities": {
+            "blocked": [
+              "augment_or_replace",
+              "potentiate_correct_readthrough"
+            ],
+            "conditional": [
+              {
+                "id": "allele_selective_reduction",
+                "unmet": [
+                  "mutant_allele_distinguishable"
+                ]
+              },
+              {
+                "id": "total_reduction",
+                "unmet": [
+                  "partial_loss_tolerated"
+                ]
+              },
+              {
+                "id": "substrate_or_pathway_offset",
+                "unmet": [
+                  "pathway_context_available"
+                ]
+              }
+            ],
+            "facts": {
+              "heterozygous": true
+            },
+            "not_applicable": [],
+            "not_offered": [
+              "redirect_splicing"
+            ],
+            "supported": []
+          },
+          "oligo_criteria": {
+            "approaches": [
+              {
+                "approach": "splice_correction",
+                "category": "not_met"
+              },
+              {
+                "approach": "exon_skipping",
+                "category": "not_met"
+              },
+              {
+                "approach": "rna_knockdown",
+                "category": "partly_met"
+              }
+            ],
+            "criteria_source": {
+              "name": "SYNTHETIC placeholder criteria",
+              "version": "SYN-1"
+            },
+            "flags": [
+              "S09C-CLASS_MODE"
+            ],
+            "mode": "class",
+            "state": "prefill"
+          },
+          "reach_map": {
+            "cells": [
+              {
+                "conditions": [
+                  {
+                    "id": "tissue_in_documented_reach",
+                    "state": "met",
+                    "strength": "assumed"
+                  },
+                  {
+                    "id": "target_expressed_in_tissue",
+                    "state": "met",
+                    "strength": null
+                  }
+                ],
+                "family": "oligonucleotide",
+                "flags": [
+                  "S09B-RULE_UNREVIEWED"
+                ],
+                "modality": "allele_selective_reduction",
+                "tissue": "UBERON:9999991",
+                "verdict": "conditional"
+              },
+              {
+                "conditions": [
+                  {
+                    "id": "tissue_in_documented_reach",
+                    "state": "met",
+                    "strength": "assumed"
+                  },
+                  {
+                    "id": "target_expressed_in_tissue",
+                    "state": "met",
+                    "strength": null
+                  }
+                ],
+                "family": "oligonucleotide",
+                "flags": [
+                  "S09B-RULE_UNREVIEWED"
+                ],
+                "modality": "total_reduction",
+                "tissue": "UBERON:9999991",
+                "verdict": "conditional"
+              },
+              {
+                "conditions": [],
+                "family": "small_molecule",
+                "flags": [],
+                "modality": "substrate_or_pathway_offset",
+                "tissue": "UBERON:9999991",
+                "verdict": "not_assessable"
+              }
+            ],
+            "flags": [
+              "S09B-RULE_UNREVIEWED"
+            ],
+            "inputs": {
+              "cds_length_nt": 3100,
+              "vector_capacity_nt": null
+            },
+            "rule_table": {
+              "signed_on": null,
+              "state": "draft",
+              "version": "SYN-0.1"
+            }
+          },
+          "run_id": "RUN-SYNTH-001",
+          "sha256": "51cd8ab7d08dbca4dca11a786aa8f4094581e8d59c968625c1b576aee49a8a5e"
+        },
+        "s21": {
+          "epidemiology": {
+            "band_per_100k": "0.1 to 1"
+          },
+          "population": {
+            "counts": {
+              "lower_bound": true,
+              "n_variant_observations": 2,
+              "unit": "independent_reported_observations"
+            },
+            "frame": {
+              "label": "individualized",
+              "rule_id": "SYN-FRAME-1"
+            }
+          },
+          "therapy_triage": {
+            "rows": [],
+            "scope": {
+              "searched_on": "2026-12-23",
+              "sources": [
+                "synthetic_seed"
+              ]
+            },
+            "status": "NO_THERAPY_FOUND_IN_SCOPE"
+          }
+        },
+        "target_id": "T2",
+        "tissues": [
+          "UBERON:9999991"
+        ]
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_C",
+          "mesh": "SYNTH-MESH-C"
+        },
+        "gene": {
+          "ensembl": "SYNTH:GENE_C",
+          "species": "human",
+          "symbol": "GENE_C"
+        },
+        "s09": {
+          "abstentions": [
+            {
+              "code": "MECHANISM_UNKNOWN"
+            }
+          ],
+          "decision": "abstain",
+          "run_id": "RUN-SYNTH-001",
+          "sha256": "e60aad1928ca27e03acd4047c80a2225aa9a3c696be9b5600707188cedd954cb"
+        },
+        "target_id": "T3",
+        "tissues": [
+          "UBERON:9999991"
+        ]
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_D",
+          "mesh": "SYNTH-MESH-D"
+        },
+        "gene": {
+          "ensembl": "SYNTH:GENE_D",
+          "species": "human",
+          "symbol": "GENE_D"
+        },
+        "gene_facts": {
+          "cds_length_nt": 2400,
+          "genomic_span_nt": 20000,
+          "isoform_scope": "mane_select_only",
+          "mane_select": "SYNTH:TX_2400",
+          "n_coding_exons": 8,
+          "source": {
+            "asof": "exact",
+            "name": "MANE Select annotation pin (SF5)",
+            "pin": 101
+          }
+        },
+        "s09": {
+          "decision": "no_modality_fit",
+          "direction": "decrease",
+          "mechanism": {
+            "moi": "AD",
+            "set": [
+              "DN"
+            ],
+            "tier": 2
+          },
+          "modalities": {
+            "blocked": [
+              "augment_or_replace",
+              "potentiate_correct_readthrough"
+            ],
+            "conditional": [],
+            "facts": {
+              "heterozygous": false,
+              "partial_loss_tolerated": false
+            },
+            "not_applicable": [
+              "allele_selective_reduction",
+              "total_reduction"
+            ],
+            "not_offered": [
+              "redirect_splicing",
+              "substrate_or_pathway_offset"
+            ],
+            "supported": []
+          },
+          "run_id": "RUN-SYNTH-001",
+          "sha256": "22833441d355ed465d714fb08187ebf24ddd5fa115e9ca966c49fb6d065fb5e5"
+        },
+        "target_id": "T4",
+        "tissues": [
+          "UBERON:9999991"
+        ]
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_E",
+          "mesh": "SYNTH-MESH-E"
+        },
+        "gene": {
+          "ensembl": "SYNTH:GENE_E",
+          "species": "human",
+          "symbol": "GENE_E"
+        },
+        "gene_facts": {
+          "cds_length_nt": 1800,
+          "genomic_span_nt": 15000,
+          "isoform_scope": "mane_select_only",
+          "mane_select": "SYNTH:TX_1800",
+          "n_coding_exons": 6,
+          "source": {
+            "asof": "exact",
+            "name": "MANE Select annotation pin (SF5)",
+            "pin": 101
+          }
+        },
+        "s09": {
+          "decision": "proceed",
+          "direction": "increase",
+          "mechanism": {
+            "moi": "AR",
+            "set": [
+              "LoF"
+            ],
+            "tier": 2
+          },
+          "modalities": {
+            "blocked": [
+              "allele_selective_reduction",
+              "total_reduction"
+            ],
+            "conditional": [
+              {
+                "id": "augment_or_replace",
+                "unmet": [
+                  "delivery_feasible",
+                  "coding_sequence_fits_vector"
+                ]
+              },
+              {
+                "id": "potentiate_correct_readthrough",
+                "unmet": [
+                  "residual_protein_or_premature_stop"
+                ]
+              },
+              {
+                "id": "redirect_splicing",
+                "unmet": [
+                  "variant_alters_splicing_with_evidence",
+                  "frame_preserved_if_skipping"
+                ]
+              },
+              {
+                "id": "substrate_or_pathway_offset",
+                "unmet": [
+                  "pathway_context_available"
+                ]
+              }
+            ],
+            "facts": {},
+            "not_applicable": [],
+            "not_offered": [],
+            "supported": []
+          },
+          "run_id": "RUN-SYNTH-001",
+          "sha256": "4ad655099b45f92c31c8d256ed5583ed541d2d44e6a456056e36541305bb4f38"
+        },
+        "target_id": "T5",
+        "tissues": []
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_G",
+          "mesh": "SYNTH-MESH-G"
+        },
+        "gene": {
+          "ensembl": "SYNTH:GENE_G",
+          "species": "human",
+          "symbol": "GENE_G"
+        },
+        "gene_facts": {
+          "cds_length_nt": 4100,
+          "genomic_span_nt": 60000,
+          "isoform_scope": "mane_select_only",
+          "mane_select": "SYNTH:TX_4100",
+          "n_coding_exons": 15,
+          "source": {
+            "asof": "exact",
+            "name": "MANE Select annotation pin (SF5)",
+            "pin": 101
+          }
+        },
+        "s09": {
+          "decision": "proceed",
+          "direction": "increase",
+          "mechanism": {
+            "moi": "AR",
+            "set": [
+              "LoF"
+            ],
+            "tier": 2
+          },
+          "mechanism_map": {
+            "warnings": []
+          },
+          "modalities": {
+            "blocked": [
+              "allele_selective_reduction",
+              "total_reduction"
+            ],
+            "conditional": [
+              {
+                "id": "augment_or_replace",
+                "unmet": [
+                  "delivery_feasible",
+                  "coding_sequence_fits_vector"
+                ]
+              },
+              {
+                "id": "potentiate_correct_readthrough",
+                "unmet": [
+                  "residual_protein_or_premature_stop"
+                ]
+              },
+              {
+                "id": "redirect_splicing",
+                "unmet": [
+                  "variant_alters_splicing_with_evidence",
+                  "frame_preserved_if_skipping"
+                ]
+              },
+              {
+                "id": "substrate_or_pathway_offset",
+                "unmet": [
+                  "pathway_context_available"
+                ]
+              }
+            ],
+            "facts": {},
+            "not_applicable": [],
+            "not_offered": [],
+            "supported": []
+          },
+          "oligo_criteria": {
+            "approaches": [
+              {
+                "approach": "splice_correction",
+                "category": "cannot_assess"
+              },
+              {
+                "approach": "exon_skipping",
+                "category": "cannot_assess"
+              },
+              {
+                "approach": "rna_knockdown",
+                "category": "not_met"
+              }
+            ],
+            "criteria_source": {
+              "name": "SYNTHETIC placeholder criteria",
+              "version": "SYN-1"
+            },
+            "flags": [
+              "S09C-CLASS_MODE"
+            ],
+            "mode": "class",
+            "state": "prefill"
+          },
+          "reach_map": {
+            "cells": [
+              {
+                "conditions": [
+                  {
+                    "id": "tissue_in_documented_reach",
+                    "state": "met",
+                    "strength": "assumed"
+                  },
+                  {
+                    "id": "target_expressed_in_tissue",
+                    "state": "met",
+                    "strength": null
+                  }
+                ],
+                "family": "replacement",
+                "flags": [
+                  "S09B-RULE_UNREVIEWED"
+                ],
+                "modality": "augment_or_replace",
+                "tissue": "UBERON:9999991",
+                "verdict": "conditional"
+              },
+              {
+                "conditions": [],
+                "family": "small_molecule",
+                "flags": [],
+                "modality": "potentiate_correct_readthrough",
+                "tissue": "UBERON:9999991",
+                "verdict": "not_assessable"
+              },
+              {
+                "conditions": [],
+                "family": "oligonucleotide",
+                "flags": [],
+                "modality": "redirect_splicing",
+                "tissue": "UBERON:9999991",
+                "verdict": "not_assessable"
+              },
+              {
+                "conditions": [],
+                "family": "small_molecule",
+                "flags": [],
+                "modality": "substrate_or_pathway_offset",
+                "tissue": "UBERON:9999991",
+                "verdict": "not_assessable"
+              }
+            ],
+            "flags": [
+              "S09B-RULE_UNREVIEWED"
+            ],
+            "inputs": {
+              "cds_length_nt": 3100,
+              "vector_capacity_nt": null
+            },
+            "rule_table": {
+              "signed_on": null,
+              "state": "draft",
+              "version": "SYN-0.1"
+            }
+          },
+          "run_id": "RUN-SYNTH-001",
+          "sha256": "c27d874f6fbc8b73be1d205fdaa2d4f4e047fd47ddb663366815b6c5f22cbb48"
+        },
+        "target_id": "T6",
+        "tissues": [
+          "UBERON:9999991"
+        ]
+      },
+      {
+        "disease": {
+          "id": "SYNTH:DIS_H",
+          "mesh": "SYNTH-MESH-H"
+        },
+        "gene": {
+          "ensembl": "SYNTH:GENE_H",
+          "species": "human",
+          "symbol": "GENE_H"
+        },
+        "s09": {
+          "decision": "proceed",
+          "direction": "increase",
+          "mechanism": {
+            "moi": "AR",
+            "set": [
+              "LoF"
+            ],
+            "tier": 2
+          },
+          "modalities": {
+            "blocked": [
+              "allele_selective_reduction"
+            ],
+            "conditional": [
+              {
+                "id": "augment_or_replace",
+                "unmet": [
+                  "delivery_feasible",
+                  "coding_sequence_fits_vector"
+                ]
+              },
+              {
+                "id": "potentiate_correct_readthrough",
+                "unmet": [
+                  "residual_protein_or_premature_stop"
+                ]
+              },
+              {
+                "id": "redirect_splicing",
+                "unmet": [
+                  "variant_alters_splicing_with_evidence",
+                  "frame_preserved_if_skipping"
+                ]
+              },
+              {
+                "id": "substrate_or_pathway_offset",
+                "unmet": [
+                  "pathway_context_available"
+                ]
+              }
+            ],
+            "facts": {},
+            "not_applicable": [],
+            "not_offered": [],
+            "supported": [
+              "total_reduction"
+            ]
+          },
+          "run_id": "RUN-SYNTH-001",
+          "sha256": "4ad655099b45f92c31c8d256ed5583ed541d2d44e6a456056e36541305bb4f38"
+        },
+        "target_id": "T7",
+        "tissues": [
+          "UBERON:9999991"
+        ]
+      }
+    ],
+    "usage_today": 0
+  }
+}

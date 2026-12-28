@@ -1,0 +1,167 @@
+{
+  "_label": "SYNTHETIC, not a real person. Golden output of the worked example (case SYN-0007); every input value is invented.",
+  "_synthetic": true,
+  "abstentions": [
+    {
+      "code": "S07-ABSTAIN-POWER",
+      "detail": "S07-ABSTAIN-POWER: allelic of cultured_fibroblast cannot test GENE_A for LoF_NMD. A 60% change would be detected with probability at least 0; the gate is 0.5. This is not evidence for or against GENE_A; its rank is unchanged. To test it: deeper_rna_coverage. Research use only.",
+      "next_action": "deeper_rna_coverage",
+      "reason": "below_threshold",
+      "statistic": {
+        "gate": 0.5,
+        "power_cal_lo": 0.0,
+        "power_model": 0.1678
+      }
+    }
+  ],
+  "calibration_version": "syn-cal-0.1",
+  "candidates": [
+    {
+      "gene_symbol": "GENE_A",
+      "id": "c1",
+      "label": "contradicted",
+      "lanes": [
+        {
+          "calibrated": true,
+          "cell_id": "expr|LoF_NMD|cultured_fibroblast",
+          "code": null,
+          "f_hi": 0.0331,
+          "f_lo": 0.0055,
+          "label": "contradicted",
+          "lane": "expression",
+          "lr": 0.3114,
+          "lr_basis": "cell",
+          "outcome": "no_hit",
+          "p_adj": 1.0,
+          "power_cal_lo": 0.93,
+          "power_model": 0.9907,
+          "reason": null,
+          "s_lo": 0.6989
+        },
+        {
+          "calibrated": false,
+          "cell_id": null,
+          "code": "S07-ABSTAIN-POWER",
+          "f_hi": null,
+          "f_lo": null,
+          "label": "uninformative",
+          "lane": "allelic",
+          "lr": 1.0,
+          "lr_basis": "none",
+          "outcome": "not_testable",
+          "p_adj": null,
+          "power_cal_lo": 0.0,
+          "power_model": 0.1678,
+          "reason": "calibrated power below gate 0.5",
+          "s_lo": null
+        }
+      ],
+      "lr": 0.3114,
+      "lr_neg": 0.3114,
+      "lr_pos": 1.0,
+      "mechanism": "LoF_NMD",
+      "posterior": 0.063,
+      "posterior_rank": 3,
+      "prior": 0.45,
+      "prior_rank": 1,
+      "strength": "supporting_against"
+    },
+    {
+      "gene_symbol": "GENE_B",
+      "id": "c2",
+      "label": "uninformative",
+      "lanes": [
+        {
+          "calibrated": false,
+          "cell_id": null,
+          "code": null,
+          "f_hi": null,
+          "f_lo": null,
+          "label": "uninformative",
+          "lane": "all",
+          "lr": 1.0,
+          "lr_basis": "none",
+          "outcome": "not_testable",
+          "p_adj": null,
+          "power_cal_lo": null,
+          "power_model": null,
+          "reason": "mechanism GoF_DN has no expected RNA or protein signature; absence cannot contradict",
+          "s_lo": null
+        }
+      ],
+      "lr": 1.0,
+      "lr_neg": 1.0,
+      "lr_pos": 1.0,
+      "mechanism": "GoF_DN",
+      "posterior": 0.1349,
+      "posterior_rank": 2,
+      "prior": 0.3,
+      "prior_rank": 2,
+      "strength": "indeterminate"
+    },
+    {
+      "gene_symbol": "GENE_C",
+      "id": "c3",
+      "label": "corroborated",
+      "lanes": [
+        {
+          "calibrated": true,
+          "cell_id": "splice|splice|cultured_fibroblast|s04_high",
+          "code": null,
+          "f_hi": 0.0655,
+          "f_lo": 0.0146,
+          "label": "corroborated",
+          "lane": "splicing",
+          "lr": 11.2251,
+          "lr_basis": "cell",
+          "outcome": "hit",
+          "p_adj": 0.0036,
+          "power_cal_lo": 0.93,
+          "power_model": null,
+          "reason": null,
+          "s_lo": 0.7354
+        }
+      ],
+      "lr": 11.2251,
+      "lr_neg": 1.0,
+      "lr_pos": 11.2251,
+      "mechanism": "splice",
+      "posterior": 0.7571,
+      "posterior_rank": 1,
+      "prior": 0.15,
+      "prior_rank": 3,
+      "strength": "moderate_for"
+    }
+  ],
+  "case_id": "SYN-0007",
+  "evidence_provenance": "user-supplied, not recomputed",
+  "k_tests": 3,
+  "knowledge_asof": "2026-12-23",
+  "long_read_evidence": [],
+  "next_evidence": [
+    {
+      "detail": "c1 allelic lane: at least 40 reads at the variant site",
+      "eig_bits": 0.1757,
+      "kind": "deeper_rna_coverage",
+      "power_model": 0.9568,
+      "target_ranks": [
+        1
+      ]
+    }
+  ],
+  "nota_posterior": 0.045,
+  "nota_prior": 0.1,
+  "notice": "Research use only.",
+  "pins": [
+    "SYNTHETIC-byo-reference"
+  ],
+  "research_use_only": true,
+  "risk_ledger": {
+    "down_rank_risk_upper": 0.3011,
+    "guarantee": "cell",
+    "n_cal": 40,
+    "stage": "S07",
+    "stratum": "expr|LoF_NMD|cultured_fibroblast"
+  },
+  "verdict": "partial"
+}

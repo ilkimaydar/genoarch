@@ -1,0 +1,19 @@
+{
+ "_label": "SYNTHETIC EXAMPLE for SB7 row 8e. Local output; case ids stay on the device. p is the Poisson upper tail; p_adj is Bonferroni over the declared tested_genes.",
+ "status": "ANSWERED",
+ "abstention": null,
+ "cohort": {
+  "families_in": 36,
+  "excluded": {
+   "no_linkage": 4
+  },
+  "syn_ratio": 1.025
+ },
+ "genes": [{"gene_symbol": "SYNTHG1", "test": "dn_poisson", "observed": 7, "expected": 0.36, "p": 1.135619e-07, "p_adj": 0.002044113, "families": 7, "significant": true}, {"gene_symbol": "SYNTHG6", "test": "dn_poisson", "observed": 3, "expected": 0.5004, "p": 0.01441802, "p_adj": 1.0, "families": 3, "significant": false}, {"gene_symbol": "SYNTHG3", "test": "dn_poisson", "observed": 2, "expected": 0.288, "p": 0.03430707, "p_adj": 1.0, "families": 2, "significant": false}, {"gene_symbol": "SYNTHG4", "test": "dn_poisson", "observed": 1, "expected": 0.216, "p": 0.1942647, "p_adj": 1.0, "families": 1, "significant": false}, {"gene_symbol": "SYNTHG2", "test": "dn_poisson", "observed": 1, "expected": 0.432, "p": 0.3507906, "p_adj": 1.0, "families": 1, "significant": false}],
+ "recurrence": [],
+ "summary_export": [{"gene_symbol": "SYNTHG1", "families": 7, "significant": true}, {"gene_symbol": "SYNTHG6", "families": "<5", "significant": false}, {"gene_symbol": "SYNTHG3", "families": "<5", "significant": false}, {"gene_symbol": "SYNTHG4", "families": "<5", "significant": false}, {"gene_symbol": "SYNTHG2", "families": "<5", "significant": false}],
+ "handoff_8a": ["SYNTHG1"],
+ "pins": [{"pin_id": 71, "resource": "expected_rates_synthetic", "version_label": "synthetic-1", "published_at": "2026-12-01", "date_quality": "release"}],
+ "knowledge_asof": null,
+ "output_hash": "sha256:8eab1059a5532d84460195c44881781d733fbb2932f2f142ae86238a8a9fc206"
+}

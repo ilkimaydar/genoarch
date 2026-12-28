@@ -1,0 +1,28 @@
+{
+  "label": "SYNTHETIC. Invented gene table, coordinates and counts. Not patient data. Not a clinical result.",
+  "reference_length": 16569,
+  "genes": { "SYN_G1": [3000, 3900], "SYN_G2": [5200, 6100], "SYN_G3": [16000, 200] },
+  "freq": {
+    "MT-3500-A-G": { "ac": 1, "n": 56434 },
+    "MT-5300-C-T": { "ac": 0, "n": 56434 },
+    "MT-4100-T-C": { "ac": 700, "n": 56434 }
+  },
+  "contamination": "none",
+  "calls": [
+    { "id": "MT-3500-A-G", "type": "snv", "hf": 0.99 },
+    { "id": "MT-5300-C-T", "type": "snv", "hf": 0.06 },
+    { "id": "MT-4100-T-C", "type": "snv", "hf": 0.97 },
+    { "id": "DEL-5100-6200", "type": "del", "start": 5100, "end": 6200, "hf": 0.40 },
+    { "id": "DEL-15900-300", "type": "del", "start": 15900, "end": 300, "hf": 0.30 },
+    { "id": "DEL-3100-3300", "type": "del", "start": 3100, "end": 3300, "hf": 0.35 }
+  ],
+  "expected": {
+    "MT-3500-A-G": { "hf_class": "homoplasmic", "codes": ["PM2_Supporting"], "flags": ["FREQ_SOURCE_DEVIATION"], "gate": "ok" },
+    "MT-5300-C-T": { "hf_class": "below_floor", "codes": ["withheld_below_floor"], "flags": ["MT_HET_BELOW_FLOOR"], "gate": "ok" },
+    "MT-4100-T-C": { "hf_class": "homoplasmic", "codes": ["none"], "flags": ["FREQ_SOURCE_DEVIATION"], "gate": "ok" },
+    "DEL-5100-6200": { "hf_class": "heteroplasmic", "codes": ["PVS1_VeryStrong"], "flags": [], "gate": "ok" },
+    "DEL-15900-300": { "hf_class": "heteroplasmic", "codes": ["PVS1_VeryStrong"], "flags": [], "gate": "ok" },
+    "DEL-3100-3300": { "hf_class": "heteroplasmic", "codes": ["none"], "flags": [], "gate": "ok" }
+  },
+  "note": "MT-4100-T-C: 700 of 56434 is 1.24 percent, above the 1 percent BA1 cut-off, so PM2 does not apply; BA1 is reported through freq_benign, not through pm2."
+}

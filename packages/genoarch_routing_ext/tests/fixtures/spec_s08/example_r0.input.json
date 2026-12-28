@@ -1,0 +1,56 @@
+{
+  "_label": "SYNTHETIC EXAMPLE for the S08 spec. Invented case, placeholder gene SYNTHG1, placeholder coordinates and hashes. Not a real case.",
+  "synthetic_notice": "SYNTHETIC, not a real person",
+  "case_id": "SYN-0001",
+  "spec_hash": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+  "prior_run_id": "run_SYN_0001_R0",
+  "hpo_present": [
+    "HP:0001250",
+    "HP:0001263",
+    "HP:0000252"
+  ],
+  "hpo_absent": [
+    "HP:0001252"
+  ],
+  "candidates": [
+    {
+      "gene_symbol": "SYNTHG1",
+      "variants": [
+        "7:g.1000200G>A"
+      ],
+      "evidence_edge_ids": [
+        "prov_event:2001",
+        "prov_event:2002"
+      ],
+      "s06_verdict": "plausible"
+    },
+    {
+      "gene_symbol": "SYNTHG2",
+      "variants": [],
+      "evidence_edge_ids": [
+        "prov_event:2003"
+      ],
+      "s06_verdict": "unassessable"
+    }
+  ],
+  "share": {
+    "mode": "export_only",
+    "scope": "level1_terms",
+    "targets": [
+      "phenopacket",
+      "mme",
+      "genematcher"
+    ],
+    "generalise_hpo_depth": null,
+    "include_absent_terms": false,
+    "gene_only": false,
+    "consent": null
+  },
+  "watch": {
+    "mode": "local",
+    "notify": "inapp",
+    "alpha_case": 0.05,
+    "horizon_looks": 36
+  },
+  "knowledge_asof": null
+}
