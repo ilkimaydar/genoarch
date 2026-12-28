@@ -50,7 +50,7 @@ Needs Python 3.10 or newer, `pydantic>=2.5` and `numpy>=1.24`. From a checkout t
         --registry packages/genoarch_phenotyping_ext/examples/release_registry.synthetic.json \
         --calibration packages/genoarch_phenotyping_ext/tests/fixtures/synthetic_calibration.json --accept HP:0000365
 
-The command prints `examples/golden_output.json` byte for byte (a test compares them). The input is the S01 worked-example case, SYNTHETIC, not a real
+The command prints `examples/golden_output.json` (a test compares them; floats are compared to 12 significant digits, because the last digit of a float depends on the maths library of the machine). The input is the S01 worked-example case, SYNTHETIC, not a real
 person. The gate calibration is the synthetic one of the phenotyping package's golden tests (run id `SYNTHETIC-NOT-A-CALIBRATION-RUN`), so the
 verdict shows the mechanism and certifies nothing. The registry file names two release tags from S01 section 6; its publication days are taken from the
 tag names (SYNTHETIC) because the registry task S01-01 does not exist yet.

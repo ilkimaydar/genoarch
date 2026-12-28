@@ -1,5 +1,6 @@
 """The worked example: a synthetic case file in, the golden output out, and parity of the provenance block with the S01 worked example."""
 import json
+import math
 import os
 import subprocess
 import sys
@@ -19,16 +20,49 @@ def text_of(result):
     return json.dumps(result, indent=2, ensure_ascii=False) + "\n"
 
 
+def assert_same_json(actual_text, golden_text, rel_tol=1e-12):
+    """The two texts hold the same JSON: same keys in the same order, same strings, integers and list lengths, floats equal to 12 significant digits.
+
+    The last digit of a float depends on the maths library of the machine: the same commit passed on one GitHub runner and failed on another, in the
+    last digit of the `gain` values only. So the texts are not compared byte for byte."""
+
+    def check(actual, golden, where):
+        if isinstance(actual, float) or isinstance(golden, float):
+            assert isinstance(actual, (int, float)) and isinstance(golden, (int, float)), where
+            assert math.isclose(actual, golden, rel_tol=rel_tol, abs_tol=1e-12), where
+        elif isinstance(actual, dict):
+            assert isinstance(golden, dict) and list(actual) == list(golden), where
+            for key in actual:
+                check(actual[key], golden[key], f"{where}/{key}")
+        elif isinstance(actual, list):
+            assert isinstance(golden, list) and len(actual) == len(golden), where
+            for index, (a, g) in enumerate(zip(actual, golden)):
+                check(a, g, f"{where}[{index}]")
+        else:
+            assert type(actual) is type(golden) and actual == golden, where
+
+    check(json.loads(actual_text), json.loads(golden_text), "")
+
+
+def test_the_comparison_ignores_the_last_digit_of_a_float_and_nothing_else():
+    base = '{"a": [1, 0.5150965857253054, "x"]}'
+    assert_same_json(base, '{"a": [1, 0.5150965857253055, "x"]}')
+    for other in ('{"a": [1, 0.5150965857253054, "y"]}', '{"a": [2, 0.5150965857253054, "x"]}', '{"a": [1, 0.52, "x"]}',
+                  '{"b": [1, 0.5150965857253054, "x"]}', '{"a": [1, 0.5150965857253054]}'):
+        with pytest.raises(AssertionError):
+            assert_same_json(base, other)
+
+
 @needs_index
-def test_the_example_reproduces_the_golden_file_byte_for_byte():
+def test_the_example_reproduces_the_golden_file():
     result = run_example(CASE, REAL_INDEX, REGISTRY, CALIBRATION, ["HP:0000365"])
-    assert text_of(result) == GOLDEN.read_text(encoding="utf-8")
+    assert_same_json(text_of(result), GOLDEN.read_text(encoding="utf-8"))
 
 
 @needs_index
 def test_the_command_line_prints_the_golden_file(capsys):
     assert main([str(CASE), "--index", str(REAL_INDEX), "--registry", str(REGISTRY), "--calibration", str(CALIBRATION), "--accept", "HP:0000365"]) == 0
-    assert capsys.readouterr().out == GOLDEN.read_text(encoding="utf-8")
+    assert_same_json(capsys.readouterr().out, GOLDEN.read_text(encoding="utf-8"))
 
 
 @needs_index
@@ -99,4 +133,5 @@ def test_the_module_runs_as_a_command_in_a_fresh_interpreter():
         [sys.executable, "-I", "-c", code, paths, str(CASE), "--index", str(REAL_INDEX), "--registry", str(REGISTRY), "--calibration", str(CALIBRATION),
          "--accept", "HP:0000365"], capture_output=True, text=True, timeout=120, check=False,
     )
-    assert done.returncode == 0 and done.stdout == GOLDEN.read_text(encoding="utf-8")
+    assert done.returncode == 0
+    assert_same_json(done.stdout, GOLDEN.read_text(encoding="utf-8"))
