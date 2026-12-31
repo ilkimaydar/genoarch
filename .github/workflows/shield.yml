@@ -18,6 +18,6 @@ jobs:
     name: Shield
     permissions:
       contents: read # read-only scan
-    uses: ilkimaydar/repo-shield/.github/workflows/shield.yml@be07f59cc43b16e16f9cff56d5b6e6832e817c95 # v1.0.0
+    uses: ilkimaydar/repo-shield/.github/workflows/shield.yml@80c8f3131e9b46f42b06ce315fec0dcb8a2b931a # v1.1.0
     secrets:
       SHIELD_DENYLIST: ${{ secrets.SHIELD_DENYLIST }}
