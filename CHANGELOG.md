@@ -23,6 +23,10 @@ nothing about what the platform might later do: only part of Step 1 is built (se
   clinical-treatment kind. It stays inert.
 - The table of next terms is named "Terms that would most change the ranking", with one sentence that it is a research hypothesis, not an examination order;
   the scope sentence says the platform will extend to existing-compound and repurposing hypotheses from public data and designs no compounds, discovers no drugs and gives no clinical advice.
+- `python -m genoarch_pedigree REQUEST.json --draw` stops with the code `E_ID_SHAPE` (exit 2, no value printed) when a person or parent id looks like a name, a
+  date or an identifier, as the summary and `--json` outputs already do; the drawing shows the same safe family id as those outputs. Ids that pass the rule print as before.
+- `genoarch_privacy.dump_corpus` refuses a record that `load_corpus` would refuse, before any file is made, and creates a new file readable by its owner only
+  (mode 0600); an existing file is overwritten and keeps its mode. The file is still plain text, for local use.
 
 ### Fixed
 

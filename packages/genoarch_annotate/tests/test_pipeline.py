@@ -4,6 +4,7 @@ import copy
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 from genoarch_annotate import ReplaySource, S03Input, S03InputError, Sources, load_fixture, run_s03, vep_region_line, vep_request
@@ -250,10 +251,10 @@ def test_a_vep_request_carries_coordinates_and_alleles_only():
     assert vep_region_line("7-100000100-C-T") == "7 100000100 . C T . . ."
     request = vep_request("GRCh38", ["7-100000100-C-T", "2-200000200-G-A"])
     text = json.dumps(request)
-    assert "rest.ensembl.org" in text and "grch37" not in text
+    assert urlsplit(request["url"]).hostname == "rest.ensembl.org" and "grch37" not in text  # the host is compared whole, not as a substring of the text
     assert "7 100000100 . C T . . ." in text
     assert "SYN-0001" not in text  # no case, sample or person identifier leaves the machine
-    assert "grch37.rest.ensembl.org" in json.dumps(vep_request("GRCh37", ["7-100000100-C-T"]))
+    assert urlsplit(vep_request("GRCh37", ["7-100000100-C-T"])["url"]).hostname == "grch37.rest.ensembl.org"
 
 
 def test_retry_gives_up_after_three_tries_and_waits_between_them():

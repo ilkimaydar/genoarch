@@ -189,7 +189,7 @@ def test_as_of_selects_the_hpa_release_and_blocks_what_has_no_pin():
     transport = audit_transport()
     out = run(case, transport=transport)
     assert [r.version for r in out.resources if r.name == "HPA"] == ["25.0"]
-    assert "v25.proteinatlas.org" in transport.hosts
+    assert any(host == "v25.proteinatlas.org" for host in transport.hosts)  # `hosts` holds each request's parsed netloc: compare whole values
     blocked = {b.module: b.reason for b in out.run_flags.modules_blocked}
     assert blocked["alliance"].startswith("stage_denied") and blocked["gtex"].startswith("input_out_of_domain")
     assert family_of(verdict_of(out, "GENE_A"), "organism").llr is None

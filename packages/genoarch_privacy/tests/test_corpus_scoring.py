@@ -3,6 +3,7 @@ import gzip
 import json
 import os
 import re
+import stat
 from pathlib import Path
 
 import pytest
@@ -209,6 +210,39 @@ def test_writing_is_byte_stable(tmp_path, corpus):
     dump_corpus(corpus, tmp_path / "a.json")
     dump_corpus(load_corpus(tmp_path / "a.json"), tmp_path / "b.json")
     assert (tmp_path / "a.json").read_bytes() == (tmp_path / "b.json").read_bytes()
+
+
+@pytest.mark.parametrize(
+    "record",
+    [
+        CorpusRecord("R000001", frozenset({"HP:1000001"}), frozenset({"HP:1000001"}), frozenset(), "FEMALE"),  # a sex that is not the letter F or M
+        CorpusRecord("R000001", frozenset({"HP:1000001", "a free text"}), frozenset({"HP:1000001"}), frozenset(), None),  # a term that is not an HPO id
+        CorpusRecord("R000001", frozenset({"HP:1000001"}), frozenset({"HP:1000002"}), frozenset(), None),  # own terms that are not inside the closed set
+    ],
+)
+def test_a_record_that_loading_would_refuse_is_not_written(tmp_path, record):
+    ontology = SliceOntology({"HP:1000001": [], "HP:1000002": []}, {}, {"kind": "toy"})
+    built = make_corpus("T", "2026-01-01", "t", [record], ontology)
+    out = tmp_path / "refused.json"
+    with pytest.raises(ValueError, match="malformed"):
+        dump_corpus(built, out)
+    assert not out.exists()
+
+
+@pytest.mark.skipif(os.name == "nt", reason="file modes are not enforced on Windows")
+def test_a_new_corpus_file_is_readable_by_its_owner_only_and_a_rewrite_replaces_it(tmp_path):
+    first = small_corpus([(("HP:1000001",), ("GENEA",), "F"), (("HP:1000002",), (), "M")])
+    second = small_corpus([(("HP:1000003",), (), None)])
+    out = tmp_path / "private.json"
+    previous = os.umask(0o022)
+    try:
+        dump_corpus(first, out)
+    finally:
+        os.umask(previous)
+    assert stat.S_IMODE(out.stat().st_mode) == 0o600
+    assert load_corpus(out).size == 2
+    dump_corpus(second, out)  # the same path again: the content is replaced, not appended
+    assert load_corpus(out).size == 1 and load_corpus(out).sha256 == second.sha256
 
 
 def test_groups_expand_to_numbered_records():
